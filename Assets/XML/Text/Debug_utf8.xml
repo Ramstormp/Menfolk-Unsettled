@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_DEBUG_DESYNC_LOG_BUTTON</Tag>
+		<English>Generate OOS debug log</English>
+		<Russian>Создать журнал отладки Рассинхронизации</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DEBUG_DESYNC_LOG_COMPLETE</Tag>
+		<English>Done generating files. Please submit the following:[NEWLINE][ICON_BULLET]Desync save for player %d1.ColonizationSave[NEWLINE][ICON_BULLET]Everything in In documents\my games\colonization\logs[NEWLINE][NEWLINE]Please submit one set for each player/computer involved.[NEWLINE][ICON_BULLET]If possible, also add a savegame/autosave where the OOS can be reproduced.</English>
+		<Russian>Создание файлов завершено.[NEWLINE]Пожалуйста, пришите нам сохранение рассинхронизации для игрока %d1.ColonizationSave[NEWLINE]Файл расположен в папке documents\my games\colonization\logs[NEWLINE][ICON_BULLET]Соберите эти файлы у всех игроков, поместите их в один zip-файл и отправьте в виде отчета об ошибке Рассинхронизации. Если возможно, добавьте автосохранение из предыдущего хода.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DEBUG_OOS_MENU</Tag>
+		<English>OOS testing menu[NEWLINE][NEWLINE]Here data can be send to all computers on the network to detect if all computers will react the same way.</English>
+		<Russian>Меню тестирования Рассинхронизации[NEWLINE][NEWLINE]Здесь можно отправить данные на все компьютеры в сети, чтобы определить, будут ли все компьютеры реагировать одинаково.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERROR_NEGATIVE_YIELD_STORAGE_TITLE</Tag>
+		<English>Negative cargo stored error</English>
+		<!--<Russian>Ошибка хранения отрицательного груза</Russian>-->
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERROR_NEGATIVE_YIELD_STORAGE_DESC</Tag>
+		<English>Colony is storing negative amount of cargo.[NEWLINE]Please make a bug report and provide a savegame from just before this happened.[NEWLINE]Be aware that the autosave from this turn might be from after this happened if it happened just as the turn started.</English>
+		<!--<Russian>В колонии хранится отрицательное количество груза.[NEWLINE]Сообщите об ошибке и предоставьте сохраненную игру, сделанную незадолго до того, как это произошло.[NEWLINE]Имейте в виду, что автосохранение этого хода может произойти после того, как это случилось, если ошибка возникла в момент начала хода.</Russian>-->
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERROR_NEGATIVE_YIELD_STORAGE_TITLE</Tag>
+		<English>%s1
+Tag: %s2
+Read: %d3
+Excepted non-negative number</English>
+	</TEXT>
+</Civ4GameText>

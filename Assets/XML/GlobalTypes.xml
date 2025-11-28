@@ -1,0 +1,339 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Dean Ray Johnson (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Global Types -->
+<!-- To search for one of these types use CvGlobals (CyGlobalContext if using Python) ::getInfoTypeForString(strTypeName) -->
+<Civ4Types xmlns="x-schema:CIV4GlobalTypesSchema.xml">
+	<AnimationOperatorTypes>
+		<!--Changes must be reflected in CvEnums.h-->
+		<AnimationOperatorType>RAND_FPR</AnimationOperatorType>
+		<AnimationOperatorType>SET_FPR</AnimationOperatorType>
+		<AnimationOperatorType>SET_BR</AnimationOperatorType>
+		<AnimationOperatorType>ADD_FPR</AnimationOperatorType>
+		<AnimationOperatorType>TEST_GT</AnimationOperatorType>
+		<AnimationOperatorType>TEST_LT</AnimationOperatorType>
+		<AnimationOperatorType>LOAD_CAS</AnimationOperatorType>
+		<AnimationOperatorType>SET_ANIMATION_SET</AnimationOperatorType>
+		<AnimationOperatorType>SKIP_IF</AnimationOperatorType>
+		<AnimationOperatorType>CAS_INCR</AnimationOperatorType>
+		<AnimationOperatorType>IS_RANGED</AnimationOperatorType>
+		<AnimationOperatorType>DEACTIVATE_DAMAGE_LAYERS</AnimationOperatorType>
+		<AnimationOperatorType>SETCAS_DAMAGE</AnimationOperatorType>
+	</AnimationOperatorTypes>
+	<FunctionTypes>
+		<!--Changes must be reflected in CvEnums.h-->
+		<FunctionType>FUNC_NOINTERP</FunctionType>
+		<FunctionType>FUNC_LINKEY</FunctionType>
+		<FunctionType>FUNC_BEZKEY</FunctionType>
+		<FunctionType>FUNC_TCBKEY</FunctionType>
+		<FunctionType>FUNC_EULERKEY</FunctionType>
+	</FunctionTypes>
+	<ArtStyleTypes>
+		<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_FRANCE</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_SPAIN</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_PORTUGAL</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_ENGLAND</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_DUTCH</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_DENMARK</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_RUSSIA</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_NATIVES_EAST</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_NATIVES_WEST</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_NATIVES_SOUTH</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_NATIVES_IROQUOIS</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_NATIVES_TEHUELCHE</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_NATIVES_SHUAR</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_NATIVES_CENTRALAMERICA</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_NATIVES_CARIBBEAN</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_NATIVES_INUIT</ArtStyleType>
+		<ArtStyleType>ARTSTYLE_NATIVES_HURON</ArtStyleType>
+	</ArtStyleTypes>
+	<CitySizeTypes>
+		<CitySizeType>CITYSIZE_SMALL</CitySizeType>
+		<CitySizeType>CITYSIZE_MEDIUM</CitySizeType>
+		<CitySizeType>CITYSIZE_LARGE</CitySizeType>
+	</CitySizeTypes>
+	<ContactTypes>
+		<!--Changes must be reflected in CvEnums.h-->
+		<ContactType>CONTACT_JOIN_WAR</ContactType>
+		<ContactType>CONTACT_STOP_TRADING</ContactType>
+		<ContactType>CONTACT_GIVE_HELP</ContactType>
+		<ContactType>CONTACT_ASK_FOR_HELP</ContactType>
+		<ContactType>CONTACT_DEMAND_TRIBUTE</ContactType>
+		<ContactType>CONTACT_OPEN_BORDERS</ContactType>
+		<ContactType>CONTACT_DEFENSIVE_PACT</ContactType>
+		<ContactType>CONTACT_PERMANENT_ALLIANCE</ContactType>
+		<ContactType>CONTACT_PEACE_TREATY</ContactType>
+		<ContactType>CONTACT_TRADE_MAP</ContactType>
+		<ContactType>CONTACT_YIELD_GIFT</ContactType>
+		<ContactType>CONTACT_NATIVE_RAID</ContactType>
+	</ContactTypes>
+	<DiplomacyPowerTypes>
+		<!--Changes must be reflected in CvEnums.h-->
+		<DiplomacyPowerType>DIPLOMACYPOWER_WEAKER</DiplomacyPowerType>
+		<DiplomacyPowerType>DIPLOMACYPOWER_EQUAL</DiplomacyPowerType>
+		<DiplomacyPowerType>DIPLOMACYPOWER_STRONGER</DiplomacyPowerType>
+	</DiplomacyPowerTypes>
+	<AutomateTypes>
+		<!--Changes must be reflected in CvEnums.h-->
+		<AutomateType>AUTOMATE_BUILD</AutomateType>
+		<AutomateType>AUTOMATE_CITY</AutomateType>
+		<AutomateType>AUTOMATE_EXPLORE</AutomateType>
+		<AutomateType>AUTOMATE_SAIL</AutomateType>
+		<AutomateType>AUTOMATE_SAIL_TO_AFRICA</AutomateType>
+		<AutomateType>AUTOMATE_SAIL_TO_PORT_ROYAL</AutomateType>
+		<AutomateType>AUTOMATE_TRANSPORT_CITY</AutomateType>
+		<AutomateType>AUTOMATE_TRANSPORT_FULL</AutomateType>
+		<AutomateType>AUTOMATE_WORKER_SEA</AutomateType>
+		<AutomateType>AUTOMATE_FULL</AutomateType>
+	</AutomateTypes>
+	<DirectionTypes>
+		<!--Changes must be reflected in CvEnums.h-->
+		<DirectionType>DIRECTION_NORTH</DirectionType>
+		<DirectionType>DIRECTION_NORTHEAST</DirectionType>
+		<DirectionType>DIRECTION_EAST</DirectionType>
+		<DirectionType>DIRECTION_SOUTHEAST</DirectionType>
+		<DirectionType>DIRECTION_SOUTH</DirectionType>
+		<DirectionType>DIRECTION_SOUTHWEST</DirectionType>
+		<DirectionType>DIRECTION_WEST</DirectionType>
+		<DirectionType>DIRECTION_NORTHWEST</DirectionType>
+	</DirectionTypes>
+	<FootstepAudioTypes>
+		<FootstepAudioType>FOOTSTEP_AUDIO_HUMAN</FootstepAudioType>
+		<FootstepAudioType>FOOTSTEP_AUDIO_HUMAN_LOW</FootstepAudioType>
+		<FootstepAudioType>FOOTSTEP_AUDIO_HORSE</FootstepAudioType>
+		<FootstepAudioType>LOOPSTEP_WHEELS</FootstepAudioType>
+		<FootstepAudioType>ENDSTEP_WHEELS</FootstepAudioType>
+		<FootstepAudioType>LOOPSTEP_WHEELS_2</FootstepAudioType>
+		<FootstepAudioType>ENDSTEP_WHEELS_2</FootstepAudioType>
+		<FootstepAudioType>LOOPSTEP_OCEAN1</FootstepAudioType>
+		<FootstepAudioType>ENDSTEP_OCEAN1</FootstepAudioType>
+		<FootstepAudioType>LOOPSTEP_OCEAN2</FootstepAudioType>
+		<FootstepAudioType>ENDSTEP_OCEAN2</FootstepAudioType>
+		<FootstepAudioType>LOOPSTEP_IRONCLAD</FootstepAudioType>
+		<FootstepAudioType>ENDSTEP_IRONCLAD</FootstepAudioType>
+		<FootstepAudioType>LOOPSTEP_TRANSPORT</FootstepAudioType>
+		<FootstepAudioType>ENDSTEP_TRANSPORT</FootstepAudioType>
+		<FootstepAudioType>LOOPSTEP_ARTILLERY</FootstepAudioType>
+		<FootstepAudioType>ENDSTEP_ARTILLERY</FootstepAudioType>
+		<FootstepAudioType>LOOPSTEP_WHEELS_3</FootstepAudioType>
+		<FootstepAudioType>ENDSTEP_WHEELS_3</FootstepAudioType>
+	</FootstepAudioTypes>
+	<FootstepAudioTags>
+		<FootstepAudioTag>
+			<FootstepAudioType>FOOTSTEP_AUDIO_HUMAN</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_UN_FOOT_UNIT</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>FOOTSTEP_AUDIO_HUMAN_LOW</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_UN_FOOT_UNIT_LOW</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>FOOTSTEP_AUDIO_HORSE</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_UN_HORSE_RUN</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>LOOPSTEP_WHEELS</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_LOOPSTEP_WHEELS</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>ENDSTEP_WHEELS</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_ENDSTEP_WHEELS</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>LOOPSTEP_WHEELS_2</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_LOOPSTEP_WHEELS_2</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>ENDSTEP_WHEELS_2</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_ENDSTEP_WHEELS_2</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>LOOPSTEP_OCEAN1</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_LOOPSTEP_OCEAN1</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>ENDSTEP_OCEAN1</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_ENDSTEP_OCEAN1</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>LOOPSTEP_OCEAN2</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_LOOPSTEP_OCEAN2</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>ENDSTEP_OCEAN2</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_ENDSTEP_OCEAN2</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>LOOPSTEP_IRONCLAD</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_LOOPSTEP_IRONCLAD</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>ENDSTEP_IRONCLAD</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_ENDSTEP_IRONCLAD</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>LOOPSTEP_TRANSPORT</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_LOOPSTEP_TRANSPORT</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>ENDSTEP_TRANSPORT</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_ENDSTEP_TRANSPORT</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>LOOPSTEP_ARTILLERY</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_LOOPSTEP_ARTILLERY</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>ENDSTEP_ARTILLERY</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_ENDSTEP_ARTILLERY</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>LOOPSTEP_WHEELS_3</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_UN_TREBUCHET_RUN</FootstepAudioTagString>
+		</FootstepAudioTag>
+		<FootstepAudioTag>
+			<FootstepAudioType>ENDSTEP_WHEELS_3</FootstepAudioType>
+			<FootstepAudioTagString>AS3D_UN_TREBUCHET_STOP</FootstepAudioTagString>
+		</FootstepAudioTag>
+	</FootstepAudioTags>
+	<InterfaceVisibilityTypes>
+		<InterfaceVisibilityType>INTERFACE_SHOW</InterfaceVisibilityType>
+		<InterfaceVisibilityType>INTERFACE_HIDE</InterfaceVisibilityType>
+		<InterfaceVisibilityType>INTERFACE_HIDE_ALL</InterfaceVisibilityType>
+	</InterfaceVisibilityTypes>
+	<ButtonPopupTypes>
+		<!-- R&R, Robert Surcouf, Custom House Popup-Screen START -->
+		<ButtonPopupType>BUTTONPOPUP_CUSTOM_HOUSE</ButtonPopupType>
+		<ButtonPopupType>BUTTONPOPUP_DOMESTIC_MARKET</ButtonPopupType>
+		<!-- R&R, Robert Surcouf, Custom House Popup-Screen END -->
+		<ButtonPopupType>BUTTONPOPUP_PURCHASE_AFRICA_UNIT</ButtonPopupType> <!-- TRIANGLETRADE 10/15/08 by DPII -->
+		<ButtonPopupType>BUTTONPOPUP_PURCHASE_PORT_ROYAL_UNIT</ButtonPopupType> <!-- R&R, ray, Port Royal -->
+		<ButtonPopupType>BUTTONPOPUP_ACHIEVEMENTS</ButtonPopupType> <!-- PatchMod: Achievements -->
+		<ButtonPopupType>BUTTONPOPUP_GOTO_MENU</ButtonPopupType> <!-- TAC - Goto Menu - koma13 -->
+		<ButtonPopupType>BUTTONPOPUP_TEACHER_LIST</ButtonPopupType> <!-- Teacher List - Nightinggale -->
+		<ButtonPopupType>BUTTONPOPUP_SAVE_TRADEGROUP</ButtonPopupType> <!-- R&R mod, vetiarvind, trade groups -->
+		<ButtonPopupType>BUTTONPOPUP_CHOOSE_CITY_PLOT_YIELD</ButtonPopupType>
+		<ButtonPopupType>BUTTONPOPUP_NO_EVENT_ON_OK_CLICKED</ButtonPopupType> <!-- use info.setButtonPopupType to this to avoid the ok button from doing anything -->
+		<ButtonPopupType>BUTTONPOPUP_START_GAME_CHECK_FAILED</ButtonPopupType>
+		<!-- OOS hunting tools START -->
+		<ButtonPopupType>BUTTONPOPUP_DESYNC_LOG_COMPLETE</ButtonPopupType>
+		<ButtonPopupType>BUTTONPOPUP_NETWORK_OOS_MENU</ButtonPopupType>
+		<!-- OOS hunting tools END -->
+	</ButtonPopupTypes>
+	<WidgetTypes>
+		<!-- vanilla widgets are script inserted to ensure exe compatibility -->
+		<!-- only add non-vanilla widgets here                               -->
+		<WidgetType>WIDGET_CONDENSED_YIELD_IMPORT_EXPORT</WidgetType> <!-- R&R mod, vetiarvind, max yield import limit -->
+		<!-- R&R, Robert Surcouf, Custom House Popup-Screen START -->
+		<WidgetType>WIDGET_CUSTOM_HOUSE</WidgetType>
+		<WidgetType>WIDGET_DOMESTIC_MARKET</WidgetType>
+		<!-- R&R, Robert Surcouf, Custom House Popup-Screen END -->
+		<WidgetType>WIDGET_CITY_PLOT_INFO</WidgetType> <!-- city plot mouse over help - inaiwae -->
+		<WidgetType>WIDGET_MOVE_CARGO_TO_TRANSPORT_AFRICA</WidgetType> <!-- R&R, ray, Africa -->
+		<WidgetType>WIDGET_SHIP_CARGO_AFRICA</WidgetType> <!-- R&R, ray, Africa -->
+		<WidgetType>WIDGET_DOCK_AFRICA</WidgetType> <!-- TRIANGLETRADE 10/28/08 by DPII -->
+		<WidgetType>WIDGET_MOVE_CARGO_TO_TRANSPORT_PORT_ROYAL</WidgetType> <!-- R&R, ray, Port Royal -->
+		<WidgetType>WIDGET_SHIP_CARGO_PORT_ROYAL</WidgetType> <!-- R&R, ray, Port Royal -->
+		<WidgetType>WIDGET_DOCK_PORT_ROYAL</WidgetType> <!-- R&R, ray, Port Royal -->
+		<!-- Androrc Multiple Professions per Building -->
+		<WidgetType>WIDGET_HELP_TWO_YIELDS</WidgetType>
+		<WidgetType>WIDGET_ASSIGN_CITIZEN_TO_BUILDING</WidgetType>
+		<!-- Androrc End -->
+		<WidgetType>WIDGET_TEACHER_LIST</WidgetType> <!-- Teacher List - Nightinggale -->
+		<WidgetType>WIDGET_HELP_TEACHER_UNIT</WidgetType> <!-- Teacher List - Nightinggale -->
+		<WidgetType>WIDGET_CITY_CENTER_PLOT</WidgetType>
+		<WidgetType>WIDGET_HELP_TEXT</WidgetType>
+		<WidgetType>WIDGET_NETWORK_DESYNC</WidgetType>
+		<WidgetType>WIDGET_JUMP_TO_SETTLEMENT</WidgetType>
+		<WidgetType>WIDGET_MISSION_CHAR</WidgetType>
+		<WidgetType>WIDGET_HELP_HARBOUR_SYSTEM</WidgetType> <!-- WTP, ray, Widgets for Harbour System and Barracks System -->
+		<WidgetType>WIDGET_HELP_BARRACKS_SYSTEM</WidgetType> <!-- WTP, ray, Widgets for Harbour System and Barracks System -->
+		<WidgetType>WIDGET_HELP_SHOW_OR_HIDE_YIELDS</WidgetType>
+		<WidgetType>WIDGET_HELP_TAX_CALCULATION</WidgetType>
+		<WidgetType>WIDGET_HELP_DOMESTIC_DEMAND_ADVISOR</WidgetType>
+		<WidgetType>WIDGET_HELP_DOMESTIC_TRADED_COUNT</WidgetType>
+
+		<!-- xml editor start -->
+		<WidgetType>WIDGET_XML_EDITOR</WidgetType>
+		<WidgetType>WIDGET_XML_EDITOR_BOX</WidgetType>
+		<WidgetType>WIDGET_XML_OK</WidgetType>
+		<WidgetType>WIDGET_XML_CANCEL</WidgetType>
+		<WidgetType>WIDGET_XML_DELETE</WidgetType>
+		<WidgetType>WIDGET_XML_CLONE</WidgetType>
+		<WidgetType>WIDGET_XML_MENU_ITEM</WidgetType>
+		<!-- needs to be in order down, zero, up because it makes widget - zero = +1 (up) or -1 (down) -->
+		<WidgetType>WIDGET_XML_DOWN</WidgetType>
+		<WidgetType>WIDGET_XML_ZERO</WidgetType>
+		<WidgetType>WIDGET_XML_UP</WidgetType>
+		<!-- xml editor end -->
+
+	</WidgetTypes>
+	<FontSymbols>
+		<FontSymbol>HAPPY_CHAR</FontSymbol>
+		<FontSymbol>UNHAPPY_CHAR</FontSymbol>
+		<FontSymbol>HEALTHY_CHAR</FontSymbol>
+		<FontSymbol>UNHEALTHY_CHAR</FontSymbol>
+		<FontSymbol>BULLET_CHAR</FontSymbol>
+		<FontSymbol>STRENGTH_CHAR</FontSymbol>
+		<FontSymbol>MOVES_CHAR</FontSymbol>
+		<FontSymbol>RELIGION_CHAR</FontSymbol>
+		<FontSymbol>STAR_CHAR</FontSymbol>
+		<FontSymbol>SILVER_STAR_CHAR</FontSymbol>
+		<FontSymbol>TRADE_CHAR</FontSymbol>
+		<FontSymbol>DEFENSE_CHAR</FontSymbol>
+		<FontSymbol>GREAT_PEOPLE_CHAR</FontSymbol>
+		<FontSymbol>BAD_GOLD_CHAR</FontSymbol>
+		<FontSymbol>BAD_FOOD_CHAR</FontSymbol>
+		<FontSymbol>EATEN_FOOD_CHAR</FontSymbol>
+		<FontSymbol>GOLDEN_AGE_CHAR</FontSymbol>
+		<FontSymbol>ANGRY_POP_CHAR</FontSymbol>
+		<FontSymbol>OPEN_BORDERS_CHAR</FontSymbol>
+		<FontSymbol>DEFENSIVE_PACT_CHAR</FontSymbol>
+		<FontSymbol>MAP_CHAR</FontSymbol>
+		<FontSymbol>OCCUPATION_CHAR</FontSymbol>
+		<FontSymbol>REBEL_CHAR</FontSymbol>
+		<FontSymbol>GOLD_CHAR</FontSymbol>
+		<FontSymbol>POWER_CHAR</FontSymbol>
+		<FontSymbol>ATTITUDE_FURIOUS_CHAR</FontSymbol>
+		<FontSymbol>ATTITUDE_ANNOYED_CHAR</FontSymbol>
+		<FontSymbol>ATTITUDE_CAUTIOUS_CHAR</FontSymbol>
+		<FontSymbol>ATTITUDE_PLEASED_CHAR</FontSymbol>
+		<FontSymbol>ATTITUDE_FRIENDLY_CHAR</FontSymbol>
+		<FontSymbol>CHECKBOX_CHAR</FontSymbol>
+		<FontSymbol>CHECKBOX_SELECTED_CHAR</FontSymbol>
+		<FontSymbol>EXPORT_CHAR</FontSymbol>
+		<FontSymbol>IMPORT_CHAR</FontSymbol>
+		<FontSymbol>EXPORT_IMPORT_CHAR</FontSymbol>
+		<FontSymbol>ANCHOR_CHAR</FontSymbol>
+		<FontSymbol>NO_ANCHOR_CHAR</FontSymbol>
+		<FontSymbol>ANCHOR_EUROPE_CHAR</FontSymbol>
+		<FontSymbol>BARRACKS_CHAR</FontSymbol>
+		<FontSymbol>NO_BARRACKS_CHAR</FontSymbol>
+		<FontSymbol>BOMBARD_CHAR</FontSymbol>
+		<FontSymbol>POSITIVE_DOMESTIC_MARKET_EVENT_CHAR</FontSymbol>
+		<FontSymbol>NEGATIVE_DOMESTIC_MARKET_EVENT_CHAR</FontSymbol>
+		<FontSymbol>OVERFLOW_CHAR</FontSymbol>
+	</FontSymbols>
+	<PlotTypes>
+		<PlotType>PLOT_PEAK</PlotType>
+		<PlotType>PLOT_HILLS</PlotType>
+		<PlotType>PLOT_LAND</PlotType>
+		<PlotType>PLOT_OCEAN</PlotType>
+	</PlotTypes>
+	<EthnicityTypes>
+		<EthnicityType>ETHNICITY_EUROPEAN</EthnicityType>
+		<EthnicityType>ETHNICITY_INDIO</EthnicityType>
+		<EthnicityType>ETHNICITY_AFRICAN</EthnicityType>
+		<EthnicityType>ETHNICITY_MESTIZZO</EthnicityType>
+		<EthnicityType>ETHNICITY_MULATTO</EthnicityType>
+	</EthnicityTypes>
+	<CitizenStatusTypes>
+		<CitizenStatusType>CITIZEN_STATUS_FREE</CitizenStatusType>
+		<CitizenStatusType>CITIZEN_STATUS_INDENTURED</CitizenStatusType>
+		<CitizenStatusType>CITIZEN_STATUS_ENSLAVED</CitizenStatusType>
+		<CitizenStatusType>CITIZEN_STATUS_ELITE</CitizenStatusType>
+	</CitizenStatusTypes>
+</Civ4Types>
