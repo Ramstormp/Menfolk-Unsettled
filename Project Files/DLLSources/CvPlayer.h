@@ -13,7 +13,9 @@
 #include "CvTalkingHeadMessage.h"
 #include "CvTradeRouteGroup.h" //R&R mod, vetiarvind, trade groups
 #include "PlayerHelperFunctions.h"
+#include "Events/EventTrigger.h"
 
+#define	UNIT_BIRTHMARK_TEMP_UNIT	20000
 
 class CvDiploParameters;
 class CvPlayerAI;
@@ -60,7 +62,7 @@ protected:
 	int m_iNumSeaCombatsWon;
 public:
 	bool isAchieveGained(AchieveTypes eAchieve) const;
-	int getAchieveYear(AchieveTypes eAchieve);
+	int getAchieveYear(AchieveTypes eAchieve) const;
 	void gainAchievement(AchieveTypes eAchieve, bool bAnnounce, CvPlot* pPlot, PlayerTypes iPlayer);
 	void doAchievements(bool afterMove);
 	void changeNumCombatsWon(int iChange);
@@ -129,37 +131,40 @@ public:
 	void withDrawAllPrivateersToPortRoyal(); // WTP, ray, Privateers DLL Diplo Event - START
 
 	// R&R, ray, Church Favours - START
-	int getNumChurchFavoursReceived();
+	int getNumChurchFavoursReceived() const;
 	void increaseNumChurchFavoursReceived();
-	int getChurchFavourPrice();
+	int getChurchFavourPrice() const;
 	// R&R, ray, Church Favours - END
 
 	//WTP, ray Kings Used Ship - START
 	int getUsedShipPrice(UnitClassTypes iUsedShipClassType) const;
 	UnitClassTypes getRandomUsedShipClassTypeID() const;
-	bool isKingWillingToTradeUsedShips();
-	void decreaseCounterForUsedShipDeals();
+	bool isKingWillingToTradeUsedShips() const;
+	void decreaseCounterForUsedShipAndForeignImmigrants();
+	void initCounterForUsedShipAndForeignImmigrants();
 	void doAILogicforUsedShipDeals();
-	void resetCounterForUsedShipDeals();
+	void resetCounterForUsedShipDeals(PlayerTypes eKing);
 	void acquireUsedShip(UnitClassTypes iUsedShipClassType, int iPrice);
 	//WTP, ray Kings Used Ship - END
 
 	// WTP, ray, Foreign Kings, buy Immigrants - START
-	int getForeignImmigrantPrice(UnitClassTypes iForeignImmigrantClassType, int iKingID) const;
-	UnitClassTypes getRandomForeignImmigrantClassTypeID(int iKingID) const;
-	bool isForeignKingWillingToTradeImmigrants(int iKingID);
-	void decreaseCounterForForeignKingImmigrantsDeals();
+	int getForeignImmigrantPrice(UnitClassTypes iForeignImmigrantClassType, PlayerTypes eKing) const;
+	UnitClassTypes getRandomForeignImmigrantClassTypeID(PlayerTypes eKing) const;
+	bool isForeignKingWillingToTradeImmigrants(PlayerTypes eKing) const;
 	void doAILogicforForeignImmigrants();
-	void resetCounterForForeignImmigrantsDeals();
+	void resetCounterForForeignImmigrantsDeals(PlayerTypes eKing);
 	void acquireForeignImmigrant(UnitClassTypes iForeignImmigrantClassType, int iPrice);
 	// WTP, ray, Foreign Kings, buy Immigrants - START
 
 	// R&R, ray, Bargaining - Start
 	bool tryGetNewBargainPriceSell();
 	bool tryGetNewBargainPriceBuy();
+protected:
+	void applyBargainOutcome(PlayerTypes eColonialPlayer, int iTradeBanTimer, bool bWillingToTrade);
+public:
 	// R&R, ray, Bargaining - End
 
-	void toggleMultiRowPlotList(); // TAC - TAC Interface - koma13 - START
+	void toggleMultiRowPlotList() const; // TAC - TAC Interface - koma13 - START
 
 	DllExport void init(PlayerTypes eID);
 	DllExport void setupGraphical();
@@ -219,7 +224,7 @@ public:
 	void getCivilizationCityName(CvWString& szBuffer, CivilizationTypes eCivilization) const;
 	bool isCityNameValid(const CvWString& szName, bool bTestDestroyed = true) const;
 	DllExport CvUnit* initUnit(UnitTypes eUnit, ProfessionTypes eProfession, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, int iYieldStored = 0);
-	CvUnit* initUnit(UnitTypes eUnit, ProfessionTypes eProfession, Coordinates initCoord, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, int iYieldStored = 0);
+	CvUnit* initUnit(UnitTypes eUnit, ProfessionTypes eProfession, Coordinates initCoord, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, int iYieldStored = 0, int iBirthmark = -1);
 	CvUnit* initEuropeUnit(UnitTypes eUnit, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION);
 	bool initEuropeSettler(bool bPayEquipment);
 	bool initEuropeTransport(bool bPay);
@@ -256,7 +261,7 @@ public:
 	DllExport bool isInvertFlag() const;
 	DllExport const CvWString getWorstEnemyName() const;
 	DllExport ArtStyleTypes getArtStyleType() const;
-	const TCHAR* getUnitButton(UnitTypes eUnit) const;
+	char const* getUnitButton(UnitTypes eUnit) const;
 	void doTurn();
 	void doTurnUnits();
 	void doEra();
@@ -283,8 +288,8 @@ public:
 	int countCityFeatures(FeatureTypes eFeature) const;
 	int countNumBuildings(BuildingTypes eBuilding) const;
 	DllExport bool canContact(PlayerTypes ePlayer) const;
-	void contact(PlayerTypes ePlayer);
-	DllExport void handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer, int iData1, int iData2);
+	void contact(PlayerTypes ePlayer) const;
+	void handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer, int iData1, int iData2);
 	bool canTradeWith(PlayerTypes eWhoTo) const;
 	bool canReceiveTradeCity(PlayerTypes eFromPlayer) const;
 	DllExport bool canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial = false) const;
@@ -347,7 +352,6 @@ public:
 	DllExport int getAdvancedStartPoints() const;
 	void setAdvancedStartPoints(int iNewValue);
 	void changeAdvancedStartPoints(int iChange);
-	DllExport void doAdvancedStartAction(AdvancedStartActionTypes eAction, int iX, int iY, int iData, bool bAdd);
 	void doAdvancedStartAction(AdvancedStartActionTypes eAction, Coordinates coord, int iData, bool bAdd);
 	DllExport int getAdvancedStartUnitCost(UnitTypes eUnit, bool bAdd, CvPlot* pPlot = NULL);
 	DllExport int getAdvancedStartCityCost(bool bAdd, CvPlot* pPlot = NULL);
@@ -478,8 +482,15 @@ public:
 	void setPersonalityType(LeaderHeadTypes eNewValue);
 	DllExport EraTypes getCurrentEra() const;
 	void setCurrentEra(EraTypes eNewValue);
+
 	PlayerTypes getParent() const;
 	void setParent(PlayerTypes eParent);
+	PlayerTypes getColony() const;
+	void setColony(PlayerTypes eColony);
+
+	CvPlayerAI* getColonyPlayer() const;
+	CvPlayerAI* getParentPlayer() const;
+
 	DllExport TeamTypes getTeam() const;
 	void setTeam(TeamTypes eTeam);
 	void updateTeamType();
@@ -702,6 +713,7 @@ public:
 	void trigger(EventTriggerTypes eEventTrigger);
 	void trigger(const EventTriggeredData& kData);
 	void applyEvent(EventTypes eEvent, int iTriggeredId, bool bUpdateTrigger = true);
+	void applyEvent(EventTypes eEvent, const EventTriggeredData& kTriggeredData, bool bUpdateTrigger = true);
 	bool canDoEvent(EventTypes eEvent, const EventTriggeredData& kTriggeredData) const;
 	int getEventCost(EventTypes eEvent, PlayerTypes eOtherPlayer, bool bRandom) const;
 	bool canTrigger(EventTriggerTypes eTrigger, PlayerTypes ePlayer) const;
@@ -869,6 +881,7 @@ public:
 	bool hasContentsYieldEquipmentAmountSecure(ProfessionTypes eProfession) const;
 	// cache CvPlayer::getYieldEquipmentAmount - end - Nightinggale
 	bool isProfessionValid(ProfessionTypes eProfession, UnitTypes eUnit) const;
+	void taxIncreaseDiploCall(int iOldTaxRate, int iNewTaxRate, int iChange);
 	void changeProfessionEurope(int iUnitId, ProfessionTypes eProfession);
 
 	int getNumRevolutionEuropeUnits() const;
@@ -981,6 +994,14 @@ public:
 	UnitTypes getUnitType(UnitClassTypes eUnitClass) const;
 
 	void writeDesyncLog(FILE *f) const;
+
+	DirectionTypes getPreferredStartingDirection() const;
+	std::vector<CvUnit*> getPortUnitsByProfession(ProfessionTypes eProfession) const;
+	CvUnit* buyYieldUnit(YieldTypes eYield, int iAmount, CvUnit* pTransport, TradeLocationTypes eLocation);
+
+	bool is(CivCategoryTypes eCivCategory) const;
+	int calculateEuropeTravelTime(EuropeTypes eEurope) const;
+	std::vector<CvTradeRoute*> getViableTradeRoutesForUnit(const CvUnit& kUnit) const;
 
 protected:
 
@@ -1116,8 +1137,12 @@ protected:
 	LeaderHeadTypes m_ePersonalityType;
 	EraTypes m_eCurrentEra;
 	PlayerTypes m_eParent;
+	PlayerTypes m_eColony;
 	TeamTypes m_eTeamType;
 	YieldTypes m_eImmigrationConversion;
+
+	CvPlayerAI* m_pParent;
+	CvPlayerAI* m_pColony;
 
 	EnumMap<YieldTypes, int> m_em_iLandPlotYield; // R&R, ray, Landplot Yields - START
 	EnumMap<YieldTypes, int> m_em_iSeaPlotYield;
@@ -1216,8 +1241,15 @@ protected:
 	void doWarnings();
 	void doEvents();
 	void doPrices();
+	void doTaxRaises(); //WTP, jburet, Tax Reform
 	void doAfricaPrices(); // R&R, ray, Africa
 	void doPortRoyalPrices(); // R&R, ray, Port Royal
+	void wipeRoyalYieldScore(); //WTP, jburet, Tax Reform
+
+	const int getFullYieldScore(bool fullCalculation);//WTP, jburet, Tax Reform
+	const int getTaxThresold(bool fullCalculation);//WTP, jburet, Tax Reform
+
+	void applyYieldTradedModifier(TradeLocationTypes eLocation, YieldTypes eYield, int iMultiplier);
 
 	bool checkExpireEvent(EventTypes eEvent, const EventTriggeredData& kTriggeredData) const;
 	void expireEvent(EventTypes eEvent, const EventTriggeredData& kTriggeredData, bool bFail);
@@ -1258,6 +1290,14 @@ protected:
 	void testOOSanDoEvent(EventTypes eEvent, bool bSuccess) const;
 	void testOOSanDoGoody(GoodyTypes eGoody, int iUnitID, bool bSuccess) const;
 
+	CvUnit* firstUnitInternal(int* pIterIdx) const;
+	CvUnit* nextUnitInternal(int* pIterIdx) const;
+
+	// Temp unit which is used to generate paths for hypothetical units.
+	// Kept around rather than created each usage to avoid chewing through the ID space.
+	CvUnit* m_pTempUnit;
+
+	// transport feeder - start - Nightinggale
 public:
 	int getIDSecondPlayerFrenchNativeWar() const;//WTP, ray, Colonial Intervention In Native War - START
 	// transport feeder - start - Nightinggale
@@ -1282,15 +1322,7 @@ protected:
 public:
 	int getOppressometerDiscriminationModifier() const
 	{
-		return m_iOppressometerDiscriminationModifier;
-	}
-	int getOppressometerForcedLaborModifier() const
-	{
-		return m_iOppressometerForcedLaborModifier;
-	}
-	long long getPlayerOppressometer() const
-	{
-		return m_lPlayerOppressometer;
+		return (pUnit == m_pTempUnit || pUnit->AI_getBirthmark() == UNIT_BIRTHMARK_TEMP_UNIT);
 	}
 };
 
@@ -1323,4 +1355,10 @@ inline bool CvPlayer::hasContentsYieldEquipmentAmountSecure(ProfessionTypes ePro
 	return eProfession > NO_PROFESSION ? hasContentsYieldEquipmentAmount(eProfession) : false;
 }
 // cache CvPlayer::getYieldEquipmentAmount - end - Nightinggale
+
+inline bool CvPlayer::is(CivCategoryTypes eCivCategory) const
+{
+	return getCivCategoryTypes() == eCivCategory;
+}
+
 #endif
