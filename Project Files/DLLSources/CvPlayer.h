@@ -79,6 +79,7 @@ public:
 	void doLbD();
 	bool LbD_try_become_expert(CvUnit* convUnit, int base, int increase, int pre_rounds, int l_level);
 	bool LbD_try_get_free(CvUnit* convUnit, int base, int increase, int pre_rounds, int mod_crim, int mod_serv, int l_level);
+	//bool LbDNativeDisease(CvUnit* convUnit, int base, int increase, int pre_rounds, int l_level); // Ramstormp, PTSD, Native Disease
 	// TAC - LbD - Ray - END
 	//TAC Native Mercs
 	void checkForNativeMercs();
@@ -448,10 +449,8 @@ public:
 	void setAlive(bool bNewValue);
 
 	// R&R, ray, Bargaining - Start
-	bool isWillingToBargain() const;
-	void setWillingToBargain(bool bNewValue);
-	int getTimeNoTrade() const;
-	void setTimeNoTrade(int bNewValue);
+	bool isWillingToBargain(PlayerTypes eColonialPlayer) const;
+	int getTimeNoTrade(PlayerTypes eColonialPlayer) const;
 	void decreaseTimeNoTrade();
 	// R&R, ray, Bargaining - End
 
@@ -566,7 +565,7 @@ public:
 	bool isSpecialBuildingNotRequired(SpecialBuildingTypes eIndex) const;
 	void changeSpecialBuildingNotRequiredCount(SpecialBuildingTypes eIndex, int iChange);
 	CivicTypes getCivic(CivicOptionTypes eIndex) const;
-	DllExport void setCivic(CivicOptionTypes eIndex, CivicTypes eNewValue);
+	void setCivic(CivicOptionTypes eIndex, CivicTypes eNewValue);
 	int getImprovementYieldChange(ImprovementTypes eIndex1, YieldTypes eIndex2) const;
 	void changeImprovementYieldChange(ImprovementTypes eIndex1, YieldTypes eIndex2, int iChange);
 	int getBuildingYieldChange(BuildingClassTypes eBuildingClass, YieldTypes eYield) const;
@@ -613,7 +612,7 @@ public:
 	DllExport CvUnit* getUnit(int iID) const;
 	CvUnit* addUnit();
 	void addExistingUnit(CvUnit *pUnit);
-	void deleteUnit(int iID);
+	bool deleteUnit(int iID);
 	CvUnit* getAndRemoveUnit(int iId);
 
 	int getNumEuropeUnits() const;
@@ -762,7 +761,7 @@ public:
 	bool canTradeWithEurope() const;
 	void interceptEuropeUnits();
 
-    int AI_getAttitudeValue(PlayerTypes ePlayer); // R&R, Robert Surcouf, No More Variables Hidden game option START
+    int AI_getAttitudeValue(PlayerTypes ePlayer) const; // R&R, Robert Surcouf, No More Variables Hidden game option START
 	void createEnemyPirates(); // R&R, ray, Pirates - START
 	int getSellToEuropeProfit(YieldTypes eYield, int iAmount) const;
 	int getYieldSellPrice(YieldTypes eYield) const;
@@ -801,46 +800,41 @@ public:
 	int getGameYearAvailable(BuildingTypes eBuidling, int iTechAdvantage) const; // Ramstormp, PTSD, Building Year Availability
 	CvUnit* buyEuropeUnit(UnitTypes eUnit, int iPriceModifier);
 	void buyUnitsFromKing();
-	int getYieldTradedTotal(YieldTypes eYield) const;
-	void setYieldTradedTotal(YieldTypes eYield, int iValue);
-	// WTP, ray, Yields Traded Total for Africa and Port Royal - START
-	int getYieldTradedTotalAfrica(YieldTypes eYield) const;
-	void setYieldTradedTotalAfrica(YieldTypes eYield, int iValue);
-	int getYieldTradedTotalPortRoyal(YieldTypes eYield) const;
-	void setYieldTradedTotalPortRoyal(YieldTypes eYield, int iValue);
-	// WTP, ray, Yields Traded Total for Africa and Port Royal - END
+	int getYieldSoldTotal(TradeLocationTypes eLocation, YieldTypes eYield) const;
 	// R&R, vetiarvind, Price dependent tax rate change - Start
-	int CvPlayer::getYieldScoreTotal(YieldTypes eYield) const;
-	void CvPlayer::setYieldScoreTotal(YieldTypes eYield, int iValue);
-	void CvPlayer::changeYieldTradedTotal(YieldTypes eYield, int iChange, int iUnitPrice = -1);
-	void CvPlayer::changeYieldTradedTotalAfrica(YieldTypes eYield, int iChange, int iUnitPrice = -1); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
-	void CvPlayer::changeYieldTradedTotalPortRoyal(YieldTypes eYield, int iChange, int iUnitPrice = -1); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
-	//void changeYieldTradedTotal(YieldTypes eYield, int iChange);
+	int getYieldScoreTotal(YieldTypes eYield) const;
+	void setYieldScoreTotal(YieldTypes eYield, int iValue);
+	void changeYieldCountScoreTotal(YieldTypes eYield, int iChange);
+	const int getFullYieldScore();
+	const int getTaxRaiseChance();
+	const int getTaxThresold();
+
+	// setting iAmountSold to something negative means something was bought
+	void changeYieldTradedCounters(TradeLocationTypes eScreen, YieldTypes eYield, int iAmountSold, int iUnitPrice = MIN_INT);
 	// R&R, vetiarvind, Price dependent tax rate change - End
 
-	int getYieldBoughtTotal(YieldTypes eYield) const;
-	void setYieldBoughtTotal(YieldTypes eYield, int iValue);
-	void changeYieldBoughtTotal(YieldTypes eYield, int iChange);
+	int getYieldBoughtTotal(TradeLocationTypes eLocation, YieldTypes eYield) const;
+	void changeYieldTradedTaxCounter(TradeLocationTypes eLocation, YieldTypes eYield, int iAmountSold);
 
 	// WTP, ray, Yields Traded Total for Africa and Port Royal - START
-	int getYieldBoughtTotalAfrica(YieldTypes eYield) const;
-	void setYieldBoughtTotalAfrica(YieldTypes eYield, int iValue);
-	void changeYieldBoughtTotalAfrica(YieldTypes eYield, int iChange);
-	int getYieldBoughtTotalPortRoyal(YieldTypes eYield) const;
-	void setYieldBoughtTotalPortRoyal(YieldTypes eYield, int iValue);
-	void changeYieldBoughtTotalPortRoyal(YieldTypes eYield, int iChange);
+	//int getYieldBoughtTotalAfrica(YieldTypes eYield) const;
+	//void setYieldBoughtTotalAfrica(YieldTypes eYield, int iValue);
+	//void changeYieldBoughtTotalAfrica(YieldTypes eYield, int iChange);
+	//int getYieldBoughtTotalPortRoyal(YieldTypes eYield) const;
+	//void setYieldBoughtTotalPortRoyal(YieldTypes eYield, int iValue);
+	//void changeYieldBoughtTotalPortRoyal(YieldTypes eYield, int iChange);
 	// WTP, ray, Yields Traded Total for Africa and Port Royal - END
 
-	YieldTypes getHighestTradedYield() const;
+	bool hasHighestTradedYield() const;
+	YieldTypes getHighestTradedYield(bool bCalledFrom_hasHighestTradedYield = false) const;
 	int getHighestStoredYieldCityId(YieldTypes eYield) const;
 
-	DllExport void doAction(PlayerActionTypes eAction, int iData1, int iData2, int iData3);
+	void doAction(PlayerActionTypes eAction, int iData1, int iData2, int iData3);
 	// Ramstormp, PTSD, Trade in Chunks - start
 	void setMaxYieldTradeAmount(int iAmount);
 	int getMaxYieldTradeAmount() const;
 	// Ramstormp - end
 	int getTradeYieldAmount(YieldTypes eYield, CvUnit* pTransport) const;
-
 	void setCityBillboardDirty(bool bNewValue);
 	bool isEurope() const;
 	bool isInRevolution() const;
@@ -1089,8 +1083,8 @@ protected:
 	bool m_bStrike;
 	bool m_bHuman;
 	// R&R, ray, Bargaining - START
-	bool m_bWillingToBargain;
-	int m_iTimeNoTrade;
+	EnumMap<PlayerTypes, bool> m_em_bWillingToBargain;
+	EnumMap<PlayerTypes, char>  m_em_iTimeNoTrade;
 	// R&R, ray, Bargaining - END
 
 	// R&R, ray, Timers Diplo Events - START
@@ -1120,12 +1114,8 @@ protected:
 	int m_iDSecondPlayerFrenchNativeWar; //WTP, ray, Colonial Intervention In Native War - START
 
 	//WTP, ray Kings Used Ship - START
-	int m_iTimerUsedShips;
+	EnumMap<PlayerTypes, char> m_em_TimerUsedShipsAndImmigrants;
 	//WTP, ray Kings Used Ship - END
-
-	// WTP, ray, Foreign Kings, buy Immigrants - START
-	int m_iTimerForeignImmigrants;
-	// WTP, ray, Foreign Kings, buy Immigrants - END
 
 	int m_iChurchFavoursReceived; // R&R, ray, Church Favours
 
@@ -1154,12 +1144,8 @@ protected:
 	EnumMap<YieldTypes, int> m_em_iYieldBuyPrice;
 	EnumMap<YieldTypes, int> m_em_iYieldAfricaBuyPrice; // R&R, ray, Africa
 	EnumMap<YieldTypes, int> m_em_iYieldPortRoyalBuyPrice; // R&R, ray, Port Royal
-	EnumMap<YieldTypes, int> m_em_iYieldTradedTotal;
-	EnumMap<YieldTypes, int> m_em_iYieldTradedTotalAfrica; // WTP, ray, Yields Traded Total for Africa and Port Royal - START
-	EnumMap<YieldTypes, int> m_em_iYieldTradedTotalPortRoyal; // WTP, ray, Yields Traded Total for Africa and Port Royal - START
-	EnumMap<YieldTypes, int> m_em_iYieldBoughtTotal;
-	EnumMap<YieldTypes, int> m_em_iYieldBoughtTotalAfrica; // WTP, ray, Yields Traded Total for Africa and Port Royal - START
-	EnumMap<YieldTypes, int> m_em_iYieldBoughtTotalPortRoyal; // WTP, ray, Yields Traded Total for Africa and Port Royal - START
+	EnumMap<YieldTypes, int> m_em_iYieldSoldTotal[NUM_TRADELOCATION_TYPES];
+	EnumMap<YieldTypes, int> m_em_iYieldBoughtTotal[NUM_TRADELOCATION_TYPES];
 	EnumMap<YieldTypes, int> m_em_iTaxYieldModifierCount;
 	// Ramstormp, PTSD, Europe Stock - START
 	EnumMap<YieldTypes, int> m_em_iEuropeWarehouseStock;
@@ -1283,7 +1269,6 @@ protected:
 	void kill();
 
 	// WTP, jooe, functionalise the buy Unit logic. Return value is the city where the units will appear (or NULL)
-	CvCity* buyUnitFromParentPlayer(PlayerTypes eSellingPlayer, const char *szUnitClass, int iNumUnits, CvWString szIDTag = CvWString(), int iPriceToPay = 0, LocationFlags eLocationFlags = LocationFlags::LocationFlagNone, bool bReceivePrice = true, bool bMessageMentionLocation = true);
 	CvCity* buyUnitFromPlayer(PlayerTypes eSellingPlayer, UnitClassTypes eUnitClass, int iNumUnits, CvWString szIDTag = CvWString(), int iPriceToPay = 0, LocationFlags eLocationFlags = LocationFlags::LocationFlagNone, bool bReceivePrice = true, bool bMessageMentionLocation = true);
 	CvCity* buyUnitFromPlayer(PlayerTypes eSellingPlayer, UnitTypes eUnitType, int iNumUnits, CvWString szIDTag = CvWString(), int iPriceToPay = 0, LocationFlags eLocationFlags = LocationFlags::LocationFlagNone, bool bReceivePrice = true, bool bMessageMentionLocation = true);
 
@@ -1308,19 +1293,12 @@ public:
 	void postLoadFixes();
 
 	// Clean this up
-	std::vector<ProfessionTypes> m_validCityJobProfessions;
+	std::vector<std::vector<ProfessionTypes> > m_professionGroups;
 
-protected:
-	int m_iOppressometerDiscriminationModifier;
-	int m_iOppressometerForcedLaborModifier;
-	long long m_lPlayerOppressometer;
+	CvUnit* getOrCreateTempUnit(UnitTypes eUnit, int iX, int iY);
+	void releaseTempUnit();
 
-	void changeOppressometerDiscriminationModifier(int iChange);
-	void changeOppressometerForcedLaborModifier(int iChange);
-	void recalculatePlayerOppressometer();
-
-public:
-	int getOppressometerDiscriminationModifier() const
+	inline bool isTempUnit(const CvUnit* pUnit) const
 	{
 		return (pUnit == m_pTempUnit || pUnit->AI_getBirthmark() == UNIT_BIRTHMARK_TEMP_UNIT);
 	}

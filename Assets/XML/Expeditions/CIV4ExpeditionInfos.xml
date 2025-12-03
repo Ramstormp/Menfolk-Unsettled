@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Alex Mantzaris (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Expedition Costs -->
+<Civ4ExpeditionInfos xmlns="x-schema:CIV4ExpeditionInfoSchema.xml">
+	<ExpeditionInfo>
+		<Type>EXPEDITION_COASTAL</Type>
+		<Description>TXT_KEY_EXPEDITION_COASTAL</Description>
+		<TerrainCostModifiers>
+			<TerrainCostModifier>
+				<TerrainType>TERRAIN_COAST</TerrainType>
+				<iModifier>50</iModifier>
+			</TerrainCostModifier>
+			<TerrainCostModifier>
+				<TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
+				<iModifier>25</iModifier>
+			</TerrainCostModifier>
+		</TerrainCostModifiers>
+	</ExpeditionInfo>
+	<ExpeditionInfo>
+		<Type>EXPEDITION_MOUNTAIN</Type>
+		<Description>TXT_KEY_EXPEDITION_MOUNTAIN</Description>
+		<TerrainCostModifiers>
+			<TerrainCostModifier>
+				<TerrainType>TERRAIN_PEAK</TerrainType>
+				<iModifier>50</iModifier>
+			</TerrainCostModifier>
+		</TerrainCostModifiers>
+	</ExpeditionInfo>
+</Civ4ExpeditionInfos>

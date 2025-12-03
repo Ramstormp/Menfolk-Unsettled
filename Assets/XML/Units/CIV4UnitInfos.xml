@@ -1094,7 +1094,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -1790,7 +1790,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -2370,7 +2370,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -3132,7 +3132,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -3892,7 +3892,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -5940,7 +5940,7 @@
                     <iRangedWaveSize>0</iRangedWaveSize>
                     <UnitMeshGroup>
                         <iRequired>1</iRequired>
-                        <ArtDefineTag>ART_DEF_UNIT_CONVERT_SCOUT</ArtDefineTag>
+                        <ArtDefineTag>ART_DEF_UNIT_SCOUT_BRAVE</ArtDefineTag>
                     </UnitMeshGroup>
                 </UnitMeshGroups>
                 <UnitMeshGroups>
@@ -6343,7 +6343,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -6961,7 +6961,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -7781,7 +7781,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -8387,7 +8387,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -8977,7 +8977,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -10190,7 +10190,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -11371,7 +11371,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -11961,7 +11961,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -12537,7 +12537,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -13121,7 +13121,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -13703,7 +13703,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -14285,7 +14285,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -14869,7 +14869,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -15453,7 +15453,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -16037,7 +16037,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -16629,7 +16629,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -17213,7 +17213,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -17797,7 +17797,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -18381,7 +18381,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -18965,7 +18965,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -19549,7 +19549,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -20133,7 +20133,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -20717,7 +20717,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -21301,7 +21301,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -21885,7 +21885,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -22467,7 +22467,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -23067,7 +23067,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -23651,7 +23651,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -24233,7 +24233,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -24815,7 +24815,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -25397,7 +25397,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -25979,7 +25979,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -26561,7 +26561,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -27143,7 +27143,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -27725,7 +27725,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -28307,7 +28307,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -29440,7 +29440,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -30001,7 +30001,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -31222,7 +31222,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -31832,7 +31832,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -32442,7 +32442,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -33056,7 +33056,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -34277,7 +34277,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -34887,7 +34887,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -35497,7 +35497,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -36107,7 +36107,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -38554,7 +38554,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -39160,7 +39160,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -40381,7 +40381,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -40987,7 +40987,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -41597,7 +41597,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -42207,7 +42207,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -42817,7 +42817,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -43422,7 +43422,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -43988,7 +43988,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -44585,7 +44585,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -45187,7 +45187,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -45792,7 +45792,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -46402,7 +46402,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -47012,7 +47012,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -47622,7 +47622,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -48224,7 +48224,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -48826,7 +48826,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -49428,7 +49428,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -50030,7 +50030,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -50648,7 +50648,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -51282,7 +51282,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -51856,7 +51856,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -52438,7 +52438,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -53052,7 +53052,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -53669,7 +53669,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -54050,7 +54050,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -54452,7 +54452,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>3</iCombat>
@@ -54831,7 +54831,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>3</iCombat>
@@ -55023,7 +55023,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>3</iCombat>
@@ -55211,7 +55211,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>3</iCombat>
@@ -55403,7 +55403,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>12</iCombat>
@@ -55625,7 +55625,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>5</iCombat>
@@ -55817,7 +55817,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>12</iCombat>
@@ -56749,7 +56749,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -57048,7 +57048,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                 <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                 <bTerrainImpassable>1</bTerrainImpassable>
@@ -57253,7 +57253,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                 <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                 <bTerrainImpassable>1</bTerrainImpassable>
@@ -57556,7 +57556,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                 <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                 <bTerrainImpassable>1</bTerrainImpassable>
@@ -58911,7 +58911,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -59440,7 +59440,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -60005,7 +60005,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -60516,7 +60516,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -61045,7 +61045,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -61574,7 +61574,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -62107,7 +62107,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -62462,7 +62462,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>9</iCombat>
@@ -62667,7 +62667,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -63030,7 +63030,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -63397,7 +63397,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -63764,7 +63764,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -65904,7 +65904,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -66491,7 +66491,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -67067,7 +67067,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -67643,7 +67643,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -68219,7 +68219,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -68592,7 +68592,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -69121,7 +69121,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -69930,7 +69930,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -70523,7 +70523,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -71103,7 +71103,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -71679,7 +71679,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -72259,7 +72259,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -72783,7 +72783,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -73307,7 +73307,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -73650,7 +73650,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -74506,7 +74506,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -76092,7 +76092,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -76561,7 +76561,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>1</iCombat>
@@ -80909,7 +80909,7 @@
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
                 </TerrainImpassable>
-            </TerrainImpassables>            
+            </TerrainImpassables>
             <FeatureImpassables/>
             <EvasionBuildings/>
             <iCombat>30</iCombat>
@@ -83524,7 +83524,7 @@
             <iWorkRateModifier>100</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -83703,7 +83703,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -83841,7 +83841,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -83979,7 +83979,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -84117,7 +84117,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -84255,7 +84255,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -84393,7 +84393,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -84531,7 +84531,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -84669,7 +84669,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -84807,7 +84807,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -84945,7 +84945,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -85083,7 +85083,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -85221,7 +85221,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -85359,7 +85359,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -85497,7 +85497,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -85635,7 +85635,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>
@@ -85773,7 +85773,7 @@
             <iWorkRateModifier>0</iWorkRateModifier>
             <iMissionaryRateModifier>0</iMissionaryRateModifier>
             <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
-            <TerrainImpassables>              
+            <TerrainImpassables>
                 <TerrainImpassable>
                     <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
                     <bTerrainImpassable>1</bTerrainImpassable>

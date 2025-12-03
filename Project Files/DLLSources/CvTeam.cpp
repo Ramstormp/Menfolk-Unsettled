@@ -1896,7 +1896,7 @@ void CvTeam::convinceFather(FatherTypes eFather, bool bAccept)
 		// Ramstormp, PTSD, Everyone can have every dad - start
 		if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_FATHER_RACE))
 		{
-			GC.getGameINLINE().setFatherTeam(eFather, getID());
+			GC.getGameINLINE().setFatherTeam(CREATE_ASSERT_DATA, eFather, getID());
 		}
 		else
 		{

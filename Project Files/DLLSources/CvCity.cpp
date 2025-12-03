@@ -2764,7 +2764,7 @@ void CvCity::hurry(HurryTypes eHurry)
 
 void CvCity::processBuilding(BuildingTypes eBuilding, int iChange)
 {
-	FAssertMsg(iChange == 1 || iChange == -1, "The value of iChange has to be either 1 or -1.")
+	FAssertMsg(iChange == 1 || iChange == -1, "The value of iChange has to be either 1 or -1.");
 
 	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
 
@@ -4717,7 +4717,7 @@ int CvCity::getPotentialProductionOutput(ProfessionTypes eProfession) const
 
 bool CvCity::hasOtherProductionBuilding(BuildingTypes eBuilding, int iMax) const
 {
-	FAssert(eBuilding != NO_BUILDING)
+	FAssert(eBuilding != NO_BUILDING);
 
 	CvBuildingInfo& kBuildingInfo = GC.getBuildingInfo(eBuilding);
 	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
@@ -5960,7 +5960,6 @@ void CvCity::setUnitWorkingPlot(int iPlotIndex, int iUnitId)
 					// pick the profession with the highest total
 					if (iLoopYieldAmount > iBestYieldAmount)
 					{
-							{
 						eBestProfession = eLoopProfession;
 						iBestYieldAmount = iLoopYieldAmount;
 					}
@@ -7278,7 +7277,7 @@ const std::vector< std::pair<float, float> >& CvCity::getWallOverridePoints() co
 void CvCity::doGrowth()
 {
 	OOS_LOG("CvCity::doGrowth start", getID());
-	int iDiff;
+//	int iDiff;
 
 	if (GC.getUSE_DO_GROWTH_CALLBACK()) // K-Mod. block unused python callbacks
 	{
@@ -7361,7 +7360,7 @@ void CvCity::doGrowth()
 	else if (isNative() && getFood() >= growthThreshold())
 	{
 		UnitTypes eUnit = NO_UNIT;
-		eUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(GC.getDefineINT("DEFAULT_POPULATION_UNIT"));
+		eUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(GLOBAL_DEFINE_DEFAULT_POPULATION_UNIT);
 		if (NO_UNIT != eUnit)
 		{
 			OOS_LOG_3("City growth unit", CvString(getName()).c_str(), getTypeStr(eUnit));
@@ -7398,7 +7397,7 @@ void CvCity::doGrowth()
 		//		{
 		uint iDyingLot = 0;
 		CvUnit* pTargetUnit = NULL;
-		if (isHuman())
+		if (!isNative())
 		{
 			iDyingLot = GC.getGameINLINE().getSorenRandNum((aPopulationUnits.size() + 2), "Choose starving soul");
 			pTargetUnit = aPopulationUnits[iDyingLot];
@@ -7410,7 +7409,7 @@ void CvCity::doGrowth()
 
 				//GET_TEAM(getTeam()).AI_changeDamages(getTeam(), -pTargetUnit->getAsset()); //Ramstormp, do I need it?
 
-				removePopulationUnit(pTargetUnit, false, NO_PROFESSION);
+				removePopulationUnit(CREATE_ASSERT_DATA, pTargetUnit, false, NO_PROFESSION);
 				pTargetUnit->kill(false);
 			}
 		}
@@ -8219,8 +8218,8 @@ void CvCity::doNativeTradePost()
 			setNativeTradePostGold(0);
 
 			// we send a message now
-			CvWString szBuffer = gDLL->getText("TXT_KEY_TRADE_POST_CREATED_TREASURE", getNameKey());
-			gDLL->UI().addPlayerMessage(ePlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, coord(), "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_MINOR_EVENT, pTreasure->getButton(), COLOR_WHITE, true, true);
+		//	CvWString szBuffer = gDLL->getText("TXT_KEY_TRADE_POST_CREATED_TREASURE", getNameKey());
+		//	gDLL->UI().addPlayerMessage(ePlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, coord(), "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_MINOR_EVENT, pTreasure->getButton(), COLOR_WHITE, true, true);
 		}
 	}
 	return;
@@ -9669,9 +9668,9 @@ int CvCity::getMaxFoodCapacityUncached() const
 {
 	int iCapacity = GC.getGameINLINE().getCargoYieldCapacity() / 2; // Ramstormp, PTSD, added '/ 2'
 
-	for (int iBuildingClass = 0; iBuildingClass < GC.getNumBuildingClassInfos(); ++iBuildingClass)
+	for (BuildingClassTypes eBuildingClass = FIRST_BUILDINGCLASS; eBuildingClass < NUM_BUILDINGCLASS_TYPES; ++eBuildingClass)
 	{
-		BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iBuildingClass);
+		BuildingTypes eBuilding = GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eBuildingClass);
 		if (eBuilding != NO_BUILDING)
 		{
 			if (isHasBuilding(eBuilding))
@@ -13903,14 +13902,14 @@ int CvCity::getYieldBuyPrice(YieldTypes eYield) const
 	// WTP, ray Domestic Market Events - START
 	// we modify the price in case there is a Market Event going on
 	int iDomesticMarketEventModifier = getDomesticDemandEventPriceModifier();
-	int iModifiedPrice = ((m_em_iYieldBuyPrice.get(eYield)*2/3) - (1 / 3 * getRawYieldProduced(eYield))) * (100 + iDomesticMarketEventModifier) /  100; // Ramstormp, PTSD, Supply & Demand Based Domestic Prices
+	int iModifiedPrice = (getYieldBuyPriceUnmodified(eYield)) - (1 / 3 * getRawYieldProduced(eYield)) * (100 + iDomesticMarketEventModifier) /  100; // Ramstormp, PTSD, Supply & Demand Based Domestic Prices
 	return iModifiedPrice;
 
 }
 
 // R&R, ray, adjustment Domestic Markets
 // No messages, because too many messages get annoying
-void CvCity::setYieldBuyPrice(YieldTypes eYield, int iPrice)
+/*void CvCity::setYieldBuyPrice(YieldTypes eYield, int iPrice)
 {
 	FAssert(validEnumRange(eYield));
 
@@ -13919,7 +13918,7 @@ void CvCity::setYieldBuyPrice(YieldTypes eYield, int iPrice)
 	{
 		m_em_iYieldBuyPrice.set(eYield, iPrice);
 	}
-}
+}*/
 
 // R&R, ray, adjustment Domestic Markets
 void CvCity::getYieldDemands(YieldCargoArray<int> &aYields) const
@@ -14538,3 +14537,4 @@ int CvCity::getExportAvailable(YieldTypes eYield) const
 	return std::max(0, getYieldStored(eYield)
 		- getAutoMaintainThreshold(eYield));
 }
+

@@ -368,6 +368,7 @@
 		<Spanish>La partida no avanzará hasta que el jugador especifique que el turno debe finalizar.</Spanish>
 		<Russian>Ход игрока не будет завершен до тех пор, пока не будет нажата кнопка "Конец хода"</Russian>
 	</TEXT>
+	<TEXT>
 		 <Tag>TXT_KEY_PLAYEROPTION_MOVEMENT_NEVER_MEANS_WAR</Tag>
         <English>No Sneak Attack Inquiry</English>
         <French>No Sneak Attack</French>
@@ -383,5 +384,6 @@
         <German>Unit movement will not spark a war decision</German>
         <Italian>Unit movement will not spark a war decision</Italian>
         <Spanish>Unit movement will not spark a war decision</Spanish>
-        <Russian>
+        <Russian>Unit movement will not spark a war decision</Russian>
+	</TEXT>
 </Civ4GameText>

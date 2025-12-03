@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Game Text - New -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_AUTO_DRAFT</Tag>
+		<English>%s1 has been drafted in %s2!</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PENALTY</Tag>
+		<English>Penalty</English>
+	</TEXT>
+</Civ4GameText>

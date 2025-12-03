@@ -1,0 +1,23 @@
+<!-- Sid Meier's Civilization 4 -->
+<!-- CivEffect Infos Schema -->
+<Schema xmlns="urn:schemas-microsoft-com:xml-data" xmlns:dt="urn:schemas-microsoft-com:datatypes">
+	<ElementType name="TerrainType" content="textOnly"/>
+	<ElementType name="iModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="Type" content="textOnly"/>
+	<ElementType name="Description" content="textOnly"/>
+	<ElementType name="TerrainCostModifier" content="eltOnly">
+		<element type="TerrainType"/>
+		<element type="iModifier"/>
+	</ElementType>
+	<ElementType name="TerrainCostModifiers" content="eltOnly">
+		<element type="TerrainCostModifier"/>
+	</ElementType>
+	<ElementType name="ExpeditionInfo" content="eltOnly">
+		<element type="Type"/>
+		<element type="Description"/>
+		<element type="TerrainCostModifiers"/>
+	</ElementType>
+	<ElementType name="Civ4ExpeditionInfos" content="eltOnly">
+		<element type="ExpeditionInfo"/>
+	</ElementType>
+</Schema>

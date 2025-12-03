@@ -10027,6 +10027,20 @@ int CvYieldInfo::getDomesticPriceBonus() const
 {
 	return m_iDomesticPriceBonus;
 }
+// Ramstormp, Europe Stock - START
+int CvYieldInfo::getEuropeStock() const
+{
+	return m_iEuropeStock * (GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()) / 100;
+}
+int CvYieldInfo::getAfricaStock() const
+{
+	return m_iAfricaStock * (GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()) / 100;
+}
+int CvYieldInfo::getPortRoyalStock() const
+{
+	return m_iPortRoyalStock * (GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()) / 100;
+}
+// Ramstormp END
 int CvYieldInfo::getNativeBuyPrice() const
 {
 	return m_iNativeBuyPrice;
@@ -10138,11 +10152,6 @@ bool CvYieldInfo::read(CvXMLLoadUtility* pXML)
 
 		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "NativePrice"))
 		{
-	// Ramstormp, PTSD, Europe Stock - START
-	pXML->GetChildXmlValByName(&m_iEuropeStock, "iEuropeStock");
-	pXML->GetChildXmlValByName(&m_iAfricaStock, "iAfricaStock");
-	pXML->GetChildXmlValByName(&m_iPortRoyalStock, "iPortRoyalStock");
-	// Ramstormp - END
 			pXML->GetChildXmlValByName(&m_iNativeBuyPrice, "iNativeBuyPrice");
 			pXML->GetChildXmlValByName(&m_iNativeSellPrice, "iNativeSellPrice");
 			pXML->GetChildXmlValByName(&m_iNativeConsumptionPercent, "iNativeConsumptionPercent");
@@ -10202,7 +10211,11 @@ bool CvYieldInfo::read(CvXMLLoadUtility* pXML)
 		}
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-	
+	// Ramstormp, PTSD, Europe Stock - START
+	pXML->GetChildXmlValByName(&m_iEuropeStock, "iEuropeStock");
+	pXML->GetChildXmlValByName(&m_iAfricaStock, "iAfricaStock");
+	pXML->GetChildXmlValByName(&m_iPortRoyalStock, "iPortRoyalStock");
+	// Ramstormp - END
 	pXML->GetChildXmlValByName(&m_iHillsChange, "iHillsChange");
 	pXML->GetChildXmlValByName(&m_iPeakChange, "iPeakChange");
 	pXML->GetChildXmlValByName(&m_iLakeChange, "iLakeChange");

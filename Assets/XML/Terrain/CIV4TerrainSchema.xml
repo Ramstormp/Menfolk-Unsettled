@@ -76,13 +76,13 @@
 	<ElementType name="bLivestock" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iPriceChangeThreshold" content="textOnly" dt:type="int"/>
 	<ElementType name="iPriceCorrectionPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="iEuropeStock" content="textOnly" dt:type="int"/>
-	<ElementType name="iAfricaStock" content="textOnly" dt:type="int"/>
-	<ElementType name="iPortRoyalStock" content="textOnly" dt:type="int"/>
 	<ElementType name="iNativeBuyPrice" content="textOnly" dt:type="int"/>
 	<ElementType name="iNativeSellPrice" content="textOnly" dt:type="int"/>
 	<ElementType name="iNativeConsumptionPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iNativeHappy" content="textOnly" dt:type="int"/>
+	<ElementType name="iEuropeStock" content="textOnly" dt:type="int"/>
+	<ElementType name="iAfricaStock" content="textOnly" dt:type="int"/>
+	<ElementType name="iPortRoyalStock" content="textOnly" dt:type="int"/>
 	<ElementType name="iHillsChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iPeakChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iLakeChange" content="textOnly" dt:type="int"/>
@@ -145,10 +145,10 @@
 		<element type="bIgnoredForStorageCapacity" minOccurs="0"/>
 		<element type="bIsExportYield" minOccurs="0"/>
 		<element type="bLivestock" minOccurs="0"/>
+		<element type="Prices"/>
 		<element type="iEuropeStock"/>
    		<element type="iAfricaStock"/>
     	<element type="iPortRoyalStock"/>
-		<element type="Prices"/>
 		<element type="iHillsChange"/>
 		<element type="iPeakChange"/>
 		<element type="iLakeChange"/>

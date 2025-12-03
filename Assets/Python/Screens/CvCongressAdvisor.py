@@ -56,7 +56,7 @@ class CvCongressAdvisor:
 		screen.showWindowBackground(False)
 
 		TitleText = localText.getText("TXT_KEY_CONGRESS_ADVISOR_TITLE", ()).upper()
-		TitleText = localText.changeTextColor(TitleText, gc.getInfoTypeForString("COLOR_FONT_CREAM"))
+		TitleText = localText.changeTextColor(TitleText, ColorTypes.COLOR_FONT_CREAM)
 
 		screen.setLabel( "Title", "Background", u"<font=4b>" + TitleText + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.XResolution / 2, 4, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		screen.setText( "CongressScreenExit", "Background", u"<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, self.XResolution - 30, self.YResolution - 35, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
@@ -86,8 +86,7 @@ class CvCongressAdvisor:
 
 		self.MyFathers = []
 		self.MySortedFathers = []
-		activeTeam = gc.getGame().getActiveTeam()
-
+		
 		for iFather in range(gc.getNumFatherInfos()):
 			Father = gc.getFatherInfo(iFather)
 			if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_FATHER_RACE):
@@ -96,6 +95,7 @@ class CvCongressAdvisor:
 			else:
 				if (gc.getGame().getFatherTeam(iFather) == self.team.getID()):
 						self.MyFathers.append(iFather)
+
 
 		FatherCountText = localText.getText("TXT_KEY_MEMBERS", (CyGameTextMgr().getInterfaceTimeStr(gc.getGame().getActivePlayer()), len(self.MyFathers)))
 		FatherCountText = localText.changeTextColor(FatherCountText, ColorTypes.COLOR_FONT_GOLD)
@@ -175,5 +175,4 @@ class CvCongressAdvisor:
 		#	self.drawContents()
 
 		return 0
-	
 	

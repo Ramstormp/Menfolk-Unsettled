@@ -1,4 +1,4 @@
-﻿// buttonPopup.cpp
+// buttonPopup.cpp
 
 #include "CvGameCoreDLL.h"
 #include "CvDLLButtonPopup.h"
@@ -2943,7 +2943,8 @@ bool CvDLLButtonPopup::launchPurchaseEuropeUnitPopup(CvPopup* pPopup, CvPopupInf
 		if (NO_UNIT != eUnit)
 		{
 			int iCost = kPlayer.getEuropeUnitBuyPrice(eUnit);
-			if (iCost >= 0)
+			if (iCost >= 0 && kPlayer.getGameYearAvailable(eUnit, GC.getGame().getTeamRank(kPlayer.getTeam())) <= GC.getGame().getGameTurnYear()) //Ramstormp, PTSD, Game Year Availability
+
 			{
 				CvWString szText = gDLL->getText("TXT_KEY_EUROPE_UNIT_BUY_PRICE", GC.getUnitInfo(eUnit).getTextKeyWide(), iCost);
 				gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szText, kPlayer.getUnitButton(eUnit), eUnit, WIDGET_PEDIA_JUMP_TO_UNIT, eUnit, 1);

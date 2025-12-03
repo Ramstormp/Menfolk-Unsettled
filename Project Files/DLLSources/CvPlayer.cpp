@@ -988,7 +988,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 			{
 				if (pOldCity->cultureDistance(iDX, iDY) <= iRange)
 				{
-					pLoopPlot = plotXY(pOldCity->getX_INLINE(),pOldCity-> getY_INLINE(), iDX, iDY);
+					pLoopPlot = plotXY(pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), iDX, iDY);
 
 					if (pLoopPlot != NULL)
 					{
@@ -1074,7 +1074,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyOldCity));	// pass in plot class
 
 		// Erik: Cannot be blocked since its only implemented in python
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "doCityCaptureGold", argsList.makeFunctionArgs(),&lCaptureGold);
+		gDLL->getPythonIFace()->callFunction(PYGameModule, "doCityCaptureGold", argsList.makeFunctionArgs(), &lCaptureGold);
 		delete pyOldCity;	// python fxn must not hold on to this pointer
 
 		iCaptureGold = (int)lCaptureGold;
@@ -1135,12 +1135,12 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 	int aiYieldsStored[NUM_YIELD_TYPES];
 	for (iI = 0; iI < NUM_YIELD_TYPES; ++iI)
 	{
-		aiYieldsStored[iI] = pOldCity->getYieldStored((YieldTypes) iI);
+		aiYieldsStored[iI] = pOldCity->getYieldStored((YieldTypes)iI);
 	}
 
 
 	//capture all population units
-	std::vector<CvUnit *> aOldPopulationUnits;
+	std::vector<CvUnit*> aOldPopulationUnits;
 	for (int i = 0; i < iPopulation; ++i)
 	{
 		CvUnit* const pUnit = pOldCity->getPopulationUnitByIndex(0);
@@ -1154,31 +1154,18 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 	bRecapture = ((eHighestCulturePlayer != NO_PLAYER) ? (GET_PLAYER(eHighestCulturePlayer).getTeam() == getTeam()) : false);
 
 	pOldCity->kill();
-	// Ramstormp, PTSD, Expert Third Herd Thinner - start
+
 	//acquire old population units
 	std::vector<CvUnit*> aNewPopulationUnits;
-	for(uint i=0;i<aOldPopulationUnits.size();i++)
+	for (uint i = 0;i < aOldPopulationUnits.size();i++)
 	{
 		CvUnit* pOldUnit = aOldPopulationUnits[i];
-
-		if (eNewUnitType != NO_UNIT && i%3 == 0)
+		const UnitTypes eNewUnitType = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(pOldUnit->getUnitClassType());
+		if (eNewUnitType != NO_UNIT)
 		{
-			CvUnit* pNewUnit = initUnit(eNewUnitType, NO_PROFESSION, pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), pOldUnit->AI_getUnitAIType());
+			// Ensure that the citizens acquired use the default colonist AI (otherwise they risk getting assigned an inappropriate AI type)
+			CvUnit* const pNewUnit = initUnit(eNewUnitType, NO_PROFESSION, pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), UNITAI_COLONIST);
 			pNewUnit->convert(pOldUnit, true); //kills old unit
-			aNewPopulationUnits.push_back(pNewUnit);
-		}
-		else if(eNewUnitType != NO_UNIT && (pOldUnit->getUnitInfo().LbD_canBecomeExpert() || pOldUnit->getUnitInfo().LbD_canGetFree()) && i % 3 == 1)
-		{
-			pNewUnit->convert(pOldUnit, true); //kills old unit
-			aNewPopulationUnits.push_back(pNewUnit);
-
-		}
-		else if (eClearedUnitType != NO_UNIT && !(pOldUnit->getUnitInfo().LbD_canBecomeExpert() || pOldUnit->getUnitInfo().LbD_canGetFree()) && i % 3 == 1)
-		{
-			CvUnit* pNewUnit = initUnit(eClearedUnitType, NO_PROFESSION, pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), NO_UNITAI);
-			//pNewUnit->convert(pOldUnit, true); //kills old unit
-			pOldUnit->updateOwnerCache(-1);
-			SAFE_DELETE(pOldUnit);
 			aNewPopulationUnits.push_back(pNewUnit);
 		}
 		else
@@ -1187,7 +1174,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 			SAFE_DELETE(pOldUnit);
 		}
 	}
-	// Ramstormp - end
+
 	if (bTrade)
 	{
 		for (iDX = -1; iDX <= 1; iDX++)
@@ -1259,7 +1246,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 
 	for (iI = 0; iI < NUM_YIELD_TYPES; ++iI)
 	{
-		pNewCity->setYieldStored((YieldTypes) iI, aiYieldsStored[iI]);
+		pNewCity->setYieldStored((YieldTypes)iI, aiYieldsStored[iI]);
 	}
 
 	for (std::vector<BuildingYieldChange>::iterator it = aBuildingYieldChange.begin(); it != aBuildingYieldChange.end(); ++it)
@@ -1287,7 +1274,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 			{
 				iGameOptionModiferForCitySize = (iGameOptionModiferForCitySize * GC.getDefineINT("PERCENT_MODIFIER_GAMEOPTION_UNREST_TURNS_DEPEND_ON_CITY_SIZE")) / 100;
 			}
-			pNewCity->changeOccupationTimer(((GC.getDefineINT("BASE_OCCUPATION_TURNS") + ((pNewCity->getPopulation() * GC.getDefineINT("OCCUPATION_TURNS_POPULATION_PERCENT")* iGameOptionModiferForCitySize / 100) / 100)) * (100 - iTeamCulturePercent)) / 100);
+			pNewCity->changeOccupationTimer(((GC.getDefineINT("BASE_OCCUPATION_TURNS") + ((pNewCity->getPopulation() * GC.getDefineINT("OCCUPATION_TURNS_POPULATION_PERCENT") * iGameOptionModiferForCitySize / 100) / 100)) * (100 - iTeamCulturePercent)) / 100);
 			// WTP, ray, Game Option Unrest Duration depends stronger on City size - END
 		}
 
@@ -1315,10 +1302,10 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 		{
 			for (int i = 0; i < GC.getNumFatherPointInfos(); ++i)
 			{
-				FatherPointTypes ePointType = (FatherPointTypes) i;
-				int gameSpeedMod =  GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent();
+				FatherPointTypes ePointType = (FatherPointTypes)i;
+				int gameSpeedMod = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent();
 
-				changeFatherPoints(ePointType, GC.getFatherPointInfo(ePointType).getConquerCityPoints()*gameSpeedMod/100);
+				changeFatherPoints(ePointType, GC.getFatherPointInfo(ePointType).getConquerCityPoints() * gameSpeedMod / 100);
 			}
 		}
 	}
@@ -1329,7 +1316,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 		CyArgsList argsList;
 		argsList.add(getID());	// Player ID
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
-		long lResult=0;
+		long lResult = 0;
 		gDLL->getPythonIFace()->callFunction(PYGameModule, "canRazeCity", argsList.makeFunctionArgs(), &lResult);
 		delete pyCity;	// python fxn must not hold on to this pointer
 
@@ -1356,9 +1343,9 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 				eHighestCulturePlayer = pNewCity->getLiberationPlayer(true);
 				bRaze = canRaze(pNewCity);
 				bGift = ((eHighestCulturePlayer != NO_PLAYER)
-						&& (eHighestCulturePlayer != getID())
-						&& ((getTeam() == GET_PLAYER(eHighestCulturePlayer).getTeam())
-							|| GET_TEAM(getTeam()).isOpenBorders(GET_PLAYER(eHighestCulturePlayer).getTeam())));
+					&& (eHighestCulturePlayer != getID())
+					&& ((getTeam() == GET_PLAYER(eHighestCulturePlayer).getTeam())
+						|| GET_TEAM(getTeam()).isOpenBorders(GET_PLAYER(eHighestCulturePlayer).getTeam())));
 
 				if (bRaze || bGift)
 				{
@@ -1392,14 +1379,13 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 	// Forcing events that deal with the old city not to expire just because we conquered that city
 	for (CvEventMap::iterator it = m_mapEventsOccured.begin(); it != m_mapEventsOccured.end(); ++it)
 	{
-		EventTriggeredData &triggerData = (*it).second;
-		if((triggerData.m_eOtherPlayer == eOldOwner) && (triggerData.m_iOtherPlayerCityId == iOldCityId))
+		EventTriggeredData& triggerData = (*it).second;
+		if ((triggerData.m_eOtherPlayer == eOldOwner) && (triggerData.m_iOtherPlayerCityId == iOldCityId))
 		{
 			triggerData.m_iOtherPlayerCityId = -1;
 		}
 	}
 }
-
 
 void CvPlayer::killCities()
 {
@@ -17059,7 +17045,7 @@ void CvPlayer::sellYieldUnitToEurope(CvUnit* pUnit, int iAmount, int iCommission
 	// PatchMod: Check Europe prices after each trade END
 }
 
-CvUnit* CvPlayer::buyYieldUnitFromEurope(YieldTypes eYield, int iAmount, CvUnit* pTransport)
+CvUnit* CvPlayer::buyYieldUnit(YieldTypes eYield, int iAmount, CvUnit* pTransport, TradeLocationTypes eLocation)
 {
 	// Check if the yield is tradable in the specified location
 	bool isTradable = false;
@@ -17082,17 +17068,10 @@ CvUnit* CvPlayer::buyYieldUnitFromEurope(YieldTypes eYield, int iAmount, CvUnit*
 	if (NULL == pTransport) {
 		return NULL;
 	}
-	// PTSD Ramstormp, Europe Stock - START
-	CvPlayer& kPlayerEurope = GET_PLAYER(getParent());
+
 	int iAmountAvailable = pTransport->getLoadYieldAmount(eYield);
-	int iEuropeStock = kPlayerEurope.getEuropeWarehouseStock(eYield);
 	iAmount = std::min(iAmount, iAmountAvailable);
-	if (isHuman())
-	{
-		iAmount = std::min(iAmount, iEuropeStock);
-	}
-	if (iAmount == 0)
-	{
+	if (iAmount == 0) {
 		FAssertMsg(false, "Can't load cargo yield.");
 		return NULL;
 	}
@@ -17103,8 +17082,6 @@ CvUnit* CvPlayer::buyYieldUnitFromEurope(YieldTypes eYield, int iAmount, CvUnit*
 
 	// Get the yield sell price based on the location
 	int iYieldSellPrice = 0;
-	//CvPlayer& kPlayerEurope = GET_PLAYER(getParent());
-	// PTSD Ramstormp - END
 	switch (eLocation) {
 	case TRADE_LOCATION_EUROPE:
 		iYieldSellPrice = kPlayerEurope.getYieldSellPrice(eYield);
@@ -17188,17 +17165,6 @@ CvUnit* CvPlayer::buyYieldUnitFromEurope(YieldTypes eYield, int iAmount, CvUnit*
 		// R&R, vetiarvind, Price dependent tax rate change - Start
 		const int iBuyValue = iYieldSellPrice / 2; // buying should only contribute 50% of sell to tax incr. score
 		changeYieldTradedCounters(eLocation, eYield, -iAmount, iBuyValue);
-			// PTSD, Ramstormp, Europe Stock - START
-		if (isHuman())
-		{
-			kPlayerEurope.changeEuropeWarehouseStock(eYield, -iAmount);
-		}
-		// Ramstormp END
-		//changeYieldTradedTotal(eYield, iAmount);
-		//kPlayerEurope.changeYieldTradedTotal(eYield, iAmount);
-		// R&R, vetiarvind, Price dependent tax rate change - End
-
-		GC.getGameINLINE().changeYieldBoughtTotal(kPlayerEurope.getID(), eYield, iAmount);
 
 		CvWStringBuffer szMessage;
 		GAMETEXT.setEuropeYieldBoughtHelp(szMessage, *this, eYield, iAmount);
@@ -17247,6 +17213,31 @@ CvUnit* CvPlayer::buyYieldUnitFromEurope(YieldTypes eYield, int iAmount, CvUnit*
 
 CvUnit* CvPlayer::buyYieldUnitFromEurope(YieldTypes eYield, int iAmount, CvUnit* pTransport) 
 {
+	// PTSD Ramstormp, Europe Stock - START
+	FAssert(getParent() != NO_PLAYER);
+	CvPlayer& kPlayerEurope = GET_PLAYER(getParent());
+	int iAmountAvailable = pTransport->getLoadYieldAmount(eYield);
+	int iEuropeStock = kPlayerEurope.getEuropeWarehouseStock(eYield);
+	iAmount = std::min(iAmount, iAmountAvailable);
+	if (isHuman())
+	{
+		iAmount = std::min(iAmount, iEuropeStock);
+	}
+	if (iAmount == 0)
+	{
+		FAssertMsg(false, "Can't load cargo yield.");
+		return NULL;
+	}
+
+	FAssert(pTransport->getOwnerINLINE() == getID());
+	//CvPlayer& kPlayerEurope = GET_PLAYER(getParent());
+	
+	if (isHuman())
+	{
+		kPlayerEurope.changeEuropeWarehouseStock(eYield, -iAmount);
+	}
+	// Ramstormp END
+
 	return buyYieldUnit(eYield, iAmount, pTransport, TRADE_LOCATION_EUROPE);
 }
 
@@ -17830,8 +17821,8 @@ CvUnit* CvPlayer::buyYieldUnitFromAfrica(YieldTypes eYield, int iAmount, CvUnit*
 		changeGold(-iPrice);
 		// R&R, vetiarvind, Price dependent tax rate change - Start
 		int iBuyValue = kPlayerEurope.getYieldAfricaSellPrice(eYield) >> 1; //buying should only contribute 50% of sell to tax incr. score
-		changeYieldTradedTotalAfrica(eYield, iAmount, iBuyValue); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
-		kPlayerEurope.changeYieldTradedTotalAfrica(eYield, iAmount, iBuyValue); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
+		//changeYieldTradedTotalAfrica(eYield, iAmount, iBuyValue); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
+		//kPlayerEurope.changeYieldTradedTotalAfrica(eYield, iAmount, iBuyValue); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
 		// PTSD, Ramstormp, Europe Stock - START
 		if (isHuman())
 		{
@@ -17841,7 +17832,7 @@ CvUnit* CvPlayer::buyYieldUnitFromAfrica(YieldTypes eYield, int iAmount, CvUnit*
 		//changeYieldTradedTotal(eYield, iAmount);
 		//kPlayerEurope.changeYieldTradedTotal(eYield, iAmount);
 		// R&R, vetiarvind, Price dependent tax rate change - End
-		GC.getGameINLINE().changeYieldBoughtTotalAfrica(kPlayerEurope.getID(), eYield, iAmount); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
+		//GC.getGameINLINE().changeYieldBoughtTotalAfrica(kPlayerEurope.getID(), eYield, iAmount); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
 
 		CvWStringBuffer szMessage;
 		GAMETEXT.setEuropeYieldBoughtHelp(szMessage, *this, eYield, iAmount);
@@ -17936,7 +17927,7 @@ void CvPlayer::sellYieldUnitToAfrica(CvUnit* pUnit, int iAmount, int iCommission
 				changeYieldTradedCounters(TRADE_LOCATION_AFRICA, eYield, iAmount, iSellPrice); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
 				// R&R, vetiarvind, Price dependent tax rate change - End
 
-				GC.getGameINLINE().changeYieldBoughtTotalAfrica(kPlayerEurope.getID(), eYield, -iAmount); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
+				//GC.getGameINLINE().changeYieldBoughtTotalAfrica(kPlayerEurope.getID(), eYield, -iAmount); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
 
 				pUnit->setYieldStored(pUnit->getYieldStored() - iAmount);
 				if (pUnit->getYieldStored() <= 0)
@@ -18572,10 +18563,10 @@ CvUnit* CvPlayer::buyEuropeUnit(UnitTypes eUnit, int iPriceModifier)
 		return NULL;
 	}
 	// Ramstormp, PTSD, Unit Year Availability - start
-	//if (getGameYearAvailable(eUnit, 0) > GC.getGame().getGameTurnYear())
-	//{
-	//	return NULL;
-	//}
+	if (getGameYearAvailable(eUnit, 1) > GC.getGame().getGameTurnYear())
+	{
+		return NULL;
+	}
 	// Ramstormp - end
 	int iPrice = getEuropeUnitBuyPrice(eUnit) * iPriceModifier / 100;
 	if (iPrice > getGold())
@@ -20912,17 +20903,17 @@ void CvPlayer::changeProfessionEurope(int iUnitId, ProfessionTypes eProfession)
 		int iCost = 0;
 		for (YieldTypes eYieldType = FIRST_YIELD; eYieldType < NUM_CARGO_YIELD_TYPES; ++eYieldType)
 		{
-			YieldTypes eYieldType = (YieldTypes) i;
+			
 			// PTSD, Ramstormp, Europe Stock - START
 			int iEuropeYieldStock = kEurope.getEuropeWarehouseStock(eYieldType);
 			int iMissing = pUnit->getProfessionChangeYieldRequired(eProfession, eYieldType);
 			if (iMissing > 0)
 			{
 				iCost += iMissing * kEurope.getYieldSellPrice(eYieldType);
-				changeYieldTradedTotal(eYieldType, iMissing);
-				kEurope.changeYieldTradedTotal(eYieldType, iMissing);
+				//changeYieldTradedTotal(eYieldType, iMissing);
+				//kEurope.changeYieldTradedTotal(eYieldType, iMissing);
 				kEurope.changeEuropeWarehouseStock(eYieldType, -iMissing);
-				GC.getGameINLINE().changeYieldBoughtTotal(kEurope.getID(), eYieldType, iMissing);
+				//GC.getGameINLINE().changeYieldBoughtTotal(kEurope.getID(), eYieldType, iMissing);
 			}
 			else if (iMissing > 0 && iMissing > iEuropeYieldStock)
 			{
@@ -20934,10 +20925,10 @@ void CvPlayer::changeProfessionEurope(int iUnitId, ProfessionTypes eProfession)
 				iCost -= iGold;
 				changeYieldTradedCounters(TRADE_LOCATION_EUROPE, eYieldType, -iMissing);
 
-				kEurope.changeYieldTradedTotal(eYieldType, -iMissing);
+				//kEurope.changeYieldTradedTotal(eYieldType, -iMissing);
 				kEurope.changeEuropeWarehouseStock(eYieldType, -iMissing);
 				// Ramstormp - END
-				GC.getGameINLINE().changeYieldBoughtTotal(kEurope.getID(), eYieldType, iMissing);
+				//GC.getGameINLINE().changeYieldBoughtTotal(kEurope.getID(), eYieldType, iMissing);
 
 				for (int j = 0; j < GC.getNumFatherPointInfos(); ++j)
 				{
@@ -21869,8 +21860,87 @@ bool CvPlayer::LbD_try_get_free(CvUnit* convUnit, int base, int increase, int pr
 
 	return true;
 }
+/*Ramstormp, PTSD, Native Disease - start
+bool CvPlayer::LbDNativeDisease(CvUnit* convUnit, int base, int increase, int pre_rounds, int l_level)
+{
+	// get data from Unit
+	int workedRounds = convUnit->getLbDrounds();
+	//ProfessionTypes lastProfession = convUnit->getLastLbDProfession();
+	//ProfessionTypes currentProfession = convUnit->getProfession();
+	EthnicityTypes lastEthnicity = convUnit->getUnitInfo().getEthnicity(); // Ramstormp, PTSD, No Losing Your Roots
+	//getting KI-Modifier
+	int ki_modifier = GC.getLBD_KI_MOD_EXPERT();
 
+	//if (currentProfession != lastProfession)
+	//{
+	//	convUnit->setLastLbDProfession(currentProfession);
+		if (isHuman())
+		{
+			//workedRounds = 1;
+			convUnit->setLbDrounds(1);
+		}
+		// here little cheat for AI to cope with feature
+		// profession change does not reset worked rounds
+		else
+		{
+			//workedRounds++;
+			convUnit->setLbDrounds(workedRounds + 1);
+		}
+	//}
 
+	//else
+	//{
+		//workedRounds++;
+	//	convUnit->setLbDrounds(workedRounds + 1);
+	//}
+
+	if (workedRounds < pre_rounds)
+	{
+		return false;
+	}
+
+	//Schmiddie, added LbD modifier for Sophisticated Trait START
+	int calculatedChance = (base + (workedRounds - pre_rounds) * increase / l_level);
+
+	if (!isHuman())
+	{
+		calculatedChance = calculatedChance * ki_modifier / 100;
+	}
+
+	calculatedChance = calculatedChance * CivEffect().getLearningByDoingModifier() / 100; // CivEffects - Nightinggale
+
+	//Schmiddie, added LbD modifier for Sophisticated Trait ENDE
+
+	//ray Multiplayer Random Fix
+	//int randomValue = rand() % 1000 + 1;
+	int randomValue = GC.getGameINLINE().getSorenRandNum(1000, "LbD Expert Map");
+
+	// no Success if randomValue larger calculatedChance
+	if (randomValue > calculatedChance)
+	{
+		return false;
+	}
+
+	UnitClassTypes poxedNative = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(GLOBAL_DEFINE_DISEASED_NATIVE_SLAVE);
+	UnitTypes poxedNativeUnitType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(poxedNative);
+	FAssert(poxedNativeUnitType != NO_UNIT);
+	// R&R, ray, small fix
+	//CvUnit* expertUnit = initUnit(expertUnitType, convUnit->getProfession(), convUnit->getX_INLINE(), convUnit->getY_INLINE(), convUnit->AI_getUnitAIType());
+	OOS_LOG("LbD", getTypeStr(poxedNativeUnitType));
+	CvUnit* expertUnit = initUnit(poxedNativeUnitType, GC.getCivilizationInfo(getCivilizationType()).getDefaultProfession(), convUnit->getX_INLINE(), convUnit->getY_INLINE());
+	FAssert(expertUnit != NULL);
+	expertUnit->joinGroup(convUnit->getGroup());
+	expertUnit->convert(convUnit, true);
+	expertUnit->getUnitInfo().setEthnicity(lastEthnicity); // Ramstormp, PTSD, No Losing Your Roots
+
+	// AddMessage
+	CvWString szBuffer = gDLL->getText("TXT_KEY_LBD_EXPERT", expertUnit->getUnitInfo().getDescription());
+	gDLL->UI().addPlayerMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, expertUnit, "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_MINOR_EVENT, expertUnit->getButton(), COLOR_WHITE, true, true);
+
+	return true;
+}
+// Ramstormp - End
+*/
 // Professions on Map
 void CvPlayer::doLbD()
 {
@@ -23641,23 +23711,26 @@ void CvPlayer::checkForRoyalIntervention()
 		LocationFlags location;
 		location.deepCoastal = true;
 		location.europe = true;
-
-		if (buyUnitFromPlayer(getParent(), GLOBAL_DEFINE_UNITCLASS_ROYAL_INTERVENTIONS_SHIP, 1, "", 0, location, false, false))
+		if (getGameYearAvailable(getUnitType(GLOBAL_DEFINE_UNITCLASS_ROYAL_INTERVENTIONS_SHIP), GC.getGame().getTeamRank(getTeam()) <= GC.getGame().getGameTurnYear()))
 		{
-			// it is possible to buy the ship from the parent player
-			buyUnitFromPlayer(getParent(), GLOBAL_DEFINE_UNITCLASS_ROYAL_INTERVENTIONS_LAND_UNIT_1, 1, "", 0, location, false, false);
-			buyUnitFromPlayer(getParent(), GLOBAL_DEFINE_UNITCLASS_ROYAL_INTERVENTIONS_LAND_UNIT_2, 1, "", 0, location, false, false);
 
-			// if AI has the money
-			if (getGold() > iGoldModifiedByAttitude)
+			if (buyUnitFromPlayer(getParent(), GLOBAL_DEFINE_UNITCLASS_ROYAL_INTERVENTIONS_SHIP, 1, "", 0, location, false, false))
 			{
-				OOS_LOG("CvPlayer::checkForRoyalIntervention AI", iGoldModifiedByAttitude);
-				changeGold(-iGoldModifiedByAttitude);
-			}
-			// otherwise AI needs to accept the tax
-			else
-			{
-				changeTaxRate(iAlternativeTaxIncrease);
+				// it is possible to buy the ship from the parent player
+				buyUnitFromPlayer(getParent(), GLOBAL_DEFINE_UNITCLASS_ROYAL_INTERVENTIONS_LAND_UNIT_1, 1, "", 0, location, false, false);
+				buyUnitFromPlayer(getParent(), GLOBAL_DEFINE_UNITCLASS_ROYAL_INTERVENTIONS_LAND_UNIT_2, 1, "", 0, location, false, false);
+
+				// if AI has the money
+				if (getGold() > iGoldModifiedByAttitude)
+				{
+					OOS_LOG("CvPlayer::checkForRoyalIntervention AI", iGoldModifiedByAttitude);
+					changeGold(-iGoldModifiedByAttitude);
+				}
+				// otherwise AI needs to accept the tax
+				else
+				{
+					changeTaxRate(iAlternativeTaxIncrease);
+				}
 			}
 		}
 	}

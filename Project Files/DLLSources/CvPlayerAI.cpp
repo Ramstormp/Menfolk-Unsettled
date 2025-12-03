@@ -8275,7 +8275,16 @@ void CvPlayerAI::AI_doEurope()
 			CvUnit* pUnit = buyEuropeUnit(eBuyUnit, 100);
 
 			FAssert(pUnit != NULL);
-			pUnit->AI_setUnitAIType(eBuyUnitAI);
+			// Ramstormp, PTSD, Null crash fix - start
+			if (eBuyUnitAI != NULL)
+			{
+				pUnit->AI_setUnitAIType(eBuyUnitAI);
+			}
+			else
+			{
+				pUnit->AI_setUnitAIType((UnitAITypes)GC.getUnitInfo(eBuyUnit).getDefaultUnitAIType());
+			}
+			// Ramstormp - end
 			// TAC - AI Military Buildup - koma13 - START
 			if (AI_isStrategy(STRATEGY_MILITARY_BUILDUP))
 			{
@@ -15330,7 +15339,7 @@ void CvPlayerAI::AI_updateNextBuyUnit(bool bPriceLimit)
 		for (UnitClassTypes eUnitClass = FIRST_UNITCLASS; eUnitClass < NUM_UNITCLASS_TYPES; ++eUnitClass)
 		{
 			UnitTypes eLoopUnit = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eUnitClass);
-			if (eLoopUnit != NO_UNIT)
+			if (eLoopUnit != NO_UNIT && getGameYearAvailable(eLoopUnit, 1) <= GC.getGame().getGameTurnYear()) // Ramstormp, PTSD, Year Based Availability
 			{
 				// Only consider units that default to this unit ai
 				const CvUnitInfo& kUnitInfo = GC.getUnitInfo(eLoopUnit);

@@ -1650,9 +1650,11 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPl
 
 					// display cargo for head unit
 					CLLNode<IDInfo>* pUnitNode2 = pPlot->headUnitNode();
+
 					while(pUnitNode2 != NULL)
 					{
 						CvUnit* pCargoUnit = pPlot->getUnitNodeLoop(pUnitNode2);
+						pUnitNode2 = pPlot->nextUnitNode(pUnitNode2);
 
 						// is this unit visible?
 						if (pCargoUnit != NULL && (pCargoUnit != pHeadUnit) && !pCargoUnit->isInvisible(GC.getGameINLINE().getActiveTeam(), GC.getGameINLINE().isDebugMode()))
@@ -8629,7 +8631,7 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 
 	// WTP, ray, Domestic Market Profit Modifier - START
 	int iDomesticMarketProfitModifierInPercent = GET_PLAYER(city.getOwnerINLINE()).getTotalPlayerDomesticMarketProfitModifierInPercent();
-	iYieldDomesticPrice = ((iYieldDomesticPrice * 2/3) - (1/3 * city.getRawYieldProduced(eYieldType))) * (100 + iDomesticMarketProfitModifierInPercent) / 100; // Ramstormp, PTSD, Supply & Demand Based Domestic Prices
+	iYieldDomesticPrice = ((iYieldDomesticPrice) - (1/3 * city.getRawYieldProduced(eYieldType))) * (100 + iDomesticMarketProfitModifierInPercent) / 100; // Ramstormp, PTSD, Supply & Demand Based Domestic Prices
 	// WTP, ray, Domestic Market Profit Modifier - END
 
 	if (iYieldDomesticDemand > 0)
@@ -10536,7 +10538,7 @@ void CvGameTextMgr::setEventHelp(CvWStringBuffer& szBuffer, EventTypes eEvent, i
 			if (NO_UNIT != ePromotedUnit)
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_EVENT_UNIT_CLASS_PROMOTION", GC.getUnitInfo(ePromotedUnit).getTextKeyWide(), GC.getPromotionInfo((PromotionTypes)kEvent.getUnitClassPromotion(i)).getTextKeyWide()));
+				szBuffer.append(gDLL->getText("TXT_KEY_EVENT_UNIT_CLASS_PROMOTION", GC.getUnitInfo(ePromotedUnit).getTextKeyWide(), GC.getPromotionInfo((PromotionTypes)kEvent.getUnitClassPromotion(eUnitClass)).getTextKeyWide()));
 			}
 		}
 	}
@@ -10806,8 +10808,8 @@ void CvGameTextMgr::setFatherHelp(CvWStringBuffer &szBuffer, FatherTypes eFather
 		{
 			eUnit = GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getCivilizationUnits(eUnitClass);
 		}
-
-		if (eUnit != NO_UNIT)
+		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		if (eUnit != NO_UNIT && kPlayer.getGameYearAvailable(eUnit, GC.getGame().getTeamRank(kPlayer.getTeam()) <= GC.getGame().getGameTurnYear()))
 		{
 			if (kFatherInfo.getFreeUnits(eUnitClass) > 0)
 			{

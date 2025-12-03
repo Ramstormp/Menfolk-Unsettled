@@ -10,8 +10,8 @@
 ## 1.11 - High seas distance limit parameter added. Allows customizing
 ## how far the high seas plots can at maximum extend from the map end.
 ## (by Zycosi)
-## 
-## 1.1  - Large rivers added. Complete ocean drainage modeling instead of 
+##
+## 1.1  - Large rivers added. Complete ocean drainage modeling instead of
 ## lakes functioning as sinkholes. Results in larger lakes and rich lake-river
 ## -systems. Lake, drainage, and river algorithms almost completely rewritten.
 ##
@@ -20,7 +20,7 @@
 ## (by Belisarius / FlaviusBelisarius @ civFanatics)
 ##
 ## 1.08 - Translation into English language added. XML defined in "CIV4GameText_TAC".
-## 
+##
 ## 1.07 - Exchanged order of lattitude and landform options to bypass the quickstart bug. (by koma13)
 ##
 ## 1.06 - Translation revision: Deutsche Uebersetzung korrigiert (by Writing Bull)
@@ -58,7 +58,7 @@ gameAccess = True
 try:
     from CvPythonExtensions import *
     import CvUtil
-    import CvMapGeneratorUtil 
+    import CvMapGeneratorUtil
 
     localText = CyTranslator() #neu
 except Exception:
@@ -98,7 +98,7 @@ class MapConstants :
         #the entire coast. The distance is greater than the default so that
         #privateers can still be useful.
         self.distanceToEurope = 4
-        
+
         #What percentage of land map squares will become Peaks.
         self.PeakPercent = 0.05
         self.volcanoProbability = 1.0/150.0
@@ -126,9 +126,9 @@ class MapConstants :
 
         #How many map squares will be below plains rainfall threshold. Rain levels close
         #to the desert threshold are likely to be plains, while those close to the plains
-        #threshold are likely to be grassland. 
+        #threshold are likely to be grassland.
         self.PlainsPercent = 0.25
-        
+
         #How many map squares will be below grass rainfall threshold. Rain levels close
         #to the plains threshold are likely to be grass, while those close to the plains
         #threshold are likely to be marsh. Any rain above grass threshold will be
@@ -167,8 +167,8 @@ class MapConstants :
         #self.JungleTemp = .7
         self.JungleTemp = .57
         # TAC - Map scripts - koma13 - END
-        
-        #This is the chance for light forest to exist on plains. 
+
+        #This is the chance for light forest to exist on plains.
         self.chanceForLightForest = 0.1
 
         #Marsh appears where there is the most rainfall, which is also where there
@@ -180,14 +180,14 @@ class MapConstants :
         #are the most trees. Since savannah also looks good without trees, it should
         #sometimes not have them. #agnat86
         self.chanceForTreelessSavannah = 0.3
-        
+
         #How many squares are added to a lake for each unit of drainage flowing
         #into it.
         self.LakeSizePerDrainage = 4.0 #6.0
 
         #This value modifies LakeSizePerRiverLength when a lake begins in desert
         self.DesertLakeModifier = .60
-        
+
         #This value is used to decide if enough water has accumulated to form a river.
         #A lower value creates more rivers over the entire map.
         self.RiverThreshold = 7.0
@@ -196,7 +196,7 @@ class MapConstants :
         self.riverFordProbability = 1.0/8.0
         # Ramstormp longer rivers
         self.minLargeRiverLength = 7
-                
+
 	  #Degrees lattitude for the top and bottom of the map. This allows
         #for more specific climate zones
         self.topLattitude = 90
@@ -220,7 +220,7 @@ class MapConstants :
 
         #Strength of geostrophic rainfall versus monsoon rainfall
         self.geostrophicFactor = 4.0
-        
+
         #Height and Width of main climate and height maps. This does not
         #reflect the resulting map size. Both dimensions( + 1 if wrapping in
         #that dimension = False) must be evenly divisble by self.hmMaxGrain
@@ -230,7 +230,7 @@ class MapConstants :
         #Controls wrapping (not sure if this makes sense yet)
         self.WrapX = False
         self.WrapY = False
-        
+
         #Size of largest map increment to begin midpoint displacement. Must
         #be a power of 2.
         self.hmMaxGrain = 16
@@ -241,7 +241,7 @@ class MapConstants :
         #middle of the map. The possible choices are 0 = NO_SEPARATION,
         #1 = NORTH_SOUTH_SEPARATION and 2 = EAST_WEST_SEPARATION.
         self.hmSeparation = 0
-        
+
         #If you sink the margins all the way to 0.0, they become too obvious.
         #This variable sets the maximum amount of sinking
         self.hmMarginDepth = 0.65
@@ -254,7 +254,7 @@ class MapConstants :
         #to 1.0 before the midpoint displacement process begins. This sets the
         #percentage of 'peaks' for points that are not on the grain margin.
         self.hmInitialPeakPercent = 0.30
-        
+
         #Scales the heuristic for random midpoint displacement. A higher number
         #will create more noise(bumpy), a smaller number will make less
         #noise(smooth).
@@ -301,7 +301,7 @@ class MapConstants :
         #the initial large heightmap (mc.hmWidth, mc.hmHeight) before the
         #shrinking process
         self.minInlandSeaSize = 100
-        
+
         #After generating the heightmap, bands of ocean can be added to the map
         #to allow a more consistent climate generation. These bands are useful
         #if you are generating part of a world where the weather might be coming
@@ -318,7 +318,7 @@ class MapConstants :
         self.southCrop = 2
         self.eastCrop = 30
         self.westCrop = 30
-        
+
         #Decides whether to use the Python random generator or the one that is
         #intended for use with civ maps. The Python random has much higher precision
         #than the civ one. 53 bits for Python result versus 16 for getMapRand. The
@@ -326,8 +326,8 @@ class MapConstants :
         #However, the problem with using the Python random is that it may create
         #syncing issues for multi-player now or in the future, therefore it must
         #be optional.
-        self.UsePythonRandom = True        
-        
+        self.UsePythonRandom = True
+
         #Below here are static defines. If you change these, the map won't work.
         #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         self.L = 0
@@ -376,15 +376,15 @@ class MapConstants :
         # complementary Hill generation coefficient, 0.3 was a bit too much
         self.complementaryHillsCoeff = 0.25
         return
-    
+
     def initInGameOptions(self):
         if gameAccess:
             gc = CyGlobalContext()
             mmap = gc.getMap()
-    
+
             # set city catchment radius
             mmap.setCityCatchmentRadiusMapMaker(mmap.getCustomMapOption(mc.getMapOption("colony catchment radius")))
-    
+
             #Distance to Europe
             selectionID = mmap.getCustomMapOption(self.getMapOption("distance"))
             if selectionID == 0:
@@ -393,7 +393,7 @@ class MapConstants :
                 self.distanceToEurope = 6
             elif selectionID == 3:
                 self.distanceToEurope = 8
-            
+
             # TAC - Map scripts - koma13 - START
             #Lattitudes
             selectionID = mmap.getCustomMapOption(self.getMapOption("border north"))
@@ -421,7 +421,7 @@ class MapConstants :
                 self.topLattitude = -75
             elif selectionID == 12:
                 self.topLattitude = -90
-            
+
             selectionID = mmap.getCustomMapOption(self.getMapOption("border south"))
             if selectionID == 0:
                 self.bottomLattitude = 90
@@ -448,7 +448,7 @@ class MapConstants :
             elif selectionID == 11:
                 self.bottomLattitude = -75
             ## TAC - Map scripts - koma13 - END
-    
+
             #Landforms
             selectionID = mmap.getCustomMapOption(self.getMapOption("land allocation"))
             if selectionID == 1:
@@ -458,7 +458,7 @@ class MapConstants :
                 self.landPercent = 0.28
                 self.plateMapScale = 0.5
                 self.hmNoiseLevel = 1.5
-            
+
             #Regularity
             selectionID = mmap.getCustomMapOption(self.getMapOption("regularity"))
             if selectionID == 0:
@@ -519,25 +519,25 @@ class MapConstants :
                 self.PeakThresholdPercent = self.PeakPercent * self.landPercent
                 self.HillThresholdPercent = (self.HillPercent * self.landPercent) + self.PeakThresholdPercent
 
-           
+
         else:
             # typical choices here
             self.distanceToEurope = 6
             self.topLattitude = -90
             self.bottomLattitude = 90
-    
+
             self.hmMaxGrain = 8
             self.hmNumberOfPlates = int(float(self.hmWidth * self.hmHeight) * 0.0030)
             self.minSeedRange = 10
             self.plateMapScale = 0.5
             self.hmNoiseLevel = 1.5
-    
+
             self.plateGrowthChanceY = 0.33
             self.LargeRiverThreshold = 48.0
             self.minLargeRiverLength = 7
             self.landPercent = 0.45
         return
-    
+
 mc = MapConstants()
 
 class PythonRandom :
@@ -560,18 +560,18 @@ class PythonRandom :
             seed(seedValue)
             print "Random seed (Using Python rands) for this map is %(s)20d" % {"s":seedValue}
             self.mapSeed = seedValue
-            
+
 ##            seedValue = 5436076319370800
 ##            seed(seedValue)
 ##            print "Pre-set seed (Using Pyhon rands) for this map is %(s)20d" % {"s":seedValue}
         else:
             gc = CyGlobalContext()
             self.mapRand = gc.getGame().getMapRand()
-            
+
             seedValue = self.mapRand.get(65535,"Seeding mapRand - FairWeather.py")
             self.mapRand.init(seedValue)
             print "Random seed (Using getMapRand) for this map is %(s)20d" % {"s":seedValue}
-            
+
 ##            seedValue = 56870
 ##            self.mapRand.init(seedValue)
 ##            print "Pre-set seed (Using getMapRand) for this map is %(s)20d" % {"s":seedValue}
@@ -685,7 +685,7 @@ def NormalizeMap(fMap,width,height):
     scaler = 1.0/maxAlt
     for y in range(height):
         for x in range(width):
-            fMap[GetIndexGeneral(x,y,width,height)] = fMap[GetIndexGeneral(x,y,width,height)] * scaler              
+            fMap[GetIndexGeneral(x,y,width,height)] = fMap[GetIndexGeneral(x,y,width,height)] * scaler
     return
 def ShrinkMap(largeMap,lWidth,lHeight,sWidth,sHeight):
     smallMap = array('d')
@@ -715,9 +715,9 @@ def ShrinkMap(largeMap,lWidth,lHeight,sWidth,sHeight):
 ##                    print "  contributer = %f" % contributor
                     weights += weight
                     contributors += weight * contributor
-##            print " final height = %f" % (contributors/weights)        
+##            print " final height = %f" % (contributors/weights)
             smallMap.append(contributors/weights)
-                    
+
     return smallMap
 def GetWeight(x,y,xx,yy,xScale,yScale):
     xWeight = 1.0
@@ -730,7 +730,7 @@ def GetWeight(x,y,xx,yy,xScale,yScale):
 ##        print "   second"
         xWeight = ((x + 1) * xScale) - float(xx)
 ##    print "   xWeight = %f" % xWeight
-        
+
     yWeight = 1.0
 ##    print "   yScale = %f" % yScale
 ##    print "   y * yScale = %f, yy = %f" % ((y * yScale),yy)
@@ -741,7 +741,7 @@ def GetWeight(x,y,xx,yy,xScale,yScale):
 ##        print "   second"
         yWeight = ((y + 1) * yScale) - float(yy)
 ##    print "   yWeight = %f" % yWeight
-        
+
     return xWeight * yWeight
 
 def CropMap(theMap):
@@ -781,8 +781,8 @@ def DeleteFromList(theList,oldItem):
         if theList[n] == oldItem:
             del theList[n]
             break
-    return  
-    
+    return
+
 def ShuffleList(theList):
         preshuffle = list()
         shuffled = list()
@@ -794,11 +794,11 @@ def ShuffleList(theList):
                 shuffled.append(preshuffle[n])
                 del preshuffle[n]
         return shuffled
-    
+
 def GetInfoType(string):
     cgc = CyGlobalContext()
     return cgc.getInfoTypeForString(string)
-    
+
 def GetDistance(x,y,dx,dy):
     distance = math.sqrt(abs((float(x - dx) * float(x - dx)) + (float(y - dy) * float(y - dy))))
     return distance
@@ -883,7 +883,7 @@ def FindValueFromPercent(mmap,width,height,percent,tolerance,greaterThan):
                     if(mmap[i] > threshold):
                         matchCount += 1
                 else:
-                    if(mmap[i] < threshold):  
+                    if(mmap[i] < threshold):
                         matchCount += 1
 ##        print "matchCount",matchCount
         currentPercent = float(matchCount)/float(height*width)
@@ -915,7 +915,7 @@ def isWaterMatch(x,y):
 class HeightMap :
     def __init__(self):
         return
-    
+
     def generateHeightMap(self):
         self.heightMap = array('d')
         for i in range(mc.hmWidth * mc.hmHeight):
@@ -923,7 +923,7 @@ class HeightMap :
 
         self.generateMidpointDisplacement()
         return
-    
+
     def checkMaxGrain(self):
         #hm map dimensions(minus 1 if no wrapping) must be evenly divisible
         #by max grain
@@ -934,7 +934,7 @@ class HeightMap :
             width -= 1
         if mc.WrapY == False:
             height -= 1
-            
+
         if 0 != width % mc.hmMaxGrain:
             ok = False
         if 0 != height % mc.hmMaxGrain:
@@ -942,7 +942,7 @@ class HeightMap :
 
         if ok == False:
             raise ValueError, "height map dimesions not divisible by mc.hmMaxGrain. also check wrapping options"
-            
+
         return
 
     def isPlotOnMargin(self,x,y):
@@ -975,10 +975,10 @@ class HeightMap :
                 return True
 
         return False
-    
+
     def generateMidpointDisplacement(self):
         self.checkMaxGrain()
-        
+
         #make list of map plots that aren't on margin for each
         #map quadrant. We want to place the initial peaks randomly, but we
         #also want to ensure fairly even distribution so that
@@ -1013,7 +1013,7 @@ class HeightMap :
         totalNonMargin += len(peaksNEList)
         totalNonMargin += len(peaksSWList)
         totalNonMargin += len(peaksSEList)
-        
+
         count = max(1,int(float(totalNonMargin) * mc.hmInitialPeakPercent * 0.25))
         print "peak count = %d" % (count)
         for n in range(count):
@@ -1021,19 +1021,19 @@ class HeightMap :
             i = GetHmIndex(x,y)
             self.heightMap[i] = 1.0
             print "%d,%d = 1.0" % (x,y)
-            
+
             x,y = peaksNEList[n]
             i = GetHmIndex(x,y)
             self.heightMap[i] = 1.0
-            
+
             x,y = peaksSWList[n]
             i = GetHmIndex(x,y)
             self.heightMap[i] = 1.0
-            
+
             x,y = peaksSEList[n]
             i = GetHmIndex(x,y)
             self.heightMap[i] = 1.0
-            
+
         self.printInitialPeaks()
 
         #Now use a diamond-square algorithm(sort of) to generate the rest
@@ -1108,13 +1108,13 @@ class HeightMap :
                         middle = GetHmIndex(x,y + int(currentGrain/2.0))
                         displacement = h * PRand.random() - h/2.0
                         self.heightMap[middle] = average + displacement
-                        
+
             currentGrain = currentGrain/2.0
 
         NormalizeMap(self.heightMap,mc.hmWidth,mc.hmHeight)
-        
+
         return
-    
+
     def performTectonics(self):
         self.plateMap = list()
         borderMap = array('i')#this will help in later distance calculations
@@ -1159,9 +1159,9 @@ class HeightMap :
                             growthPlotList.append(plot)
 
                     break
-                
+
 ##        self.printPlateMap(self.plateMap)
-        
+
         #Now cause the seeds to grow into plates
         iterations = 0
         while(len(growthPlotList) > 0):
@@ -1182,7 +1182,7 @@ class HeightMap :
                     continue
                 if self.plateMap[ii].plateID != plateID and self.plateMap[ii].plateID != 0:
                     borderMap[i] = True
-                    borderMap[ii] = True                   
+                    borderMap[ii] = True
                 elif self.plateMap[ii].plateID == 0:
                     roomLeft = True
                     if direction == mc.N or direction == mc.S:
@@ -1193,16 +1193,16 @@ class HeightMap :
                         self.plateMap[ii].plateID = plateID
                         newPlot = (xx,yy,plateID)
                         growthPlotList.append(newPlot)
-                
-                    
+
+
             #move plot to the end of the list if room left, otherwise
             #delete it if no room left
             if roomLeft:
                 growthPlotList.append(plot)
             del growthPlotList[0]
-                            
+
 ##        self.printPlateMap(self.plateMap)
-        
+
         #Stagger the plates somewhat to add interest
         steps = int(mc.plateStaggerRange/mc.plateStagger)
         for i in range(0,mc.hmHeight*mc.hmWidth):
@@ -1237,7 +1237,7 @@ class HeightMap :
                                 self.plateMap[ii].distanceList[plateID] = distance
                 avg = avg/float(contributers)
                 self.plateHeightMap[i] = avg
-                
+
 ##        self.printPlateHeightMap()
 #        self.printDistanceMap(distanceMap,maxDistance)
 
@@ -1263,12 +1263,12 @@ class HeightMap :
             else:
                 avgRipple = avgRippleTop/avgRippleBottom
             self.plateHeightMap[i] += avgRipple
-            
+
         NormalizeMap(self.plateHeightMap,mc.hmWidth,mc.hmHeight)
 ##        self.printPlateHeightMap()
 
 
-    def combineMaps(self):                    
+    def combineMaps(self):
         #Now add plateHeightMap to HeightMap
         for i in range(mc.hmWidth * mc.hmHeight):
             self.heightMap[i] += self.plateHeightMap[i] * mc.plateMapScale
@@ -1300,7 +1300,7 @@ class HeightMap :
                     difference = abs((mc.hmWidth/2) - x)
                     if difference < marginSize:
                         self.heightMap[i] *= (float(difference)/float(marginSize)) * (1.0 - mc.hmMarginDepth) + mc.hmMarginDepth
-                        
+
         #Now lets square the heightmap to simulate erosion
         for i in range(mc.hmWidth * mc.hmHeight):
             self.heightMap[i] = self.heightMap[i] * self.heightMap[i]
@@ -1313,7 +1313,7 @@ class HeightMap :
             raise ValueError,"east/west water bands cannot be used when wrapping in X direction."
         if mc.WrapY and (mc.northWaterBand != 0 or mc.southWaterBand != 0):
             raise ValueError,"north/south water bands cannot be used when wrapping in Y direction."
-        
+
         newWidth = mc.hmWidth + mc.eastWaterBand + mc.westWaterBand
         newHeight = mc.hmHeight + mc.northWaterBand + mc.southWaterBand
         newHeightMap = array('d')
@@ -1331,11 +1331,11 @@ class HeightMap :
         mc.hmWidth = newWidth
         mc.hmHeight = newHeight
         self.heightMap = newHeightMap
-        
+
     def calculateSeaLevel(self):
         self.seaLevel = FindValueFromPercent(self.heightMap,mc.hmWidth,mc.hmHeight,mc.landPercent,0.02,True)
         return
-    
+
     def isBelowSeaLevel(self,x,y):
         i = GetHmIndex(x,y)
 ##        print "heightMap = %f at %d,%d" % (self.heightMap[i],x,y)
@@ -1345,7 +1345,7 @@ class HeightMap :
             return True
 ##        print "False"
         return False
-    
+
     ## This function returns altitude in relation to sea level with
     ## 0.0 being seaLevel and 1.0 being highest altitude
     def getAltitudeAboveSeaLevel(self,x,y):
@@ -1357,7 +1357,7 @@ class HeightMap :
             return 0.0
         altitude = 1.0/(1.0 - self.seaLevel) * (altitude - self.seaLevel)
         return altitude
-    
+
     def isSeedBlocked(self,plateList,seedX,seedY):
         for plate in plateList:
             if seedX > plate.seedX - mc.minSeedRange and seedX < plate.seedX + mc.minSeedRange:
@@ -1385,12 +1385,12 @@ class HeightMap :
                     distance = math.sqrt(pow(float(xx-x),2) + pow(float(yy-y),2))
                     if distance < minDistance:
                         minDistance = distance
-                           
+
         if minDistance == 10.0:
             return 0.0
-        
+
         return minDistance
-    
+
     def fillInLakes(self):
         #smaller lakes need to be filled in for now. The river system will
         #most likely recreate them later due to drainage calculation
@@ -1409,9 +1409,9 @@ class HeightMap :
                     for a in am.areaList:
                         if a.ID == am.areaMap[i] and a.size < mc.minInlandSeaSize:
                             self.heightMap[i] = self.seaLevel
-        
+
         return
-    
+
     def printInitialPeaks(self):
         lineString = "midpoint displacement peaks and margins"
         print lineString
@@ -1432,7 +1432,7 @@ class HeightMap :
             print lineString
         lineString = " "
         print lineString
-        
+
     def printHeightMap(self):
         lineString = "Height Map"
         print lineString
@@ -1449,7 +1449,7 @@ class HeightMap :
             print lineString
         lineString = " "
         print lineString
-        
+
     def printPlateMap(self,plateMap):
         lineString = "Plate Map"
         print lineString
@@ -1464,7 +1464,7 @@ class HeightMap :
             print lineString
         lineString = " "
         print lineString
-        
+
     def printPreSmoothMap(self,preSmoothMap):
         lineString = "Pre-Smooth Map"
         print lineString
@@ -1477,7 +1477,7 @@ class HeightMap :
             print lineString
         lineString = " "
         print lineString
-        
+
     def printPlateHeightMap(self):
         lineString = "Plate Height Map"
         print lineString
@@ -1490,7 +1490,7 @@ class HeightMap :
             print lineString
         lineString = " "
         print lineString
-        
+
     def printDistanceMap(self,distanceMap,maxDistance):
         lineString = "Plate Height Map"
         print lineString
@@ -1520,7 +1520,7 @@ class PlatePlot :
         self.distanceList = list()
         for i in range(mc.hmNumberOfPlates + 1):
             self.distanceList.append(maxDistance)
-            
+
 class ClimateMap :
     def __init__(self):
         return
@@ -1555,7 +1555,7 @@ class ClimateMap :
                 winterAvg = winterAvg/float(contributers)
                 self.summerTempsMap.append(summerAvg)
                 self.winterTempsMap.append(winterAvg)
-                
+
         #create average temp map
         for y in range(mc.hmHeight):
             for x in range(mc.hmWidth):
@@ -1567,12 +1567,12 @@ class ClimateMap :
                 #self.averageTempMap.append(avgTemp * (1.0 - hm.getAltitudeAboveSeaLevel(x,y)))
                 self.averageTempMap.append(avgTemp * (1.0 - hm.getAltitudeAboveSeaLevel(x,y) ** 1.25))
                 # TAC - Map scripts - koma13 - END
-        
+
         #init moisture and rain maps
         for i in range(mc.hmHeight*mc.hmWidth):
             self.moistureMap.append(0.0)
             self.rainFallMap.append(0.0)
-            
+
         #create sortable plot list for summer monsoon rains
         temperatureList = list()
         for y in range(mc.hmHeight):
@@ -1582,14 +1582,14 @@ class ClimateMap :
                 temperatureList.append(rainPlot)
         #sort by temperature, coldest first
         temperatureList.sort(lambda x,y:cmp(x.order,y.order))
-          
+
         #Drop summer monsoon rains
         self.dropRain(temperatureList,self.summerTempsMap,False,None)
 
         #clear moisture map
         for i in range(mc.hmHeight*mc.hmWidth):
             self.moistureMap[i] = 0.0
-            
+
         #create sortable plot list for winter monsoon rains
         temperatureList = list()
         for y in range(mc.hmHeight):
@@ -1599,14 +1599,14 @@ class ClimateMap :
                 temperatureList.append(rainPlot)
         #sort by temperature, coldest first
         temperatureList.sort(lambda x,y:cmp(x.order,y.order))
-          
+
         #Drop winter monsoon rains
         self.dropRain(temperatureList,self.winterTempsMap,False,None)
 
         #clear moisture map
         for i in range(mc.hmHeight*mc.hmWidth):
             self.moistureMap[i] = 0.0
-            
+
         #set up WindZones class
         wz = WindZones(mc.hmHeight,mc.topLattitude,mc.bottomLattitude)
 
@@ -1645,16 +1645,16 @@ class ClimateMap :
         #Sort order list
         orderList.sort(lambda x,y:cmp(x.order,y.order))
 
-        #drop geostrophic rain            
+        #drop geostrophic rain
         self.dropRain(orderList,self.averageTempMap,True,wz)
-        
+
 
         NormalizeMap(self.rainFallMap,mc.hmWidth,mc.hmHeight)
 
 ##        self.printRainFallMap(True)
 ##        self.printRainFallMap(False)
-        
-                
+
+
     def dropRain(self,plotList, tempMap, bGeostrophic, windZones):
         countRemaining = len(plotList)
         bDebug = False
@@ -1669,7 +1669,7 @@ class ClimateMap :
                 self.moistureMap[i] += tempMap[i]
                 if bDebug:
                     print "collecting %f moisture from sea" % (tempMap[i])
-                    
+
             nList = list()
             if bGeostrophic:
                 #make list of neighbors in geostrophic zone, even if off map
@@ -1688,7 +1688,7 @@ class ClimateMap :
                 nList.append((plot.x,plot.y + dy))
                 nList.append((plot.x + dx,plot.y))
                 nList.append((plot.x + dx,plot.y + dy))
-                
+
             else:
                 #make list of neighbors with higher temp
                 for direction in range(1,9,1):
@@ -1718,12 +1718,12 @@ class ClimateMap :
                     cost = self.getRainCost(plot.x,plot.y,xx,yy,plot.uplift)
                 else:
                     cost = self.getRainCost(plot.x,plot.y,xx,yy,countRemaining)
-                    
+
                 if bDebug:
                     print "  rain cost = %f" % cost
 
                 #Convert moisture into rain
-                #self.moistureMap[i] -= cost * moisturePerNeighbor (this line is unecessary actually, we are finished with moisture map for this plot) 
+                #self.moistureMap[i] -= cost * moisturePerNeighbor (this line is unecessary actually, we are finished with moisture map for this plot)
                 self.rainFallMap[i] += cost * moisturePerNeighbor * geostrophicFactor #geostrophicFactor is not involved with moisture, only to weigh against monsoons
                 if bDebug:
                     print "  dropping %f rain here" % (cost * moisturePerNeighbor)
@@ -1737,14 +1737,14 @@ class ClimateMap :
             if bDebug:
                 print "total rainfall = %f" % self.rainFallMap[i]
             countRemaining -= 1
-            
+
     def getRainCost(self,x1,y1,x2,y2,distanceToUplift):
         cost = mc.minimumRainCost
         cRange = 1.0 - mc.minimumRainCost/1.0#We don't want to go over 1.0 so the range is reduced
         upliftCost = (1.0/(float(distanceToUplift) + 1.0)) * cRange
         cost += max((hm.getAltitudeAboveSeaLevel(x2,y2) - hm.getAltitudeAboveSeaLevel(x1,y1)) * 2.0 * cRange,upliftCost)
         return cost
-            
+
     def initializeTempMap(self,tempMap,tropic):
         for y in range(mc.hmHeight):
             for x in range(mc.hmWidth):
@@ -1773,7 +1773,7 @@ class ClimateMap :
         latitude = (mc.bottomLattitude + (int(round(float(y) * degreesPerDY)))) * -1
         # TAC - Map scripts - koma13 - END
         return latitude
-    
+
     def printRainFallMap(self,bOcean):
         lineString = "Rainfall Map"
         print lineString
@@ -1820,14 +1820,14 @@ class ClimateMap :
             print lineString
         lineString = " "
         print lineString
-        
+
 class RainPlot :
     def __init__(self,x,y,order,uplift):
         self.x = x
         self.y = y
         self.order = order
         self.uplift = uplift
-        
+
 class WindZones :
     def __init__(self,mapHeight,topLat,botLat):
         self.NPOLAR = 0
@@ -1892,7 +1892,7 @@ class WindZones :
         # TAC - Map scripts - koma13 - START
         #latitude = (self.topLat - (int(round(float(y)* degreesPerDY)))) * -1
         latitude = (self.botLat + (int(round(float(y)* degreesPerDY)))) * -1
-        # TAC - Map scripts - koma13 - END        
+        # TAC - Map scripts - koma13 - END
         return latitude
     def GetWindDirections(self,y):
         z = self.GetZone(y)
@@ -1949,7 +1949,7 @@ class SmallMaps :
                 if self.isBelowSeaLevel(x,y):
                     i = GetIndex(x,y)
                     self.heightMap[i] = hm.seaLevel - 0.000001
-                    
+
         self.fillInLakes()
 
         self.createPlotMap()
@@ -1972,14 +1972,14 @@ class SmallMaps :
                     for a in am.areaList:
                         if a.ID == am.areaMap[i] and a.size < mc.minInlandSeaSize:
                             self.heightMap[i] = hm.seaLevel
-        
+
         return
     def isBelowSeaLevel(self,x,y):
         i = GetIndex(x,y)
         if self.heightMap[i] < hm.seaLevel:
             return True
         return False
-    
+
     ## This function returns altitude in relation to sea level with
     ## 0.0 being seaLevel and 1.0 being highest altitude
     def getAltitudeAboveSeaLevel(self,x,y):
@@ -1991,7 +1991,7 @@ class SmallMaps :
             return 0.0
         altitude = 1.0/(1.0 - hm.seaLevel) * (altitude - hm.seaLevel)
         return altitude
-    
+
 
     def createPlotMap(self):
         self.plotMap = array('i')
@@ -2017,7 +2017,7 @@ class SmallMaps :
                 diffMap[i] = myAlt - minAlt
 
         NormalizeMap(diffMap,mc.width,mc.height)
-                    
+
         peakHeight = FindValueFromPercent(diffMap,mc.width,mc.height,mc.PeakThresholdPercent,0.001,True)
         hillHeight = FindValueFromPercent(diffMap,mc.width,mc.height,mc.HillThresholdPercent,0.001,True)
 
@@ -2071,7 +2071,7 @@ class SmallMaps :
                             allPeaks = False
                     if allPeaks == True:
                         self.plotMap[i] = mc.HILLS
-        
+
         return
     def createTerrainMap(self):
         self.terrainMap = array('i')
@@ -2085,7 +2085,7 @@ class SmallMaps :
             if self.plotMap[i] != mc.OCEAN:
                 if self.rainFallMap[i] < minRain:
                     minRain = self.rainFallMap[i]
-                    
+
         self.desertThreshold = FindValueFromPercent(self.rainFallMap,mc.width,mc.height,mc.DesertPercent,.0001,False)
         self.plainsThreshold = FindValueFromPercent(self.rainFallMap,mc.width,mc.height,mc.PlainsPercent,.0001,False)
         self.grassThreshold = FindValueFromPercent(self.rainFallMap,mc.width,mc.height,mc.GrassPercent,.0001,False)
@@ -2120,7 +2120,7 @@ class SmallMaps :
                     elif self.averageTempMap[i] < mc.TundraTemp:
                         self.terrainMap[i] = mc.TUNDRA
                     else:
-                        if self.rainFallMap[i] < ((PRand.random() * (self.plainsThreshold - self.desertThreshold) + self.plainsThreshold - self.desertThreshold))/2.0 + self.desertThreshold: 
+                        if self.rainFallMap[i] < ((PRand.random() * (self.plainsThreshold - self.desertThreshold) + self.plainsThreshold - self.desertThreshold))/2.0 + self.desertThreshold:
                             if PRand.random() <= 0.5:
                                 self.terrainMap[i] = mc.PRAIRIE
                             else:
@@ -2133,11 +2133,11 @@ class SmallMaps :
                     elif self.averageTempMap[i] < mc.TundraTemp:
                         self.terrainMap[i] = mc.TUNDRA
                     else:
-                        if self.rainFallMap[i] < ((PRand.random() * (self.grassThreshold - self.plainsThreshold) + self.grassThreshold - self.plainsThreshold))/2.0 + self.plainsThreshold: 
+                        if self.rainFallMap[i] < ((PRand.random() * (self.grassThreshold - self.plainsThreshold) + self.grassThreshold - self.plainsThreshold))/2.0 + self.plainsThreshold:
                             self.terrainMap[i] = mc.GRASS
                         else:
                             iRandTerrain = PRand.random()
-                            if iRandTerrain <= 0.3: 
+                            if iRandTerrain <= 0.3:
                                 self.terrainMap[i] = mc.GRASS
                             else:
                                 self.terrainMap[i] = mc.SAVANNAH
@@ -2153,7 +2153,7 @@ class SmallMaps :
                             #ray Savannah
                             # Chose Terrain
                             iRandTerrain = PRand.random()
-                            if iRandTerrain <= 0.7: 
+                            if iRandTerrain <= 0.7:
                                 self.terrainMap[i] = mc.MARSH
                             else:
                                 self.terrainMap[i] = mc.SAVANNAH
@@ -2164,9 +2164,9 @@ class SmallMaps :
                             #ray Savannah End
                         else:
                             iRandTerrain = PRand.random()
-                            if iRandTerrain <= 0.2: 
+                            if iRandTerrain <= 0.2:
                                 self.terrainMap[i] = mc.GRASS
-                            elif iRandTerrain <= 0.4: 
+                            elif iRandTerrain <= 0.4:
                                 self.terrainMap[i] = mc.PLAINS
                             else:
                                 self.terrainMap[i] = mc.SAVANNAH
@@ -2238,7 +2238,7 @@ class SmallMaps :
             print lineString
         lineString = " "
         print lineString
-        
+
     def printPlotMap(self):
         print "Plot Map"
         for y in range(mc.height - 1,-1,-1):
@@ -2280,12 +2280,12 @@ class SmallMaps :
                 elif mapLoc == mc.SNOW:
                     lineString += 'I'
                 elif mapLoc == mc.PLAINS:
-                    lineString += 'L'    
+                    lineString += 'L'
             lineString += "-" + wz.GetZoneName(wz.GetZone(y))
             print lineString
         lineString = " "
         print lineString
-        
+
 class Areamap :
     def __init__(self,width,height,b8connected,bSwitch4Or8OnFalseMatch):
         self.mapWidth = width
@@ -2345,7 +2345,7 @@ class Areamap :
             return True
         else:
             return False
-            
+
         return False
     def getAreaByID(self,areaID):
         for i in range(len(self.areaList)):
@@ -2359,7 +2359,7 @@ class Areamap :
         for a in self.areaList:
             if a.water == True:
                 return a.ID
-            
+
     def getContinentCenter(self,ID):
         #first find center in x direction
         changes = list()
@@ -2402,7 +2402,7 @@ class Areamap :
                 xCenter = (changes[1] - changes[0])/2 + changes[0]
         yCenter = (yMax - yMin)/2 + yMin
         center = xCenter,yCenter
-        return center    
+        return center
 
     def isPangea(self):
 ##        starttime = time.clock()
@@ -2411,10 +2411,10 @@ class Areamap :
             if a.water == False:
                 continentList.append(a)
 
-        totalLand = 0             
+        totalLand = 0
         for c in continentList:
             totalLand += c.size
-            
+
         #sort all the continents by size, largest first
         continentList.sort(lambda x,y:cmp(x.size,y.size))
         continentList.reverse()
@@ -2436,12 +2436,12 @@ class Areamap :
         for a in self.areaList:
             if a.water == False:
                 continentList.append(a)
-            
+
         #sort all the continents by size, largest first
         continentList.sort(lambda x,y:cmp(x.size,y.size))
         continentList.reverse()
         biggestContinentID = continentList[0].ID
-        
+
         chokeList = list()
         for y in range(hm.mapHeight):
             for x in range(hm.mapWidth):
@@ -2456,7 +2456,7 @@ class Areamap :
         for n in range(len(chokeList)):
             distance = self.getDistance(chokeList[n].x,chokeList[n].y,xCenter,yCenter)
             chokeList[n].avgDistance = distance
-            
+
         #sort plotList for most avg distance and chokeList for least
         #average distance
         chokeList.sort(lambda x,y:cmp(x.avgDistance,y.avgDistance))
@@ -2474,9 +2474,9 @@ class Areamap :
 ##        print "getMeteorStrike time = "
 ##        print elapsed
 ##        print
-        
+
         return chokeList[0].x,chokeList[0].y
-                
+
     def isChokePoint(self,x,y):
         circlePoints = self.getCirclePoints(x,y,4)
         waterOpposite = False
@@ -2501,10 +2501,10 @@ class Areamap :
         xx = x - dx
         if abs(xx) > hm.mapWidth/2:
             xx = hm.mapWidth - abs(xx)
-            
+
         distance = max(abs(xx),abs(y - dy))
         return distance
-        
+
     def getNewWorldID(self):
         nID = 0
         continentList = list()
@@ -2512,17 +2512,17 @@ class Areamap :
             if a.water == False:
                 continentList.append(a)
 
-        totalLand = 0             
+        totalLand = 0
         for c in continentList:
             totalLand += c.size
-            
+
         print totalLand
 
         #sort all the continents by size, largest first
 #        continentList.sort(key=operator.attrgetter('size'),reverse=True)
         continentList.sort(lambda x,y:cmp(x.size,y.size))
         continentList.reverse()
-        
+
         print ''
         print "All continents"
         print self.PrintList(continentList)
@@ -2537,13 +2537,13 @@ class Areamap :
         #add it back later and is automatically 'New World'
         biggestNewWorld = continentList[0]
         del continentList[0]
-        
+
         #sort list by ID rather than size to make things
         #interesting and possibly bigger new worlds
 #        continentList.sort(key=operator.attrgetter('ID'),reverse=True)
         continentList.sort(lambda x,y:cmp(x.ID,y.ID))
         continentList.reverse()
-        
+
         for n in range(len(continentList)):
             oldWorldSize += continentList[0].size
             del continentList[0]
@@ -2552,7 +2552,7 @@ class Areamap :
 
         #add back the biggestNewWorld continent
         continentList.append(biggestNewWorld)
-        
+
         #what remains in the list will be considered 'New World'
         print ''
         print "New World Continents"
@@ -2568,9 +2568,9 @@ class Areamap :
             for c in continentList:
                 if c.ID == self.areaMap[i]:
                     self.areaMap[i] = nID
- 
+
         return nID
-            
+
     def getIndex(self,x,y):
         #Check X for wrap
         if mc.WrapX == True:
@@ -2589,7 +2589,7 @@ class Areamap :
 
         i = yy * self.mapWidth + xx
         return i
-    
+
     def fillArea(self,index,areaID,matchFunction):
         #first divide index into x and y
         y = index/self.mapWidth
@@ -2602,9 +2602,9 @@ class Areamap :
         matchValue = matchFunction(x,y)
         #place seed on stack for both directions
         seg = LineSegment(y,x,x,1)
-        self.segStack.append(seg) 
+        self.segStack.append(seg)
         seg = LineSegment(y+1,x,x,-1)
-        self.segStack.append(seg) 
+        self.segStack.append(seg)
         while(len(self.segStack) > 0):
             seg = self.segStack.pop()
             self.scanAndFillLine(seg,areaID,matchValue,matchFunction)
@@ -2612,7 +2612,7 @@ class Areamap :
 ##            if (areaID == 4
 ##                PrintPlotMap(hm)
 ##                self.PrintAreaMap()
-        
+
         return self.size,matchFunction(x,y)
     def scanAndFillLine(self,seg,areaID,matchValue,matchFunction):
         #check for y + dy being off map
@@ -2636,13 +2636,13 @@ class Areamap :
                 landOffset = 1
             else:
                 landOffset = 0
-        
+
         lineFound = False
         #first scan and fill any left overhang
         if debugReport:
             print ""
             print "areaID = %(a)4d" % {"a":areaID}
-            print "matchValue = %(w)2d, landOffset = %(l)2d" % {"w":matchValue,"l":landOffset} 
+            print "matchValue = %(w)2d, landOffset = %(l)2d" % {"w":matchValue,"l":landOffset}
             print str(seg)
             print "Going left"
         if mc.WrapX == True:
@@ -2678,7 +2678,7 @@ class Areamap :
         else:
             xStop = self.mapWidth
         for xRightExtreme in range(seg.xLeft + lineFound - landOffset,xStop,1):
-            if debugReport:            
+            if debugReport:
                 print "xRightExtreme = %(xr)4d" % {'xr':xRightExtreme}
             i = self.getIndex(xRightExtreme,seg.y + seg.dy)
             if debugReport:
@@ -2692,7 +2692,7 @@ class Areamap :
                     xLeftExtreme = xRightExtreme #starting new line
                     if debugReport:
                         print "starting new line at xLeftExtreme= %(xl)4d" % {'xl':xLeftExtreme}
-            elif lineFound == True: #found the right end of a line segment!                
+            elif lineFound == True: #found the right end of a line segment!
                 lineFound = False
                 #put same direction on stack
                 newSeg = LineSegment(seg.y + seg.dy,xLeftExtreme,xRightExtreme - 1,seg.dy)
@@ -2732,11 +2732,11 @@ class Areamap :
                 self.segStack.append(newSeg)
                 if debugReport:
                     print str(newSeg)
-        
+
         return
     #for debugging
     def PrintAreaMap(self):
-        
+
         print "Area Map"
         for y in range(self.mapHeight - 1,-1,-1):
             lineString = ""
@@ -2761,7 +2761,7 @@ class Areamap :
             char = chr(a.ID + 34)
             lineString = str(a) + ' ' + char
             print lineString
-            
+
     def getCirclePoints(self,xCenter,yCenter,radius):
         circlePointList = list()
         x = 0
@@ -2778,9 +2778,9 @@ class Areamap :
                 y -= 1
                 p += 2*(x - y) + 1
             self.addCirclePoints(xCenter,yCenter,x,y,circlePointList)
-            
+
         return circlePointList
-    
+
     def addCirclePoints(self,xCenter,yCenter,x,y,circlePointList):
         circlePointList.append(CirclePoint(xCenter + x,yCenter + y))
         circlePointList.append(CirclePoint(xCenter - x,yCenter + y))
@@ -2806,7 +2806,7 @@ class LineSegment :
         string = "y = %(y)3d, xLeft = %(xl)3d, xRight = %(xr)3d, dy = %(dy)2d" % \
         {'y':self.y,'xl':self.xLeft,'xr':self.xRight,'dy':self.dy}
         return string
-                       
+
 class Area :
     def __init__(self,iD,size,water):
         self.ID = iD
@@ -2822,7 +2822,7 @@ class AreaPlot :
         self.x = x
         self.y = y
         self.avgDistance = -1
-        
+
 #OK! now that directions N,S,E,W are important, we have to keep in mind that
 #the map plots are ordered from 0,0 in the SOUTH west corner! NOT the northwest
 #corner! That means that Y increases as you go north.
@@ -2833,13 +2833,13 @@ class RiverMap :
     #
     # r(-1,  1) |           | r( 0,  1) |
     # -----------------------------------------------
-    #           | p( 0,  0) |           |  p( 1,  0) 
+    #           | p( 0,  0) |           |  p( 1,  0)
     # -----------------------------------------------
     # r(-1,  0) |           | r( 0,  0) |
     # -----------------------------------------------
-    #           | p( 0, -1) |           |  p( 1, -1) 
-    
-    # flow directions 
+    #           | p( 0, -1) |           |  p( 1, -1)
+
+    # flow directions
     N = 1
     E = 2
     S = 3
@@ -2854,12 +2854,12 @@ class RiverMap :
     W3 = 12# lake exit special location
     L = 13 #also denotes a 'pit' or 'flat'
     O = 14  #used for ocean or land without a river
-    
+
     NE = 21
     NW = 22
     SE = 23
     SW = 24
-    
+
     # lake maps
     lakeExit     = 0
     lakeToOcean  = -3
@@ -2867,31 +2867,31 @@ class RiverMap :
     lakeSource   = 1
     lakeSquare   = 2
     lakeExitFrom = 4
-    
+
     turnLeft  = 1
     turnRight = 2
     turn180   = 3
     turnNone  = 4
-    
+
     # river plot design map
     riverOcean =  2
     riverFalse =  0
     riverTrue  =  1
     riverLake  = -1
-    
+
     # flow coordinates; x and y so that y is pointing ahead and x to the right vs the flow direction
     FC = {N:  [[1,0],[0,1]], S:  [[-1,0],[0,-1]], E:  [[0,-1],[1,0]], W:  [[0,1],[-1,0]],
           N2: [[1,0],[0,1]], S2: [[-1,0],[0,-1]], E2: [[0,-1],[1,0]], W2: [[0,1],[-1,0]],
           N3: [[1,0],[0,1]], S3: [[-1,0],[0,-1]], E3: [[0,-1],[1,0]], W3: [[0,1],[-1,0]],
           L:  [[0,0],[0,0]], O:  [[0,0],[0,0]]}
-    
+
     # flow origin difference from corner (river coordinates) into plot coordinates
     # forward left is origin. Reduce the values given here to set the origin to 0,0
     FO_R2P = {N:  [0,0], S:  [1,-1], E:  [1,0], W:  [0,-1],
               N2: [0,0], S2: [1,-1], E2: [1,0], W2: [0,-1],
               N3: [0,0], S3: [1,-1], E3: [1,0], W3: [0,-1],
               L: [0,0], O: [0,0]}
-    
+
     def __init__(self):
         #To provide global access without allocating alot of resources for
         #nothing, object initializer must be empty
@@ -2911,9 +2911,9 @@ class RiverMap :
         self.lakeMap = array('i')
         self.lakeIDs = array('i')
         self.drainageLakeIDs = array('i')
-        
+
         self.lakeExitXYs = {}
-        
+
         lakeID = 1
         #initialize maps with zeros
         for i in range(0,mc.height*mc.width):
@@ -2928,7 +2928,7 @@ class RiverMap :
             self.lakeIDs.append(-1)
             self.riverIDs.append(-1)
             self.drainageLakeIDs.append(-1)
-            
+
         #Get highest intersection neighbor
         for y in range(mc.height):
             for x in range(mc.width):
@@ -2950,7 +2950,7 @@ class RiverMap :
                     self.riverIDs[i] = 0
                     self.riverPlotMap[i] = self.riverFalse
                     self.drainageLakeIDs[i] = 0
-        
+
         #create flowMap pass 1 (no lakes or large rivers pass)
         for y in range(mc.height):
             for x in range(mc.width):
@@ -2965,41 +2965,41 @@ class RiverMap :
                     #for each place that is lower, add it to a list to be
                     #randomly chosen as the drainage path
                     drainList = list()
-                    self.flowMap[i] = self.L 
-                    
+                    self.flowMap[i] = self.L
+
                     # North?
                     alts = [sm.heightMap[GetIndex(x,y+1)], # downstream
                             sm.heightMap[GetIndex(x,y)], # river square
                             sm.heightMap[GetIndex(x,y-1)]] # upstream
                     if alts[2]>alts[0] and alts[2]>=alts[1] and alts[1]>=alts[0]:
                         drainList.append(self.N)
-                    
+
                     # south?
                     alts = [sm.heightMap[GetIndex(x,y-2)], # downstream
                             sm.heightMap[GetIndex(x,y-1)], # river square
                             sm.heightMap[GetIndex(x,y)]] # upstream
                     if alts[2]>alts[0] and alts[2]>=alts[1] and alts[1]>=alts[0]:
                         drainList.append(self.S)
-                    
+
                     # west?
                     alts = [sm.heightMap[GetIndex(x-1,y)], # downstream
                             sm.heightMap[GetIndex(x,y)], # river square
                             sm.heightMap[GetIndex(x+1,y)]] # upstream
                     if alts[2]>alts[0] and alts[2]>=alts[1] and alts[1]>=alts[0]:
                         drainList.append(self.W)
-                    
+
                     # east?
                     alts = [sm.heightMap[GetIndex(x+2,y)], # downstream
                             sm.heightMap[GetIndex(x+1,y)], # river square
                             sm.heightMap[GetIndex(x,y)]] # upstream
                     if alts[2]>alts[0] and alts[2]>=alts[1] and alts[1]>=alts[0]:
                         drainList.append(self.E)
-                    
+
                     count = len(drainList)
                     if count > 0:
                         choice = int(PRand.random()*count)
                         self.flowMap[i] = drainList[choice]
-        
+
         # find lake bottoms and naive fill them
         lakeID = 1
         self.lakes = {}
@@ -3020,7 +3020,7 @@ class RiverMap :
                         self.lakes[lakeID] = lakeRecord
                         lakeID +=1
 
-        
+
         # find flow dead-ends and check if there is a lake
         print("")
         print("#################################")
@@ -3054,12 +3054,12 @@ class RiverMap :
                         print("Lake %i was created successfully." %(lakeID))
                         self.lakes[lakeID] = lakeRecord
                         lakeID +=1
-        
+
         # lakes done, check their exit flows
         for k,v in self.lakes.items():
             x = v.exitFromX
             y = v.exitFromY
-            
+
             print("Checking lake %i exit validity" % (k))
             exits = self.checkLakeExit(x,y)
             if len(exits) == 0:
@@ -3072,12 +3072,12 @@ class RiverMap :
                 self.flowMap2[i] = exits[choice][2]
                 v.exitRiverX = exits[choice][0]
                 v.exitRiverY = exits[choice][1]
-        
+
         # copy flowmap2 for the future (lake exit data saved)
         self.flowMap4 = array('i')
         for i in range(mc.height*mc.width):
             self.flowMap4.append(self.flowMap2[i])
-        
+
         # fill the new oceans and link lakes to drainage intersections
         # in addition, place lakes in terrain map
         # prepare the riverPlotMap for convenience
@@ -3105,8 +3105,8 @@ class RiverMap :
                 # helps to not cause large river stoppage at lake exit
                 if self.lakeMap[i] == self.lakeExitFrom:
                     self.riverPlotMap[i] = self.riverFalse
-                
-        
+
+
         #create flowMap pass 2 (lakes exist pass)
         for y in range(mc.height):
             for x in range(mc.width):
@@ -3125,7 +3125,7 @@ class RiverMap :
                     #randomly chosen as the drainage path
                     drainList = list()
                     self.flowMap2[i] = self.L
-                    
+
                     # North?
                     alts = [sm.heightMap[GetIndex(x,y+1)], # downstream
                             sm.heightMap[GetIndex(x,y)], # river square
@@ -3133,7 +3133,7 @@ class RiverMap :
                     if alts[2]>alts[0] and alts[2]>=alts[1] and alts[1]>=alts[0]:
                         if not (self.lakeIDs[GetIndex(x,y)] or self.lakeIDs[GetIndex(x+1,y)]):
                             drainList.append(self.N)
-                    
+
                     # south?
                     alts = [sm.heightMap[GetIndex(x,y-2)], # downstream
                             sm.heightMap[GetIndex(x,y-1)], # river square
@@ -3141,7 +3141,7 @@ class RiverMap :
                     if alts[2]>alts[0] and alts[2]>=alts[1] and alts[1]>=alts[0]:
                         if not (self.lakeIDs[GetIndex(x,y-1)] or self.lakeIDs[GetIndex(x+1,y-1)]):
                             drainList.append(self.S)
-                    
+
                     # west?
                     alts = [sm.heightMap[GetIndex(x-1,y)], # downstream
                             sm.heightMap[GetIndex(x,y)], # river square
@@ -3149,7 +3149,7 @@ class RiverMap :
                     if alts[2]>alts[0] and alts[2]>=alts[1] and alts[1]>=alts[0]:
                         if not (self.lakeIDs[GetIndex(x,y)] or self.lakeIDs[GetIndex(x,y-1)]):
                             drainList.append(self.W)
-                    
+
                     # east?
                     alts = [sm.heightMap[GetIndex(x+2,y)], # downstream
                             sm.heightMap[GetIndex(x+1,y)], # river square
@@ -3157,12 +3157,12 @@ class RiverMap :
                     if alts[2]>alts[0] and alts[2]>=alts[1] and alts[1]>=alts[0]:
                         if not (self.lakeIDs[GetIndex(x+1,y)] or self.lakeIDs[GetIndex(x+1,y-1)]):
                             drainList.append(self.E)
-                    
+
                     count = len(drainList)
                     if count > 0:
                         choice = int(PRand.random()*count)
                         self.flowMap2[i] = drainList[choice]
-                        
+
         #print(1/0)
         #Create average rainfall map so that each intersection is an average
         #of the rainfall from rm.rainMap
@@ -3176,14 +3176,14 @@ class RiverMap :
                         avg += sm.rainFallMap[ii]
                 avg = avg/4.0
                 self.averageRainfallMap[i] = avg + 0.03 # encouraging longer rivers
-                
+
         # cleanup copy flowmap3
         for i in self.flowMap2:
             if i >= self.N3 and i <= self.W3:
                 self.flowMap3.append(i-8)
             else:
                 self.flowMap3.append(i)
-                
+
         #Now use the flowMap as a guide to distribute average rainfall.
         #Wherever the most rainfall ends up is where the rivers will be.
         print "Distributing rainfall"
@@ -3197,7 +3197,7 @@ class RiverMap :
                 iteration = 0
                 while(flow != self.O):
                     iteration += 1
-                    
+
                     xx += self.FC[flow][1][0]
                     yy += self.FC[flow][1][1]
                     # if(flow == self.N):
@@ -3227,16 +3227,16 @@ class RiverMap :
                         yy = self.lakes[lakeID].exitRiverY
                         ii = GetIndex(xx,yy)
                         self.drainageMap[ii] += rainFall
-                    
+
                     flow = self.flowMap3[ii]
-                    
+
                     if iteration > 200:
                         print("Potential infinite loop broken!")
                         break
-                    
-        #Normalize drainageMap to between 0.0 and 1.0            
+
+        #Normalize drainageMap to between 0.0 and 1.0
 #        NormalizeMap(hm.mapWidth,hm.mapHeight,self.drainageMap)
-        
+
         riverThreshold = sm.plainsThreshold * mc.RiverThreshold
         # Belisarius - Large Rivers
         largeRiverThreshold = sm.plainsThreshold * mc.LargeRiverThreshold
@@ -3251,7 +3251,7 @@ class RiverMap :
                 self.riverMap[i] = self.flowMap3[i]
             else:
                 self.riverMap[i] = self.O
-                
+
         # finding large river sources / counting large rivers
         lrID = 1
         self.largeRivers = {}
@@ -3278,7 +3278,7 @@ class RiverMap :
                         self.doRiverData(self.largeRivers[lrID])
                         self.riverMap[i] = self.riverMap[i] + 4
                         lrID += 1
-    # Ramstormp long rivers only       
+    # Ramstormp long rivers only
         # river planning in order: lake start first
         for k,v in self.largeRivers.items():
             if v.lakeStart and v.length >= mc.minLargeRiverLength:
@@ -3287,7 +3287,7 @@ class RiverMap :
            #for k,v in self.largeRivers.items():
            #    if v.lakeEnd and v.side is None:
            #        self.planLargeRiver(v)
-        # non-river connecting 
+        # non-river connecting
         for k,v in self.largeRivers.items():
            if not v.riverEnd and v.side is None and v.length >= mc.minLargeRiverLength:
                 self.planLargeRiver(v)
@@ -3295,68 +3295,68 @@ class RiverMap :
         for k,v in self.largeRivers.items():
             if v.side is None and v.length >= mc.minLargeRiverLength:
                 self.planLargeRiver(v)
-        
+
         # copy river map
         self.riverMap2 = array('i')
         for i in range(mc.height*mc.width):
             self.riverMap2.append(self.riverMap[i])
-        
+
         # large river cleanup
         for y in range(mc.height):
             for x in range(mc.width):
                 # resolving 2x2 river blocks (delete extra one)
-                if (self.riverPlotMap[GetIndex(x,y)] == self.riverTrue and 
-                        self.riverPlotMap[GetIndex(x+1,y)] == self.riverTrue and 
+                if (self.riverPlotMap[GetIndex(x,y)] == self.riverTrue and
+                        self.riverPlotMap[GetIndex(x+1,y)] == self.riverTrue and
                         self.riverPlotMap[GetIndex(x+1,y+1)] == self.riverTrue and
                         self.riverPlotMap[GetIndex(x,y+1)] == self.riverTrue):
                     # bottomleft ("origin")
-                    if (self.riverPlotMap[GetIndex(x,y-1)] != self.riverTrue and 
+                    if (self.riverPlotMap[GetIndex(x,y-1)] != self.riverTrue and
                             self.riverPlotMap[GetIndex(x-1,y)] != self.riverTrue):
                         self.riverPlotMap[GetIndex(x,y)] = self.riverFalse
                     # topleft
-                    elif (self.riverPlotMap[GetIndex(x-1,y+1)] != self.riverTrue and 
+                    elif (self.riverPlotMap[GetIndex(x-1,y+1)] != self.riverTrue and
                             self.riverPlotMap[GetIndex(x,y+2)] != self.riverTrue):
                         self.riverPlotMap[GetIndex(x,y+1)] = self.riverFalse
                     # topright
-                    elif (self.riverPlotMap[GetIndex(x+2,y+1)] != self.riverTrue and 
+                    elif (self.riverPlotMap[GetIndex(x+2,y+1)] != self.riverTrue and
                             self.riverPlotMap[GetIndex(x+1,y+2)] != self.riverTrue):
                         self.riverPlotMap[GetIndex(x+1,y+1)] = self.riverFalse
                     # bottomright
-                    elif (self.riverPlotMap[GetIndex(x+1,y-1)] != self.riverTrue and 
+                    elif (self.riverPlotMap[GetIndex(x+1,y-1)] != self.riverTrue and
                             self.riverPlotMap[GetIndex(x+2,y)] != self.riverTrue):
                         self.riverPlotMap[GetIndex(x+1,y)] = self.riverFalse
-                
+
                 # resolving 2x2 river / lake mixed blocks (delete river)
-                if ((self.riverPlotMap[GetIndex(x,y)] == self.riverTrue or self.lakeMap[GetIndex(x,y)] > 0) and 
-                        (self.riverPlotMap[GetIndex(x+1,y)] == self.riverTrue or self.lakeMap[GetIndex(x+1,y)] > 0) and 
+                if ((self.riverPlotMap[GetIndex(x,y)] == self.riverTrue or self.lakeMap[GetIndex(x,y)] > 0) and
+                        (self.riverPlotMap[GetIndex(x+1,y)] == self.riverTrue or self.lakeMap[GetIndex(x+1,y)] > 0) and
                         (self.riverPlotMap[GetIndex(x+1,y+1)] == self.riverTrue or self.lakeMap[GetIndex(x+1,y+1)] > 0) and
                         (self.riverPlotMap[GetIndex(x,y+1)] == self.riverTrue or self.lakeMap[GetIndex(x,y+1)] > 0)):
                     # bottomleft ("origin")
                     if (self.riverPlotMap[GetIndex(x,y)] == self.riverTrue and
-                            self.riverPlotMap[GetIndex(x,y-1)] != self.riverTrue and 
+                            self.riverPlotMap[GetIndex(x,y-1)] != self.riverTrue and
                             self.riverPlotMap[GetIndex(x-1,y)] != self.riverTrue):
                         self.riverPlotMap[GetIndex(x,y)] = self.riverFalse
                     # topleft
                     elif (self.riverPlotMap[GetIndex(x,y+1)] == self.riverTrue and
-                            self.riverPlotMap[GetIndex(x-1,y+1)] != self.riverTrue and 
+                            self.riverPlotMap[GetIndex(x-1,y+1)] != self.riverTrue and
                             self.riverPlotMap[GetIndex(x,y+2)] != self.riverTrue):
                         self.riverPlotMap[GetIndex(x,y+1)] = self.riverFalse
                     # topright
                     elif (self.riverPlotMap[GetIndex(x+1,y+1)] == self.riverTrue and
-                            self.riverPlotMap[GetIndex(x+2,y+1)] != self.riverTrue and 
+                            self.riverPlotMap[GetIndex(x+2,y+1)] != self.riverTrue and
                             self.riverPlotMap[GetIndex(x+1,y+2)] != self.riverTrue):
                         self.riverPlotMap[GetIndex(x+1,y+1)] = self.riverFalse
                     # bottomright
                     elif (self.riverPlotMap[GetIndex(x+1,y)] == self.riverTrue and
-                            self.riverPlotMap[GetIndex(x+1,y-1)] != self.riverTrue and 
+                            self.riverPlotMap[GetIndex(x+1,y-1)] != self.riverTrue and
                             self.riverPlotMap[GetIndex(x+2,y)] != self.riverTrue):
                         self.riverPlotMap[GetIndex(x+1,y)] = self.riverFalse
-        
+
         # Large rivers done. Placing the plots
         for i in range(mc.height*mc.width):
             if self.riverPlotMap[i] == self.riverTrue:
                 sm.terrainMap[i] = mc.LARGE_RIVER
-                
+
         # removing bordering small rivers.
         for y in range(mc.height):
             for x in range(mc.width):
@@ -3364,7 +3364,7 @@ class RiverMap :
                     for yy in range(y,y+2):
                         for xx in range(x,x-2,-1):
                             self.riverMap2[GetIndex(xx,yy)] = self.O
-                
+
         #at this point river should be in tolerance or close to it
         #riverMap is ready for use
     class LargeRiver:
@@ -3372,7 +3372,7 @@ class RiverMap :
             self.sourceX = sourceX
             self.sourceY = sourceY
             self.ID = ID
-            
+
             self.length = 0
             self.lakeStart = False
             self.lakeEnd = False
@@ -3380,7 +3380,7 @@ class RiverMap :
             self.riverPlots = []
             self.riverIs = Set()
             self.side = None
-    
+
     def doRiverData(self, k):
             if self.lakeMap[GetIndex(k.sourceX+1, k.sourceY)] > 0:
                 k.lakeStart = True
@@ -3390,12 +3390,12 @@ class RiverMap :
                 k.lakeStart = True
             if self.lakeMap[GetIndex(k.sourceX, k.sourceY)] > 0:
                 k.lakeStart = True
-            
+
             xx = k.sourceX
             yy = k.sourceY
             while True:
                 ii = GetIndex(xx, yy)
-                
+
                 riverStatus = self.riverIDs[ii]
                 if riverStatus > 0:
                     if riverStatus == k.ID:
@@ -3404,7 +3404,7 @@ class RiverMap :
                         print("River %i joins river %i." % (k.ID, riverStatus))
                     k.riverEnd = True
                     break
-                
+
                 flowNow = self.riverMap[ii]
                 if flowNow >= self.N2 and flowNow <= self.W3:
                     k.riverPlots.append((xx,yy))
@@ -3412,7 +3412,7 @@ class RiverMap :
                     self.riverIDs[ii] = k.ID
                 else:
                     break
-                
+
                 xx += self.FC[flowNow][1][0]
                 yy += self.FC[flowNow][1][1]
                 # if flowNow == self.N2 or flowNow == self.N3:
@@ -3423,7 +3423,7 @@ class RiverMap :
                 #     xx -= 1
                 # if flowNow == self.E2 or flowNow == self.E3:
                 #     xx += 1
-            
+
             if self.lakeMap[GetIndex(xx, yy)] > 0:
                 k.lakeEnd = True
             if self.lakeMap[GetIndex(xx+1, yy)] > 0:
@@ -3432,7 +3432,7 @@ class RiverMap :
                 k.lakeEnd = True
             if self.lakeMap[GetIndex(xx, yy-1)] > 0:
                 k.lakeEnd = True
-                
+
     def planLargeRiver(self, k):
         idx = 0
         plannedRiverPlots = []
@@ -3440,17 +3440,17 @@ class RiverMap :
         yy = k.riverPlots[idx][1]
         flow = self.riverMap[GetIndex(xx, yy)]
         side = None
-        
+
         cx = self.FC[flow][1][0]
         cy = self.FC[flow][1][1]
-        
+
         rx = self.FC[flow][0][0]
         ry = self.FC[flow][0][1]
-        
+
         ox = self.FO_R2P[flow][0]
         oy = self.FO_R2P[flow][1]
         # start side selection logic
-        
+
         # checking left side blocks (river / lake / ocean)
         blockL = Set()
         blockR = Set()
@@ -3461,22 +3461,22 @@ class RiverMap :
         blockL.add(self.riverPlotMap[GetIndex(xx+ox-rx, yy+oy-ry)])
         blockL.add(self.riverPlotMap[GetIndex(xx+cx+ox, yy+cy+oy)])
         blockL.add(self.riverPlotMap[GetIndex(xx-rx+ox+cx, yy-ry+oy+cy)])
-        
+
         # right side
         blockR.add(self.riverPlotMap[GetIndex(xx+ox+rx*2, yy+oy+ry*2)])
         blockR.add(self.riverPlotMap[GetIndex(xx+cx+ox+rx*2, yy+cy+oy+ry*2)])
         blockR.add(self.riverPlotMap[GetIndex(xx+rx+ox+cx, yy+ry+oy+cy)])
-        
+
         if self.riverFalse in blockL: blockL.remove(self.riverFalse)
         if self.riverFalse in blockR: blockR.remove(self.riverFalse)
-        
+
         # in a draw, select this (unless no blocks)
         select = None
         if len(blockL) < len(blockR):
             select = 'L'
         if len(blockR) < len(blockL):
             select = 'R'
-        
+
         # for lake starts: choose one with the lake adjacent
         if k.lakeStart:
             Lok = self.lakeMap[GetIndex(xx-cx+ox, yy-cy+oy)] > 0
@@ -3493,7 +3493,7 @@ class RiverMap :
             if k.lakeEnd:
                 if self.riverLake in blockL: blockL.remove(self.riverLake)
                 if self.riverLake in blockR: blockR.remove(self.riverLake)
-            
+
             elif k.riverEnd:
                 if self.riverTrue in blockL: blockL.remove(self.riverTrue)
                 if self.riverTrue in blockR: blockR.remove(self.riverTrue)
@@ -3501,15 +3501,15 @@ class RiverMap :
                 # ocean end
                 if self.riverOcean in blockL: blockL.remove(self.riverOcean)
                 if self.riverOcean in blockR: blockR.remove(self.riverOcean)
-            
+
             if len(blockL)==0 and len(blockR)>0:
                 side = 'L'
             elif len(blockR)==0 and len(blockL)>0:
                 side = 'R'
-            
+
             if side is None and select is not None:
                 side = select
-        
+
         # if there was no logical reason to start either side, randomize
         if side is None:
             choice = int(PRand.random()*2)
@@ -3517,64 +3517,64 @@ class RiverMap :
                 side = 'L'
             else:
                 side = 'R'
-        
+
         def checkForCollision(k, xx, yy, flow):
             cx = self.FC[flow][1][0]
             cy = self.FC[flow][1][1]
-            
+
             rx = self.FC[flow][0][0]
             ry = self.FC[flow][0][1]
-            
-            if (self.riverPlotMap[GetIndex(xx+cx, yy+cy)] > 0 or 
-                self.riverPlotMap[GetIndex(xx-rx, yy-ry)] > 0 or 
+
+            if (self.riverPlotMap[GetIndex(xx+cx, yy+cy)] > 0 or
+                self.riverPlotMap[GetIndex(xx-rx, yy-ry)] > 0 or
                 self.riverPlotMap[GetIndex(xx+rx, yy+ry)] > 0):
                 return True
             else:
                 return False
-            
+
         def checkNarrowLake(xx,yy):
             neighbors = 0
             xt = xx+1; yt = yy
-            if (self.lakeMap[GetIndex(xt, yt)] > 0 and 
+            if (self.lakeMap[GetIndex(xt, yt)] > 0 and
                 GetIndex(xt, yt) not in plannedRiverPlots):
                 neighbors += 1
                 xout = xt; yout = yt
             xt = xx-1; yt = yy
-            if (self.lakeMap[GetIndex(xt, yt)] > 0 and 
+            if (self.lakeMap[GetIndex(xt, yt)] > 0 and
                 GetIndex(xt, yt) not in plannedRiverPlots):
                 neighbors += 1
                 xout = xt; yout = yt
             xt = xx; yt = yy+1
-            if (self.lakeMap[GetIndex(xt, yt)] > 0 and 
+            if (self.lakeMap[GetIndex(xt, yt)] > 0 and
                 GetIndex(xt, yt) not in plannedRiverPlots):
                 neighbors += 1
                 xout = xt; yout = yt
             xt = xx; yt = yy-1
-            if (self.lakeMap[GetIndex(xt, yt)] > 0 and 
+            if (self.lakeMap[GetIndex(xt, yt)] > 0 and
                 GetIndex(xt, yt) not in plannedRiverPlots):
                 neighbors += 1
                 xout = xt; yout = yt
-                
+
             if neighbors == 1:
                 return (True, xout, yout)
             elif neighbors == 0:
                 return (True, -1, -1)
             else:
                 return (False, -1, -1)
-        
+
         k.side = side
         ready = False
-        
+
         # reverse river run: transform narrow lakes into rivers upstream
         if k.lakeStart:
             if side == 'L':
                 xxr = xx-cx+ox
                 yyr = yy-cy+oy
-                
+
             else:
                 xxr = xx-cx+ox+rx
                 yyr = yy-cy+oy+ry
-            
+
             while True:
                 (ok, xnew, ynew) = checkNarrowLake(xxr, yyr)
                 if not ok:
@@ -3582,10 +3582,10 @@ class RiverMap :
                 plannedRiverPlots.append(GetIndex(xxr, yyr))
                 xxr = xnew
                 yyr = ynew
-                
+
                 if xnew == -1:
                     break
-        
+
         # print("starting river run")
         while True:
             # lookup
@@ -3593,15 +3593,15 @@ class RiverMap :
             cx = self.FC[flow][1][0]
             cy = self.FC[flow][1][1]
             nextFlow = self.riverMap[GetIndex(xx+cx, yy+cy)]
-            
+
             rx = self.FC[flow][0][0]
             ry = self.FC[flow][0][1]
-            
+
             ox = self.FO_R2P[flow][0]
             oy = self.FO_R2P[flow][1]
             if nextFlow > self.W3 or nextFlow < self.N2: # or idx >= k.length-1:
                 # print("End. %i" % (nextFlow))
-                
+
                 if side == 'L':
                     #self.riverPlotMap[GetIndex(xx+ox, yy+oy)] = 1
                     plannedRiverPlots.append(GetIndex(xx+ox, yy+oy))
@@ -3609,11 +3609,11 @@ class RiverMap :
                     #self.riverPlotMap[GetIndex(xx+rx+ox, yy+ry+oy)] = 1
                     plannedRiverPlots.append(GetIndex(xx+rx+ox, yy+ry+oy))
                 break
-            
+
             turn = self.riverTurn(flow, nextFlow)
-            
+
             # natural turn: no tiles added
-            if ((side == 'R' and turn == self.turnRight) or 
+            if ((side == 'R' and turn == self.turnRight) or
                 (side == 'L' and turn == self.turnLeft)):
                 pass
             # direct ahead
@@ -3630,7 +3630,7 @@ class RiverMap :
                     if checkForCollision(k, xx+rx+ox, yy+ry+oy, flow):
                         ready = True
                         break
-                
+
             # long turn
             else:
                 if side == 'L':
@@ -3645,7 +3645,7 @@ class RiverMap :
                     if checkForCollision(k, xx+rx+ox, yy+ry+oy, flow):
                         ready = True
                         break
-                
+
                 if side == 'L':
                     #self.riverPlotMap[GetIndex(xx+ox+cx, yy+oy+cy)] = 1
                     plannedRiverPlots.append(GetIndex(xx+ox+cx, yy+oy+cy))
@@ -3658,22 +3658,22 @@ class RiverMap :
                     if checkForCollision(k, xx+rx+ox+cx, yy+ry+oy+cy, flow):
                         ready = True
                         break
-                
+
             idx += 1
             xx += cx
             yy += cy
             flow = self.riverMap[GetIndex(xx, yy)]
-        
+
         if not ready:
             cx = self.FC[flow][1][0]
             cy = self.FC[flow][1][1]
-                
+
             rx = self.FC[flow][0][0]
             ry = self.FC[flow][0][1]
-            
+
             ox = self.FO_R2P[flow][0]
             oy = self.FO_R2P[flow][1]
-            
+
             # end condition check
             if k.lakeEnd:
                 # if lake is not found directly ahead, it is on the other side: add that
@@ -3698,17 +3698,17 @@ class RiverMap :
                 if side == 'R':
                     if not self.lakeMap[GetIndex(xx+ox+rx+cx, yy+oy+ry+cy)] < 0:
                         self.riverPlotMap[GetIndex(xx+ox, yy+oy)] = 1
-        
+
         for ii in plannedRiverPlots:
             self.riverPlotMap[ii] = 1
-    
+
     def riverTurn(self, first, second):
         diff = ((second-1) % 4 + 1) - ((first-1) % 4 + 1)
         if diff == 3:
             diff -= 4
         elif diff == -3:
             diff += 4
-        
+
         if abs(diff)==2:
             return self.turn180
         elif diff == 1:
@@ -3717,7 +3717,7 @@ class RiverMap :
             return self.turnLeft
         elif diff == 0:
             return self.turnNone
-    
+
     class LakeRecord:
         def __init__(self, lakeIs, borderIs, borderXs, borderYs, borderHs, waterH, exitX, exitY, exitFromX, exitFromY, exitRiverX, exitRiverY, ID):
             self.lakeIs = lakeIs     # a Set
@@ -3733,13 +3733,13 @@ class RiverMap :
             self.exitRiverX = exitRiverX
             self.exitRiverY = exitRiverY
             self.ID = ID # -1 means invalid / destroyed lake
-        
+
         # join another lake to this lake, this being the master lake afterwards
         def joinLake(self, new_lake, x, y):
             # simple add together operation
             self.lakeIs = self.lakeIs | new_lake.lakeIs
             self.borderIs = self.borderIs | new_lake.borderIs
-            
+
             # lake borders can be shared!
             # thus, duplicates must be removed
             for new in range(0,len(new_lake.borderHs)):
@@ -3751,7 +3751,7 @@ class RiverMap :
                     self.borderHs.append(new_lake.borderHs[new])
                     self.borderXs.append(new_lake.borderXs[new])
                     self.borderYs.append(new_lake.borderYs[new])
-            
+
             # remove the joining lake plot from the master lake's border
             for i in range(0,len(self.borderHs)):
                 if self.borderXs[i] == x and self.borderYs[i] == y:
@@ -3759,27 +3759,27 @@ class RiverMap :
                     del self.borderXs[i]
                     del self.borderYs[i]
                     break
-            
+
             self.waterH = min(self.waterH,new_lake.waterH)
-            
+
         def getLowestBorder(self):
             idx = self.borderHs.index(min(self.borderHs))
             height = self.borderHs[idx]
             x = self.borderXs[idx]
             y = self.borderYs[idx]
             return (height,x,y,idx)
-        
+
         def deleteBorder(self, idx):
             del self.borderHs[idx]
             del self.borderXs[idx]
             del self.borderYs[idx]
-        
+
         def addBorder(self, height, x, y, i):
             self.borderHs.append(height)
             self.borderXs.append(x)
             self.borderYs.append(y)
             self.borderIs.add(i)
-    
+
     def checkLakeExit(self,x,y):
         exits = []
         #-- check the four flow corners around --
@@ -3800,7 +3800,7 @@ class RiverMap :
                         sm.heightMap[GetIndex(x+cx,   y+cy)]] # upstream
                 if alts[2]>alts[0] and alts[2]>=alts[1] and alts[1]>=alts[0]:
                     exits.append((x+cx, y+cy, self.E3))
-        
+
         # bottom left corner
         cx = -1; cy = 0
         if self.flowMap[GetIndex(x+cx, y+cy)] != self.O:
@@ -3818,7 +3818,7 @@ class RiverMap :
                         sm.heightMap[GetIndex(x+cx+1, y+cy)]] # upstream
                 if alts[2]>alts[0] and alts[2]>=alts[1] and alts[1]>=alts[0]:
                     exits.append((x+cx, y+cy, self.W3))
-        
+
         # top left corner
         cx = -1; cy = 1
         if self.flowMap[GetIndex(x+cx, y+cy)] != self.O:
@@ -3836,7 +3836,7 @@ class RiverMap :
                         sm.heightMap[GetIndex(x+cx, y+cy-1)]] # upstream
                 if alts[2]>alts[0] and alts[2]>=alts[1] and alts[1]>=alts[0]:
                     exits.append((x+cx, y+cy, self.N3))
-        
+
         # top right corner
         cx = 0; cy = 1
         if self.flowMap[GetIndex(x+cx, y+cy)] != self.O:
@@ -3860,7 +3860,7 @@ class RiverMap :
         else:
             print("No exit found!!!!")
             return exits
-        
+
     def createAndFillLake(self,x,y, lakeID):
         print("")
         print("Starting lake filling at %i %i" % (x,y))
@@ -3868,21 +3868,21 @@ class RiverMap :
         s1 = Set(); s1.add(i)
         s2 = Set(); s2.add(i)
         k = self.LakeRecord(s1,s2,[x],[y],[sm.heightMap[i]],sm.heightMap[i],-1,-1,-1,-1,-1,-1,lakeID)
-        
+
         if not self.lakeIDs[i] == 0:
             print("Lake already under another lake")
             return None
         self.lakeMap[i] = self.lakeSource
         self.lakeIDs[i] = k.ID
-        
+
         return self.fillExistingLake(k)
-    
+
     def fillExistingLake(self,k):
         while True:
             # looking for the lowest border location
             (height,x,y,idx)=k.getLowestBorder()
             ii = GetIndex(x,y)
-            
+
             if height < k.waterH:
                 # drainage pathway found! Lake finished
                 print("Drainage found at %i %i: %i" % (x,y, ii))
@@ -3907,10 +3907,10 @@ class RiverMap :
                 k.lakeIs.add(ii)
                 k.waterH = height
                 k.deleteBorder(idx)
-                
+
                 self.lakeMap[ii] = self.lakeSquare
                 self.lakeIDs[ii] = k.ID
-            
+
             newID = 0
             # adding new borders to the list
             xs=[ 0, 0,-1, 1]
@@ -3923,12 +3923,12 @@ class RiverMap :
                     else:
                         # existing lake hit!
                         newID = self.lakeIDs[ii]
-            
+
             if newID !=0:
                 # hitting a previously sea converted old lake bottom
                 if newID == self.lakeToOcean:
                     newID = self.lakeOcean
-                
+
                 # join an existing lake
                 print("Joining lake %i" %(newID))
                 for n in k.lakeIs:
@@ -3936,7 +3936,7 @@ class RiverMap :
                 if not newID == -1:
                     k2 = self.lakes[newID]
                     k2.joinLake(k,x,y)
-                    
+
                     # joined at the exit plot! New must be found
                     if k2.exitX == x and k2.exitY == y:
                         print("Exit was overwritten, must find a new one for the compound lake.")
@@ -3948,12 +3948,12 @@ class RiverMap :
                     k.ID = -1 # making the lake invalid to skip later checks
                     for n in k.lakeIs:
                         self.lakeMap[n] = self.lakeToOcean
-                    
-                        
+
+
                 return None
-            
+
         return k
-    
+
     def fixExitOfExistingLake(self,k):
         if k.ID == -1:
             print("Invalid lake, will not be fixed.")
@@ -3962,16 +3962,16 @@ class RiverMap :
             # looking for the lowest border location
             (height,x,y,idx)=k.getLowestBorder()
             i = GetIndex(x,y)
-            
+
             print("filling with water at %i %i: %i" % (x,y, i))
             # fill with water the lowest lake border square
             k.lakeIs.add(i)
             k.waterH = height
             k.deleteBorder(idx)
-            
+
             self.lakeMap[i] = self.lakeSquare
             self.lakeMap[GetIndex(k.exitFromX,k.exitFromY)] = self.lakeSquare
-            
+
             newID = 0
             # adding new borders to the list
             xs=[ 0, 0,-1, 1]
@@ -3984,7 +3984,7 @@ class RiverMap :
                     else:
                         # existing lake hit!
                         newID = self.lakeIDs[ii]
-            
+
             if newID !=0:
                 # join an existing lake
                 print("Joining lake %i" %(newID))
@@ -3993,7 +3993,7 @@ class RiverMap :
                 if not newID == -1:
                     k2 = self.lakes[newID]
                     k2.joinLake(k,x,y)
-                    
+
                     # joined at the exit plot! New must be found
                     if k2.exitX == x and k2.exitY == y:
                         print("Exit was overwritten, must find a new one for the compound lake.")
@@ -4004,12 +4004,12 @@ class RiverMap :
                     print("Lake hit the ocean and is integrated into it.")
                     for n in k.lakeIs:
                         self.lakeMap[n] = self.lakeToOcean
-                    
-                        
+
+
                 return None
-            
+
             self.lakeIDs[i] = k.ID
-            
+
             exits = self.checkLakeExit(x, y)
             if len(exits)>0:
                 # drainage pathway found! Lake finished
@@ -4020,7 +4020,7 @@ class RiverMap :
                 k.exitFromX = x
                 k.exitFromY = y
                 self.lakeMap[GetIndex(k.exitFromX,k.exitFromY)] = self.lakeExitFrom
-                
+
                 count = len(exits)
                 choice = int(PRand.random()*count)
                 i = GetIndex(exits[choice][0], exits[choice][1])
@@ -4028,18 +4028,18 @@ class RiverMap :
                 k.exitRiverX = exits[choice][0]
                 k.exitRiverY = exits[choice][1]
                 return k
-            
+
         return k
 
     def rxFromPlot(self,x,y,direction):
         if direction == self.NE:
             return x,y + 1
         if direction == self.SW:
-            return x - 1,y 
+            return x - 1,y
         if direction == self.SE:
-            return x,y 
+            return x,y
         raise ValueError,"rxFromPlot using bad direction input"
-    
+
     def printRiverMap(self):
         print "River Map"
         wz = WindZones(mc.height,80,-80)
@@ -4073,7 +4073,7 @@ class RiverMap :
             print lineString
         lineString = " "
         print lineString
-    
+
     def printLakeMap(self):
         print "Lake Map"
         wz = WindZones(mc.height,80,-80)
@@ -4101,7 +4101,7 @@ class RiverMap :
             print lineString
         lineString = " "
         print lineString
-        
+
     def printLakeIDMap(self):
         print "Lake ID Map"
         wz = WindZones(mc.height,80,-80)
@@ -4119,7 +4119,7 @@ class RiverMap :
             print lineString
         lineString = " "
         print lineString
-        
+
     def printRiverIDMap(self):
         print "Lake ID Map"
         wz = WindZones(mc.height,80,-80)
@@ -4137,7 +4137,7 @@ class RiverMap :
             print lineString
         lineString = " "
         print lineString
-        
+
     def printRiverPlotMap(self):
         print "River plot Map"
         wz = WindZones(mc.height,80,-80)
@@ -4159,7 +4159,7 @@ class RiverMap :
             print lineString
         lineString = " "
         print lineString
-        
+
     def printFlowMap(self, stage = 1):
         if stage == 2:
             flowData = self.flowMap2
@@ -4256,7 +4256,7 @@ class RiverMap :
             data2 = rm.riverMap
         else:
             data2 = rm.riverMap2
-        
+
         print "River Alignment Check"
         for y in range(mc.height - 1,-1,-1):
             lineString1 = ""
@@ -4362,13 +4362,13 @@ class EuropeMap :
         self.europeMap = array('i')
         for i in range(mc.width*mc.height):
             self.europeMap.append(0)
-        
+
 hm = HeightMap()
 cm = ClimateMap()
 sm = SmallMaps()
 rm = RiverMap()
 em = EuropeMap()
-###############################################################################     
+###############################################################################
 #functions that civ is looking for
 ###############################################################################
 def getDescription():
@@ -4380,10 +4380,10 @@ def getDescription():
 
 def getWrapX():
 	return False
-	
+
 def getWrapY():
 	return False
-    
+
 def getNumCustomMapOptions():
 	"""
 	Number of different user-defined options for this map
@@ -4393,7 +4393,7 @@ def getNumCustomMapOptions():
 	#return 2
 	return len(mc.mapOptionNames)
 	# TAC - Map scripts - koma13 - END
-	
+
 def getCustomMapOptionName(argsList):
         """
         Returns name of specified option
@@ -4405,14 +4405,14 @@ def getCustomMapOptionName(argsList):
             return localText.getText("TXT_KEY_MAP_FAIRE_WEATHER_DISTANCE", ())
         # TAC - Map scripts - koma13 - START
         elif mc.mapOptionNames[optionID] == "border north":
-			return localText.getText("TXT_KEY_MAP_FAIRE_WEATHER_NORTHERN_BORDER", ())
+            return localText.getText("TXT_KEY_MAP_FAIRE_WEATHER_NORTHERN_BORDER", ())
         elif mc.mapOptionNames[optionID] == "border south":
-			return localText.getText("TXT_KEY_MAP_FAIRE_WEATHER_SOUTHERN_BORDER", ())
+            return localText.getText("TXT_KEY_MAP_FAIRE_WEATHER_SOUTHERN_BORDER", ())
         # TAC - Map scripts - koma13 - END
         elif mc.mapOptionNames[optionID] == "land allocation":
-			return localText.getText("TXT_KEY_MAP_FAIRE_WEATHER_LAND_ALLOCATION", ())
+            return localText.getText("TXT_KEY_MAP_FAIRE_WEATHER_LAND_ALLOCATION", ())
         elif mc.mapOptionNames[optionID] == "regularity":
-			return localText.getText("TXT_KEY_MAP_CUSTOM_OPTION_LAND_REGULARITY", ())
+            return localText.getText("TXT_KEY_MAP_CUSTOM_OPTION_LAND_REGULARITY", ())
         elif mc.mapOptionNames[optionID] == "colony catchment radius":
              return localText.getText("TXT_KEY_MAP_CUSTOM_OPTION_CITY_CATCHMENT_RADIUS", ())
         elif mc.mapOptionNames[optionID] == "river commonality":
@@ -4423,9 +4423,9 @@ def getCustomMapOptionName(argsList):
              return localText.getText("TXT_KEY_MAP_CUSTOM_OPTION_LAND_PERCENT", ())
         elif mc.mapOptionNames[optionID] == "terrain roughness":
              return localText.getText("TXT_KEY_MAP_CUSTOM_OPTION_TERRAIN_ROUGHNESS", ())
-       
+
         return u""
-	
+
 def getNumCustomMapOptionValues(argsList):
         """
         Number of different choices for a particular setting
@@ -4456,7 +4456,7 @@ def getNumCustomMapOptionValues(argsList):
         elif mc.mapOptionNames[optionID] == "terrain roughness":
             return 4
         return 0
-	
+
 def getCustomMapOptionDescAt(argsList):
     """
     Returns name of value of option at specified row
@@ -4475,7 +4475,7 @@ def getCustomMapOptionDescAt(argsList):
             return localText.getText("TXT_KEY_MAP_FAIRE_WEATHER_6_FIELDS", ())
         elif selectionID == 3:
             return localText.getText("TXT_KEY_MAP_FAIRE_WEATHER_8_FIELDS", ())
-    
+
     # TAC - Map scripts - koma13 - START
     elif mc.mapOptionNames[optionID] == "border north":
         if selectionID == 0:
@@ -4504,7 +4504,7 @@ def getCustomMapOptionDescAt(argsList):
             return "75 S"
         elif selectionID == 12:
             return localText.getText("TXT_KEY_MAP_FAIRE_WEATHER_SELECT_NORTHERN_BORDER_1", ())
-    
+
     elif mc.mapOptionNames[optionID] == "border south":
         if selectionID == 0:
             return localText.getText("TXT_KEY_MAP_FAIRE_WEATHER_SELECT_SOUTHERN_BORDER_0", ())
@@ -4596,7 +4596,7 @@ def getCustomMapOptionDescAt(argsList):
         elif selectionID == 3:
             return localText.getText("TXT_KEY_MAP_CUSTOM_OPTION_TERRAIN_ROUGHNESS_OPT_3", ())
     return u""
-	
+
 def getCustomMapOptionDefault(argsList):
     """
     Returns default value of specified option
@@ -4615,7 +4615,7 @@ def getCustomMapOptionDefault(argsList):
     elif mc.mapOptionNames[optionID] == "land allocation":
         return 0
 
-	
+
     # TAC - Map scripts - koma13 - START
     elif mc.mapOptionNames[optionID] == "regularity":
         return 1
@@ -4623,13 +4623,13 @@ def getCustomMapOptionDefault(argsList):
 
     elif mc.mapOptionNames[optionID] == "colony catchment radius":
         return CyGlobalContext().getDefaultCityCatchmentRadius()-1
-    
+
     elif mc.mapOptionNames[optionID] == "river commonality":
         return 1
-    
+
     elif mc.mapOptionNames[optionID] == "river length":
         return 2
-    
+
     elif mc.mapOptionNames[optionID] == "land percent":
         return 1
 
@@ -4637,7 +4637,7 @@ def getCustomMapOptionDefault(argsList):
         return 1
 
     return 0
-    
+
 def isRandomCustomMapOption(argsList):
     """
     Returns a flag indicating whether a random option should be provided
@@ -4669,7 +4669,7 @@ def isRandomCustomMapOption(argsList):
         return True
 
     return False
-    
+
 #This doesn't work with my river system so it is disabled. Some civs
 #might start without a river. Boo hoo.
 def normalizeAddRiver():
@@ -4697,13 +4697,13 @@ def isClimateMap():
 	Uses the Climate options
 	"""
 	return 0
-	
+
 def isSeaLevelMap():
 	"""
 	Uses the Sea Level options
 	"""
 	return 0
-    
+
 def getTopLatitude():
 	"Default is 90. 75 is past the Arctic Circle"
 	# TAC - Map scripts - koma13 - START
@@ -4717,7 +4717,7 @@ def getBottomLatitude():
 	#return -90
 	return mc.bottomLattitude
 	# TAC - Map scripts - koma13 - END
-    
+
 def getGridSize(argsList):
     "Colonization is different than Civ in this function. The numbers"
     "here are the actual map size, not divided by 4 as in Civ"
@@ -4766,7 +4766,7 @@ def generatePlotTypes():
             plotTypes[i] = PlotTypes.PLOT_LAND
         else:
             plotTypes[i] = PlotTypes.PLOT_OCEAN
-    print "Finished generating plot types."         
+    print "Finished generating plot types."
     return plotTypes
 def generateTerrainTypes():
     NiTextOut("Generating Terrain  ...")
@@ -4790,7 +4790,7 @@ def generateTerrainTypes():
     # Belisarius - Large Rivers
     terrainLargeRiver = TerrainTypes.TERRAIN_LARGE_RIVERS
 
-   
+
     terrainTypes = [0]*(mc.width*mc.height)
     for i in range(mc.width*mc.height):
         if sm.terrainMap[i] == mc.OCEAN:
@@ -4821,7 +4821,7 @@ def generateTerrainTypes():
             terrainTypes[i] = terrainLargeRiver
         elif sm.terrainMap[i] == mc.LAKE:
             terrainTypes[i] = terrainIce
- 
+
     print "Finished generating terrain types."
     return terrainTypes
 
@@ -4835,7 +4835,7 @@ def addRivers():
             placeRiversInPlot(x,y)
 
 ##    rm.printRiverAndTerrainAlign()
-            
+
     #peaks and rivers don't always mix well graphically, so lets eliminate
     #these potential glitches. Basically if there are adjacent peaks on both
     #sides of a river, either in a cardinal direction or diagonally, they
@@ -4878,7 +4878,7 @@ def addRivers():
                             plot.setPlotType(PlotTypes.PLOT_HILLS,True,True)
                             sm.plotMap[ii] = mc.HILLS
                             break
-    
+
 def placeRiversInPlot(x,y):
     gc = CyGlobalContext()
     pmap = gc.getMap()
@@ -4904,7 +4904,7 @@ def placeRiversInPlot(x,y):
         elif rm.riverMap2[ii] == rm.W:
             plot.setNOfRiver(True,CardinalDirectionTypes.CARDINALDIRECTION_WEST)
 
-            
+
 def addLakes():
     print "Adding Lakes"
     gc = CyGlobalContext()
@@ -4921,12 +4921,12 @@ def addLakes():
             if sm.terrainMap[GetIndex(x,y)] == mc.LAKE:
                 plot = mmap.plot(x,y)
                 plot.setTerrainType(terrainLake,True,True)
-                
+
     oceanMap.defineAreas(isSmallWaterMatch)
 ##    oceanMap.PrintList(oceanMap.areaList)
 ##    oceanMap.PrintAreaMap()
 
-        
+
 def addFeatures():
     NiTextOut("Generating Large Rivers  ...")
     print "Adding Large Rivers"
@@ -4943,7 +4943,7 @@ def addFeatures():
                     plot.setFeatureType(featureRiverFord,0)
 
 ## nothing should be done here anymore, because DLL is used instead
-## the calls are here: def afterGeneration():                
+## the calls are here: def afterGeneration():
     return
 
 def europeMatch(x,y):
@@ -4955,7 +4955,7 @@ def europeMatch(x,y):
 def isAllAdjacentPlotTerrainType(x, y, terrainType):
     gc = CyGlobalContext()
     mmap = gc.getMap()
-    
+
     for direction in range(1,9,1):
         xx,yy = GetXYFromDirection(x, y, direction)
         plot = mmap.plot(xx,yy)
@@ -4966,7 +4966,7 @@ def isAllAdjacentPlotTerrainType(x, y, terrainType):
 def isAnyAdjacentPlotTerrainType(x, y, terrainType):
     gc = CyGlobalContext()
     mmap = gc.getMap()
-    
+
     for direction in range(1,9,1):
         xx,yy = GetXYFromDirection(x, y, direction)
         plot = mmap.plot(xx,yy)
@@ -4977,7 +4977,7 @@ def isAnyAdjacentPlotTerrainType(x, y, terrainType):
 def isAnyAdjacentPlotType(x, y, plotType):
     gc = CyGlobalContext()
     mmap = gc.getMap()
-    
+
     for direction in range(1,9,1):
         xx,yy = GetXYFromDirection(x, y, direction)
         plot = mmap.plot(xx,yy)
@@ -4986,16 +4986,16 @@ def isAnyAdjacentPlotType(x, y, plotType):
     return False
 
 def generateShallowCoast():
-    
+
     gc = CyGlobalContext()
     mmap = gc.getMap()
     am = Areamap(mc.hmWidth,mc.hmHeight,True,True)
     terrainCoast = TerrainTypes.TERRAIN_COAST
     terrainShallowCoast = TerrainTypes.TERRAIN_SHALLOW_COAST
-    
+
     shallowCoastChance = 0.2 # Baseline chance for converting coast to shallow coast
     shallowCostAdjacentChance = 0.4 # Higher chance if there's already adjacent shallow coast
-    
+
     # Convert some patches of (regular) coast to shallow coasts
     for y in range(mc.height):
         for x in range(mc.width):
@@ -5009,7 +5009,7 @@ def generateShallowCoast():
                         plot.setTerrainType(terrainShallowCoast, True, True)
 
 def generateShrubland():
-    
+
     gc = CyGlobalContext()
     mmap = gc.getMap()
     terrainShrubland = TerrainTypes.TERRAIN_SHRUBLAND
@@ -5020,8 +5020,8 @@ def generateShrubland():
 
     shrublandChance = 0.5 # Baseline chance for converting terrains around desert to shrubland
     shrublandNextToShrublandChance = 0.5 # Chance to create Shrubland next to other Shrubland
-    
-    # Convert some prairie that's adjaceant to desert to shrubland 
+
+    # Convert some prairie that's adjaceant to desert to shrubland
     for y in range(mc.height):
         for x in range(mc.width):
             plot = mmap.plot(x,y)
@@ -5041,7 +5041,7 @@ def generateShrubland():
                                 plot.setPlotType(PlotTypes.PLOT_HILLS,True,True)
 
 def generateTaiga():
-    
+
     gc = CyGlobalContext()
     mmap = gc.getMap()
     terrainTaiga = TerrainTypes.TERRAIN_TAIGA
@@ -5049,10 +5049,10 @@ def generateTaiga():
     terrainTundra = TerrainTypes.TERRAIN_TUNDRA
     terrainPrairie = TerrainTypes.TERRAIN_PLAINS
     terrainPlains = TerrainTypes.TERRAIN_PLAINS_FERTILE
-    
+
     tundraToTaigaChance = 0.4 # Baseline chance to convert Tundra To Taiga
     taigaNearTundraChance = 0.1 # Baseline chance for converting other terrain next to Tundar to Taiga
-    
+
     # Convert some plot to Taiga
     for y in range(mc.height):
         for x in range(mc.width):
@@ -5072,7 +5072,7 @@ def generateTaiga():
                             plot.setTerrainType(terrainTaiga, True, True)
                             # Generate some Hills
                             iRandPlotType = PRand.random()
-                            if iRandPlotType <= 0.2: 
+                            if iRandPlotType <= 0.2:
                                 plot.setPlotType(PlotTypes.PLOT_HILLS,True,True)
 
 def generateRockSteppes():
@@ -5082,10 +5082,10 @@ def generateRockSteppes():
     terrainPrairie = TerrainTypes.TERRAIN_PLAINS
     terrainPlains = TerrainTypes.TERRAIN_PLAINS_FERTILE
     terrainRockSteppes = TerrainTypes.TERRAIN_ROCK_STEPPES
-    
+
     rockSteppesChance = 0.25 # Baseline chance for converting terrain
-    
-    # Convert 3x3 of flat fertile river-less land to rock steppes to reflect arid land  
+
+    # Convert 3x3 of flat fertile river-less land to rock steppes to reflect arid land
     for y in range(mc.height):
         for x in range(mc.width):
             plot = mmap.plot(x,y)
@@ -5101,7 +5101,7 @@ def generateRockSteppes():
                                     if iRandPlotType <= mc.complementaryHillsCoeff:
                                         plot.setPlotType(PlotTypes.PLOT_HILLS,True,True)
 
-    
+
     for y in range(mc.height):
         for x in range(mc.width):
             plot = mmap.plot(x,y)
@@ -5122,7 +5122,7 @@ def generateWetland():
     terrainWetland = TerrainTypes.TERRAIN_WETLAND
     terrainDesert = TerrainTypes.TERRAIN_DESERT
     terrainTundra = TerrainTypes.TERRAIN_TUNDRA
-    
+
     wetlandChance = 0.1 # Baseline chance for converting terrain
     wetlandAdjacentChance = 0.5 # Higher chance if there's already adjacent wetland
     wetlandHillChance = 0.5
@@ -5142,7 +5142,7 @@ def generateWetland():
                         else:
                             if PRand.random() <= wetlandChance:
                                 plot.setTerrainType(terrainWetland, True, True)
-    
+
     # Convert non-dry plots adjacent to lakes and coast
     for y in range(mc.height):
         for x in range(mc.width):
@@ -5156,7 +5156,7 @@ def generateWetland():
                         else:
                             if PRand.random() <= wetlandChance:
                                 plot.setTerrainType(terrainWetland, True, True)
-                        
+
 def afterGeneration():
 
     # Those are scaled depending on map size, and will scale also if new map sizes are introduced
@@ -5166,10 +5166,10 @@ def afterGeneration():
     gc = CyGlobalContext()
     mmap = gc.getMap()
     em.initialize()
-    
+
     europeEast = EuropeTypes.EUROPE_EAST
     europeWest = EuropeTypes.EUROPE_WEST
-    
+
     for y in range(mc.height):
         for x in range(mc.width):
             i = GetIndex(x,y)
@@ -5192,7 +5192,7 @@ def afterGeneration():
                         landFound = True
             if landFound == False:
                 em.europeMap[i] = 1
-                
+
     europeAreas = Areamap(mc.width,mc.height,False,False)
     europeAreas.defineAreas(europeMatch)
 ##    europeAreas.PrintAreaMap()
@@ -5392,7 +5392,7 @@ def createIce():
 ##cm.printTempMap(cm.summerTempsMap)
 ##cm.printTempMap(cm.winterTempsMap)
 ##cm.printTempMap(cm.averageTempMap)
-            
+
 if not gameAccess:
     mc.initialize()
     PRand.seed()
@@ -5400,20 +5400,20 @@ if not gameAccess:
     hm.generateHeightMap()
     hm.combineMaps()
     hm.calculateSeaLevel()
-    
+
     hm.fillInLakes()
     hm.addWaterBands()
-    
+
     cm.createClimateMaps()
     sm.initialize()
     rm.generateRiverMap()
-    
+
     rm.printRiverMap()
     rm.printLakeMap()
     rm.printLakeIDMap()
-    
+
     rm.printRiverAndTerrainAlign(2)
-    
+
     # mc = MapConstants()
     # PRand = PythonRandom()
     # hm = HeightMap()
@@ -5421,7 +5421,7 @@ if not gameAccess:
     # rm = RiverMap
     # sm = SmallMaps()
     # em = EuropeMap()
-    
+
     # mc.initialize()
     # PRand.seed()
     # hm.performTectonics()
@@ -5429,17 +5429,17 @@ if not gameAccess:
     # hm.combineMaps()
     # hm.calculateSeaLevel()
     # hm.printHeightMap()
-    
+
     # hm.fillInLakes()
     # hm.addWaterBands()
     # hm.printHeightMap()
-    
+
     # cm.createClimateMaps()
     # cm.printRainFallMap(False)
     # sm.initialize()
     # rm.generateRiverMap()
     # hm.printHeightMap()
-    
+
     # sm.printHeightMap()
     # sm.printPlotMap()
     # sm.printTerrainMap()
@@ -5450,27 +5450,27 @@ if not gameAccess:
     # rm.printFlowAndLakesAlign(1)
     # rm.printLakeMap()
     # rm.printLakeIDMap()
-    
+
     # sm.printHeightMap()
     # cm.printTempMap(cm.summerTempsMap)
     # cm.printTempMap(cm.winterTempsMap)
     # cm.printTempMap(cm.averageTempMap)
-     
-    
+
+
     # mc.initialize()
     # PRand.seed()
     # hm.performTectonics()
     # hm.generateHeightMap()
     # hm.combineMaps()
     # hm.calculateSeaLevel()
-    
+
     # hm.fillInLakes()
     # hm.addWaterBands()
-    
+
     # cm.createClimateMaps()
     # sm.initialize()
     # rm.generateRiverMap()
-    
+
     # rm.printRiverMap()
-    
+
     # rm.printLakeMap()

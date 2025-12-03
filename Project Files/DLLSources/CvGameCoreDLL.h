@@ -159,6 +159,9 @@ std::string GetDLLPath(bool bLoadDLLPath = true);
 
 #include "CvGlobals.h"
 
+#include "CvPlayer.h"
+#include "CvPlayerCivEffect.h"
+
 #include "CvPlayerAI.h"
 #include "CvGameCoreUtils.h"
 #include "CvMap.h"

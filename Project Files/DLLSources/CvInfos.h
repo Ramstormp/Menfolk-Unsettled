@@ -2822,6 +2822,7 @@ public:
 	const YieldPriceTable price(TradeLocationTypes eLocation) const;
 	int getPriceChangeThreshold() const;
 	int getPriceCorrectionPercent() const;
+	int getDomesticPriceBonus() const;
 	// R&R, Androrc Price Recovery
 	int getEuropeVolumeAttrition() const;
 	//Androrc End

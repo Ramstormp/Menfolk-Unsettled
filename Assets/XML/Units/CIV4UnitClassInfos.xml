@@ -908,152 +908,152 @@
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_COCA_LEAVES</Type>
-			<Description>TXT_KEY_UNITCLASS_COCA_LEAVES</Description>
+			<Description>TXT_KEY_YIELD_COCA_LEAVES</Description>
 			<DefaultUnit>UNIT_COCA_LEAVES</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_MAPLE_SIRUP</Type>
-			<Description>TXT_KEY_UNITCLASS_MAPLE_SIRUP</Description>
+			<Description>TXT_KEY_YIELD_MAPLE_SIRUP</Description>
 			<DefaultUnit>UNIT_MAPLE_SIRUP</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_KAUTSCHUK</Type>
-			<Description>TXT_KEY_UNITCLASS_KAUTSCHUK</Description>
+			<Description>TXT_KEY_YIELD_KAUTSCHUK</Description>
 			<DefaultUnit>UNIT_KAUTSCHUK</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_COCOA_FRUITS</Type>
-			<Description>TXT_KEY_UNITCLASS_COCOA_FRUITS</Description>
+			<Description>TXT_KEY_YIELD_COCOA_FRUITS</Description>
 			<DefaultUnit>UNIT_COCOA_FRUITS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_COFFEE_BERRIES</Type>
-			<Description>TXT_KEY_UNITCLASS_COFFEE_BERRIES</Description>
+			<Description>TXT_KEY_YIELD_COFFEE_BERRIES</Description>
 			<DefaultUnit>UNIT_COFFEE_BERRIES</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_PEANUTS</Type>
-			<Description>TXT_KEY_UNITCLASS_PEANUTS</Description>
+			<Description>TXT_KEY_YIELD_PEANUTS</Description>
 			<DefaultUnit>UNIT_PEANUTS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_MILK</Type>
-			<Description>TXT_KEY_UNITCLASS_MILK</Description>
+			<Description>TXT_KEY_YIELD_MILK</Description>
 			<DefaultUnit>UNIT_MILK</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_RAW_SALT</Type>
-			<Description>TXT_KEY_UNITCLASS_RAW_SALT</Description>
+			<Description>TXT_KEY_YIELD_RAW_SALT</Description>
 			<DefaultUnit>UNIT_RAW_SALT</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_RED_PEPPER</Type>
-			<Description>TXT_KEY_UNITCLASS_RED_PEPPER</Description>
+			<Description>TXT_KEY_YIELD_RED_PEPPER</Description>
 			<DefaultUnit>UNIT_RED_PEPPER</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_VANILLA_PODS</Type>
-			<Description>TXT_KEY_UNITCLASS_VANILLA_PODS</Description>
+			<Description>TXT_KEY_YIELD_VANILLA_PODS</Description>
 			<DefaultUnit>UNIT_VANILLA_PODS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_COTTON</Type>
-			<Description>TXT_KEY_UNITCLASS_COTTON</Description>
+			<Description>TXT_KEY_YIELD_COTTON</Description>
 			<DefaultUnit>UNIT_COTTON</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_INDIGO</Type>
-			<Description>TXT_KEY_UNITCLASS_INDIGO</Description>
+			<Description>TXT_KEY_YIELD_INDIGO</Description>
 			<DefaultUnit>UNIT_INDIGO</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_LOGWOOD</Type>
-			<Description>TXT_KEY_UNITCLASS_LOGWOOD</Description>
+			<Description>TXT_KEY_YIELD_LOGWOOD</Description>
 			<DefaultUnit>UNIT_LOGWOOD</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_COCHINEAL</Type>
-			<Description>TXT_KEY_UNITCLASS_COCHINEAL</Description>
+			<Description>TXT_KEY_YIELD_COCHINEAL</Description>
 			<DefaultUnit>UNIT_COCHINEAL</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_WOOL</Type>
-			<Description>TXT_KEY_UNITCLASS_WOOL</Description>
+			<Description>TXT_KEY_YIELD_WOOL</Description>
 			<DefaultUnit>UNIT_WOOL</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_GOAT_HIDES</Type>
-			<Description>TXT_KEY_UNITCLASS_GOAT_HIDES</Description>
+			<Description>TXT_KEY_YIELD_GOAT_HIDES</Description>
 			<DefaultUnit>UNIT_GOAT_HIDES</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_PIG_SKIN</Type>
-			<Description>TXT_KEY_UNITCLASS_PIG_SKIN</Description>
+			<Description>TXT_KEY_YIELD_PIG_SKIN</Description>
 			<DefaultUnit>UNIT_PIG_SKIN</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_HIDES</Type>
-			<Description>TXT_KEY_UNITCLASS_HIDES</Description>
+			<Description>TXT_KEY_YIELD_HIDES</Description>
 			<DefaultUnit>UNIT_HIDES</DefaultUnit>
-		</UnitClassInfo>		
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_DOWNS</Type>
-			<Description>TXT_KEY_UNITCLASS_DOWNS</Description>
+			<Description>TXT_KEY_YIELD_DOWNS</Description>
 			<DefaultUnit>UNIT_DOWNS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_WILD_FEATHERS</Type>
-			<Description>TXT_KEY_UNITCLASS_WILD_FEATHERS</Description>
+			<Description>TXT_KEY_YIELD_WILD_FEATHERS</Description>
 			<DefaultUnit>UNIT_WILD_FEATHERS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_FUR</Type>
-			<Description>TXT_KEY_UNITCLASS_FUR</Description>
+			<Description>TXT_KEY_YIELD_FUR</Description>
 			<DefaultUnit>UNIT_FUR</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_PREMIUM_FUR</Type>
-			<Description>TXT_KEY_UNITCLASS_PREMIUM_FUR</Description>
+			<Description>TXT_KEY_YIELDS_PREMIUM_FUR</Description>
 			<DefaultUnit>UNIT_PREMIUM_FUR</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_BARLEY</Type>
-			<Description>TXT_KEY_UNITCLASS_BARLEY</Description>
+			<Description>TXT_KEY_YIELD_BARLEY</Description>
 			<DefaultUnit>UNIT_BARLEY</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_SUGAR</Type>
-			<Description>TXT_KEY_UNITCLASS_SUGAR</Description>
+			<Description>TXT_KEY_YIELD_SUGAR</Description>
 			<DefaultUnit>UNIT_SUGAR</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_FRUITS</Type>
-			<Description>TXT_KEY_UNITCLASS_FRUITS</Description>
+			<Description>TXT_KEY_YIELD_FRUITS</Description>
 			<DefaultUnit>UNIT_FRUITS</DefaultUnit>
-		</UnitClassInfo>		
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_GRAPES</Type>
-			<Description>TXT_KEY_UNITCLASS_GRAPES</Description>
+			<Description>TXT_KEY_YIELD_GRAPES</Description>
 			<DefaultUnit>UNIT_GRAPES</DefaultUnit>
-		</UnitClassInfo>		
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_OLIVES</Type>
-			<Description>TXT_KEY_UNITCLASS_OLIVES</Description>
+			<Description>TXT_KEY_YIELD_OLIVES</Description>
 			<DefaultUnit>UNIT_OLIVES</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_RAPE</Type>
-			<Description>TXT_KEY_UNITCLASS_RAPE</Description>
+			<Description>TXT_KEY_YIELD_RAPE</Description>
 			<DefaultUnit>UNIT_RAPE</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_TOBACCO</Type>
-			<Description>TXT_KEY_UNITCLASS_TOBACCO</Description>
+			<Description>TXT_KEY_YIELD_TOBACCO</Description>
 			<DefaultUnit>UNIT_TOBACCO</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_YERBA_LEAVES</Type>
-			<Description>TXT_KEY_UNITCLASS_YERBA_LEAVES</Description>
+			<Description>TXT_KEY_YIELD_YERBA_LEAVES</Description>
 			<DefaultUnit>UNIT_YERBA_LEAVES</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1065,10 +1065,10 @@
 			<Type>UNITCLASS_FLAX</Type>
 			<Description>TXT_KEY_YIELD_FLAX</Description>
 			<DefaultUnit>UNIT_FLAX</DefaultUnit>
-		</UnitClassInfo>		
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_WHALE_BLUBBER</Type>
-			<Description>TXT_KEY_UNITCLASS_WHALE_BLUBBER</Description>
+			<Description>TXT_KEY_YIELD_WHALE_BLUBBER</Description>
 			<DefaultUnit>UNIT_WHALE_BLUBBER</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1078,142 +1078,142 @@
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_COCOA</Type>
-			<Description>TXT_KEY_UNITCLASS_COCOA</Description>
+			<Description>TXT_KEY_YIELD_COCOA</Description>
 			<DefaultUnit>UNIT_COCOA</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_COFFEE</Type>
-			<Description>TXT_KEY_UNITCLASS_COFFEE</Description>
+			<Description>TXT_KEY_YIELD_COFFEE</Description>
 			<DefaultUnit>UNIT_COFFEE</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_ROASTED_PEANUTS</Type>
-			<Description>TXT_KEY_UNITCLASS_ROASTED_PEANUTS</Description>
+			<Description>TXT_KEY_YIELD_ROASTED_PEANUTS</Description>
 			<DefaultUnit>UNIT_ROASTED_PEANUTS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_CHEESE</Type>
-			<Description>TXT_KEY_UNITCLASS_CHEESE</Description>
+			<Description>TXT_KEY_YIELD_CHEESE</Description>
 			<DefaultUnit>UNIT_CHEESE</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_SALT</Type>
-			<Description>TXT_KEY_UNITCLASS_SALT</Description>
+			<Description>TXT_KEY_YIELD_SALT</Description>
 			<DefaultUnit>UNIT_SALT</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_SPICES</Type>
-			<Description>TXT_KEY_UNITCLASS_SPICES</Description>
+			<Description>TXT_KEY_YIELD_SPICES</Description>
 			<DefaultUnit>UNIT_SPICES</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_VANILLA</Type>
-			<Description>TXT_KEY_UNITCLASS_VANILLA</Description>
+			<Description>TXT_KEY_YIELD_VANILLA</Description>
 			<DefaultUnit>UNIT_VANILLA</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_CHOCOLATE</Type>
-			<Description>TXT_KEY_UNITCLASS_CHOCOLATE</Description>
+			<Description>TXT_KEY_YIELD_CHOCOLATE</Description>
 			<DefaultUnit>UNIT_CHOCOLATE</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_CLOTH</Type>
-			<Description>TXT_KEY_UNITCLASS_CLOTH</Description>
+			<Description>TXT_KEY_YIELD_CLOTH</Description>
 			<DefaultUnit>UNIT_CLOTH</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_COLOURED_CLOTH</Type>
-			<Description>TXT_KEY_UNITCLASS_COLOURED_CLOTH</Description>
+			<Description>TXT_KEY_YIELD_COLOURED_CLOTH</Description>
 			<DefaultUnit>UNIT_COLOURED_CLOTH</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_FESTIVE_CLOTHES</Type>
-			<Description>TXT_KEY_UNITCLASS_FESTIVE_CLOTHES</Description>
+			<Description>TXT_KEY_YIELD_FESTIVE_CLOTHES</Description>
 			<DefaultUnit>UNIT_FESTIVE_CLOTHES</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_WOOL_CLOTH</Type>
-			<Description>TXT_KEY_UNITCLASS_WOOL_CLOTH</Description>
+			<Description>TXT_KEY_YIELD_WOOL_CLOTH</Description>
 			<DefaultUnit>UNIT_WOOL_CLOTH</DefaultUnit>
-		</UnitClassInfo>		
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_COLOURED_WOOL_CLOTH</Type>
-			<Description>TXT_KEY_UNITCLASS_COLOURED_WOOL_CLOTH</Description>
+			<Description>TXT_KEY_YIELD_COLOURED_WOOL_CLOTH</Description>
 			<DefaultUnit>UNIT_COLOURED_WOOL_CLOTH</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_EVERYDAY_CLOTHES</Type>
-			<Description>TXT_KEY_UNITCLASS_EVERYDAY_CLOTHES</Description>
+			<Description>TXT_KEY_YIELD_EVERYDAY_CLOTHES</Description>
 			<DefaultUnit>UNIT_EVERYDAY_CLOTHES</DefaultUnit>
-		</UnitClassInfo>		
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_PIG_LEATHER</Type>
-			<Description>TXT_KEY_UNITCLASS_PIG_LEATHER</Description>
+			<Description>TXT_KEY_YIELD_PIG_LEATHER</Description>
 			<DefaultUnit>UNIT_PIG_LEATHER</DefaultUnit>
-		</UnitClassInfo>		
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_LEATHER</Type>
-			<Description>TXT_KEY_UNITCLASS_LEATHER</Description>
+			<Description>TXT_KEY_YIELD_LEATHER</Description>
 			<DefaultUnit>UNIT_LEATHER</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_GOAT_HIDE_BOOTS</Type>
-			<Description>TXT_KEY_UNITCLASS_GOAT_HIDE_BOOTS</Description>
+			<Description>TXT_KEY_YIELD_GOAT_HIDE_BOOTS</Description>
 			<DefaultUnit>UNIT_GOAT_HIDE_BOOTS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_PADDED_LEATHER_COATS</Type>
-			<Description>TXT_KEY_UNITCLASS_PADDED_LEATHER_COATS</Description>
+			<Description>TXT_KEY_YIELD_PADDED_LEATHER_COATS</Description>
 			<DefaultUnit>UNIT_PADDED_LEATHER_COATS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_COATS</Type>
-			<Description>TXT_KEY_UNITCLASS_COATS</Description>
+			<Description>TXT_KEY_YIELD_COATS</Description>
 			<DefaultUnit>UNIT_COATS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_PREMIUM_COATS</Type>
-			<Description>TXT_KEY_UNITCLASS_PREMIUM_COATS</Description>
+			<Description>TXT_KEY_YIELD_PREMIUM_COATS</Description>
 			<DefaultUnit>UNIT_PREMIUM_COATS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_BEER</Type>
-			<Description>TXT_KEY_UNITCLASS_BEER</Description>
+			<Description>TXT_KEY_YIELD_BEER</Description>
 			<DefaultUnit>UNIT_BEER</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_RUM</Type>
-			<Description>TXT_KEY_UNITCLASS_RUM</Description>
+			<Description>TXT_KEY_YIELD_RUM</Description>
 			<DefaultUnit>UNIT_RUM</DefaultUnit>
-		</UnitClassInfo>	
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_HOOCH</Type>
-			<Description>TXT_KEY_UNITCLASS_HOOCH</Description>
+			<Description>TXT_KEY_YIELD_HOOCH</Description>
 			<DefaultUnit>UNIT_HOOCH</DefaultUnit>
-		</UnitClassInfo>		
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_WINE</Type>
-			<Description>TXT_KEY_UNITCLASS_WINE</Description>
+			<Description>TXT_KEY_YIELD_WINE</Description>
 			<DefaultUnit>UNIT_WINE</DefaultUnit>
-		</UnitClassInfo>	
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_OLIVE_OIL</Type>
-			<Description>TXT_KEY_UNITCLASS_OLIVE_OIL</Description>
+			<Description>TXT_KEY_YIELD_OLIVE_OIL</Description>
 			<DefaultUnit>UNIT_OLIVE_OIL</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_RAPE_OIL</Type>
-			<Description>TXT_KEY_UNITCLASS_RAPE_OIL</Description>
+			<Description>TXT_KEY_YIELD_RAPE_OIL</Description>
 			<DefaultUnit>UNIT_RAPE_OIL</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_CIGARS</Type>
-			<Description>TXT_KEY_UNITCLASS_CIGARS</Description>
+			<Description>TXT_KEY_YIELD_CIGARS</Description>
 			<DefaultUnit>UNIT_CIGARS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_YERBA_TEA</Type>
-			<Description>TXT_KEY_UNITCLASS_YERBA_TEA</Description>
+			<Description>TXT_KEY_YIELD_YERBA_TEA</Description>
 			<DefaultUnit>UNIT_YERBA_TEA</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1228,22 +1228,22 @@
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_WHALE_OIL</Type>
-			<Description>TXT_KEY_UNITCLASS_WHALE_OIL</Description>
+			<Description>TXT_KEY_YIELD_WHALE_OIL</Description>
 			<DefaultUnit>UNIT_WHALE_OIL</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_POTTERY</Type>
-			<Description>TXT_KEY_UNITCLASS_POTTERY</Description>
+			<Description>TXT_KEY_YIELD_POTTERY</Description>
 			<DefaultUnit>UNIT_POTTERY</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_FURNITURE</Type>
-			<Description>TXT_KEY_UNITCLASS_FURNITURE</Description>
+			<Description>TXT_KEY_YIELD_FURNITURE</Description>
 			<DefaultUnit>UNIT_FURNITURE</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_PADDED_FURNITURE</Type>
-			<Description>TXT_KEY_UNITCLASS_PADDED_FURNITURE</Description>
+			<Description>TXT_KEY_YIELD_PADDED_FURNITURE</Description>
 			<DefaultUnit>UNIT_PADDED_FURNITURE</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1263,12 +1263,12 @@
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_CANNONS</Type>
-			<Description>TXT_KEY_UNITCLASS_CANNONS</Description>
+			<Description>TXT_KEY_YIELD_CANNONS</Description>
 			<DefaultUnit>UNIT_CANNONS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_BLACK_POWDER</Type>
-			<Description>TXT_KEY_UNITCLASS_BLACK_POWDER</Description>
+			<Description>TXT_KEY_YIELD_BLACK_POWDER</Description>
 			<DefaultUnit>UNIT_BLACK_POWDER</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1313,22 +1313,22 @@
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_FIELD_WORKER_TOOLS</Type>
-			<Description>TXT_KEY_UNITCLASS_FIELD_WORKER_TOOLS</Description>
+			<Description>TXT_KEY_YIELD_FIELD_WORKER_TOOLS</Description>
 			<DefaultUnit>UNIT_FIELD_WORKER_TOOLS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_HOUSEHOLD_GOODS</Type>
-			<Description>TXT_KEY_UNITCLASS_HOUSEHOLD_GOODS</Description>
+			<Description>TXT_KEY_YIELD_HOUSEHOLD_GOODS</Description>
 			<DefaultUnit>UNIT_HOUSEHOLD_GOODS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_LUXURY_GOODS</Type>
-			<Description>TXT_KEY_UNITCLASS_LUXURY_GOODS</Description>
+			<Description>TXT_KEY_YIELD_LUXURY_GOODS</Description>
 			<DefaultUnit>UNIT_LUXURY_GOODS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_TRADE_GOODS</Type>
-			<Description>TXT_KEY_UNITCLASS_TRADE_GOODS</Description>
+			<Description>TXT_KEY_YIELD_TRADE_GOODS</Description>
 			<DefaultUnit>UNIT_TRADE_GOODS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>

@@ -165,10 +165,10 @@ bool CyTeam::isFatherConvinced(int /*FatherTypes*/ eFather) const
 {
 	return m_pTeam ? m_pTeam->isFatherConvinced((FatherTypes)eFather) : false;
 }
-void CyTeam::setFatherConvinced(int /*FatherTypes*/ eFather, bool bValue) const
-{
-	m_pTeam->setFatherConvinced((FatherTypes)eFather, true);
-}
+//oid CyTeam::setFatherConvinced(int /*FatherTypes*/ eFather, bool bValue) const
+//{
+//	m_pTeam ? m_pTeam->setFatherConvinced((FatherTypes)eFather, true);
+//}
 // Ramstormp - end
 
 // TAC - Python Export - koma13 - START

@@ -5197,7 +5197,7 @@ bool CvUnit::canSailToAfrica(const CvPlot* pPlot, UnitTravelStates eNewState) co
 	case UNIT_TRAVEL_STATE_FROM_EUROPE: // Ramstormp, PTSD, Give me a triangle
 		return true;
 		break;
-	case UNIT_TRAVEL_STATE_FROM_EUROPE:
+	//case UNIT_TRAVEL_STATE_FROM_EUROPE:
 	case UNIT_TRAVEL_STATE_FROM_AFRICA:
 	case UNIT_TRAVEL_STATE_FROM_PORT_ROYAL:
 	case UNIT_TRAVEL_STATE_TO_EUROPE:

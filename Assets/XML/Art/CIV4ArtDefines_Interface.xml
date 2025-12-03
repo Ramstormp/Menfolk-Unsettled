@@ -914,5 +914,9 @@
         <Type>INTERFACE_EUROPE_BOX_CARGO_GOODS</Type>
         <Path>Art/Interface/Screens/Europe/box_cargo_goods.dds</Path>
       </InterfaceArtInfo>
+	    <InterfaceArtInfo>
+            <Type>INTERFACE_EUROPE_BOX_CARGO_HOLD</Type>
+            <Path>Art/Interface/Screens/Europe/box_cargo_hold.dds</Path>
+        </InterfaceArtInfo>
 	</InterfaceArtInfos>
 </Civ4ArtDefines>

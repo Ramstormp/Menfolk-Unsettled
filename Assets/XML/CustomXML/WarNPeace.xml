@@ -1,0 +1,179 @@
+################################### War and Peace Script ##########################################
+## Started by The_J
+## Modified by Platyping
+##
+## Change WarNPeace.loadEvents("Mods/WarNPeaceScript/Assets/XML/CustomXML/WarNPeace.xml") in CvEventManager
+## to point to correct location after merging to own mods
+##
+## <Attacker> and <Defender> Specific Civilization, Specific Leader or "ALL" to select All
+## <bWar> 1: War	 0: Peace
+## <sTriggerMap> Specifices Specific Map to Trigger
+## <sIgnoreMap> Specifices Specific Map to Ignore
+## <iDate> "NONE" to ignore, "-" to represent BC
+## <iTurn> "-1" to ignore, <iTurn> overwrites <iDate>
+## <bPermanentWar> "1" to make War Status Permanent
+## <bForceWar> "1" to ignore all checks like vassals, force peace, has met, except own team players
+## <Message> "NONE" to ignore, else adds a pop up for human player with specified text
+##
+###############################################################################################
+
+<SkriptInfo>
+		<Event>
+			<Attacker>CIVILIZATION_IROQUOIS</Attacker>
+			<Defender>CIVILIZATION_ALGONQUIAN</Defender>
+			<bWar>1</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1630</iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>1</bForceWar>
+			<Message>TXT_KEY_IROQUOIS_WAR_ALGONQUIN</Message>
+		</Event>
+		<Event>
+			<Attacker>CIVILIZATION_IROQUOIS</Attacker>
+			<Defender>CIVILIZATION_HURON</Defender>
+			<bWar>1</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1631</iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>1</bForceWar>
+			<Message>TXT_KEY_IROQUOIS_WAR_HURON</Message>
+		</Event>
+		<Event>
+			<Attacker>CIVILIZATION_IROQUOIS</Attacker>
+			<Defender>CIVILIZATION_FRANCE</Defender>
+			<bWar>1</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1685</iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>1</bForceWar>
+			<Message>TXT_KEY_IROQUOIS_WAR_FRANCE</Message>
+		</Event>
+		
+		<Event>
+			<Attacker>CIVILIZATION_FRANCE</Attacker>
+			<Defender>CIVILIZATION_IROQUOIS</Defender>
+			<bWar>1</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1632</iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>1</bForceWar>
+			<Message>TXT_KEY_FRANCE_WAR_IROQUOIS</Message>
+		</Event>
+		<Event>
+			<Attacker>CIVILIZATION_FRANCE</Attacker>
+			<Defender>CIVILIZATION_ENGLAND</Defender>
+			<bWar>1</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1701</iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>1</bForceWar>
+			<Message>TXT_KEY_FRANCE_WAR_ENGLAND</Message>
+		</Event>
+		<Event>
+			<Attacker>CIVILIZATION_HURON</Attacker>
+			<Defender>CIVILIZATION_ENGLAND</Defender>
+			<bWar>1</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1701</iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>1</bForceWar>
+			<Message>NONE</Message>
+		</Event>
+		<Event>
+			<Attacker>CIVILIZATION_HURON</Attacker>
+			<Defender>CIVILIZATION_IROQUIOS</Defender>
+			<bWar>0</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1701</iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>1</bForceWar>
+			<Message>NONE</Message>
+		</Event>
+		<Event>
+			<Attacker>CIVILIZATION_FRANCE</Attacker>
+			<Defender>CIVILIZATION_CHEROKEE</Defender>
+			<bWar>1</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1764</iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>0</bForceWar>
+			<Message>NONE</Message>
+		</Event>
+		<Event>
+			<Attacker>CIVILIZATION_ENGLAND</Attacker>
+			<Defender>CIVILIZATION_ALGONQUIAN</Defender>
+			<bWar>1</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1675</iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>1</bForceWar>
+			<Message>TXT_KEY_KING_PHILIPS_WAR</Message>
+		</Event>	
+		
+		<Event>
+			<Attacker>CIVILIZATION_ENGLAND</Attacker>
+			<Defender>CIVILIZATION_FRANCE</Defender>
+			<bWar>1</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1764</iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>1</bForceWar>
+			<Message>TXT_KEY_ENGLAND_WAR_WITH_FRANCE</Message>
+		</Event>	
+		<Event>
+			<Attacker>CIVILIZATION_DUTCH_EUROPE</Attacker>
+			<Defender>CIVILIZATION_SPAIN_EUROPE</Defender>
+			<bWar>1</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1568</iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>1</bForceWar>
+			<Message>TXT_KEY_EIGHTY_YEARS_WAR</Message>
+		</Event>
+		<Event>
+			<Attacker>CIVILIZATION_SPAIN_EUROPE</Attacker>
+			<Defender>CIVILIZATION_ENGLAND_EUROPE</Defender>
+			<bWar>1</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1588</iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>1</bForceWar>
+			<Message>TXT_KEY_SPAIN_WAR_WITH_ENGLAND</Message>
+		</Event>
+		<Event>
+			<Attacker>CIVILIZATION_SPAIN</Attacker>
+			<Defender>CIVILIZATION_INCA</Defender>
+			<bWar>1</bWar>
+			<sTriggerMap>NONE</sTriggerMap>
+			<sIgnoreMap>NONE</sIgnoreMap>
+			<iDate>1532<iDate>
+			<iTurn>-1</iTurn>
+			<bPermanentWar>0</bPermanentWar>
+			<bForceWar>1</bForceWar>
+			<Message>TXT_KEY_SPAIN_WAR_WITH_INCA</Message>
+		</Event>		
+</SkriptInfo>

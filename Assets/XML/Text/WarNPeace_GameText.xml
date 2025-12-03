@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by XMLSPY 2004 Professional Ed. Release 2, Installed Multi + SMP for 3 users (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - New -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_IROQUOIS_WAR_ALGONQUIAN</Tag>
+		<English>The Iroquois nations have declared war on the Algonquin in order to disrupt trade with the Europeans.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IROQUOIS_WAR_HURON</Tag>
+		<English>The Iroquis nations have begun killing Huron traders.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FRANCE_WAR_IROQUOIS</Tag>
+		<English>The French have had enough of the Iroquois. War has begun.</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_ENGLAND_WAR_WITH_FRANCE</Tag>
+		<English>England has declared war on France.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EIGHTY_YEARS_WAR</Tag>
+		<English>Eighty Years War, (1568-1648), the war of Netherlands independence from Spain, which led to the separation of the northern and southern Netherlands and to the formation of the United Provinces of the Netherlands (the Dutch Republic).</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPAIN_WAR_WITH_INCA</Tag>
+		<English>On November 16, 1532, Francisco Pizarro, the Spanish explorer and conquistador, springs a trap on the Incan emperor, Atahualpa. With fewer than 200 men against several thousand, Pizarro lures Atahualpa to a feast in the emperor's honor and then opens fire on the unarmed Incans.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPANISH_ARMADA</Tag>
+		<English>In the late 1580s, Queen Elizabeth's support of the Dutch rebels in the Spanish Netherlands led King Philip II of Spain to plan the conquest of England. A giant Spanish invasion fleet was completed by 1587, but Sir Francis Drake's daring raid on the port of Cadiz delayed the Armada's departure until May 1588. The Invincible Armada consisted of 130 ships and carried 2,500 guns and 30,000 men, two-thirds of them soldiers. Delayed by storms, the Armada did not reach the southern coast of England until late July. By that time the British were ready.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KING_PHILIPS_WAR</Tag>
+		<English>In January 1675, Christian Indian John Sassamon warned Plymouth Colony that Philip planned to attack English settlements. The English ignored the warning and soon found Sassamon's murdered body in an icy pond. A jury made up of colonists and Indians found three Wampanoag men guilty for Sassamon's murder and hanged them on June 8, 1675. Their execution incensed Philip, whom the English had accused of plotting Sassamon's murder, and ignited tensions between the Wampanoag and the colonists, setting the stage for war.</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PEACE_WITH_FRANCE</Tag>
+		<English>England is now at eternal peace with France.</English>
+	</TEXT>	
+</Civ4GameText>
