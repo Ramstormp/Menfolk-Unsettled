@@ -60,6 +60,11 @@ protected:
 	std::vector<int> m_achievesTurn;
 	int m_iNumCombatsWon;
 	int m_iNumSeaCombatsWon;
+	// Ramstormp, PTSD, Expeditions - start
+	int m_iExpeditionPoints; 
+	int m_iExpeditionResupplyRate;
+	int m_iExpeditionSupply;
+	// Ramstormp - end
 public:
 	bool isAchieveGained(AchieveTypes eAchieve) const;
 	int getAchieveYear(AchieveTypes eAchieve) const;
@@ -68,7 +73,14 @@ public:
 	void changeNumCombatsWon(int iChange);
 	void changeNumSeaCombatsWon(int iChange); // R&R, ray, Achievments for Sea Combats
 	int getNumCombatsWon();
-	int getNumSeaCombatsWon(); // R&R, ray, Achievments for Sea Combats
+	int getNumSeaCombatsWon(); // R&R, ray, Achievments for Sea Combats 
+	// Ramstormp, PTSD, Expeditions - start
+	int getExpeditionPoints();
+	void changeExpeditionPoints(int iChange);
+	int getExpeditionResupplyRate();
+	int getExpeditionSupply();
+	void changeExpeditionSupply(int iChange);
+	// Ramstormp - end
 	// PatchMod: Achievements END
 
 	void doAIImmigrant(int iIndex); // PatchMod: AI immigration boost START
@@ -80,6 +92,7 @@ public:
 	bool LbD_try_become_expert(CvUnit* convUnit, int base, int increase, int pre_rounds, int l_level);
 	bool LbD_try_get_free(CvUnit* convUnit, int base, int increase, int pre_rounds, int mod_crim, int mod_serv, int l_level);
 	//bool LbDNativeDisease(CvUnit* convUnit, int base, int increase, int pre_rounds, int l_level); // Ramstormp, PTSD, Native Disease
+	void doExpeditionResupply(); // Ramstormp, PTSD, Expeditions
 	// TAC - LbD - Ray - END
 	//TAC Native Mercs
 	void checkForNativeMercs();

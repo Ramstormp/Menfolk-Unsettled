@@ -2328,7 +2328,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNITCLASS_HARLOT</Tag>
 		<English>
-			<Text>Seductive Harlot:Seductive Harlots</Text>
+			<Text>Enticing Attendant:Enticing Attendants</Text>
 			<Gender>Female</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -2357,7 +2357,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HARLOT</Tag>
 		<English>
-			<Text>Seductive Harlot:Seductive Harlots</Text>
+			<Text>Enticing Attendant:Enticing Attendants</Text>
 			<Gender>Female</Gender>
 			<Plural>0:1</Plural>
 		</English>

@@ -20,8 +20,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>14</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>30</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>85</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>80</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>65</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>75</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>1</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>200</iLimitedWarRand>
@@ -421,8 +421,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>7</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>45</iMaxGoldTradePercent>
-            <iMaxWarRand>400</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>100</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>200</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>80</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>90</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>4</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>200</iLimitedWarRand>
@@ -822,8 +822,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>9</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>40</iMaxGoldTradePercent>
-            <iMaxWarRand>400</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>85</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>200</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>65</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>75</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>3</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>200</iLimitedWarRand>
@@ -1223,8 +1223,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>11</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>35</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>125</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>80</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>105</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>100</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>2</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>100</iLimitedWarRand>
@@ -1625,7 +1625,7 @@
             <iRefuseToTalkWarThreshold>13</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>45</iMaxGoldTradePercent>
             <iMaxWarRand>50</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>100</iMaxWarNearbyPowerRatio>
+            <iMaxWarNearbyPowerRatio>80</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>90</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>0</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>100</iLimitedWarRand>
@@ -2025,8 +2025,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>9</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>30</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>250</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>80</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>230</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>120</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>4</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>50</iLimitedWarRand>
@@ -2426,8 +2426,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>11</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>25</iMaxGoldTradePercent>
-            <iMaxWarRand>200</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>120</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>100</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>100</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>2</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>150</iLimitedWarRand>
@@ -2827,8 +2827,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>8</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>45</iMaxGoldTradePercent>
-            <iMaxWarRand>400</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>85</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>200</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>65</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>75</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>5</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>200</iLimitedWarRand>
@@ -3228,8 +3228,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>10</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>40</iMaxGoldTradePercent>
-            <iMaxWarRand>200</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>100</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>80</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>90</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>4</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>100</iLimitedWarRand>
@@ -3629,8 +3629,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>11</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>25</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>125</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>80</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>105</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>100</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>2</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>50</iLimitedWarRand>
@@ -4030,8 +4030,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>7</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>45</iMaxGoldTradePercent>
-            <iMaxWarRand>600</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>100</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>400</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>80</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>90</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>8</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>200</iLimitedWarRand>
@@ -4431,8 +4431,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>11</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>35</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>125</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>80</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>105</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>100</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>2</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>50</iLimitedWarRand>
@@ -4832,8 +4832,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>14</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>30</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>125</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>80</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>105</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>85</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>1</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>200</iLimitedWarRand>
@@ -5233,8 +5233,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>11</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>35</iMaxGoldTradePercent>
-            <iMaxWarRand>400</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>200</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>200</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>180</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>120</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>2</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>200</iLimitedWarRand>
@@ -5634,8 +5634,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>9</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>30</iMaxGoldTradePercent>
-            <iMaxWarRand>200</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>150</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>130</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>120</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>4</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>50</iLimitedWarRand>
@@ -6035,8 +6035,8 @@
             <iBaseChanceGiveNativeSlaves>0</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>11</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>25</iMaxGoldTradePercent>
-            <iMaxWarRand>300</iMaxWarRand>
-            <iMaxWarNearbyPowerRatio>100</iMaxWarNearbyPowerRatio>
+            <iMaxWarRand>200</iMaxWarRand>
+            <iMaxWarNearbyPowerRatio>80</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>100</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>2</iMaxWarMinAdjacentLandPercent>
             <iLimitedWarRand>150</iLimitedWarRand>
@@ -6436,7 +6436,7 @@
             <iBaseChanceGiveNativeSlaves>30</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>14</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarRand>80</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>85</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>4</iMaxWarMinAdjacentLandPercent>
@@ -6853,7 +6853,7 @@
             <iBaseChanceGiveNativeSlaves>30</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>8</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>400</iMaxWarRand>
+            <iMaxWarRand>200</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>100</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>3</iMaxWarMinAdjacentLandPercent>
@@ -7687,7 +7687,7 @@
             <iBaseChanceGiveNativeSlaves>40</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>11</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarRand>80</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>100</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>4</iMaxWarMinAdjacentLandPercent>
@@ -8521,7 +8521,7 @@
             <iBaseChanceGiveNativeSlaves>20</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>8</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarRand>80</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>125</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>6</iMaxWarMinAdjacentLandPercent>
@@ -8938,7 +8938,7 @@
             <iBaseChanceGiveNativeSlaves>20</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>8</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarRand>80</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>125</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>6</iMaxWarMinAdjacentLandPercent>
@@ -9355,7 +9355,7 @@
             <iBaseChanceGiveNativeSlaves>40</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>11</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarRand>80</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>120</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>4</iMaxWarMinAdjacentLandPercent>
@@ -9772,7 +9772,7 @@
             <iBaseChanceGiveNativeSlaves>20</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>7</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>200</iMaxWarRand>
+            <iMaxWarRand>100</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>150</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>6</iMaxWarMinAdjacentLandPercent>
@@ -10189,7 +10189,7 @@
             <iBaseChanceGiveNativeSlaves>20</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>8</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>200</iMaxWarRand>
+            <iMaxWarRand>100</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>125</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>6</iMaxWarMinAdjacentLandPercent>
@@ -10606,7 +10606,7 @@
             <iBaseChanceGiveNativeSlaves>10</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>10</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>300</iMaxWarRand>
+            <iMaxWarRand>200</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>85</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>9</iMaxWarMinAdjacentLandPercent>
@@ -11440,7 +11440,7 @@
             <iBaseChanceGiveNativeSlaves>10</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>8</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>300</iMaxWarRand>
+            <iMaxWarRand>200</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>100</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>6</iMaxWarMinAdjacentLandPercent>
@@ -13108,7 +13108,7 @@
             <iBaseChanceGiveNativeSlaves>10</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>8</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarRand>80</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>120</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>3</iMaxWarMinAdjacentLandPercent>
@@ -13525,7 +13525,7 @@
             <iBaseChanceGiveNativeSlaves>40</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>8</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarRand>80</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>125</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>4</iMaxWarMinAdjacentLandPercent>
@@ -13942,7 +13942,7 @@
             <iBaseChanceGiveNativeSlaves>20</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>11</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarRand>80</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>100</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>6</iMaxWarMinAdjacentLandPercent>
@@ -15193,7 +15193,7 @@
             <iBaseChanceGiveNativeSlaves>30</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>10</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarRand>80</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>85</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>4</iMaxWarMinAdjacentLandPercent>
@@ -16027,7 +16027,7 @@
             <iBaseChanceGiveNativeSlaves>20</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>10</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarRand>80</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>125</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>6</iMaxWarMinAdjacentLandPercent>
@@ -16861,7 +16861,7 @@
             <iBaseChanceGiveNativeSlaves>20</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>8</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarRand>80</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>125</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>6</iMaxWarMinAdjacentLandPercent>
@@ -17278,7 +17278,7 @@
             <iBaseChanceGiveNativeSlaves>20</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>10</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>100</iMaxWarRand>
+            <iMaxWarRand>80</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>125</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>6</iMaxWarMinAdjacentLandPercent>
@@ -17695,7 +17695,7 @@
             <iBaseChanceGiveNativeSlaves>30</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>8</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>200</iMaxWarRand>
+            <iMaxWarRand>100</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>100</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>3</iMaxWarMinAdjacentLandPercent>
@@ -18946,7 +18946,7 @@
             <iBaseChanceGiveNativeSlaves>10</iBaseChanceGiveNativeSlaves>
             <iRefuseToTalkWarThreshold>10</iRefuseToTalkWarThreshold>
             <iMaxGoldTradePercent>100</iMaxGoldTradePercent>
-            <iMaxWarRand>300</iMaxWarRand>
+            <iMaxWarRand>200</iMaxWarRand>
             <iMaxWarNearbyPowerRatio>85</iMaxWarNearbyPowerRatio>
             <iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
             <iMaxWarMinAdjacentLandPercent>9</iMaxWarMinAdjacentLandPercent>

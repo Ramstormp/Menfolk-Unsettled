@@ -1617,7 +1617,13 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 					if (iI == CITY_HOME_PLOT)
 					{
-						iYield += GC.getYieldInfo(eYield).getCityChange() + 2; // Ramstormp, PTSD, added 2
+						iYield += GC.getYieldInfo(eYield).getCityChange();
+						//if (GC.getYieldInfo(eYield).isCargo())
+						//{
+						//	iYield += 2; // Ramstormp, PTSD, added 2
+						//}
+
+
 						//XXX make sure this reflects reality of Col
 						iYield = std::max(iYield, GC.getYieldInfo(eYield).getMinCity());
 					}
@@ -1833,7 +1839,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 		int iWaterCount = 0;
 
-		for (iI = 0; iI < NUM_CITY_PLOTS; iI++)
+		for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
 		{
 		    CvPlot* pLoopPlot = plotCity(iX, iY, iI);
 
@@ -2040,7 +2046,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 	{
 		int iBonusCount = 0;
 		int iLandCount = 0;
-		for (iI = 0; iI < NUM_CITY_PLOTS; iI++)
+		for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
 		{
 			CvPlot* pLoopPlot = plotCity(iX, iY, iI);
 
@@ -14726,7 +14732,7 @@ void CvPlayerAI::AI_doAdvancedStart(bool bNoExit)
 	}
 	else
 	{
-		aeUnitAITypes.push_back(UNITAI_DEFENSIVE);
+		aeUnitAITypes.push_back(UNITAI_COLONIST); // Ramstormpm, PTSD, was Defensive
 	}
 
 

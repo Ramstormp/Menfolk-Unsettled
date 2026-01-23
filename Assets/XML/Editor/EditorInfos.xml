@@ -1623,5 +1623,8 @@
 				</PriceTable>
 			</PriceTables>
 		</Prices>
+		<iEuropeStock/>
+		<iAfricaStock/>
+		<iPortRoyalStock/>
 	</YieldInfo>
 </root>

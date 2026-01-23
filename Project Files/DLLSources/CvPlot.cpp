@@ -4399,7 +4399,7 @@ bool CvPlot::isVisibleEnemyUnit(PlayerTypes ePlayer) const
 // R&R, ray, Natives raiding party - START
 bool CvPlot::isVisibleEnemyUnit(const CvUnit* pUnit) const
 {
-	return (plotCheck(PUF_isEnemy, pUnit->getOwnerINLINE(), (pUnit->isAlwaysHostile(this) || (pUnit->AI_getUnitAIState() == UNITAI_STATE_RAIDING_PARTY) && (!pUnit->getUnitInfo().isAnimal())), NO_PLAYER, NO_TEAM, PUF_isVisible, pUnit->getOwnerINLINE()) != NULL); // Ramstormp, PTSD 7/24, No Crying Wolf or Whale
+	return (plotCheck(PUF_isEnemy, pUnit->getOwnerINLINE(), ((pUnit->isAlwaysHostile(this) || (pUnit->AI_getUnitAIState() == UNITAI_STATE_RAIDING_PARTY)) && (!pUnit->getUnitInfo().isAnimal())), NO_PLAYER, NO_TEAM, PUF_isVisible, pUnit->getOwnerINLINE()) != NULL); // Ramstormp, PTSD 7/24, No Crying Wolf or Whale
 	FAssert(this != NULL);
 	FAssert(pUnit != NULL);
 	FAssert(pUnit->plot() != NULL);
@@ -5070,7 +5070,7 @@ int CvPlot::getUpgradeTimeLeft(ImprovementTypes eImprovement, PlayerTypes ePlaye
 	// WTP, ray, Improvement Growth Modifier - START
 	int iNormalImprovementUpgradeTime = GC.getGameINLINE().getImprovementUpgradeTime(eImprovement);
 	int iUpgradeDurationModifier = GET_PLAYER(ePlayer).getImprovementUpgradeDurationModifier();
-	int iModifiedImprovementUpgradeTime = (iNormalImprovementUpgradeTime * (100 + iUpgradeDurationModifier)) / 100;
+	int iModifiedImpUpgradeTime = (iNormalImprovementUpgradeTime * (100 + iUpgradeDurationModifier)) / 100;
 	int iUpgradeProgress = 0;
 	if (getImprovementType() == eImprovement)
 	{
@@ -5078,7 +5078,7 @@ int CvPlot::getUpgradeTimeLeft(ImprovementTypes eImprovement, PlayerTypes ePlaye
 	}
 
 	//iUpgradeLeft = (GC.getGameINLINE().getImprovementUpgradeTime(eImprovement) - ((getImprovementType() == eImprovement) ? getUpgradeProgress() : 0));
-	iUpgradeLeft = iModifiedImprovementUpgradeTime - iUpgradeProgress;
+	iUpgradeLeft = iModifiedImpUpgradeTime - iUpgradeProgress;
 	// WTP, ray, Improvement Growth Modifier - END
 
 	if (ePlayer == NO_PLAYER)
@@ -6831,7 +6831,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 	{
 		iBestYield = 0;
 
-		for (iI = 0; iI < GC.getNumRouteInfos(); ++iI)
+		for (int iI = 0; iI < GC.getNumRouteInfos(); ++iI)
 		{
 			iBestYield = std::max(iBestYield, GC.getImprovementInfo(eImprovement).getRouteYieldChanges(iI, eYield));
 		}
@@ -7037,6 +7037,12 @@ int CvPlot::calculatePotentialYield(YieldTypes eYield, PlayerTypes ePlayer, Impr
 				{
 					iYield += GC.getYieldInfo(eYield).getCityChange();
 				}
+				// Ramstormp, PTSD, Native bonus for city plots - START
+				//if (pCity->isNative() && iYield > 0)
+				//{
+				//	iYield += 1;
+				//}
+				// Ramstormp - end
 
 				if (eYield != YIELD_FOOD && GC.getYieldInfo(eYield).isCargo())
 				{

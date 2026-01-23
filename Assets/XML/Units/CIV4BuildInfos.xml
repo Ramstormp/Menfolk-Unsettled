@@ -3648,7 +3648,7 @@
 					<Yields>
 						<Yield>
 							<YieldType>YIELD_LUMBER</YieldType>
-							<iYield>20</iYield>
+							<iYield>80</iYield>
 						</Yield>
 					</Yields>
 					<bRemove>1</bRemove>
@@ -3659,7 +3659,7 @@
 					<Yields>
 						<Yield>
 							<YieldType>YIELD_LUMBER</YieldType>
-							<iYield>20</iYield>
+							<iYield>80</iYield>
 						</Yield>
 					</Yields>
 					<bRemove>1</bRemove>
@@ -3670,7 +3670,7 @@
 					<Yields>
 						<Yield>
 							<YieldType>YIELD_LUMBER</YieldType>
-							<iYield>40</iYield>
+							<iYield>70</iYield>
 						</Yield>
 					</Yields>
 					<bRemove>1</bRemove>
@@ -3681,7 +3681,7 @@
 					<Yields>
 						<Yield>
 							<YieldType>YIELD_LUMBER</YieldType>
-							<iYield>20</iYield>
+							<iYield>50</iYield>
 						</Yield>
 					</Yields>
 					<bRemove>1</bRemove>
@@ -3692,7 +3692,7 @@
 					<Yields>
 						<Yield>
 							<YieldType>YIELD_LUMBER</YieldType>
-							<iYield>40</iYield>
+							<iYield>70</iYield>
 						</Yield>
 					</Yields>
 					<bRemove>1</bRemove>
@@ -3725,7 +3725,7 @@
 					<Yields>
 						<Yield>
 							<YieldType>YIELD_LUMBER</YieldType>
-							<iYield>10</iYield>
+							<iYield>40</iYield>
 						</Yield>
 					</Yields>
 					<bRemove>1</bRemove>
@@ -3736,7 +3736,7 @@
 					<Yields>
 						<Yield>
 							<YieldType>YIELD_LUMBER</YieldType>
-							<iYield>10</iYield>
+							<iYield>30</iYield>
 						</Yield>
 					</Yields>
 					<bRemove>1</bRemove>

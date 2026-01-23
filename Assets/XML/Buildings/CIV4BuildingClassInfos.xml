@@ -34,13 +34,23 @@
 			<Type>BUILDINGCLASS_PALACE</Type>
 			<Description>TXT_KEY_BUILDINGCLASS_PALACE</Description>
 			<DefaultBuilding>BUILDING_PALACE</DefaultBuilding>
-			<VictoryThresholds/>
+			<VictoryThresholds>
+				<VictoryThreshold>
+					<VictoryType>VICTORY_CULTURAL</VictoryType>
+					<iThreshold>1</iThreshold>
+				</VictoryThreshold>
+			</VictoryThresholds>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_COLONIAL_CONGRESS</Type>
 			<Description>TXT_KEY_BUILDINGCLASS_COLONIAL_CONGRESS</Description>
 			<DefaultBuilding>BUILDING_COLONIAL_CONGRESS</DefaultBuilding>
-			<VictoryThresholds/>
+			<VictoryThresholds>
+				<VictoryThreshold>
+					<VictoryType>VICTORY_CULTURAL</VictoryType>
+					<iThreshold>1</iThreshold>
+				</VictoryThreshold>
+			</VictoryThresholds>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_VILLAGE_COURT</Type>
@@ -154,7 +164,12 @@
 			<Type>BUILDINGCLASS_OPERA</Type>
 			<Description>TXT_KEY_BUILDINGCLASS_OPERA</Description>
 			<DefaultBuilding>BUILDING_OPERA</DefaultBuilding>
-			<VictoryThresholds/>
+			<VictoryThresholds>
+				<VictoryThreshold>
+					<VictoryType>VICTORY_CULTURAL</VictoryType>
+					<iThreshold>3</iThreshold>
+				</VictoryThreshold>
+			</VictoryThresholds>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_STOCKADE</Type>
@@ -514,13 +529,23 @@
 			<Type>BUILDINGCLASS_PUBLISHING</Type>
 			<Description>TXT_KEY_BUILDINGCLASS_PUBLISHING</Description>
 			<DefaultBuilding>BUILDING_PUBLISHING</DefaultBuilding>
-			<VictoryThresholds/>
+			<VictoryThresholds>
+				<VictoryThreshold>
+					<VictoryType>VICTORY_CULTURAL</VictoryType>
+					<iThreshold>3</iThreshold>
+				</VictoryThreshold>
+			</VictoryThresholds>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_STATUE_GOVERNOR</Type>
 			<Description>TXT_KEY_BUILDINGCLASS_STATUE_GOVERNOR</Description>
 			<DefaultBuilding>BUILDING_STATUE_GOVERNOR</DefaultBuilding>
-			<VictoryThresholds/>
+			<VictoryThresholds>
+				<VictoryThreshold>
+					<VictoryType>VICTORY_CULTURAL</VictoryType>
+					<iThreshold>1</iThreshold>
+				</VictoryThreshold>
+			</VictoryThresholds>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_CHAPEL</Type>
@@ -550,7 +575,12 @@
 			<Type>BUILDINGCLASS_MINSTER</Type>
 			<Description>TXT_KEY_BUILDINGCLASS_MINSTER</Description>
 			<DefaultBuilding>BUILDING_MINSTER</DefaultBuilding>
-			<VictoryThresholds/>
+			<VictoryThresholds>
+				<VictoryThreshold>
+					<VictoryType>VICTORY_CULTURAL</VictoryType>
+					<iThreshold>3</iThreshold>
+				</VictoryThreshold>
+			</VictoryThresholds>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_SCHOOLHOUSE</Type>
@@ -574,7 +604,12 @@
 			<Type>BUILDINGCLASS_GREAT_UNIVERSITY</Type>
 			<Description>TXT_KEY_BUILDINGCLASS_GREAT_UNIVERSITY</Description>
 			<DefaultBuilding>BUILDING_GREAT_UNIVERSITY</DefaultBuilding>
-			<VictoryThresholds/>
+			<VictoryThresholds>
+				<VictoryThreshold>
+					<VictoryType>VICTORY_CULTURAL</VictoryType>
+					<iThreshold>3</iThreshold>
+				</VictoryThreshold>
+			</VictoryThresholds>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_WHALE_OIL_HOUSE</Type>
@@ -802,6 +837,12 @@
 			<Type>BUILDINGCLASS_JAIL</Type>
 			<Description>TXT_KEY_BUILDINGCLASS_JAIL</Description>
 			<DefaultBuilding>BUILDING_JAIL</DefaultBuilding>
+			<VictoryThresholds/>
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_CAMP</Type>
+			<Description>TXT_KEY_BUILDINGCLASS_BASECAMP</Description>
+			<DefaultBuilding>BUILDING_CAMP</DefaultBuilding>
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 	</BuildingClassInfos>

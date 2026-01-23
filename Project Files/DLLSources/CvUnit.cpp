@@ -3617,7 +3617,12 @@ bool CvUnit::canMoveInto(CvPlot const& kPlot, bool bAttack, bool bDeclareWar, bo
 	{
 		return false;
 	}
-
+	// Ramstormp, PTSD, Expeditions - START
+	if (kPlot.isAdjacentNonrevealed(GET_PLAYER(getOwnerINLINE()).getTeam()) && GET_PLAYER(getOwnerINLINE()).getExpeditionPoints() < plot()->movementCost(this, this->plot(), true) && !plot()->isCity() && !plot()->findHighestCulturePlayer() == isNative() && !plot()->findHighestCulturePlayer() == NULL)
+	{
+		return false;
+	}
+	// Ramstormp - END
 	switch (eDomainType)
 	{
 	case DOMAIN_SEA:
@@ -3891,7 +3896,7 @@ void CvUnit::move(CvPlot* pPlot, bool bShow)
 	//End TAC Whaling, ray
 
 	changeMoves(pPlot->movementCost(this, plot()));
-
+	GET_PLAYER(getOwnerINLINE()).changeExpeditionPoints(-(pPlot->movementCost(this, plot(), true))); // Ramstormp, PTSD, Expeditions
 	jumpTo(pPlot->coord(), true, true, bShow, bShow);
 
 	// R&R, Robert Surcouf, Damage on Storm plots, Start
@@ -4787,7 +4792,38 @@ int CvUnit::loadYieldAmount(YieldTypes eYield, int iAmount, bool bTrade)
 	{
 		return 0;
 	}
+	//Ramstormp, Auto-Leave Yields for Domestic Demand and Happiness - Start
+	int iGameSpeedModifier = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getStoragePercent() / 100;
+	CvCity* pCity = plot()->getPlotCity();
+	if (GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_AUTO_LEAVE_YIELDS))
+	{
+		if (isHuman() && pCity != NULL) 
+		{
+			int iDemandAmount = pCity->getYieldDemand(eYield);
+			if (iDemandAmount > 0 && iAmount > iDemandAmount && iAmount == pCity->getYieldStored(eYield))
+			{
+				iAmount -= iDemandAmount;
+			}
+			if (iAmount > 1 && iAmount == iDemandAmount && iAmount == pCity->getYieldStored(eYield))
+			{
+				iAmount = iDemandAmount - 1;
+			}
+		}
+	}
+	/*if (isHuman())
+	{
+		const PlayerTypes eNativePlayer = pCity->getOwnerINLINE();
+		CvPlayerAI& nativePlayer = GET_PLAYER(eNativePlayer);
+		if (nativePlayer.isNative())
+		{
+			if (GET_PLAYER(getOwnerINLINE()).getGold() < GC.getYieldInfo(eYield).getNativeSellPrice() * iAmount)
+			{
+				iAmount = GET_PLAYER(getOwnerINLINE()).getTradeYieldAmount(eYield, this);// GET_PLAYER(getOwnerINLINE()).getGold() / GC.getYieldInfo(eYield).getNativeSellPrice();
+			}
+		}
+	}*/
 
+	// Ramstormp - END
 	CvUnit* const pUnit = plot()->getPlotCity()->createYieldUnit(eYield, getOwnerINLINE(), iAmount);
 	FAssert(pUnit != NULL);
 	if(pUnit != NULL)
@@ -5635,7 +5671,7 @@ void CvUnit::doUnloadYield(int iAmount)
 			// Ramstormp, PTSD, Desired Yields change too quickly for me - start
 			if (isNative())
 			{
-				if (iAmount > 4 * GC.getGameINLINE().getSorenRandNum(pCity->getMaxYieldCapacity(), "change desired yield"))
+				if (iAmount > 10 * GC.getGameINLINE().getSorenRandNum(pCity->getMaxYieldCapacity(), "change desired yield"))
 				{
 					pCity->AI_assignDesiredYield();
 				}

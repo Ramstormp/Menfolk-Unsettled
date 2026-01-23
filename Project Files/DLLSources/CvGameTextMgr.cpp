@@ -3228,6 +3228,23 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		}
 	}
 	// R&R, Robert Surcouf, Damage on Storm plots, End
+	if (pPlot->isAdjacentNonrevealed(GC.getGameINLINE().getActiveTeam()))
+	{
+		PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
+		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		int iExpeditionPoints = kPlayer.getExpeditionPoints();
+		szString.append(NEWLINE);
+		if (iExpeditionPoints > 3)
+		{
+			szString.append(gDLL->getText("TXT_KEY_EXPEDITION_POINTS", iExpeditionPoints));
+		}
+		else
+		{
+			int iExpeditionResupplyTurns = GC.getDefineINT("EXPEDITION_SUPPLY")/kPlayer.getExpeditionSupply();
+			szString.append(gDLL->getText("TXT_KEY_EXPEDITION_SUPPLY", iExpeditionResupplyTurns));
+		}
+	}
+	
 
 }
 
@@ -10809,7 +10826,7 @@ void CvGameTextMgr::setFatherHelp(CvWStringBuffer &szBuffer, FatherTypes eFather
 			eUnit = GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getCivilizationUnits(eUnitClass);
 		}
 		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
-		if (eUnit != NO_UNIT && kPlayer.getGameYearAvailable(eUnit, GC.getGame().getTeamRank(kPlayer.getTeam()) <= GC.getGame().getGameTurnYear()))
+		if (eUnit != NO_UNIT && kPlayer.getGameYearAvailable(eUnit, GC.getGame().getTeamRank(kPlayer.getTeam())) <= GC.getGame().getGameTurnYear())
 		{
 			if (kFatherInfo.getFreeUnits(eUnitClass) > 0)
 			{

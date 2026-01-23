@@ -278,8 +278,8 @@
             <iTaxRateThresholdModifier>0</iTaxRateThresholdModifier>
             <iMaxTaxRateThresholdDecrease>5</iMaxTaxRateThresholdDecrease>
             <iMercantileFactor>-50</iMercantileFactor>
-            <iAfricaSellProfitModifierInPercent>10</iAfricaSellProfitModifierInPercent>
-            <iPortRoyalSellProfitModifierInPercent>10</iPortRoyalSellProfitModifierInPercent>
+            <iAfricaSellProfitModifierInPercent>15</iAfricaSellProfitModifierInPercent>
+            <iPortRoyalSellProfitModifierInPercent>15</iPortRoyalSellProfitModifierInPercent>
             <iDomesticMarketProfitModifierInPercent>0</iDomesticMarketProfitModifierInPercent>
             <iTreasureModifier>0</iTreasureModifier>
             <iGoodUniqueGoodyChanceModifierLand>0</iGoodUniqueGoodyChanceModifierLand>
@@ -769,7 +769,7 @@
                 <UnitStrengthModifier>
                     <UnitClass>UNITCLASS_ROYAL_DRAGOON</UnitClass>
                     <iCombatModifier>10</iCombatModifier>
-                </UnitStrengthModifier>	
+                </UnitStrengthModifier>
             </UnitStrengthModifiers>
             <FreeBuildingClasses/>
             <GoodyFactors/>
@@ -803,13 +803,13 @@
             <iKingAttitudeChange>0</iKingAttitudeChange>
             <iCityDefense>0</iCityDefense>
             <iLandPriceDiscount>0</iLandPriceDiscount>
-            <iRecruitPriceDiscount>20</iRecruitPriceDiscount>
+            <iRecruitPriceDiscount>10</iRecruitPriceDiscount>
             <iRecruitPriceDiscountAfrica>0</iRecruitPriceDiscountAfrica>
             <iRecruitPriceDiscountPortRoyal>0</iRecruitPriceDiscountPortRoyal>
             <iEuropeTravelTimeModifier>0</iEuropeTravelTimeModifier>
             <iImmigrationThresholdModifier>0</iImmigrationThresholdModifier>
             <iPopGrowthThresholdModifier>0</iPopGrowthThresholdModifier>
-            <iCultureLevelModifier>-25</iCultureLevelModifier>
+            <iCultureLevelModifier>-15</iCultureLevelModifier>
             <iPioneerSpeedModifier>0</iPioneerSpeedModifier>
             <iImprovementPriceModifier>0</iImprovementPriceModifier>
             <iImprovementGrowthTimeModifier>0</iImprovementGrowthTimeModifier>
@@ -992,7 +992,7 @@
             <YieldModifiers>
                 <YieldModifier>
                     <YieldType>YIELD_BELLS</YieldType>
-                    <iYield>25</iYield>
+                    <iYield>15</iYield>
                 </YieldModifier>
             </YieldModifiers>
             <TaxYieldModifiers/>
@@ -1211,7 +1211,7 @@
             <CityExtraYields>
                 <CityExtraYield>
                     <YieldType>YIELD_HAMMERS</YieldType>
-                    <iYield>2</iYield>
+                    <iYield>1</iYield>
                 </CityExtraYield>
             </CityExtraYields>
             <ExtraYieldThresholds/>
@@ -1239,15 +1239,15 @@
               <YieldModifiers>
                <YieldModifier>
                     <YieldType>YIELD_TOOLS</YieldType>
-                    <iYield>30</iYield>
+                    <iYield>20</iYield>
                 </YieldModifier>
                 <YieldModifier>
                     <YieldType>YIELD_STONE</YieldType>
-                    <iYield>30</iYield>
+                    <iYield>20</iYield>
                 </YieldModifier>
                 <YieldModifier>
                     <YieldType>YIELD_CLAY</YieldType>
-                    <iYield>30</iYield>
+                    <iYield>20</iYield>
                 </YieldModifier>
             </YieldModifiers>
             <TaxYieldModifiers/>
@@ -1313,11 +1313,11 @@
             <YieldModifiers>
                 <YieldModifier>
                     <YieldType>YIELD_HAMMERS</YieldType>
-                    <iYield>30</iYield>
+                    <iYield>20</iYield>
                 </YieldModifier>
                 <YieldModifier>
                     <YieldType>YIELD_TOOLS</YieldType>
-                    <iYield>30</iYield>
+                    <iYield>20</iYield>
                 </YieldModifier>
             </YieldModifiers>
             <TaxYieldModifiers/>
@@ -1594,11 +1594,11 @@
             <BuildingRequiredYieldModifiers>
                 <BuildingRequiredYieldModifier>
                     <YieldType>YIELD_HAMMERS</YieldType>
-                    <iModifier>-10</iModifier>
+                    <iModifier>-5</iModifier>
                 </BuildingRequiredYieldModifier>
                 <BuildingRequiredYieldModifier>
                     <YieldType>YIELD_TOOLS</YieldType>
-                    <iModifier>-10</iModifier>
+                    <iModifier>-5</iModifier>
                 </BuildingRequiredYieldModifier>
                 <BuildingRequiredYieldModifier>
                     <YieldType>YIELD_STONE</YieldType>

@@ -4713,7 +4713,7 @@ void CvCityAI::AI_assignDesiredYield()
 			int iValue = kInfo.getNativeBuyPrice();
 			if (iValue > 0)
 			{
-				if ((getYieldStored(eYield) == 0) && !canProduceYield(eYield))
+				if ((getYieldStored(eYield) == 0) && !canProduceYield(eYield) && eYield != YIELD_MUSKETS && eYield != YIELD_BLACK_POWDER) // Ramstormp, PTSD, No Guns
 				{
 					iValue += 10 + kInfo.getNativeHappy();
 					iValue *= 1 + kGame.getSorenRandNum(100, "City Desired Yield");

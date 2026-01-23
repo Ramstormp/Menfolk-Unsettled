@@ -41,7 +41,7 @@
             <iAIKingUnitThresholdPercent>300</iAIKingUnitThresholdPercent>
             <iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
             <iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
-            <iAIAnimalLandNumTurnsNoSpawn>2</iAIAnimalLandNumTurnsNoSpawn>
+            <iAIAnimalLandNumTurnsNoSpawn>1</iAIAnimalLandNumTurnsNoSpawn>
             <iAIAnimalSeaNumTurnsNoSpawn>2</iAIAnimalSeaNumTurnsNoSpawn>
             <iKingNumUnitMultiplier>102</iKingNumUnitMultiplier>
             <iKingGoldThresholdPercent>2</iKingGoldThresholdPercent>
@@ -355,7 +355,7 @@
             <iAIPerEraModifier>0</iAIPerEraModifier>
             <iAIAdvancedStartPercent>100</iAIAdvancedStartPercent>
             <iAIKingUnitThresholdPercent>230</iAIKingUnitThresholdPercent>
-            <iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
+            <iAIAnimalLandMaxPercent>2</iAIAnimalLandMaxPercent>
             <iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
             <iAIAnimalLandNumTurnsNoSpawn>0</iAIAnimalLandNumTurnsNoSpawn>
             <iAIAnimalSeaNumTurnsNoSpawn>1</iAIAnimalSeaNumTurnsNoSpawn>
@@ -514,7 +514,7 @@
             <iAIPerEraModifier>-1</iAIPerEraModifier>
             <iAIAdvancedStartPercent>110</iAIAdvancedStartPercent>
             <iAIKingUnitThresholdPercent>210</iAIKingUnitThresholdPercent>
-            <iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
+            <iAIAnimalLandMaxPercent>2</iAIAnimalLandMaxPercent>
             <iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
             <iAIAnimalLandNumTurnsNoSpawn>0</iAIAnimalLandNumTurnsNoSpawn>
             <iAIAnimalSeaNumTurnsNoSpawn>0</iAIAnimalSeaNumTurnsNoSpawn>
@@ -673,7 +673,7 @@
             <iAIPerEraModifier>-2</iAIPerEraModifier>
             <iAIAdvancedStartPercent>120</iAIAdvancedStartPercent>
             <iAIKingUnitThresholdPercent>200</iAIKingUnitThresholdPercent>
-            <iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
+            <iAIAnimalLandMaxPercent>2</iAIAnimalLandMaxPercent>
             <iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
             <iAIAnimalLandNumTurnsNoSpawn>0</iAIAnimalLandNumTurnsNoSpawn>
             <iAIAnimalSeaNumTurnsNoSpawn>0</iAIAnimalSeaNumTurnsNoSpawn>
@@ -832,7 +832,7 @@
             <iAIPerEraModifier>-3</iAIPerEraModifier>
             <iAIAdvancedStartPercent>135</iAIAdvancedStartPercent>
             <iAIKingUnitThresholdPercent>190</iAIKingUnitThresholdPercent>
-            <iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
+            <iAIAnimalLandMaxPercent>2</iAIAnimalLandMaxPercent>
             <iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
             <iAIAnimalLandNumTurnsNoSpawn>0</iAIAnimalLandNumTurnsNoSpawn>
             <iAIAnimalSeaNumTurnsNoSpawn>0</iAIAnimalSeaNumTurnsNoSpawn>
@@ -991,7 +991,7 @@
             <iAIPerEraModifier>-4</iAIPerEraModifier>
             <iAIAdvancedStartPercent>150</iAIAdvancedStartPercent>
             <iAIKingUnitThresholdPercent>180</iAIKingUnitThresholdPercent>
-            <iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
+            <iAIAnimalLandMaxPercent>2</iAIAnimalLandMaxPercent>
             <iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
             <iAIAnimalLandNumTurnsNoSpawn>0</iAIAnimalLandNumTurnsNoSpawn>
             <iAIAnimalSeaNumTurnsNoSpawn>0</iAIAnimalSeaNumTurnsNoSpawn>

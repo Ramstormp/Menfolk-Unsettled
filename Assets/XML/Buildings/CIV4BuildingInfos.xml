@@ -353,7 +353,7 @@
             <iPower>0</iPower>
             <iYieldStorage>200</iYieldStorage>
             <iFoodStorage>20</iFoodStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -408,7 +408,7 @@
 			<Strategy>TXT_KEY_BUILDING_PALACE_STRATEGY</Strategy>
 			<ArtDefineTag>ART_DEF_BUILDING_PALACE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
-			<VictoryPrereq>NONE</VictoryPrereq>
+			<VictoryPrereq>VICTORY_CULTURAL</VictoryPrereq>
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ProductionTraits/>
@@ -466,6 +466,7 @@
 			<iPower>0</iPower>
 			<iYieldStorage>200</iYieldStorage>
             <iFoodStorage>25</iFoodStorage>
+			<iGameYearAvailable>1700</iGameYearAvailable>
 			<iStorageLossSellPercentage>0</iStorageLossSellPercentage>
 			<fVisibilityPriority>1.0</fVisibilityPriority>
 			<LandPlotYieldChanges/>
@@ -529,7 +530,7 @@
 			<Strategy>TXT_KEY_BUILDING_COLONIAL_CONGRESS_STRATEGY</Strategy>
 			<ArtDefineTag>ART_DEF_BUILDING_COLONIAL_CONGRESS</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
-			<VictoryPrereq>NONE</VictoryPrereq>
+			<VictoryPrereq>VICTORY_CULTURAL</VictoryPrereq>
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ProductionTraits/>
@@ -945,6 +946,7 @@
             <iAsset>100</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>2400</iYieldStorage>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>60</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -1631,6 +1633,7 @@
             <iPower>0</iPower>
             <iYieldStorage>200</iYieldStorage>
             <iFoodStorage>20</iFoodStorage>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -1794,7 +1797,7 @@
             <Strategy>TXT_KEY_BUILDING_STATUE_GOVERNOR_STRATEGY</Strategy>
             <ArtDefineTag>ART_DEF_BUILDING_STATUE_GOVERNOR</ArtDefineTag>
             <MovieDefineTag>NONE</MovieDefineTag>
-            <VictoryPrereq>NONE</VictoryPrereq>
+            <VictoryPrereq>VICTORY_CULTURAL</VictoryPrereq>
             <FreeStartEra>NONE</FreeStartEra>
             <MaxStartEra>NONE</MaxStartEra>
             <ProductionTraits/>
@@ -2136,7 +2139,7 @@
             <iAsset>50</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -2187,7 +2190,7 @@
             <Strategy>TXT_KEY_BUILDING_OPERA_STRATEGY</Strategy>
             <ArtDefineTag>ART_DEF_BUILDING_OPERA</ArtDefineTag>
             <MovieDefineTag>NONE</MovieDefineTag>
-            <VictoryPrereq>NONE</VictoryPrereq>
+            <VictoryPrereq>VICTORY_CULTURAL</VictoryPrereq>
             <FreeStartEra>NONE</FreeStartEra>
             <MaxStartEra>NONE</MaxStartEra>
             <ProductionTraits/>
@@ -2673,6 +2676,7 @@
             <iAsset>100</iAsset>
             <iPower>100</iPower>
             <iYieldStorage>0</iYieldStorage>
+			<iGameYearAvailable>1548</iGameYearAvailable>
             <iMaxBarracksSpaceProvided>6</iMaxBarracksSpaceProvided>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>100.0</fVisibilityPriority>
@@ -2772,6 +2776,7 @@
             <iAsset>150</iAsset>
             <iPower>200</iPower>
             <iYieldStorage>0</iYieldStorage>
+			<iGameYearAvailable>1648</iGameYearAvailable>
             <iMaxBarracksSpaceProvided>8</iMaxBarracksSpaceProvided>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>100.0</fVisibilityPriority>
@@ -3480,7 +3485,7 @@
             <iAsset>150</iAsset>
             <iPower>150</iPower>
             <iYieldStorage>150</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iMaxHarbourSpaceProvided>20</iMaxHarbourSpaceProvided>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>100.0</fVisibilityPriority>
@@ -9960,7 +9965,7 @@
             <Strategy>TXT_KEY_BUILDING_MINSTER_STRATEGY</Strategy>
             <ArtDefineTag>ART_DEF_BUILDING_MINSTER</ArtDefineTag>
             <MovieDefineTag>NONE</MovieDefineTag>
-            <VictoryPrereq>NONE</VictoryPrereq>
+            <VictoryPrereq>VICTORY_CULTURAL</VictoryPrereq>
             <FreeStartEra>NONE</FreeStartEra>
             <MaxStartEra>NONE</MaxStartEra>
             <ProductionTraits/>
@@ -10226,6 +10231,7 @@
             <iAsset>100</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -10334,7 +10340,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1700</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -10390,7 +10396,7 @@
             <Strategy>TXT_KEY_BUILDING_GREAT_UNIVERSITY_STRATEGY</Strategy>
             <ArtDefineTag>ART_DEF_BUILDING_GREAT_UNIVERSITY</ArtDefineTag>
             <MovieDefineTag>NONE</MovieDefineTag>
-            <VictoryPrereq>NONE</VictoryPrereq>
+            <VictoryPrereq>VICTORY_CULTURAL</VictoryPrereq>
             <FreeStartEra>NONE</FreeStartEra>
             <MaxStartEra>NONE</MaxStartEra>
             <ProductionTraits/>
@@ -20878,6 +20884,85 @@
                 <AIUnitClassWeight>
                     <eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
                     <iWeight>25</iWeight>
+                </AIUnitClassWeight>
+            </AIUnitClassWeights>
+            <HotKey/>
+            <bAltDown>0</bAltDown>
+            <bShiftDown>0</bShiftDown>
+            <bCtrlDown>0</bCtrlDown>
+            <iHotKeyPriority>0</iHotKeyPriority>
+            <iTeachLevel>0</iTeachLevel>
+            <iAICitySize>1</iAICitySize>
+        </BuildingInfo>
+		 <BuildingInfo>
+            <Type>BUILDING_CAMP</Type>
+            <BuildingClass>BUILDINGCLASS_CAMP</BuildingClass>
+            <SpecialBuildingType>SPECIALBUILDING_BAKER</SpecialBuildingType>
+            <iSpecialBuildingPriority>0</iSpecialBuildingPriority>
+            <Description>TXT_KEY_BUILDING_BASECAMP</Description>
+            <Civilopedia>TXT_KEY_BUILDING_BASECAMP_PEDIA</Civilopedia>
+            <Strategy>TXT_KEY_BUILDING_BASECAMP_STRATEGY</Strategy>
+            <ArtDefineTag>ART_DEF_BUILDING_BASECAMP</ArtDefineTag>
+            <MovieDefineTag>NONE</MovieDefineTag>
+            <VictoryPrereq>NONE</VictoryPrereq>
+            <FreeStartEra>NONE</FreeStartEra>
+            <MaxStartEra>NONE</MaxStartEra>
+            <ProductionTraits/>
+            <FreePromotion>NONE</FreePromotion>
+            <bGraphicalOnly>0</bGraphicalOnly>
+            <bWorksWater>0</bWorksWater>
+            <bWater>0</bWater>
+            <bRiver>0</bRiver>
+            <bCapital>0</bCapital>
+            <bNationalWonder>0</bNationalWonder>
+            <bNeverCapture>0</bNeverCapture>
+            <bCenterInCity>0</bCenterInCity>
+            <iAIWeight>0</iAIWeight>
+            <YieldCosts>
+                <YieldCost>
+                    <YieldType>YIELD_HAMMERS</YieldType>
+                    <iCost>1</iCost>
+                </YieldCost>
+            </YieldCosts>
+            <iHurryCostModifier>0</iHurryCostModifier>
+            <iAdvancedStartCost>-1</iAdvancedStartCost>
+            <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+            <iProfessionOutput>1</iProfessionOutput>
+            <iMaxWorkers>4</iMaxWorkers>
+            <iMinAreaSize>-1</iMinAreaSize>
+            <iConquestProb>100</iConquestProb>
+            <iCitiesPrereq>0</iCitiesPrereq>
+            <iTeamsPrereq>0</iTeamsPrereq>
+            <iLevelPrereq>0</iLevelPrereq>
+            <iMinLatitude>0</iMinLatitude>
+            <iMaxLatitude>90</iMaxLatitude>
+            <iExperience>0</iExperience>
+            <iFoodKept>0</iFoodKept>
+            <iHealRateChange>0</iHealRateChange>
+            <iMilitaryProductionModifier>0</iMilitaryProductionModifier>
+            <iDefense>0</iDefense>
+            <iBombardDefense>0</iBombardDefense>
+            <iAsset>10</iAsset>
+            <iPower>0</iPower>
+            <iYieldStorage>200</iYieldStorage>
+			<iFoodStorage>500</iFoodStorage>
+            <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
+            <fVisibilityPriority>1.0</fVisibilityPriority>
+            <LandPlotYieldChanges/>
+            <SeaPlotYieldChanges/>
+            <RiverPlotYieldChanges/>
+            <YieldChanges/>
+            <YieldModifiers/>
+            <ConstructSound/>
+            <UnitCombatFreeExperiences/>
+            <DomainFreeExperiences/>
+            <DomainProductionModifiers/>
+            <PrereqBuildingClasses/>
+            <BuildingClassNeededs/>
+            <AIUnitClassWeights>
+                <AIUnitClassWeight>
+                    <eUnitClass>UNITCLASS_PEMMICAN_MAKER</eUnitClass>
+                    <iWeight>50</iWeight>
                 </AIUnitClassWeight>
             </AIUnitClassWeights>
             <HotKey/>

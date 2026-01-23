@@ -441,7 +441,7 @@
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_RUSSIA</Type>
 			<ColorTypePrimary>COLOR_PLAYER_RUSSIA</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_RED</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_YELLOW</ColorTypeSecondary>
 			<TextColorType>COLOR_PLAYER_RUSSIA_TEXT</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>

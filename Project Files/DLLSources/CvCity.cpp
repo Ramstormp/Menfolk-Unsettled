@@ -567,7 +567,6 @@ void CvCity::doTurn()
 		doPlotCulture(false, getOwnerINLINE(), getCultureRate());
 	}
 
-
 	if (!m_bHasHurried && !isHuman() && !isNative())
 	{
 		// Hurry needs to happen just before the production processing to avoid
@@ -7277,14 +7276,14 @@ const std::vector< std::pair<float, float> >& CvCity::getWallOverridePoints() co
 void CvCity::doGrowth()
 {
 	OOS_LOG("CvCity::doGrowth start", getID());
-//	int iDiff;
+	//	int iDiff;
 
 	if (GC.getUSE_DO_GROWTH_CALLBACK()) // K-Mod. block unused python callbacks
 	{
 		CyCity* const pyCity = new CyCity(static_cast<CvCity*>(this));
 		CyArgsList argsList;
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
-		long lResult=0;
+		long lResult = 0;
 		gDLL->getPythonIFace()->callFunction(PYGameModule, "doGrowth", argsList.makeFunctionArgs(), &lResult);
 		delete pyCity;	// python fxn must not hold on to this pointer
 		if (lResult == 1)
@@ -7297,7 +7296,7 @@ void CvCity::doGrowth()
 
 	int iFoodDiff = foodDifference();
 	int iHeartsDiff = heartsDifference();
-	int iGrowthRate = getPopulation() * GLOBAL_DEFINE_CITY_GROWTH_RATE_POPULATION_PERCENT/100;//getRawYieldConsumed(YIELD_FOOD);
+	int iGrowthRate = getPopulation() * GLOBAL_DEFINE_CITY_GROWTH_RATE_POPULATION_PERCENT / 100;//getRawYieldConsumed(YIELD_FOOD);
 
 	changeHearts(iHeartsDiff);
 	changeFood(iFoodDiff);
@@ -7366,22 +7365,22 @@ void CvCity::doGrowth()
 			OOS_LOG_3("City growth unit", CvString(getName()).c_str(), getTypeStr(eUnit));
 			GET_PLAYER(getOwnerINLINE()).initUnit(eUnit, GC.getCivilizationInfo(GET_PLAYER(getOwnerINLINE()).getCivilizationType()).getDefaultProfession(), getX_INLINE(), getY_INLINE());
 			// WTP, ray, making this error save to prevent negative Storage bug - START
-				int iFoodUsedForGrowth = growthThreshold() - getFoodKept();
-				if (iFoodUsedForGrowth > getFood())
-				{
-					iFoodUsedForGrowth = getFood();
-				}
-				changeFood(-(std::max(0, iFoodUsedForGrowth)));
+			int iFoodUsedForGrowth = growthThreshold() - getFoodKept();
+			if (iFoodUsedForGrowth > getFood())
+			{
+				iFoodUsedForGrowth = getFood();
+			}
+			changeFood(-(growthThreshold()));
 			//setHearts(std::max(0, (growthThreshold() - growthThreshold() + getHeartsKept()))); // Ramstormp, PTSD, Growth based on food consumption
 				// WTP, ray, making this error save to prevent negative Storage bug - END
-			}
-
-			gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CITY_GROWTH", getNameKey()), coord(), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, GC.getYieldInfo(YIELD_FOOD).getButton(), COLOR_GREEN, true, true);
-
-
-			// ONEVENT - City growth
-			gDLL->getEventReporterIFace()->cityGrowth(this, getOwnerINLINE());
 		}
+
+		gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CITY_GROWTH", getNameKey()), coord(), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, GC.getYieldInfo(YIELD_FOOD).getButton(), COLOR_GREEN, true, true);
+
+
+		// ONEVENT - City growth
+		gDLL->getEventReporterIFace()->cityGrowth(this, getOwnerINLINE());
+	}
 	else if (getFood() < 0)
 	{
 		// Food is reset to 0
@@ -7416,76 +7415,76 @@ void CvCity::doGrowth()
 		if (iDyingLot >= aPopulationUnits.size() || pTargetUnit == NULL)
 		{
 
-	// Ramstormp - END
-		// Population is larger 1, we can eject citizens
-		if (getPopulation() > 1)
-		{
-			if (!AI_removeWorstPopulationUnit(false))
+			// Ramstormp - END
+				// Population is larger 1, we can eject citizens
+			if (getPopulation() > 1)
 			{
-				AI_removeWorstPopulationUnit(true);
+				if (!AI_removeWorstPopulationUnit(false))
+				{
+					AI_removeWorstPopulationUnit(true);
+				}
+				gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CITY_STARVING", getNameKey()), coord(), "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_INFO, GC.getYieldInfo(YIELD_FOOD).getButton(), COLOR_RED, true, true);
 			}
-			gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CITY_STARVING", getNameKey()), coord(), "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_INFO, GC.getYieldInfo(YIELD_FOOD).getButton(), COLOR_RED, true, true);
-		}
-		// WTP, ray, necessary changes related to branch PLAINS, which also allows settling in hostile Terrains without Food
+			// WTP, ray, necessary changes related to branch PLAINS, which also allows settling in hostile Terrains without Food
 
-		// Population is just 1, we do not want to abandon city
-		else
-		{
-			int iFoodReceivedForStarvationDonation = GC.getDefineINT("CITY_STARVATION_DONATION_FOOD_RECEIVED");
-			// Native Case: just to avoid triggering this unnecessarily for Natives
-			if (isNative())
-			{
-				changeFood(iFoodReceivedForStarvationDonation);
-			}
-
-			// other players
+			// Population is just 1, we do not want to abandon city
 			else
 			{
-				CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
-				int iGold = kPlayer.getGold();
-				int iGoldToPayedForStarvationDonation = GC.getDefineINT("CITY_STARVATION_DONATION_GOLD_PAYED") * GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getStoragePercent() / 100;
-				int iOccupationTimerinCaseNoDonation = GC.getDefineINT("CITY_STARVATION_NO_DONATION_OCCUPATION_TIMER");
-
-				// Case HUMAN: let us substract Gold for Human Player and trigger message about donation
-				if (isHuman())
+				int iFoodReceivedForStarvationDonation = GC.getDefineINT("CITY_STARVATION_DONATION_FOOD_RECEIVED");
+				// Native Case: just to avoid triggering this unnecessarily for Natives
+				if (isNative())
 				{
-					// We could donate food
-					if (iGold > iGoldToPayedForStarvationDonation)
-					{
-						OOS_LOG_3("doGrowth donation", CvString(getName()).c_str(), iGoldToPayedForStarvationDonation);
-						kPlayer.changeGold(-iGoldToPayedForStarvationDonation);
-						changeFood(iFoodReceivedForStarvationDonation);
-						gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CITY_STARVING_BUT_COLONIES_PAID", getNameKey(), iGoldToPayedForStarvationDonation, iFoodReceivedForStarvationDonation), coord(), "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_INFO, GC.getYieldInfo(YIELD_FOOD).getButton(), COLOR_RED, true, true);
-					}
-
-					// We did not have the gold, thus unrest
-					// but only if the City is not already in unrest, to prevent endless loops
-					else if (getOccupationTimer() == 0)
-					{
-						changeOccupationTimer(iOccupationTimerinCaseNoDonation);
-						gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CITY_STARVING_AND_REVOLTING", getNameKey()), coord(), "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_INFO, GC.getYieldInfo(YIELD_FOOD).getButton(), COLOR_RED, true, true);
-					}
+					changeFood(iFoodReceivedForStarvationDonation);
 				}
 
-				// Case AI: We keep this simple for now
-				// no unrest, receives gold but has to pay for it
+				// other players
 				else
 				{
-					int iGoldForAI = iGoldToPayedForStarvationDonation/2;
-					if (iGold > iGoldForAI)
+					CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+					int iGold = kPlayer.getGold();
+					int iGoldToPayedForStarvationDonation = GC.getDefineINT("CITY_STARVATION_DONATION_GOLD_PAYED") * GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getStoragePercent() / 100;
+					int iOccupationTimerinCaseNoDonation = GC.getDefineINT("CITY_STARVATION_NO_DONATION_OCCUPATION_TIMER");
+
+					// Case HUMAN: let us substract Gold for Human Player and trigger message about donation
+					if (isHuman())
 					{
-						kPlayer.changeGold(-iGoldForAI);
+						// We could donate food
+						if (iGold > iGoldToPayedForStarvationDonation)
+						{
+							OOS_LOG_3("doGrowth donation", CvString(getName()).c_str(), iGoldToPayedForStarvationDonation);
+							kPlayer.changeGold(-iGoldToPayedForStarvationDonation);
+							changeFood(iFoodReceivedForStarvationDonation);
+							gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CITY_STARVING_BUT_COLONIES_PAID", getNameKey(), iGoldToPayedForStarvationDonation, iFoodReceivedForStarvationDonation), coord(), "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_INFO, GC.getYieldInfo(YIELD_FOOD).getButton(), COLOR_RED, true, true);
+						}
+
+						// We did not have the gold, thus unrest
+						// but only if the City is not already in unrest, to prevent endless loops
+						else if (getOccupationTimer() == 0)
+						{
+							changeOccupationTimer(iOccupationTimerinCaseNoDonation);
+							gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CITY_STARVING_AND_REVOLTING", getNameKey()), coord(), "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_INFO, GC.getYieldInfo(YIELD_FOOD).getButton(), COLOR_RED, true, true);
+						}
 					}
+
+					// Case AI: We keep this simple for now
+					// no unrest, receives gold but has to pay for it
 					else
 					{
-						kPlayer.changeGold(-iGold);
+						int iGoldForAI = iGoldToPayedForStarvationDonation / 2;
+						if (iGold > iGoldForAI)
+						{
+							kPlayer.changeGold(-iGoldForAI);
+						}
+						else
+						{
+							kPlayer.changeGold(-iGold);
+						}
+						changeFood(iFoodReceivedForStarvationDonation);
 					}
-					changeFood(iFoodReceivedForStarvationDonation);
 				}
 			}
 		}
 	}
-}
 }
 
 void CvCity::doYields()

@@ -7,6 +7,10 @@
 // set the default values
 const int defaultNumCombatsWon = 0;
 const int defaultNumSeaCombatsWon = 0;
+// Ramstormp, PTSD, Expeditions - start
+const int defaultExpeditionPoints = GC.getDefineINT("STARTING_EXPEDITION_SUPPLY");
+const int defaultExpeditionResupplyRate = GC.getDefineINT("EXPEDITION_RESUPPLY_RATE");
+// Ramstormp - end
 const int defaultStartingX = INVALID_PLOT_COORD;
 const int defaultStartingY = INVALID_PLOT_COORD;
 const int defaultTotalPopulation = 0;
@@ -119,6 +123,10 @@ enum SavegameVariableTypes
 	PlayerSave_END,
 	PlayerSave_NumCombatsWon,
 	PlayerSave_NumSeaCombatsWon,
+	// Ramstormp, PTSD, Expeditions - start
+	PlayerSave_ExpeditionPoints,
+	PlayerSave_ExpeditionResupplyRate,
+	// Ramstormp - end
 	PlayerSave_StartingX,
 	PlayerSave_StartingY,
 	PlayerSave_TotalPopulation,
@@ -542,6 +550,10 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 {
 	m_iNumCombatsWon = defaultNumCombatsWon;
 	m_iNumSeaCombatsWon = defaultNumSeaCombatsWon;
+	// Ramstormp, PTSD, Expeditions - start
+	m_iExpeditionPoints = defaultExpeditionPoints;
+	m_iExpeditionResupplyRate = defaultExpeditionResupplyRate;
+	// Ramstormp - end
 	m_iStartingX = defaultStartingX;
 	m_iStartingY = defaultStartingY;
 	m_iTotalPopulation = defaultTotalPopulation;
@@ -801,6 +813,10 @@ void CvPlayer::read(CvSavegameReader reader)
 		case PlayerSave_END: bContinue = false; break;
 		case PlayerSave_NumCombatsWon: reader.Read(m_iNumCombatsWon); break;
 		case PlayerSave_NumSeaCombatsWon: reader.Read(m_iNumSeaCombatsWon); break;
+		// Ramstormp, PTSD, Expeditions - start
+		case PlayerSave_ExpeditionPoints: reader.Read(m_iExpeditionPoints); break;
+		case PlayerSave_ExpeditionResupplyRate: reader.Read(m_iExpeditionResupplyRate); break;
+		// Ramstormp - end
 		case PlayerSave_StartingX: reader.Read(m_iStartingX); break;
 		case PlayerSave_StartingY: reader.Read(m_iStartingY); break;
 		case PlayerSave_TotalPopulation: reader.Read(m_iTotalPopulation); break;
@@ -1050,6 +1066,10 @@ void CvPlayer::write(CvSavegameWriter writer)
 	// Less data saved/loaded means smaller savegames.
 	writer.Write(PlayerSave_NumCombatsWon, m_iNumCombatsWon, defaultNumCombatsWon);
 	writer.Write(PlayerSave_NumSeaCombatsWon, m_iNumSeaCombatsWon, defaultNumSeaCombatsWon);
+	// Ramstormp, PTSD, Expeditions - start
+	writer.Write(PlayerSave_ExpeditionPoints, m_iExpeditionPoints, defaultExpeditionPoints);
+	writer.Write(PlayerSave_ExpeditionResupplyRate, m_iExpeditionResupplyRate, defaultExpeditionResupplyRate);
+	// Ramstormp - end
 	writer.Write(PlayerSave_StartingX, m_iStartingX, defaultStartingX);
 	writer.Write(PlayerSave_StartingY, m_iStartingY, defaultStartingY);
 	writer.Write(PlayerSave_TotalPopulation, m_iTotalPopulation, defaultTotalPopulation);

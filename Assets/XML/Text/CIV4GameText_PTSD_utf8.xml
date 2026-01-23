@@ -200,4 +200,13 @@
         <Tag>TXT_KEY_HAPPINESS_DOMESTIC_DEMAND_COMPLETELY_FULFILLED</Tag>
         <English>[ICON_BULLET]%d2%F3_Icon[TAB]from completely fulfilling domestic market demands</English>
     </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_EXPEDITION_POINTS</Tag>
+        <English>[ICON_BULLET]%d1 Expedition Points</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_EXPEDITION_SUPPLY</Tag>
+        <English>[ICON_BULLET]Cannot Enter::Resupplying Expedition %d1 Turns</English>
+    </TEXT>
+
 </Civ4GameText>

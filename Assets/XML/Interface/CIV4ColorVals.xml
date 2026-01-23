@@ -1121,16 +1121,16 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_PLAYER_RUSSIA</Type>
-			<fRed>0.00</fRed>
-			<fGreen>0.27</fGreen>
-			<fBlue>0.00</fBlue>
+			<fRed>0.16</fRed>
+			<fGreen>0.17</fGreen>
+			<fBlue>0.18</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_PLAYER_RUSSIA_TEXT</Type>
-			<fRed>0.00</fRed>
-			<fGreen>0.57</fGreen>
-			<fBlue>0.00</fBlue>
+			<fRed>0.20</fRed>
+			<fGreen>0.20</fGreen>
+			<fBlue>0.20</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>

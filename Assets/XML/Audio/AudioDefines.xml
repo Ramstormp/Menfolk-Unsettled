@@ -2647,14 +2647,14 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_OCEAN_LOOP1</SoundID>
-			<Filename>Sounds/Units/OceanEndGood</Filename>
+			<Filename>Sounds/Units/OceanLoop1</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_OCEAN_END1</SoundID>
-			<Filename>Sounds/Units/OceanEndGood</Filename>
+			<Filename>Sounds/Units/OceanEnd1</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>

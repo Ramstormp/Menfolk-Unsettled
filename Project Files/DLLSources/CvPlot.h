@@ -188,7 +188,8 @@ public:
 	int defenseModifier(TeamTypes eDefender, bool bHelp = false) const;
 	int movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot,														// Exposed to Python
 		bool bAssumeRevealed = false) const; // advc.001i, WTP: default is false rather than true
-
+	//int expeditionCost(const CvUnit* pUnit, const CvPlot* pFromPlot,														
+	//	bool bAssumeRevealed = true) const; // Ramstormp, PTSD, Expedtions - start
 	bool isAdjacentOwned() const;
 	bool isAdjacentPlayer(PlayerTypes ePlayer, bool bLandOnly = false) const;
 	bool isAdjacentTeam(TeamTypes eTeam, bool bLandOnly = false) const;

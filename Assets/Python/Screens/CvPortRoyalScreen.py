@@ -626,27 +626,27 @@ class CvPortRoyalScreen:
 			#player.setYieldEuropeTradable(iYield, False)
 			#screen.addDDSGFC(self.getNextWidgetName(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SHADOW_BOX").getPath(), iX, self.BOX_Y, self.BOX_W, self.BOX_H, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1)
 			#screen.addDDSGFC(self.getNextWidgetName(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_BOX_PRICE").getPath(), iX, self.BOX_Y, self.BOX_W, self.BOX_H, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1)
-			screen.addDDSGFC(self.getNextWidgetName(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SHADOW_BOX").getPath(), iX,iY, self.BOX_W, self.BOX_H, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT_PORT_ROYAL, iYield, -1)
-			screen.addDDSGFC(self.getNextWidgetName(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_BOX_PRICE").getPath(), iX, iY, self.BOX_W, self.BOX_H, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT_PORT_ROYAL, iYield, -1)
+			#screen.addDDSGFC(self.getNextWidgetName(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SHADOW_BOX").getPath(), iX,iY, self.BOX_W, self.BOX_H, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT_PORT_ROYAL, iYield, -1)
+			screen.addDDSGFC(self.getNextWidgetName(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_BOX_PRICE").getPath(), iX, iY, self.BOX_W *16/15, self.BOX_H*16/15, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT_PORT_ROYAL, iYield, -1)
 			szPrices = u"<font=2>%d/%d</font>" % (iBuyPrice, iSellPrice)
 			szStock = u"<font=3>%d</font>" % (iStock)
 			szStockShadow = u"<font=3>%d</font>" % (iStock)
-			szStock = u"<color=119,255,255>" + szStock + u"</color>"
-			szStockShadow = u"<color=60,50,50>" + szStockShadow + u"</color>"
+			szStock = u"<color=119,245,245>" + szStock + u"</color>"
+			szStockShadow = u"<color=50,40,40>" + szStockShadow + u"</color>"
 			szIcons = self.getNextWidgetName()
 			if not player.isYieldPortRoyalTradable(iYield) and self.iBoycott > 0:
 				szPrices = u"<color=255,0,0>" + szPrices + u"</color>"
 				screen.setImageButton(szIcons, gc.getYieldInfo(iYield).getIcon(), iX + self.BOX_W / 6, iY + self.BOX_H / 4, self.BOX_W * 4 / 6, self.BOX_W * 4 / 6, WidgetTypes.WIDGET_GENERAL, self.BOYCOTT, iYield)
 				#screen.setImageButton(szIcons, gc.getYieldInfo(iYield).getIcon(), iX + self.BOX_W / 12, self.BOX_Y + self.BOX_H / 3, self.BOX_W * 5 / 6, self.BOX_W * 5 / 6, WidgetTypes.WIDGET_GENERAL, self.BOYCOTT, iYield)
 			else:
-				screen.addDragableButton(szIcons, gc.getYieldInfo(iYield).getIcon(), "", iX + self.BOX_W / 12, iY + self.BOX_H / 3, self.BOX_W * 5 / 6, self.BOX_W * 5 / 6, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT_PORT_ROYAL, iYield, -1, ButtonStyles.BUTTON_STYLE_IMAGE )
+				screen.addDragableButton(szIcons, gc.getYieldInfo(iYield).getIcon(), "", iX + self.BOX_W / 6, iY + self.BOX_H / 4, self.BOX_W * 4 / 6, self.BOX_W * 4 / 6, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT_PORT_ROYAL, iYield, -1, ButtonStyles.BUTTON_STYLE_IMAGE )
 				#screen.addDragableButton(szIcons, gc.getYieldInfo(iYield).getIcon(), "", iX + self.BOX_W / 12, self.BOX_Y + self.BOX_H / 3, self.BOX_W * 5 / 6, self.BOX_W * 5 / 6, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1, ButtonStyles.BUTTON_STYLE_IMAGE )
 			#screen.setLabel("EuropePrices" + str(iYield), "Background", szPrices, CvUtil.FONT_CENTER_JUSTIFY, iX + self.BOX_W / 2, self.BOX_Y + self.BOX_H / 12, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1)
-			screen.setLabel("PortRoyalPrices" + str(iYield), "Background", szPrices, CvUtil.FONT_CENTER_JUSTIFY, iX + self.BOX_W / 2, iY + self.BOX_H / 12, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT_PORT_ROYAL, iYield, -1)
-			screen.setLabel("PortRoyalStockShadow" + str(iYield), "Background", szStockShadow, CvUtil.FONT_CENTER_JUSTIFY, iX + self.BOX_W / 2 - 1, iY + self.BOX_H * 9/ 12 - 1, 0, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1)
-			screen.setLabel("PortRoyalStock" + str(iYield), "Background", szStock, CvUtil.FONT_CENTER_JUSTIFY, iX + self.BOX_W / 2, iY + self.BOX_H * 9 / 12, 0, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1)
+			screen.setLabel("PortRoyalPrices" + str(iYield), "Background", szPrices, CvUtil.FONT_CENTER_JUSTIFY, iX + self.BOX_W / 2, iY + self.BOX_H / 56, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT_PORT_ROYAL, iYield, -1)
+			screen.setLabel("PortRoyalStockShadow" + str(iYield), "Background", szStockShadow, CvUtil.FONT_CENTER_JUSTIFY, iX + self.BOX_W / 2 - 1, iY + self.BOX_H * 7/ 11 - 1, 0, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1)
+			screen.setLabel("PortRoyalStock" + str(iYield), "Background", szStock, CvUtil.FONT_CENTER_JUSTIFY, iX + self.BOX_W / 2, iY + self.BOX_H * 7 / 11, 0, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1)
 
-			screen.moveBackward("PortRoyalPrices" + str(iYield))
+			#screen.moveBackward("PortRoyalPrices" + str(iYield))
 	
 			iX += self.BOX_W
 			#iY += (iX / (self.XResolution -5) ) * self.BOX_H

@@ -1396,5 +1396,10 @@
 			<Description>TXT_KEY_UNITCLASS_BEAR_BLACK</Description>
 			<DefaultUnit>UNIT_BEAR_BLACK</DefaultUnit>
 		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_PEMMICAN_MAKER</Type>
+			<Description>TXT_KEY_UNITCLASS_BAKER</Description>
+			<DefaultUnit>UNIT_NATIVE</DefaultUnit>
+		</UnitClassInfo>
 	</UnitClassInfos>
 </Civ4UnitClassInfos>

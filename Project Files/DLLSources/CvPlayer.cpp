@@ -2175,7 +2175,12 @@ void CvPlayer::doTurn()
 	// TAC - LbD - Ray - START
 	doLbD();
 	// TAC - LbD - Ray - END
-
+	// Ramstormp, PTSD, Expeditions - START
+	if (isHuman())
+	{
+		doExpeditionResupply();
+	}
+	// Ramstormp - END
 	EXTRA_POWER_CHECK
 
 	// R&R, ray, changes to Wild Animals
@@ -16427,6 +16432,7 @@ int CvPlayer::getGrowthThreshold(int iPopulation) const
 	iThreshold *= GC.getEraInfo(GC.getGameINLINE().getStartEra()).getGrowthPercent();
 	iThreshold /= 100;
 
+	
 	for (int iTrait = 0; iTrait < GC.getNumTraitInfos(); ++iTrait)
 	{
 		TraitTypes eTrait = (TraitTypes) iTrait;
@@ -16439,7 +16445,6 @@ int CvPlayer::getGrowthThreshold(int iPopulation) const
 			}
 		}
 	}								//Schmiddie, Growth Threshold Modifier ENDE
-
 	if (isNative())
 	{
 		iThreshold *= GC.getDefineINT("NATIVE_GROWTH_THRESHOLD_MULTIPLIER");
@@ -17071,6 +17076,10 @@ CvUnit* CvPlayer::buyYieldUnit(YieldTypes eYield, int iAmount, CvUnit* pTranspor
 
 	int iAmountAvailable = pTransport->getLoadYieldAmount(eYield);
 	iAmount = std::min(iAmount, iAmountAvailable);
+	CvPlayer& kPlayerEurope = GET_PLAYER(getParent());
+	// Ramstormp, PTSD, Europe Stock - start
+	int iEuropeStock = kPlayerEurope.getEuropeWarehouseStock(eYield);
+	// Ramstormp - end
 	if (iAmount == 0) {
 		FAssertMsg(false, "Can't load cargo yield.");
 		return NULL;
@@ -17078,7 +17087,7 @@ CvUnit* CvPlayer::buyYieldUnit(YieldTypes eYield, int iAmount, CvUnit* pTranspor
 
 	FAssert(pTransport->getOwnerINLINE() == getID());
 	FAssert(getParent() != NO_PLAYER);
-	CvPlayer& kPlayerEurope = GET_PLAYER(getParent());
+
 
 	// Get the yield sell price based on the location
 	int iYieldSellPrice = 0;
@@ -17135,6 +17144,7 @@ CvUnit* CvPlayer::buyYieldUnit(YieldTypes eYield, int iAmount, CvUnit* pTranspor
 		switch (eLocation) {
 		case TRADE_LOCATION_EUROPE:
 			pUnit->setUnitTravelState(UNIT_TRAVEL_STATE_IN_EUROPE, false);
+			kPlayerEurope.changeEuropeWarehouseStock(eYield, -iAmount); // PTSD Ramstormp, Europe Stock
 			break;
 		case TRADE_LOCATION_AFRICA:
 			pUnit->setUnitTravelState(UNIT_TRAVEL_STATE_IN_AFRICA, false);
@@ -17230,13 +17240,7 @@ CvUnit* CvPlayer::buyYieldUnitFromEurope(YieldTypes eYield, int iAmount, CvUnit*
 	}
 
 	FAssert(pTransport->getOwnerINLINE() == getID());
-	//CvPlayer& kPlayerEurope = GET_PLAYER(getParent());
-	
-	if (isHuman())
-	{
-		kPlayerEurope.changeEuropeWarehouseStock(eYield, -iAmount);
-	}
-	// Ramstormp END
+	//CvPlayer& kPlayerEurope = GET_PLAYER(getParent());	
 
 	return buyYieldUnit(eYield, iAmount, pTransport, TRADE_LOCATION_EUROPE);
 }
@@ -21210,7 +21214,28 @@ int CvPlayer::getNumSeaCombatsWon() // R&R, ray, Achievments for Sea Combats
 {
 	return m_iNumSeaCombatsWon;
 }
-
+// Ramstormp, PTSD, Expeditions - start
+int CvPlayer::getExpeditionPoints()
+{
+	return m_iExpeditionPoints;
+}
+void CvPlayer::changeExpeditionPoints(int iChange)
+{
+	m_iExpeditionPoints += iChange;
+}
+int CvPlayer::getExpeditionResupplyRate()
+{
+	return m_iExpeditionResupplyRate;
+}
+int CvPlayer::getExpeditionSupply()
+{
+	return m_iExpeditionSupply;
+}
+void CvPlayer::changeExpeditionSupply(int iChange)
+{
+	m_iExpeditionSupply += iChange;
+}
+// Ramstormp - end
 bool CvPlayer::isAchieveGained(AchieveTypes eAchieve) const
 {
 	return (std::find(m_achievesGained.begin(), m_achievesGained.end(), eAchieve) != m_achievesGained.end());
@@ -22062,7 +22087,20 @@ void CvPlayer::doLbD()
 
 }
 // TAC - LbD - Ray - END
-
+// Ramstormp, PTSD, Expeditions - start
+void CvPlayer::doExpeditionResupply()
+{
+	if (getExpeditionPoints() < 3)
+	{
+		changeExpeditionSupply(getExpeditionResupplyRate());
+		if (getExpeditionSupply() > GC.getDefineINT("EXPEDITION_SUPPLY"))
+		{
+			changeExpeditionPoints(GC.getDefineINT("EXPEDITION_SUPPLY"));
+			changeExpeditionSupply(-GC.getDefineINT("EXPEDITION_SUPPLY"));
+		}
+	}
+}
+// Ramstormp - End
 //TAC Native Mercs
 void CvPlayer::checkForNativeMercs()
 {

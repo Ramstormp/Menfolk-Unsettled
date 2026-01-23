@@ -779,7 +779,7 @@
 	</Define>
 	<Define>
 		<DefineName>NATIVE_GROWTH_THRESHOLD_MULTIPLIER</DefineName>
-		<iDefineIntVal>60</iDefineIntVal>
+		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_NATIVE_SLAVE</DefineName>
@@ -947,7 +947,7 @@
 	</Define>
 	<Define>
 		<DefineName>MIN_ROUND_PIRATES</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<iDefineIntVal>150</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_PIRATES</DefineName>
@@ -1196,7 +1196,7 @@
 	</Define>
 	<Define>
 		<DefineName>TRADE_POST_GOLD_PER_NATIVE</DefineName>
-		<iDefineIntVal>4</iDefineIntVal>
+		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>CHANCE_PENALTY_OTHER_TRADE_POST_ALREADY_EXISTS</DefineName>
@@ -1448,7 +1448,7 @@
 	<!-- French Native War -->
 	<Define>
 		<DefineName>MIN_ROUND_COLONIES_AND_NATIVE_ALLIES_WAR</DefineName>
-		<iDefineIntVal>50</iDefineIntVal>
+		<iDefineIntVal>150</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>TIMER_COLONIES_AND_NATIVE_ALLIES_WAR</DefineName>
@@ -1456,7 +1456,7 @@
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_COLONIES_AND_NATIVE_ALLIES_WAR</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<iDefineIntVal>30</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WEAPONS_DEMANDED_COLONIES_AND_NATIVE_ALLIES_WAR</DefineName>
@@ -1759,6 +1759,16 @@
   <Define>
     <DefineName>CITY_GROWTH_RATE_POPULATION_PERCENT</DefineName>
     <iDefineIntVal>25</iDefineIntVal>
+  </Define>
+   <Define>
+    <DefineName>STARTING_EXPEDITION_SUPPLY</DefineName>
+    <iDefineIntVal>5000</iDefineIntVal>
+  </Define> <Define>
+    <DefineName>EXPEDITION_SUPPLY</DefineName>
+    <iDefineIntVal>3000</iDefineIntVal>
+  </Define> <Define>
+    <DefineName>EXPEDITION_RESUPPLY_RATE</DefineName>
+    <iDefineIntVal>50</iDefineIntVal>
   </Define>
  	<Define>
 		<!--

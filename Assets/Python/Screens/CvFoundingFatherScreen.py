@@ -39,7 +39,7 @@ class CvFoundingFatherScreen:
 
 	# Screen construction function
 	def interfaceScreen (self, iCategory):
-		
+
 		screen = self.getScreen()
 
 		if ( CyGame().isPitbossHost() ):
@@ -47,7 +47,7 @@ class CvFoundingFatherScreen:
 
 		if screen.isActive():
 			return
-			
+
 		if (iCategory != -1):
 			self.TypeSelection = iCategory
 
@@ -85,10 +85,10 @@ class CvFoundingFatherScreen:
 		self.FATHERLIST_HEIGHT = self.YResolution - 72
 
 		#TAC - 1920x1080 Fix - koma13 - START
-		#self.FatherRecordHeight = (self.FATHERLIST_HEIGHT * 4 / 10) 
-		self.FatherRecordHeight = (self.FATHERLIST_HEIGHT * 39 / 100) 
+		#self.FatherRecordHeight = (self.FATHERLIST_HEIGHT * 4 / 10)
+		self.FatherRecordHeight = (self.FATHERLIST_HEIGHT * 39 / 100)
 		#TAC - 1920x1080 Fix - koma13 - END
-		
+
 		self.FatherRecordWidth = self.XResolution / 5
 		self.BarAreaHeight = self.FATHERLIST_HEIGHT / 5
 
@@ -96,11 +96,11 @@ class CvFoundingFatherScreen:
 		self.Fathers = []
 		for i in range(gc.getNumFatherCategoryInfos()):
 			self.Fathers.append([])
-			
+
 		for i in range(gc.getNumFatherInfos()):
 			iType = gc.getFatherInfo(i).getFatherCategory()
 			self.Fathers[iType].append(i)
-		
+
 		self.FatherBars = []
 		for iCategory in range(gc.getNumFatherCategoryInfos()):
 			iTopBarPoints = -1
@@ -181,19 +181,19 @@ class CvFoundingFatherScreen:
 	def placeBars (self):
 		screen = self.getScreen()
 		activeTeam = gc.getTeam(gc.getPlayer(self.iCivSelected).getTeam())
-	
+
 		for iCategory in range(gc.getNumFatherCategoryInfos()):
 			screen.addDDSGFCAt("PointBox" + str(iCategory), "FoundingFatherList" + str(iCategory), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SHADOW_BOX").getPath(), 25, self.YResolution - 300, 120 , (24 * 6), WidgetTypes.WIDGET_GENERAL, -1, -1, False )
 			for iFatherPoint in range(gc.getNumFatherPointInfos()):
 				szTotal = u"%c  %i" % (gc.getFatherPointInfo(iFatherPoint).getChar(), activeTeam.getFatherPoints(iFatherPoint))
 				screen.setTextAt("PointTotal" + str(iCategory + iFatherPoint * gc.getNumFatherCategoryInfos()), "FoundingFatherList" + str(iCategory), u"<font=3b>" + szTotal + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, 40, self.YResolution - 300 + (24 * (iFatherPoint + 1)), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 				screen.moveToFront("PointTotal" + str(iCategory + iFatherPoint * gc.getNumFatherCategoryInfos()))
-				
+
 			iTopBarPoints = self.FatherBars[iCategory][0]
 			iBottomBarPoints = self.FatherBars[iCategory][1]
 
 			if (iTopBarPoints != -1 and iBottomBarPoints != -1):
-			
+
 				screen.addDDSGFCAt("TopAcumulationBar" + str(iCategory), "FoundingFatherList" + str(iCategory), ArtFileMgr.getInterfaceArtInfo("FATHER_PROGRESS_BAR_START").getPath(), 20, (self.FATHERLIST_HEIGHT / 2) - (self.BarAreaHeight / 2), self.XResolution / 5, self.BarAreaHeight / 2, WidgetTypes.WIDGET_GENERAL, -1, -1, False )
 				szBarTitle = gc.getFatherPointInfo(iTopBarPoints).getDescription()
 				szBarTitle = localText.changeTextColor(szBarTitle, ColorTypes.COLOR_FONT_GOLD)
@@ -209,7 +209,7 @@ class CvFoundingFatherScreen:
 				szBarTitle = gc.getFatherPointInfo(iBottomBarPoints).getDescription()
 				szBarTitle = localText.changeTextColor(szBarTitle, ColorTypes.COLOR_FONT_GOLD)
 				screen.setLabelAt("TopBarTitle" + str(iCategory), "TopAcumulationBar" + str(iCategory), "<font=3>" + szBarTitle + "</font>", CvUtil.FONT_LEFT_JUSTIFY, 20, self.BarAreaHeight / 4, -0.1, FontTypes.SMALL_FONT,  WidgetTypes.WIDGET_GENERAL, -1, -1)
-				
+
 	def placeFathers (self):
 
 		# Get the screen
@@ -242,7 +242,7 @@ class CvFoundingFatherScreen:
 				screen.addDDSGFCAt("Portrait" + str(i), ScrollPanel, gc.getFatherInfo(i).getPortrait(), (self.FatherRecordWidth * (j+ 1)) - (self.FatherRecordHeight * 6 / 7), self.BarAreaHeight + self.FatherRecordHeight - 30 + (self.FatherRecordWidth / 5), self.FatherRecordHeight * 9 / 10, self.FatherRecordHeight * 9 / 10, WidgetTypes.WIDGET_PEDIA_JUMP_TO_FATHER, i, -1, False)
 				screen.setImageShape("Portrait" + str(i), ImageShapes.IMAGE_SHAPE_ELLIPSE, -1)
 				screen.setHitMargins("Portrait" + str(i), self.FatherRecordHeight / 5, 0);
-			
+
 				screen.attachPanelAt(ScrollPanel, TextBoxName, u"", u"", True, True, PanelStyles.PANEL_STYLE_EMPTY, (self.FatherRecordWidth * (j+ 1)) - (self.FatherRecordWidth / 2), self.BarAreaHeight + self.FatherRecordHeight + (self.FatherRecordHeight / 6) + 5 + (self.TopPanelHeight * 3 / 4), self.FatherRecordWidth + (self.FatherRecordWidth / 2), (self.FatherRecordHeight / 2), WidgetTypes.WIDGET_GENERAL, -1, -1 )
 				screen.moveToFront(TextBoxName)
 				if (len(szFatherTitle) > 55 and self.XResolution < 1280):
@@ -257,14 +257,14 @@ class CvFoundingFatherScreen:
 						screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getCivilizationArtInfo(gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getArtDefineTag()).getButton() , (self.FatherRecordWidth * (j+ 1)) - (self.FatherRecordHeight * 6 / 7) + (self.FatherRecordHeight * 9 / 10) - (self.FatherRecordHeight / 5), self.BarAreaHeight + self.FatherRecordHeight - 15 + (self.FatherRecordWidth / 5), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_GENERAL, -1, -1, False )
 # TAC 0201 Start: Test if FF was rejected before by active player. Set flag in lower row if FF unavailable
 					elif activeTeam.isFatherIgnore(i):
-						screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath(), (self.FatherRecordWidth * (j+ 1)) - (self.FatherRecordHeight * 6 / 7) + (self.FatherRecordHeight * 9 / 10) - (self.FatherRecordHeight / 5), self.BarAreaHeight + self.FatherRecordHeight - 15 + (self.FatherRecordWidth / 5), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, ConceptTypes.CONCEPT_FATHERS, False )	
+						screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath(), (self.FatherRecordWidth * (j+ 1)) - (self.FatherRecordHeight * 6 / 7) + (self.FatherRecordHeight * 9 / 10) - (self.FatherRecordHeight / 5), self.BarAreaHeight + self.FatherRecordHeight - 15 + (self.FatherRecordWidth / 5), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, ConceptTypes.CONCEPT_FATHERS, False )
 						szTempBuffer = localText.getText("TXT_KEY_FATHER_REJECTED", ())
 						szTempBuffer = localText.changeTextColor(szTempBuffer,  ColorTypes.COLOR_FONT_RED)
 						screen.setTextAt("FatherOwner" + str(i), ScrollPanel, "<font=3>" + szTempBuffer + "</font>", CvUtil.FONT_LEFT_JUSTIFY, (self.FatherRecordWidth * (j + 1)) - (self.FatherRecordHeight * 6 / 7) + (self.FatherRecordHeight * 9 / 10), self.BarAreaHeight + self.FatherRecordHeight - 30 + (self.FatherRecordWidth / 5) + (self.FatherRecordWidth / 5), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, ConceptTypes.CONCEPT_FATHERS )
 				else:
 					if (gc.getGame().getFatherTeam(i) != TeamTypes.NO_TEAM):
 						for k in range(gc.getMAX_PLAYERS()):
-							if (gc.getPlayer(k).getTeam() == gc.getGame().getFatherTeam(i) and activeTeam.isFatherIgnore(i)):
+							if (gc.getPlayer(k).getTeam() == gc.getGame().getFatherTeam(i)):
 								if (gc.getTeam(gc.getPlayer(gc.getGame().getActivePlayer()).getTeam()).isHasMet(gc.getGame().getFatherTeam(i))):
 									screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getCivilizationArtInfo(gc.getCivilizationInfo(gc.getPlayer(k).getCivilizationType()).getArtDefineTag()).getButton() , (self.FatherRecordWidth * (j+ 1)) - (self.FatherRecordHeight * 6 / 7) + (self.FatherRecordHeight * 9 / 10) - (self.FatherRecordHeight / 5), self.BarAreaHeight + self.FatherRecordHeight - 15 + (self.FatherRecordWidth / 5), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_GENERAL, -1, -1, False )
 									for m in range(gc.getMAX_PLAYERS()):
@@ -276,20 +276,21 @@ class CvFoundingFatherScreen:
 											else:
 												screen.setTextAt("FatherOwner" + str(i), ScrollPanel, "<font=4>" + szTempBuffer + "</font>", CvUtil.FONT_LEFT_JUSTIFY, (self.FatherRecordWidth * (j + 1)) - (self.FatherRecordHeight * 6 / 7) + (self.FatherRecordHeight * 9 / 10), self.BarAreaHeight + self.FatherRecordHeight - 30 + (self.FatherRecordWidth / 5) + (self.FatherRecordWidth / 5), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 											break
-							else:
-								screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getMiscArtInfo("LEADERHEAD_RANDOM").getPath(), (self.FatherRecordWidth * (j+ 1)) - (self.FatherRecordHeight * 6 / 7) + (self.FatherRecordHeight * 9 / 10) - (self.FatherRecordHeight / 5), self.BarAreaHeight + self.FatherRecordHeight - 15 + (self.FatherRecordWidth / 5), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_GENERAL, -1, -1, False )
-							break
+								else:
+									screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getMiscArtInfo("LEADERHEAD_RANDOM").getPath(), (self.FatherRecordWidth * (j+ 1)) - (self.FatherRecordHeight * 6 / 7) + (self.FatherRecordHeight * 9 / 10) - (self.FatherRecordHeight / 5), self.BarAreaHeight + self.FatherRecordHeight - 15 + (self.FatherRecordWidth / 5), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_GENERAL, -1, -1, False )
+								break
+
 					elif activeTeam.isFatherIgnore(i):
-						screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath(), (self.FatherRecordWidth * (j+ 1)) - (self.FatherRecordHeight * 6 / 7) + (self.FatherRecordHeight * 9 / 10) - (self.FatherRecordHeight / 5), self.BarAreaHeight + self.FatherRecordHeight - 15 + (self.FatherRecordWidth / 5), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, ConceptTypes.CONCEPT_FATHERS, False )	
+						screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath(), (self.FatherRecordWidth * (j+ 1)) - (self.FatherRecordHeight * 6 / 7) + (self.FatherRecordHeight * 9 / 10) - (self.FatherRecordHeight / 5), self.BarAreaHeight + self.FatherRecordHeight - 15 + (self.FatherRecordWidth / 5), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, ConceptTypes.CONCEPT_FATHERS, False )
 						szTempBuffer = localText.getText("TXT_KEY_FATHER_REJECTED", ())
 						szTempBuffer = localText.changeTextColor(szTempBuffer, ColorTypes.COLOR_FONT_RED)
 						screen.setTextAt("FatherOwner" + str(i), ScrollPanel, "<font=3>" + szTempBuffer + "</font>", CvUtil.FONT_LEFT_JUSTIFY, (self.FatherRecordWidth * (j + 1)) - (self.FatherRecordHeight * 6 / 7) + (self.FatherRecordHeight * 9 / 10), self.BarAreaHeight + self.FatherRecordHeight - 30 + (self.FatherRecordWidth / 5) + (self.FatherRecordWidth / 5), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, ConceptTypes.CONCEPT_FATHERS )
-			else:				
+			else:
 				screen.addDDSGFCAt(BoxName, ScrollPanel, ArtFileMgr.getInterfaceArtInfo("FATHER_RIGHT_BOX").getPath(), (self.FatherRecordWidth * (j - 1)), self.TopPanelHeight, self.FatherRecordWidth + (self.FatherRecordWidth / 2), (self.FatherRecordHeight / 2), WidgetTypes.WIDGET_GENERAL, -1, -1, False )
 				screen.addDDSGFCAt("Portrait" + str(i), ScrollPanel, gc.getFatherInfo(i).getPortrait(), (self.FatherRecordWidth * (j - 1)) + self.FatherRecordWidth, self.TopPanelHeight / 4, self.FatherRecordHeight * 9 / 10, self.FatherRecordHeight * 9 / 10, WidgetTypes.WIDGET_PEDIA_JUMP_TO_FATHER, i, -1, False)
 				screen.setImageShape("Portrait" + str(i), ImageShapes.IMAGE_SHAPE_ELLIPSE, -1)
 				screen.setHitMargins("Portrait" + str(i), self.FatherRecordHeight / 5, 0);
-				
+
 				screen.attachPanelAt(ScrollPanel, TextBoxName, u"", u"", True, True, PanelStyles.PANEL_STYLE_EMPTY, (self.FatherRecordWidth * (j - 1)), self.TopPanelHeight, self.FatherRecordWidth + (self.FatherRecordWidth / 2), (self.FatherRecordHeight / 2), WidgetTypes.WIDGET_GENERAL, -1, -1 )
 				screen.moveToFront(TextBoxName)
 				if (len(szFatherTitle) > 55 and self.XResolution < 1280):
@@ -299,12 +300,12 @@ class CvFoundingFatherScreen:
 					screen.attachMultilineTextAt(TextBoxName, "FatherInfo" + str(i), szFatherData, 10, 40, 6 * self.FatherRecordWidth / 5, (self.FatherRecordHeight / 2) - 45, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 # Ramstormp: Everyone gets a dad
-				if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_FATHER_RACE):			
+				if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_FATHER_RACE):
 					if (activeTeam.isFatherConvinced(i)):
 						screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getCivilizationArtInfo(gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getArtDefineTag()).getButton(), (self.FatherRecordWidth * (j - 1)) + self.FatherRecordWidth + (self.FatherRecordHeight / 20), self.TopPanelHeight + (self.FatherRecordHeight / 2) - (self.FatherRecordHeight / 12), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_GENERAL, -1, -1, False )
 				# TAC 0201 Start: Test if FF was rejected before by active player. Set flag in upper row if FF unavailable
 					elif activeTeam.isFatherIgnore(i):
-						screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath(), (self.FatherRecordWidth * (j - 1)) + self.FatherRecordWidth + (self.FatherRecordHeight / 20), self.TopPanelHeight + (self.FatherRecordHeight / 2) - (self.FatherRecordHeight / 12), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, ConceptTypes.CONCEPT_FATHERS, False )	
+						screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath(), (self.FatherRecordWidth * (j - 1)) + self.FatherRecordWidth + (self.FatherRecordHeight / 20), self.TopPanelHeight + (self.FatherRecordHeight / 2) - (self.FatherRecordHeight / 12), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, ConceptTypes.CONCEPT_FATHERS, False )
 						szTempBuffer = localText.getText("TXT_KEY_FATHER_REJECTED", ())
 						szTempBuffer = localText.changeTextColor(szTempBuffer, ColorTypes.COLOR_FONT_RED)
 						screen.setTextAt("FatherOwner" + str(i), ScrollPanel, "<font=3>" + szTempBuffer + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, (self.FatherRecordWidth * (j - 1)) + self.FatherRecordWidth + (self.FatherRecordHeight / 20), self.TopPanelHeight + (self.FatherRecordHeight / 2) - (self.FatherRecordHeight / 12) + (self.FatherRecordWidth / 5), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, ConceptTypes.CONCEPT_FATHERS )
@@ -326,17 +327,17 @@ class CvFoundingFatherScreen:
 								else:
 									screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getMiscArtInfo("LEADERHEAD_RANDOM").getPath(), (self.FatherRecordWidth * (j - 1)) + self.FatherRecordWidth + (self.FatherRecordHeight / 20), self.TopPanelHeight + (self.FatherRecordHeight / 2) - (self.FatherRecordHeight / 12), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_GENERAL, -1, -1, False )
 								break
-		
+
 				# TAC 0201 Start: Test if FF was rejected before by active player. Set flag in upper row if FF unavailable
 					elif activeTeam.isFatherIgnore(i):
-						screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath(), (self.FatherRecordWidth * (j - 1)) + self.FatherRecordWidth + (self.FatherRecordHeight / 20), self.TopPanelHeight + (self.FatherRecordHeight / 2) - (self.FatherRecordHeight / 12), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, ConceptTypes.CONCEPT_FATHERS, False )	
+						screen.addDDSGFCAt("Flag Icon" + str(i), ScrollPanel, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath(), (self.FatherRecordWidth * (j - 1)) + self.FatherRecordWidth + (self.FatherRecordHeight / 20), self.TopPanelHeight + (self.FatherRecordHeight / 2) - (self.FatherRecordHeight / 12), (self.FatherRecordHeight / 5), (self.FatherRecordHeight / 5), WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, ConceptTypes.CONCEPT_FATHERS, False )
 						szTempBuffer = localText.getText("TXT_KEY_FATHER_REJECTED", ())
 						szTempBuffer = localText.changeTextColor(szTempBuffer,  ColorTypes.COLOR_FONT_RED)
 						screen.setTextAt("FatherOwner" + str(i), ScrollPanel, "<font=3>" + szTempBuffer + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, (self.FatherRecordWidth * (j - 1)) + self.FatherRecordWidth + (self.FatherRecordHeight / 20), self.TopPanelHeight + (self.FatherRecordHeight / 2) - (self.FatherRecordHeight / 12) + (self.FatherRecordWidth / 5), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, ConceptTypes.CONCEPT_FATHERS )
 # TAC End
 			szPolCost = u""
 			szTypeCost = u""
-			#reset so that it offsets from the father record's panel			
+			#reset so that it offsets from the father record's panel
 			for iFatherPointType in range(gc.getNumFatherPointInfos()):
 				if activeTeam.getFatherPointCost(i, iFatherPointType) > 0:
 					if iBottomBarPointType != -1:
@@ -351,7 +352,7 @@ class CvFoundingFatherScreen:
 
 			# Place Medalions
 			if (iBottomBarPointType != -1 and iTopBarPointType != -1):
-			
+
 				BottomBarPoints = activeTeam.getFatherPoints(iBottomBarPointType)
 				if (activeTeam.getFatherPointCost(i, iBottomBarPointType) >= BottomBarPoints):
 					if (not PlacedBottomMedalion):
@@ -389,8 +390,8 @@ class CvFoundingFatherScreen:
 							PreceedingPoliticalCost = activeTeam.getFatherPointCost(self.Fathers[self.TypeSelection][index - 1], iTopBarPointType)
 
 						SplitPercent =  float(TopBarPoints - PreceedingPoliticalCost) / float(FollowingPoliticalCost - PreceedingPoliticalCost)
-						
-					
+
+
 						MedalionX = StartX + (self.FatherRecordWidth / 2) - (self.BarAreaHeight / 4) + (self.FatherRecordWidth / 16) + int(SplitPercent * FatherWidth) + 4
 
 						screen.addDDSGFCAt("TopFillBar", ScrollPanel, ArtFileMgr.getInterfaceArtInfo("FATHER_PROGRESS_BAR_FILL").getPath(), self.XResolution / 5, (self.FATHERLIST_HEIGHT / 2) - (self.BarAreaHeight / 2), MedalionX - self.FatherRecordWidth + (self.BarAreaHeight / 4), self.BarAreaHeight / 2, WidgetTypes.WIDGET_GENERAL, -1, -1, False )
@@ -399,7 +400,7 @@ class CvFoundingFatherScreen:
 
 						screen.setLabelAt("TopMedalionLabel", "TopBarMedalion", u"<font=3b>" + str(TopBarPoints) + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.BarAreaHeight * 9 / 40, self.BarAreaHeight * 9 / 40, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 						PlacedTopMedalion = True
-			
+
 			else:
 				BottomBarPoints = activeTeam.getFatherPoints(iBottomBarPointType)
 				if (activeTeam.getFatherPointCost(i, iBottomBarPointType) >= BottomBarPoints):
@@ -434,7 +435,7 @@ class CvFoundingFatherScreen:
 					SplitPercent = 0
 				else:
 					SplitPercent = 0.5
-					
+
 				MedalionX = (self.FatherRecordWidth * index) + (self.FatherRecordWidth / 2) - (self.BarAreaHeight / 4) + (self.FatherRecordWidth / 16) + int(SplitPercent * self.FatherRecordWidth) + 4
 				screen.addDDSGFCAt("BottomFillBar", ScrollPanel, ArtFileMgr.getInterfaceArtInfo("FATHER_PROGRESS_BAR_FILL").getPath(), self.XResolution / 5, (self.FATHERLIST_HEIGHT / 2), MedalionX - self.FatherRecordWidth + (self.BarAreaHeight / 4), self.BarAreaHeight / 2, WidgetTypes.WIDGET_GENERAL, -1, -1, False )
 				screen.addDDSGFCAt("BottomBarMedalion", ScrollPanel, ArtFileMgr.getInterfaceArtInfo("FATHER_PROGRESS_BAR_MEDALLION").getPath(), MedalionX, (self.FATHERLIST_HEIGHT / 2) + (self.BarAreaHeight * 5 / 24) - (self.BarAreaHeight / 5), self.BarAreaHeight / 2, self.BarAreaHeight / 2, WidgetTypes.WIDGET_GENERAL, -1, -1, False )
@@ -451,15 +452,15 @@ class CvFoundingFatherScreen:
 				screen.addDDSGFCAt("TopFillBar", ScrollPanel, ArtFileMgr.getInterfaceArtInfo("FATHER_PROGRESS_BAR_FILL").getPath(), self.XResolution / 5, (self.FATHERLIST_HEIGHT / 2) - (self.BarAreaHeight / 2), MedalionX - self.FatherRecordWidth + (self.BarAreaHeight / 4), self.BarAreaHeight / 2, WidgetTypes.WIDGET_GENERAL, -1, -1, False )
 				screen.addDDSGFCAt("TopBarMedalion", ScrollPanel, ArtFileMgr.getInterfaceArtInfo("FATHER_PROGRESS_BAR_MEDALLION").getPath(), MedalionX, (self.FATHERLIST_HEIGHT / 2) - (self.BarAreaHeight * 7 / 24) - (self.BarAreaHeight / 5), self.BarAreaHeight / 2, self.BarAreaHeight / 2, WidgetTypes.WIDGET_GENERAL, -1, -1, False )
 				screen.setLabelAt("TopMedalionLabel", "TopBarMedalion", u"<font=3b>" + str(TopBarPoints) + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.BarAreaHeight * 9 / 40, self.BarAreaHeight * 9 / 40, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-			
-		elif (not PlacedBottomMedalion):	
+
+		elif (not PlacedBottomMedalion):
 			BottomBarPoints = activeTeam.getFatherPoints(iBottomBarPointType)
 			index = len(self.Fathers[self.TypeSelection])
 			if BottomBarPoints == activeTeam.getFatherPointCost(index - 1, iBottomBarPointType):
 				SplitPercent = 0
 			else:
 				SplitPercent = 0.5
-				
+
 			MedalionX = (self.FatherRecordWidth * index) + (self.FatherRecordWidth / 2) - (self.BarAreaHeight / 4) + int(SplitPercent * self.FatherRecordWidth) + 4
 			screen.addDDSGFCAt("BottomFillBar", ScrollPanel, ArtFileMgr.getInterfaceArtInfo("FATHER_PROGRESS_BAR_FILL").getPath(), self.XResolution / 5, (self.FATHERLIST_HEIGHT / 2) - (self.BarAreaHeight / 4), MedalionX - self.FatherRecordWidth + (self.BarAreaHeight / 4), self.BarAreaHeight / 2, WidgetTypes.WIDGET_GENERAL, -1, -1, False )
 			screen.addDDSGFCAt("BottomBarMedalion", ScrollPanel, ArtFileMgr.getInterfaceArtInfo("FATHER_PROGRESS_BAR_MEDALLION").getPath(), MedalionX, (self.FATHERLIST_HEIGHT / 2) - (self.BarAreaHeight / 4) + (self.BarAreaHeight * 5 / 24) - (self.BarAreaHeight / 5), self.BarAreaHeight / 2, self.BarAreaHeight / 2, WidgetTypes.WIDGET_GENERAL, -1, -1, False )

@@ -4607,10 +4607,10 @@ def getCustomMapOptionDefault(argsList):
     if mc.mapOptionNames[optionID] == "distance":
         return 1
     elif mc.mapOptionNames[optionID] == "border north":
-        return 0
+        return 1
 
     elif mc.mapOptionNames[optionID] == "border south":
-        return 12
+        return 8
 
     elif mc.mapOptionNames[optionID] == "land allocation":
         return 0
@@ -4618,23 +4618,23 @@ def getCustomMapOptionDefault(argsList):
 
     # TAC - Map scripts - koma13 - START
     elif mc.mapOptionNames[optionID] == "regularity":
-        return 1
+        return 0
     # TAC - Map scripts - koma13 - END
 
     elif mc.mapOptionNames[optionID] == "colony catchment radius":
-        return CyGlobalContext().getDefaultCityCatchmentRadius()-1
+        return 0 #CyGlobalContext().getDefaultCityCatchmentRadius()-1
 
     elif mc.mapOptionNames[optionID] == "river commonality":
         return 1
 
     elif mc.mapOptionNames[optionID] == "river length":
-        return 2
+        return 0
 
     elif mc.mapOptionNames[optionID] == "land percent":
-        return 1
+        return 3
 
     elif mc.mapOptionNames[optionID] == "terrain roughness":
-        return 1
+        return 0
 
     return 0
 

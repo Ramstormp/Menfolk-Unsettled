@@ -9695,8 +9695,8 @@
 		<ScriptID>AS3D_SS_TMMS_WOLF</ScriptID>
 		<SoundID>SND_AMB_TMMS_WOLF</SoundID>
 		<SoundType>GAME_AMBIENCE</SoundType>
-		<iMinVolume>60</iMinVolume>
-		<iMaxVolume>60</iMaxVolume>
+		<iMinVolume>90</iMinVolume>
+		<iMaxVolume>90</iMaxVolume>
 		<iPitchChangeDown>0</iPitchChangeDown>
 		<iPitchChangeUp>0</iPitchChangeUp>
 		<bLooping>1</bLooping>
@@ -9724,8 +9724,8 @@
 		<ScriptID>AS3D_SS_TMMS_AFFEA</ScriptID>
 		<SoundID>SND_AMB_TMMS_AFFEA</SoundID>
 		<SoundType>GAME_AMBIENCE</SoundType>
-		<iMinVolume>60</iMinVolume>
-		<iMaxVolume>60</iMaxVolume>
+		<iMinVolume>100</iMinVolume>
+		<iMaxVolume>100</iMaxVolume>
 		<iPitchChangeDown>0</iPitchChangeDown>
 		<iPitchChangeUp>0</iPitchChangeUp>
 		<bLooping>1</bLooping>
@@ -9753,8 +9753,8 @@
 		<ScriptID>AS3D_SS_TMMS_AFFEB</ScriptID>
 		<SoundID>SND_AMB_TMMS_AFFEB</SoundID>
 		<SoundType>GAME_AMBIENCE</SoundType>
-		<iMinVolume>60</iMinVolume>
-		<iMaxVolume>60</iMaxVolume>
+		<iMinVolume>100</iMinVolume>
+		<iMaxVolume>100</iMaxVolume>
 		<iPitchChangeDown>0</iPitchChangeDown>
 		<iPitchChangeUp>0</iPitchChangeUp>
 		<bLooping>1</bLooping>
@@ -9985,8 +9985,8 @@
 		<ScriptID>AS3D_SS_TMMS_KUCKUCK</ScriptID>
 		<SoundID>SND_AMB_TMMS_KUCKUCK</SoundID>
 		<SoundType>GAME_AMBIENCE</SoundType>
-		<iMinVolume>50</iMinVolume>
-		<iMaxVolume>50</iMaxVolume>
+		<iMinVolume>60</iMinVolume>
+		<iMaxVolume>60</iMaxVolume>
 		<iPitchChangeDown>0</iPitchChangeDown>
 		<iPitchChangeUp>0</iPitchChangeUp>
 		<bLooping>1</bLooping>

@@ -128,7 +128,7 @@ bool CvSelectionGroup::sentryAlert() const
 				{
 					if (pHeadUnit->plot()->canSeePlot(pPlot, pHeadUnit->getTeam(), iMaxRange - 1, NO_DIRECTION))
 					{
-						if (pPlot->isVisibleEnemyUnit(pHeadUnit))
+						if (pPlot->isVisibleEnemyUnit(pHeadUnit) && !pPlot->isGoody())
 						{
 							return true;
 						}
