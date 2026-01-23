@@ -1763,10 +1763,12 @@
    <Define>
     <DefineName>STARTING_EXPEDITION_SUPPLY</DefineName>
     <iDefineIntVal>5000</iDefineIntVal>
-  </Define> <Define>
+  </Define>
+  <Define>
     <DefineName>EXPEDITION_SUPPLY</DefineName>
     <iDefineIntVal>3000</iDefineIntVal>
-  </Define> <Define>
+  </Define>
+  <Define>
     <DefineName>EXPEDITION_RESUPPLY_RATE</DefineName>
     <iDefineIntVal>50</iDefineIntVal>
   </Define>

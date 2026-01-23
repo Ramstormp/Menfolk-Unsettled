@@ -206,7 +206,7 @@
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_EXPEDITION_SUPPLY</Tag>
-        <English>[ICON_BULLET]Cannot Enter::Resupplying Expedition %d1 Turns</English>
+        <English>[ICON_BULLET]Resupplying Expedition %d1 Turns</English>
     </TEXT>
 
 </Civ4GameText>
