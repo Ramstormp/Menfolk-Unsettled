@@ -8,8 +8,9 @@
 const int defaultNumCombatsWon = 0;
 const int defaultNumSeaCombatsWon = 0;
 // Ramstormp, PTSD, Expeditions - start
-const int defaultExpeditionPoints = GC.getDefineINT("STARTING_EXPEDITION_SUPPLY");
-const int defaultExpeditionResupplyRate = GC.getDefineINT("EXPEDITION_RESUPPLY_RATE");
+const int defaultExpeditionPoints = 0;
+const int defaultExpeditionSupply = 0;
+const int defaultExpeditionResupplyRate = 0;
 // Ramstormp - end
 const int defaultStartingX = INVALID_PLOT_COORD;
 const int defaultStartingY = INVALID_PLOT_COORD;
@@ -125,6 +126,7 @@ enum SavegameVariableTypes
 	PlayerSave_NumSeaCombatsWon,
 	// Ramstormp, PTSD, Expeditions - start
 	PlayerSave_ExpeditionPoints,
+	PlayerSave_ExpeditionSupply,
 	PlayerSave_ExpeditionResupplyRate,
 	// Ramstormp - end
 	PlayerSave_StartingX,
@@ -552,6 +554,7 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 	m_iNumSeaCombatsWon = defaultNumSeaCombatsWon;
 	// Ramstormp, PTSD, Expeditions - start
 	m_iExpeditionPoints = defaultExpeditionPoints;
+	m_iExpeditionSupply = defaultExpeditionSupply;
 	m_iExpeditionResupplyRate = defaultExpeditionResupplyRate;
 	// Ramstormp - end
 	m_iStartingX = defaultStartingX;
@@ -815,6 +818,7 @@ void CvPlayer::read(CvSavegameReader reader)
 		case PlayerSave_NumSeaCombatsWon: reader.Read(m_iNumSeaCombatsWon); break;
 		// Ramstormp, PTSD, Expeditions - start
 		case PlayerSave_ExpeditionPoints: reader.Read(m_iExpeditionPoints); break;
+		case PlayerSave_ExpeditionSupply : reader.Read(m_iExpeditionSupply); break;
 		case PlayerSave_ExpeditionResupplyRate: reader.Read(m_iExpeditionResupplyRate); break;
 		// Ramstormp - end
 		case PlayerSave_StartingX: reader.Read(m_iStartingX); break;
@@ -1068,6 +1072,7 @@ void CvPlayer::write(CvSavegameWriter writer)
 	writer.Write(PlayerSave_NumSeaCombatsWon, m_iNumSeaCombatsWon, defaultNumSeaCombatsWon);
 	// Ramstormp, PTSD, Expeditions - start
 	writer.Write(PlayerSave_ExpeditionPoints, m_iExpeditionPoints, defaultExpeditionPoints);
+	writer.Write(PlayerSave_ExpeditionSupply, m_iExpeditionSupply, defaultExpeditionSupply);
 	writer.Write(PlayerSave_ExpeditionResupplyRate, m_iExpeditionResupplyRate, defaultExpeditionResupplyRate);
 	// Ramstormp - end
 	writer.Write(PlayerSave_StartingX, m_iStartingX, defaultStartingX);

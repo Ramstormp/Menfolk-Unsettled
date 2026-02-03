@@ -17969,6 +17969,23 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_EXPEDITION_SUPPLIES</Type>
+			<Button>,Art/colonization_atlas_units.dds,2,12</Button>
+			<FullLengthIcon>,Art/Interface/Screens/City_Management/Expedition_Supplies.dds</FullLengthIcon>
+			<fScale>0.55</fScale>
+			<fInterfaceScale>0.88</fInterfaceScale>
+			<NIF>Art/Units/Settler/Construction_Supplies/ExSupplies.nif</NIF>
+			<KFM/>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BRAVE_LIEUTENANT</Type>
 			<Button>,Art/colonization_atlas_military.dds,6,9</Button>
 			<FullLengthIcon>,Art/Interface/Screens/City_Management/Brave_Lieutenant.dds</FullLengthIcon>

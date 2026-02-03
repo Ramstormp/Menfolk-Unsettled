@@ -873,7 +873,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			// R&R, ray, changes to Wild Animals - END
 		}
 
-		if (!bShort)
+		if (!bShort && pUnit->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer()) // Ramstormp, PTSD, added check for owner
 		{
 			if (pUnit->noDefensiveBonus())
 			{
@@ -3234,14 +3234,19 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 		int iExpeditionPoints = kPlayer.getExpeditionPoints();
 		szString.append(NEWLINE);
-		if (iExpeditionPoints > 3)
+		szString.append(gDLL->getText("TXT_KEY_EXPEDITION_POINTS", iExpeditionPoints));
+		if (iExpeditionPoints < 120)
 		{
-			szString.append(gDLL->getText("TXT_KEY_EXPEDITION_POINTS", iExpeditionPoints));
-		}
-		else
-		{
-			int iExpeditionResupplyTurns = GC.getDefineINT("EXPEDITION_SUPPLY")/kPlayer.getExpeditionSupply();
-			szString.append(gDLL->getText("TXT_KEY_EXPEDITION_SUPPLY", iExpeditionResupplyTurns));
+			int iExpSupply = GC.getDefineINT("EXPEDITION_SUPPLY");
+			int iExpResupplyLeft = iExpSupply - kPlayer.getExpeditionSupply();
+			int iExpResupplyRate = GC.getDefineINT("EXPEDITION_RESUPPLY_RATE");
+			int iExpeditionResupplyTurns = 999;
+			if (iExpResupplyRate > 0)
+			{
+				iExpeditionResupplyTurns = iExpResupplyLeft / iExpResupplyRate;
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_EXPEDITION_SUPPLY", iExpeditionResupplyTurns));
+			}
 		}
 	}
 	
@@ -5017,6 +5022,11 @@ void CvGameTextMgr::parsePromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes
 			szBuffer.append(pcNewline);
 			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_DOUBLE_MOVE_TEXT", GC.getTerrainInfo((TerrainTypes) iI).getTextKeyWide()));
 		}
+		/*if (kPromotion.getTerrainMovementCostModifier((TerrainTypes)iI) != 0)
+		{
+			szBuffer.append(pcNewline);
+			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_TERRAIN_MOVEMENT_COST_MODIFIER_TEXT", GC.getTerrainInfo((TerrainTypes)iI).getTextKeyWide()));
+		}*/
 	}
 
 	for (iI = 0; iI < GC.getNumFeatureInfos(); ++iI)
@@ -5026,6 +5036,11 @@ void CvGameTextMgr::parsePromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes
 			szBuffer.append(pcNewline);
 			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_DOUBLE_MOVE_TEXT", GC.getFeatureInfo((FeatureTypes) iI).getTextKeyWide()));
 		}
+		/*if (kPromotion.getFeatureMovementCostModifier((FeatureTypes)iI) != 0)
+		{
+			szBuffer.append(pcNewline);
+			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FEATURE_MOVEMENT_COST_MODIFIER_TEXT", GC.getFeatureInfo((FeatureTypes)iI).getTextKeyWide()));
+		}*/
 	}
 
 	if (kPromotion.getVisibilityChange() != 0)

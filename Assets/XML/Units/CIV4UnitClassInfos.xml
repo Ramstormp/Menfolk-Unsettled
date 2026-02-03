@@ -837,6 +837,11 @@
 			<DefaultUnit>UNIT_CONSTRUCTION_SUPPLIES</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
+			<Type>UNITCLASS_EXPEDITION_SUPPLIES</Type>
+			<Description>TXT_KEY_UNITCLASS_EXPEDITION_SUPPLIES</Description>
+			<DefaultUnit>UNIT_EXPEDITION_SUPPLIES</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
 			<Type>UNITCLASS_FOOD</Type>
 			<Description>TXT_KEY_YIELD_FOOD</Description>
 			<DefaultUnit>UNIT_FOOD</DefaultUnit>

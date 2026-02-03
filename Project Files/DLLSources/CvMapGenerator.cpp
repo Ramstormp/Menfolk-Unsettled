@@ -74,18 +74,18 @@ bool CvMapGenerator::canPlaceBonusAt(BonusTypes eBonus, int iX, int iY, bool bIg
 	// Ramstormp, PTSD, Irregular Bonus placement - start
 	if (!GC.getGameINLINE().isOption(GAMEOPTION_IRREGULAR_BONUS_PLACEMENT))
 	{
-	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
-	{
-		pLoopPlot = plotDirection(iX, iY, ((DirectionTypes)iI));
-
-		if (pLoopPlot != NULL)
+		for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
 		{
-			if ((pLoopPlot->getBonusType() != NO_BONUS) && (pLoopPlot->getBonusType() != eBonus))
+			pLoopPlot = plotDirection(iX, iY, ((DirectionTypes)iI));
+
+			if (pLoopPlot != NULL)
 			{
-				return false;
+				if ((pLoopPlot->getBonusType() != NO_BONUS) && (pLoopPlot->getBonusType() != eBonus))
+				{
+					return false;
+				}
 			}
 		}
-	}
 	}
 	// Ramstormp, PTSD - end
 

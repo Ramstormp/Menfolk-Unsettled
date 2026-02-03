@@ -222,7 +222,10 @@ public:
 	bool canUseProductionSupplies() const;
 	void useProductionSupplies();
 	// WTP, ray, Construction Supplies - END
-
+	// Ramstormp, PTSD, Expedition Supplies - START
+	bool canUseExpeditionSupplies() const;
+	void useExpeditionSupplies();
+	// Ramstormp - END
 	bool canSpeakWithChief(CvPlot* pPlot) const;
 	void speakWithChief();
 	bool canHold(const CvPlot* pPlot) const;
@@ -660,6 +663,10 @@ public:
 	int getFeatureDoubleMoveCount(FeatureTypes eIndex) const;
 	bool isFeatureDoubleMove(FeatureTypes eIndex) const;
 	void changeFeatureDoubleMoveCount(FeatureTypes eIndex, int iChange);
+	// Ramstorpm, PTSD, Expeditions - start
+	int getFeatureMovementCostModifier(FeatureTypes eIndex) const;
+	int getTerrainMovementCostModifier(TerrainTypes eIndex) const;
+	// Ramstorpm - end
 	int getExtraTerrainAttackPercent(TerrainTypes eIndex) const;
 	void changeExtraTerrainAttackPercent(TerrainTypes eIndex, int iChange);
 	int getExtraTerrainDefensePercent(TerrainTypes eIndex) const;
@@ -992,6 +999,10 @@ protected:
 	PromotionArray<int> m_ja_iFreePromotionCount;
 	TerrainArray<int> m_ja_iTerrainDoubleMoveCount;
 	FeatureArray<int> m_ja_iFeatureDoubleMoveCount;
+	// Ramstormp, PTSD, Expeditions - start
+	TerrainArray<int> m_ja_iTerrainMovementCostModifier;
+	FeatureArray<int> m_ja_iFeatureMovementCostModifier;
+	// Ramstormp - end
 	TerrainArray<int> m_ja_iExtraTerrainAttackPercent;
 	TerrainArray<int> m_ja_iExtraTerrainDefensePercent;
 	FeatureArray<int> m_ja_iExtraFeatureAttackPercent;

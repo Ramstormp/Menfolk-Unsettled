@@ -3692,7 +3692,13 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot,
 		iRouteCost = MAX_INT;
 		iRouteFlatCost = MAX_INT;
 	}
-
+	/*if (isAdjacentNonrevealed(GC.getGameINLINE().getActiveTeam()))
+	{
+		if (pUnit->getTerrainMovementCostModifier(getTerrainType()) != 0)
+		{
+			iRegularCost *= pUnit->getTerrainMovementCostModifier(getTerrainType()) / 100;
+		}
+	}*/
 	return std::max(1, std::min(iRegularCost, std::min(iRouteCost, iRouteFlatCost)));
 }
 

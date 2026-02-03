@@ -541,6 +541,23 @@
 			<Button>Art/Interface/Game Hud/Actions/Button_Use_Construction_Supplies.dds</Button>
 		</CommandInfo>
 		<CommandInfo>
+			<Type>COMMAND_USE_EXPEDITION_SUPPLIES</Type>
+			<Description>TXT_KEY_COMMAND_USE_EXPEDITION_SUPPLIES</Description>
+			<Help>TXT_KEY_COMMAND_USE_EXPEDITION_SUPPLIES_HELP</Help>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Game Hud/Actions/Button_Use_Construction_Supplies.dds</Button>
+		</CommandInfo>
+		<CommandInfo>
 			<Type>COMMAND_ALLOW_DANGEROUS_PATH</Type>
 			<Description>TXT_KEY_ALLOW_DANGEROUS_PATH</Description>
 			<Help></Help>

@@ -285,6 +285,10 @@ public:
 
 	bool getTerrainDoubleMove(int i) const;
 	bool getFeatureDoubleMove(int i) const;
+	// Ramstormp, PTSD, Expeditions - start
+	int getTerrainMovementCostModifier(int i) const;
+	int getFeatureMovementCostModifier(int i) const;
+	// Ramstormp - end
 	bool getUnitCombat(int i) const;
 
 	void read(FDataStreamBase* stream);
@@ -348,6 +352,10 @@ protected:
 	int* m_aiDomainModifierPercent;
 	bool* m_abTerrainDoubleMove;
 	bool* m_abFeatureDoubleMove;
+	// Ramstormp, PTSD, Expeditions - start
+	int* m_aiTerrainMovementCostModifier;
+	int* m_aiFeatureMovementCostModifier;
+	// Ramstormp - end
 	bool* m_abUnitCombat;
 };
 
@@ -718,6 +726,7 @@ public:
 	int getAIWeight() const;
 	int getHurryCostModifier() const;
 	int getProductionWhenUsed() const; // WTP, ray, Construction Supplies - START
+	int getExpeditionSuppliesWhenUsed() const; // Ramstormp, PTSD, Expedition Supplies
 	int getEuropeCost() const;
 	int getGameYearAvailable() const; // Ramstormp, PTSD, Unit Year Availability
 	int getEuropeCostIncrease() const;
@@ -916,6 +925,7 @@ protected:
 	int m_iAIWeight;
 	int m_iHurryCostModifier;
 	int m_iProductionWhenUsed; // WTP, ray, Construction Supplies - START
+	int m_iExpeditionSuppliesWhenUsed; // Ramstormp, PTSD, Expedition Supplies
 	int m_iEuropeCost;
 	int m_iGameYearAvailable; // Ramstormp, PTSD, Unit Year Availability
 	int m_iEuropeCostIncrease;

@@ -779,7 +779,7 @@
 	</Define>
 	<Define>
 		<DefineName>NATIVE_GROWTH_THRESHOLD_MULTIPLIER</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<iDefineIntVal>200</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_NATIVE_SLAVE</DefineName>
@@ -1402,11 +1402,11 @@
 	</Define>
 	<Define>
 		<DefineName>TIMER_COLONIAL_INTERVENTION_NATIVE_WAR</DefineName>
-		<iDefineIntVal>50</iDefineIntVal>
+		<iDefineIntVal>350</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>COLONIAL_INTERVENTION_NATIVE_WAR_CHANCE</DefineName>
-		<iDefineIntVal>200</iDefineIntVal>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>COLONIAL_INTERVENTION_NATIVE_WAR_GOLD_TO_PAY_PER_UNIT</DefineName>
@@ -1718,7 +1718,7 @@
 	</Define>
 	<Define>
     <DefineName>PLOT_VISIBILITY_RANGE</DefineName>
-    <iDefineIntVal>0</iDefineIntVal>
+    <iDefineIntVal>1</iDefineIntVal>
   </Define>
   <Define>
     <DefineName>ENEMY_HEAL_RATE</DefineName>
@@ -1762,7 +1762,7 @@
   </Define>
    <Define>
     <DefineName>STARTING_EXPEDITION_SUPPLY</DefineName>
-    <iDefineIntVal>5000</iDefineIntVal>
+    <iDefineIntVal>4000</iDefineIntVal>
   </Define>
   <Define>
     <DefineName>EXPEDITION_SUPPLY</DefineName>

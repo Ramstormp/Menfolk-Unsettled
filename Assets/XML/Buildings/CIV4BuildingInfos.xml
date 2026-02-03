@@ -851,7 +851,7 @@
             <iAsset>100</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>1800</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1548</iGameYearAvailable>
 			<iStorageLossSellPercentage>50</iStorageLossSellPercentage>
 			<fVisibilityPriority>1.0</fVisibilityPriority>
 			<LandPlotYieldChanges/>
@@ -2576,7 +2576,7 @@
             <iAsset>50</iAsset>
             <iPower>50</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1548</iGameYearAvailable>
             <iMaxBarracksSpaceProvided>4</iMaxBarracksSpaceProvided>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>100.0</fVisibilityPriority>
@@ -2676,7 +2676,7 @@
             <iAsset>100</iAsset>
             <iPower>100</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1548</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iMaxBarracksSpaceProvided>6</iMaxBarracksSpaceProvided>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>100.0</fVisibilityPriority>
@@ -3485,7 +3485,7 @@
             <iAsset>150</iAsset>
             <iPower>150</iPower>
             <iYieldStorage>150</iYieldStorage>
-			<iGameYearAvailable>1600</iGameYearAvailable>
+			<iGameYearAvailable>1648</iGameYearAvailable>
             <iMaxHarbourSpaceProvided>20</iMaxHarbourSpaceProvided>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>100.0</fVisibilityPriority>

@@ -202,11 +202,50 @@
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_EXPEDITION_POINTS</Tag>
-        <English>[ICON_BULLET]%d1 Expedition Points</English>
+        <English>[ICON_BULLET]Expedition Supplies Remaining: %d1</English>
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_EXPEDITION_SUPPLY</Tag>
-        <English>[ICON_BULLET]Resupplying Expedition %d1 Turns</English>
+        <English>[ICON_BULLET]Next Expedition: %d1_Num turns</English>
     </TEXT>
-
+	<TEXT>
+        <Tag>TXT_KEY_EXPEDITION_RESUPPLIED</Tag>
+        <English>Your Colonies are now supplied and chartered for our next Expedition!</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_UNITCLASS_EXPEDITION_SUPPLIES</Tag>
+        <English>Expedition Supplies</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_UNIT_EXPEDITION_SUPPLIES</Tag>
+        <English>Expedition Charter and Supplies</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_COMMAND_USE_EXPEDITION_SUPPLIES</Tag>
+        <English>Activate Expedition Supplies</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_CITY_EXPEDITION_SUPPLIES_USED</Tag>
+        <English>Supplies were Added to the Next Expedition</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_PROMOTION_TERRAIN_MOVEMENT_COST_MODIFIER_TEXT</Tag>
+        <English>Movement Cost Reduced in %s1</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_PROMOTION_FEATURE_MOVEMENT_COST_MODIFIER_TEXT</Tag>
+        <English>Movement Cost Reduced in %s1</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_PROMOTION_FOREST_EXPEDITION</Tag>
+        <English>Forest Expedition</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_PROMOTION_RIVER_EXPEDITION</Tag>
+        <English>Large River Expedition</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_PROMOTION_COASTAL_EXPEDITION</Tag>
+        <English>Coastal Expedition</English>
+    </TEXT>
 </Civ4GameText>

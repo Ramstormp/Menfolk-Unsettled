@@ -86,7 +86,8 @@ void CvPlayer::init(PlayerTypes eID)
 
 	// the once a turn random number
 	m_ulRandomSeed = GC.getGameINLINE().getSorenRand().peek();
-
+	changeExpeditionPoints(GC.getDefineINT("STARTING_EXPEDITION_SUPPLY") * GC.getWorldInfo(GC.getInitCore().getWorldSize()).getAdvancedStartPointsMod()/100);
+	changeExpeditionSupply(GC.getDefineINT("EXPEDITION_RESUPPLY_RATE") * GC.getWorldInfo(GC.getInitCore().getWorldSize()).getAdvancedStartPointsMod() / 100);
 	//assign europe civilization as parent
 	if (is(CIV_CATEGORY_COLONIAL))
 	{
@@ -20911,7 +20912,7 @@ void CvPlayer::changeProfessionEurope(int iUnitId, ProfessionTypes eProfession)
 			// PTSD, Ramstormp, Europe Stock - START
 			int iEuropeYieldStock = kEurope.getEuropeWarehouseStock(eYieldType);
 			int iMissing = pUnit->getProfessionChangeYieldRequired(eProfession, eYieldType);
-			if (iMissing > 0)
+			if (iMissing > 0 && iMissing <= iEuropeYieldStock)
 			{
 				iCost += iMissing * kEurope.getYieldSellPrice(eYieldType);
 				//changeYieldTradedTotal(eYieldType, iMissing);
@@ -22090,13 +22091,16 @@ void CvPlayer::doLbD()
 // Ramstormp, PTSD, Expeditions - start
 void CvPlayer::doExpeditionResupply()
 {
-	if (getExpeditionPoints() < 3)
+	if (getExpeditionPoints() < 120)
 	{
-		changeExpeditionSupply(getExpeditionResupplyRate());
-		if (getExpeditionSupply() > GC.getDefineINT("EXPEDITION_SUPPLY"))
+		changeExpeditionSupply(GC.getDefineINT("EXPEDITION_RESUPPLY_RATE"));
+		int iExpSupply = GC.getDefineINT("EXPEDITION_SUPPLY") * GC.getWorldInfo(GC.getInitCore().getWorldSize()).getAdvancedStartPointsMod() / 100;
+		if (getExpeditionSupply() >= iExpSupply)
 		{
-			changeExpeditionPoints(GC.getDefineINT("EXPEDITION_SUPPLY"));
-			changeExpeditionSupply(-GC.getDefineINT("EXPEDITION_SUPPLY"));
+			changeExpeditionPoints(iExpSupply);
+			changeExpeditionSupply(-iExpSupply);
+			CvWString szMessage = gDLL->getText("TXT_KEY_EXPEDITION_RESUPPLIED");
+			gDLL->UI().addPlayerMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_POSITIVE_DINK", MESSAGE_TYPE_MINOR_EVENT, NULL, COLOR_WHITE);
 		}
 	}
 }

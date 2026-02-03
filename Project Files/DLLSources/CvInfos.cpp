@@ -1287,6 +1287,18 @@ bool CvPromotionInfo::getFeatureDoubleMove(int i) const
 	FAssertMsg(i > -1, "Index out of bounds");
 	return m_abFeatureDoubleMove ? m_abFeatureDoubleMove[i] : false;
 }
+int CvPromotionInfo::getTerrainMovementCostModifier(int i) const
+{
+	FAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_aiTerrainMovementCostModifier ? m_aiTerrainMovementCostModifier[i] : false;
+}
+int CvPromotionInfo::getFeatureMovementCostModifier(int i) const
+{
+	FAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_aiFeatureMovementCostModifier ? m_aiFeatureMovementCostModifier[i] : false;
+}
 bool CvPromotionInfo::getUnitCombat(int i) const
 {
 	FAssertMsg(i < GC.getNumUnitCombatInfos(), "Index out of bounds");
@@ -1373,6 +1385,14 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	SAFE_DELETE_ARRAY(m_abFeatureDoubleMove);
 	m_abFeatureDoubleMove = new bool[GC.getNumFeatureInfos()];
 	stream->Read(GC.getNumFeatureInfos(), m_abFeatureDoubleMove);
+	// Ramstormp, PTSD, Expeditions - start
+	SAFE_DELETE_ARRAY(m_aiTerrainMovementCostModifier);
+	m_aiTerrainMovementCostModifier = new int[GC.getNumTerrainInfos()];
+	stream->Read(GC.getNumTerrainInfos(), m_aiTerrainMovementCostModifier);
+	SAFE_DELETE_ARRAY(m_aiFeatureMovementCostModifier);
+	m_aiFeatureMovementCostModifier = new int[GC.getNumFeatureInfos()];
+	stream->Read(GC.getNumFeatureInfos(), m_aiFeatureMovementCostModifier);
+	// Ramstormp - end
 	SAFE_DELETE_ARRAY(m_abUnitCombat);
 	m_abUnitCombat = new bool[GC.getNumUnitCombatInfos()];
 	stream->Read(GC.getNumUnitCombatInfos(), m_abUnitCombat);
@@ -1431,6 +1451,10 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(NUM_DOMAIN_TYPES, m_aiDomainModifierPercent);
 	stream->Write(GC.getNumTerrainInfos(), m_abTerrainDoubleMove);
 	stream->Write(GC.getNumFeatureInfos(), m_abFeatureDoubleMove);
+	// Ramstormp, PTSD, Expeditions - start
+	stream->Write(GC.getNumTerrainInfos(), m_aiTerrainMovementCostModifier);
+	stream->Write(GC.getNumFeatureInfos(), m_aiFeatureMovementCostModifier);
+	// Ramstormp - end
 	stream->Write(GC.getNumUnitCombatInfos(), m_abUnitCombat);
 }
 bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
@@ -1490,6 +1514,10 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_aiDomainModifierPercent, "DomainMods", NUM_DOMAIN_TYPES, 0);
 	pXML->SetVariableListTagPair(&m_abTerrainDoubleMove, "TerrainDoubleMoves", GC.getNumTerrainInfos(), false);
 	pXML->SetVariableListTagPair(&m_abFeatureDoubleMove, "FeatureDoubleMoves", GC.getNumFeatureInfos(), false);
+	// Ramstormp, PTSD, Expeditions - start
+	pXML->SetVariableListTagPair(&m_aiTerrainMovementCostModifier, "TerrainMovementCostModifier", GC.getNumTerrainInfos(), 0);
+	pXML->SetVariableListTagPair(&m_aiFeatureMovementCostModifier, "FeatureMovementCostModifier", GC.getNumFeatureInfos(), 0);
+	// Ramstormp - end
 	pXML->SetVariableListTagPair(&m_abUnitCombat, "UnitCombats", GC.getNumUnitCombatInfos(), false);
 	return true;
 }
@@ -2811,6 +2839,7 @@ m_fNBMOD_REF_StrengthWeight(1.0),
 m_iAIWeight(0),
 m_iHurryCostModifier(0),
 m_iProductionWhenUsed(0), // WTP, ray, Construction Supplies - START
+m_iExpeditionSuppliesWhenUsed(0), // Ramstormp, PTSD, Expedition Supplies
 m_iEuropeCost(0),
 m_iGameYearAvailable(0), // Ramstormp, PTSD, Unit Year Availability
 m_iEuropeCostIncrease(0),
@@ -3009,7 +3038,12 @@ int CvUnitInfo::getProductionWhenUsed() const
 	return m_iProductionWhenUsed;
 }
 // WTP, ray, Construction Supplies - END
-
+// Ramstorm, PTSD, Expedition Supplies - START
+int CvUnitInfo::getExpeditionSuppliesWhenUsed() const
+{
+	return m_iExpeditionSuppliesWhenUsed;
+}
+// Ramstormp - end
 int CvUnitInfo::getEuropeCost() const
 {
 	return m_iEuropeCost;
@@ -3757,6 +3791,7 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 
 	stream->Read(&m_iHurryCostModifier);
 	stream->Read(&m_iProductionWhenUsed); // WTP, ray, Construction Supplies - START
+	stream->Read(&m_iExpeditionSuppliesWhenUsed); // Ramstormp, PTSD, Expedition Supplies
 	stream->Read(&m_iEuropeCost);
 	stream->Read(&m_iGameYearAvailable); // Ramstormp, PTSD, Unit Year Availability
 	stream->Read(&m_iEuropeCostIncrease);
@@ -3988,6 +4023,7 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 
 	stream->Write(m_iHurryCostModifier);
 	stream->Write(m_iProductionWhenUsed); // WTP, ray, Construction Supplies - START
+	stream->Write(m_iExpeditionSuppliesWhenUsed); // Ramstormp, PTSD, Expedition Supplies
 	stream->Write(m_iEuropeCost);
 	stream->Write(m_iGameYearAvailable); // Ramstormp, PTSD, Unit Year Availability
 	stream->Write(m_iEuropeCostIncrease);
@@ -4258,6 +4294,7 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");
 	pXML->GetChildXmlValByName(&m_iHurryCostModifier, "iHurryCostModifier");
 	pXML->GetChildXmlValByName(&m_iProductionWhenUsed, "iProductionWhenUsed"); // WTP, ray, Construction Supplies - START
+	pXML->GetChildXmlValByName(&m_iExpeditionSuppliesWhenUsed, "iExpeditionSuppliesWhenUsed"); // Ramstormp, PTSD, Expedition Supplies
 	pXML->GetChildXmlValByName(&m_iAdvancedStartCost, "iAdvancedStartCost");
 	pXML->GetChildXmlValByName(&m_iAdvancedStartCostIncrease, "iAdvancedStartCostIncrease");
 	pXML->GetChildXmlValByName(&m_iEuropeCost, "iEuropeCost");

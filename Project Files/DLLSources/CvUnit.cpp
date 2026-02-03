@@ -2763,6 +2763,14 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 		}
 		break;
 	// WTP, ray, Construction Supplies - END
+	// Ramstormp, PTSD, Expedition Supplies - START
+	case COMMAND_USE_EXPEDITION_SUPPLIES:
+		if (canUseExpeditionSupplies())
+		{
+			return true;
+		}
+		break;
+		// Ramstormp - end
 	// Ramstormp, PTSD, Trade in Smaller Chunks - START
 	case COMMAND_YIELD_TRADE_MAX_AMOUNT:
 		if (canTradeYield(plot()))
@@ -3102,6 +3110,12 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 			}
 			break;
 		// WTP, ray, Construction Supplies - END
+		case COMMAND_USE_EXPEDITION_SUPPLIES:
+			if (isGroupHead())
+			{
+				useExpeditionSupplies();
+			}
+			break;
 		// Ramstormp, PTSD, Trade in Smaller Chunks - START
 		case COMMAND_YIELD_TRADE_MAX_AMOUNT:
 			changeMaxTradeYieldAmount();
@@ -3618,7 +3632,7 @@ bool CvUnit::canMoveInto(CvPlot const& kPlot, bool bAttack, bool bDeclareWar, bo
 		return false;
 	}
 	// Ramstormp, PTSD, Expeditions - START
-	if (kPlot.isAdjacentNonrevealed(GET_PLAYER(getOwnerINLINE()).getTeam()) && GET_PLAYER(getOwnerINLINE()).getExpeditionPoints() < plot()->movementCost(this, this->plot(), true) && !plot()->isCity() && !plot()->findHighestCulturePlayer() == isNative() && !plot()->findHighestCulturePlayer() == NULL)
+	if (kPlot.isAdjacentNonrevealed(GET_PLAYER(getOwnerINLINE()).getTeam()) && GET_PLAYER(getOwnerINLINE()).getExpeditionPoints() < plot()->movementCost(this, this->plot(), true))
 	{
 		return false;
 	}
@@ -3896,7 +3910,13 @@ void CvUnit::move(CvPlot* pPlot, bool bShow)
 	//End TAC Whaling, ray
 
 	changeMoves(pPlot->movementCost(this, plot()));
-	GET_PLAYER(getOwnerINLINE()).changeExpeditionPoints(-(pPlot->movementCost(this, plot(), true))); // Ramstormp, PTSD, Expeditions
+	// Ramstormp, PTSD, Expeditions - START
+	CvPlot const& kPlot = *pPlot;
+	if (pPlot->isAdjacentNonrevealed(GET_PLAYER(getOwnerINLINE()).getTeam()) && canMoveInto(kPlot, false, false) && GET_PLAYER(getOwnerINLINE()).getExpeditionPoints() > 120)
+	{
+		GET_PLAYER(getOwnerINLINE()).changeExpeditionPoints(-(pPlot->movementCost(this, plot(), true))); 
+	}
+	// Ramstormp - END
 	jumpTo(pPlot->coord(), true, true, bShow, bShow);
 
 	// R&R, Robert Surcouf, Damage on Storm plots, Start
@@ -4453,7 +4473,7 @@ bool CvUnit::canLoadUnit(const CvUnit* pTransport, const CvPlot* pPlot, bool bCh
 	{
 		if (pTransport->getUnitTravelState() == UNIT_TRAVEL_STATE_IN_EUROPE)
 		{
-			if (!pTransport->getUnitInfo().isTroopShip() && !(getUnitInfo().getProductionWhenUsed() > 0) && !isGoods() && !getUnitInfo().LbD_canGetFree() && (pTransport->getCabinPassengers() > (pTransport->cargoSpace() / 2 + pTransport->cargoSpace() % 2) - 1))//(pTransport->getCabinPassengers() > (1 + pTransport->cargoSpace() - pTransport->getSteerage())))//(pTransport->getCargo() >= (pTransport->cargoSpace() / 2 + pTransport->cargoSpace() % 2)))
+			if (!pTransport->getUnitInfo().isTroopShip() && !(getUnitInfo().getProductionWhenUsed() > 0) && !(getUnitInfo().getExpeditionSuppliesWhenUsed() > 0) && !isGoods() && !getUnitInfo().LbD_canGetFree() && (pTransport->getCabinPassengers() > (pTransport->cargoSpace() / 2 + pTransport->cargoSpace() % 2) - 1))//(pTransport->getCabinPassengers() > (1 + pTransport->cargoSpace() - pTransport->getSteerage())))//(pTransport->getCargo() >= (pTransport->cargoSpace() / 2 + pTransport->cargoSpace() % 2)))
 			{
 				return false;
 			}
@@ -4872,7 +4892,15 @@ int CvUnit::getMaxLoadYieldAmount(YieldTypes eYield) const
 		}
 		iMaxAmount = std::min(iMaxAmount, iMaxAvailable);
 	}
-
+	// Ramstormp, PTSD, Trade in Smaller Chunks - start
+	if (pCity != NULL && pCity->isNative())
+	{
+		//getMaxTradeYieldAmount());
+		PlayerTypes ePlayer = getOwnerINLINE();
+		int iMaxTradeYieldAmount = GET_PLAYER(ePlayer).getMaxYieldTradeAmount();
+		iMaxAmount = std::min(iMaxAmount, iMaxTradeYieldAmount);
+	}
+	// Ramstormp - end
 	return std::max(iMaxAmount, 0);
 }
 
@@ -13504,8 +13532,20 @@ void CvUnit::changeFeatureDoubleMoveCount(FeatureTypes eIndex, int iChange)
 	m_ja_iFeatureDoubleMoveCount.add(iChange, eIndex);
 	FAssert(getFeatureDoubleMoveCount(eIndex) >= 0);
 }
-
-
+// Ramstormp, PTSD, Expeditons - start
+int CvUnit::getFeatureMovementCostModifier(FeatureTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumFeatureInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_ja_iFeatureMovementCostModifier.get(eIndex);
+}
+int CvUnit::getTerrainMovementCostModifier(TerrainTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumTerrainInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_ja_iTerrainMovementCostModifier.get(eIndex);
+}
+// Ramstormp - end
 int CvUnit::getExtraTerrainAttackPercent(TerrainTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
@@ -16776,6 +16816,66 @@ void CvUnit::useProductionSupplies()
 	return;
 }
 // WTP, ray, Construction Supplies - END
+// Ramstormp, PTSD Expedition Supplies - START
+bool CvUnit::canUseExpeditionSupplies() const
+{
+	if (getUnitInfo().getExpeditionSuppliesWhenUsed() <= 0)
+	{
+		return false;
+	}
+
+	// only in Cities
+	if (plot()->isCity() == false)
+	{
+		return false;
+	}
+
+	// only for our own Cities
+	if (plot()->getPlotCity()->getOwnerINLINE() != getOwnerINLINE())
+	{
+		return false;
+	}
+
+	return true;
+}
+
+void CvUnit::useExpeditionSupplies()
+{
+	int iExpeditionSuppliesToBeUsed = getUnitInfo().getExpeditionSuppliesWhenUsed();
+	CvCity* pCity = plot()->getPlotCity();
+
+	// just for safety - should never happen due to "canUse.." check
+	if (pCity == NULL)
+	{
+		return;
+	}
+
+	//iExpeditionSuppliesToBeUsed *= GLOBAL_DEFINE_UNIT_EXPEDITION_PERCENT;
+	//iExpeditionSuppliesToBeUsed /= 100;
+
+	iExpeditionSuppliesToBeUsed *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent();
+	iExpeditionSuppliesToBeUsed /= 100;
+
+	iExpeditionSuppliesToBeUsed *= GC.getEraInfo(GC.getGameINLINE().getStartEra()).getTrainPercent();
+	iExpeditionSuppliesToBeUsed /= 100;
+
+	if (!isHuman() && !isNative())
+	{
+		iExpeditionSuppliesToBeUsed *= GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAITrainPercent();
+		iExpeditionSuppliesToBeUsed /= 100;
+
+		iExpeditionSuppliesToBeUsed *= std::max(0, ((GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIPerEraModifier() * GET_PLAYER(getOwnerINLINE()).getCurrentEra()) + 100));
+		iExpeditionSuppliesToBeUsed /= 100;
+	}
+	iExpeditionSuppliesToBeUsed = std::min(GC.getDefineINT("EXPEDITION_SUPPLY"), iExpeditionSuppliesToBeUsed);
+	gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CITY_EXPEDITION_SUPPLIES_USED", pCity->getNameKey()), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, getButton(), COLOR_GREEN, getX_INLINE(), getY_INLINE(), true, true);
+	GET_PLAYER(getOwnerINLINE()).changeExpeditionSupply(iExpeditionSuppliesToBeUsed);
+	//promote(PROMOTION_COASTAL_EXPEDITION);
+	kill(true);
+
+	return;
+}
+// Ramstormp - END
 
 // WTP, ray, helper methods for Python Event System - Spawning Units and Barbarians on Plots - START
 void CvUnit::spawnOwnPlayerUnitOnPlotOfUnit(int /*UnitClassTypes*/ iIndex) const
