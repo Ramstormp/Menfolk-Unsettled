@@ -787,7 +787,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			szString.append(gDLL->getText("TXT_KEY_UNIT_HELP_FORTIFY_BONUS", pUnit->fortifyModifier()));
 		}
 
-		if (!bShort)
+		if (!bShort && pUnit->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer()) // Ramstormp, PTSD, added check for owner)
 		{
 			if (pUnit->alwaysInvisible())
 			{
@@ -873,7 +873,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			// R&R, ray, changes to Wild Animals - END
 		}
 
-		if (!bShort && pUnit->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer()) // Ramstormp, PTSD, added check for owner
+		if (!bShort)
 		{
 			if (pUnit->noDefensiveBonus())
 			{
@@ -3235,7 +3235,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		int iExpeditionPoints = kPlayer.getExpeditionPoints();
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_EXPEDITION_POINTS", iExpeditionPoints));
-		if (iExpeditionPoints < 120)
+		if (iExpeditionPoints <= 200)
 		{
 			int iExpSupply = GC.getDefineINT("EXPEDITION_SUPPLY");
 			int iExpResupplyLeft = iExpSupply - kPlayer.getExpeditionSupply();
@@ -3243,9 +3243,9 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 			int iExpeditionResupplyTurns = 999;
 			if (iExpResupplyRate > 0)
 			{
-				iExpeditionResupplyTurns = iExpResupplyLeft / iExpResupplyRate;
+				iExpeditionResupplyTurns = 1 + (iExpResupplyLeft / iExpResupplyRate);
 				szString.append(NEWLINE);
-				szString.append(gDLL->getText("TXT_KEY_EXPEDITION_SUPPLY", iExpeditionResupplyTurns));
+				szString.append(gDLL->getText("TXT_KEY_EXPEDITION_SUPPLY", std::max(1,iExpeditionResupplyTurns)));
 			}
 		}
 	}

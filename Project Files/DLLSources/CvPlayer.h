@@ -534,6 +534,14 @@ public:
 	bool isYieldEuropeTradable(YieldTypes eIndex) const;
 	void setYieldEuropeTradable(YieldTypes eIndex, bool bTradeable);
 	void setYieldEuropeTradableAll();
+	// Ramstormp, PTSD, Sell Embargo only - start
+	bool isYieldEuropeSellable(YieldTypes eIndex) const;
+	void setYieldEuropeSellable(YieldTypes eIndex, bool bSellable);
+	void setYieldEuropeSellableAll();
+	bool isYieldAfricaSellable(YieldTypes eIndex) const;
+	void setYieldAfricaSellable(YieldTypes eIndex, bool bSellable);
+	void setYieldAfricaSellableAll();
+	// Ramstormp - end
 	bool isFeatAccomplished(FeatTypes eIndex) const;
 	void setFeatAccomplished(FeatTypes eIndex, bool bNewValue);
 	bool shouldDisplayFeatPopup(FeatTypes eIndex) const;
@@ -1168,6 +1176,8 @@ protected:
 	EnumMap<YieldTypes, int> m_em_iYieldScoreTotal; // R&R, vetiarvind, Price dependent tax rate change
 
 	EnumMap<YieldTypes, bool, true> m_em_bYieldEuropeTradable;
+	EnumMap<YieldTypes, bool, true> m_em_bYieldEuropeSellable; // Ramstormp, PTSD, Sell Embargo at Start
+	EnumMap<YieldTypes, bool, true>m_em_bYieldAfricaSellable; // Ramstormp, PTSD, Sell Embargo at Start
 	EnumMap<FeatTypes, bool> m_em_bFeatAccomplished;
 	EnumMap<PlayerOptionTypes, bool> m_em_bOptions;
 

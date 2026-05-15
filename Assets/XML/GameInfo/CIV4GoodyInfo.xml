@@ -260,7 +260,7 @@
             <Sound>AS2D_GOODY_GOLD</Sound>
             <AnnounceText>TXT_KEY_GOODY_ANNOUNCE_TREASURE</AnnounceText>
             <ChiefText>TXT_KEY_CHIEF_GOODY_TREASURE</ChiefText>
-            <iGold>350</iGold>
+            <iGold>850</iGold>
             <iGoldRand1>251</iGoldRand1>
             <iGoldRand2>251</iGoldRand2>
             <iImmigration>0</iImmigration>

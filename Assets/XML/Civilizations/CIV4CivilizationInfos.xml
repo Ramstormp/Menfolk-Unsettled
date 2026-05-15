@@ -162,6 +162,10 @@
 					<BuildingClassType>BUILDINGCLASS_CAMP</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_WITTY_DRINKING_DITTIES</BuildingClassType>
+					<BuildingType>BUILDING_BOURBON_STREET</BuildingType>
+				</Building>
 			</Buildings>
 			<Units>
 				<Unit>
@@ -284,6 +288,10 @@
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_CAMP</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SATIRICAL_PROPAGANDA</BuildingClassType>
+					<BuildingType>BUILDING_GUADALUPE</BuildingType>
 				</Building>
 			</Buildings>
 			<Units>
@@ -535,6 +543,10 @@
 					<BuildingClassType>BUILDINGCLASS_CAMP</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_NEW_WORLD_RECREATION</BuildingClassType>
+					<BuildingType>BUILDING_CAPOEIRA</BuildingType>
+				</Building>
 			</Buildings>
 			<Units>
 				<Unit>
@@ -772,6 +784,30 @@
 					<BuildingClassType>BUILDINGCLASS_CAMP</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_AMERICAN_LITERATURE</BuildingClassType>
+					<BuildingType>BUILDING_KAROLEAN_PSALMBOOK</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_COLONIAL_CUISINE</BuildingClassType>
+					<BuildingType>BUILDING_FIKA_BREAK</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SATIRICAL_PROPAGANDA</BuildingClassType>
+					<BuildingType>BUILDING_CAPS_AFFILIATIONS</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_WITTY_DRINKING_DITTIES</BuildingClassType>
+					<BuildingType>BUILDING_NYCKELHARPA</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_NEW_WORLD_RECREATION</BuildingClassType>
+					<BuildingType>BUILDING_WINTER_BATHHOUSE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_CROSS_CULTURAL_FELLOWSHIP</BuildingClassType>
+					<BuildingType>BUILDING_LOVE_FOR_THE_WOODS</BuildingType>
+				</Building>
 			</Buildings>
 			<Units>
 				<Unit>
@@ -894,6 +930,10 @@
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_CAMP</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_WITTY_DRINKING_DITTIES</BuildingClassType>
+					<BuildingType>BUILDING_PROVINCIAL_BEARDS</BuildingType>
 				</Building>
 			</Buildings>
 			<Units>
@@ -5579,7 +5619,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -6730,7 +6770,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -7877,7 +7917,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -9028,7 +9068,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -10179,7 +10219,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -11330,7 +11370,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -12481,7 +12521,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -13628,7 +13668,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -14771,7 +14811,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -15914,7 +15954,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -17061,7 +17101,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -18208,7 +18248,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -19359,7 +19399,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -20510,7 +20550,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -21657,7 +21697,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -22808,7 +22848,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -23959,7 +23999,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -25106,7 +25146,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -26257,7 +26297,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -27404,7 +27444,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -28555,7 +28595,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -29706,7 +29746,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -30853,7 +30893,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -32004,7 +32044,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -33155,7 +33195,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -34302,7 +34342,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -35453,7 +35493,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -36596,7 +36636,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
@@ -37739,7 +37779,7 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BASECAMP</BuildingClassType>
-					<BuildingType>BUILDINGCLASS_CAMP</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>

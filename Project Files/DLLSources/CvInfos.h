@@ -417,7 +417,7 @@ public:
 	const InfoArray<YieldTypes, int>& getYieldDemands() const;
 
 	bool isWorkSlot() const;
-
+	bool hideFromPedia() const; // Ramstormp, PTSD, Hide Native Professions
 	/// Move Into Peak - start - Nightinggale
 	bool allowsMoveIntoPeak() const {return m_bMoveIntoPeak;}
 	/// Move Into Peak - end - Nightinggale
@@ -483,6 +483,7 @@ protected:
 	std::vector<int> m_aiYieldsConsumed;
 	// R&R, ray , MYCP partially based on code of Aymerick - END
 	int m_iGameYearAvailable; 	// Ramstormp, PTSD, Profession Year Availability
+	bool m_bHideFromPedia; // Ramstormp, PTSD, Hide Native Professions
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -2850,6 +2851,10 @@ public:
 	int getEuropeStock() const;
 	int getAfricaStock() const;
 	int getPortRoyalStock() const;
+	int getEuropeStockCap() const;
+	int getAfricaStockCap() const;
+	int getPortRoyalStockCap() const;
+	bool isEmbargo() const;
 	// Ramstormp - END
 	int getNativeBuyPrice() const;
 	int getNativeSellPrice() const;
@@ -2908,6 +2913,10 @@ protected:
 	int m_iEuropeStock;
 	int m_iAfricaStock;
 	int m_iPortRoyalStock;
+	int m_iEuropeStockCap;
+	int m_iAfricaStockCap;
+	int m_iPortRoyalStockCap;
+	bool m_bEmbargo;
 	// Ramstormp - END
 	int m_iNativeBuyPrice;
 	int m_iNativeSellPrice;

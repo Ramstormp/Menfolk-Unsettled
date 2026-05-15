@@ -1403,7 +1403,7 @@
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_PEMMICAN_MAKER</Type>
-			<Description>TXT_KEY_UNITCLASS_BAKER</Description>
+			<Description>TXT_KEY_UNIT_PEMMICAN_MAKER</Description>
 			<DefaultUnit>UNIT_NATIVE</DefaultUnit>
 		</UnitClassInfo>
 	</UnitClassInfos>

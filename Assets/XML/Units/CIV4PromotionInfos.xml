@@ -923,7 +923,7 @@
 			<bEnemyRoute>0</bEnemyRoute>
 			<bAlwaysHeal>0</bAlwaysHeal>
 			<bHillsDoubleMove>0</bHillsDoubleMove>
-			<iVisibilityChange>1</iVisibilityChange>
+			<iVisibilityChange>0</iVisibilityChange>
 			<iMovesChange>0</iMovesChange>
 			<iMoveDiscountChange>0</iMoveDiscountChange>
 			<iWithdrawalChange>10</iWithdrawalChange>
@@ -1587,7 +1587,7 @@
 			<bEnemyRoute>0</bEnemyRoute>
 			<bAlwaysHeal>0</bAlwaysHeal>
 			<bHillsDoubleMove>0</bHillsDoubleMove>
-			<iVisibilityChange>1</iVisibilityChange>
+			<iVisibilityChange>0</iVisibilityChange>
 			<iMovesChange>1</iMovesChange>
 			<iMoveDiscountChange>0</iMoveDiscountChange>
 			<iWithdrawalChange>0</iWithdrawalChange>
@@ -1844,17 +1844,17 @@
 			<bBlitz>0</bBlitz>
 			<bAmphib>0</bAmphib>
 			<bRiver>0</bRiver>
-			<bEnemyRoute>0</bEnemyRoute>
+			<bEnemyRoute>1</bEnemyRoute>
 			<bAlwaysHeal>0</bAlwaysHeal>
 			<bHillsDoubleMove>0</bHillsDoubleMove>
-			<iVisibilityChange>1</iVisibilityChange>
+			<iVisibilityChange>0</iVisibilityChange>
 			<iMovesChange>0</iMovesChange>
 			<iMoveDiscountChange>0</iMoveDiscountChange>
 			<iWithdrawalChange>0</iWithdrawalChange>
 			<iCargoChange>0</iCargoChange>
 			<iBombardRateChange>0</iBombardRateChange>
 			<iEnemyHealChange>0</iEnemyHealChange>
-			<iNeutralHealChange>0</iNeutralHealChange>
+			<iNeutralHealChange>20</iNeutralHealChange>
 			<iFriendlyHealChange>0</iFriendlyHealChange>
 			<iSameTileHealChange>0</iSameTileHealChange>
 			<iAdjacentTileHealChange>0</iAdjacentTileHealChange>
@@ -6022,7 +6022,7 @@
 			<bEnemyRoute>0</bEnemyRoute>
 			<bAlwaysHeal>0</bAlwaysHeal>
 			<bHillsDoubleMove>0</bHillsDoubleMove>
-			<iVisibilityChange>1</iVisibilityChange>
+			<iVisibilityChange>0</iVisibilityChange>
 			<iMovesChange>0</iMovesChange>
 			<iMoveDiscountChange>0</iMoveDiscountChange>
 			<iWithdrawalChange>0</iWithdrawalChange>
@@ -6448,7 +6448,7 @@
 			<bEnemyRoute>0</bEnemyRoute>
 			<bAlwaysHeal>0</bAlwaysHeal>
 			<bHillsDoubleMove>0</bHillsDoubleMove>
-			<iVisibilityChange>1</iVisibilityChange>
+			<iVisibilityChange>0</iVisibilityChange>
 			<iMovesChange>0</iMovesChange>
 			<iMoveDiscountChange>0</iMoveDiscountChange>
 			<iWithdrawalChange>20</iWithdrawalChange>
@@ -6847,7 +6847,7 @@
 			<bEnemyRoute>0</bEnemyRoute>
 			<bAlwaysHeal>0</bAlwaysHeal>
 			<bHillsDoubleMove>0</bHillsDoubleMove>
-			<iVisibilityChange>1</iVisibilityChange>
+			<iVisibilityChange>0</iVisibilityChange>
 			<iMovesChange>-1</iMovesChange>
 			<iMoveDiscountChange>0</iMoveDiscountChange>
 			<iWithdrawalChange>10</iWithdrawalChange>
@@ -6914,7 +6914,7 @@
 			<bEnemyRoute>0</bEnemyRoute>
 			<bAlwaysHeal>0</bAlwaysHeal>
 			<bHillsDoubleMove>0</bHillsDoubleMove>
-			<iVisibilityChange>1</iVisibilityChange>
+			<iVisibilityChange>0</iVisibilityChange>
 			<iMovesChange>1</iMovesChange>
 			<iMoveDiscountChange>0</iMoveDiscountChange>
 			<iWithdrawalChange>0</iWithdrawalChange>
@@ -7186,7 +7186,7 @@
 			<bEnemyRoute>0</bEnemyRoute>
 			<bAlwaysHeal>0</bAlwaysHeal>
 			<bHillsDoubleMove>0</bHillsDoubleMove>
-			<iVisibilityChange>1</iVisibilityChange>
+			<iVisibilityChange>0</iVisibilityChange>
 			<iMovesChange>0</iMovesChange>
 			<iMoveDiscountChange>1</iMoveDiscountChange>
 			<iWithdrawalChange>0</iWithdrawalChange>

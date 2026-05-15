@@ -29,7 +29,7 @@
             <Type>GAMESPEED_TAC_QUICK</Type>
             <Description>TXT_KEY_GAMESPEED_TAC_QUICK</Description>
             <Help>TXT_KEY_GAMESPEED_TAC_QUICK_HELP</Help>
-            <iGrowthPercent>75</iGrowthPercent>
+            <iGrowthPercent>100</iGrowthPercent>
             <iStoragePercent>100</iStoragePercent>
             <iTrainPercent>75</iTrainPercent>
             <iConstructPercent>60</iConstructPercent>

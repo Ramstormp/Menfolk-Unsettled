@@ -324,7 +324,7 @@
         <YieldChanges>
           <YieldChange>
             <YieldType>YIELD_FOOD</YieldType>
-            <iChange>2</iChange>
+            <iChange>1</iChange>
           </YieldChange>
           <YieldChange>
             <YieldType>YIELD_BARLEY</YieldType>
@@ -364,7 +364,7 @@
           </YieldChange>
           <YieldChange>
             <YieldType>YIELD_RAW_SALT</YieldType>
-            <iChange>2</iChange>
+            <iChange>1</iChange>
           </YieldChange>
           <YieldChange>
             <YieldType>YIELD_SILVER</YieldType>
@@ -412,15 +412,15 @@
           </YieldChange>
           <YieldChange>
             <YieldType>YIELD_FUR</YieldType>
-            <iChange>1</iChange>
+            <iChange>0</iChange>
           </YieldChange>
           <YieldChange>
             <YieldType>YIELD_WILD_FEATHERS</YieldType>
-            <iChange>1</iChange>
+            <iChange>0</iChange>
           </YieldChange>
           <YieldChange>
             <YieldType>YIELD_PREMIUM_FUR</YieldType>
-            <iChange>1</iChange>
+            <iChange>0</iChange>
           </YieldChange>
           <YieldChange>
             <YieldType>YIELD_COCA_LEAVES</YieldType>
@@ -456,11 +456,11 @@
           </YieldChange>
           <YieldChange>
             <YieldType>YIELD_SUGAR</YieldType>
-            <iChange>3</iChange>
+            <iChange>2</iChange>
           </YieldChange>
           <YieldChange>
             <YieldType>YIELD_RICE</YieldType>
-            <iChange>2</iChange>
+            <iChange>1</iChange>
           </YieldChange>
           <YieldChange>
             <YieldType>YIELD_CASSAVA</YieldType>
@@ -496,7 +496,7 @@
           </YieldChange>
           <YieldChange>
             <YieldType>YIELD_COTTON</YieldType>
-            <iChange>3</iChange>
+            <iChange>2</iChange>
           </YieldChange>
           <YieldChange>
             <YieldType>YIELD_INDIGO</YieldType>
@@ -1819,7 +1819,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+				<YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+                <YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -5579,7 +5584,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+				<YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+                <YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -6372,7 +6382,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+				<YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+                <YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -7015,7 +7030,7 @@
             <YieldChanges>
                 <YieldChange>
                     <YieldType>YIELD_FOOD</YieldType>
-                    <iChange>3</iChange>
+                    <iChange>2</iChange>
                 </YieldChange>
                 <YieldChange>
                     <YieldType>YIELD_BARLEY</YieldType>
@@ -7023,15 +7038,15 @@
                 </YieldChange>
                 <YieldChange>
                     <YieldType>YIELD_LUMBER</YieldType>
-                    <iChange>1</iChange>
+                    <iChange>0</iChange>
                 </YieldChange>
                 <YieldChange>
                     <YieldType>YIELD_HARDWOOD</YieldType>
-                    <iChange>1</iChange>
+                    <iChange>0</iChange>
                 </YieldChange>
                 <YieldChange>
                     <YieldType>YIELD_VALUABLE_WOOD</YieldType>
-                    <iChange>1</iChange>
+                    <iChange>0</iChange>
                 </YieldChange>
                 <YieldChange>
                     <YieldType>YIELD_STONE</YieldType>
@@ -7123,7 +7138,7 @@
                 </YieldChange>
                 <YieldChange>
                     <YieldType>YIELD_LOGWOOD</YieldType>
-                    <iChange>2</iChange>
+                    <iChange>1</iChange>
                 </YieldChange>
                 <YieldChange>
                     <YieldType>YIELD_COCOA_FRUITS</YieldType>
@@ -7810,7 +7825,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+				<YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+                <YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -8416,7 +8436,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+                <YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -9006,7 +9031,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+                <YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -9693,6 +9723,10 @@
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>5</iYieldDemand>
                 </YieldDemand>
+				<YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>5</iYieldDemand>
+                </YieldDemand>
             </YieldDemands>
             <YieldChanges>
                 <YieldChange>
@@ -10219,7 +10253,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+				<YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -10890,6 +10929,10 @@
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>5</iYieldDemand>
                 </YieldDemand>
+				<YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>5</iYieldDemand>
+                </YieldDemand>
             </YieldDemands>
             <YieldChanges>
                 <YieldChange>
@@ -11400,7 +11443,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+				<YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -11990,7 +12038,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+				<YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -12566,7 +12619,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+                <YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -13150,7 +13208,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+				<YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -13732,7 +13795,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+                <YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -14314,7 +14382,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+				<YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -14898,7 +14971,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+                <YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -15482,7 +15560,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+                <YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -16658,7 +16741,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+				<YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -17242,7 +17330,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+                <YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>
@@ -17826,7 +17919,12 @@
                 <YieldDemand>
                     <YieldType>YIELD_MILK</YieldType>
                     <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>                <YieldDemand>
+                </YieldDemand>
+                <YieldDemand>
+                    <YieldType>YIELD_MAPLE_SIRUP</YieldType>
+                    <iYieldDemand>10</iYieldDemand>
+                </YieldDemand>
+                <YieldDemand>
                     <YieldType>YIELD_CHEESE</YieldType>
                     <iYieldDemand>12</iYieldDemand>
                 </YieldDemand>

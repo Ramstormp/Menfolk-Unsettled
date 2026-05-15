@@ -3190,8 +3190,8 @@ CultureLevelTypes CvCity::cultureDistance(int iDX, int iDY) const
 	}
 	else
 	{
-	return static_cast<CultureLevelTypes>(std::max(1, plotDistance(0, 0, iDX, iDY)));
-}
+		return static_cast<CultureLevelTypes>(std::max(1, plotDistance(0, 0, iDX, iDY)));
+	}
 }
 // Ramstormp - end
 /*

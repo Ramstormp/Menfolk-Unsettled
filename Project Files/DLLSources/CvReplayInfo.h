@@ -12,13 +12,13 @@ class CvReplayInfo
 {
 public:
 	DllExport CvReplayInfo();
+	int getActivePlayer() const;
+	LeaderHeadTypes getLeader(int iPlayer = -1) const;
+	ColorTypes getColor(int iPlayer = -1) const;
 	virtual ~CvReplayInfo();
 
 	void createInfo(PlayerTypes ePlayer);
 
-	int getActivePlayer() const;
-	LeaderHeadTypes getLeader(int iPlayer = -1) const;
-	ColorTypes getColor(int iPlayer = -1) const;
 	HandicapTypes getDifficulty() const;
 	const CvWString& getLeaderName() const;
 	const CvWString& getCivDescription() const;

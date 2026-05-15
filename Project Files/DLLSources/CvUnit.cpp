@@ -325,7 +325,16 @@ void CvUnit::init(int iID, UnitTypes eUnit, ProfessionTypes eProfession, UnitAIT
 
 	addToMap(initCoord);
 	AI_setUnitAIType(eUnitAI);
-
+// Ramstormp, PTSD, Healing Cost - start
+	if (isHuman())
+	{
+		setHealCost(GC.getDefineINT("HEAL_GOLD_COST_PER_TURN"));
+	}
+	else
+	{
+		setHealCost(0);
+	}
+// Ramstormp - end
 	gDLL->getEventReporterIFace()->unitCreated(this);
 
 	FAssert(GET_PLAYER(getOwnerINLINE()).checkPopulation());
@@ -852,12 +861,22 @@ void CvUnit::doTurn()
 
 		if (isHurt())
 		{
-			doHeal();
+				doHeal();
 		}
 
 		if (!isCargo())
 		{
 			changeFortifyTurns(1);
+			// Ramstormp, PTSD, Fortify Culture Change - start
+			if (plot()->getTeam() != NO_TEAM && GET_TEAM(plot()->getTeam()).isAtWar(getTeam()) && getFortifyTurns() >= GC.getDefineINT("MAX_FORTIFY_TURNS"))
+			{
+				float fInfluenceRatio = 0.0f;
+				if (GC.getDefineINT("IDW_ENABLED") && GC.getDefineINT("IDW_FORTIFY_INFLUENCE_ENABLED"))
+				{
+					fInfluenceRatio = doFortifyInfluence();
+				}
+			}
+			// Ramstormp - end
 		}
 	}
 
@@ -1505,8 +1524,27 @@ void CvUnit::updateCombat(bool bQuick)
 			// R&R, ray, Monasteries and Forts - END
 
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", getNameOrProfessionKey(), pDefender->getNameOrProfessionKey());
+			// ------ BEGIN InfluenceDrivenWar -------------------------------
+			float fInfluenceRatio = 0.0;
+			//if (GC.getDefineINT("IDW_ENABLED"))
+			{
+				fInfluenceRatio = pDefender->doVictoryInfluence(this, false, false);
+				CvWString szTempBuffer;
+				szTempBuffer.Format(L" Influence: -%.1f%%", fInfluenceRatio);
+				szBuffer += szTempBuffer;
+			}
+			// ------ END InfluenceDrivenWar ---------------------------------
 			gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, COLOR_RED, pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT", pDefender->getNameOrProfessionKey(), getNameOrProfessionKey(), getVisualCivAdjective(pDefender->getTeam()));
+			// ------ BEGIN InfluenceDrivenWar -------------------------------
+			if (GC.getDefineINT("IDW_ENABLED"))
+			{
+				CvWString szTempBuffer;
+				szTempBuffer.Format(L" Influence: +%.1f%%", fInfluenceRatio);
+				szBuffer += szTempBuffer;
+			}
+			// ------ END InfluenceDrivenWar ---------------------------------
+			
 			gDLL->UI().addPlayerMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, COLOR_GREEN, pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			// WTP, ray, fix for Human Unit not stopping automation after attacked - START
@@ -1649,7 +1687,16 @@ void CvUnit::updateCombat(bool bQuick)
 			}
 
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", getNameOrProfessionKey(), pDefender->getNameOrProfessionKey());
-
+			// ------ BEGIN InfluenceDrivenWar -------------------------------
+			float fInfluenceRatio = 0.0;
+			if (GC.getDefineINT("IDW_ENABLED"))
+			{
+				fInfluenceRatio = doVictoryInfluence(pDefender, true, false);
+				CvWString szTempBuffer;
+				szTempBuffer.Format(L" Influence: +%.1f%%", fInfluenceRatio);
+				szBuffer += szTempBuffer;
+			}
+			// ------ END InfluenceDrivenWar ---------------------------------
 			// TAC Capturing Ships - ray
 			if (displayCapturedShipMessage)
 			{
@@ -1718,7 +1765,14 @@ void CvUnit::updateCombat(bool bQuick)
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pDefender->getNameOrProfessionKey(), getNameOrProfessionKey(), getVisualCivAdjective(pDefender->getTeam()));
 			}
-
+			// ------ BEGIN InfluenceDrivenWar -------------------------------
+			if (GC.getDefineINT("IDW_ENABLED"))
+			{
+				CvWString szTempBuffer;
+				szTempBuffer.Format(L" Influence: -%.1f%%", fInfluenceRatio);
+				szBuffer += szTempBuffer;
+			}
+			// ------ END InfluenceDrivenWar ---------------------------------
 			gDLL->UI().addPlayerMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, COLOR_RED, pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			// report event to Python, along with some other key state
@@ -2111,6 +2165,18 @@ void CvUnit::updateCombat(bool bQuick)
 
 			changeMoves(std::max(GLOBAL_DEFINE_MOVE_DENOMINATOR, pPlot->movementCost(this, plot())));
 
+			// ------ BEGIN InfluenceDrivenWar -------------------------------
+			if (!canMove() || !isBlitz())
+			{
+				if (IsSelected())
+				{
+					if (gDLL->getInterfaceIFace()->getLengthSelectionList() > 1)
+					{
+						gDLL->getInterfaceIFace()->removeFromSelectionList(this);
+					}
+				}
+			}
+			// ------ END InfluenceDrivenWar -------------------------------
 			// R&R, ray, Natives raiding party - START
 			CvCity* pCity = pPlot->getPlotCity();
 			if (pCity != NULL)
@@ -3110,12 +3176,14 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 			}
 			break;
 		// WTP, ray, Construction Supplies - END
+		// Ramstormp, PTSD, Expedition Supplies - START
 		case COMMAND_USE_EXPEDITION_SUPPLIES:
 			if (isGroupHead())
 			{
 				useExpeditionSupplies();
 			}
 			break;
+		// Ramstormp - end
 		// Ramstormp, PTSD, Trade in Smaller Chunks - START
 		case COMMAND_YIELD_TRADE_MAX_AMOUNT:
 			changeMaxTradeYieldAmount();
@@ -3912,7 +3980,7 @@ void CvUnit::move(CvPlot* pPlot, bool bShow)
 	changeMoves(pPlot->movementCost(this, plot()));
 	// Ramstormp, PTSD, Expeditions - START
 	CvPlot const& kPlot = *pPlot;
-	if (pPlot->isAdjacentNonrevealed(GET_PLAYER(getOwnerINLINE()).getTeam()) && canMoveInto(kPlot, false, false) && GET_PLAYER(getOwnerINLINE()).getExpeditionPoints() > 120)
+	if (pPlot->isAdjacentNonrevealed(GET_PLAYER(getOwnerINLINE()).getTeam()) && canMoveInto(kPlot, false, false) && GET_PLAYER(getOwnerINLINE()).getExpeditionPoints() >= pPlot->movementCost(this, plot(), true))
 	{
 		GET_PLAYER(getOwnerINLINE()).changeExpeditionPoints(-(pPlot->movementCost(this, plot(), true))); 
 	}
@@ -4200,7 +4268,7 @@ bool CvUnit::canAutomate(AutomateTypes eAutomate) const
 
 			// WTP, ray Slave Ship
 			// we allow Slave Ships to sail to Port Royal as well
-			if (pLoopUnit != NULL && !pLoopUnit->getUnitInfo().isHiddenNationality() && !pLoopUnit->getUnitInfo().isSlaveShip())
+			if (pLoopUnit != NULL && !pLoopUnit->getUnitInfo().isHiddenNationality())
 			{
 				return false;
 			}
@@ -7001,7 +7069,12 @@ bool CvUnit::canHeal(const CvPlot* pPlot) const
 	{
 		return false;
 	}
-
+	// Ramstormp, PTSD, Healing Cost - start
+	if (std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()) < (getHealCost() * healTurns(pPlot)))
+	{
+		return false;
+	}
+	// Ramstormp - end
 	return true;
 }
 
@@ -7171,13 +7244,28 @@ int CvUnit::healTurns(const CvPlot* pPlot) const
 	}
 }
 
-
 void CvUnit::doHeal()
 {
 	changeDamage(-(healRate(plot())));
+	// Ramstormp, PTSD, Healing Cost - start
+	if (isHuman())
+	{
+		GET_PLAYER(getOwnerINLINE()).changeGold(-getHealCost());
+	}
+	// Ramstormp - end
+}
+// Ramstormp, PTSD, Healing Cost - start
+int CvUnit::getHealCost() const
+{
+	return m_iHealCost;
 }
 
+void CvUnit::setHealCost(int iCost)
+{
+	m_iHealCost = iCost; //GC.GC.getDefineINT("HEAL_GOLD_COST_PER_TURN");
+}
 
+// Ramstormp - end
 CvCity* CvUnit::bombardTarget(const CvPlot* pPlot) const
 {
 	int iBestValue = MAX_INT;
@@ -7494,15 +7582,41 @@ bool CvUnit::pillage()
 
 			if (iPillageGold > 0)
 			{
+				// ------ BEGIN InfluenceDrivenWar -------------------------------
+				float fInfluenceRatio = 0.0f;
+				if (GC.getDefineINT("IDW_ENABLED") && GC.getDefineINT("IDW_PILLAGE_INFLUENCE_ENABLED"))
+				{
+					if (atWar(pPlot->getTeam(), getTeam()))
+					{
+						fInfluenceRatio = doPillageInfluence();
+					}
+				}
+				// ------ END InfluenceDrivenWar -------------------------------
 				OOS_LOG("CvUnit::pillage gold", iPillageGold);
 				GET_PLAYER(getOwnerINLINE()).changeGold(iPillageGold);
 
 				szBuffer = gDLL->getText("TXT_KEY_MISC_PLUNDERED_GOLD_FROM_IMP", iPillageGold, GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
+				// ------ BEGIN InfluenceDrivenWar -------------------------------
+				if (fInfluenceRatio > 0.0f)
+				{
+					CvWString szInfluence;
+					szInfluence.Format(L" Tile influence: +%.1f%%", fInfluenceRatio);
+					szBuffer += szInfluence;
+				}
+				// ------ END InfluenceDrivenWar -------------------------------
 				gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), COLOR_GREEN, pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 				if (pPlot->isOwned())
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_IMP_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getNameOrProfessionKey(), getVisualCivAdjective(pPlot->getTeam()));
+					// ------ BEGIN InfluenceDrivenWar -------------------------------
+					if (fInfluenceRatio > 0.0f)
+					{
+						CvWString szInfluence;
+						szInfluence.Format(L" Tile influence: -%.1f%%", fInfluenceRatio);
+						szBuffer += szInfluence;
+					}
+					// ------ END InfluenceDrivenWar -------------------------------
 					gDLL->UI().addPlayerMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), COLOR_RED, pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 				}
 			}
@@ -8172,7 +8286,12 @@ bool CvUnit::canPromote(PromotionTypes ePromotion, int iLeaderUnitId) const
 	{
 		return false;
 	}
-
+	// Ramstormp, PTSD, Healing Cost - start
+	if (std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()) < (getHealCost() * healTurns(plot())))
+	{
+		return false;
+	}
+	// Ramstormp - end
 	if (iLeaderUnitId >= 0)
 	{
 		if (iLeaderUnitId == getID())
@@ -8282,6 +8401,9 @@ void CvUnit::promote(PromotionTypes ePromotion, int iLeaderUnitId)
 		if (GC.getDefineINT("PROMOTION_HEALTH_BOOST_DIVISOR") != 0)
 		{
 			changeDamage(-(getDamage() / GC.getDefineINT("PROMOTION_HEALTH_BOOST_DIVISOR"))); // Ramstormp, PTSD, less health boost for promoting 'was 2'
+			// Ramstormp, PTSD, Healing Cost - start
+			GET_PLAYER(getOwnerINLINE()).changeGold(-(getHealCost() * healTurns(plot())));
+			// Ramstormp - end
 		}
 	}
 
@@ -12874,6 +12996,33 @@ int CvUnit::getEuropeProfessionChangeCost(ProfessionTypes eProfession) const
 
 	return iGoldCost;
 }
+// Ramstormp, PTSD, Military Re-enlistment Cost - start
+int CvUnit::getCityProfessionChangeCost(ProfessionTypes eProfession) const
+{
+	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	FAssert(kOwner.getParent() != NO_PLAYER);
+	CvPlayer& kEurope = GET_PLAYER(kOwner.getParent());
+
+	int iGoldCost = 0;
+	// Ramstormp, PTSD, Europe Stock - start
+	//int iEuropeStock = 0;
+	for (YieldTypes eYieldType = FIRST_YIELD; eYieldType < NUM_YIELD_TYPES; ++eYieldType)
+	{
+		int iMissing = getProfessionChangeYieldRequired(eProfession, eYieldType);
+		//iEuropeStock = kEurope.getEuropeWarehouseStock(eYieldType);
+		//if (iMissing > 0 && iEuropeStock > iMissing)
+		//{
+			iGoldCost += kEurope.getYieldSellPrice(eYieldType) * iMissing;
+		//}
+		//else if (iMissing < 0)
+		//{
+		//	iGoldCost -= kOwner.getSellToEuropeProfit(eYieldType, -iMissing);
+		//}
+		// Ramstormp - end
+	}
+
+	return iGoldCost/50;
+}
 
 int CvUnit::getImmobileTimer() const
 {
@@ -17297,3 +17446,360 @@ void CvUnit::writeDesyncLog(FILE* f) const
 		fprintf(f, "\t\t%Dangerous paths allowed\n");
 	}
 }
+// ------ BEGIN InfluenceDrivenWar -------------------------------
+
+// unit influences combat area after victory 
+// returns influence % in defended plot
+float CvUnit::doVictoryInfluence(CvUnit* pLoserUnit, bool bAttacking, bool bWithdrawal)
+{
+	if (GC.getDefineINT("IDW_NO_BARBARIAN_INFLUENCE"))
+	{
+		if (isBarbarian() || pLoserUnit->isBarbarian() || isNative() || pLoserUnit->isNative())
+		{
+			return 0.0f;
+		}
+	}
+	if (GC.getDefineINT("IDW_NO_NAVAL_INFLUENCE"))
+	{
+		if (DOMAIN_SEA == getDomainType())
+		{
+			return 0.0f;
+		}
+	}
+
+	CvPlot* pWinnerPlot = plot();
+	CvPlot* pLoserPlot = pLoserUnit->plot();
+	CvPlot* pDefenderPlot = NULL;
+	if (!bAttacking)
+	{
+		pDefenderPlot = pWinnerPlot;
+	}
+	else
+	{
+		pDefenderPlot = pLoserPlot;
+	}
+	int iWinnerCultureBefore = pDefenderPlot->getCulture(getOwnerINLINE()); //used later for influence %
+
+	float fWinnerPlotMultiplier = 1.0f; // by default: same influence in WinnerPlot and LoserPlot
+	if (GC.getDefineFLOAT("IDW_WINNER_PLOT_MULTIPLIER"))
+		fWinnerPlotMultiplier = GC.getDefineFLOAT("IDW_WINNER_PLOT_MULTIPLIER");
+
+	float fLoserPlotMultiplier = 1.0f; // by default: same influence in WinnerPlot and LoserPlot
+	if (GC.getDefineFLOAT("IDW_LOSER_PLOT_MULTIPLIER"))
+		fLoserPlotMultiplier = GC.getDefineFLOAT("IDW_LOSER_PLOT_MULTIPLIER");
+
+	float bWithdrawalMultiplier = 0.5f;
+	if (bWithdrawal)
+	{
+		fWinnerPlotMultiplier *= bWithdrawalMultiplier;
+		fLoserPlotMultiplier *= bWithdrawalMultiplier;
+	}
+
+	if (pLoserPlot->isEnemyCity(*this)) // city combat 
+	{
+		if (pLoserPlot->getNumVisibleEnemyDefenders(this) > 1)
+		{
+			// if there are still some city defenders ->
+			// we use same influence rules as for field combat
+			influencePlots(pLoserPlot, pLoserUnit->getOwnerINLINE(), fLoserPlotMultiplier);
+			influencePlots(pWinnerPlot, pLoserUnit->getOwnerINLINE(), fWinnerPlotMultiplier);
+		}
+		else // last defender is dead
+		{
+			float fNoCityDefenderMultiplier = 2.5; // default: 250%
+			if (GC.getDefineFLOAT("IDW_NO_CITY_DEFENDER_MULTIPLIER"))
+				fNoCityDefenderMultiplier = GC.getDefineFLOAT("IDW_NO_CITY_DEFENDER_MULTIPLIER");
+
+			// last city defender is dead -> influence is increased
+			influencePlots(pLoserPlot, pLoserUnit->getOwnerINLINE(), fLoserPlotMultiplier * fNoCityDefenderMultiplier);
+			PlayerTypes eNativePlayer = NO_PLAYER;
+			for (int iI = 0; iI < MAX_PLAYERS; iI++)
+			{
+				if (GET_PLAYER((PlayerTypes)iI).isAlive())
+				{
+					if (GET_PLAYER((PlayerTypes)iI).isNative())
+					{
+						if (pLoserPlot->getCulture((PlayerTypes)iI) > 0)
+						{
+							eNativePlayer = (PlayerTypes)iI;
+						}
+					}
+				}
+			}
+			influencePlots(pLoserPlot, eNativePlayer, (float)pLoserPlot->getCulture(eNativePlayer));
+
+			influencePlots(pWinnerPlot, pLoserUnit->getOwnerINLINE(), fWinnerPlotMultiplier * fNoCityDefenderMultiplier);
+
+		}
+	}
+	else // field combat
+	{
+		if (!pLoserUnit->canDefend())
+		{
+			// no influence from worker capture
+			return 0.0f;
+		}
+
+		if (pLoserPlot->getImprovementType() != NO_IMPROVEMENT
+			&& GC.getImprovementInfo(pLoserPlot->getImprovementType()).getDefenseModifier() > 0
+			&& pLoserPlot->getNumVisibleEnemyDefenders(this) > 1)
+		{
+			// fort captured
+			float fFortCaptureMultiplier = 2.0f; // default: 200%
+			if (GC.getDefineFLOAT("IDW_FORT_CAPTURE_MULTIPLIER"))
+				fFortCaptureMultiplier = GC.getDefineFLOAT("IDW_FORT_CAPTURE_MULTIPLIER");
+
+			// influence is increased
+			influencePlots(pLoserPlot, pLoserUnit->getOwnerINLINE(), fLoserPlotMultiplier * fFortCaptureMultiplier);
+			influencePlots(pWinnerPlot, pLoserUnit->getOwnerINLINE(), fWinnerPlotMultiplier * fFortCaptureMultiplier);
+
+		}
+		else
+		{
+			influencePlots(pLoserPlot, pLoserUnit->getOwnerINLINE(), fLoserPlotMultiplier);
+			influencePlots(pWinnerPlot, pLoserUnit->getOwnerINLINE(), fWinnerPlotMultiplier);
+		}
+	}
+
+	// calculate influence % in defended plot (to be displayed in game log)
+
+	int iWinnerCultureAfter = pDefenderPlot->getCulture(getOwnerINLINE());
+	int iTotalCulture = pDefenderPlot->countTotalCulture();
+	float fInfluenceRatio = 0.0f;
+	if (iTotalCulture > 0)
+	{
+		fInfluenceRatio = ((iWinnerCultureAfter - iWinnerCultureBefore) * 100.0f) / iTotalCulture;
+	}
+	return fInfluenceRatio;
+}
+
+// unit influences given plot and surounding area i.e. transfers culture from target civ to unit's owner
+void CvUnit::influencePlots(CvPlot* pCentralPlot, PlayerTypes eTargetPlayer, float fLocationMultiplier)
+{
+	float fBaseCombatInfluence = 4.0f;
+	if (GC.getDefineFLOAT("IDW_BASE_COMBAT_INFLUENCE"))
+		fBaseCombatInfluence = GC.getDefineFLOAT("IDW_BASE_COMBAT_INFLUENCE");
+
+	// calculate base multiplier used for all plots
+	float fGameSpeedMultiplier = (float)GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getConstructPercent();
+	fGameSpeedMultiplier /= 100;
+	fGameSpeedMultiplier *= GC.getEraInfo(GC.getGameINLINE().getStartEra()).getConstructPercent();
+	fGameSpeedMultiplier /= 100;
+	fGameSpeedMultiplier = sqrt(fGameSpeedMultiplier);
+
+	float fExperienceFactor = 0.01f;  // default: each point of experience increases influence by 1%
+	if (GC.getDefineFLOAT("IDW_EXPERIENCE_FACTOR"))
+		fExperienceFactor = GC.getDefineFLOAT("IDW_EXPERIENCE_FACTOR");
+	float fExperienceMultiplier = 1.0f + (getExperience() * 0.01f);
+
+	float fWarlordMultiplier = 1.0;
+	if (NO_UNIT != getLeaderUnitType()) // warlord is here
+	{
+		fWarlordMultiplier = 1.5; // default: +50% 
+		if (GC.getDefineFLOAT("IDW_WARLORD_MULTIPLIER"))
+			fWarlordMultiplier = GC.getDefineFLOAT("IDW_WARLORD_MULTIPLIER");
+	}
+
+	float fBaseMultiplier = fBaseCombatInfluence * fGameSpeedMultiplier * fLocationMultiplier * fExperienceMultiplier * fWarlordMultiplier;
+	if (fBaseMultiplier <= 0.0f)
+		return;
+
+	// get influence radius
+	int iInfluenceRadius = 2; // default: like 2square city workable radius
+	if (GC.getDefineINT("IDW_INFLUENCE_RADIUS"))
+		iInfluenceRadius = GC.getDefineINT("IDW_INFLUENCE_RADIUS");
+	if (iInfluenceRadius < 0)
+		return;
+
+	float fPlotDistanceFactor = 0.2f; // default: influence decreases by 20% with plot distance
+	if (GC.getDefineFLOAT("IDW_PLOT_DISTANCE_FACTOR"))
+		fPlotDistanceFactor = GC.getDefineFLOAT("IDW_PLOT_DISTANCE_FACTOR");
+
+	//	CvWString szBuffer;
+	//	szBuffer.Format(L"Factors: %.1f, %.1f, %.1f, %.1f, %.1f, %.1f, %.3f, %d", fBaseCombatInfluence, fLocationMultiplier, fGameSpeedMultiplier, fPlotDistanceFactor, fExperienceMultiplier, fWarlordMultiplier, fBaseMultiplier, iInfluenceRadius);	
+	//	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_UNIT_BUILD_UNIT", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCentralPlot->getX_INLINE(), pCentralPlot->getY_INLINE());
+
+	for (int iDX = -iInfluenceRadius; iDX <= iInfluenceRadius; iDX++)
+	{
+		for (int iDY = -iInfluenceRadius; iDY <= iInfluenceRadius; iDY++)
+		{
+			int iDistance = plotDistance(0, 0, iDX, iDY);
+
+			if (iDistance <= iInfluenceRadius)
+			{
+				CvPlot* pLoopPlot = plotXY(pCentralPlot->getX_INLINE(), pCentralPlot->getY_INLINE(), iDX, iDY);
+
+				if (pLoopPlot != NULL)
+				{
+					// calculate distance multiplier for current plot
+					float fDistanceMultiplier = 0.5f + 0.5f * fPlotDistanceFactor - fPlotDistanceFactor * iDistance;
+					if (fDistanceMultiplier <= 0.0f)
+						continue;
+					int iTargetCulture = pLoopPlot->getCulture(eTargetPlayer);
+					if (iTargetCulture <= 0)
+						continue;
+					int iCultureTransfer = int(fBaseMultiplier * fDistanceMultiplier * sqrt((float)iTargetCulture));
+					if (iTargetCulture < iCultureTransfer)
+					{
+						// cannot transfer more culture than remaining target culure
+						iCultureTransfer = iTargetCulture;
+					}
+					if (iCultureTransfer == 0 && iTargetCulture > 0)
+					{
+						// always at least 1 point of culture must be transfered
+						// othervise we may have the problems with capturing of very low culture cities. 
+						iCultureTransfer = 1;
+					}
+
+					if (iCultureTransfer > 0)
+					{
+						// target player's culture in plot is lowered
+						pLoopPlot->changeCulture(eTargetPlayer, -iCultureTransfer, false);
+						// owners's culture in plot is raised
+						pLoopPlot->changeCulture(getOwnerINLINE(), iCultureTransfer, true);
+					}
+				}
+			}
+		}
+	}
+}
+
+
+// unit influences current tile via pillaging 
+// returns influence % in current plot
+float CvUnit::doPillageInfluence()
+{
+	if (isBarbarian() || isNative() && GC.getDefineINT("IDW_NO_BARBARIAN_INFLUENCE"))
+	{
+		return 0.0f;
+	}
+	if ((DOMAIN_SEA == getDomainType()) && GC.getDefineINT("IDW_NO_NAVAL_INFLUENCE"))
+	{
+		return 0.0f;
+	}
+
+	CvPlot* pPlot = plot();
+	if (pPlot == NULL)
+	{
+		//should not happen
+		return 0.0f;
+	}
+
+	int iOurCultureBefore = pPlot->getCulture(getOwnerINLINE()); //used later for influence %
+
+	float fBasePillageInfluence = 2.0f;
+	if (GC.getDefineFLOAT("IDW_BASE_PILLAGE_INFLUENCE"))
+		fBasePillageInfluence = GC.getDefineFLOAT("IDW_BASE_PILLAGE_INFLUENCE");
+
+	float fGameSpeedMultiplier = (float)GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getConstructPercent();
+	fGameSpeedMultiplier /= 100;
+	fGameSpeedMultiplier *= GC.getEraInfo(GC.getGameINLINE().getStartEra()).getConstructPercent();
+	fGameSpeedMultiplier /= 100;
+	fGameSpeedMultiplier = sqrt(fGameSpeedMultiplier);
+
+	PlayerTypes eTargetPlayer = pPlot->getOwner();
+	int iTargetCulture = pPlot->getCulture(eTargetPlayer);
+	if (iTargetCulture <= 0)
+	{
+		//should not happen
+		return 0.0f;
+	}
+	int iCultureTransfer = int(fBasePillageInfluence * fGameSpeedMultiplier * sqrt((float)iTargetCulture));
+	if (iTargetCulture < iCultureTransfer)
+	{
+		// cannot transfer more culture than remaining target culure
+		iCultureTransfer = iTargetCulture;
+	}
+
+	// target player's culture in plot is lowered
+	pPlot->changeCulture(eTargetPlayer, -iCultureTransfer, false);
+	// owners's culture in plot is raised
+	pPlot->changeCulture(getOwnerINLINE(), iCultureTransfer, true);
+
+	// calculate influence % in pillaged plot (to be displayed in game log)
+	int iOurCultureAfter = pPlot->getCulture(getOwnerINLINE());
+	float fInfluenceRatio = ((iOurCultureAfter - iOurCultureBefore) * 100.0f) / pPlot->countTotalCulture();
+
+	//	CvWString szBuffer;
+	//	szBuffer.Format(L"Factors: %.1f, %.1f, %d, Result: %.3f, ", fGameSpeedMultiplier, fBasePillageInfluence, iTargetCulture, fInfluenceRatio);	
+	//	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_UNIT_BUILD_UNIT", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), plot()->getX_INLINE(), plot()->getY_INLINE());
+
+	return fInfluenceRatio;
+}
+
+float CvUnit::doFortifyInfluence()
+{
+	if (isBarbarian() || isNative() && GC.getDefineINT("IDW_NO_BARBARIAN_INFLUENCE"))
+	{
+		return 0.0f;
+	}
+	if ((DOMAIN_SEA == getDomainType()) && GC.getDefineINT("IDW_NO_NAVAL_INFLUENCE"))
+	{
+		return 0.0f;
+	}
+
+	CvPlot* pPlot = plot();
+	if (pPlot == NULL)
+	{
+		//should not happen
+		return 0.0f;
+	}
+
+	int iOurCultureBefore = pPlot->getCulture(getOwnerINLINE()); //used later for influence %
+
+	float fBaseFortifyInfluence = 2.0f;
+	if (GC.getDefineFLOAT("IDW_BASE_FORTIFY_INFLUENCE"))
+		fBaseFortifyInfluence = GC.getDefineFLOAT("IDW_BASE_FORTIFY_INFLUENCE");
+
+	float fGameSpeedMultiplier = (float)GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getConstructPercent();
+	fGameSpeedMultiplier /= 100;
+	fGameSpeedMultiplier *= GC.getEraInfo(GC.getGameINLINE().getStartEra()).getConstructPercent();
+	fGameSpeedMultiplier /= 100;
+	fGameSpeedMultiplier = sqrt(fGameSpeedMultiplier);
+
+	PlayerTypes eTargetPlayer = pPlot->getOwner();
+	/*PlayerTypes eNativePlayer = NO_PLAYER;
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			if (GET_PLAYER((PlayerTypes)iI).isNative())
+			{
+				if (pPlot->getCulture((PlayerTypes)iI) > 0)
+				{
+					eNativePlayer = (PlayerTypes)iI;
+				}
+			}
+		}
+	}*/
+	int iTargetCulture = pPlot->getCulture(eTargetPlayer);
+	//int iTargetNativeCulture = pPlot->getCulture(eNativePlayer);
+	if (iTargetCulture <= 0)
+	{
+		//should not happen
+		return 0.0f;
+	}
+	int iCultureTransfer = int(fBaseFortifyInfluence * fGameSpeedMultiplier * sqrt((float)iTargetCulture));
+	if (iTargetCulture < iCultureTransfer)
+	{
+		// cannot transfer more culture than remaining target culure
+		iCultureTransfer = iTargetCulture;
+	}
+
+	// target player's culture in plot is lowered
+	pPlot->changeCulture(eTargetPlayer, -iCultureTransfer, false);
+	//pPlot->changeCulture(eNativePlayer, -iCultureTransfer, false);
+	// owners's culture in plot is raised
+	pPlot->changeCulture(getOwnerINLINE(), iCultureTransfer, true);
+
+	// calculate influence % in pillaged plot (to be displayed in game log)
+	int iOurCultureAfter = pPlot->getCulture(getOwnerINLINE());
+	float fInfluenceRatio = ((iOurCultureAfter - iOurCultureBefore) * 100.0f) / pPlot->countTotalCulture();
+
+	//	CvWString szBuffer;
+	//	szBuffer.Format(L"Factors: %.1f, %.1f, %d, Result: %.3f, ", fGameSpeedMultiplier, fBasePillageInfluence, iTargetCulture, fInfluenceRatio);	
+	//	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_UNIT_BUILD_UNIT", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), plot()->getX_INLINE(), plot()->getY_INLINE());
+
+	return fInfluenceRatio;
+}
+// ------ END InfluenceDrivenWar ---------------------------------

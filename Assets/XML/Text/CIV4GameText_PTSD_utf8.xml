@@ -248,4 +248,314 @@
         <Tag>TXT_KEY_PROMOTION_COASTAL_EXPEDITION</Tag>
         <English>Coastal Expedition</English>
     </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_PROFESSION_PEMMICAN_MAKER</Tag>
+       	<English>Pemmican Maker</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_PROFESSION_PEMMICAN_MAKER_PEDIA</Tag>
+       	<English>Trading people of mixed ancestry and becoming known as the Métis would go southwest onto the prairie in Red River carts, [NEWLINE]slaughter bison, convert it into pemmican, and carry it north to trade from settlements they would make adjacent to North West Company posts.</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_PROFESSION_PEMMICAN_MAKER_STRATEGY</Tag>
+        <English>Native nations with a [LINK=YIELD_FUR]fur[\LINK] resource will often delegate some of their villagers to produce pemmican, which may provide your nearby colonies with a quick source of [LINK=YIELD_BAKERY_GOODS]provisions[\LINK]</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_PROFESSION_PEMMICAN_MAKER_HELP</Tag>
+        <English>Pemmican Maker</English>
+    </TEXT>
+		<TEXT>
+        <Tag>TXT_KEY_BUILDING_CAMP</Tag>
+       	<English>Native Provisionist Chamber</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_CAMP</Tag>
+       	<English>Native Provisionist Chamber</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_COLONIAL_CUISINE</Tag>
+        <English>Colonial Cuisine</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_COLONIAL_CUISINE</Tag>
+        <English>Colonial Cuisine</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_COLONIAL_CUISINE_PEDIA</Tag>
+        <English>The cuisine adapted as colonists expanded deeper into the unfamiliar new environment.</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_COLONIAL_CUISINE_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_CROSS_CULTURAL_FELLOWSHIP</Tag>
+        <English>Cross-Cultural Fellowship</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_CROSS_CULTURAL_FELLOWSHIP</Tag>
+        <English>Cross-Cultural Fellowship</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_CROSS_CULTURAL_FELLOWSHIP_PEDIA</Tag>
+        <English>Despite power imbalances, practical interactions (e.g., in trade, daily life) sometimes generated new hybrid forms of culture, language, and knowledge.</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_CROSS_CULTURAL_FELLOWSHIP_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_NEW_WORLD_RECREATION</Tag>
+        <English>New World Recreation</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_NEW_WORLD_RECREATION</Tag>
+        <English>New World Recreation</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_NEW_WORLD_RECREATION_PEDIA</Tag>
+        <English>Colonial-era sports and recreation combined European traditions with activities adapted to the rugged new environment.</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_NEW_WORLD_RECREATION_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_WITTY_DRINKING_DITTIES</Tag>
+        <English>Witty Drinking Ditties</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_WITTY_DRINKING_DITTIES</Tag>
+        <English>Witty Drinking Ditties</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_WITTY_DRINKING_DITTIES_PEDIA</Tag>
+        <English>Colonial-era drinking culture revolved around witty, often raucous songs in taverns, [NEWLINE]featuring staples like "A Health to All Good-Fellowes," "The Three Merry Coblers," and "Roome for a lusty lively Lad".[NEWLINE] These songs celebrated local brews, cider, and companionship</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_WITTY_DRINKING_DITTIES_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_AMERICAN_LITERATURE</Tag>
+        <English>American Literature</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_AMERICAN_LITERATURE</Tag>
+        <English>American Literature</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_AMERICAN_LITERATURE_PEDIA</Tag>
+        <English>Colonial-era New World literature focused on exploration, theology, and cultural encounters. [NEWLINE] Key genres included captivity narratives, journals, poetry, and sermons, reflecting the blend of, and conflict between, European and Indigenous perspectives.</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_AMERICAN_LITERATURE_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_SATIRICAL_PROPAGANDA</Tag>
+        <English>Satirical Propaganda</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_SATIRICAL_PROPAGANDA</Tag>
+        <English>Satirical Propaganda</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_SATIRICAL_PROPAGANDA_PEDIA</Tag>
+        <English>Colonial-era satirical propaganda, particularly during the American Revolution, [NEWLINE]used witty, often vicious, visual and printed media to shape public opinion, mock British authority, and incite rebellion.[NEWLINE] Iconic examples include Ben Franklin’s “Join, or Die” cartoon [NEWLINE]and brutal caricatures of the Boston Massacre, which transformed local conflicts into powerful symbolic struggles for liberty.</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_SATIRICAL_PROPAGANDA_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_CAPS_AFFILIATIONS</Tag>
+        <English>Caps Party Affiliation</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_CAPS_AFFILIATIONS</Tag>
+        <English>Caps Party Affiliation</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_CAPS_AFFILIATIONS_PEDIA</Tag>
+        <English>The Caps were a political faction in Sweden during the Age of Liberty (1719–1772),[NEWLINE] known for advocating a cautious foreign policy and avoiding conflict with Russia.</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_CAPS_AFFILIATIONS_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_KAROLEAN_PSALMBOOK</Tag>
+        <English>Karolean Psalmbook</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_KAROLEAN_PSALMBOOK</Tag>
+        <English>Karolean Psalmbook</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_KAROLEAN_PSALMBOOK_PEDIA</Tag>
+        <English>Karolinerboken is the authorized Swedish hymnal used during the Caroline era (reigns of Charles XI and Charles XII).[NEWLINE] Prominently featuring Lutheran hymns, it was authorized in 1695 and remained the standard for over a century,[NEWLINE] profoundly shaping Swedish hymnody and spirituality during the Great Northern War.</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_KAROLEAN_PSALMBOOK_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_NYCKELHARPA</Tag>
+        <English>Clear-Ringing Nyckelharpas</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_NYCKELHARPA</Tag>
+        <English>Nyckelharpa Dances</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_NYCKELHARPA_PEDIA</Tag>
+        <English>The nyckelharpa is a traditional Swedish keyed fiddle (dating back to 1350) [NEWLINE] that uses a bow and wooden key-actuated tangents to change pitches on 16 strings.[NEWLINE] Known for its haunting, resonant sound, it features 3 melody strings, 1 drone, and 12 sympathetic strings.[NEWLINE] Played in folk music for centuries, it is often held in front of the body with a strap.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NYCKELHARPA_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_WINTER_BATHHOUSE</Tag>
+        <English>Winter Bath Houses</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_WINTER_BATHHOUSE</Tag>
+        <English>Winter Bath Houses</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_WINTER_BATHHOUSE_PEDIA</Tag>
+        <English>During the Middle Ages sweat bathing was popular throughout Europe.[NEWLINE]Finland was merely a quiet buffer between the Swedish and Russian empires and had little cultural influence in Europe.[NEWLINE] The sauna was, therefore, inconspicuous. The Finnish sauna’s profile began to grow when the Reformation made the European bath house almost extinct.[NEWLINE] Only Finnish, Russian and Scandinavian peoples continued their traditions of sweat bathing.[NEWLINE] In the 1500’s Klaus Magnus wrote: Nowhere on earth is the use of the bath so necessary, as it is in the Northern lands.[NEWLINE] There you find both private and public baths extremely well equipped.</English>
+    </TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WINTER_BATHHOUSE_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_LOVE_FOR_THE_WOODS</Tag>
+        <English>Shared Affection for the Woodlands</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_LOVE_FOR_THE_WOODS</Tag>
+        <English>Shared Affection for the Woodlands</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_LOVE_FOR_THE_WOODS_PEDIA</Tag>
+        <English>In New Sweden, Forest Finns and Native Americans both shared a deep, spiritual, and functional connection to the forest,[NEWLINE] often characterized by a profound respect for nature and a history of sustainable, land-intensive practices.[NEWLINE] Forest Finns utilized slash-and-burn agriculture in Scandinavia, while Native Americans used fire to manage ecosystems, with both groups viewing the forest as a vital, living entity</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LOVE_FOR_THE_WOODS_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_FIKA_BREAK</Tag>
+        <English>Rebellious Fika Breaks</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_FIKA_BREAK</Tag>
+        <English>Rebellious Fika Breaks</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_FIKA_BREAK_PEDIA</Tag>
+        <English>Coffee consumption faced opposition in its early years. Critics such as Carl Linnaeus warned of its health effects,[NEWLINE] advocating for herbal alternatives, while economic concerns, including the negative balance of trade caused by the importing of exotic 'luxuries' including coffee,[NEWLINE] led to government bans. King Gustav III opposed coffee, commissioning an experiment on its effects.[NEWLINE] Between 1756 and 1823, coffee was prohibited on five occasions,[NEWLINE] but these bans were largely ineffective. Coffee consumption continued, with underground societies known as "coffee guilds" forming during prohibition periods.[NEWLINE] Restrictions ended in 1823.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FIKA_BREAK_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_GUADALUPE</Tag>
+        <English>Veneration of the Virgin of Guadalupe</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_GUADALUPE</Tag>
+        <English>Veneration of the Virgin of Guadalupe</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_GUADALUPE_PEDIA</Tag>
+		<English>The Virgin of Guadalupe is a 16th-century apparition of the Virgin Mary, revered as a brown-skinned, indigenous Mother of God who appeared to Saint Juan Diego in 1531 at Tepeyac Hill, Mexico City. She is a paramount symbol of Mexican identity, faith, and unity, appearing as a pregnant, indigenous princess on a miraculous, lasting image.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GUADALUPE_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_PROVINCIAL_BEARDS</Tag>
+        <English>Free Provincial Long Beards</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_PROVINCIAL_BEARDS</Tag>
+        <English>Free Provincial Long Beards</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_PROVINCIAL_BEARDS_PEDIA</Tag>
+        <English>In 1698, Tsar Peter the Great of Russia imposed a beard tax to modernize the country and align with Western European, clean-shaven fashions. Wealthy men paid up to 100 rubles annually to keep their beards and received a copper/silver "beard token" as proof, while peasants paid a fee at city gates. The tax, designed to eliminate a symbol of, in his view, "backwardness," lasted until 1772</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PROVINCIAL_BEARDS_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_BOURBON_STREET</Tag>
+        <English>Bourbon Street</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_BOURBON_STREET</Tag>
+        <English>Bourbon Street</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_BOURBON_STREET_PEDIA</Tag>
+		<English>Named in 1721 after France's ruling House of Bourbon, this New Orleans street evolved from an elite residential area into a world-famous entertainment hub.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BOURBON_STREET_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+		<TEXT>
+        <Tag>TXT_KEY_BUILDINGCLASS_CAPOEIRA</Tag>
+        <English>Capoeira</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_CAPOEIRA</Tag>
+        <English>Capoeira</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_CAPOEIRA_PEDIA</Tag>
+        <English>Capoeira is an Afro-Brazilian martial art developed by enslaved Africans in Brazil (circa 16th century) as a disguised form of self-defense, blending combat with dance, acrobatics, and music</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CAPOEIRA_STRATEGY</Tag>
+        <English>Must be built to reach a Cultural Victory</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_PEMMICAN_MAKER_STRATEGY</Tag>
+        <English>Gives the native nations a useful product for extra income and a different occupation to populate their villages with</English>
+	</TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_BUILDING_PEMMICAN_MAKER_PEDIA</Tag>
+        <English>Traditionally, the meat was cut in thin slices and dried, either over a slow fire or in the hot sun until it was hard and brittle.[NEWLINE] Approximately 5 pounds of meat are required to make 1 pound of dried meat suitable for pemmican.[NEWLINE] This thin brittle meat was then spread across a tanned animal hide pinned to the ground, where it was beaten with flails or ground between two large stones until it turned into very small pieces, almost powder-like in its consistency.[NEWLINE] The pounded meat was then mixed with melted fat in an approximate 1:1 ratio by weight.[NEWLINE] Typically, the melted fat would be suet that has been rendered into tallow.[NEWLINE] In some cases, dried fruits, such as blueberries, chokecherries, cranberries, or saskatoon berries, were pounded into powder and then added to the meat-fat mixture.[NEWLINE] The resulting mixture was then packed into rawhide bags for storage where it would cool, and then harden into pemmican.</English>
+	</TEXT>
+		<TEXT>
+        <Tag>TXT_KEY_EU_EMBARGO_LABEL</Tag>
+        <English>[BOLD]Lift Import Embargo?[\BOLD]</English>
+        <French>Lever ce boycott ?</French>
+        <German>Boykott aufheben?</German>
+        <Italian>Togliere il boicottaggio?</Italian>
+        <Spanish>¿Levantar el boicot?</Spanish>
+        <Russian>Отменить бойкот на этот товар?</Russian>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_EU_EMBARGO_MESSAGE</Tag>
+        <English>[COLOR_NEGATIVE_TEXT]Import Embargo[ICON_TRADE][COLOR_REVERT] Pay Us %d1[ICON_GOLD] and you may bring [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT] into the European market.</English>
+        <French>Offrez nous %d1[ICON_GOLD] et vous pourrez commercer avec [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT] de nouveau.</French>
+        <German>Zahlt Uns %d1[ICON_GOLD] und Ihr dürft wieder [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT] hier in der Heimat verkaufen.</German>
+        <Italian>Pay us %d1[ICON_GOLD] and you can trade with [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT] again.</Italian>
+        <Spanish>Pay us %d1[ICON_GOLD] and you can trade with [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT] again.</Spanish>
+        <Russian>Вы должны выплатить штраф в %d1[ICON_GOLD] и тогда снова можете начать торговать [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT].</Russian>
+    </TEXT>
+	<TEXT>
+		<Tag>SELL_CAP_REACHED</Tag>
+		<English>The market capacity for %s2 has reached its maximum level.</English>
+	</TEXT>
 </Civ4GameText>

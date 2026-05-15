@@ -127,13 +127,13 @@ class MapConstants :
         #How many map squares will be below plains rainfall threshold. Rain levels close
         #to the desert threshold are likely to be plains, while those close to the plains
         #threshold are likely to be grassland.
-        self.PlainsPercent = 0.25
+        self.PlainsPercent = 0.35
 
         #How many map squares will be below grass rainfall threshold. Rain levels close
         #to the plains threshold are likely to be grass, while those close to the plains
         #threshold are likely to be marsh. Any rain above grass threshold will be
         #temperature tested for marsh.
-        self.GrassPercent = 0.30
+        self.GrassPercent = 0.4
 
         #---The following variables are not based on percentages. Because temperature
         #---is so strongly tied to latitude, using percentages for things like ice and
@@ -4993,8 +4993,8 @@ def generateShallowCoast():
     terrainCoast = TerrainTypes.TERRAIN_COAST
     terrainShallowCoast = TerrainTypes.TERRAIN_SHALLOW_COAST
 
-    shallowCoastChance = 0.2 # Baseline chance for converting coast to shallow coast
-    shallowCostAdjacentChance = 0.4 # Higher chance if there's already adjacent shallow coast
+    shallowCoastChance = 0.1 # Baseline chance for converting coast to shallow coast
+    shallowCostAdjacentChance = 0.2 # Higher chance if there's already adjacent shallow coast
 
     # Convert some patches of (regular) coast to shallow coasts
     for y in range(mc.height):
@@ -5124,8 +5124,8 @@ def generateWetland():
     terrainTundra = TerrainTypes.TERRAIN_TUNDRA
 
     wetlandChance = 0.1 # Baseline chance for converting terrain
-    wetlandAdjacentChance = 0.5 # Higher chance if there's already adjacent wetland
-    wetlandHillChance = 0.5
+    wetlandAdjacentChance = 0.3 # Higher chance if there's already adjacent wetland
+    wetlandHillChance = 0.3
 
     # Convert non-dry river plots
     for y in range(mc.height):

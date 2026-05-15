@@ -918,5 +918,9 @@
             <Type>INTERFACE_EUROPE_BOX_CARGO_HOLD</Type>
             <Path>Art/Interface/Screens/Europe/box_cargo_hold.dds</Path>
         </InterfaceArtInfo>
+		<InterfaceArtInfo>
+            <Type>INTERFACE_BUTTONS_EMBARGO</Type>
+            <Path>Art/Interface/Screens/Europe/Embargo.dds</Path>
+        </InterfaceArtInfo>
 	</InterfaceArtInfos>
 </Civ4ArtDefines>

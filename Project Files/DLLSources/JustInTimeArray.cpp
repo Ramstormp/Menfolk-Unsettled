@@ -644,7 +644,7 @@ bool JustInTimeArray<T>::operator==(const JustInTimeArray<T> &rhs) const
 template<class T>
 bool JustInTimeArray<T>::operator!=(const JustInTimeArray<T> &rhs) const
 {
-	return !(this == &rhs);
+	return !(*this == rhs);
 }
 
 template<class T>
@@ -935,7 +935,7 @@ T CacheArray2D<T>::get(int iIndex, int iSubIndex) const
 	FAssert(iIndex >= 0 && iIndex < m_iLength);
 	FAssert(iSubIndex >= 0 && iSubIndex < m_iSubLength);
 
-	int iArrayIndex = (iIndex * m_iLength) + iSubIndex;
+	int iArrayIndex = (iIndex * m_iSubLength) + iSubIndex;
 	return m_aArray[iArrayIndex];
 }
 
@@ -960,10 +960,10 @@ bool CacheArray2D<T>::addCache(int iChange, const InfoArrayBase& kIarray, const 
 		if (iIndex >= 0 && iIndex < m_iLength)
 		{
 			int iSubIndex = kIarray.getWithTypeWithConversion(getSubType(), i, 1, pCivInfo);
-			if (iSubIndex >= 0 && iIndex < m_iSubLength)
+			if (iSubIndex >= 0 && iSubIndex < m_iSubLength)
 			{
 				allocate();
-				int iArrayIndex = (iIndex * m_iLength) + iSubIndex;
+				int iArrayIndex = (iIndex * m_iSubLength) + iSubIndex;
 				bool bBefore = m_aArray[iArrayIndex] > 0;
 				T tModifier = (kIarray.getDimentions() == 3 ? kIarray.getWithTypeWithConversion(kIarray.getType(2), i, 2, pCivInfo) : 1) * iChange;
 				m_aArray[iArrayIndex] += tModifier;
@@ -988,12 +988,12 @@ void CacheArray2D<T>::addCacheAccumulative(int iChange, const InfoArrayBase& kIa
 		if (iIndex >= 0 && iIndex < m_iLength)
 		{
 			int iSubIndex = kIarray.getWithTypeWithConversion(getSubType(), i, 1, pCivInfo);
-			if (iSubIndex >= 0 && iIndex < m_iSubLength)
+			if (iSubIndex >= 0 && iSubIndex < m_iSubLength)
 			{
 				allocate();
 				for (int i = iSubIndex; i < m_iSubLength; i++)
 				{
-					int iArrayIndex = (iIndex * m_iLength) + iSubIndex;
+					int iArrayIndex = (iSubIndex * m_iSubLength) + iSubIndex;
 					m_aArray[iArrayIndex] += iChange;
 					FAssert(m_aArray[iArrayIndex] >= 0);
 				}
@@ -1005,10 +1005,21 @@ void CacheArray2D<T>::addCacheAccumulative(int iChange, const InfoArrayBase& kIa
 template<class T>
 void CacheArray2D<T>::allocate()
 {
-	if (m_aArray == NULL || m_iLength > 0 || m_iSubLength > 0)
+	// Ramstormp, PTSD, ChatGPT Fixes
+	//if (m_aArray == NULL || m_iLength > 0 || m_iSubLength > 0)
+	//{
+	//	int iLength = m_iLength * m_iSubLength;
+	//	m_aArray = new T [iLength];
+	//}
+	if (m_aArray == NULL && m_iLength > 0 && m_iSubLength > 0)
 	{
 		int iLength = m_iLength * m_iSubLength;
-		m_aArray = new T [iLength];
+		m_aArray = new T[iLength];
+
+		for (int i = 0; i < iLength; i++)
+		{
+			m_aArray[i] = (T)0;
+		}
 	}
 }
 
@@ -1025,7 +1036,7 @@ void CacheArray2D<T>::assign(T iNewValue, int iIndex = -1, int iSubIndex = -1)
 
 	if (iIndex != -1 && iSubIndex != -1)
 	{
-		int iArrayIndex = (iIndex * m_iLength) + iSubIndex;
+		int iArrayIndex = (iSubIndex * m_iSubLength) + iSubIndex;
 		m_aArray[iArrayIndex] = iNewValue;
 		return;
 	}

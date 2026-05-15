@@ -110,7 +110,7 @@
     <TEXT>
         <Tag>TXT_KEY_PROFESSION_BIRD_HUNTER</Tag>
         <English>
-            <Text>Hunter (Birds):Hunters (Birds)</Text>
+            <Text>Fowler:Fowlers</Text>
             <Gender>Male</Gender>
             <Plural>0:1</Plural>
         </English>

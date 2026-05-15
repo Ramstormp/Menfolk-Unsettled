@@ -56,6 +56,9 @@
 			<iEuropeStock>130</iEuropeStock>
 			<iAfricaStock>60</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-1</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>4</iLakeChange>
@@ -123,6 +126,9 @@
 			<iEuropeStock>70</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-4</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -190,6 +196,9 @@
 			<iEuropeStock>50</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-4</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -258,6 +267,9 @@
 			<iEuropeStock>210</iEuropeStock>
 			<iAfricaStock>100</iAfricaStock>
 			<iPortRoyalStock>60</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-1</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -326,6 +338,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-1</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -393,6 +408,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>100</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-1</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -461,6 +479,9 @@
 			<iEuropeStock>210</iEuropeStock>
 			<iAfricaStock>130</iAfricaStock>
 			<iPortRoyalStock>200</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>1</iHillsChange>
 			<iPeakChange>4</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -529,6 +550,9 @@
 			<iEuropeStock>210</iEuropeStock>
 			<iAfricaStock>130</iAfricaStock>
 			<iPortRoyalStock>200</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>3</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -596,6 +620,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>130</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-3</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -663,6 +690,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>130</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-3</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -731,6 +761,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>130</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>2</iHillsChange>
 			<iPeakChange>3</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -799,6 +832,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>100</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>2</iHillsChange>
 			<iPeakChange>3</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -865,6 +901,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -933,6 +972,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1000,6 +1042,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1067,6 +1112,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1134,6 +1182,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1202,6 +1253,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-5</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1270,6 +1324,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-5</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1338,6 +1395,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>3</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1406,6 +1466,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>3</iHillsChange>
 			<iPeakChange>3</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1474,6 +1537,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-5</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1542,6 +1608,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-5</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1610,6 +1679,9 @@
 			<iEuropeStock>250</iEuropeStock>
 			<iAfricaStock>250</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-5</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1677,6 +1749,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1744,6 +1819,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1812,6 +1890,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1880,6 +1961,9 @@
 			<iEuropeStock>200</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -1948,6 +2032,9 @@
 			<iEuropeStock>210</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2016,6 +2103,9 @@
 			<iEuropeStock>210</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2084,6 +2174,9 @@
 			<iEuropeStock>210</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2152,6 +2245,9 @@
 			<iEuropeStock>210</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2220,6 +2316,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2287,6 +2386,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-4</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2354,6 +2456,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-4</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2421,6 +2526,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-4</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2488,6 +2596,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2556,6 +2667,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-4</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2624,6 +2738,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>3</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2692,6 +2809,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-4</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2759,6 +2879,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-4</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2826,6 +2949,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-4</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2893,6 +3019,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-4</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -2960,6 +3089,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3028,6 +3160,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3096,6 +3231,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3164,6 +3302,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3232,6 +3373,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3300,6 +3444,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>5000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3367,6 +3514,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3435,6 +3585,9 @@
 			<iEuropeStock>50</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3502,6 +3655,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>3</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3569,6 +3725,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>3</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3636,6 +3795,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-5</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3704,6 +3866,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>200</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-5</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3771,6 +3936,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3838,6 +4006,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>3</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3905,6 +4076,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>3</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -3972,6 +4146,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>-4</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4039,6 +4216,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4106,6 +4286,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>200</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4173,6 +4356,9 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>3</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4240,6 +4426,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>3</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4307,6 +4496,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4374,6 +4566,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4442,6 +4638,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4510,6 +4710,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4578,6 +4782,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4646,6 +4854,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4714,6 +4926,10 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4782,6 +4998,10 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4850,6 +5070,10 @@
 			<iEuropeStock>30</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4918,6 +5142,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -4986,6 +5214,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5054,6 +5286,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5122,6 +5358,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5190,6 +5430,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5258,6 +5502,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5326,6 +5574,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5394,6 +5646,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5462,6 +5718,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5530,6 +5790,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5598,6 +5862,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5666,6 +5934,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5734,6 +6006,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5802,6 +6078,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5870,6 +6150,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -5937,6 +6221,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>200</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6005,6 +6293,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6073,6 +6365,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6140,6 +6436,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6208,6 +6508,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6276,6 +6580,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6343,6 +6651,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6410,6 +6722,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6478,6 +6794,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>20</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6546,6 +6866,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6614,6 +6938,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6682,6 +7010,10 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
+			<bEmbargo>1</bEmbargo>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6748,6 +7080,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6814,6 +7149,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6880,6 +7218,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -6946,6 +7287,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -7013,6 +7357,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -7079,6 +7426,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -7145,6 +7495,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -7212,6 +7565,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -7278,6 +7634,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -7344,6 +7703,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>
@@ -7410,6 +7772,9 @@
 			<iEuropeStock>110</iEuropeStock>
 			<iAfricaStock>70</iAfricaStock>
 			<iPortRoyalStock>100</iPortRoyalStock>
+			<iEuropeStockCap>4000</iEuropeStockCap>
+			<iAfricaStockCap>1600</iAfricaStockCap>
+			<iPortRoyalStockCap>800</iPortRoyalStockCap>
 			<iHillsChange>0</iHillsChange>
 			<iPeakChange>0</iPeakChange>
 			<iLakeChange>0</iLakeChange>

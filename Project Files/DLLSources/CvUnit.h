@@ -238,6 +238,8 @@ public:
 	int healRate(const CvPlot* pPlot) const;
 	int healTurns(const CvPlot* pPlot) const;
 	void doHeal();
+	int getHealCost() const; //Ramstormp, PTSD, healing cost
+	void setHealCost(int iCost); //Ramstormp, PTSD, healing cost
 	CvCity* bombardTarget(const CvPlot* pPlot) const;
 	// Super Forts begin *bombard*
 	CvPlot* bombardImprovementTarget(const CvPlot* pPlot) const;
@@ -596,6 +598,7 @@ private:
 public:
 	int getProfessionChangeYieldRequired(ProfessionTypes eProfession, YieldTypes eYield) const;
 	int getEuropeProfessionChangeCost(ProfessionTypes eProfession) const;
+	int getCityProfessionChangeCost(ProfessionTypes eProfession) const; // Ramstormp, PTSD, Military Re-enlistment Cost
 
 	bool isMadeAttack() const;
 	void setMadeAttack(bool bNewValue);
@@ -888,6 +891,7 @@ protected:
 	int m_iLastMoveTurn;
 	int m_iGameTurnCreated;
 	int m_iDamage;
+	int m_iHealCost; // Ramstormp, PTSD, Healing Cost
 	int m_iMoves;
 	int m_iExperience;
 	int m_iLevel;
@@ -1031,6 +1035,12 @@ protected:
 	void doUnloadYield(int iAmount);
 	bool raidWeapons(std::vector<int>& aYields);
 	bool isPrisonerOrSlave() const;
+	// ------ BEGIN InfluenceDrivenWar -------------------------------
+	float doVictoryInfluence(CvUnit* pLoserUnit, bool bAttacking, bool bWithdrawal);
+	void influencePlots(CvPlot* pCentralPlot, PlayerTypes eTargetPlayer, float fLocationMultiplier);
+	float doPillageInfluence();
+	float doFortifyInfluence();
+	// ------ END InfluenceDrivenWar ---------------------------------
 
 // unit yield cache - start - Nightinggale
 protected:

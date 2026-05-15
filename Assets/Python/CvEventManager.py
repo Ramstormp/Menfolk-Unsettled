@@ -232,7 +232,7 @@ class CvEventManager:
 				elif self.bShift:
 						CyCamera().SetBaseTurn(CyCamera().GetBaseTurn() - 15.0)
 						return 1
-			
+
 			elif (theKey == int(InputTypes.KB_RIGHT)):
 					if self.bCtrl:
 							CyCamera().SetBaseTurn(CyCamera().GetBaseTurn() + 45.0)
@@ -287,7 +287,7 @@ class CvEventManager:
 					popupInfo.addPythonButton(name, "")
 					# popupInfo.addPythonButton(str(trigger.getType()), "")
 				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_SELECT_NEVER_MIND", ()), "")
-				
+
 				popupInfo.addPopup(ePlayer)
 # TAC: EventTriggerMenu END
 
@@ -326,7 +326,7 @@ class CvEventManager:
 					if ( self.bShift ):
 						CvScreensInterface.replayScreen.showScreen(False)
 						return 1
-						
+
 				elif (theKey == int(InputTypes.KB_F2)):
 					if ( self.bShift ):
 						city = CyMap().plot(px, py).getPlotCity()
@@ -404,8 +404,8 @@ class CvEventManager:
 					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_DETAILS)
 					popupInfo.setOption1(True)
 					popupInfo.addPopup(iPlayer)
-		
-		
+
+
 		CyMap().calculateCanalAndChokePoints() # Super Forts
 
 	def onGameEnd(self, argsList):
@@ -588,7 +588,7 @@ class CvEventManager:
 		pPlot,pUnit = argsList
 		if (not self.__LOG_MOVEMENT):
 			return
-			
+
 	def onUnitCreated(self, argsList):
 		'Unit Completed'
 		unit = argsList[0]
@@ -664,7 +664,7 @@ class CvEventManager:
 	def onUnitSelected(self, argsList):
 		pUnit = argsList[0]
 		CvAdvisorUtils.unitSelectedFeats(pUnit)
-		
+
 	def onMissionaryConvertedUnit(self, argsList):
 		pUnit = argsList[0]
 		CvAdvisorUtils.addUnitToNagList(pUnit)
@@ -1124,7 +1124,7 @@ class CvEventManager:
 	def __eventWBStartYearPopupApply(self, playerID, userData, popupReturn):
 		iStartYear = popupReturn.getSpinnerWidgetValue(int(0))
 		CvScreensInterface.getWorldBuilderScreen().setStartYearCB(iStartYear)
-		
+
 # Dale - AoD: AoDCheatMenu START
 	def AoDCheatMenuBegin(self, argsList):
 		popup = CyPopup(CvUtil.EventAoDCheatMenu, EventContextTypes.EVENTCONTEXT_ALL, True)
@@ -1169,24 +1169,26 @@ class CvEventManager:
 		return
 # Dale - AoD: AoDCheatMenu END
 
-# EuropeScreen START	
+# EuropeScreen START
 	def doEuropeScreenBegin(self, argslist):
 		return 0
-	
+
 	def doEuropeScreenApply(self, playerID, userData, popupReturn):
 		iMode, iUnit, iX, iY, iCityX, iCityY, iSellPrice, iYield, iBoycottPrice = userData
-		
+
 		SEND_TO_NEW_WORLD_CITY = 0
 		SEND_TO_EAST_OR_WEST = 1
 		RECALL_TO_EUROPE = 2
 		SELL_SHIP_IN_EUROPE = 3
 		LIFT_BOYCOTT_IN_EUROPE = 4
 		RECALL_TO_AFRICA = 5
+		LIFT_EMBARGO_IN_EUROPE = 9
 		RECALL_TO_PORT_ROYAL = 8
-				
+
+
 		player = gc.getPlayer(playerID)
 		transport = player.getUnit(iUnit)
-		
+
 		if iMode == SEND_TO_NEW_WORLD_CITY:
 			transport.getGroup().clearMissionQueue ()
 			transport.getGroup().pushMoveToMission(iCityX, iCityY)
@@ -1217,8 +1219,13 @@ class CvEventManager:
 				player.changeGold(-iBoycottPrice)
 				CyInterface().setDirty(InterfaceDirtyBits.EuropeScreen_DIRTY_BIT, True)
 				CyInterface().setDirty(InterfaceDirtyBits.AfricaScreen_DIRTY_BIT, True)
-				
+		elif iMode == LIFT_EMBARGO_IN_EUROPE:
+			if (not iYield == -1 and (player.getGold() - iBoycottPrice/20) >= 0):
+				player.setYieldEuropeSellable(iYield, True)
+				player.changeGold(-iBoycottPrice/20)
+				CyInterface().setDirty(InterfaceDirtyBits.EuropeScreen_DIRTY_BIT, True)
+
 		return 0
-		
+
 # EuropeScreen END
 

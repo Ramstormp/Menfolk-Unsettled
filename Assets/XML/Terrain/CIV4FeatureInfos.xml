@@ -5249,7 +5249,7 @@
             <iMovement>4</iMovement>
             <iSeeThrough>1</iSeeThrough>
             <iDefense>0</iDefense>
-            <iAppearance>250</iAppearance>
+            <iAppearance>50</iAppearance>
             <iDisappearance>1000</iDisappearance>
             <iTurnDamage>25</iTurnDamage>
             <bGeneratedEveryRound>1</bGeneratedEveryRound>
@@ -5915,7 +5915,7 @@
             <iMovement>3</iMovement>
             <iSeeThrough>1</iSeeThrough>
             <iDefense>15</iDefense>
-            <iAppearance>250</iAppearance>
+            <iAppearance>150</iAppearance>
             <iDisappearance>1000</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
             <bGeneratedEveryRound>1</bGeneratedEveryRound>

@@ -698,6 +698,26 @@ void CyPlayer::setYieldEuropeTradable(int /*YieldTypes*/ eIndex, bool bTradeable
 	if (m_pPlayer)
 		pointer(CREATE_ASSERT_DATA)->setYieldEuropeTradable((YieldTypes)eIndex, bTradeable);
 }
+// Ramstormp, PTSD, Sell Embargo Start - start 
+bool CyPlayer::isYieldEuropeSellable(int /*YieldTypes*/ eIndex)
+{
+	return m_pPlayer ? m_pPlayer->isYieldEuropeSellable((YieldTypes)eIndex) : false;
+}
+void CyPlayer::setYieldEuropeSellable(int /*YieldTypes*/ eIndex, bool bSellable)
+{
+	if (m_pPlayer)
+		pointer(CREATE_ASSERT_DATA)->setYieldEuropeSellable((YieldTypes)eIndex, bSellable);
+}
+bool CyPlayer::isYieldAfricaSellable(int /*YieldTypes*/ eIndex)
+{
+	return m_pPlayer ? m_pPlayer->isYieldAfricaSellable((YieldTypes)eIndex) : false;
+}
+void CyPlayer::setYieldAfricaSellable(int /*YieldTypes*/ eIndex, bool bSellable)
+{
+	if (m_pPlayer)
+		pointer(CREATE_ASSERT_DATA)->setYieldAfricaSellable((YieldTypes)eIndex, bSellable);
+}
+// Ramstormp - end
 bool CyPlayer::isFeatAccomplished(int /*FeatTypes*/ eIndex)
 {
 	return m_pPlayer ? m_pPlayer->isFeatAccomplished((FeatTypes)eIndex) : false;

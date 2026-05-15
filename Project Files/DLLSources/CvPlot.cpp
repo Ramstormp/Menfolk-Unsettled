@@ -5069,7 +5069,7 @@ int CvPlot::getUpgradeTimeLeft(ImprovementTypes eImprovement, PlayerTypes ePlaye
 		return 1;
 	}
 
-	int iUpgradeLeft;
+	int iUpgradeLeft = 0;
 	int iUpgradeRate;
 	int iTurnsLeft;
 

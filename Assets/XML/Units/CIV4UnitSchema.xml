@@ -885,6 +885,7 @@
 		<element type="bUseLbD"/>
 		<element type="ExpertUnit"/>
 		<element type="iLbDLearnLevel"/>
+		<element type="bHideFromPedia" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ProfessionInfos" content="eltOnly">
 		<element type="ProfessionInfo" maxOccurs="*"/>

@@ -83,6 +83,10 @@
 	<ElementType name="iEuropeStock" content="textOnly" dt:type="int"/>
 	<ElementType name="iAfricaStock" content="textOnly" dt:type="int"/>
 	<ElementType name="iPortRoyalStock" content="textOnly" dt:type="int"/>
+	<ElementType name="iEuropeStockCap" content="textOnly" dt:type="int"/>
+	<ElementType name="iAfricaStockCap" content="textOnly" dt:type="int"/>
+	<ElementType name="iPortRoyalStockCap" content="textOnly" dt:type="int"/>
+	<ElementType name="bEmbargo" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iHillsChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iPeakChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iLakeChange" content="textOnly" dt:type="int"/>
@@ -100,9 +104,9 @@
 	<ElementType name="Icon" content="textOnly"/>
 	<ElementType name="CombiIcon" content="textOnly"/>
 	<ElementType name="HighlightIcon" content="textOnly"/>
-	
+
 	<ElementType name="iDomesticPriceBonus" content="textOnly" dt:type="int"/>
-	
+
 	<ElementType name="location" content="textOnly"/>
 	<ElementType name="iBuyLow" content="textOnly" dt:type="int"/>
 	<ElementType name="iBuyHigh" content="textOnly" dt:type="int"/>
@@ -110,7 +114,7 @@
 	<ElementType name="iBuyHighInit" content="textOnly" dt:type="int"/>
 	<ElementType name="iSellPriceDifference" content="textOnly" dt:type="int"/>
 	<ElementType name="iVolumeAttrition" content="textOnly" dt:type="int"/>
-	
+
 	<ElementType name="PriceTable" content="eltOnly">
 		<element type="location"/>
 		<element type="iBuyLow"/>
@@ -136,7 +140,7 @@
 		<element type="NativePrice"/>
 		<element type="PriceTables"/>
 	</ElementType>
-	
+
 	<ElementType name="YieldInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -149,6 +153,10 @@
 		<element type="iEuropeStock"/>
    		<element type="iAfricaStock"/>
     	<element type="iPortRoyalStock"/>
+		<element type="iEuropeStockCap"/>
+   		<element type="iAfricaStockCap"/>
+    	<element type="iPortRoyalStockCap"/>
+    	<element type="bEmbargo" minOccurs="0"/>
 		<element type="iHillsChange"/>
 		<element type="iPeakChange"/>
 		<element type="iLakeChange"/>

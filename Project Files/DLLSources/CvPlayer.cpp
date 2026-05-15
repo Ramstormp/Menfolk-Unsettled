@@ -87,7 +87,7 @@ void CvPlayer::init(PlayerTypes eID)
 	// the once a turn random number
 	m_ulRandomSeed = GC.getGameINLINE().getSorenRand().peek();
 	changeExpeditionPoints(GC.getDefineINT("STARTING_EXPEDITION_SUPPLY") * GC.getWorldInfo(GC.getInitCore().getWorldSize()).getAdvancedStartPointsMod()/100);
-	changeExpeditionSupply(GC.getDefineINT("EXPEDITION_RESUPPLY_RATE") * GC.getWorldInfo(GC.getInitCore().getWorldSize()).getAdvancedStartPointsMod() / 100);
+	changeExpeditionSupply(GC.getDefineINT("EXPEDITION_RESUPPLY_RATE"));
 	//assign europe civilization as parent
 	if (is(CIV_CATEGORY_COLONIAL))
 	{
@@ -105,8 +105,8 @@ void CvPlayer::init(PlayerTypes eID)
 		}
 	}
 
-	if (is(CIV_CATEGORY_KING))
-	{
+	//if (is(CIV_CATEGORY_KING))
+	//{
 		for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_CARGO_YIELD_TYPES; ++eYield)
 		{
 			const CvYieldInfo& kYield = GC.getYieldInfo(eYield);
@@ -119,8 +119,17 @@ void CvPlayer::init(PlayerTypes eID)
 
 			const int iPortRoyalBuyPrice = kYield.price(TRADE_LOCATION_PORT_ROYAL).buyLowInit + GC.getGameINLINE().getSorenRandNum(kYield.price(TRADE_LOCATION_PORT_ROYAL).buyHighInit - kYield.price(TRADE_LOCATION_PORT_ROYAL).buyLowInit + 1, "Yield Price");
 			setYieldPortRoyalBuyPrice(eYield, iPortRoyalBuyPrice, false);
+			//Ramstormp, PTSD, Sell Embargo only - start
+			if (GC.getYieldInfo(eYield).isEmbargo())
+			{
+				if (GC.getGameINLINE().getSorenRandNum(100, "Pick Embargo Yields") < GLOBAL_DEFINE_EUROPE_SALE_EMBARGO_PERCENT)
+				{
+					setYieldEuropeSellable(eYield, false);
+				}
+			}
+			// Ramstormp - end
 		}
-	}
+	//}
 
 	//--------------------------------
 	// Init containers
@@ -9472,7 +9481,105 @@ void CvPlayer::setYieldEuropeTradableAll()
 		setYieldEuropeTradable((YieldTypes)iI, true);
 	}
 }
+// Ramstormp, PTSD, Sell Embargo only - start
+bool CvPlayer::isYieldEuropeSellable(YieldTypes eYield) const
+{
+	FAssert(eYield >= 0 && eYield < NUM_YIELD_TYPES);
 
+	if (getParent() == NO_PLAYER)
+	{
+		return false;
+	}
+
+	if (!GC.getYieldInfo(eYield).isCargo())
+	{
+		return false;
+	}
+
+	if (!canTradeWithEurope())
+	{
+		return false;
+	}
+
+	if (GET_PLAYER(getParent()).getYieldSellPrice(eYield) <= 0)
+	{
+		return false;
+	}
+
+	return m_em_bYieldEuropeSellable.get(eYield);
+}
+
+void CvPlayer::setYieldEuropeSellable(YieldTypes eYield, bool bSellable)
+{
+	FAssert(eYield >= 0 && eYield < NUM_YIELD_TYPES);
+
+	bool bOldSellable = isYieldEuropeSellable(eYield);
+
+	m_em_bYieldEuropeSellable.set(eYield, bSellable);
+
+	if (bOldSellable != isYieldEuropeSellable(eYield))
+	{
+		validateTradeRoutes();
+	}
+}
+
+void CvPlayer::setYieldEuropeSellableAll()
+{
+	for (int iI = 0; iI < NUM_YIELD_TYPES; iI++)
+	{
+		setYieldEuropeSellable((YieldTypes)iI, true);
+	}
+}
+
+bool CvPlayer::isYieldAfricaSellable(YieldTypes eYield) const
+{
+	FAssert(eYield >= 0 && eYield < NUM_YIELD_TYPES);
+
+	if (getParent() == NO_PLAYER)
+	{
+		return false;
+	}
+
+	if (!GC.getYieldInfo(eYield).isCargo())
+	{
+		return false;
+	}
+
+	if (!canTradeWithEurope())
+	{
+		return false;
+	}
+
+	if (GET_PLAYER(getParent()).getYieldSellPrice(eYield) <= 0)
+	{
+		return false;
+	}
+
+	return m_em_bYieldAfricaSellable.get(eYield);
+}
+
+void CvPlayer::setYieldAfricaSellable(YieldTypes eYield, bool bSellable)
+{
+	FAssert(eYield >= 0 && eYield < NUM_YIELD_TYPES);
+
+	bool bOldSellable = isYieldAfricaSellable(eYield);
+
+	m_em_bYieldAfricaSellable.set(eYield, bSellable);
+
+	if (bOldSellable != isYieldAfricaSellable(eYield))
+	{
+		validateTradeRoutes();
+	}
+}
+
+void CvPlayer::setYieldAfricaSellableAll()
+{
+	for (int iI = 0; iI < NUM_YIELD_TYPES; iI++)
+	{
+		setYieldAfricaSellable((YieldTypes)iI, true);
+	}
+}
+// Ramstormp - end
 bool CvPlayer::isFeatAccomplished(FeatTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
@@ -10108,6 +10215,15 @@ void CvPlayer::doEuropeStock()
 {
 	int iProduced = 0;
 	int iConsumed = 0;
+	int iGameYear = GC.getGameINLINE().getGameTurnYear();
+	int iYieldInflation = 0;
+	for (int i = 0; i < 600; i += 50)
+	{
+		if (iGameYear > (1600 + i))
+		{
+			iYieldInflation++;
+		}
+	}
 	if (isEurope())
 	{
 		//CvPlayer& kPlayerEurope = GET_PLAYER(getParent());
@@ -10115,11 +10231,11 @@ void CvPlayer::doEuropeStock()
 		{
 			YieldTypes eYield = (YieldTypes)iYield;
 			CvYieldInfo& kYield = GC.getYieldInfo(eYield);
-			iProduced = (GC.getYieldInfo(eYield).getEuropeStock() / 50);
+			iProduced = iYieldInflation + (GC.getYieldInfo(eYield).getEuropeStock() / 50);
 
 			if (getEuropeWarehouseStock(eYield) > 20)
 			{
-				iConsumed = GC.getGameINLINE().getSorenRandNum(4, "Stock consumed");
+				iConsumed = GC.getGameINLINE().getSorenRandNum(6, "Stock consumed");
 				changeEuropeWarehouseStock(eYield, -iConsumed);
 			}
 
@@ -10155,6 +10271,15 @@ void CvPlayer::doAfricaStock()
 {
 	int iProduced = 0;
 	int iConsumed = 0;
+	int iGameYear = GC.getGameINLINE().getGameTurnYear();
+	int iYieldInflation = 0;
+	for (int i = 0; i < 600; i += 50)
+	{
+		if (iGameYear > (1600 + i))
+		{
+			iYieldInflation++;
+		}
+	}
 
 	if (isEurope())
 	{
@@ -10163,8 +10288,8 @@ void CvPlayer::doAfricaStock()
 		{
 			YieldTypes eYield = (YieldTypes)iYield;
 			CvYieldInfo& kYield = GC.getYieldInfo(eYield);
-			iProduced = ((GC.getYieldInfo(eYield).getAfricaStock() / 50));
-			iConsumed = GC.getGameINLINE().getSorenRandNum(4, "Stock consumed");
+			iProduced = iYieldInflation + ((GC.getYieldInfo(eYield).getAfricaStock() / 50));
+			iConsumed = GC.getGameINLINE().getSorenRandNum(6, "Stock consumed");
 
 
 			if (getAfricaWarehouseStock(eYield) > 20)
@@ -10204,6 +10329,15 @@ void CvPlayer::doPortRoyalStock()
 {
 	int iProduced = 0;
 	int iConsumed = 0;
+	int iGameYear = GC.getGameINLINE().getGameTurnYear();
+	int iYieldInflation = 0;
+	for (int i = 0; i < 600; i += 50)
+	{
+		if (iGameYear > (1600 + i))
+		{
+			iYieldInflation++;
+		}
+	}
 
 	if (isEurope())
 	{
@@ -10212,11 +10346,11 @@ void CvPlayer::doPortRoyalStock()
 		{
 			YieldTypes eYield = (YieldTypes)iYield;
 			CvYieldInfo& kYield = GC.getYieldInfo(eYield);
-			iProduced = (GC.getYieldInfo(eYield).getPortRoyalStock() / 50);
+			iProduced = iYieldInflation + (GC.getYieldInfo(eYield).getPortRoyalStock() / 50);
 
 			if (getPortRoyalWarehouseStock(eYield) > 20)
 			{
-				iConsumed = GC.getGameINLINE().getSorenRandNum(4, "Stock consumed");
+				iConsumed = GC.getGameINLINE().getSorenRandNum(6, "Stock consumed");
 				changePortRoyalWarehouseStock(eYield, -iConsumed);
 			}
 			if (getPortRoyalWarehouseStock(eYield) > (GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()))
@@ -16927,7 +17061,8 @@ void CvPlayer::sellYieldUnitToEurope(CvUnit* pUnit, int iAmount, int iCommission
 			}
 
 			//if (isYieldEuropeTradable(eYield))
-			if (isYieldEuropeTradable(eYield) || bSmuggling)
+			//if (isYieldEuropeTradable(eYield) || bSmuggling)
+			if (isYieldEuropeSellable(eYield) && isYieldEuropeTradable(eYield) || bSmuggling) // Ramstormp, PTSD, Sell Embargo
 			// R&R, ray, Smuggling - END
 			{
 				iAmount = std::min(iAmount, pUnit->getYieldStored());
@@ -16960,14 +17095,29 @@ void CvPlayer::sellYieldUnitToEurope(CvUnit* pUnit, int iAmount, int iCommission
 				}
 				else
 				{
-					iProfit = getSellToEuropeProfit(eYield, iAmount * (100 - iCommission) / 100);
-					iSellPrice = kPlayerEurope.getYieldBuyPrice(eYield); // R&R, vetiarvind, Price dependent tax rate change
 					// PTSD, Ramstormp, Europe Stock - START
 					if (isHuman())
 					{
+						if (kPlayerEurope.getEuropeWarehouseStock(eYield) + iAmount > GC.getYieldInfo(eYield).getEuropeStockCap())
+						{
+							iAmount = std::max(0,(GC.getYieldInfo(eYield).getEuropeStockCap() - kPlayerEurope.getEuropeWarehouseStock(eYield)));
+							//m_aszTradeMessages.push_back(gDLL->getText("SELL_CAP_REACHED", GC.getYieldInfo(eYield).getTextKeyWide()));
+									// TAC - Trade Messages - koma13 - START
+							//m_aeTradeMessageTypes.push_back(TRADE_MESSAGE_STOCK_CAP);
+							//m_aeTradeMessageYields.push_back(NO_YIELD);
+							//m_aiTradeMessageAmounts.push_back(0);
+							//m_aiTradeMessageCommissions.push_back(0);
+							// TAC - Trade Messages - koma13 - END
+
+
+							//gDLL->getInterfaceIFace()->setDirty(EuropeScreen_DIRTY_BIT, true);
+						}
 						kPlayerEurope.changeEuropeWarehouseStock(eYield, iAmount);
 					}
 					// Ramstormp END
+					iProfit = getSellToEuropeProfit(eYield, iAmount * (100 - iCommission) / 100);
+					iSellPrice = kPlayerEurope.getYieldBuyPrice(eYield); // R&R, vetiarvind, Price dependent tax rate change
+
 				}
 				// R&R, ray, Smuggling - END
 				changeGold(iProfit * getExtraTradeMultiplier(kPlayerEurope.getID()) / 100);
@@ -17149,9 +17299,11 @@ CvUnit* CvPlayer::buyYieldUnit(YieldTypes eYield, int iAmount, CvUnit* pTranspor
 			break;
 		case TRADE_LOCATION_AFRICA:
 			pUnit->setUnitTravelState(UNIT_TRAVEL_STATE_IN_AFRICA, false);
+			kPlayerEurope.changeAfricaWarehouseStock(eYield, -iAmount); // PTSD Ramstormp, Europe Stock
 			break;
 		case TRADE_LOCATION_PORT_ROYAL:
 			pUnit->setUnitTravelState(UNIT_TRAVEL_STATE_IN_PORT_ROYAL, false);
+			kPlayerEurope.changePortRoyalWarehouseStock(eYield, -iAmount); // PTSD Ramstormp, Europe Stock
 			break;
 		}
 
@@ -17772,96 +17924,23 @@ CvUnit* CvPlayer::buyYieldUnitFromAfrica(YieldTypes eYield, int iAmount, CvUnit*
 	// PTSD Ramstormp, Europe Stock - START
 	CvPlayer& kPlayerEurope = GET_PLAYER(getParent());
 	int iAfricaStock = kPlayerEurope.getAfricaWarehouseStock(eYield);
-	iAmount = std::min(iAmount, iAfricaStock);
-	if (iAmount == 0 || iAfricaStock < iAmount)
+	//iAmount = std::min(iAmount, iAfricaStock);
+	if (isHuman())
+	{
+		iAmount = std::min(iAmount, iAfricaStock);
+	}
+	if (iAmount == 0)
 	{
 		FAssertMsg(false, "Can't load cargo yield.");
 		return NULL;
 	}
 	
 	FAssert(pTransport->getOwnerINLINE() == getID());
-	FAssert(getParent() != NO_PLAYER);
-	//CvPlayer& kPlayerEurope = GET_PLAYER(getParent());
+	
 	// PTSD Ramstormp - END
-	int iPrice = iAmount * kPlayerEurope.getYieldAfricaSellPrice(eYield);
-	if (iPrice > getGold())
-	{
-		m_aszTradeMessages.push_back(gDLL->getText("EUROPE_SCREEN_BUY_UNIT_LACK_FUNDS", GC.getYieldInfo(eYield).getTextKeyWide(), iPrice));
 
-		// TAC - Trade Messages - koma13 - START
-		m_aeTradeMessageTypes.push_back(TRADE_MESSAGE_LACK_FUNDS);
-		m_aeTradeMessageYields.push_back(NO_YIELD);
-		m_aiTradeMessageAmounts.push_back(0);
-		m_aiTradeMessageCommissions.push_back(0);
-		// TAC - Trade Messages - koma13 - END
-
-		gDLL->getInterfaceIFace()->setDirty(AfricaScreen_DIRTY_BIT, true);
-		return NULL;
-	}
-
-	CvYieldInfo& kYield = GC.getYieldInfo(eYield);
-	UnitTypes eUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(kYield.getUnitClass());
-	FAssert(NO_UNIT != eUnit);
-	if (NO_UNIT == eUnit)
-	{
-		return NULL;
-	}
-
-	CvUnit* pUnit = initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), INVALID_PLOT_COORD, INVALID_PLOT_COORD, NO_UNITAI, NO_DIRECTION, iAmount);
-	FAssert(NULL != pUnit);
-	if (NULL != pUnit)
-	{
-		pUnit->setUnitTravelState(UNIT_TRAVEL_STATE_IN_AFRICA, false);
-		UnitAITypes eUnitAI = pUnit->AI_getUnitAIType();
-		pUnit->removeFromMap(); //needs to match addToMap
-		pUnit->addToMap(pTransport->coord());
-		pUnit->AI_setUnitAIType(eUnitAI);
-
-		//unit possibly killed after joining other cargo
-		if (!pUnit->setTransportUnit(pTransport))
-		{
-			pUnit = NULL;
-		}
-
-		changeGold(-iPrice);
-		// R&R, vetiarvind, Price dependent tax rate change - Start
-		int iBuyValue = kPlayerEurope.getYieldAfricaSellPrice(eYield) >> 1; //buying should only contribute 50% of sell to tax incr. score
-		//changeYieldTradedTotalAfrica(eYield, iAmount, iBuyValue); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
-		//kPlayerEurope.changeYieldTradedTotalAfrica(eYield, iAmount, iBuyValue); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
-		// PTSD, Ramstormp, Europe Stock - START
-		if (isHuman())
-		{
-			kPlayerEurope.changeAfricaWarehouseStock(eYield, -iAmount);
-		}
-		// Ramstormp END
-		//changeYieldTradedTotal(eYield, iAmount);
-		//kPlayerEurope.changeYieldTradedTotal(eYield, iAmount);
-		// R&R, vetiarvind, Price dependent tax rate change - End
-		//GC.getGameINLINE().changeYieldBoughtTotalAfrica(kPlayerEurope.getID(), eYield, iAmount); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
-
-		CvWStringBuffer szMessage;
-		GAMETEXT.setEuropeYieldBoughtHelp(szMessage, *this, eYield, iAmount);
-		m_aszTradeMessages.push_back(szMessage.getCString());
-
-		// TAC - Trade Messages - koma13 - START
-		m_aeTradeMessageTypes.push_back(TRADE_MESSAGE_EUROPE_YIELD_BOUGHT);
-		m_aeTradeMessageYields.push_back(eYield);
-		m_aiTradeMessageAmounts.push_back(iAmount);
-		m_aiTradeMessageCommissions.push_back(0);
-		// TAC - Trade Messages - koma13 - END
-
-		gDLL->UI().addPlayerMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szMessage.getCString(), "AS2D_BUILD_BANK", MESSAGE_TYPE_LOG_ONLY);
-
-		gDLL->getInterfaceIFace()->setDirty(AfricaScreen_DIRTY_BIT, true);
-
-		gDLL->getEventReporterIFace()->yieldBoughtFromEurope(getID(), eYield, iAmount);
-	}
-
-	// PatchMod: Check Europe prices after each trade START
-	GET_PLAYER(getParent()).doAfricaPrices();
-	// PatchMod: Check Europe prices after each trade END
-
-	return pUnit;
+	return buyYieldUnit(eYield, iAmount, pTransport, TRADE_LOCATION_AFRICA);
+	//return pUnit;
 }
 
 void CvPlayer::sellYieldUnitToAfrica(CvUnit* pUnit, int iAmount, int iCommission)
@@ -17893,7 +17972,14 @@ void CvPlayer::sellYieldUnitToAfrica(CvUnit* pUnit, int iAmount, int iCommission
 			// R&R, ray, Smuggling - END
 			{
 				iAmount = std::min(iAmount, pUnit->getYieldStored());
-
+				// PTSD, Ramstormp, Europe Stock - START
+				if (isHuman() && (kPlayerEurope.getAfricaWarehouseStock(eYield) + iAmount) > GC.getYieldInfo(eYield).getAfricaStockCap())
+				{
+					iAmount = std::max(0,GC.getYieldInfo(eYield).getAfricaStockCap() - kPlayerEurope.getAfricaWarehouseStock(eYield));
+					//m_aszTradeMessages.push_back(gDLL->getText("SELL_CAP_REACHED", GC.getYieldInfo(eYield).getTextKeyWide()));
+				}
+				kPlayerEurope.changeAfricaWarehouseStock(eYield, iAmount);
+				// Ramstormp END
 				// R&R, ray, Smuggling - START
 				// int iProfit = getSellToEuropeProfit(eYield, iAmount * (100 - iCommission) / 100);
 				int iProfit = 0;
@@ -17919,12 +18005,7 @@ void CvPlayer::sellYieldUnitToAfrica(CvUnit* pUnit, int iAmount, int iCommission
 				{
 					iProfit = getSellToAfricaProfit(eYield, iAmount * (100 - iCommission) / 100);
 					iSellPrice = kPlayerEurope.getYieldAfricaBuyPrice(eYield);// R&R, vetiarvind, Price dependent tax rate change
-					// PTSD, Ramstormp, Europe Stock - START
-					if (isHuman())
-					{
-						kPlayerEurope.changeAfricaWarehouseStock(eYield, iAmount);
-					}
-					// Ramstormp END
+	
 				}
 				// R&R, ray, Smuggling - END
 				changeGold(iProfit * getExtraTradeMultiplier(kPlayerEurope.getID()) / 100);
@@ -18443,8 +18524,12 @@ CvUnit* CvPlayer::buyYieldUnitFromPortRoyal(YieldTypes eYield, int iAmount, CvUn
 	int iAmountAvailable = pTransport->getLoadYieldAmount(eYield);
 	int iPortRoyalStock = kPlayerEurope.getPortRoyalWarehouseStock(eYield);
 	iAmount = std::min(iAmount, iAmountAvailable);
-	iAmount = std::min(iAmount, iPortRoyalStock);
-	if (iAmount == 0 || iPortRoyalStock < iAmount)
+	//iAmount = std::min(iAmount, iPortRoyalStock);
+	if (isHuman())
+	{
+		iAmount = std::min(iAmount, iPortRoyalStock);
+	}
+	if (iAmount == 0)
 	{
 		FAssertMsg(false, "Can't load cargo yield.");
 		return NULL;
@@ -18454,10 +18539,7 @@ CvUnit* CvPlayer::buyYieldUnitFromPortRoyal(YieldTypes eYield, int iAmount, CvUn
 	FAssert(pTransport->getOwnerINLINE() == getID());
 	FAssert(getParent() != NO_PLAYER);
 	//CvPlayer& kPlayerEurope = GET_PLAYER(getParent());
-	if (isHuman())
-	{
-		kPlayerEurope.changePortRoyalWarehouseStock(eYield, -iAmount);
-	}
+
 // PTSD Ramstormp - END
 	return buyYieldUnit(eYield, iAmount, pTransport, TRADE_LOCATION_PORT_ROYAL);
 }
@@ -18479,15 +18561,17 @@ void CvPlayer::sellYieldUnitToPortRoyal(CvUnit* pUnit, int iAmount, int iCommiss
 			if (isYieldPortRoyalTradable(eYield))
 			{
 				iAmount = std::min(iAmount, pUnit->getYieldStored());
-
+				// PTSD, Ramstormp, Europe Stock - START
+				if (isHuman() && kPlayerEurope.getPortRoyalWarehouseStock(eYield) + iAmount > GC.getYieldInfo(eYield).getPortRoyalStockCap())
+				{
+					iAmount = std::max(0, GC.getYieldInfo(eYield).getPortRoyalStockCap() - kPlayerEurope.getPortRoyalWarehouseStock(eYield));
+					//m_aszTradeMessages.push_back(gDLL->getText("SELL_CAP_REACHED", GC.getYieldInfo(eYield).getTextKeyWide()));
+				}
+				kPlayerEurope.changePortRoyalWarehouseStock(eYield, iAmount);
+				// Ramstormp END
 				int iProfit = getSellToPortRoyalProfit(eYield, iAmount * (100 - iCommission) / 100);
 				int iSellPrice = kPlayerEurope.getYieldPortRoyalBuyPrice(eYield);
-				// PTSD, Ramstormp, Europe Stock - START
-				if (isHuman())
-				{
-					kPlayerEurope.changePortRoyalWarehouseStock(eYield, iAmount);
-				}
-				// Ramstormp END
+
 				changeGold(iProfit * getExtraTradeMultiplier(kPlayerEurope.getID()) / 100);
 
 				changeYieldTradedCounters(TRADE_LOCATION_PORT_ROYAL, eYield, iAmount, iSellPrice);
@@ -21222,7 +21306,14 @@ int CvPlayer::getExpeditionPoints()
 }
 void CvPlayer::changeExpeditionPoints(int iChange)
 {
-	m_iExpeditionPoints += iChange;
+	if (m_iExpeditionPoints + iChange > 0)
+	{
+		m_iExpeditionPoints += iChange;
+	}
+	else
+	{
+		m_iExpeditionPoints = 0;
+	}
 }
 int CvPlayer::getExpeditionResupplyRate()
 {
@@ -22091,11 +22182,11 @@ void CvPlayer::doLbD()
 // Ramstormp, PTSD, Expeditions - start
 void CvPlayer::doExpeditionResupply()
 {
-	if (getExpeditionPoints() < 120)
+	if (getExpeditionPoints() < 200)
 	{
 		changeExpeditionSupply(GC.getDefineINT("EXPEDITION_RESUPPLY_RATE"));
-		int iExpSupply = GC.getDefineINT("EXPEDITION_SUPPLY") * GC.getWorldInfo(GC.getInitCore().getWorldSize()).getAdvancedStartPointsMod() / 100;
-		if (getExpeditionSupply() >= iExpSupply)
+		int iExpSupply = GC.getDefineINT("EXPEDITION_SUPPLY");
+		if (getExpeditionSupply() >= iExpSupply - 1)
 		{
 			changeExpeditionPoints(iExpSupply);
 			changeExpeditionSupply(-iExpSupply);

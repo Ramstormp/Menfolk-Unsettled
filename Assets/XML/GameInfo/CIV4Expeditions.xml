@@ -28,7 +28,6 @@
 				 <TerrainType>TERRAIN_PEAK</TerrainType>
                     <iModifier>50</iModifier>
 				</TerrainCostModifier>
-				<TerrainCostModifier>
 			</TerrainCostModifiers>
 		</ExpeditionInfo>
 	</ExpeditionInfos>

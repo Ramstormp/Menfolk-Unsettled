@@ -137,6 +137,10 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("getExtraYieldThreshold", &CyPlayer::getExtraYieldThreshold, "int (YieldTypes eIndex)")
 		.def("isYieldEuropeTradable", &CyPlayer::isYieldEuropeTradable, "bool ()")
 		.def("setYieldEuropeTradable", &CyPlayer::setYieldEuropeTradable, "void ()")
+		.def("isYieldEuropeSellable", &CyPlayer::isYieldEuropeSellable, "bool ()") // Ramstormp, PTSD, Europe Sell Emabargo at Start
+		.def("setYieldEuropeSellable", &CyPlayer::setYieldEuropeSellable, "void ()") // Ramstormp, PTSD, Europe Sell Emabargo at Start
+		.def("isYieldAfricaSellable", &CyPlayer::isYieldAfricaSellable, "bool ()") // Ramstormp, PTSD, Africa Sell Emabargo at Start
+		.def("setYieldAfricaSellable", &CyPlayer::setYieldAfricaSellable, "void ()") // Ramstormp, PTSD, Africa Sell Emabargo at Start
 		.def("isFeatAccomplished", &CyPlayer::isFeatAccomplished, "bool ()")
 		.def("setFeatAccomplished", &CyPlayer::setFeatAccomplished, "void ()")
 		.def("shouldDisplayFeatPopup", &CyPlayer::shouldDisplayFeatPopup, "bool ()")

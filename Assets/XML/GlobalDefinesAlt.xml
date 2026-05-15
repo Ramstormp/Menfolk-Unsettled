@@ -1522,7 +1522,7 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_ROYAL_INTERVENTIONS_LAND_UNIT_1</DefineName>
-		<DefineTextVal>UNITCLASS_ROYAL_LINE_INFANTRY</DefineTextVal>
+		<DefineTextVal>UNITCLASS_ROYAL_LIGHT_INFANTRY</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_ROYAL_INTERVENTIONS_LAND_UNIT_2</DefineName>
@@ -1754,24 +1754,112 @@
   </Define>
     <Define>
     <DefineName>ENABLE_RUSH_BUILDING_MATERIALS</DefineName>
-    <iDefineIntVal>1</iDefineIntVal>
+    <iDefineIntVal>0</iDefineIntVal>
   </Define>
   <Define>
     <DefineName>CITY_GROWTH_RATE_POPULATION_PERCENT</DefineName>
-    <iDefineIntVal>25</iDefineIntVal>
+    <iDefineIntVal>35</iDefineIntVal>
   </Define>
    <Define>
     <DefineName>STARTING_EXPEDITION_SUPPLY</DefineName>
-    <iDefineIntVal>4000</iDefineIntVal>
+    <iDefineIntVal>2500</iDefineIntVal>
   </Define>
   <Define>
     <DefineName>EXPEDITION_SUPPLY</DefineName>
-    <iDefineIntVal>3000</iDefineIntVal>
+    <iDefineIntVal>2000</iDefineIntVal>
   </Define>
   <Define>
     <DefineName>EXPEDITION_RESUPPLY_RATE</DefineName>
-    <iDefineIntVal>50</iDefineIntVal>
+    <iDefineIntVal>60</iDefineIntVal>
   </Define>
+  <Define>
+		<DefineName>IDW_ENABLED</DefineName>
+		<!-- Enable/Disable Influence Driven War Mod -->
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_BASE_COMBAT_INFLUENCE</DefineName>
+		<!-- Higher value: more influence from combat victory -->
+		<fDefineFloatVal>4.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_NO_CITY_DEFENDER_MULTIPLIER</DefineName>
+		<!-- Multiply influence if last city defender dies -->
+		<fDefineFloatVal>10</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_FORT_CAPTURE_MULTIPLIER</DefineName>
+		<!-- Multiply influence if fort is captured in combat -->
+		<fDefineFloatVal>2.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_EXPERIENCE_FACTOR</DefineName>
+		<!-- Increase influence due to experience of victorious unit (per experience point) -->
+		<fDefineFloatVal>0.03</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_WARLORD_MULTIPLIER</DefineName>
+		<!-- Multiply influence if warlord wins (works only in Warlords -->
+		<fDefineFloatVal>1.3</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_INFLUENCE_RADIUS</DefineName>
+		<!-- Max plot distance to be influenced -->
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_PLOT_DISTANCE_FACTOR</DefineName>
+		<!-- Higher value: influence decreases faster with distance from attacker/defended plot -->
+		<fDefineFloatVal>0.2</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_WINNER_PLOT_MULTIPLIER</DefineName>
+		<!-- By default: the same influence mulitiplier in attacker and defended plot -->
+		<fDefineFloatVal>1.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_LOSER_PLOT_MULTIPLIER</DefineName>
+		<!-- By default: the same influence mulitiplier in attacker and defended plot -->
+		<fDefineFloatVal>1.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_NO_BARBARIAN_INFLUENCE</DefineName>
+		<!-- if 1: barbarian and native influence is disabled -->
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_NO_NAVAL_INFLUENCE</DefineName>
+		<!-- if 1: naval influence is disabled -->
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_PILLAGE_INFLUENCE_ENABLED</DefineName>
+		<!-- Enable/Disable influence from pillage; works only if IDW_ENABLED = 1 -->
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_BASE_PILLAGE_INFLUENCE</DefineName>
+		<!-- Higher value: more influence from pillage -->
+		<fDefineFloatVal>2.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_FORTIFY_INFLUENCE_ENABLED</DefineName>
+		<!-- Enable/Disable influence from fortifying; works only if IDW_ENABLED = 1 -->
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>IDW_BASE_FORTIFY_INFLUENCE</DefineName>
+		<!-- Higher value: more influence from fortifying -->
+		<fDefineFloatVal>2.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>EUROPE_SALE_EMBARGO_PERCENT</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>HEAL_GOLD_COST_PER_TURN</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
  	<Define>
 		<!--
 			trade counter. The higher it is, the more likely a negative price change (drops for exports and increase for imports.

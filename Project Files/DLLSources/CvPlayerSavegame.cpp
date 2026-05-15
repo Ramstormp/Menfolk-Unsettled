@@ -239,6 +239,8 @@ enum SavegameVariableTypes
 	PlayerSave_YieldScoreTotal,
 
 	PlayerSave_YieldEuropeTradable,
+	PlayerSave_YieldEuropeSellable, // Ramstormp, PTSD, Sell Embargo at Start
+	PlayerSave_YieldAfricaSellable, // Ramstormp, PTSD, Sell Embargo at Start
 	PlayerSave_FeatAccomplished,
 	PlayerSave_Options,
 
@@ -452,6 +454,8 @@ const char* getSavedEnumNamePlayer(SavegameVariableTypes eType)
 	case PlayerSave_YieldScoreTotal: return "PlayerSave_YieldScoreTotal";
 
 	case PlayerSave_YieldEuropeTradable: return "PlayerSave_YieldEuropeTradable";
+	case PlayerSave_YieldEuropeSellable: return "PlayerSave_YieldEuropeSellable"; // Ramstormp, PTSD, Sell Embargo at Start
+	case PlayerSave_YieldAfricaSellable: return "PlayerSave_YieldAfricaSellable"; // Ramstormp, PTSD, Sell Embargo at Start
 	case PlayerSave_FeatAccomplished: return "PlayerSave_FeatAccomplished";
 	case PlayerSave_Options: return "PlayerSave_Options";
 
@@ -673,6 +677,8 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 	m_em_iYieldScoreTotal.reset();
 
 	m_em_bYieldEuropeTradable.reset();
+	m_em_bYieldEuropeSellable.reset(); // Ramstormp, PTSD, Sell Embargo at Start
+	m_em_bYieldAfricaSellable.reset(); // Ramstormp, PTSD, Sell Embargo at Start
 	m_em_bFeatAccomplished.reset();
 	m_em_bOptions.reset();
 
@@ -936,6 +942,8 @@ void CvPlayer::read(CvSavegameReader reader)
 		case PlayerSave_YieldScoreTotal: reader.Read(m_em_iYieldScoreTotal); break;
 
 		case PlayerSave_YieldEuropeTradable: reader.Read(m_em_bYieldEuropeTradable); break;
+		case PlayerSave_YieldEuropeSellable: reader.Read(m_em_bYieldEuropeSellable); break; // Ramstormp, PTSD, Sell Embargo at Start
+		case PlayerSave_YieldAfricaSellable: reader.Read(m_em_bYieldAfricaSellable); break; // Ramstormp, PTSD, Sell Embargo at Start
 		case PlayerSave_FeatAccomplished: reader.Read(m_em_bFeatAccomplished); break;
 		case PlayerSave_Options: reader.Read(m_em_bOptions); break;
 
@@ -1183,6 +1191,8 @@ void CvPlayer::write(CvSavegameWriter writer)
 	writer.Write(PlayerSave_YieldScoreTotal, m_em_iYieldScoreTotal);
 
 	writer.Write(PlayerSave_YieldEuropeTradable, m_em_bYieldEuropeTradable);
+	writer.Write(PlayerSave_YieldEuropeSellable, m_em_bYieldEuropeSellable); // Ramstormp, PTSD, Sell Embargo at Start
+	writer.Write(PlayerSave_YieldAfricaSellable, m_em_bYieldAfricaSellable); // Ramstormp, PTSD, Sell Embargo at Start
 	writer.Write(PlayerSave_FeatAccomplished, m_em_bFeatAccomplished);
 	writer.Write(PlayerSave_Options, m_em_bOptions);
 

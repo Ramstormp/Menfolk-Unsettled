@@ -1792,7 +1792,12 @@ bool CvProfessionInfo::isWorkSlot() const
 {
 	return (m_bCitizen && !m_bWorkPlot);
 }
-
+// Ramstormp, PTSD, Hide Native Profession - start
+bool CvProfessionInfo::hideFromPedia() const
+{
+	return m_bHideFromPedia || isGraphicalOnly();
+}
+// Ramstormp - end
 void CvProfessionInfo::read(FDataStreamBase* stream)
 {
 	// R&R, ray , MYCP partially based on code of Aymerick - START
@@ -9974,6 +9979,15 @@ m_iTextureIndex(-1),
 m_iWaterTextureIndex(-1),
 m_iPowerValue(0),
 m_iAssetValue(0),
+// Ramstormp, PTSD, Europe Stock - START
+m_iEuropeStock(100),
+m_iAfricaStock(100),
+m_iPortRoyalStock(100),
+m_iEuropeStockCap(500),
+m_iAfricaStockCap(500),
+m_iPortRoyalStockCap(500),
+// Ramstormp - END
+m_bEmbargo(false), // Ramstormp, PTSD, Sell Embargos
 m_bCargo(false),
 m_bIgnoredForStorageCapacity(false), // ray, making special storage capacity rules for Yields XML configurable
 m_bIsExportYield(false), // auto traderoute - Nightinggale
@@ -10076,6 +10090,22 @@ int CvYieldInfo::getAfricaStock() const
 int CvYieldInfo::getPortRoyalStock() const
 {
 	return m_iPortRoyalStock * (GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()) / 100;
+}
+int CvYieldInfo::getEuropeStockCap() const
+{
+	return m_iEuropeStockCap * (GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()) / 100;
+}
+int CvYieldInfo::getAfricaStockCap() const
+{
+	return m_iAfricaStockCap * (GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()) / 100;
+}
+int CvYieldInfo::getPortRoyalStockCap() const
+{
+	return m_iPortRoyalStockCap * (GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()) / 100;
+}
+bool CvYieldInfo::isEmbargo() const
+{
+	return m_bEmbargo;
 }
 // Ramstormp END
 int CvYieldInfo::getNativeBuyPrice() const
@@ -10252,6 +10282,10 @@ bool CvYieldInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iEuropeStock, "iEuropeStock");
 	pXML->GetChildXmlValByName(&m_iAfricaStock, "iAfricaStock");
 	pXML->GetChildXmlValByName(&m_iPortRoyalStock, "iPortRoyalStock");
+	pXML->GetChildXmlValByName(&m_iEuropeStockCap, "iEuropeStockCap");
+	pXML->GetChildXmlValByName(&m_iAfricaStockCap, "iAfricaStockCap");
+	pXML->GetChildXmlValByName(&m_iPortRoyalStockCap, "iPortRoyalStockCap");
+	pXML->GetChildXmlValByName(&m_bEmbargo, "bEmbargo");
 	// Ramstormp - END
 	pXML->GetChildXmlValByName(&m_iHillsChange, "iHillsChange");
 	pXML->GetChildXmlValByName(&m_iPeakChange, "iPeakChange");

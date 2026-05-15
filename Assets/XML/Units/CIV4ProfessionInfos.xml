@@ -6023,7 +6023,7 @@
             <iWorkRate>0</iWorkRate>
             <iMissionaryRate>0</iMissionaryRate>
             <iNativeTradeRate>0</iNativeTradeRate>
-			<iGameYearAvailable>1592</iGameYearAvailable>
+			<iGameYearAvailable>1492</iGameYearAvailable>
             <iPower>300</iPower>
             <iAsset>400</iAsset>
             <YieldEquipedNums>
@@ -6136,7 +6136,7 @@
 		<ProfessionInfo>
             <Type>PROFESSION_PEMMICAN_MAKER</Type>
             <Description>TXT_KEY_PROFESSION_PEMMICAN_MAKER</Description>
-            <Civilopedia>TXT_KEY_PROFESSION_PEMMICAN_MAKER</Civilopedia>
+            <Civilopedia>TXT_KEY_PROFESSION_PEMMICAN_MAKER_PEDIA</Civilopedia>
             <Strategy>TXT_KEY_PROFESSION_PEMMICAN_MAKER_STRATEGY</Strategy>
             <Help>TXT_KEY_PROFESSION_PEMMICAN_MAKER_HELP</Help>
             <Combat>NONE</Combat>
@@ -6170,8 +6170,9 @@
             </YieldsConsumed>
             <Button>Art/interface/buttons/New_Profession_Buttons/Profession_Baker_Barley_Button.dds</Button>
             <bUseLbD>0</bUseLbD>
-            <ExpertUnit>UNITCLASS_BAKER</ExpertUnit>
+            <ExpertUnit>UNITCLASS_NATIVE_SLAVE</ExpertUnit>
             <iLbDLearnLevel>2</iLbDLearnLevel>
+			<bHideFromPedia>1</bHideFromPedia>
         </ProfessionInfo>
     </ProfessionInfos>
 </Civ4ProfessionInfos>

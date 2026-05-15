@@ -202,6 +202,13 @@ public:
 	int getExtraYieldThreshold(YieldTypes eIndex);
 	bool isYieldEuropeTradable(int /*YieldTypes*/ eIndex);
 	void setYieldEuropeTradable(int /*YieldTypes*/ eIndex, bool bTradeable);
+	// Ramstormp, PTSD, Europe Sell Emabargo at Start - start
+	bool isYieldEuropeSellable(int /*YieldTypes*/ eIndex);
+	void setYieldEuropeSellable(int /*YieldTypes*/ eIndex, bool bSellable);
+	bool isYieldAfricaSellable(int /*YieldTypes*/ eIndex);
+	void setYieldAfricaSellable(int /*YieldTypes*/ eIndex, bool bSellable);
+	// Ramstormp - end
+
 	bool isFeatAccomplished(int /*FeatTypes*/ eIndex);
 	void setFeatAccomplished(int /*FeatTypes*/ eIndex, bool bNewValue);
 	bool shouldDisplayFeatPopup(int /*FeatTypes*/ eIndex);

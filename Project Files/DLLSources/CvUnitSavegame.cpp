@@ -13,6 +13,7 @@ const int defaultY = INVALID_PLOT_COORD;
 const int defaultLastMoveTurn = 0;
 const int defaultGameTurnCreated = 0;
 const int defaultDamage = 0;
+const int defaultHealCost = 0; // Ramstormp, PTSD, Healing cost - start
 const int defaultMoves = 0;
 const int defaultExperience = 0;
 const int defaultLevel = 1;
@@ -128,7 +129,7 @@ enum SavegameVariableTypes
 
 	UnitSave_AllowDangerousPath,
 	UnitSave_AllowDirectPath,
-
+	UnitSave_HealCost, // Ramstormp, PTSD, Healing cost - start
 	NUM_SAVE_ENUM_VALUES,
 };
 
@@ -146,6 +147,7 @@ const char* getSavedEnumNameUnit(SavegameVariableTypes eType)
 	case UnitSave_LastMoveTurn: return "UnitSave_LastMoveTurn";
 	case UnitSave_GameTurnCreated: return "UnitSave_GameTurnCreated";
 	case UnitSave_Damage: return "UnitSave_Damage";
+	case UnitSave_HealCost: return "UnitSave_HealCost";
 	case UnitSave_Moves: return "UnitSave_Moves";
 	case UnitSave_Experience: return "UnitSave_Experience";
 	case UnitSave_Level: return "UnitSave_Level";
@@ -226,6 +228,7 @@ void CvUnit::resetSavedData(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool b
 	m_iLastMoveTurn = defaultLastMoveTurn;
 	m_iGameTurnCreated = defaultGameTurnCreated;
 	m_iDamage = defaultDamage;
+	m_iHealCost = defaultHealCost; // Ramstormp, PTSD, Healing Cost
 	m_iMoves = defaultMoves;
 	m_iExperience = defaultExperience;
 	m_iLevel = defaultLevel;
@@ -315,6 +318,7 @@ void CvUnit::read(CvSavegameReader reader)
 		case UnitSave_LastMoveTurn: reader.Read(m_iLastMoveTurn); break;
 		case UnitSave_GameTurnCreated: reader.Read(m_iGameTurnCreated); break;
 		case UnitSave_Damage: reader.Read(m_iDamage); break;
+		case UnitSave_HealCost: reader.Read(m_iHealCost); break; // Ramstormp, PTSD, Healing Cost
 		case UnitSave_Moves: reader.Read(m_iMoves); break;
 		case UnitSave_Experience: reader.Read(m_iExperience); break;
 		case UnitSave_Level: reader.Read(m_iLevel); break;
@@ -422,6 +426,7 @@ void CvUnit::write(CvSavegameWriter writer)
 	writer.Write(UnitSave_LastMoveTurn, m_iLastMoveTurn, defaultLastMoveTurn);
 	writer.Write(UnitSave_GameTurnCreated, m_iGameTurnCreated, defaultGameTurnCreated);
 	writer.Write(UnitSave_Damage, m_iDamage, defaultDamage);
+	writer.Write(UnitSave_HealCost, m_iHealCost, defaultHealCost); // Ramstormp, PTSD, Healing Cost
 	writer.Write(UnitSave_Moves, m_iMoves, defaultMoves);
 	writer.Write(UnitSave_Experience, m_iExperience, defaultExperience);
 	writer.Write(UnitSave_Level, m_iLevel, defaultLevel);
