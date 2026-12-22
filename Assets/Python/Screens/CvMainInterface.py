@@ -2983,8 +2983,8 @@ class CvMainInterface:
 	# Menfolk: the size of a plot of the colony map on the screen, measured between the plots east and west of the city
 	def getCityPlotSize( self, pCity ):
 		iDefault = CITY["View"] / gc.getCityDiameter()
-		pEast = CyMap().plotDirection(pCity.getX(), pCity.getY(), DirectionTypes.DIRECTION_EAST)
-		pWest = CyMap().plotDirection(pCity.getX(), pCity.getY(), DirectionTypes.DIRECTION_WEST)
+		pEast = plotDirection(pCity.getX(), pCity.getY(), DirectionTypes.DIRECTION_EAST)
+		pWest = plotDirection(pCity.getX(), pCity.getY(), DirectionTypes.DIRECTION_WEST)
 		if pEast.isNone() or pWest.isNone():
 			return iDefault
 		iSize = int(CyEngine().worldPointToScreenPoint(pEast.getPoint()).x - CyEngine().worldPointToScreenPoint(pWest.getPoint()).x) / 2
