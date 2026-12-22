@@ -15,6 +15,7 @@ import CvScreenEnums
 import CvScreensInterface
 # Achievements END
 import CvEventInterface
+import sys
 import time
 import math
 
@@ -281,6 +282,12 @@ g_pSelectedUnit = 0
 
 class CvMainInterface:
 	"Main Interface Screen"
+
+	BUTTON_TERRITORIAL_INFLUENCE = 750
+	BUTTON_AUTO_ASSIGN_TARGET = 755 # WTP: city screen: the colony takes colonists of the job automation
+	# WTP: the elements of the production bar of a building (icon, text) and the building slot they belong to (the bar itself is named ProductionBox + slot)
+	dBarSpecial = {}
+	BUTTON_BUILDING_UPGRADE_CLOSE = 760 # WTP: building upgrade panel of the city screen: close
 
 	def numPlotListButtons( self ):
 		return NUM_PLOT_LIST_BUTTONS
@@ -550,6 +557,14 @@ class CvMainInterface:
 		if (CyGame().isPitbossHost()):
 			return
 
+		self.bTerritorialInfluenceMode = False
+		self.m_pCurrentTerritorialInfluencePlot = None
+		self.bTerritorialInfluenceLeftMouseDown = False
+		self.bTerritorialInfluenceRightMouseDown = False
+		self.bTerritorialInfluenceOldNoUnitCycling = False
+		self.aszUpgradeWidgets = [] # WTP: building upgrade panel of the city screen
+		self.iUpgradeCity = -1
+
 		self.TableYields = []
 		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
 			if gc.getYieldInfo(iYield).isCargo():
@@ -753,7 +768,13 @@ class CvMainInterface:
 		screen.setImageShape("DiplomacyButton", ImageShapes.IMAGE_SHAPE_ELLIPSE, -1)
 		screen.setHitMargins("DiplomacyButton", self.ADVISOR_BUTTON_SIZE / 6, self.ADVISOR_BUTTON_SIZE / 6)
 		self.appendtoHideState(screen, "DiplomacyButton", HIDE_TYPE_MAP, HIDE_LEVEL_HIDE)
-		iBtnX += self.ADVISOR_BUTTON_SPACING * 2
+		iBtnX += self.ADVISOR_BUTTON_SPACING
+
+		screen.setImageButton("TerritorialInfluenceButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_TERRITORIAL_INFLUENCE").getPath(), iBtnX, (TOP_CENTER_HUD_HEIGHT - self.ADVISOR_BUTTON_SIZE) / 2, self.ADVISOR_BUTTON_SIZE, self.ADVISOR_BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, self.BUTTON_TERRITORIAL_INFLUENCE, -1 )
+		screen.setImageShape("TerritorialInfluenceButton", ImageShapes.IMAGE_SHAPE_ELLIPSE, -1)
+		screen.setHitMargins("TerritorialInfluenceButton", self.ADVISOR_BUTTON_SIZE / 6, self.ADVISOR_BUTTON_SIZE / 6)
+		self.appendtoHideState(screen, "TerritorialInfluenceButton", HIDE_TYPE_MAP, HIDE_LEVEL_HIDE)
+		iBtnX += self.ADVISOR_BUTTON_SPACING
 
 		screen.setImageButton("DomesticAdvisorButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_DOMESTIC_ADVISOR").getPath(), iBtnX, (TOP_CENTER_HUD_HEIGHT - self.ADVISOR_BUTTON_SIZE) / 2, self.ADVISOR_BUTTON_SIZE, self.ADVISOR_BUTTON_SIZE, WidgetTypes.WIDGET_ACTION, gc.getControlInfo(ControlTypes.CONTROL_DOMESTIC_SCREEN).getActionInfoIndex(), -1 )
 		screen.setImageShape("DomesticAdvisorButton", ImageShapes.IMAGE_SHAPE_ELLIPSE, -1)
@@ -865,6 +886,10 @@ class CvMainInterface:
 
 		screen.setImageButton("LockCitizens", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_CITIZEN_LOCK").getPath(), CITIZEN_BAR_WIDTH - (SMALL_BUTTON_SIZE * 5), yResolution - BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 2) - SMALL_BUTTON_SIZE, SMALL_BUTTON_SIZE * 2, SMALL_BUTTON_SIZE * 2, WidgetTypes.WIDGET_AUTOMATE_CITIZENS, 0, -1)
 		self.appendtoHideState(screen, "LockCitizens", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
+
+		# WTP: the colony takes colonists of the job automation (Auto Assign Job); off by default
+		screen.setImageButton("AutoAssignTarget", "Art/Interface/Game Hud/Actions/auto_assign_target_off.dds", CITIZEN_BAR_WIDTH - (SMALL_BUTTON_SIZE * 7), yResolution - BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 2) - SMALL_BUTTON_SIZE, SMALL_BUTTON_SIZE * 2, SMALL_BUTTON_SIZE * 2, WidgetTypes.WIDGET_GENERAL, self.BUTTON_AUTO_ASSIGN_TARGET, -1)
+		self.appendtoHideState(screen, "AutoAssignTarget", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 	# RESOURCE TABLE
 		screen.addScrollPanel("ResourceTable", u"", 0, yResolution - BOTTOM_CENTER_HUD_HEIGHT, xResolution, BOTTOM_CENTER_HUD_HEIGHT, PanelStyles.PANEL_STYLE_STANDARD, False, WidgetTypes.WIDGET_GENERAL, -1, -1 )
@@ -1129,6 +1154,10 @@ class CvMainInterface:
 			screen.setImageButton("CityBuildingGraphic" + str(iSpecial), "", BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT, BUILDING_GRID[iSpecial][1] + CITY_TITLE_BAR_HEIGHT, BUILDING_GRID[iSpecial][3], BUILDING_GRID[iSpecial][3], WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecial, iTargetBuilding)
 			screen.addDDSGFC("ProductionBox" + str(iSpecial), ArtFileMgr.getInterfaceArtInfo("INTERFACE_PRODUCTION_BOX").getPath(), BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT, BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][2], (BUILDING_GRID[iSpecial][3] + STACK_BAR_HEIGHT)*3/4, STACK_BAR_HEIGHT*3/4, WidgetTypes.WIDGET_GENERAL, -1, -1)
 			screen.hide("ProductionBox" + str(iSpecial))
+			# WTP: a real (transparent) button over the production bar: the bar itself, its icon and its text are no buttons and get no clicks. The button is created before the
+			# icon and the text of the bar, so they lie on top of it and keep their tooltips; a left click on the rest of the bar opens the upgrade panel (see handleInput)
+			screen.setImageButton("WtpBarClick" + str(iSpecial), "", BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT, BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][2], (BUILDING_GRID[iSpecial][3] + STACK_BAR_HEIGHT)*3/4, STACK_BAR_HEIGHT*3/4, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecial, iTargetBuilding)
+			screen.hide("WtpBarClick" + str(iSpecial))
 
 	# BUTTONS
 		screen.setImageButton("HurryGold", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_PURCHASE_UNIT").getPath(), CITIZEN_BAR_WIDTH - 2, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + (STACK_BAR_HEIGHT * 3 / 2) + (MAP_EDGE_MARGIN_WIDTH / 2) - (CITY_MULTI_TAB_SIZE / 2) - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2), CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100, CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100, WidgetTypes.WIDGET_HURRY, HurryTypes.HURRY_GOLD, -1)
@@ -1258,6 +1287,14 @@ class CvMainInterface:
 
 	# Will redraw the interface
 	def redraw( self ):
+
+		# WTP: while the amount dialog is drawn on this screen the interface must not be redrawn: the redraw then treats the city
+		# screen like the map (minimap, date, money text, dark goods bar appear); the dirty bits stay set and are handled afterwards
+		try:
+			if CvScreensInterface.yieldAmountScreen.isHostMain():
+				return 0
+		except:
+			pass
 
 		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
 
@@ -2209,7 +2246,9 @@ class CvMainInterface:
 								#RWL for SpecialBuilding Trade
 								if (CityBuilding != -1):
 									screen.show("ProductionBox" + str(iSpecialBuildingType))
+									screen.show("WtpBarClick" + str(iSpecialBuildingType)) # WTP: the click button of the bar
 									szName = "YieldOutPutIcon" + str(iYield)
+									self.dBarSpecial[szName] = iSpecialBuildingType # WTP: a click on the bar opens the upgrade panel of the building
 									if (iSecondYield < 0 or iSecondYield >= YieldTypes.NUM_YIELD_TYPES or iSecondYield == iYield):
 										screen.addDDSGFC(szName, gc.getYieldInfo(iYield).getIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (BUILDING_GRID[iSpecialBuildingType][2] / 6) + STACK_BAR_HEIGHT, STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_YIELD, iYield, -1)
 									else:
@@ -2217,11 +2256,13 @@ class CvMainInterface:
 										# screen.addDDSGFC(szName, gc.getYieldInfo(iYield).getIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (BUILDING_GRID[iSpecialBuildingType][2] / 6) + STACK_BAR_HEIGHT, STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_TWO_YIELDS, iYield, iSecondYield)
 										szSecondName = "SecondYieldOutPutIcon" + str(iSecondYield) #the second icon must not use "szName", or it replaces the former icon
 										screen.addDDSGFC(szSecondName, gc.getYieldInfo(iSecondYield).getCombiIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (BUILDING_GRID[iSpecialBuildingType][2] / 6) + STACK_BAR_HEIGHT, STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_TWO_YIELDS, iYield, iSecondYield)
+										self.dBarSpecial[szSecondName] = iSpecialBuildingType
 										CitizenHideList.append(szSecondName)
 									CitizenHideList.append(szName)
 
 								else:
 									screen.hide("ProductionBox" + str(iSpecialBuildingType))
+									screen.hide("WtpBarClick" + str(iSpecialBuildingType))
 
 								ProfessionCount = len(CitizenSpecialBuildingIndexArray[iSpecialBuildingType])
 								for GroupIndex in range(ProfessionCount):
@@ -2268,6 +2309,7 @@ class CvMainInterface:
 															SzText += u"<color=255,0,0> -" + str(UnproducedYield) + "</color>"
 
 								szName = "WorkerOutputText" + str(iYield)
+								self.dBarSpecial[szName] = iSpecialBuildingType
 								if (iSecondYield == -1 or iSecondYield == iYield):
 									screen.setLabelAt(szName, "ProductionBox" + str(iSpecialBuildingType), self.setFontSize(SzText , 0), CvUtil.FONT_RIGHT_JUSTIFY, (BUILDING_GRID[iSpecialBuildingType][3] + STACK_BAR_HEIGHT) *2 / 3, STACK_BAR_HEIGHT *2 /5, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_YIELD, iYield, -1)
 								else:
@@ -2275,8 +2317,10 @@ class CvMainInterface:
 
 								CitizenHideList.append(szName)
 								CitizenHideList.append("ProductionBox" + str(iSpecialBuildingType)) # R&R, Robert Surcouf Fix Production box
+								CitizenHideList.append("WtpBarClick" + str(iSpecialBuildingType))
 							else:
 								screen.hide("ProductionBox" + str(iSpecialBuildingType))
+								screen.hide("WtpBarClick" + str(iSpecialBuildingType))
 				#Androrc End
 
 				iSpace = CITIZEN_BAR_WIDTH - (LARGE_BUTTON_SIZE * 3)
@@ -2457,6 +2501,9 @@ class CvMainInterface:
 	def updateCityScreen( self ):
 		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
 		pHeadSelectedCity = CyInterface().getHeadSelectedCity()
+		# WTP: the switch for the job automation shows the colony's state
+		if pHeadSelectedCity:
+			self.drawAutoAssignTarget(pHeadSelectedCity.isAutoAssignTarget())
 
 		# Find out our resolution
 		xResolution = screen.getXResolution()
@@ -2926,6 +2973,7 @@ class CvMainInterface:
 			for iSpecial in range(gc.getNumSpecialBuildingInfos()):
 				screen.hide("CityBuildingGraphic" + str(iSpecial))
 				screen.hide("ProductionBox" + str(iSpecial))
+				screen.hide("WtpBarClick" + str(iSpecial))
 
 			screen.hideList(RESOURCE_TABLE_HIDE)
 			screen.hide("CityList")
@@ -3641,6 +3689,28 @@ class CvMainInterface:
 			for szButton in kShow:
 				screen.show(szButton)
 
+	def toggleTerritorialInfluence(self):
+
+		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
+
+		self.bTerritorialInfluenceMode = not self.bTerritorialInfluenceMode
+
+		if self.bTerritorialInfluenceMode:
+			self.bTerritorialInfluenceOldNoUnitCycling = CyUserProfile().getPlayerOption(PlayerOptionTypes.PLAYEROPTION_NO_UNIT_CYCLING)
+
+			if not self.bTerritorialInfluenceOldNoUnitCycling:
+				CyMessageControl().sendPlayerOption(PlayerOptionTypes.PLAYEROPTION_NO_UNIT_CYCLING, True)
+
+			screen.overlayButtonGFC("TerritorialInfluenceButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath())
+			self.refreshTerritorialInfluence()
+		else:
+			if not self.bTerritorialInfluenceOldNoUnitCycling:
+				CyMessageControl().sendPlayerOption(PlayerOptionTypes.PLAYEROPTION_NO_UNIT_CYCLING, False)
+
+			screen.overlayButtonGFC("TerritorialInfluenceButton", None)
+			CyEngine().clearAreaBorderPlots(AreaBorderLayers.AREA_BORDER_LAYER_WORLD_BUILDER)
+			CyEngine().clearAreaBorderPlots(AreaBorderLayers.AREA_BORDER_LAYER_REVEALED_PLOTS)
+
 	# Will handle the input for this screen...
 	def handleInput ( self, inputClass ):
 
@@ -3682,13 +3752,264 @@ class CvMainInterface:
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == ACHIEVE_ADVISOR_SCREEN_MI):
 				CvScreensInterface.showAchieveAdvisorScreen()
 
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == self.BUTTON_TERRITORIAL_INFLUENCE):
+				self.toggleTerritorialInfluence()
+
+
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == self.BUTTON_AUTO_ASSIGN_TARGET):
+				self.toggleAutoAssignTarget()
+
+			# WTP: a click on a building of the city screen opens the panel to upgrade it; the buttons of the panel start the construction
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING and inputClass.getFunctionName().startswith("CityBuildingGraphic")):
+				self.showBuildingUpgradePanel(inputClass.getData1(), inputClass.getMouseX(), inputClass.getMouseY())
+			# WTP: a left click on the production bar of a building does the same as a click on the building (the button over the bar, see the creation of the building buttons)
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING and inputClass.getFunctionName().startswith("WtpBarClick")):
+				if not (inputClass.getFlags() & MouseFlags.MOUSE_RBUTTONUP):
+					self.showBuildingUpgradePanel(inputClass.getData1(), inputClass.getMouseX(), inputClass.getMouseY())
+			# (in case the icon or the text of the bar do deliver clicks too: the same)
+			elif (not (inputClass.getFlags() & MouseFlags.MOUSE_RBUTTONUP) and self.getProductionBarSpecial(inputClass.getFunctionName()) >= 0):
+				self.showBuildingUpgradePanel(self.getProductionBarSpecial(inputClass.getFunctionName()), inputClass.getMouseX(), inputClass.getMouseY())
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_CONSTRUCT and inputClass.getFunctionName().startswith("WtpUpg")):
+				self.hideBuildingUpgradePanel()
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == self.BUTTON_BUILDING_UPGRADE_CLOSE):
+				self.hideBuildingUpgradePanel()
 		return 0
+
+	# WTP: panel of the city screen to upgrade a building (click on the building): the buildings of the same slot that can be
+	# constructed now, with the hammers; the buttons are the construction buttons of the game (tooltip of the building, a click
+	# puts the building to the top of the construction list)
+	def hideBuildingUpgradePanel(self):
+		try:
+			screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
+			for szName in self.aszUpgradeWidgets:
+				screen.hide(szName)
+				screen.deleteWidget(szName)
+			self.aszUpgradeWidgets = []
+			self.iUpgradeCity = -1
+		except:
+			self.aszUpgradeWidgets = []
+			self.iUpgradeCity = -1
+
+	# the building slot of an element of the production bar (-1: it is none)
+	def getProductionBarSpecial(self, szName):
+		try:
+			if szName.startswith("ProductionBox"):
+				return int(szName[len("ProductionBox"):])
+			return self.dBarSpecial.get(szName, -1)
+		except:
+			return -1
+
+	def showBuildingUpgradePanel(self, iSpecial, iMouseX, iMouseY):
+		try:
+			self.hideBuildingUpgradePanel()
+			pCity = CyInterface().getHeadSelectedCity()
+			if pCity is None or iSpecial < 0:
+				return
+			if pCity.getOwner() != gc.getGame().getActivePlayer():
+				return
+			eCivilization = gc.getPlayer(pCity.getOwner()).getCivilizationType()
+			aiCandidates = []
+			iCurrent = -1
+			for iBuildingClass in range(gc.getNumBuildingClassInfos()):
+				iBuilding = gc.getCivilizationInfo(eCivilization).getCivilizationBuildings(iBuildingClass)
+				if iBuilding < 0 or gc.getBuildingInfo(iBuilding).getSpecialBuildingType() != iSpecial:
+					continue
+				if pCity.isHasBuilding(iBuilding):
+					iCurrent = iBuilding
+				elif pCity.canConstruct(iBuilding, False, False, False):
+					# the same test as the construction list on the right side
+					aiCandidates.append((iBuildingClass, iBuilding))
+			if iCurrent < 0 or len(aiCandidates) == 0:
+				return
+
+			screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
+			xRes = screen.getXResolution()
+			yRes = screen.getYResolution()
+			iRow = max(30, int(yRes * 0.028))
+			iIcon = iRow - 4
+			iPad = max(8, iRow / 3)
+			iWidth = max(340, int(xRes * 0.17))
+			iHeaderHeight = iRow
+			iHeight = iPad * 2 + iHeaderHeight + (len(aiCandidates) + 1) * iRow
+			# anchored at the cursor: left of it, on the right side if there is not enough room on the left
+			iCursorX = gc.getGame().getCursorClientX()
+			iCursorY = gc.getGame().getCursorClientY()
+			if iCursorX < 0 or iCursorY < 0:
+				iCursorX = iMouseX
+				iCursorY = iMouseY
+			iCursorX = min(max(0, iCursorX), xRes)
+			iCursorY = min(max(0, iCursorY), yRes)
+			iGap = 8
+			if iCursorX - iGap - iWidth >= 0:
+				iX = iCursorX - iGap - iWidth
+			else:
+				iX = min(iCursorX + iGap, xRes - iWidth - 4)
+			iY = min(max(0, iCursorY - iPad), yRes - iHeight - 4)
+			self.iUpgradeCity = pCity.getID()
+
+			# a denser background (the panel style is semi-transparent)
+			for iLayer in range(3):
+				szPanel = "WtpUpgBack%d" % iLayer
+				screen.addPanel(szPanel, u"", u"", True, False, iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_HUD_HELP, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.show(szPanel)
+				screen.moveToFront(szPanel)
+				self.aszUpgradeWidgets.append(szPanel)
+
+			szHeader = localText.getText("TXT_KEY_WTP_BUILDING_UPGRADE_HEADER", (gc.getBuildingInfo(iCurrent).getTextKey(), pCity.getNameKey()))
+			screen.setText("WtpUpgHeader", "Background", self.setFontSize(szHeader, -1), CvUtil.FONT_LEFT_JUSTIFY, iX + iPad, iY + iPad, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.show("WtpUpgHeader")
+			screen.moveToFront("WtpUpgHeader")
+			self.aszUpgradeWidgets.append("WtpUpgHeader")
+
+			iRowY = iY + iPad + iHeaderHeight
+			for i in range(len(aiCandidates)):
+				iBuildingClass, iBuilding = aiCandidates[i]
+				kBuilding = gc.getBuildingInfo(iBuilding)
+				iHammers = pCity.getBuildingYieldProductionNeeded(iBuilding, YieldTypes.YIELD_HAMMERS)
+				szText = u"%s (%d%c)" % (kBuilding.getDescription(), iHammers, gc.getYieldInfo(YieldTypes.YIELD_HAMMERS).getChar())
+				szIcon = "WtpUpgIcon%d" % i
+				szLabel = "WtpUpgText%d" % i
+				screen.setImageButton(szIcon, kBuilding.getButton(), iX + iPad, iRowY, iIcon, iIcon, WidgetTypes.WIDGET_CONSTRUCT, iBuildingClass, pCity.getID())
+				screen.setText(szLabel, "Background", self.setFontSize(szText, -1), CvUtil.FONT_LEFT_JUSTIFY, iX + iPad + iIcon + 8, iRowY + iIcon / 4, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_CONSTRUCT, iBuildingClass, pCity.getID())
+				for szName in (szIcon, szLabel):
+					screen.show(szName)
+					screen.moveToFront(szName)
+					self.aszUpgradeWidgets.append(szName)
+				iRowY += iRow
+
+			szClose = localText.getText("TXT_KEY_NEVER_MIND", ())
+			screen.setText("WtpUpgClose", "Background", self.setFontSize(szClose, -1), CvUtil.FONT_LEFT_JUSTIFY, iX + iPad + iIcon + 8, iRowY + iIcon / 4, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, self.BUTTON_BUILDING_UPGRADE_CLOSE, -1)
+			screen.show("WtpUpgClose")
+			screen.moveToFront("WtpUpgClose")
+			self.aszUpgradeWidgets.append("WtpUpgClose")
+		except:
+			self.hideBuildingUpgradePanel()
+			CvUtil.pyPrint("Building upgrade panel failed: " + str(sys.exc_info()[1]))
+
+	# the building upgrade panel closes with the city screen / when another city is shown
+	def updateBuildingUpgradePanel(self):
+		if len(self.aszUpgradeWidgets) > 0:
+			pUpgradeCity = CyInterface().getHeadSelectedCity()
+			if (not CyInterface().isCityScreenUp()) or pUpgradeCity is None or pUpgradeCity.getID() != self.iUpgradeCity:
+				self.hideBuildingUpgradePanel()
+
+	def updateTerritorialInfluenceEditor(self):
+
+		if not self.bTerritorialInfluenceMode:
+			return
+
+		if CyInterface().isCityScreenUp() or CyEngine().isGlobeviewUp():
+			return
+
+		pPlot = CyInterface().getMouseOverPlot()
+
+		if pPlot is None or pPlot.isNone():
+			return
+
+		self.m_pCurrentTerritorialInfluencePlot = pPlot
+
+		CyEngine().clearAreaBorderPlots(AreaBorderLayers.AREA_BORDER_LAYER_WORLD_BUILDER)
+		CyEngine().fillAreaBorderPlotAlt(pPlot.getX(), pPlot.getY(), AreaBorderLayers.AREA_BORDER_LAYER_WORLD_BUILDER, "COLOR_BLUE", 1.0)
+
+		bLeftMouseDown = CyInterface().isLeftMouseDown()
+		bRightMouseDown = CyInterface().isRightMouseDown()
+
+		if bLeftMouseDown and not self.bTerritorialInfluenceLeftMouseDown:
+			iPlayer = CyGame().getActivePlayer()
+
+			if iPlayer >= 0 and pPlot.canSetNotCulture(iPlayer):
+				CyMessageControl().sendModNetMessage(
+					750,
+					iPlayer,
+					pPlot.getX(),
+					pPlot.getY(),
+					1
+				)
+
+				CyEngine().fillAreaBorderPlotAlt(
+					pPlot.getX(),
+					pPlot.getY(),
+					AreaBorderLayers.AREA_BORDER_LAYER_REVEALED_PLOTS,
+					"COLOR_BLACK",
+					1.0
+				)
+
+		elif bRightMouseDown and not self.bTerritorialInfluenceRightMouseDown:
+			iPlayer = CyGame().getActivePlayer()
+
+			if iPlayer >= 0:
+				CyMessageControl().sendModNetMessage(
+					750,
+					iPlayer,
+					pPlot.getX(),
+					pPlot.getY(),
+					0
+				)
+
+				self.refreshTerritorialInfluence(
+					pPlot.getX(),
+					pPlot.getY()
+				)
+
+		self.bTerritorialInfluenceLeftMouseDown = bLeftMouseDown
+		self.bTerritorialInfluenceRightMouseDown = bRightMouseDown
+
+	def refreshTerritorialInfluence(self, iSkipX = -1, iSkipY = -1):
+
+		CyEngine().clearAreaBorderPlots(AreaBorderLayers.AREA_BORDER_LAYER_REVEALED_PLOTS)
+
+		iPlayer = CyGame().getActivePlayer()
+
+		if iPlayer < 0:
+			return
+
+		for iX in range(CyMap().getGridWidth()):
+			for iY in range(CyMap().getGridHeight()):
+
+				if iX == iSkipX and iY == iSkipY:
+					continue
+
+				pPlot = CyMap().plot(iX, iY)
+
+				if not pPlot.isNone():
+					if pPlot.isNotCulture(iPlayer):
+						CyEngine().fillAreaBorderPlotAlt(
+							iX,
+							iY,
+							AreaBorderLayers.AREA_BORDER_LAYER_REVEALED_PLOTS,
+							"COLOR_BLACK",
+							1.0
+						)
 
 	# Updates the Screen
 	def update( self, fDelta ):
+		self.updateTerritorialInfluenceEditor()
+		self.updateBuildingUpgradePanel()
+		try:
+			CvScreensInterface.yieldAmountScreen.update(fDelta) # (the mouse wheel of the amount dialog)
+		except:
+			pass
 		return
 
 	# Adds Mouse Over Help to General Widgets
+	# WTP: city screen: the colony takes colonists of the job automation (the screen shows the new state at once, the game state
+	# follows with the network message)
+	def drawAutoAssignTarget( self, bOn ):
+		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
+		if bOn:
+			screen.changeImageButton("AutoAssignTarget", "Art/Interface/Game Hud/Actions/auto_assign_target_on.dds")
+		else:
+			screen.changeImageButton("AutoAssignTarget", "Art/Interface/Game Hud/Actions/auto_assign_target_off.dds")
+
+	def toggleAutoAssignTarget( self ):
+		pCity = CyInterface().getHeadSelectedCity()
+		iPlayer = CyGame().getActivePlayer()
+		if pCity is None or pCity.isNone() or pCity.getOwner() != iPlayer:
+			return
+		bOn = not pCity.isAutoAssignTarget()
+		CyMessageControl().sendModNetMessage(758, iPlayer, pCity.getID(), int(bOn), 0)
+		self.drawAutoAssignTarget(bOn)
+
 	def getWidgetHelp( self, argsList ):
 		iScreen, eWidgetType, iData1, iData2, bOption = argsList
 
@@ -3701,6 +4022,13 @@ class CvMainInterface:
 				return localText.getText("TXT_KEY_INTERFACE_GOVERNOR_TOGGLE", ());
 			elif iData1 == ACHIEVE_ADVISOR_SCREEN_MI:
 				return localText.getText("TXT_KEY_INTERFACE_ACHIEVE_ADVISOR", ("F10", ""));
+			elif iData1 == self.BUTTON_TERRITORIAL_INFLUENCE:
+				return localText.getText("TXT_KEY_INTERFACE_TERRITORIAL_INFLUENCE", ("Ctrl+I", ""));
+			elif iData1 == self.BUTTON_AUTO_ASSIGN_TARGET:
+				pCity = CyInterface().getHeadSelectedCity()
+				if pCity and pCity.isAutoAssignTarget():
+					return localText.getText("TXT_KEY_INTERFACE_AUTO_ASSIGN_TARGET_ON", ())
+				return localText.getText("TXT_KEY_INTERFACE_AUTO_ASSIGN_TARGET_OFF", ())
 			elif iData1 == VET_NEW_CAPACITY:
 				return localText.getText("TXT_KEY_NEW_STORAGE_CITY_SCREEN", ());
 			elif iData1 == FOOD_STORAGE:

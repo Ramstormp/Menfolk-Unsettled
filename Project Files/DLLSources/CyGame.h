@@ -194,6 +194,20 @@ public:
 	bool isChurchPlayer(int /*PlayerTypes*/ ePlayer);
 	// R&R, ray, the Church - END
 
+	// WTP: helpers for the python windows: mouse wheel, cursor position, control / shift key
+	void setWheelCapture(bool bOn) const; // the mouse wheel is collected (takeWheelNotches) instead of zooming the map
+	int takeWheelNotches() const; // the notches of the wheel since the last call (positive: away from the user)
+	bool isCtrlKeyPressed() const;
+	bool isShiftKeyPressed() const; // is the shift key down
+	int getCursorClientX() const; // mouse position in the game window (-1 if unknown)
+	int getCursorClientY() const;
+
+	// WTP: the amount dialog of the transfers (python)
+	bool isArrowKeyPressed(int iDir) const; // 0: left, 1: right, 2: up, 3: down
+	bool isVirtualKeyPressed(int iVirtualKey) const; // a Windows virtual key code (VK_...) is down
+	void sendYieldTransfer(int iUnitID, int iData3, int iYield, int iAmount, bool bPlayerAction) const; // the amount dialog sends the transfer of goods
+	void sendDiploYieldAmount(int iYield, int iAmount, int iFromPlayer) const; // the amount dialog sets the amount of goods of a diplomacy deal
+
 protected:
 	const CvGame* const m_pGame;
 };

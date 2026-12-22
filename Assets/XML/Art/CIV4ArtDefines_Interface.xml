@@ -926,5 +926,9 @@
             <Type>INTERFACE_BUTTONS_EMBARGO</Type>
             <Path>Art/Interface/Screens/Europe/Embargo.dds</Path>
         </InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_GENERAL_TERRITORIAL_INFLUENCE</Type>
+			<Path>Art/Interface/actions/territorial_Influence.dds</Path>
+		</InterfaceArtInfo>
 	</InterfaceArtInfos>
 </Civ4ArtDefines>

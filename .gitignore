@@ -29,3 +29,5 @@ Thumbs.db
 .idea
 /Assets/EditorCache.xml
 /Assets/EditorSettings.xml
+/WTP_Timing.txt
+/WTP_Settings.txt

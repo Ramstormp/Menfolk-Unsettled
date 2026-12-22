@@ -155,6 +155,7 @@ class CvEventManager:
 			CvUtil.EventShowWonder: ('ShowWonder', self.__eventShowWonderApply, self.__eventShowWonderBegin),
 			CvUtil.EventCreateTradeRoute: ('CreateTradeRoute', self.__eventCreateTradeRouteApply, self.__eventCreateTradeRouteBegin),
 			CvUtil.EventEditTradeRoute: ('EditTradeRoute', self.__eventEditTradeRouteApply, self.__eventEditTradeRouteBegin),
+			CvUtil.EventDiploYieldAmount: ('DiploYieldAmount', self.__eventDiploYieldAmountApply, self.__eventDiploYieldAmountBegin),
 
 # Dale - AoD: AoDCheatMenu START
 			CvUtil.EventAoDCheatMenu: ('AoDCheatMenu', self.AoDCheatMenuApply, self.AoDCheatMenuBegin),
@@ -214,6 +215,20 @@ class CvEventManager:
 		eventType,key,mx,my,px,py = argsList
 		game = gc.getGame()
 
+		# WTP: the amount dialog of the transfers (shift + transfer) takes all keys while it is open
+		if (CvScreensInterface.yieldAmountScreen.isOpen()):
+			if (eventType == self.EventKeyDown):
+				try:
+					CvScreensInterface.yieldAmountScreen.handleKey(int(key), self.bCtrl, self.bShift, self.bAlt)
+				except:
+					pass
+			elif (eventType == self.EventKeyUp):
+				try:
+					CvScreensInterface.yieldAmountScreen.handleKeyUp(int(key))
+				except:
+					pass
+			return 1
+
 		if (self.bAllowCheats):
 			# notify debug tools of input to allow it to override the control
 			argsList = (eventType,key,self.bCtrl,self.bShift,self.bAlt,mx,my,px,py,gc.getGame().isNetworkMultiPlayer())
@@ -222,6 +237,10 @@ class CvEventManager:
 
 		if ( eventType == self.EventKeyDown ):
 			theKey=int(key)
+
+			if (theKey == int(InputTypes.KB_I) and self.bCtrl and not self.bShift and not self.bAlt):
+				CvScreensInterface.mainInterface.toggleTerritorialInfluence()
+				return 1
 
 			#Custom Camera Controls
 
@@ -270,6 +289,15 @@ class CvEventManager:
 			if( theKey == int(InputTypes.KB_F10) and not self.bShift and not self.bCtrl ) :
 				CvScreensInterface.showAchieveAdvisorScreen()
 # Achievements END
+
+			# WTP: Shift + F2 opens the Africa screen, Ctrl + F2 Port Royal (F2 alone is Europe; with cheats on Shift + F2 keeps its cheat)
+			if (theKey == int(InputTypes.KB_F2) and not self.bAllowCheats):
+				if (self.bShift and not self.bCtrl):
+					CvScreensInterface.showAfricaScreen((-1,))
+					return 1
+				elif (self.bCtrl and not self.bShift):
+					CvScreensInterface.showPortRoyalScreen((-1,))
+					return 1
 
 # TAC: EventTriggerMenu START
 # Shift+Ctrl+E im Cheatmodus
@@ -343,6 +371,55 @@ class CvEventManager:
 
 		iData1, iData2, iData3, iData4, iData5 = argsList
 
+		# Territorial Influence
+		if (iData1 == 750):
+			iPlayer = iData2
+			iX = iData3
+			iY = iData4
+			bNotCulture = (iData5 == 1)
+
+			if (iPlayer >= 0 and iPlayer < gc.getMAX_PLAYERS()):
+				pPlot = CyMap().plot(iX, iY)
+
+				if (not pPlot.isNone()):
+					pPlot.setNotCulture(iPlayer, bNotCulture)
+
+			return
+
+		# WTP: the colony takes colonists of the job automation (iData3: city id, iData4: 1 on, 0 off)
+		if (iData1 == 758):
+			iPlayer = iData2
+			if (iPlayer >= 0 and iPlayer < gc.getMAX_PLAYERS()):
+				pCity = gc.getPlayer(iPlayer).getCity(iData3)
+				if (not pCity.isNone()):
+					pCity.setAutoAssignTarget(iData4 == 1)
+			return
+
+		# WTP: private trade route (iData3: source colony id, iData4: destination colony id or -1 for Europe, iData5: yield)
+		if (iData1 == 753):
+			iPlayer = iData2
+			if (iPlayer >= 0 and iPlayer < gc.getMAX_PLAYERS()):
+				gc.getPlayer(iPlayer).addPrivateTradeRoute(iData3, iData4, iData5)
+			return
+
+		# WTP: deletes a private trade route (iData3: route id)
+		if (iData1 == 757):
+			iPlayer = iData2
+			if (iPlayer >= 0 and iPlayer < gc.getMAX_PLAYERS()):
+				pRoute = gc.getPlayer(iPlayer).getTradeRoute(iData3)
+				if (pRoute.getID() == iData3 and pRoute.isPrivate()):
+					gc.getPlayer(iPlayer).removeTradeRoute(iData3)
+			return
+
+		# WTP: reserved trade route (iData3: route id, iData4: 1 reserves, 0 releases)
+		if (iData1 == 752):
+			iPlayer = iData2
+			if (iPlayer >= 0 and iPlayer < gc.getMAX_PLAYERS()):
+				pRoute = gc.getPlayer(iPlayer).getTradeRoute(iData3)
+				if (pRoute.getID() == iData3):
+					pRoute.setReserved(iData4 == 1)
+			return
+
 		print("Modder's net message!")
 
 		CvUtil.pyPrint( 'onModNetMessage' )
@@ -361,6 +438,12 @@ class CvEventManager:
 	def onWindowActivation(self, argsList):
 		'Called when the game window activates or deactivates'
 		bActive = argsList[0]
+		# the amount dialog of the transfers is drawn again (the city screen is not drawn again while it is open)
+		try:
+			if bActive:
+				CvScreensInterface.yieldAmountScreen.windowActivated()
+		except:
+			pass
 
 	def onCityScreenOpen(self, argsList):
 		'Called when the game window activates or deactivates'
@@ -906,6 +989,32 @@ class CvEventManager:
 		if (len(cityName) > 42):
 			cityName = cityName[:42]
 		city.setName(cityName, not bRename)
+
+	def __eventDiploYieldAmountBegin(self, argsList):
+		iFromPlayer = argsList[0]
+		iYield = argsList[1]
+		iMax = argsList[2]
+		if iMax <= 0:
+			return
+		# WTP: the amount dialog with keys and mouse wheel (CvYieldAmountScreen), the popup below if it cannot be opened
+		try:
+			if CvScreensInterface.yieldAmountScreen.open(iYield, -1, iMax, -1, False, iFromPlayer) != 0:
+				return
+		except:
+			pass
+		popup = CyPopup(CvUtil.EventDiploYieldAmount, EventContextTypes.EVENTCONTEXT_ALL, True)
+		popup.setUserData((iFromPlayer, iYield))
+		popup.setBodyString(localText.getText("TXT_KEY_SELECT_YIELD_POPUP", (gc.getYieldInfo(iYield).getTextKey(),)), CvUtil.FONT_LEFT_JUSTIFY)
+		popup.createSpinBox(0, "", iMax, 1, iMax, 1)
+		popup.launch(True, PopupStates.POPUPSTATE_IMMEDIATE)
+
+	def __eventDiploYieldAmountApply(self, playerID, userData, popupReturn):
+		iFromPlayer = userData[0]
+		iYield = userData[1]
+		iAmount = popupReturn.getSpinnerWidgetValue(0)
+		if iAmount < 1:
+			iAmount = 1
+		gc.getPlayer(iFromPlayer).setDiploYieldAmount(iYield, iAmount)
 
 	def __eventCreateTradeRouteBegin(self, PlayerID):
 		popup = CyPopup(CvUtil.EventCreateTradeRoute, EventContextTypes.EVENTCONTEXT_ALL, 1)

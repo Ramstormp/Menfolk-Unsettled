@@ -7,7 +7,10 @@
 
 /*  advc.mak: Uncomment to enable BBAI logging. NB: Should use this mostly in
 	Debug mode b/c of K-Mod's CvPlayer::concealUnknownCivs. */
+// Menfolk: only the Assert build writes AI logs. logWTP writes and flushes a file per message, which slows the turn change.
+#ifdef FASSERT_ENABLE
 #define LOG_AI
+#endif
 // Log levels:
 // 0 - None
 // 1 - Important decisions only
