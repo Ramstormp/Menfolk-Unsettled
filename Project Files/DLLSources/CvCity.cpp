@@ -8712,8 +8712,6 @@ void CvCity::doNativeTradePost()
 	//PlayerTypes eNativePlayer = getOwnerINLINE();
 	if (ePlayer != NO_PLAYER)
 	{
-		GET_PLAYER(getOwnerINLINE()).applyTradePostMestizoPoints(this);
-		
 		int iNativeTradeModifierNation = 100 + GET_PLAYER(getOwnerINLINE()).getNativeTradeModifier();
 		int iNativeTradeModifierTradePostOwner = 100 + GET_PLAYER(ePlayer).getNativeTradeModifier();
 		int iNativeTradeRateCity = 100 + getNativeTradeRate();
@@ -8863,30 +8861,6 @@ void CvCity::getVisibleBuildings(std::list<BuildingTypes>& kChosenVisible, int& 
 		iTotalVisibleBuildings = int(((fHi - fLo) / 50.0f) * fCurSize + fLo);
 	}
 
-	if (isNative())
-	{
-		iTotalVisibleBuildings = std::max(1, (iTotalVisibleBuildings * 50) / 100);
-	}
-
-	else if (getPopulation() > 15)
-	{
-		int iVisibleAt15;
-
-		if (bIsExp)
-		{
-			const static float fCitySizeExpMod = GC.getDefineFLOAT("GAME_CITY_SIZE_EXP_MODIFIER");
-			iVisibleAt15 = 10 + ((int)(pow(15.0f, fCitySizeExpMod))) * 2;
-		}
-		else
-		{
-			const static float fLo = GC.getDefineFLOAT("GAME_CITY_SIZE_LINMAP_AT_0");
-			const static float fHi = GC.getDefineFLOAT("GAME_CITY_SIZE_LINMAP_AT_50");
-			iVisibleAt15 = int(((fHi - fLo) / 50.0f) * 15.0f + fLo);
-		}
-
-		iTotalVisibleBuildings = iVisibleAt15 + ((iTotalVisibleBuildings - iVisibleAt15) * 50) / 100;
-	}
-
 	const static float fMaxUniquePercent = GC.getDefineFLOAT("GAME_CITY_SIZE_MAX_PERCENT_UNIQUE");
 	const int iMaxNumUniques = (int)(fMaxUniquePercent * iTotalVisibleBuildings);
 
@@ -8908,28 +8882,6 @@ void CvCity::getVisibleBuildings(std::list<BuildingTypes>& kChosenVisible, int& 
 	{
 		kChosenVisible.push_back(kVisible[i]);
 	}
-	// WTP, Schmiddie, Native Mission Station - START
-	if (isNative() && getMissionaryPlayer() != NO_PLAYER)
-	{
-		const BuildingTypes eMissionStation = (BuildingTypes)GC.getInfoTypeForString("BUILDING_NATIVE_MISSION_STATION");
-
-		if (eMissionStation != NO_BUILDING)
-		{
-			kChosenVisible.push_back(eMissionStation);
-		}
-	}
-	// WTP, Schmiddie, Native Mission Station - END
-	// WTP, Schmiddie, Native Trade Post - START
-	if (isNative() && getTradePostPlayer() != NO_PLAYER)
-	{
-		const BuildingTypes eTradePost = (BuildingTypes)GC.getInfoTypeForString("BUILDING_NATIVE_TRADE_POST");
-
-		if (eTradePost != NO_BUILDING)
-		{
-			kChosenVisible.push_back(eTradePost);
-		}
-	}
-	// WTP, Schmiddie, Native Trade Post - END
 }
 
 static int natGetDeterministicRandom(int iMin, int iMax, int iSeedX, int iSeedY)
@@ -11599,10 +11551,6 @@ int CvCity::getUnhappinessFromSlavery() const
 	}
 	}
 	// Ramstormp - END
-
-	// A limited number of slaves can be absorbed by the city population
-	// without causing additional unhappiness.
-	iUnHapSlav = std::max(0, iUnHapSlav - getPopulation() / 3);
 
 	// adjustment for Traits that reduce Unhappiness from Slaves
 	// we only need to check this if we have slaves at all
@@ -14650,24 +14598,6 @@ bool CvCity::LbD_try_get_free(CvUnit* convUnit, int base, int increase, int pre_
 	{
 		return false;
 	}
-
-	// WTP, Slave Emancipation - START
-	if (isHuman() && (modcase == GLOBAL_DEFINE_UNITCLASS_AFRICAN_SLAVE || modcase == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE))
-	{
-		const int iTrainPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent();
-		const int iBaseCooldownTurns = GC.getDefineINT("SLAVE_EMANCIPATION_LBD_COOLDOWN");
-		const int iCooldownTurns = std::max(1, iBaseCooldownTurns * iTrainPercent / 100);
-
-		convUnit->setLbDFreeReadyTurn(GC.getGameINLINE().getGameTurn() + iCooldownTurns);
-
-		CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_CONFIRMTASK, getID(), convUnit->getID(), TASK_GRANT_FREEDOM);
-		pInfo->setText(gDLL->getText("TXT_KEY_LBD_GRANT_FREEDOM"));
-		gDLL->getInterfaceIFace()->lookAtCityOffset(getID());
-		gDLL->getInterfaceIFace()->addPopup(pInfo, getOwnerINLINE(), true, true);
-
-		return true;
-	}
-	// WTP, Slave Emancipation - END
 
 	// spawn the Unit
 	//ray16

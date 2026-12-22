@@ -3414,12 +3414,13 @@ bool CvUnitInfo::isHiddenNationality() const
 // WTP, Schmiddie, Unit Travel Restrictions - START
 bool CvUnitInfo::canSailToEurope() const
 {
-	return m_bCanSailToEurope;
+	// Menfolk marks its coastal ships by making the ocean impassable for them
+	return m_bCanSailToEurope && !getTerrainImpassable(TERRAIN_OCEAN);
 }
 
 bool CvUnitInfo::canSailToAfrica() const
 {
-	return m_bCanSailToAfrica;
+	return m_bCanSailToAfrica && !getTerrainImpassable(TERRAIN_OCEAN);
 }
 // WTP, Schmiddie, Unit Travel Restrictions - END
 // WTP, ray Slave Ship - START

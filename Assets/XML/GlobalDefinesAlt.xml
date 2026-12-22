@@ -1955,5 +1955,10 @@
 		<DefineName>TRADE_POST_MESTIZO_THRESHOLD</DefineName>
 		<iDefineIntVal>4000</iDefineIntVal>
 	</Define>
+	<!-- 1: every AI colonial power gets a hardy pioneer and a scout with its first colony (as in Resettled); 0: no free units -->
+	<Define>
+		<DefineName>AI_FREE_FIRST_COLONY_UNITS</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
 	<!-- WTP-Resettled port: values the AI, native and performance code reads -->
 </Civ4Defines>

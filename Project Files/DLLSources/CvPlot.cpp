@@ -3996,7 +3996,7 @@ PlayerTypes CvPlot::calculateCulturalOwner() const
 		{
 			PlayerTypes ePlayer = (PlayerTypes)iI;
 			int iCulture = getCulture(ePlayer);
-			int iFortStrength = getFortCultureStrength(ePlayer);
+			const int iFortStrength = 0; // Menfolk: forts do not outrank culture (Resettled: getFortCultureStrength(ePlayer))
 
 			if (iCulture > 0 || iFortStrength > 0)
 			{
@@ -7877,21 +7877,7 @@ int CvPlot::getBuyCultureAmount(PlayerTypes ePlayer) const
 
 int CvPlot::getBuyPrice(PlayerTypes ePlayer) const
 {
-	int iBuyCultureAmount = getBuyCultureAmount(ePlayer);
-
-	// WTP, Schmiddie, Native Land Price Scaling - START
-	if (getOwnerINLINE() != NO_PLAYER && GET_PLAYER(getOwnerINLINE()).isNative())
-	{
-		const int iFullCulturePriceThreshold = 200;
-
-		if (iBuyCultureAmount > iFullCulturePriceThreshold)
-		{
-			iBuyCultureAmount = iFullCulturePriceThreshold + (iBuyCultureAmount - iFullCulturePriceThreshold) / 5;
-		}
-	}
-	// WTP, Schmiddie, Native Land Price Scaling - END
-
-	int iBuyPrice = iBuyCultureAmount * GC.getDefineINT("BUY_PLOT_BASE_CULTURE_COST");
+	int iBuyPrice = getBuyCultureAmount(ePlayer) * GC.getDefineINT("BUY_PLOT_BASE_CULTURE_COST");
 
 	int iModifier = 100;
 	if (getOwnerINLINE() != NO_PLAYER)

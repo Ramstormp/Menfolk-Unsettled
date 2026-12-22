@@ -6173,14 +6173,6 @@ int CvPlayer::getFoundCityMinRange(const CvPlot* pPlot) const
 		return iRange;
 	}
 
-	// 2-plot radius: always reduce by 1. 1-plot keeps the 3x3 ownership check
-	// so close colonies are for filling gaps, not the first wave.
-	// Use CITY_PLOTS_RADIUS: random maps can set radius without the game option.
-	if (CITY_PLOTS_RADIUS == 2)
-	{
-		return iRange - 1;
-	}
-
 	if (pPlot == NULL)
 	{
 		return iRange;
@@ -6372,7 +6364,7 @@ CvCity* CvPlayer::found(Coordinates foundCoord)
 	FAssertMsg(pCity != NULL, "City is not assigned a valid value");
 
 	// WTP: AI colonial players get a hardy pioneer once, when they found their first colony
-	if (pCity != NULL && !isHuman() && is(CIV_CATEGORY_COLONIAL) && getNumCities() == 1 && getCitiesLost() == 0)
+	if (GC.getDefineINT("AI_FREE_FIRST_COLONY_UNITS") != 0 && pCity != NULL && !isHuman() && is(CIV_CATEGORY_COLONIAL) && getNumCities() == 1 && getCitiesLost() == 0)
 	{
 		const UnitClassTypes ePioneerClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_PIONEER");
 		const ProfessionTypes ePioneerProfession = (ProfessionTypes)GC.getInfoTypeForString("PROFESSION_PIONEER");
@@ -6421,7 +6413,7 @@ CvCity* CvPlayer::found(Coordinates foundCoord)
 	if (gPlayerLogLevel >= 1) logBBAI(" Player %d (%S) founds new city %S at %d, %d", getID(), getCivilizationDescription(0), pCity->getName(0).GetCString(), foundCoord.x(), foundCoord.y()); // BETTER_BTS_AI_MOD, AI logging, 10/02/09, jdog5000
 
 	// WTP: a colonial AI gets a scout with its first colony (exploring brings gold and shows the villages nearby)
-	if (!isHuman() && !isNative() && !isEurope() && getParent() != NO_PLAYER && getNumCities() == 1)
+	if (GC.getDefineINT("AI_FREE_FIRST_COLONY_UNITS") != 0 && !isHuman() && !isNative() && !isEurope() && getParent() != NO_PLAYER && getNumCities() == 1)
 	{
 		// a free colonist with scout equipment, not a seasoned scout
 		const ProfessionTypes eScoutProfession = (ProfessionTypes)GC.getInfoTypeForString("PROFESSION_SCOUT");
@@ -20520,7 +20512,7 @@ void CvPlayer::applyMissionaryPoints(CvCity* pCity)
 		int iModifier = 100 + getMissionaryRateModifier() + GET_PLAYER(ePlayer).getMissionaryRateModifier();
 		changeMissionaryPoints(ePlayer, pCity->getMissionaryRate() * iModifier / 100);
 		int iThreshold = missionaryThreshold(ePlayer);
-		if (getMissionaryPoints(ePlayer) >= iThreshold && pCity->getPopulation() > 1)
+		if (getMissionaryPoints(ePlayer) >= iThreshold)
 		{
 			//spawn converted native
 			bool bUnitCreated = false;
@@ -20530,26 +20522,17 @@ void CvPlayer::applyMissionaryPoints(CvCity* pCity)
 				UnitTypes eUnit = (UnitTypes) GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getCivilizationUnits(eUnitClass);
 				if (eUnit != NO_UNIT)
 				{
-					CvUnit* pNativeUnit = pCity->getPopulationUnitByIndex(0);
-
-					if (pNativeUnit != NULL)
+					CvUnit* pUnit = GET_PLAYER(ePlayer).initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), pCity->coord());
+					if(pUnit != NULL)
 					{
-						if (pCity->removePopulationUnit(CREATE_ASSERT_DATA, pNativeUnit, true, NO_PROFESSION))
-						{
-							CvUnit* pUnit = GET_PLAYER(ePlayer).initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), pCity->coord());
+						bUnitCreated = true;
+						gDLL->getEventReporterIFace()->missionaryConvertedUnit(pUnit);
 
-							if (pUnit != NULL)
-							{
-								bUnitCreated = true;
-								gDLL->getEventReporterIFace()->missionaryConvertedUnit(pUnit);
+						CvWString szBuffer = gDLL->getText("TXT_KEY_NATIVES_CONVERTED", pCity->getNameKey());
+						gDLL->UI().addPlayerMessage(ePlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, pCity, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_INFO, GC.getUnitInfo(eUnit).getButton(), COLOR_UNIT_TEXT, true, true);
 
-								CvWString szBuffer = gDLL->getText("TXT_KEY_NATIVES_CONVERTED", pCity->getNameKey());
-								gDLL->UI().addPlayerMessage(ePlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, pCity, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_INFO, GC.getUnitInfo(eUnit).getButton(), COLOR_UNIT_TEXT, true, true);
-
-								changeMissionaryPoints(ePlayer, -iThreshold);
-								setMissionaryThresholdMultiplier(ePlayer, (getMissionaryThresholdMultiplier(ePlayer) * (100 + GC.getDefineINT("MISSIONARY_THRESHOLD_INCREASE"))) / 100);
-							}
-						}
+						changeMissionaryPoints(ePlayer, -iThreshold);
+						setMissionaryThresholdMultiplier(ePlayer, (getMissionaryThresholdMultiplier(ePlayer) * (100 + GC.getDefineINT("MISSIONARY_THRESHOLD_INCREASE"))) / 100);
 					}
 				}
 			}

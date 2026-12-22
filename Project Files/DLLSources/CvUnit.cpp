@@ -597,7 +597,8 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 }
 
 // WTP, Schmiddie, Maritime Wrecks and Salvage - START
-static const int WTP_SHIPWRECK_SPAWN_CHANCE = 30;
+// Menfolk: sunk ships leave no wreck (Resettled uses 30)
+static const int WTP_SHIPWRECK_SPAWN_CHANCE = 0;
 static const int WTP_SHIPWRECK_READY_DELAY = 2;
 
 static bool isWTPShipwreckImprovement(ImprovementTypes eImprovement)
@@ -735,7 +736,7 @@ void CvUnit::kill(bool bDelay, CvUnit* pAttacker)
 		&& !getUnitInfo().getUnitAIType(UNITAI_ANIMAL_SEA)
 		&& getUnitInfo().getDefaultUnitAIType() != UNITAI_ANIMAL_SEA)
 	{
-		if (GC.getGameINLINE().getSorenRandNum(100, "WTP Shipwreck Spawn") < WTP_SHIPWRECK_SPAWN_CHANCE)
+		if (WTP_SHIPWRECK_SPAWN_CHANCE > 0 && GC.getGameINLINE().getSorenRandNum(100, "WTP Shipwreck Spawn") < WTP_SHIPWRECK_SPAWN_CHANCE)
 		{
 			createWTPShipwreck(pPlot);
 		}
@@ -2718,16 +2719,6 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 	int iOurDefense;
 	int iTheirDefense;
 
-	// WTP, Schmiddie, Large Rivers - Land and sea units use separate combat layers
-	if (pAttacker != NULL &&
-		plot() != NULL &&
-		plot()->getTerrainType() == TERRAIN_LARGE_RIVERS &&
-		getDomainType() != pAttacker->getDomainType())
-	{
-		return false;
-	}
-	// WTP, Schmiddie, Large Rivers - END
-
 	if (pDefender == NULL)
 	{
 		return true;
@@ -4475,37 +4466,6 @@ bool CvUnit::canMoveInto(CvPlot const& kPlot, bool bAttack, bool bDeclareWar, bo
 	bool bVisibleEnemyUnit = kPlot.isVisibleEnemyUnit(this);
 	bool bVisibleOtherUnit = kPlot.isVisibleOtherUnit(getOwnerINLINE());
 
-	// WTP, Schmiddie, Large Rivers - Land and sea units use separate combat layers
-	if (kPlot.getTerrainType() == TERRAIN_LARGE_RIVERS &&
-		(eDomainType == DOMAIN_LAND || eDomainType == DOMAIN_SEA))
-	{
-		bVisibleEnemyUnit = false;
-		bVisibleOtherUnit = false;
-
-		for (int i = 0; i < kPlot.getNumUnits(); ++i)
-		{
-			CvUnit* pLoopUnit = kPlot.getUnitByIndex(i);
-
-			if (pLoopUnit == NULL ||
-				pLoopUnit->getTransportUnit() != NULL ||
-				pLoopUnit->getDomainType() != eDomainType ||
-				pLoopUnit->isInvisible(getTeam(), false))
-			{
-				continue;
-			}
-
-			if (pLoopUnit->getOwnerINLINE() != getOwnerINLINE())
-			{
-				bVisibleOtherUnit = true;
-			}
-
-			if (isEnemy(pLoopUnit->getCombatTeam(getTeam(), &kPlot), &kPlot))
-			{
-				bVisibleEnemyUnit = true;
-			}
-		}
-	}
-	// WTP, Schmiddie, Large Rivers - END
 	
 	if (canAttack())
 	{
@@ -11040,11 +11000,6 @@ bool CvUnit::canAttack() const
 
 bool CvUnit::canDefend(const CvPlot* pPlot) const
 {
-	if (pPlot != NULL && pPlot->isCity() && getUnitInfo().isTreasure())
-	{
-		return false;
-	}
-
 	if (!isOnMap_())
 	{
 		return false;
@@ -11750,7 +11705,7 @@ bool CvUnit::canAssignTradeRoute(int iRouteID, bool bReusePath) const
 	// Europe destination special case (no map city)
 	if (kDst.iID == CvTradeRoute::EUROPE_CITY_ID)
 	{
-		if (getDomainType() != DOMAIN_SEA)
+		if (getDomainType() != DOMAIN_SEA || !getUnitInfo().canSailToEurope())
 			return false;
 		if (!kPlayer.isYieldEuropeTradable(pRoute->getYield()))
 			return false;
