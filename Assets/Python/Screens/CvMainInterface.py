@@ -147,54 +147,8 @@ HELTTEXT_AREA_X_MARGIN = 7
 HELPTEXT_AREA_MAX_WIDTH = 400
 HELPTEXT_AREA_MIN_WIDTH = 150
 
-# CITY BUILDINGS GRID MAP
-BUILDING_DATA = ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
-
-BUILDING_DATA[0] = [30, 18, 20, 12] #Bells
-BUILDING_DATA[1] = [72, 2, 20, 12] #Courthouse
-BUILDING_DATA[2] = [44, 20, 20, 12] #Hammers
-BUILDING_DATA[3] = [58, 18, 20, 12] #Meat
-BUILDING_DATA[4] = [30, 36, 20, 12] #Coats
-BUILDING_DATA[5] = [44, 38, 20, 12] #Leather
-BUILDING_DATA[6] = [44, 2, 20, 12] #Cloth
-BUILDING_DATA[7] = [58, 36, 20, 12] #Coloured Cloth
-BUILDING_DATA[8] = [16, 38, 20, 12] #Beer
-BUILDING_DATA[9] = [58, 0, 20, 12] #Rum
-BUILDING_DATA[10] = [58, 54, 20, 12] #Wine
-BUILDING_DATA[11] = [16, 20, 20, 12] #Cigars
-BUILDING_DATA[12] = [86, 18, 20, 12] #Whale oil
-BUILDING_DATA[13] = [30, 54, 20, 12] #Furniture
-BUILDING_DATA[14] = [2, 18, 20, 12] #Tools
-BUILDING_DATA[15] = [30, 0, 20, 12] #Crosses
-BUILDING_DATA[16] = [2, 36, 20, 12] #Muskets
-BUILDING_DATA[17] = [2, 0, 20, 12] #Fireworker
-BUILDING_DATA[18] = [30, 72, 20, 12] #Horses
-BUILDING_DATA[19] = [86, 36, 20, 12] #Dock
-BUILDING_DATA[20] = [86, 54, 20, 12] #WareHouse
-BUILDING_DATA[21] = [2, 54, 20, 12] #Spices
-BUILDING_DATA[22] = [44, 74, 20, 12] #Domestic Market
-BUILDING_DATA[23] = [86, 0, 20, 12] #Tavern
-BUILDING_DATA[24] = [16, 2, 20, 12] #Education
-BUILDING_DATA[25] = [87, 78, 20, 10] #Wall
-BUILDING_DATA[26] = [72, 74, 20, 10] #Print
-BUILDING_DATA[27] = [2, 89, 20, 9] #Mill
-BUILDING_DATA[28] = [72, 86, 20, 10] #Trainstation
-BUILDING_DATA[29] = [32, 89, 20, 7] #Corn
-BUILDING_DATA[30] = [72, 38, 20, 12] #Medical Care
-BUILDING_DATA[31] = [18, 88, 20, 8] #Well
-BUILDING_DATA[32] = [84, 73, 20, 10] #Defense
-BUILDING_DATA[33] = [44, 56, 20, 12] #Confectioner
-BUILDING_DATA[34] = [16, 56, 20, 12] #Leather Padder
-BUILDING_DATA[35] = [2, 72, 20, 12] #Cooking Oil Trader
-BUILDING_DATA[36] = [58, 72, 20, 12] #Peanut Roaster
-BUILDING_DATA[37] = [72, 56, 20, 12] #Potter
-BUILDING_DATA[38] = [72, 20, 20, 12] #Tailor
-BUILDING_DATA[39] = [16, 74, 20, 12] #Baker
-BUILDING_DATA[40] = [81, 88, 20, 7] #Statue
-BUILDING_DATA[41] = [45, 88, 20, 10] #Graveyard
-BUILDING_DATA[42] = [59, 86, 20, 10] #Jail
-
-BUILDING_GRID = ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+# CITY BUILDINGS GRID MAP: position of each building of the town, set by drawTown
+BUILDING_GRID = []
 
 BUILDING_AREA_WIDTH = -1
 BUILDING_AREA_HEIGHT = -1
@@ -236,7 +190,13 @@ SHIP_MANAGMENT_PANEL_UP = False
 AUTOMATION_MANAGMENT_PANEL_UP = False
 MAP_MANAGMENT_PANEL_UP = False
 GARRISON_MANAGMENT_PANEL_UP = False
-SHOW_ALL_YIELDS = True
+SHOW_ALL_YIELDS = False # Menfolk: the goods in stock or changing; the button next to the colony map shows all of them
+
+# Menfolk: layout of the city screen: name -> (x, y, width, height), see setCityLayout
+CITY = {}
+
+# Menfolk: order of the buildings in the town; anything not listed follows at the end
+TOWN_ORDER = ["BELLS", "LAW", "CROSSES", "EDUCATION", "HEALTH", "TAVERN", "PRINT", "TRADE", "DOCK", "HAMMERS", "TOOLS", "MUSKETS", "BLACK_POWDER", "HORSES", "MEAT", "BAKER", "BEER", "RUM", "WINE", "CIGARS", "SPICES", "CONFECTIONER", "ROASTER", "OIL_TRADER", "WHALE_OIL", "CLOTH", "COLOURED_CLOTH", "TAILOR", "COATS", "LEATHER", "LEATHER_PADDER", "FURNITURE", "POTTERY", "WAREHOUSE", "CORN", "MILL", "WELL", "WALLS", "DEFENSE", "TRAIN_STATION", "STATUE", "JAIL", "GRAVEYARD"]
 
 # HIDE TYPE
 HIDE_TYPE_CITY = 0
@@ -287,9 +247,8 @@ class CvMainInterface:
 	BUTTON_AUTO_ASSIGN_TARGET = 755 # WTP: city screen: the colony takes colonists of the job automation
 	BUTTON_WORKERS_VIEW = 756 # Menfolk: city screen: shows or hides the empty worker slots on the colony map
 	bWorkersView = False
-	bCityZoomTest = False # Menfolk: trial (Shift + click on the button): is the colony map redrawn with another camera distance?
-	iWorkerRedraws = 0
-	CITY_ZOOM_TEST_PERCENT = 80
+	tTownKey = None # Menfolk: the buildings the town is laid out for
+	tGoodsKey = None # Menfolk: the goods the table is laid out for
 	# WTP: the elements of the production bar of a building (icon, text) and the building slot they belong to (the bar itself is named ProductionBox + slot)
 	dBarSpecial = {}
 	BUTTON_BUILDING_UPGRADE_CLOSE = 760 # WTP: building upgrade panel of the city screen: close
@@ -500,21 +459,10 @@ class CvMainInterface:
 
 		global BUILDING_GRID
 		BUILDING_GRID = []
-		for iBUILDING_TYPE in range(len(BUILDING_DATA)):
-			TypeArray = []
-			for iData in range(len(BUILDING_DATA[iBUILDING_TYPE])):
-				if  iData == 0 :
-					Dimention = BUILDING_AREA_WIDTH
-				elif iData == 1:
-					Dimention = BUILDING_AREA_HEIGHT
-				elif iData == 2:
-					Dimention = BUILDING_AREA_HEIGHT
-				else:
-					Dimention = BUILDING_AREA_WIDTH
+		for iSpecial in range(gc.getNumSpecialBuildingInfos()):
+			BUILDING_GRID.append([0, 0, 0, 1])
 
-				TypeArray.append(int((BUILDING_DATA[iBUILDING_TYPE][iData] * Dimention) / 100))
-
-			BUILDING_GRID.append(TypeArray)
+		self.setCityLayout()
 
 		global AVOID_GROWTH
 		for iEmphasize in range(gc.getNumEmphasizeInfos()):
@@ -557,6 +505,55 @@ class CvMainInterface:
 			size = 4
 		return "<font=" + str(size) + ">" + Text + "</font>"
 
+	# Menfolk: the areas of the city screen: a scene over the whole width (town on the left, harbour on the right), below it the
+	# goods, the bars and the lists on the left and the colony map on the right
+	def setCityLayout( self ):
+		iMargin = max(6, MAP_EDGE_MARGIN_WIDTH)
+		iTop = CITY_TITLE_BAR_HEIGHT
+		iBottom = iTop + yResolution * 42 / 100
+		iSceneHeight = iBottom - iTop
+		iMapX = xResolution * 62 / 100
+		iHarbourX = xResolution * 66 / 100
+		CITY["Scene"] = (0, iTop, xResolution, iSceneHeight)
+		CITY["Town"] = (iMargin * 2, iTop + iMargin / 2, iHarbourX - iMargin * 3, iSceneHeight - iMargin)
+		CITY["Ships"] = (iHarbourX, iTop + iMargin / 2, xResolution - iHarbourX - iMargin, iSceneHeight * 62 / 100)
+		iY = iTop + iMargin / 2 + iSceneHeight * 62 / 100
+		CITY["Garrison"] = (iHarbourX, iY, xResolution - iHarbourX - iMargin, iBottom - iY - iMargin / 2)
+		CITY["Low"] = (0, iBottom, iMapX, yResolution - iBottom)
+		CITY["Map"] = (iMapX, iBottom, xResolution - iMapX, yResolution - iBottom)
+		iY = iBottom + iMargin / 2
+		CITY["Goods"] = (iMargin, iY, iMapX - iMargin * 2, yResolution * 18 / 100)
+		iY += yResolution * 18 / 100 + iMargin / 2
+		iBar = (iMapX - iMargin * 3) / 2
+		CITY["Production"] = (iMargin, iY, iBar, STACK_BAR_HEIGHT)
+		CITY["Rebel"] = (iMargin * 2 + iBar, iY, iBar, STACK_BAR_HEIGHT)
+		iY += STACK_BAR_HEIGHT + iMargin / 2
+		iHeight = yResolution - iY - iMargin
+		iButton = min(SMALL_BUTTON_SIZE * 3 / 2, iHeight / 4)
+		iButtonX = iMapX - iMargin - iButton * 2
+		CITY["Buttons"] = (iButtonX, iY, iButton, iHeight / 4) # two columns, the last value is the distance of the rows
+		iWidth = iButtonX - iMargin * 2
+		iList = iWidth * 55 / 100
+		CITY["List"] = (iMargin, iY, iList, iHeight)
+		CITY["Work"] = (iMargin * 2 + iList, iY, iWidth - iList - iMargin, iHeight)
+		iTable = min(iList, xResolution * 16 / 100)
+		CITY["Emphasize"] = (iMargin, iY, iTable, iHeight)
+		CITY["Trade"] = (iMargin * 2 + iTable, iY, iWidth - iTable - iMargin, iHeight)
+		# the part of the colony map with the plots of the city, a square
+		CITY["View"] = min(xResolution - iMapX, yResolution - iBottom) - iMargin
+
+	# Menfolk: position of the buttons next to the colony map
+	def getCityButton( self, iColumn, iRow ):
+		iX, iY, iSize, iStep = CITY["Buttons"]
+		return (iX + iColumn * iSize, iY + iRow * iStep + (iStep - iSize) / 2, iSize)
+
+	# Menfolk: a panel of the city screen with a picture as background
+	def addCityBackground( self, screen, szName, szArt, tArea ):
+		iX, iY, iWidth, iHeight = tArea
+		screen.addPanel(szName, u"", u"", True, False, iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.addDrawControl(szName, szArt, iX, iY, iWidth, iHeight, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		self.appendtoHideState(screen, szName, HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
+
 	# Will Initialize the majority of Background panels and Widgets
 	def interfaceScreen ( self ):
 		if (CyGame().isPitbossHost()):
@@ -569,10 +566,8 @@ class CvMainInterface:
 		self.bTerritorialInfluenceOldNoUnitCycling = False
 		self.aszUpgradeWidgets = [] # WTP: building upgrade panel of the city screen
 		self.iUpgradeCity = -1
-		self.iWorkerRedraws = 0
-		if self.bCityZoomTest: # Menfolk: another game or resolution starts with the normal camera distance
-			self.bCityZoomTest = False
-			self.setCityZoom()
+		self.tTownKey = None
+		self.tGoodsKey = None
 
 		self.TableYields = []
 		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
@@ -598,50 +593,16 @@ class CvMainInterface:
 		screen.addDrawControl("CityTopBackground", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_BG_TOP").getPath(), 0, 0, xResolution, CITY_TITLE_BAR_HEIGHT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		self.appendtoHideState(screen, "CityTopBackground", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
 
-		screen.addPanel("CityLeftBackground", u"", u"", True, False, 0, CITY_TITLE_BAR_HEIGHT, CITIZEN_BAR_WIDTH, yResolution, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.addDrawControl("CityLeftBackground", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_BG_LEFT").getPath(), 0, CITY_TITLE_BAR_HEIGHT, CITIZEN_BAR_WIDTH, yResolution, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		self.appendtoHideState(screen, "CityLeftBackground", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-
-		screen.addPanel("CityLowBackground", u"", u"", True, False, CITIZEN_BAR_WIDTH, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2), xResolution - CITIZEN_BAR_WIDTH, yResolution - CITY_VIEW_BOX_HEIGHT_AND_WIDTH - CITY_TITLE_BAR_HEIGHT + MAP_EDGE_MARGIN_WIDTH, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.addDrawControl("CityLowBackground", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_BG_LOW").getPath(), CITIZEN_BAR_WIDTH, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2), xResolution - CITIZEN_BAR_WIDTH, yResolution - CITY_VIEW_BOX_HEIGHT_AND_WIDTH - CITY_TITLE_BAR_HEIGHT + (MAP_EDGE_MARGIN_WIDTH * 2), WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		self.appendtoHideState(screen, "CityLowBackground", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-
-		screen.addPanel("CityRightBackground", u"", u"", True, False, CITIZEN_BAR_WIDTH + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2), CITY_TITLE_BAR_HEIGHT, BUILD_AREA_WIDTH + (MAP_EDGE_MARGIN_WIDTH * 2), CITY_VIEW_BOX_HEIGHT_AND_WIDTH, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.addDrawControl("CityRightBackground", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_BG_RIGHT").getPath(), CITIZEN_BAR_WIDTH + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2), CITY_TITLE_BAR_HEIGHT, BUILD_AREA_WIDTH + (MAP_EDGE_MARGIN_WIDTH * 2) + 10, CITY_VIEW_BOX_HEIGHT_AND_WIDTH, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		self.appendtoHideState(screen, "CityRightBackground", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
+		self.addCityBackground(screen, "CityLeftBackground", "Art/Interface/Screens/City_Management/Menfolk_city_scene.dds", CITY["Scene"])
+		self.addCityBackground(screen, "CityLowBackground", "Art/Interface/Screens/City_Management/Menfolk_city_low.dds", CITY["Low"])
 
 	# CITY FRAMING PANELS
 		screen.addPanel("CityTitlePanel", u"", u"", True, False, 0, 0, xResolution, CITY_TITLE_BAR_HEIGHT, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		screen.addDrawControl("CityTitlePanel", ArtFileMgr.getInterfaceArtInfo("INTERFACE_SCREEN_TITLE").getPath(), 0, 0, xResolution, int(CITY_TITLE_BAR_HEIGHT * 1.3), WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		self.appendtoHideState(screen, "CityTitlePanel", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
 
-	# RESOURCE TABLE BACKGROUND
-		screen.addScrollPanel( "CityTransportBackGroundPanel", u"", xResolution * 511 / 512 - xResolution * 73 / 256 , yResolution - BOTTOM_CENTER_HUD_HEIGHT - TRANSPORT_AREA_HEIGHT * 9 / 8 - 2, xResolution * 19 / 64, TRANSPORT_AREA_HEIGHT + (STACK_BAR_HEIGHT / 3) + SMALL_BUTTON_SIZE * 11 / 8, PanelStyles.PANEL_STYLE_MAIN, False, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		#screen.addDrawControl("CityTransportBackGroundPanel", ArtFileMgr.getInterfaceArtInfo("INTERFACE_WIDE_BOX").getPath(),  xResolution * 511 / 512 - xResolution * 73 / 256 , yResolution - BOTTOM_CENTER_HUD_HEIGHT - TRANSPORT_AREA_HEIGHT * 9 / 8 - 2, xResolution * 19 / 64, TRANSPORT_AREA_HEIGHT + (STACK_BAR_HEIGHT / 3) + SMALL_BUTTON_SIZE * 11 / 8, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		self.appendtoHideState(screen, "CityTransportBackGroundPanel", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-
-		screen.addPanel("CityBuildFramePanel", u"", u"", True, False, CITIZEN_BAR_WIDTH + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - MAP_EDGE_MARGIN_WIDTH, CITY_TITLE_BAR_HEIGHT, BUILD_AREA_WIDTH, CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2), PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.addDrawControl("CityBuildFramePanel", ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUILD_BOX").getPath(), CITIZEN_BAR_WIDTH + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - MAP_EDGE_MARGIN_WIDTH, CITY_TITLE_BAR_HEIGHT, BUILD_AREA_WIDTH, CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2), WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		self.appendtoHideState(screen, "CityBuildFramePanel", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-
-		screen.addPanel("CityMapFramePanel", u"", u"", True, False, CITIZEN_BAR_WIDTH, CITY_TITLE_BAR_HEIGHT, CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2), CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) , PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.addDrawControl("CityMapFramePanel", ArtFileMgr.getInterfaceArtInfo("INTERFACE_MAP_FRAME").getPath(), CITIZEN_BAR_WIDTH, CITY_TITLE_BAR_HEIGHT, CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2), CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2), WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		self.appendtoHideState(screen, "CityMapFramePanel", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-
-		screen.addPanel("CityMultiTabFramePanel", u"", u"", True, False, CITIZEN_BAR_WIDTH, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH, xResolution - CITIZEN_BAR_WIDTH - MAP_EDGE_MARGIN_WIDTH, TRANSPORT_AREA_HEIGHT - STACK_BAR_HEIGHT, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.addDrawControl("CityMultiTabFramePanel", ArtFileMgr.getInterfaceArtInfo("INTERFACE_WIDE_BOX").getPath(), CITIZEN_BAR_WIDTH, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - MAP_EDGE_MARGIN_WIDTH , xResolution - CITIZEN_BAR_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 1), TRANSPORT_AREA_HEIGHT - STACK_BAR_HEIGHT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		self.appendtoHideState(screen, "CityMultiTabFramePanel", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-
-		screen.addScrollPanel("CityGarrisonBackGroundPanel", u"", CITIZEN_BAR_WIDTH, yResolution - BOTTOM_CENTER_HUD_HEIGHT - TRANSPORT_AREA_HEIGHT * 9 / 8 - 2, xResolution - CITIZEN_BAR_WIDTH - TRANSPORT_AREA_WIDTH + STACK_BAR_HEIGHT + 15, TRANSPORT_AREA_HEIGHT + (STACK_BAR_HEIGHT / 3) + SMALL_BUTTON_SIZE * 11 / 8, PanelStyles.PANEL_STYLE_STANDARD, False, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.addDrawControl("CityGarrisonBackGroundPanel", ArtFileMgr.getInterfaceArtInfo("INTERFACE_WIDE_BOX").getPath(), CITIZEN_BAR_WIDTH, yResolution - BOTTOM_CENTER_HUD_HEIGHT - TRANSPORT_AREA_HEIGHT * 9 / 8 - 2, xResolution - CITIZEN_BAR_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 1), TRANSPORT_AREA_HEIGHT + (STACK_BAR_HEIGHT / 1) , WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		self.appendtoHideState(screen, "CityGarrisonBackGroundPanel", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-
-		# WTP, ray, Center Plot specific Backgrounds - START
-		scrollbackgroundgraphic = "INTERFACE_SCROLL_BG"
-		screen.addPanel("CityManagerBackground", u"", u"", True, False, 0, CITY_TITLE_BAR_HEIGHT, int(CITIZEN_BAR_WIDTH * 1.07), int((yResolution - (BOTTOM_CENTER_HUD_HEIGHT + CITY_TITLE_BAR_HEIGHT)) * 1.07), PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.addDrawControl("CityManagerBackground", ArtFileMgr.getInterfaceArtInfo(scrollbackgroundgraphic).getPath(), 0, CITY_TITLE_BAR_HEIGHT, int(CITIZEN_BAR_WIDTH * 1.07), int((yResolution - (BOTTOM_CENTER_HUD_HEIGHT + CITY_TITLE_BAR_HEIGHT)) * 1.04), WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		self.appendtoHideState(screen, "CityManagerBackground", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-		# WTP, ray, Center Plot specific Backgrounds - END
+	# COLONY MAP FRAME
+		self.addCityBackground(screen, "CityMapFramePanel", "Art/Interface/Screens/City_Management/MapBoxWIDE.dds", CITY["Map"])
 
 	# MAP BACKGROUND SADDLE
 
@@ -655,31 +616,21 @@ class CvMainInterface:
 
 
 	# MULITPANEL TABS
-		iCumulativeY = (STACK_BAR_HEIGHT * 3 / 2) + (MAP_EDGE_MARGIN_WIDTH / 2)
-		RelativeButtonSize = 130
-
-		screen.setImageButton("MapHighlightButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath(), xResolution - (MAP_EDGE_MARGIN_WIDTH * 2) - CITY_MULTI_TAB_SIZE - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2), CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + iCumulativeY - (CITY_MULTI_TAB_SIZE / 2) - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2), CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100, CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.setImageButton("MapToggle", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_MAP_BUTTON").getPath(), xResolution - (MAP_EDGE_MARGIN_WIDTH * 2) - CITY_MULTI_TAB_SIZE, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + iCumulativeY - (CITY_MULTI_TAB_SIZE / 2), CITY_MULTI_TAB_SIZE, CITY_MULTI_TAB_SIZE, WidgetTypes.WIDGET_GENERAL, MAP_MANAGMENT_TOGGLE, -1)
-		self.appendtoHideState(screen, "MapToggle", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-		self.appendtoHideState(screen, "MapHighlightButton", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-		iCumulativeY += CITY_MULTI_TAB_SIZE
-
-		screen.setImageButton("BuildHighlightButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath(), xResolution - (MAP_EDGE_MARGIN_WIDTH * 2) - CITY_MULTI_TAB_SIZE - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2), CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + iCumulativeY - (CITY_MULTI_TAB_SIZE / 2) - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2), CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100, CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.setImageButton("BuildToggle", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_BUILD_BUTTON").getPath(), xResolution - (MAP_EDGE_MARGIN_WIDTH * 2) - CITY_MULTI_TAB_SIZE, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + iCumulativeY - (CITY_MULTI_TAB_SIZE / 2), CITY_MULTI_TAB_SIZE, CITY_MULTI_TAB_SIZE, WidgetTypes.WIDGET_GENERAL, BUILDING_MANAGMENT_TOGGLE, -1)
-		self.appendtoHideState(screen, "BuildToggle", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-		self.appendtoHideState(screen, "BuildHighlightButton", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-		iCumulativeY += CITY_MULTI_TAB_SIZE
-
-		screen.setImageButton("GovernorHighlightButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath(), xResolution - (MAP_EDGE_MARGIN_WIDTH * 2) - CITY_MULTI_TAB_SIZE - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2), CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + iCumulativeY - (CITY_MULTI_TAB_SIZE / 2) - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2), CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100, CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.setImageButton("GovernorToggle", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_GOVENOR_BUTTON").getPath(), xResolution - (MAP_EDGE_MARGIN_WIDTH * 2) - CITY_MULTI_TAB_SIZE, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + iCumulativeY - (CITY_MULTI_TAB_SIZE / 2), CITY_MULTI_TAB_SIZE, CITY_MULTI_TAB_SIZE, WidgetTypes.WIDGET_GENERAL, AUTOMATION_MANAGMENT_TOGGLE, -1)
-		self.appendtoHideState(screen, "GovernorToggle", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-		self.appendtoHideState(screen, "GovernorHighlightButton", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
-		iCumulativeY += CITY_MULTI_TAB_SIZE
+		iRow = 0
+		for szTab, szTabArt, iTabData in (("Map", "INTERFACE_CITY_MAP_BUTTON", MAP_MANAGMENT_TOGGLE), ("Build", "INTERFACE_CITY_BUILD_BUTTON", BUILDING_MANAGMENT_TOGGLE), ("Governor", "INTERFACE_CITY_GOVENOR_BUTTON", AUTOMATION_MANAGMENT_TOGGLE)):
+			iX, iY, iSize = self.getCityButton(1, iRow)
+			iBorder = iSize * 15 / 100
+			screen.setImageButton(szTab + "HighlightButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath(), iX - iBorder, iY - iBorder, iSize + iBorder * 2, iSize + iBorder * 2, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setImageButton(szTab + "Toggle", ArtFileMgr.getInterfaceArtInfo(szTabArt).getPath(), iX, iY, iSize, iSize, WidgetTypes.WIDGET_GENERAL, iTabData, -1)
+			self.appendtoHideState(screen, szTab + "Toggle", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
+			self.appendtoHideState(screen, szTab + "HighlightButton", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
+			iRow += 1
 
 	# CITY BUILDING MULTILIST
 		self.BOTTOM_BUTTON_ROWS = 3
 
-		screen.addMultiListControlGFC("CityBuildingSelectionMultiList", u"", CITIZEN_BAR_WIDTH + CITY_VIEW_BOX_HEIGHT_AND_WIDTH + (STACK_BAR_HEIGHT / 2) - MAP_EDGE_MARGIN_WIDTH, CITY_TITLE_BAR_HEIGHT + (STACK_BAR_HEIGHT / 2), BUILD_AREA_WIDTH, BUILD_AREA_HEIGHT - STACK_BAR_HEIGHT, self.BOTTOM_BUTTON_ROWS, BOTTOM_BUTTON_SIZE, BOTTOM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD )
+		iX, iY, iWidth, iHeight = CITY["List"]
+		screen.addMultiListControlGFC("CityBuildingSelectionMultiList", u"", iX, iY, iWidth, iHeight, self.BOTTOM_BUTTON_ROWS, BOTTOM_BUTTON_SIZE, BOTTOM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD )
 		self.appendtoHideState(screen, "CityBuildingSelectionMultiList", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 		screen.addDDSGFC("MapCityLeftPanelShadow", "Art/Interface/Game Hud/shadow_box_2.dds", 0, DOMESTIC_ADVISOR_HEIGHT, MINIMAP_WIDTH, DOMESTIC_ADVISOR_SPACE - LOWER_SADDLE_HEIGHT, WidgetTypes.WIDGET_GENERAL, -1, -1)
@@ -696,7 +647,8 @@ class CvMainInterface:
 		screen.hide("MapCityProductionBar")
 
 	# EMPHASIZE TABLE
-		screen.addTableControlGFC("EmphasizeTable", 1, CITIZEN_BAR_WIDTH + CITY_VIEW_BOX_HEIGHT_AND_WIDTH + (STACK_BAR_HEIGHT / 2) - MAP_EDGE_MARGIN_WIDTH, CITY_TITLE_BAR_HEIGHT + (STACK_BAR_HEIGHT / 2), BUILD_AREA_WIDTH, BUILD_AREA_HEIGHT - STACK_BAR_HEIGHT, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
+		iX, iY, iWidth, iHeight = CITY["Emphasize"]
+		screen.addTableControlGFC("EmphasizeTable", 1, iX, iY, iWidth, iHeight, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
 		self.appendtoHideState(screen, "EmphasizeTable", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 		screen.setStyle("EmphasizeTable", "Table_EmptyScroll_Style")
 		screen.appendTableRow("EmphasizeTable")
@@ -887,140 +839,38 @@ class CvMainInterface:
 			screen.setImageButton("DesyncButton", "pink", 100, 100, 100, 100, WidgetTypes.WIDGET_NETWORK_DESYNC, -1, -1)
 
 	# AUTOMATE PRODUCTION & CITIZEN BUTTON
-		screen.addCheckBoxGFC("AutomateProduction", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_AUTOMATE_PRODUCTION").getPath(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath(), CITIZEN_BAR_WIDTH + ((xResolution - CITIZEN_BAR_WIDTH) * 3 / 7) , yResolution - BOTTOM_CENTER_HUD_HEIGHT - TRANSPORT_AREA_HEIGHT - (STACK_BAR_HEIGHT * 2) - (SMALL_BUTTON_SIZE * 3 / 2), SMALL_BUTTON_SIZE * 2, SMALL_BUTTON_SIZE * 2, WidgetTypes.WIDGET_AUTOMATE_PRODUCTION, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL )
+		iX, iY, iWidth, iHeight = CITY["Work"]
+		iSize = CITY["Buttons"][2]
+		screen.addCheckBoxGFC("AutomateProduction", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_AUTOMATE_PRODUCTION").getPath(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath(), iX + iSize * 5 / 4, iY, iSize, iSize, WidgetTypes.WIDGET_AUTOMATE_PRODUCTION, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL )
 		self.appendtoHideState(screen, "AutomateProduction", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
-		screen.setImageButton("AutomateCitizens", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_AUTOMATE_CITIZENS").getPath(), CITIZEN_BAR_WIDTH - (SMALL_BUTTON_SIZE * 3), yResolution - BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 2) - SMALL_BUTTON_SIZE, SMALL_BUTTON_SIZE * 2, SMALL_BUTTON_SIZE * 2, WidgetTypes.WIDGET_AUTOMATE_CITIZENS, 1, -1)
+		iX, iY, iSize = self.getCityButton(0, 0)
+		screen.setImageButton("AutomateCitizens", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_AUTOMATE_CITIZENS").getPath(), iX, iY, iSize, iSize, WidgetTypes.WIDGET_AUTOMATE_CITIZENS, 1, -1)
 		self.appendtoHideState(screen, "AutomateCitizens", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
-		screen.setImageButton("LockCitizens", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_CITIZEN_LOCK").getPath(), CITIZEN_BAR_WIDTH - (SMALL_BUTTON_SIZE * 5), yResolution - BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 2) - SMALL_BUTTON_SIZE, SMALL_BUTTON_SIZE * 2, SMALL_BUTTON_SIZE * 2, WidgetTypes.WIDGET_AUTOMATE_CITIZENS, 0, -1)
+		iX, iY, iSize = self.getCityButton(0, 1)
+		screen.setImageButton("LockCitizens", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_CITIZEN_LOCK").getPath(), iX, iY, iSize, iSize, WidgetTypes.WIDGET_AUTOMATE_CITIZENS, 0, -1)
 		self.appendtoHideState(screen, "LockCitizens", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 		# WTP: the colony takes colonists of the job automation (Auto Assign Job); off by default
-		screen.setImageButton("AutoAssignTarget", "Art/Interface/Game Hud/Actions/auto_assign_target_off.dds", CITIZEN_BAR_WIDTH - (SMALL_BUTTON_SIZE * 7), yResolution - BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 2) - SMALL_BUTTON_SIZE, SMALL_BUTTON_SIZE * 2, SMALL_BUTTON_SIZE * 2, WidgetTypes.WIDGET_GENERAL, self.BUTTON_AUTO_ASSIGN_TARGET, -1)
+		iX, iY, iSize = self.getCityButton(0, 2)
+		screen.setImageButton("AutoAssignTarget", "Art/Interface/Game Hud/Actions/auto_assign_target_off.dds", iX, iY, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.BUTTON_AUTO_ASSIGN_TARGET, -1)
 		self.appendtoHideState(screen, "AutoAssignTarget", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 		# Menfolk: shows the empty worker slots on the colony map; off by default, the map is calmer without them
-		screen.setImageButton("WorkersView", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITIZEN_SLOT").getPath(), CITIZEN_BAR_WIDTH - (SMALL_BUTTON_SIZE * 17 / 2), yResolution - BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 2) - SMALL_BUTTON_SIZE, SMALL_BUTTON_SIZE, SMALL_BUTTON_SIZE * 2, WidgetTypes.WIDGET_GENERAL, self.BUTTON_WORKERS_VIEW, -1)
+		iX, iY, iSize = self.getCityButton(0, 3)
+		screen.setImageButton("WorkersView", "Art/Interface/Screens/City_Management/Menfolk_worker_slot.dds", iX + iSize / 4, iY, iSize / 2, iSize, WidgetTypes.WIDGET_GENERAL, self.BUTTON_WORKERS_VIEW, -1)
 		self.appendtoHideState(screen, "WorkersView", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 		self.drawWorkersView()
 
 	# RESOURCE TABLE
-		screen.addScrollPanel("ResourceTable", u"", 0, yResolution - BOTTOM_CENTER_HUD_HEIGHT, xResolution, BOTTOM_CENTER_HUD_HEIGHT, PanelStyles.PANEL_STYLE_STANDARD, False, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		# Menfolk: only the area; updateResourceTable places the goods; cargo can be dropped anywhere on the area
+		iX, iY, iWidth, iHeight = CITY["Goods"]
+		screen.addScrollPanel("ResourceTable", u"", iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_EMPTY, False, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
 		screen.hide("ResourceTable")
 
-		self.RESOURCE_LABELS = ["", ""]
-		self.RESOURCE_LABELS[0] = localText.getText("TXT_KEY_SCREEN_STORED", ())
-		self.RESOURCE_LABELS[1] = localText.getText("TXT_KEY_SCREEN_NET", ())
-
-		global RESOURCE_TABLE_COLUMN_WIDTH
-		RESOURCE_TABLE_COLUMN_WIDTH = int((xResolution) / len(self.TableYields))
-		global RESOURCE_TABLE_MARGIN
-		RESOURCE_TABLE_MARGIN = int((xResolution - RESOURCE_TABLE_COLUMN_WIDTH * len(self.TableYields)) / 2)
-		ArtPath = ""
-		xDelta = 0
-		ixDelta = 0
-		iDelta = 0
-		iK1 = 1
-		iK2 = 1
-		iK3 = 1
-		iMax = (xResolution * 2) / (yResolution * 33)
-		iNum = len(self.TableYields)
-		iY = yResolution - BOTTOM_CENTER_HUD_HEIGHT / iK1
-		if iNum > iMax:
-			if iNum % 3 == 1:
-				iNum += 2
-			if iNum % 3 == 2:
-				iNum += 1
-			iNum /= 3
-			RESOURCE_TABLE_COLUMN_WIDTH = (xResolution - STACK_BAR_HEIGHT) / iNum
-			iK2 = 3
-			iK3 = 7
-			if len(self.TableYields) % 3 == 1:
-				ixDelta = RESOURCE_TABLE_COLUMN_WIDTH / 2
-		self.iIconWidth = RESOURCE_TABLE_COLUMN_WIDTH
-		if iK2 == 3:
-			iMax = yResolution / 20
-			if RESOURCE_TABLE_COLUMN_WIDTH > iMax:
-				self.iIconWidth = iMax
-		for iYield in self.TableYields:
-			szName = "BonusPane" + str(iYield)
-
-			# WTP ray
-			if iYield >= 2 * iNum:
-				xDelta = ixDelta
-				iDelta = iNum * 2
-				iK1 = 3
-				iY = yResolution - BOTTOM_CENTER_HUD_HEIGHT / 3
-
-			elif iYield >= iNum:
-				xDelta = ixDelta
-				iDelta = iNum
-				iK1 = 2
-				iY = yResolution - (2 * BOTTOM_CENTER_HUD_HEIGHT / 3)
-			#screen.attachPanelAt("ResourceTable", szName, u"", u"", True, True, PanelStyles.PANEL_STYLE_STANDARD, STACK_BAR_HEIGHT + (iYield * RESOURCE_TABLE_COLUMN_WIDTH), yResolution - BOTTOM_CENTER_HUD_HEIGHT, RESOURCE_TABLE_COLUMN_WIDTH, BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-			iX = STACK_BAR_HEIGHT + ((iYield - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
-			# WTP, ray adjustment, 3 rows
-			screen.attachPanelAt("ResourceTable", szName, u"", u"", True, True, PanelStyles.PANEL_STYLE_STANDARD, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT) / iK2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-
-			if (iYield - iDelta) == 0:
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_START").getPath()
-			elif (iYield - iDelta) == (len(self.TableYields) / 3 - 1): # WTP, ray, adjustments
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_END").getPath()
-			elif (iYield - iDelta) == ((len(self.TableYields) / 3) * 2 - 1): # WTP, ray, adjustments
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_END").getPath()
-			else:
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_MID").getPath()
-			iX = STACK_BAR_HEIGHT + ((iYield - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
-			screen.addDrawControl(szName, ArtPath, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 3 / 2)) * iK2 / iK3 + 2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1)
-			self.appendtoHideState(screen, szName, HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
-
-			szName = "BonusPanePos" + str(iYield)
-			iX = STACK_BAR_HEIGHT + ((iYield - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
-			screen.attachPanelAt("ResourceTable", szName, u"", u"", True, True, PanelStyles.PANEL_STYLE_STANDARD, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT) / iK2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-
-			if (iYield - iDelta) == 0:
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_POS_START").getPath()
-			elif (iYield - iDelta) == (len(self.TableYields) - 1):
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_POS_END").getPath()
-			else:
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_POS_MID").getPath()
-
-			iX = STACK_BAR_HEIGHT + ((iYield - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
-			screen.addDrawControl(szName, ArtPath, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 3 / 2)) * iK2 / iK3 + 2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-			self.appendtoHideState(screen, szName, HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
-
-			szName = "BonusPaneNeg" + str(iYield)
-			iX = STACK_BAR_HEIGHT + ((iYield - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
-			screen.attachPanelAt("ResourceTable", szName, u"", u"", True, True, PanelStyles.PANEL_STYLE_STANDARD, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT) / iK2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-
-			if (iYield - iDelta) == 0:
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_NEG_START").getPath()
-			elif (iYield - iDelta) == (len(self.TableYields) - 1):
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_NEG_END").getPath()
-			else:
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_NEG_MID").getPath()
-
-			iX = STACK_BAR_HEIGHT + ((iYield - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
-			screen.addDrawControl(szName, ArtPath, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 3 / 2)) * iK2 / iK3 + 2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-			self.appendtoHideState(screen, szName, HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
-			iX = STACK_BAR_HEIGHT + ((iYield - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + (RESOURCE_TABLE_COLUMN_WIDTH / 2) + xDelta
-
-			iZ = yResolution - (STACK_BAR_HEIGHT * 3) / iK1
-			screen.setLabel("YieldStoredlabel" + str(iYield), "ResourceTable", "", CvUtil.FONT_CENTER_JUSTIFY, iX, iZ, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-			iZ = yResolution - (STACK_BAR_HEIGHT * 2) / iK1
-			screen.setLabel("YieldNetlabel" + str(iYield), "ResourceTable", "", CvUtil.FONT_CENTER_JUSTIFY, iX, iZ, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-
-			iX = STACK_BAR_HEIGHT + ((iYield - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + (RESOURCE_TABLE_COLUMN_WIDTH - self.iIconWidth) / 2 + xDelta
-
-			screen.addDragableButton("YieldIcon" + str(iYield), gc.getYieldInfo(iYield).getIcon(), "", iX, iY * 99/98, self.iIconWidth* 4/5, self.iIconWidth* 4/5, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1, ButtonStyles.BUTTON_STYLE_IMAGE )
-			self.appendtoHideState(screen, "YieldIcon" + str(iYield), HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
-
-		screen.addScrollPanel("CityReciveCargo", u"", 0, yResolution - BOTTOM_CENTER_HUD_HEIGHT, xResolution, BOTTOM_CENTER_HUD_HEIGHT, PanelStyles.PANEL_STYLE_MAIN, False, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+		screen.addScrollPanel("CityReciveCargo", u"", iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_EMPTY, False, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
 		self.appendtoHideState(screen, "CityReciveCargo", HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
-
-		for iYield in self.TableYields:
-			screen.moveToFront("YieldIcon" + str(iYield))
 
 	# MAP YIELD EMPHASIZE
 		BOX_WIDTH = xResolution / len(EMPHASIZEYIELDS)
@@ -1128,53 +978,61 @@ class CvMainInterface:
 
 
 	# BUILDING CONSTRUCTION BAR
-		screen.addStackedBarGFC("CityProductionBar", CITIZEN_BAR_WIDTH - 2 + CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100 - SMALL_BUTTON_SIZE / 4, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + (STACK_BAR_HEIGHT * 3 / 2) + (MAP_EDGE_MARGIN_WIDTH / 2) - (CITY_MULTI_TAB_SIZE / 2) - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2) - (STACK_BAR_HEIGHT / 2) + CITY_MULTI_TAB_SIZE * RelativeButtonSize / 200, xResolution - (MAP_EDGE_MARGIN_WIDTH * 2) - CITY_MULTI_TAB_SIZE - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2) - CITIZEN_BAR_WIDTH - CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100 + SMALL_BUTTON_SIZE / 2 + 4, STACK_BAR_HEIGHT, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1 )
+		iX, iY, iWidth, iHeight = CITY["Production"]
+		screen.addStackedBarGFC("CityProductionBar", iX, iY, iWidth, iHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1 )
 		screen.setStackedBarColors("CityProductionBar", InfoBarTypes.INFOBAR_STORED, ColorTypes.COLOR_GREAT_PEOPLE_STORED)
 		screen.setStackedBarColors("CityProductionBar", InfoBarTypes.INFOBAR_RATE, ColorTypes.COLOR_GREAT_PEOPLE_RATE)
 		screen.setStackedBarColors("CityProductionBar", InfoBarTypes.INFOBAR_RATE_EXTRA, ColorTypes.COLOR_EMPTY)
 		screen.setStackedBarColors("CityProductionBar", InfoBarTypes.INFOBAR_EMPTY, ColorTypes.COLOR_EMPTY)
 		self.appendtoHideState(screen, "CityProductionBar", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
-		screen.addPanel("CityProductionBarFrame", u"", u"", True, False, CITIZEN_BAR_WIDTH - 2 + CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100 - SMALL_BUTTON_SIZE / 4, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + (STACK_BAR_HEIGHT * 3 / 2) + (MAP_EDGE_MARGIN_WIDTH / 2) - (CITY_MULTI_TAB_SIZE / 2) - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2) - (STACK_BAR_HEIGHT / 2) + CITY_MULTI_TAB_SIZE * RelativeButtonSize / 200, xResolution - (MAP_EDGE_MARGIN_WIDTH * 2) - CITY_MULTI_TAB_SIZE - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2) - CITIZEN_BAR_WIDTH - CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100 + SMALL_BUTTON_SIZE / 2 + 4, STACK_BAR_HEIGHT, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1 )
-		screen.addDrawControl("CityProductionBarFrame", ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUILD_PROGRESS_BAR").getPath(), CITIZEN_BAR_WIDTH - 2 + CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100 - SMALL_BUTTON_SIZE / 4, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + (STACK_BAR_HEIGHT * 3 / 2) + (MAP_EDGE_MARGIN_WIDTH / 2) - (CITY_MULTI_TAB_SIZE / 2) - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2) - (STACK_BAR_HEIGHT / 2) + CITY_MULTI_TAB_SIZE * RelativeButtonSize / 200, xResolution - (MAP_EDGE_MARGIN_WIDTH * 2) - CITY_MULTI_TAB_SIZE - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2) - CITIZEN_BAR_WIDTH - CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100 + SMALL_BUTTON_SIZE / 2 + 4, STACK_BAR_HEIGHT, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1 )
+		screen.addPanel("CityProductionBarFrame", u"", u"", True, False, iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1 )
+		screen.addDrawControl("CityProductionBarFrame", ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUILD_PROGRESS_BAR").getPath(), iX, iY, iWidth, iHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1 )
 		self.appendtoHideState(screen, "CityProductionBarFrame", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
-		screen.setLabelAt("ProductionText", "CityProductionBar", "", CvUtil.FONT_CENTER_JUSTIFY, (xResolution - CITIZEN_BAR_WIDTH - BUILD_AREA_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2)) / 2, 0, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1 )
+		screen.setLabelAt("ProductionText", "CityProductionBar", "", CvUtil.FONT_CENTER_JUSTIFY, iWidth / 2, 0, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1 )
 
 	# CITY REBEL BAR
-		screen.addStackedBarGFC("RebelBar", STACK_BAR_HEIGHT, yResolution - BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT, CITIZEN_BAR_WIDTH - (STACK_BAR_HEIGHT * 2), STACK_BAR_HEIGHT, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_REBEL, 1, -1 )
+		iX, iY, iWidth, iHeight = CITY["Rebel"]
+		screen.addStackedBarGFC("RebelBar", iX, iY, iWidth, iHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_REBEL, 1, -1 )
 		screen.setStackedBarColors("RebelBar", InfoBarTypes.INFOBAR_STORED, ColorTypes.COLOR_BLUE)
 		screen.setStackedBarColors("RebelBar", InfoBarTypes.INFOBAR_RATE, ColorTypes.COLOR_BLUE)
 		screen.setStackedBarColors("RebelBar", InfoBarTypes.INFOBAR_RATE_EXTRA, ColorTypes.COLOR_EMPTY)
 		screen.setStackedBarColors("RebelBar", InfoBarTypes.INFOBAR_EMPTY, ColorTypes.COLOR_EMPTY)
 		self.appendtoHideState(screen, "RebelBar", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
-		screen.addPanel("RebelBarFrame", u"", u"", True, False, STACK_BAR_HEIGHT, yResolution - BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT, CITIZEN_BAR_WIDTH - (STACK_BAR_HEIGHT * 2), STACK_BAR_HEIGHT, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_HELP_REBEL, 1, -1 )
-		screen.addDrawControl("RebelBarFrame", ArtFileMgr.getInterfaceArtInfo("INTERFACE_REBEL_PROGRESS_BAR").getPath(), STACK_BAR_HEIGHT, yResolution - BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT, CITIZEN_BAR_WIDTH - (STACK_BAR_HEIGHT * 2), STACK_BAR_HEIGHT, WidgetTypes.WIDGET_HELP_REBEL, 1, -1 )
+		screen.addPanel("RebelBarFrame", u"", u"", True, False, iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_HELP_REBEL, 1, -1 )
+		screen.addDrawControl("RebelBarFrame", ArtFileMgr.getInterfaceArtInfo("INTERFACE_REBEL_PROGRESS_BAR").getPath(), iX, iY, iWidth, iHeight, WidgetTypes.WIDGET_HELP_REBEL, 1, -1 )
 		self.appendtoHideState(screen, "RebelBarFrame", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
-		screen.setLabelAt("RebelText", "RebelBar", "", CvUtil.FONT_CENTER_JUSTIFY, (CITIZEN_BAR_WIDTH - (STACK_BAR_HEIGHT * 3 / 2)) / 2, 0, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setLabelAt("RebelText", "RebelBar", "", CvUtil.FONT_CENTER_JUSTIFY, iWidth / 2, 0, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 	# CITY BUILDING GRID
-		#Androrc Multiple Professions per Building
-		# pHeadSelectedCity = CyInterface().getHeadSelectedCity() --- This is can not be used un global and also is not used!
+		# Menfolk: which building slots have work for colonists, and the first building of each slot (drawTown creates the buttons)
+		self.aiTownTarget = [-1] * gc.getNumSpecialBuildingInfos()
+		self.abTownWork = [False] * gc.getNumSpecialBuildingInfos()
+		eCivilization = gc.getActivePlayer().getCivilizationType()
+		for iBuilding in range(gc.getNumBuildingInfos()):
+			iSpecial = gc.getBuildingInfo(iBuilding).getSpecialBuildingType()
+			if iSpecial >= 0 and self.aiTownTarget[iSpecial] < 0:
+				if gc.getCivilizationInfo(eCivilization).getCivilizationBuildings(gc.getBuildingInfo(iBuilding).getBuildingClassType()) == iBuilding:
+					self.aiTownTarget[iSpecial] = iBuilding
+		for iProfession in range(gc.getNumProfessionInfos()):
+			iSpecial = gc.getProfessionInfo(iProfession).getSpecialBuilding()
+			if iSpecial >= 0 and gc.getProfessionInfo(iProfession).isCitizen() and not gc.getProfessionInfo(iProfession).isWorkPlot():
+				self.abTownWork[iSpecial] = True
+		self.aiTownOrder = []
+		for szSpecial in TOWN_ORDER:
+			iSpecial = gc.getInfoTypeForString("SPECIALBUILDING_" + szSpecial)
+			if iSpecial >= 0:
+				self.aiTownOrder.append(iSpecial)
 		for iSpecial in range(gc.getNumSpecialBuildingInfos()):
-			iTargetBuilding = -1
-			for iBuilding in range(gc.getNumBuildingInfos()):
-				if gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(gc.getBuildingInfo(iBuilding).getBuildingClassType()) == iBuilding:
-					if(gc.getBuildingInfo(iBuilding).getSpecialBuildingType() == iSpecial):
-						iTargetBuilding = iBuilding
-						break
-
-			screen.setImageButton("CityBuildingGraphic" + str(iSpecial), "", BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT, BUILDING_GRID[iSpecial][1] + CITY_TITLE_BAR_HEIGHT, BUILDING_GRID[iSpecial][3], BUILDING_GRID[iSpecial][3], WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecial, iTargetBuilding)
-			screen.addDDSGFC("ProductionBox" + str(iSpecial), ArtFileMgr.getInterfaceArtInfo("INTERFACE_PRODUCTION_BOX").getPath(), BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT, BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][2], (BUILDING_GRID[iSpecial][3] + STACK_BAR_HEIGHT)*3/4, STACK_BAR_HEIGHT*3/4, WidgetTypes.WIDGET_GENERAL, -1, -1)
-			screen.hide("ProductionBox" + str(iSpecial))
-			# WTP: a real (transparent) button over the production bar: the bar itself, its icon and its text are no buttons and get no clicks. The button is created before the
-			# icon and the text of the bar, so they lie on top of it and keep their tooltips; a left click on the rest of the bar opens the upgrade panel (see handleInput)
-			screen.setImageButton("WtpBarClick" + str(iSpecial), "", BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT, BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][2], (BUILDING_GRID[iSpecial][3] + STACK_BAR_HEIGHT)*3/4, STACK_BAR_HEIGHT*3/4, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecial, iTargetBuilding)
-			screen.hide("WtpBarClick" + str(iSpecial))
+			if iSpecial not in self.aiTownOrder:
+				self.aiTownOrder.append(iSpecial)
 
 	# BUTTONS
-		screen.setImageButton("HurryGold", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_PURCHASE_UNIT").getPath(), CITIZEN_BAR_WIDTH - 2, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + (STACK_BAR_HEIGHT * 3 / 2) + (MAP_EDGE_MARGIN_WIDTH / 2) - (CITY_MULTI_TAB_SIZE / 2) - ((CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2), CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100, CITY_MULTI_TAB_SIZE * RelativeButtonSize / 100, WidgetTypes.WIDGET_HURRY, HurryTypes.HURRY_GOLD, -1)
+		iX, iY, iWidth, iHeight = CITY["Work"]
+		iSize = CITY["Buttons"][2]
+		screen.setImageButton("HurryGold", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_PURCHASE_UNIT").getPath(), iX, iY, iSize, iSize, WidgetTypes.WIDGET_HURRY, HurryTypes.HURRY_GOLD, -1)
 		self.appendtoHideState(screen, "HurryGold", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 	# CITY AND PLOT SCROLL BUTTONS
@@ -1199,7 +1057,9 @@ class CvMainInterface:
 		self.appendtoHideState(screen, "CityExitText", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 	#Erik Resource table toggle Yields
-		screen.setImageButton("ShowOrHideYields", ArtFileMgr.getInterfaceArtInfo("INTERFACE_SHOW_OR_HIDE_YIELDS").getPath(), 0, yResolution * 82 / 100, ScrollButtonSize, ScrollButtonSize, WidgetTypes.WIDGET_HELP_SHOW_OR_HIDE_YIELDS, -1, -1)
+		iX, iY, iSize = self.getCityButton(1, 3)
+		screen.setImageButton("ShowOrHideYields", ArtFileMgr.getInterfaceArtInfo("INTERFACE_SHOW_OR_HIDE_YIELDS").getPath(), iX, iY, iSize, iSize, WidgetTypes.WIDGET_HELP_SHOW_OR_HIDE_YIELDS, -1, -1)
+		self.drawShowAllYields()
 		self.appendtoHideState(screen, "ShowOrHideYields", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 	# GROWTH EMPHASIZE/DEMPHASIZE
@@ -1207,10 +1067,12 @@ class CvMainInterface:
 		#self.appendtoHideState(screen, "AvoidGrowth", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 	# Garrison and Transport Panel
-		screen.addScrollPanel("CityGarrisonPanel", u"", CITIZEN_BAR_WIDTH + (SMALL_BUTTON_SIZE / 8), yResolution - BOTTOM_CENTER_HUD_HEIGHT - TRANSPORT_AREA_HEIGHT * 9 / 8 - 2, xResolution - CITIZEN_BAR_WIDTH - TRANSPORT_AREA_WIDTH + STACK_BAR_HEIGHT * 4 / 8, TRANSPORT_AREA_HEIGHT - (STACK_BAR_HEIGHT / 3), PanelStyles.PANEL_STYLE_EMPTY, False, WidgetTypes.WIDGET_EJECT_CITIZEN, -1, -1 )
+		iX, iY, iWidth, iHeight = CITY["Garrison"]
+		screen.addScrollPanel("CityGarrisonPanel", u"", iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_EMPTY, False, WidgetTypes.WIDGET_EJECT_CITIZEN, -1, -1 )
 		self.appendtoHideState(screen, "CityGarrisonPanel", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
-		screen.addScrollPanel("CityTransportPanel", u"", xResolution - TRANSPORT_AREA_WIDTH + MAP_EDGE_MARGIN_WIDTH - SMALL_BUTTON_SIZE / 2, yResolution - BOTTOM_CENTER_HUD_HEIGHT - TRANSPORT_AREA_HEIGHT * 9 / 8 - 2, TRANSPORT_AREA_WIDTH * 126 / 128, TRANSPORT_AREA_HEIGHT - (STACK_BAR_HEIGHT / 3), PanelStyles.PANEL_STYLE_MAIN, False, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+		iX, iY, iWidth, iHeight = CITY["Ships"]
+		screen.addScrollPanel("CityTransportPanel", u"", iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_EMPTY, False, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
 		self.appendtoHideState(screen, "CityTransportPanel", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 	# SCORES TABLE
@@ -1912,20 +1774,22 @@ class CvMainInterface:
 				screen.show("EmphasizeTable")
 
 				# R&R, Robert Surcouf, Custom House Popup-Screen START
-				screen.setButtonGFC("ImportButton", self.setFontSize(localText.getText("TXT_KEY_DEMO_SCREEN_IMPORTS_TEXT", ()), 1), "", CITIZEN_BAR_WIDTH + (MAP_EDGE_MARGIN_WIDTH * 2), CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH, BUILD_AREA_WIDTH - MEDIUM_BUTTON_SIZE+20, 3 * STACK_BAR_HEIGHT / 2, WidgetTypes.WIDGET_YIELD_IMPORT_EXPORT, True, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
+				iX, iY, iWidth, iHeight = CITY["Trade"]
+				iIcon = CITY["Buttons"][2]
+				iTable = (iWidth - iIcon - MAP_EDGE_MARGIN_WIDTH * 2) / 2
+				iHeader = 3 * STACK_BAR_HEIGHT / 2
+				screen.setButtonGFC("ImportButton", self.setFontSize(localText.getText("TXT_KEY_DEMO_SCREEN_IMPORTS_TEXT", ()), 1), "", iX, iY, iTable, iHeader, WidgetTypes.WIDGET_YIELD_IMPORT_EXPORT, True, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
 
-				#screen.setButtonGFC("ImportButton", self.setFontSize(localText.getText("TXT_KEY_DEMO_SCREEN_IMPORTS_TEXT", ()), 1), "", CITIZEN_BAR_WIDTH + (MAP_EDGE_MARGIN_WIDTH * 2), CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH, BUILD_AREA_WIDTH - MEDIUM_BUTTON_SIZE, 3 * STACK_BAR_HEIGHT / 2, WidgetTypes.WIDGET_YIELD_IMPORT_EXPORT, true, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
 				# R&R, Robert Surcouf, Custom House Popup-Screen END
-				screen.addTableControlGFC("ImportTradeRouteText", 1, CITIZEN_BAR_WIDTH + (MAP_EDGE_MARGIN_WIDTH * 2), CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH + 3 * STACK_BAR_HEIGHT / 2, BUILD_AREA_WIDTH, TRANSPORT_AREA_HEIGHT - (STACK_BAR_HEIGHT * 3), False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
+				screen.addTableControlGFC("ImportTradeRouteText", 1, iX, iY + iHeader, iTable, iHeight - iHeader, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
 				screen.setStyle("ImportTradeRouteText", "Table_EmptyScroll_Style")
 
 				# R&R, Robert Surcouf, Custom House Popup-Screen START
 				# R&R mod, vetiarvind, max yield import limit - start
-				screen.setButtonGFC("ExportButton", self.setFontSize(localText.getText("TXT_KEY_DEMO_SCREEN_EXPORTS_TEXT", ()), 1), "", CITIZEN_BAR_WIDTH + (MAP_EDGE_MARGIN_WIDTH * 2) + BUILD_AREA_WIDTH, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH, BUILD_AREA_WIDTH - MEDIUM_BUTTON_SIZE+20, 3 * STACK_BAR_HEIGHT / 2, WidgetTypes.WIDGET_CONDENSED_YIELD_IMPORT_EXPORT, False, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
+				screen.setButtonGFC("ExportButton", self.setFontSize(localText.getText("TXT_KEY_DEMO_SCREEN_EXPORTS_TEXT", ()), 1), "", iX + iTable + MAP_EDGE_MARGIN_WIDTH, iY, iTable, iHeader, WidgetTypes.WIDGET_CONDENSED_YIELD_IMPORT_EXPORT, False, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
 				# R&R mod, vetiarvind, max yield import limit - end
-				#screen.setButtonGFC("ExportButton", self.setFontSize(localText.getText("TXT_KEY_DEMO_SCREEN_EXPORTS_TEXT", ()), 1), "", CITIZEN_BAR_WIDTH + (MAP_EDGE_MARGIN_WIDTH * 2) + BUILD_AREA_WIDTH, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH, BUILD_AREA_WIDTH - MEDIUM_BUTTON_SIZE, 3 * STACK_BAR_HEIGHT / 2, WidgetTypes.WIDGET_YIELD_IMPORT_EXPORT, False, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
 				# R&R, Robert Surcouf, Custom House Popup-Screen END
-				screen.addTableControlGFC("ExportTradeRouteText", 1, CITIZEN_BAR_WIDTH + (MAP_EDGE_MARGIN_WIDTH * 2) + BUILD_AREA_WIDTH, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH + 3 * STACK_BAR_HEIGHT / 2, BUILD_AREA_WIDTH, TRANSPORT_AREA_HEIGHT - (STACK_BAR_HEIGHT * 3), False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
+				screen.addTableControlGFC("ExportTradeRouteText", 1, iX + iTable + MAP_EDGE_MARGIN_WIDTH, iY + iHeader, iTable, iHeight - iHeader, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
 				screen.setStyle("ExportTradeRouteText", "Table_EmptyScroll_Style")
 
 				for iYield in range(YieldTypes.NUM_YIELD_TYPES):
@@ -1970,13 +1834,11 @@ class CvMainInterface:
 						screen.setTableText("ImportTradeRouteText", 0, iImportRow, szImportText, "", WidgetTypes.WIDGET_YIELD_IMPORT_EXPORT, True, -1, CvUtil.FONT_LEFT_JUSTIFY )
 
 				# teacher list - start - Nightinggale
-				screen.setImageButton("TeacherListButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_TEACHER_LIST").getPath(), xResolution - (MAP_EDGE_MARGIN_WIDTH * 2) - 2 * CITY_MULTI_TAB_SIZE, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + (STACK_BAR_HEIGHT * 3 / 2) + (MAP_EDGE_MARGIN_WIDTH / 2)-(CITY_MULTI_TAB_SIZE / 2), CITY_MULTI_TAB_SIZE, CITY_MULTI_TAB_SIZE, WidgetTypes.WIDGET_TEACHER_LIST, -1, -1)
+				screen.setImageButton("TeacherListButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_TEACHER_LIST").getPath(), iX + iWidth - iIcon, iY + 0 * CITY["Buttons"][3], iIcon, iIcon, WidgetTypes.WIDGET_TEACHER_LIST, -1, -1)
 				# teacher list - end - Nightinggale
 				# R&R, Robert Surcouf, Custom House Popup-Screen START
-				#screen.setButtonGFC("CustomHouseButton", self.setFontSize(localText.getText("TXT_KEY_EDIT_CUSTOM_HOUSE_TEXT", ()), 1), "", CITIZEN_BAR_WIDTH + (MAP_EDGE_MARGIN_WIDTH * 2) + BUILD_AREA_WIDTH/4, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH + 50, BUILD_AREA_WIDTH - MEDIUM_BUTTON_SIZE+90, 3 * STACK_BAR_HEIGHT / 2, WidgetTypes.WIDGET_CUSTOM_HOUSE, False, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
-				screen.setImageButton("CustomHouseButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CUSTOM_HOUSE").getPath(), xResolution - (MAP_EDGE_MARGIN_WIDTH * 2) - 2 * CITY_MULTI_TAB_SIZE, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + (STACK_BAR_HEIGHT * 3 / 2) + (MAP_EDGE_MARGIN_WIDTH / 2)+(CITY_MULTI_TAB_SIZE / 2), CITY_MULTI_TAB_SIZE, CITY_MULTI_TAB_SIZE, WidgetTypes.WIDGET_CUSTOM_HOUSE, -1, -1)
-				#screen.setButtonGFC("DomesticMarketButton", self.setFontSize(localText.getText("TXT_KEY_DOMESTIC_MARKET", ()), 1), "", CITIZEN_BAR_WIDTH + (MAP_EDGE_MARGIN_WIDTH * 2) + BUILD_AREA_WIDTH/4, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH + 90, BUILD_AREA_WIDTH - MEDIUM_BUTTON_SIZE+90, 3 * STACK_BAR_HEIGHT / 2, WidgetTypes.WIDGET_DOMESTIC_MARKET, False, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
-				screen.setImageButton("DomesticMarketButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_DOMESTIC_MARKET").getPath(), xResolution - (MAP_EDGE_MARGIN_WIDTH * 2) - 2 * CITY_MULTI_TAB_SIZE, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + (STACK_BAR_HEIGHT * 3 / 2) + (MAP_EDGE_MARGIN_WIDTH / 2)+ 3*(CITY_MULTI_TAB_SIZE / 2), CITY_MULTI_TAB_SIZE, CITY_MULTI_TAB_SIZE, WidgetTypes.WIDGET_DOMESTIC_MARKET, -1, -1)
+				screen.setImageButton("CustomHouseButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CUSTOM_HOUSE").getPath(), iX + iWidth - iIcon, iY + 1 * CITY["Buttons"][3], iIcon, iIcon, WidgetTypes.WIDGET_CUSTOM_HOUSE, -1, -1)
+				screen.setImageButton("DomesticMarketButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_DOMESTIC_MARKET").getPath(), iX + iWidth - iIcon, iY + 2 * CITY["Buttons"][3], iIcon, iIcon, WidgetTypes.WIDGET_DOMESTIC_MARKET, -1, -1)
 				# R&R, Robert Surcouf, Custom House Popup-Screen END
 
 		# BUILDING MANGMENT PANEL
@@ -2004,9 +1866,9 @@ class CvMainInterface:
 						if (iOrders > 0):
 							eOrderNodeType = CyInterface().getOrderNodeType(0)
 							if (eOrderNodeType  == OrderTypes.ORDER_TRAIN):
-								screen.addUnitGraphicGFC("InterfaceUnitModel", CyInterface().getOrderNodeData1(0), -1, CITIZEN_BAR_WIDTH + ((xResolution - CITIZEN_BAR_WIDTH) * 3 / 7) + (SMALL_BUTTON_SIZE * 2), CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2), BUILD_AREA_WIDTH, CITY_MULTI_TAB_AREA_HEIGHT + (MAP_EDGE_MARGIN_WIDTH * 2), WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, -100, 0, 1, False )
+								screen.addUnitGraphicGFC("InterfaceUnitModel", CyInterface().getOrderNodeData1(0), -1, CITY["Work"][0] + CITY["Work"][2] * 6 / 10, CITY["Work"][1], CITY["Work"][2] * 4 / 10, CITY["Work"][3], WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, -100, 0, 1, False )
 							elif (eOrderNodeType == OrderTypes.ORDER_CONSTRUCT):
-								screen.addBuildingGraphicGFC("InterfaceUnitModel", CyInterface().getOrderNodeData1(0), CITIZEN_BAR_WIDTH + ((xResolution - CITIZEN_BAR_WIDTH) * 3 / 7) + (SMALL_BUTTON_SIZE * 2), CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2), BUILD_AREA_WIDTH, CITY_MULTI_TAB_AREA_HEIGHT + (MAP_EDGE_MARGIN_WIDTH * 2), WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, -20, 30, 0.9, False )
+								screen.addBuildingGraphicGFC("InterfaceUnitModel", CyInterface().getOrderNodeData1(0), CITY["Work"][0] + CITY["Work"][2] * 6 / 10, CITY["Work"][1], CITY["Work"][2] * 4 / 10, CITY["Work"][3], WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, -20, 30, 0.9, False )
 							screen.moveToFront("AutomateProduction")
 						else:
 							screen.hide("ProductionText")
@@ -2024,11 +1886,12 @@ class CvMainInterface:
 				screen.hide("HurryGold")
 #<--- TAC
 
-				screen.addTableControlGFC("CityList", 2, CITIZEN_BAR_WIDTH + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - MAP_EDGE_MARGIN_WIDTH, CITY_TITLE_BAR_HEIGHT + (STACK_BAR_HEIGHT / 2), BUILD_AREA_WIDTH, BUILD_AREA_HEIGHT - STACK_BAR_HEIGHT, False, False, self.SELECTION_PANEL_ROW_HEIGHT, self.SELECTION_PANEL_ROW_HEIGHT, TableStyles.TABLE_STYLE_STANDARD)
+				iX, iY, iWidth, iHeight = CITY["List"]
+				screen.addTableControlGFC("CityList", 2, iX, iY, iWidth, iHeight, False, False, self.SELECTION_PANEL_ROW_HEIGHT, self.SELECTION_PANEL_ROW_HEIGHT, TableStyles.TABLE_STYLE_STANDARD)
 				screen.setStyle("CityList", "Table_EmptyScroll_Style")
 
-				screen.setTableColumnHeader("CityList", 0, u"", BUILD_AREA_WIDTH - (BUILD_AREA_WIDTH * 3 / 10))
-				screen.setTableColumnHeader("CityList", 1, u"", BUILD_AREA_WIDTH * 3 / 10)
+				screen.setTableColumnHeader("CityList", 0, u"", iWidth - (iWidth * 3 / 10))
+				screen.setTableColumnHeader("CityList", 1, u"", iWidth * 3 / 10)
 				screen.appendTableRow("CityList")
 
 				pPlayer = gc.getPlayer(gc.getGame().getActivePlayer())
@@ -2137,7 +2000,11 @@ class CvMainInterface:
 ###=====City Radius 2 (NeverMind)===1/2=====###
 			city_radius = gc.getCityDiameter()
 			pHeadSelectedCity = CyInterface().getHeadSelectedCity()
-			ButtonSize = (CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 4 ))  / city_radius
+			iPlotSize = CITY["View"] / city_radius
+			if pHeadSelectedCity:
+				iPlotSize = self.getCityPlotSize(pHeadSelectedCity)
+				self.drawTown(pHeadSelectedCity)
+			ButtonSize = iPlotSize * 94 / 100
 
 			if (pHeadSelectedCity.getPopulation() == 0): # TAC abandon city
 				return # TAC abandon city- Required to correct graphical bugginess when viewing a pop 0 city
@@ -2163,8 +2030,8 @@ class CvMainInterface:
 
 							x = int(screenPosition.x)
 							y =	int(screenPosition.y) - ButtonSize / (city_radius - 1)
-							size_x = CITY_VIEW_BOX_HEIGHT_AND_WIDTH / city_radius
-							size_y = CITY_VIEW_BOX_HEIGHT_AND_WIDTH / city_radius
+							size_x = iPlotSize
+							size_y = iPlotSize
 
 							if iPlotIndex == gc.getCITY_HOME_PLOT():
 								screen.setImageButton("PlotDragOn" + str(iPlotIndex), "", x, y, size_x, size_y, WidgetTypes.WIDGET_CITY_CENTER_PLOT, -1, -1)
@@ -2251,7 +2118,7 @@ class CvMainInterface:
 												iSecondYield = gc.getProfessionInfo(iArrayProfession).getYieldsProduced(0) #MultipleYieldsProduced Start
 
 							if (CityBuilding != -1 and iProfession != -1):
-								ButtonSize = LARGE_BUTTON_SIZE * 5 / 2
+								ButtonSize = min(LARGE_BUTTON_SIZE * 5 / 2, BUILDING_GRID[iSpecialBuildingType][3] * 85 / 100)
 
 
 								bHasYield = (pHeadSelectedCity.getBaseRawYieldProduced(iYield) != 0 or pHeadSelectedCity.getRawYieldConsumed(iYield) != 0)
@@ -2268,12 +2135,12 @@ class CvMainInterface:
 									szName = "YieldOutPutIcon" + str(iYield)
 									self.dBarSpecial[szName] = iSpecialBuildingType # WTP: a click on the bar opens the upgrade panel of the building
 									if (iSecondYield < 0 or iSecondYield >= YieldTypes.NUM_YIELD_TYPES or iSecondYield == iYield):
-										screen.addDDSGFC(szName, gc.getYieldInfo(iYield).getIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (BUILDING_GRID[iSpecialBuildingType][2] / 6) + STACK_BAR_HEIGHT, STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_YIELD, iYield, -1)
+										screen.addDDSGFC(szName, gc.getYieldInfo(iYield).getIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (STACK_BAR_HEIGHT * 3 / 8), STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_YIELD, iYield, -1)
 									else:
 										# R&R, we do not show the first icon any more, if we have MultipleProfessionsPerBuilding
 										# screen.addDDSGFC(szName, gc.getYieldInfo(iYield).getIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (BUILDING_GRID[iSpecialBuildingType][2] / 6) + STACK_BAR_HEIGHT, STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_TWO_YIELDS, iYield, iSecondYield)
 										szSecondName = "SecondYieldOutPutIcon" + str(iSecondYield) #the second icon must not use "szName", or it replaces the former icon
-										screen.addDDSGFC(szSecondName, gc.getYieldInfo(iSecondYield).getCombiIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (BUILDING_GRID[iSpecialBuildingType][2] / 6) + STACK_BAR_HEIGHT, STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_TWO_YIELDS, iYield, iSecondYield)
+										screen.addDDSGFC(szSecondName, gc.getYieldInfo(iSecondYield).getCombiIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (STACK_BAR_HEIGHT * 3 / 8), STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_TWO_YIELDS, iYield, iSecondYield)
 										self.dBarSpecial[szSecondName] = iSpecialBuildingType
 										CitizenHideList.append(szSecondName)
 									CitizenHideList.append(szName)
@@ -2289,18 +2156,18 @@ class CvMainInterface:
 									if (pCitizen.isColonistLocked()):
 										szName = "CitizenButtonLock" + str(pCitizen.getID())
 										#screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_CITIZEN_LOCK").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * GroupIndex) + (CitizenSpacing / 2) - (STACK_BAR_HEIGHT / 3), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (ButtonSize) - (STACK_BAR_HEIGHT * 2 / 3), STACK_BAR_HEIGHT * 4 / 3, STACK_BAR_HEIGHT * 4 / 3, WidgetTypes.WIDGET_GENERAL, -1, -1)
-										screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_CITIZEN_LOCK_GLOW").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * GroupIndex) + (CitizenSpacing / 2) , BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - STACK_BAR_HEIGHT, ButtonSize/2, ButtonSize/4, WidgetTypes.WIDGET_GENERAL, -1, -1)
+										screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_CITIZEN_LOCK_GLOW").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * GroupIndex) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - STACK_BAR_HEIGHT, ButtonSize/2, ButtonSize/4, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 
 										CitizenHideList.append(szName)
 
 									szName = "CitizenButton" + str(iProfession) + "-" + str(GroupIndex)
-									screen.addDragableButton(szName, pCitizen.getFullLengthIcon(), "", BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * GroupIndex) + (CitizenSpacing/ 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (ButtonSize), ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_CITIZEN, pCitizen.getID(), -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+									screen.addDragableButton(szName, pCitizen.getFullLengthIcon(), "", BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * GroupIndex) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (ButtonSize), ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_CITIZEN, pCitizen.getID(), -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 									CitizenHideList.append(szName)
 
 								for iSlot in range (gc.getBuildingInfo(CityBuilding).getMaxWorkers() - ProfessionCount):
 									szName = "CitizenSlot" + str(iProfession) + "-" + str(iSlot)
-									screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITIZEN_SLOT").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * (iSlot + ProfessionCount)) + (CitizenSpacing/ 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - ButtonSize, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, -1, CityBuilding)
+									screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITIZEN_SLOT").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * (iSlot + ProfessionCount)) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - ButtonSize, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, -1, CityBuilding)
 									CitizenHideList.append(szName)
 
 								SzText = ""
@@ -2341,7 +2208,7 @@ class CvMainInterface:
 								screen.hide("WtpBarClick" + str(iSpecialBuildingType))
 				#Androrc End
 
-				iSpace = CITIZEN_BAR_WIDTH - (LARGE_BUTTON_SIZE * 3)
+				iSpace = CITY["Town"][2] - (LARGE_BUTTON_SIZE * 3)
 				iSeperation = iSpace / CitizenBarCount
 				if (iSeperation > (LARGE_BUTTON_SIZE * 2)):
 					iSeperation = (LARGE_BUTTON_SIZE * 2)
@@ -2376,8 +2243,6 @@ class CvMainInterface:
 		yLocation = STACK_BAR_HEIGHT	* 3 / 2
 		PanelHeight = TransportButtonSize * 6 / 5
 		CyInterface().cacheInterfacePlotUnits(pHeadSelectedCity.plot())
-		#screen.addScrollPanel("CityGarrisonPanel", u"", CITIZEN_BAR_WIDTH + (SMALL_BUTTON_SIZE / 2), yResolution - BOTTOM_CENTER_HUD_HEIGHT - TRANSPORT_AREA_HEIGHT * 9 / 8 - 2, xResolution - CITIZEN_BAR_WIDTH - TRANSPORT_AREA_WIDTH + STACK_BAR_HEIGHT, TRANSPORT_AREA_HEIGHT + (STACK_BAR_HEIGHT / 3), PanelStyles.PANEL_STYLE_EMPTY, False, WidgetTypes.WIDGET_EJECT_CITIZEN, -1, -1 )
-		#screen.addScrollPanel("CityTransportPanel", u"", xResolution - TRANSPORT_AREA_WIDTH + MAP_EDGE_MARGIN_WIDTH - SMALL_BUTTON_SIZE / 2, yResolution - BOTTOM_CENTER_HUD_HEIGHT - TRANSPORT_AREA_HEIGHT * 9 / 8 - 2, TRANSPORT_AREA_WIDTH * 126 / 128, TRANSPORT_AREA_HEIGHT + (STACK_BAR_HEIGHT / 3), PanelStyles.PANEL_STYLE_MAIN, False, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
 		screen.setLabelAt("TransportPanelLabel", "CityTransportPanel", "    " + self.setFontSize((localText.getColorText("TXT_KEY_TRANSPORT_PANEL", (), ColorTypes.COLOR_FONT_CREAM)).upper(), 0), CvUtil.FONT_LEFT_JUSTIFY, 0, STACK_BAR_HEIGHT / 2, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
 
 		global LAST_CACHED_TRANSPORT_UNITS_COUNT
@@ -2396,7 +2261,7 @@ class CvMainInterface:
 			if (pLoopUnit and pLoopUnit.getOwner() == pHeadSelectedCity.getOwner()):
 				if (pLoopUnit.cargoSpace() > 0 and not pLoopUnit.isCargo()):
 					visitingShipWidth = TransportButtonSize + pLoopUnit.cargoSpace() * (CargoButtonSize * 11 / 10)
-					xPosition = (TRANSPORT_AREA_WIDTH * 116 / 128 - visitingShipWidth) / 2
+					xPosition = max(0, (CITY["Ships"][2] - SMALL_BUTTON_SIZE - visitingShipWidth) / 2)
 					screen.addDDSGFCAt("VisitingShipPanel" + str(i), "CityTransportPanel", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_IN_PORT_BOX").getPath(), xPosition, yLocation, TransportButtonSize + pLoopUnit.cargoSpace() * (CargoButtonSize * 11 / 10), PanelHeight, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_TRANSPORT, pLoopUnit.getID(), -1, False)
 					screen.addCheckBoxGFCAt("CityTransportPanel", "VisitingShipIcon" + str(i), pLoopUnit.getButton(), "", xPosition, yLocation + (PanelHeight / 2) - (TransportButtonSize / 2), TransportButtonSize, TransportButtonSize, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_TRANSPORT, pLoopUnit.getID(), -1, ButtonStyles.BUTTON_STYLE_LABEL)
 					if pLoopUnit.isAutomated():
@@ -2425,7 +2290,6 @@ class CvMainInterface:
 		self.PLOT_LIST_HEALTH_BAR_HEIGHT = 11
 		self.PLOT_LIST_HEALTH_BAR_SHORTENING_CORRECTION = 6
 		CyInterface().cacheInterfacePlotUnits(pHeadSelectedCity.plot())
-		#screen.addScrollPanel("CityGarrisonPanel", u"", CITIZEN_BAR_WIDTH + (SMALL_BUTTON_SIZE / 8), yResolution - BOTTOM_CENTER_HUD_HEIGHT - TRANSPORT_AREA_HEIGHT * 9 / 8 - 2, xResolution - CITIZEN_BAR_WIDTH - TRANSPORT_AREA_WIDTH + STACK_BAR_HEIGHT * 4 / 8, TRANSPORT_AREA_HEIGHT + (STACK_BAR_HEIGHT / 3), PanelStyles.PANEL_STYLE_EMPTY, False, WidgetTypes.WIDGET_EJECT_CITIZEN, -1, -1 )
 		screen.setLabelAt("CityGarrisonLabel", "CityGarrisonPanel", self.setFontSize((localText.getColorText("TXT_KEY_GARRISON_PANEL", (), ColorTypes.COLOR_FONT_CREAM)).upper(), 0), CvUtil.FONT_LEFT_JUSTIFY, SMALL_BUTTON_SIZE / 4, STACK_BAR_HEIGHT / 2, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_EJECT_CITIZEN, -1, -1 )
 
 		global LAST_CACHED_GARRISON_UNITS_COUNT
@@ -2436,8 +2300,8 @@ class CvMainInterface:
 		LAST_CACHED_GARRISON_UNITS_COUNT = CyInterface().getNumCachedInterfacePlotUnits()
 
 		xPosition = 0
-		GarrisonUnitsWidth = GarrisonButtonSize * 3
-		xPositionBase = (xResolution - CITIZEN_BAR_WIDTH - TRANSPORT_AREA_WIDTH - STACK_BAR_HEIGHT - GarrisonUnitsWidth) / 2
+		iGarrisonColumns = max(3, (CITY["Garrison"][2] - SMALL_BUTTON_SIZE * 3 / 2) / GarrisonButtonSize)
+		xPositionBase = SMALL_BUTTON_SIZE / 4
 
 		yPosition = 0
 		for i in range(CyInterface().getNumCachedInterfacePlotUnits()):
@@ -2476,7 +2340,7 @@ class CvMainInterface:
 							screen.addDDSGFCAt( "GarrisonMoveIcon" + str(i), "CityGarrisonPanel", szFileName, cityGarrisonX, (STACK_BAR_HEIGHT * 3 / 2) + (yPosition * (GarrisonButtonSize + self.PLOT_LIST_HEALTH_BAR_SHORTENING_CORRECTION)), self.PLOT_LIST_ICON_SIZE, self.PLOT_LIST_ICON_SIZE, WidgetTypes.WIDGET_EJECT_CITIZEN, -1, -1, False )
 
 							xPosition += 1
-							if (xPosition == 3):
+							if (xPosition == iGarrisonColumns):
 								xPosition = 0
 								yPosition += 1
 
@@ -2529,8 +2393,11 @@ class CvMainInterface:
 		bShift = CyInterface().shiftKey()
 
 	# INITILIZE CITY VIEW CAMERA
-		x = ((xResolution * 1.0) - ((CITY_VIEW_BOX_HEIGHT_AND_WIDTH / 2) + BUILD_AREA_WIDTH + (MAP_EDGE_MARGIN_WIDTH))) / xResolution
-		y = 1.00 - ((CITY_TITLE_BAR_PERCENT_HEIGHT + (CITY_VIEW_BOX_PERCENT_HEIGHT - (MAP_EDGE_MARGIN_PERCENT_WIDTH * 2)) / 2) / 100.0)
+		# Menfolk: the middle of the colony map (y from the bottom, a little above the middle as before)
+		iX, iY, iWidth, iHeight = CITY["Map"]
+		x = (iX + iWidth / 2.0) / xResolution
+		y = 1.0 - (iY + iHeight / 2.0) / yResolution + 0.015
+		self.setCityZoom()
 		CyCamera().SetCityViewPortCenter(x, y)
 
 		screen.hide("ClockText")
@@ -2566,9 +2433,10 @@ class CvMainInterface:
 				screen.hide("MapYieldEmphasize" + str(iYield))
 				screen.hide("MapYieldDe-Emphasize" + str(iYield))
 
-			minimapWidth = min(xResolution - MAP_EDGE_MARGIN_WIDTH - CITY_MULTI_TAB_SIZE - CITIZEN_BAR_WIDTH, yResolution - BOTTOM_CENTER_HUD_HEIGHT - TRANSPORT_AREA_HEIGHT - (STACK_BAR_HEIGHT *2) - CITY_TITLE_BAR_HEIGHT - CITY_VIEW_BOX_HEIGHT_AND_WIDTH)
-			xCenter = (CITIZEN_BAR_WIDTH + MAP_EDGE_MARGIN_WIDTH + xResolution - CITY_MULTI_TAB_SIZE) / 2
-			yCenter = (CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH + yResolution - BOTTOM_CENTER_HUD_HEIGHT - TRANSPORT_AREA_HEIGHT - (STACK_BAR_HEIGHT *2)) / 2
+			iX, iY, iWidth, iHeight = CITY["Work"]
+			minimapWidth = min(iWidth, iHeight)
+			xCenter = iX + iWidth / 2
+			yCenter = iY + iHeight / 2
 			screen.placeMinimap(xCenter - minimapWidth / 2, xCenter + minimapWidth / 2, yCenter - minimapWidth / 2, yCenter + minimapWidth / 2)
 			if (pHeadSelectedCity):
 
@@ -2670,29 +2538,11 @@ class CvMainInterface:
 					screen.setStackedBarColors("CityProductionBar", InfoBarTypes.INFOBAR_STORED, ColorTypes.COLOR_GREAT_PEOPLE_STORED)
 					screen.setStackedBarColors("CityProductionBar", InfoBarTypes.INFOBAR_RATE, ColorTypes.COLOR_GREAT_PEOPLE_RATE)
 #TAC --->
-				xPostionProductionBar = (xResolution - CITIZEN_BAR_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 3) - (SMALL_BUTTON_SIZE * 4) + 5) / 2
+				xPostionProductionBar = CITY["Production"][2] / 2
 				screen.setLabelAt("ProductionText", "CityProductionBar", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, xPostionProductionBar, STACK_BAR_HEIGHT / 2, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1 )
 #<--- TAC
 			# 3 D BUILDINGS
-				for iSpecial in range(gc.getNumSpecialBuildingInfos()):
-					BuildingPresent = False
-					for iBuilding in range(gc.getNumBuildingInfos()):
-						if (pHeadSelectedCity.isHasBuilding(iBuilding)):
-							if(gc.getBuildingInfo(iBuilding).getSpecialBuildingType() == iSpecial):
-								BuildingPresent = True
-								break
-
-					if (BuildingPresent):
-						Texture = gc.getBuildingInfo(iBuilding).getArtInfo().getCityTexture()
-						screen.changeImageButton("CityBuildingGraphic" + str(iSpecial), gc.getBuildingInfo(iBuilding).getArtInfo().getCityTexture())
-						screen.show("CityBuildingGraphic" + str(iSpecial))
-					else:
-						#screen.hide("CityBuildingGraphic" + str(iSpecial))
-						szTexture = gc.getSpecialBuildingInfo(iSpecial).getNatureObject()
-						print szTexture
-						screen.changeImageButton("CityBuildingGraphic" + str(iSpecial), szTexture)
-						screen.show("CityBuildingGraphic" + str(iSpecial))
-
+				self.drawTown(pHeadSelectedCity)
 				# More or less: 1024 -> 5% 1280 -> 4% / 1600 -> 2% / 1980 -> 0%
 				iXmodifier = max(xResolution * 5 / 100 - (xResolution - 1000)/200 , 0)
 
@@ -2887,7 +2737,7 @@ class CvMainInterface:
 			# REBEL BAR TEXT
 				iRebel = pHeadSelectedCity.getRebelPercent()
 				szBuffer = localText.getText("TXT_KEY_MISC_REBEL", (iRebel, ))
-				screen.setLabelAt("RebelText", "RebelBar", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, (CITIZEN_BAR_WIDTH - (STACK_BAR_HEIGHT * 3 / 2)) / 2, STACK_BAR_HEIGHT / 2, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+				screen.setLabelAt("RebelText", "RebelBar", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, CITY["Rebel"][2] / 2, STACK_BAR_HEIGHT / 2, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 				screen.setHitTest("RebelText", HitTestTypes.HITTEST_NOHIT)
 				screen.show("RebelText")
 
@@ -3008,124 +2858,225 @@ class CvMainInterface:
 			screen.hideList(RESOURCE_TABLE_HIDE)
 			return
 
-
-		xDelta = 0
-		ixDelta = 0
-		iDelta = 0
-		yDelta = CyInterface().determineWidth(self.setFontSize(u"0", 0)) * 3 / 2
-		iK1 = 2
-		iMax = (xResolution * 2) / (yResolution * 33)
-		iNum = len(self.TableYields)
-		if iNum > iMax:
-			if iNum % 3 == 1:
-				iNum += 1
-			iNum /= 3
-			RESOURCE_TABLE_COLUMN_WIDTH = (xResolution - STACK_BAR_HEIGHT) / iNum
-			iK1 = 1
-			if len(self.TableYields) % 3 == 1:
-				ixDelta = RESOURCE_TABLE_COLUMN_WIDTH / 2
-
 		pCity = CyInterface().getHeadSelectedCity()
 		if pCity != None:
-			for index in range(len(self.TableYields)):
-				if index >= 2 * iNum:
-					xDelta = ixDelta
-					iDelta = iNum * 2
-					iK1 = 3
-				elif index >= iNum:
-					xDelta = ixDelta
-					iDelta = iNum
-					iK1 = 2
-
-				i = self.TableYields[index]
-				iStored = pCity.getYieldStored(i)
-				iRate = pCity.calculateNetYield(i)
-
-				bIgnoredForStorageCapacity = gc.getYieldInfo(i).isIgnoredForStorageCapacity()
-				szStored = ""
-				if (iStored > pCity.getMaxYieldCapacity() and not bIgnoredForStorageCapacity):
-					szStored = u"<color=255,0,0>%d</color>" %(iStored)
-				else:
-					if iStored == 0:
-						szStored = u""
-					else:
-						szStored = u"<color=0,255,255>%d</color>" %(iStored)
-				szRate = u"%d" %(iRate)
-				szRateShadow = u"%d" %(iRate)
-
-				if(iRate > 0):
-					szRate = u"<color=0,255,0>+" + szRate + u"</color>"
-					szRateShadow = u"<color=35,25,55>" + szRateShadow + u"</color>"
-
-				if(iRate == 0):
-					szRate = u""
-					szRateShadow = u""
-
-				if(iRate < 0):
-					szRate = u"<color=255,255,100>" + szRate + u"</color>"
-					szRateShadow = u"<color=35,25,55>" + szRateShadow + u"</color>"
-
-				szStorageLabel = "YieldStoredlabel" + str(i)
-				szStorageShadowLabel = "YieldStoredShadowlabel" + str(i)
-
-				#iX = STACK_BAR_HEIGHT + ((index - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + (RESOURCE_TABLE_COLUMN_WIDTH / 2) + xDelta
-				#iY = yResolution - BOTTOM_CENTER_HUD_HEIGHT / iK1 + self.iIconWidth - yResolution / 25
-				iX = STACK_BAR_HEIGHT + ((index - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + (RESOURCE_TABLE_COLUMN_WIDTH * 19/25) + xDelta
-				iY = yResolution - BOTTOM_CENTER_HUD_HEIGHT / iK1 + self.iIconWidth - yResolution / 18
-
-				# WTP, ray, 3 rows
-				if (iK1 == 2):
-					iY = yResolution - (2 * BOTTOM_CENTER_HUD_HEIGHT / 3) + self.iIconWidth - yResolution / 25
-				elif (iK1 == 3):
-					iY = yResolution - BOTTOM_CENTER_HUD_HEIGHT / 3 + self.iIconWidth - yResolution / 25
-				screen.setLabel(szStorageLabel, "", self.setFontSize(szStored, 0), CvUtil.FONT_CENTER_JUSTIFY, iX, iY, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-				ResourceHideList.append(szStorageLabel)
-				szRateLabel = "YieldNetlabel" + str(i)
-				iY += yDelta
-				screen.setLabel(szRateLabel, "", self.setFontSize(szRate, 0), CvUtil.FONT_CENTER_JUSTIFY, iX, iY, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-				ResourceHideList.append(szRateLabel)
-
-				if SHOW_ALL_YIELDS == False and iStored == 0 and iRate == 0:
-					screen.hide("YieldIcon" + str(index))
-				else:
-					screen.show("YieldIcon" + str(index))
-
-				screen.registerHideList(ResourceHideList, len(ResourceHideList), RESOURCE_TABLE_HIDE)
-
+			self.drawGoods(screen, pCity)
 			# REBEL BAR FILL PERCENTAGE
-				fPercentage = float(pCity.getRebelPercent() / 100.0)
-				screen.setBarPercentage("RebelBar", InfoBarTypes.INFOBAR_STORED, fPercentage)
+			fPercentage = float(pCity.getRebelPercent() / 100.0)
+			screen.setBarPercentage("RebelBar", InfoBarTypes.INFOBAR_STORED, fPercentage)
 
 			# REBEL BAR TEXT
-				iRebel = pCity.getRebelPercent()
-				szBuffer = localText.getText("TXT_KEY_MISC_REBEL", (iRebel, ))
-				screen.setLabelAt("RebelText", "RebelBar", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, (CITIZEN_BAR_WIDTH - (STACK_BAR_HEIGHT * 3 / 2)) / 2, STACK_BAR_HEIGHT / 2, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-				screen.setHitTest("RebelText", HitTestTypes.HITTEST_NOHIT)
-				screen.show("RebelText")
+			iRebel = pCity.getRebelPercent()
+			szBuffer = localText.getText("TXT_KEY_MISC_REBEL", (iRebel, ))
+			screen.setLabelAt("RebelText", "RebelBar", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, CITY["Rebel"][2] / 2, STACK_BAR_HEIGHT / 2, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setHitTest("RebelText", HitTestTypes.HITTEST_NOHIT)
+			screen.show("RebelText")
 
 			# GOLD
-				screen.hide("TimeText")
-				screen.hide("GoldText")
-
-		# EMPHISIZE DISPLAY
-			for i in range(YieldTypes.NUM_YIELD_TYPES):
-				if pCity.AI_getEmphasizeYieldCount(i) > 0:
-					screen.hide("BonusPane" + str(i))
-					screen.show("BonusPanePos" + str(i))
-					screen.hide("BonusPaneNeg" + str(i))
-				elif pCity.AI_getEmphasizeYieldCount(i) < 0:
-					screen.hide("BonusPane" + str(i))
-					screen.hide("BonusPanePos" + str(i))
-					screen.show("BonusPaneNeg" + str(i))
-				else:
-					screen.show("BonusPane" + str(i))
-					screen.hide("BonusPanePos" + str(i))
-					screen.hide("BonusPaneNeg" + str(i))
+			screen.hide("TimeText")
+			screen.hide("GoldText")
 
 			#if pCity.AI_isEmphasize(AVOID_GROWTH):
-				#screen.overlayButtonGFC("AvoidGrowth", ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath())
+			#screen.overlayButtonGFC("AvoidGrowth", ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath())
 			#else:
-				#screen.overlayButtonGFC("AvoidGrowth", None)
+			#screen.overlayButtonGFC("AvoidGrowth", None)
+
+	# Menfolk: the goods of the city: those in stock or changing (or all of them), the fewer the larger. The icons are only moved
+	# when other goods are shown, else a good could get lost while it is dragged.
+	def drawGoods( self, screen, pCity ):
+		aiGoods = []
+		aiEmphasize = []
+		for iYield in self.TableYields:
+			if SHOW_ALL_YIELDS or pCity.getYieldStored(iYield) != 0 or pCity.calculateNetYield(iYield) != 0:
+				aiGoods.append(iYield)
+				aiEmphasize.append(pCity.AI_getEmphasizeYieldCount(iYield))
+
+		iAreaX, iAreaY, iAreaWidth, iAreaHeight = CITY["Goods"]
+		iCount = max(1, len(aiGoods))
+		iLine = STACK_BAR_HEIGHT * 3 / 4
+		if iCount <= 13:
+			iRows = 1
+		elif iCount <= 32:
+			iRows = 2
+		elif iCount <= 60:
+			iRows = 3
+		else:
+			iRows = 4
+		iColumns = (iCount + iRows - 1) / iRows
+		iCellWidth = min(iAreaWidth / iColumns, yResolution * 9 / 100)
+		iCellHeight = iAreaHeight / iRows
+		if iRows <= 2: # the numbers below the icon
+			iIcon = min(iCellWidth - 4, iCellHeight - iLine * 2 - 6, yResolution * 7 / 100)
+			iIconX = (iCellWidth - iIcon) / 2
+			iTextX = iCellWidth / 2
+			iTextY = iIcon
+		else: # the numbers on the right half of the icon
+			iIcon = min(iCellWidth * 8 / 10, iCellHeight - 4)
+			iIconX = 0
+			iTextX = iCellWidth * 7 / 10
+			iTextY = iCellHeight - iLine * 2 - 6
+
+		tKey = (tuple(aiGoods), tuple(aiEmphasize))
+		bMoved = (tKey != self.tGoodsKey)
+		self.tGoodsKey = tKey
+		if bMoved:
+			for iYield in self.TableYields:
+				screen.hide("YieldIcon" + str(iYield))
+				screen.hide("BonusPanePos" + str(iYield))
+				screen.hide("BonusPaneNeg" + str(iYield))
+
+		ResourceHideList = []
+		for i in range(len(aiGoods)):
+			iYield = aiGoods[i]
+			iX = iAreaX + (i % iColumns) * iCellWidth
+			iY = iAreaY + (i / iColumns) * iCellHeight
+
+			szBox = ""
+			if aiEmphasize[i] > 0:
+				szBox = "BonusPanePos" + str(iYield)
+				szBoxArt = "Art/Interface/Game Hud/box_green.dds"
+			elif aiEmphasize[i] < 0:
+				szBox = "BonusPaneNeg" + str(iYield)
+				szBoxArt = "Art/Interface/Game Hud/box_red.dds"
+			if szBox != "":
+				if bMoved:
+					screen.addDDSGFC(szBox, szBoxArt, iX + iIconX - 2, iY - 2, iIcon + 4, iIcon + 4, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+				screen.show(szBox)
+				ResourceHideList.append(szBox)
+
+			szIcon = "YieldIcon" + str(iYield)
+			if bMoved:
+				screen.addDragableButton(szIcon, gc.getYieldInfo(iYield).getIcon(), "", iX + iIconX, iY, iIcon, iIcon, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1, ButtonStyles.BUTTON_STYLE_IMAGE )
+			screen.show(szIcon)
+			ResourceHideList.append(szIcon)
+
+			iStored = pCity.getYieldStored(iYield)
+			iRate = pCity.calculateNetYield(iYield)
+			szStored = u""
+			if iStored > pCity.getMaxYieldCapacity() and not gc.getYieldInfo(iYield).isIgnoredForStorageCapacity():
+				szStored = u"<color=240,110,90>%d</color>" %(iStored)
+			elif iStored != 0:
+				szStored = u"<color=235,222,190>%d</color>" %(iStored)
+			szRate = u""
+			if iRate > 0:
+				szRate = u"<color=150,205,130>+%d</color>" %(iRate)
+			elif iRate < 0:
+				szRate = u"<color=235,185,95>%d</color>" %(iRate)
+			for szLabel, szText, iTextLine in (("YieldStoredlabel" + str(iYield), szStored, 0), ("YieldNetlabel" + str(iYield), szRate, 1)):
+				screen.setLabel(szLabel, "", self.setFontSize(szText, 0), CvUtil.FONT_CENTER_JUSTIFY, iX + iTextX, iY + iTextY + iTextLine * iLine, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+				ResourceHideList.append(szLabel)
+
+		# labels of goods that are no longer shown
+		for iYield in self.TableYields:
+			if iYield not in aiGoods:
+				screen.hide("YieldStoredlabel" + str(iYield))
+				screen.hide("YieldNetlabel" + str(iYield))
+		screen.registerHideList(ResourceHideList, len(ResourceHideList), RESOURCE_TABLE_HIDE)
+
+	def drawShowAllYields( self ):
+		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
+		if SHOW_ALL_YIELDS:
+			screen.overlayButtonGFC("ShowOrHideYields", ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath())
+		else:
+			screen.overlayButtonGFC("ShowOrHideYields", None)
+
+	# Menfolk: the size of a plot of the colony map on the screen, measured between the plots east and west of the city
+	def getCityPlotSize( self, pCity ):
+		iDefault = CITY["View"] / gc.getCityDiameter()
+		pEast = CyMap().plotDirection(pCity.getX(), pCity.getY(), DirectionTypes.DIRECTION_EAST)
+		pWest = CyMap().plotDirection(pCity.getX(), pCity.getY(), DirectionTypes.DIRECTION_WEST)
+		if pEast.isNone() or pWest.isNone():
+			return iDefault
+		iSize = int(CyEngine().worldPointToScreenPoint(pEast.getPoint()).x - CyEngine().worldPointToScreenPoint(pWest.getPoint()).x) / 2
+		if iSize < iDefault / 2 or iSize > iDefault * 3 / 2:
+			return iDefault
+		return iSize
+
+	# Menfolk: the buildings of the town. Buildings with work for colonists stand side by side, as large as the space allows; the
+	# others are a row of small buildings behind them. Slots without a building are not shown.
+	def drawTown( self, pCity ):
+		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
+		dBuildings = {}
+		for iBuilding in range(gc.getNumBuildingInfos()):
+			if pCity.isHasBuilding(iBuilding):
+				iSpecial = gc.getBuildingInfo(iBuilding).getSpecialBuildingType()
+				if iSpecial >= 0 and iSpecial not in dBuildings:
+					dBuildings[iSpecial] = iBuilding
+		aiWork = []
+		aiOther = []
+		aiKey = [pCity.getID()]
+		for iSpecial in self.aiTownOrder:
+			if iSpecial in dBuildings:
+				aiKey.append(dBuildings[iSpecial])
+				if self.abTownWork[iSpecial]:
+					aiWork.append(iSpecial)
+				else:
+					aiOther.append(iSpecial)
+
+		tKey = tuple(aiKey)
+		if tKey == self.tTownKey:
+			for iSpecial in aiWork + aiOther:
+				screen.show("CityBuildingGraphic" + str(iSpecial))
+			return
+		self.tTownKey = tKey
+
+		iAreaX, iAreaY, iAreaWidth, iAreaHeight = CITY["Town"]
+		if len(aiOther) > 0:
+			iStep = min(iAreaWidth / len(aiOther), yResolution * 10 / 100)
+			iSize = min(iStep, yResolution * 8 / 100)
+			iX = iAreaX + (iAreaWidth - iStep * len(aiOther)) / 2
+			for iSpecial in aiOther:
+				self.placeTownBuilding(iSpecial, iX, iAreaY, iSize)
+				iX += iStep
+			iAreaY += iSize
+			iAreaHeight -= iSize
+
+		# below the picture of a building there is room for the icon of its production bar
+		iBelow = STACK_BAR_HEIGHT * 9 / 8 + 4
+		iBest = 0
+		iColumns = 1
+		for iRows in range(1, 7):
+			iTry = (len(aiWork) + iRows - 1) / iRows
+			if iTry > 0:
+				iSize = min(iAreaWidth / iTry - 4, (iAreaHeight / iRows - iBelow) * 10 / 8, yResolution * 16 / 100)
+				if iSize > iBest:
+					iBest = iSize
+					iColumns = iTry
+		if iBest > 0:
+			iRows = (len(aiWork) + iColumns - 1) / iColumns
+			iStepX = min(iAreaWidth / iColumns, iBest * 13 / 10)
+			iStepY = min(iAreaHeight / iRows, iBest * 13 / 10)
+			iTop = iAreaY + (iAreaHeight - iStepY * iRows) * 2 / 3
+			for i in range(len(aiWork)):
+				iInRow = min(iColumns, len(aiWork) - (i / iColumns) * iColumns)
+				iX = iAreaX + (iAreaWidth - iStepX * iInRow) / 2 + (i % iColumns) * iStepX + (iStepX - iBest) / 2
+				self.placeTownBuilding(aiWork[i], iX, iTop + (i / iColumns) * iStepY, iBest)
+
+		for iSpecial in range(gc.getNumSpecialBuildingInfos()):
+			szSpecial = str(iSpecial)
+			if iSpecial not in dBuildings:
+				screen.hide("CityBuildingGraphic" + szSpecial)
+				screen.hide("ProductionBox" + szSpecial)
+				screen.hide("WtpBarClick" + szSpecial)
+				continue
+			iX = BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT
+			iSize = BUILDING_GRID[iSpecial][3]
+			iBarY = BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][2]
+			iBarWidth = (iSize + STACK_BAR_HEIGHT) * 3 / 4
+			screen.setImageButton("CityBuildingGraphic" + szSpecial, gc.getBuildingInfo(dBuildings[iSpecial]).getArtInfo().getCityTexture(), iX, BUILDING_GRID[iSpecial][1] + CITY_TITLE_BAR_HEIGHT, iSize, iSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecial, self.aiTownTarget[iSpecial])
+			screen.show("CityBuildingGraphic" + szSpecial)
+			screen.addDDSGFC("ProductionBox" + szSpecial, ArtFileMgr.getInterfaceArtInfo("INTERFACE_PRODUCTION_BOX").getPath(), iX, iBarY, iBarWidth, STACK_BAR_HEIGHT * 3 / 4, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.hide("ProductionBox" + szSpecial)
+			# WTP: a real (transparent) button over the production bar: the bar itself, its icon and its text are no buttons and get no clicks. The button is created before the
+			# icon and the text of the bar, so they lie on top of it and keep their tooltips; a left click on the rest of the bar opens the upgrade panel (see handleInput)
+			screen.setImageButton("WtpBarClick" + szSpecial, "", iX, iBarY, iBarWidth, STACK_BAR_HEIGHT * 3 / 4, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecial, self.aiTownTarget[iSpecial])
+			screen.hide("WtpBarClick" + szSpecial)
+		# the colonists follow their buildings
+		CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
+
+	# Menfolk: x, y without the title bar, distance of the production bar including the title bar, size (the other functions count this way)
+	def placeTownBuilding( self, iSpecial, iX, iY, iSize ):
+		BUILDING_GRID[iSpecial] = [iX - STACK_BAR_HEIGHT, iY - CITY_TITLE_BAR_HEIGHT, CITY_TITLE_BAR_HEIGHT + iSize * 8 / 10, iSize]
 
 	# Will update the info pane strings
 	def updateInfoPaneStrings( self ):
@@ -3171,8 +3122,9 @@ class CvMainInterface:
 		screen.hide("SelectedUnitText")
 		screen.hide("SelectedUnitLabel")
 
-		QueueWidth = (xResolution - CITIZEN_BAR_WIDTH) * 3 / 7
-		screen.addTableControlGFC("CityBuildQueue", 2, CITIZEN_BAR_WIDTH + 5, CITY_TITLE_BAR_HEIGHT + CITY_VIEW_BOX_HEIGHT_AND_WIDTH - (MAP_EDGE_MARGIN_WIDTH * 2) + (STACK_BAR_HEIGHT * 3 / 2) + (MAP_EDGE_MARGIN_WIDTH / 2) - (CITY_MULTI_TAB_SIZE / 2) - ((CITY_MULTI_TAB_SIZE * 130 / 100) / 2) + (CITY_MULTI_TAB_SIZE / 2) - (STACK_BAR_HEIGHT / 2) + CITY_MULTI_TAB_SIZE * 130 / 100, QueueWidth, TRANSPORT_AREA_HEIGHT - (STACK_BAR_HEIGHT * 2) - SMALL_BUTTON_SIZE * 3 / 2 + 5, False, False, self.SELECTION_PANEL_ROW_HEIGHT, self.SELECTION_PANEL_ROW_HEIGHT, TableStyles.TABLE_STYLE_STANDARD)
+		iQueueTop = CITY["Buttons"][2] + MAP_EDGE_MARGIN_WIDTH / 2
+		QueueWidth = CITY["Work"][2] * 6 / 10
+		screen.addTableControlGFC("CityBuildQueue", 2, CITY["Work"][0], CITY["Work"][1] + iQueueTop, QueueWidth, CITY["Work"][3] - iQueueTop, False, False, self.SELECTION_PANEL_ROW_HEIGHT, self.SELECTION_PANEL_ROW_HEIGHT, TableStyles.TABLE_STYLE_STANDARD)
 		screen.setStyle("CityBuildQueue", "Table_EmptyScroll_Style")
 		screen.hide("CityBuildQueue")
 
@@ -3759,12 +3711,8 @@ class CvMainInterface:
 				CyInterface().clearSelectedCities()
 
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_HELP_SHOW_OR_HIDE_YIELDS):
-				if SHOW_ALL_YIELDS == True:
-					SHOW_ALL_YIELDS = False
-					screen.overlayButtonGFC("ShowOrHideYields", ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath())
-				else:
-					SHOW_ALL_YIELDS = True
- 					screen.overlayButtonGFC("ShowOrHideYields", None)
+				SHOW_ALL_YIELDS = not SHOW_ALL_YIELDS
+				self.drawShowAllYields()
 				self.updateResourceTable()
 
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == ACHIEVE_ADVISOR_SCREEN_MI):
@@ -3778,12 +3726,9 @@ class CvMainInterface:
 				self.toggleAutoAssignTarget()
 
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == self.BUTTON_WORKERS_VIEW):
-				if CyInterface().shiftKey():
-					self.toggleCityZoomTest()
-				else:
-					self.bWorkersView = not self.bWorkersView
-					self.drawWorkersView()
-					CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
+				self.bWorkersView = not self.bWorkersView
+				self.drawWorkersView()
+				CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
 
 			# WTP: a click on a building of the city screen opens the panel to upgrade it; the buttons of the panel start the construction
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING and inputClass.getFunctionName().startswith("CityBuildingGraphic")):
@@ -4011,10 +3956,6 @@ class CvMainInterface:
 	def update( self, fDelta ):
 		self.updateTerritorialInfluenceEditor()
 		self.updateBuildingUpgradePanel()
-		if self.iWorkerRedraws > 0: # Menfolk: the workers follow the colony map while the camera moves
-			self.iWorkerRedraws -= 1
-			if self.iWorkerRedraws % 5 == 0 and CyInterface().isCityScreenUp():
-				CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
 		try:
 			CvScreensInterface.yieldAmountScreen.update(fDelta) # (the mouse wheel of the amount dialog)
 		except:
@@ -4031,29 +3972,15 @@ class CvMainInterface:
 		else:
 			screen.overlayButtonGFC("WorkersView", None)
 
-	# Menfolk: the camera distance of the city screen (the DLL sets it from the same two values when a game starts)
+	# Menfolk: the camera distance of the city screen, so that the plots of the city fill the colony map (the DLL sets the value for
+	# the old, smaller map when a game starts)
 	def setCityZoom( self ):
 		szName = "CAMERA_CITY_ZOOM_IN_DISTANCE_ONE_PLOT"
 		if gc.getCityDiameter() == 5:
 			szName = "CAMERA_CITY_ZOOM_IN_DISTANCE_TWO_PLOT"
-		fDistance = gc.getDefineFLOAT(szName)
-		if self.bCityZoomTest:
-			fDistance = fDistance * self.CITY_ZOOM_TEST_PERCENT / 100.0
-		gc.setDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE", fDistance)
-
-	def toggleCityZoomTest( self ):
-		pCity = CyInterface().getHeadSelectedCity()
-		if pCity is None or pCity.isNone():
-			return
-		self.bCityZoomTest = not self.bCityZoomTest
-		self.setCityZoom()
-		self.iWorkerRedraws = 100
-		pDirection = pCity.plot().getPoint()
-		pDirection.x, pDirection.y, pDirection.z = 0.0, 0.0, 0.0
-		try:
-			CyCamera().LookAt(pCity.plot().getPoint(), CameraLookAtTypes.CAMERALOOKAT_CITY_ZOOM_IN, pDirection)
-		except:
-			print "Menfolk: the camera of the city screen could not be moved"
+		fDistance = gc.getDefineFLOAT(szName) * CITY_VIEW_BOX_HEIGHT_AND_WIDTH / CITY["View"]
+		if abs(gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE") - fDistance) > 1.0:
+			gc.setDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE", fDistance)
 
 	def drawAutoAssignTarget( self, bOn ):
 		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
