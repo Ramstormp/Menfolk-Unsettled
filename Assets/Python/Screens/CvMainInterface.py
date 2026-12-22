@@ -285,6 +285,11 @@ class CvMainInterface:
 
 	BUTTON_TERRITORIAL_INFLUENCE = 750
 	BUTTON_AUTO_ASSIGN_TARGET = 755 # WTP: city screen: the colony takes colonists of the job automation
+	BUTTON_WORKERS_VIEW = 756 # Menfolk: city screen: shows or hides the empty worker slots on the colony map
+	bWorkersView = False
+	bCityZoomTest = False # Menfolk: trial (Shift + click on the button): is the colony map redrawn with another camera distance?
+	iWorkerRedraws = 0
+	CITY_ZOOM_TEST_PERCENT = 80
 	# WTP: the elements of the production bar of a building (icon, text) and the building slot they belong to (the bar itself is named ProductionBox + slot)
 	dBarSpecial = {}
 	BUTTON_BUILDING_UPGRADE_CLOSE = 760 # WTP: building upgrade panel of the city screen: close
@@ -564,6 +569,10 @@ class CvMainInterface:
 		self.bTerritorialInfluenceOldNoUnitCycling = False
 		self.aszUpgradeWidgets = [] # WTP: building upgrade panel of the city screen
 		self.iUpgradeCity = -1
+		self.iWorkerRedraws = 0
+		if self.bCityZoomTest: # Menfolk: another game or resolution starts with the normal camera distance
+			self.bCityZoomTest = False
+			self.setCityZoom()
 
 		self.TableYields = []
 		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
@@ -890,6 +899,11 @@ class CvMainInterface:
 		# WTP: the colony takes colonists of the job automation (Auto Assign Job); off by default
 		screen.setImageButton("AutoAssignTarget", "Art/Interface/Game Hud/Actions/auto_assign_target_off.dds", CITIZEN_BAR_WIDTH - (SMALL_BUTTON_SIZE * 7), yResolution - BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 2) - SMALL_BUTTON_SIZE, SMALL_BUTTON_SIZE * 2, SMALL_BUTTON_SIZE * 2, WidgetTypes.WIDGET_GENERAL, self.BUTTON_AUTO_ASSIGN_TARGET, -1)
 		self.appendtoHideState(screen, "AutoAssignTarget", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
+
+		# Menfolk: shows the empty worker slots on the colony map; off by default, the map is calmer without them
+		screen.setImageButton("WorkersView", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITIZEN_SLOT").getPath(), CITIZEN_BAR_WIDTH - (SMALL_BUTTON_SIZE * 17 / 2), yResolution - BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 2) - SMALL_BUTTON_SIZE, SMALL_BUTTON_SIZE, SMALL_BUTTON_SIZE * 2, WidgetTypes.WIDGET_GENERAL, self.BUTTON_WORKERS_VIEW, -1)
+		self.appendtoHideState(screen, "WorkersView", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
+		self.drawWorkersView()
 
 	# RESOURCE TABLE
 		screen.addScrollPanel("ResourceTable", u"", 0, yResolution - BOTTOM_CENTER_HUD_HEIGHT, xResolution, BOTTOM_CENTER_HUD_HEIGHT, PanelStyles.PANEL_STYLE_STANDARD, False, WidgetTypes.WIDGET_GENERAL, -1, -1 )
@@ -2178,7 +2192,11 @@ class CvMainInterface:
 								CitizenHideList.append(szName)
 							elif (pPlot.getOwner() == pHeadSelectedCity.getOwner()):
 								szName = "WorkerSlot" + str(iPlotIndex)
-								screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITIZEN_SLOT").getPath(), int(screenPosition.x), int(screenPosition.y) - ButtonSize / 2, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_PLOT, iPlotIndex, -1)
+								# Menfolk: without the workers view the slot is there (a colonist can be dropped on it) but not drawn
+								szSlotArt = ""
+								if self.bWorkersView:
+									szSlotArt = ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITIZEN_SLOT").getPath()
+								screen.addDDSGFC(szName, szSlotArt, int(screenPosition.x), int(screenPosition.y) - ButtonSize / 2, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_PLOT, iPlotIndex, -1)
 								CitizenHideList.append(szName)
 
 		# IN CITY WORKERS
@@ -3759,6 +3777,14 @@ class CvMainInterface:
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == self.BUTTON_AUTO_ASSIGN_TARGET):
 				self.toggleAutoAssignTarget()
 
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == self.BUTTON_WORKERS_VIEW):
+				if CyInterface().shiftKey():
+					self.toggleCityZoomTest()
+				else:
+					self.bWorkersView = not self.bWorkersView
+					self.drawWorkersView()
+					CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
+
 			# WTP: a click on a building of the city screen opens the panel to upgrade it; the buttons of the panel start the construction
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING and inputClass.getFunctionName().startswith("CityBuildingGraphic")):
 				self.showBuildingUpgradePanel(inputClass.getData1(), inputClass.getMouseX(), inputClass.getMouseY())
@@ -3985,6 +4011,10 @@ class CvMainInterface:
 	def update( self, fDelta ):
 		self.updateTerritorialInfluenceEditor()
 		self.updateBuildingUpgradePanel()
+		if self.iWorkerRedraws > 0: # Menfolk: the workers follow the colony map while the camera moves
+			self.iWorkerRedraws -= 1
+			if self.iWorkerRedraws % 5 == 0 and CyInterface().isCityScreenUp():
+				CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
 		try:
 			CvScreensInterface.yieldAmountScreen.update(fDelta) # (the mouse wheel of the amount dialog)
 		except:
@@ -3994,6 +4024,37 @@ class CvMainInterface:
 	# Adds Mouse Over Help to General Widgets
 	# WTP: city screen: the colony takes colonists of the job automation (the screen shows the new state at once, the game state
 	# follows with the network message)
+	def drawWorkersView( self ):
+		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
+		if self.bWorkersView:
+			screen.overlayButtonGFC("WorkersView", ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath())
+		else:
+			screen.overlayButtonGFC("WorkersView", None)
+
+	# Menfolk: the camera distance of the city screen (the DLL sets it from the same two values when a game starts)
+	def setCityZoom( self ):
+		szName = "CAMERA_CITY_ZOOM_IN_DISTANCE_ONE_PLOT"
+		if gc.getCityDiameter() == 5:
+			szName = "CAMERA_CITY_ZOOM_IN_DISTANCE_TWO_PLOT"
+		fDistance = gc.getDefineFLOAT(szName)
+		if self.bCityZoomTest:
+			fDistance = fDistance * self.CITY_ZOOM_TEST_PERCENT / 100.0
+		gc.setDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE", fDistance)
+
+	def toggleCityZoomTest( self ):
+		pCity = CyInterface().getHeadSelectedCity()
+		if pCity is None or pCity.isNone():
+			return
+		self.bCityZoomTest = not self.bCityZoomTest
+		self.setCityZoom()
+		self.iWorkerRedraws = 100
+		pDirection = pCity.plot().getPoint()
+		pDirection.x, pDirection.y, pDirection.z = 0.0, 0.0, 0.0
+		try:
+			CyCamera().LookAt(pCity.plot().getPoint(), CameraLookAtTypes.CAMERALOOKAT_CITY_ZOOM_IN, pDirection)
+		except:
+			print "Menfolk: the camera of the city screen could not be moved"
+
 	def drawAutoAssignTarget( self, bOn ):
 		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
 		if bOn:
@@ -4029,6 +4090,10 @@ class CvMainInterface:
 				if pCity and pCity.isAutoAssignTarget():
 					return localText.getText("TXT_KEY_INTERFACE_AUTO_ASSIGN_TARGET_ON", ())
 				return localText.getText("TXT_KEY_INTERFACE_AUTO_ASSIGN_TARGET_OFF", ())
+			elif iData1 == self.BUTTON_WORKERS_VIEW:
+				if self.bWorkersView:
+					return localText.getText("TXT_KEY_INTERFACE_WORKERS_VIEW_ON", ())
+				return localText.getText("TXT_KEY_INTERFACE_WORKERS_VIEW_OFF", ())
 			elif iData1 == VET_NEW_CAPACITY:
 				return localText.getText("TXT_KEY_NEW_STORAGE_CITY_SCREEN", ());
 			elif iData1 == FOOD_STORAGE:

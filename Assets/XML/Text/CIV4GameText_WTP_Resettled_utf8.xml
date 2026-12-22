@@ -817,6 +817,28 @@
 		<Hungarian>Ez a kolónia nem kap telepeseket az automatikus kiosztástól. Kattints a bekapcsoláshoz.</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_INTERFACE_WORKERS_VIEW_ON</Tag>
+		<English>Empty worker slots are shown on the colony map. Click to hide them.</English>
+		<Portuguese>Empty worker slots are shown on the colony map. Click to hide them.</Portuguese>
+		<French>Empty worker slots are shown on the colony map. Click to hide them.</French>
+		<German>Empty worker slots are shown on the colony map. Click to hide them.</German>
+		<Italian>Empty worker slots are shown on the colony map. Click to hide them.</Italian>
+		<Spanish>Empty worker slots are shown on the colony map. Click to hide them.</Spanish>
+		<Russian>Empty worker slots are shown on the colony map. Click to hide them.</Russian>
+		<Hungarian>Empty worker slots are shown on the colony map. Click to hide them.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACE_WORKERS_VIEW_OFF</Tag>
+		<English>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</English>
+		<Portuguese>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</Portuguese>
+		<French>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</French>
+		<German>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</German>
+		<Italian>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</Italian>
+		<Spanish>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</Spanish>
+		<Russian>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</Russian>
+		<Hungarian>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_INTERFACE_AUTO_ASSIGN_TARGET_ON</Tag>
 		<English>This colony takes colonists of Auto Assign Job (its jobs appear in the job menu). Click to switch it off.</English>
 		<Portuguese>Esta colônia recebe colonos da atribuição automática (os seus trabalhos aparecem no menu). Clique para desativar.</Portuguese>
