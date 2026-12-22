@@ -4156,27 +4156,8 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 		{
 			CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 
-			UnitClassTypes ePirateUnitClass = NO_UNITCLASS;
-
-			UnitTypes ePirateFrigate = GC.getCivilizationInfo(kPlayer.getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_FRIGATE);
-			if (ePirateFrigate != NO_UNIT && kPlayer.canTrain(ePirateFrigate, false, false, true))
-			{
-				ePirateUnitClass = UNITCLASS_PIRATE_FRIGATE;
-			}
-
-			if (ePirateUnitClass == NO_UNITCLASS)
-			{
-				UnitTypes ePirateShip = GC.getCivilizationInfo(kPlayer.getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_SHIP);
-				if (ePirateShip != NO_UNIT && kPlayer.canTrain(ePirateShip, false, false, true))
-				{
-					ePirateUnitClass = UNITCLASS_PIRATE_SHIP;
-				}
-			}
-
-			if (ePirateUnitClass != NO_UNITCLASS)
-			{
-				kPlayer.buyUnitFromPlayer(getID(), ePirateUnitClass, 1, "TXT_KEY_HIRED_PIRATES", iData1, LocationFlags::LocationFlagDeepCoastal, false);
-			}
+			// Menfolk: always the pirate frigate (Resettled has a second pirate ship class)
+			kPlayer.buyUnitFromPlayer(getID(), UNITCLASS_PIRATE_FRIGATE, 1, "TXT_KEY_HIRED_PIRATES", iData1, LocationFlags::LocationFlagDeepCoastal, false);
 		}
 		break;
 	//WTP, Schmiddie, Availability Change Projekt END
@@ -24838,28 +24819,14 @@ void CvPlayer::checkForPirates()
 		return;
 	}
 	//WTP, Schmiddie, Availability Change Projekt START
-	if (countNumCoastalCities() <= getUnitClassCount(UNITCLASS_PIRATE_FRIGATE) + getUnitClassCount(UNITCLASS_PIRATE_SHIP))
+	if (countNumCoastalCities() <= getUnitClassCount(UNITCLASS_PIRATE_FRIGATE))
 	{
 		return;
 	}
 
 
-	UnitTypes PirateShipType = NO_UNIT;
-
-	UnitTypes ePirateFrigate = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_FRIGATE);
-	if (ePirateFrigate != NO_UNIT && canTrain(ePirateFrigate, false, false, true))
-	{
-		PirateShipType = ePirateFrigate;
-	}
-
-	if (PirateShipType == NO_UNIT)
-	{
-		UnitTypes ePirateShip = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_SHIP);
-		if (ePirateShip != NO_UNIT && canTrain(ePirateShip, false, false, true))
-		{
-			PirateShipType = ePirateShip;
-		}
-	}
+	// Menfolk: always the pirate frigate
+	UnitTypes PirateShipType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_FRIGATE);
 
 	if (PirateShipType == NO_UNIT)
 	{
@@ -25379,7 +25346,7 @@ void CvPlayer::createEnemyPirates()
 	CvPlayer& barbarianPlayer = GET_PLAYER(GC.getGameINLINE().getBarbarianPlayer());
 	//WTP, Schmiddie, Availability Change Projekt START
 	// we never want to have too many of these
-	if (barbarianPlayer.getUnitClassCount(UNITCLASS_PIRATE_FRIGATE) + barbarianPlayer.getUnitClassCount(UNITCLASS_PIRATE_SHIP) > 6)
+	if (barbarianPlayer.getUnitClassCount(UNITCLASS_PIRATE_FRIGATE) > 6)
 	{
 		return;
 	}
@@ -25426,22 +25393,8 @@ void CvPlayer::createEnemyPirates()
 		}
 	}
 	//WTP, Schmiddie, Availability Change Projekt START
-	UnitTypes PirateShipType = NO_UNIT;
-
-	UnitTypes ePirateFrigate = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_FRIGATE);
-	if (ePirateFrigate != NO_UNIT && canTrain(ePirateFrigate, false, false, true))
-	{
-		PirateShipType = ePirateFrigate;
-	}
-
-	if (PirateShipType == NO_UNIT)
-	{
-		UnitTypes ePirateShip = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_SHIP);
-		if (ePirateShip != NO_UNIT && canTrain(ePirateShip, false, false, true))
-		{
-			PirateShipType = ePirateShip;
-		}
-	}
+	// Menfolk: always the pirate frigate
+	UnitTypes PirateShipType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_FRIGATE);
 
 	if (PirateShipType == NO_UNIT)
 	{
