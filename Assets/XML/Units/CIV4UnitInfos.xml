@@ -35995,7 +35995,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iEuropeCost>1200</iEuropeCost>
-			<iGameYearAvailable>1592</iGameYearAvailable>
+			<iGameYearAvailable>1402</iGameYearAvailable>
             <iEuropeCostIncrease>200</iEuropeCostIncrease>
             <iImmigrationWeight>10</iImmigrationWeight>
             <iImmigrationWeightDecay>0</iImmigrationWeightDecay>
@@ -36593,7 +36593,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iEuropeCost>1200</iEuropeCost>
-			<iGameYearAvailable>1592</iGameYearAvailable>
+			<iGameYearAvailable>1402</iGameYearAvailable>
             <iEuropeCostIncrease>200</iEuropeCostIncrease>
             <iImmigrationWeight>100</iImmigrationWeight>
             <iImmigrationWeightDecay>0</iImmigrationWeightDecay>
