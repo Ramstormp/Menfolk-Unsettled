@@ -176,13 +176,21 @@
 // 19. Turn 532: AI_tradeRoutes 19.5 s, of it 8.2 s colony to colony path searches (1,384 cache misses, 6 ms; the first coastal transport of a nation pays all of them, one
 //     ship 6.2 s). Change (agreed with the tester, "spread over several turns"): AI players only, with 300 or more searches in the last turn: half of the pairs
 //     (source id + destination id + turn even) are searched per turn, for the others the result of an earlier turn (at most 4 turns old) is used; counter
-//     CNT_ROUTEPATH_STALE_USED.
+//     CNT_ROUTEPATH_STALE_USED. (2026-12-07: every 4th turn per pair, kept up to 8 turns; empty coastal transports of the AI in their own colony plan
+//     their trips every second turn, CNT_COAST_PLAN_SKIPPED, agreed with the tester)
 // 20. Governor game, turns 235-255 (1,900 units, 220 cities, 4 AIs; compared with two longer games): turn time 8.8 s (older Governor game 10.6 s, Conquistador
 //     game 7.8 s with fewer units). The 100,000-300,000 tiny searches per turn of the transports are AI_europeUpdate (80-95% of all searches, 10,000 per call at
 //     15-25 calls), but they cost only 0.2-0.6 s together (2-4 microseconds each, so cache hits or searches that end at once): they only inflate the counter.
 //     The real time of UNITAI_TRANSPORT_SEA (2.9 s) is section 5 of AI_transportSeaMove (1.5 s, 40-100 ms per call, almost no searches): that is mainly
 //     AI_tradeRoutes, whose part 'the final loading and the move order' took 1.16 s (28 ms per call, no searches). New slot SLOT_TR_MOVE splits the
 //     pushMission(MISSION_MOVE_TO) (the ship moves at once: visibility updates, cargo) from the unloading in the destination city. No change of behavior.
+// 40. Workforce plan step 3 in a long game (2026-12-14, Massive map, turn 787, 11,500 units): step 3 took 16.3 s of a 40 s turn change and grew
+//     fastest of all parts (0.5 s at turn 450): 565 million pairs looked at in 4,689 scans of a colony (8,837 free colonists, 17,773 free jobs, 5 plans),
+//     while the classes of identical colonists (note 13) skipped only 2.8 million. The experts were left out of the classes and of the noted jobs
+//     (note 24), and step 3 asked wfIsExpertFor (a loop over the professions) for every pair. All three depend only on the unit type (the ideal
+//     profession comes from the unit class), so: experts are in the classes too, they use the noted jobs of their unit type, and WF_EXPERT_FOR reads
+//     a table of (unit type, profession) made once per plan. Same pairs, same order. To check: 'pairs looked at', 'colonist visits skipped' and the
+//     time of step 3 at the same game turns.
 // 35. Hannes' AI code (2026-12-04): AI_isFirstColonySiteAllowed looked at a square of 31 x 31 plots (and more after 12 turns of searching) for every plot of
 //     the map that the first colony site search rated, to find the way to Europe in the east; now a distance map of all plots (CvPlayerAI.cpp
 //     wtpEastEuropeDistances, built once per game and turn, breadth first over the 8 neighbours = the same squares) answers with one number; same sites.
@@ -341,6 +349,7 @@ namespace WtpTiming
 		CNT_GOODY_HALF_SKIPPED,
 		CNT_CHANGEAI_HALF_SKIPPED,
 		CNT_ROUTEPATH_STALE_USED,
+		CNT_COAST_PLAN_SKIPPED,
 		CNT_COUNT
 	};
 
@@ -356,14 +365,15 @@ namespace WtpTiming
 		"  of these: the colonist can do the job and reaches it in time",
 		"  of these: the job has its input and a value above 0 (the pair is worth a candidate)",
 		"colonist visits skipped in the scans of step 3 (a fourth identical colonist cannot change a kept candidate)",
-		"classes of identical regular colonists (per colony) in the plans",
+		"classes of identical colonists (per colony, experts included) in the plans",
 		"AI_goodyRange: calls that searched (not answered by the memory of the unit)",
 		"AI_goodyRange: path searches to a goody plot",
 		"  of these: no path found (the search went through all water that can be reached)",
 		"AI_goodyRange: goody plots without a search, another unit of the same owner and type had no path to it from the same water this turn",
 		"AI_goodyRange: calls that skipped the search because it is the other half of the units' turn (every second turn, only with 1500 or more units)",
 		"AI_doWfTask: waiting colonists that skipped the search for a new profession because it is the other half of the colonists' turn (only with 500 or more asked in the last turn)",
-		"AI_tradeRoutes: colony to colony paths taken from an earlier turn instead of a new search (other half of the pairs, only with 300 or more searches in the last turn)"
+		"AI_tradeRoutes: colony to colony paths taken from an earlier turn instead of a new search (three of four pairs, each pair is searched every 4th turn, only with many searches in the last turn)",
+		"AI_transportCoastMove: empty coastal transports of the AI in their own colony that did not plan a trip because it is the other half of them (every second turn)"
 	};
 
 	// buckets of the single updateMoves calls (ms, upper limits)
