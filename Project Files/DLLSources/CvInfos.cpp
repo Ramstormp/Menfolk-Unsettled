@@ -1575,12 +1575,13 @@ CvProfessionInfo::CvProfessionInfo() :
 	m_iBarracksSpaceNeededChange(0), // WTP, ray, new Barracks System - START
 	m_iMovesChange(0),
 	m_iWorkRate(0),
+	m_iGameYearAvailable(0),  // WTP, Schmiddie, Availability Change Project
+	m_iGameYearObsolete(0),  // WTP, Schmiddie, Availability Change Project
 	m_iMissionaryRate(0),
 	m_iNativeTradeRate(0), // WTP, ray, Native Trade Posts - START
 	m_iPowerValue(0),
 	m_iAssetValue(0),
 	m_iYieldsConsumedPercent(100), // Ramstormp, PTSD, Profession Yields Consumed Percent
-	m_iGameYearAvailable(0), // Ramstormp, PTSD, Game Year Availability
 	m_bWorkPlot(false),
 	m_bCitizen(false),
 	m_bWater(false),
@@ -1685,6 +1686,17 @@ int CvProfessionInfo::getWorkRate() const
 {
 	return m_iWorkRate;
 }
+// WTP, Schmiddie, Availability Change Project
+int CvProfessionInfo::getGameYearAvailable() const
+{
+	return m_iGameYearAvailable;
+}
+
+int CvProfessionInfo::getGameYearObsolete() const
+{
+	return m_iGameYearObsolete;
+}
+// WTP, Schmiddie, Availability Change Project
 int CvProfessionInfo::getMissionaryRate() const
 {
 	return m_iMissionaryRate;
@@ -1790,10 +1802,6 @@ int CvProfessionInfo::getYieldsConsumedPercent() const
 // Ramstomp - end
 // R&R, ray , MYCP partially based on code of Aymerick - END
 // Ramstormp, PTSD, Profession Year Availability - start
-int CvProfessionInfo::getGameYearAvailable() const
-{
-	return m_iGameYearAvailable;
-}
 // Ramstormp - end
 int CvProfessionInfo::getDefaultUnitAIType() const
 {
@@ -1803,6 +1811,11 @@ int CvProfessionInfo::getDefaultUnitAIType() const
 const InfoArray<YieldTypes, int>& CvProfessionInfo::getYieldDemands() const
 {
 	return m_info_YieldDemands;
+}
+
+int CvProfessionInfo::getYieldDemand(int iYield) const
+{
+	return m_info_YieldDemands.get(static_cast<YieldTypes>(iYield));
 }
 
 bool CvProfessionInfo::isWorkSlot() const
@@ -1979,10 +1992,11 @@ bool CvProfessionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iBarracksSpaceNeededChange, "iBarracksSpaceNeededChange"); // WTP, ray, new Barracks System - START
 	pXML->GetChildXmlValByName(&m_iMovesChange, "iMovesChange");
 	pXML->GetChildXmlValByName(&m_iWorkRate, "iWorkRate");
-	pXML->GetChildXmlValByName(&m_iMissionaryRate, "iMissionaryRate");
+	pXML->GetChildXmlValByName(&m_iGameYearAvailable, "iGameYearAvailable");
+	pXML->GetChildXmlValByName(&m_iGameYearObsolete, "iGameYearObsolete");  // WTP, Schmiddie, Availability Change Project
+	pXML->GetChildXmlValByName(&m_iMissionaryRate, "iMissionaryRate");  // WTP, Schmiddie, Availability Change Project
 	pXML->GetChildXmlValByName(&m_iNativeTradeRate, "iNativeTradeRate"); // WTP, ray, Native Trade Posts - START
 	pXML->GetChildXmlValByName(&m_iYieldsConsumedPercent, "iYieldsConsumedPercent", 100); // Ramstormp, PTSD, Profession Yields Consumed Percent
-	pXML->GetChildXmlValByName(&m_iGameYearAvailable, "iGameYearAvailable"); // Ramstormp, PTSD, Game Year Availability
 	pXML->GetChildXmlValByName(&m_iPowerValue, "iPower");
 	pXML->GetChildXmlValByName(&m_iAssetValue, "iAsset");
 	pXML->GetChildXmlValByName(&m_bWorkPlot, "bWorkPlot");
@@ -2862,11 +2876,12 @@ m_iTeachLevel(3),
 m_fNBMOD_REF_StrengthWeight(1.0),
 /** NBMOD REF **/
 m_iAIWeight(0),
+m_iGameYearAvailable(0),  // WTP, Schmiddie, Availability Change Project
+m_iGameYearObsolete(0),  // WTP, Schmiddie, Availability Change Project
 m_iHurryCostModifier(0),
 m_iProductionWhenUsed(0), // WTP, ray, Construction Supplies - START
 m_iExpeditionSuppliesWhenUsed(0), // Ramstormp, PTSD, Expedition Supplies
 m_iEuropeCost(0),
-m_iGameYearAvailable(0), // Ramstormp, PTSD, Unit Year Availability
 m_iEuropeCostIncrease(0),
 /*** TRIANGLETRADE 10/24/08 by DPII ***/
 m_iAfricaCost(0),
@@ -2882,6 +2897,8 @@ m_iAdvancedStartCost(0),
 m_iAdvancedStartCostIncrease(0),
 m_iMinAreaSize(0),
 m_iMoves(0),
+m_iNavalControlCost(0), // WTP, Schmiddie, Naval Control Movement 
+m_iNavalControlRadius(0), // WTP, Schmiddie, Naval Control Movement
 m_iWorkRate(0),
 m_iWorkRateModifier(0),
 m_iGoldFromGoodiesAndChiefsModifier(0), // WTP, ray, Scout Gold Modifier for Goodies and Chiefs at Unit - START
@@ -2925,21 +2942,19 @@ m_bNoBadGoodies(false),
 m_bOnlyDefensive(false),
 m_bNoCapture(false),
 m_bQuickCombat(false),
-m_bRivalTerritory(false),
 m_bMilitaryProduction(false),
 m_bFound(false),
 m_bInvisible(false),
 m_bNoDefensiveBonus(false),
-m_bCanMoveImpassable(false),
-m_bCanMoveAllTerrain(false),
-m_bFlatMovementCost(false),
-m_bIgnoreTerrainCost(false),
 m_bMechanized(false),
 m_bLineOfSight(false),
 m_bHiddenNationality(false),
+m_bCanSailToEurope(true), // WTP, Schmiddie, Unit Travel Restrictions
+m_bCanSailToAfrica(true), // WTP, Schmiddie, Unit Travel Restrictions
 m_bSlaveShip(false), // WTP, ray Slave Ship
 m_bTreasureShip(false), // WTP, ray Treasure Ship
 m_bTroopShip(false), // WTP, ray Troop Ship
+m_iREFShipClass(0), // WTP, Schmiddie, REF Navy Modernization
 m_bAlwaysHostile(false),
 m_bTreasure(false),
 m_eEthnicity(NO_ETHNICITY), // WTP, ray, Ethnically correct Population Growth - START
@@ -2969,15 +2984,10 @@ m_bGatherBoat(false),
 m_bAnimal(false),
 // < JAnimals Mod End >
 m_eLeaderPromotion(NO_PROMOTION),
-/// Move Into Peak - start - Nightinggale
-m_bMoveIntoPeak(false),
-/// Move Into Peak - end - Nightinggale
 m_abUpgradeUnitClass(NULL),
 m_abUnitAIType(NULL),
 m_abNotUnitAIType(NULL),
 m_abBuilds(NULL),
-m_abTerrainImpassable(NULL),
-m_abFeatureImpassable(NULL),
 // < JAnimals Mod Start >
 m_abTerrainNative(NULL),
 // < JAnimals Mod End >
@@ -3005,6 +3015,7 @@ m_abProfessionsNotAllowed(NULL),
 m_abPrereqOrBuilding(NULL),
 m_paszUnitNames(NULL)
 {
+	m_baseMovementAbility.reset();
 }
 //------------------------------------------------------------------------------------------------------
 //
@@ -3019,8 +3030,8 @@ CvUnitInfo::~CvUnitInfo()
 	SAFE_DELETE_ARRAY(m_abUnitAIType);
 	SAFE_DELETE_ARRAY(m_abNotUnitAIType);
 	SAFE_DELETE_ARRAY(m_abBuilds);
-	SAFE_DELETE_ARRAY(m_abTerrainImpassable);
-	SAFE_DELETE_ARRAY(m_abFeatureImpassable);
+	SAFE_DELETE_ARRAY(m_baseMovementAbility.m_abTerrainImpassable);
+	SAFE_DELETE_ARRAY(m_baseMovementAbility.m_abFeatureImpassable);
 	// < JAnimals Mod Start >
 	SAFE_DELETE_ARRAY(m_abTerrainNative);
 	// < JAnimals Mod End >
@@ -3052,6 +3063,17 @@ int CvUnitInfo::getAIWeight() const
 {
 	return m_iAIWeight;
 }
+// WTP, Schmiddie, Availability Change Project Start
+int CvUnitInfo::getGameYearAvailable() const
+{
+	return m_iGameYearAvailable;
+}
+
+int CvUnitInfo::getGameYearObsolete() const
+{
+	return m_iGameYearObsolete;
+}
+// WTP, Schmiddie, Availability Change Project End
 int CvUnitInfo::getHurryCostModifier() const
 {
 	return m_iHurryCostModifier;
@@ -3074,17 +3096,12 @@ int CvUnitInfo::getEuropeCost() const
 	return m_iEuropeCost;
 }
 // Ramstormp, PTSD, Unit Year Availability - start
-int CvUnitInfo::getGameYearAvailable() const
-{
-	return m_iGameYearAvailable;
-}
 
 // Ramstormp - end
 int CvUnitInfo::getEuropeCostIncrease() const
 {
 	return m_iEuropeCostIncrease;
 }
-
 /*** TRIANGLETRADE 10/24/08 by DPII ***/
 int CvUnitInfo::getAfricaCost() const
 {
@@ -3131,6 +3148,17 @@ int CvUnitInfo::getMoves() const
 {
 	return m_iMoves;
 }
+// WTP, Schmiddie, Naval Control Movement - START
+int CvUnitInfo::getNavalControlCost() const
+{
+	return m_iNavalControlCost;
+}
+
+int CvUnitInfo::getNavalControlRadius() const
+{
+	return m_iNavalControlRadius;
+}
+// WTP, Schmiddie, Naval Control Movement - END
 int CvUnitInfo::getWorkRate() const
 {
 	return m_iWorkRate;
@@ -3333,7 +3361,7 @@ bool CvUnitInfo::isQuickCombat() const
 }
 bool CvUnitInfo::isRivalTerritory() const
 {
-	return m_bRivalTerritory;
+	return m_baseMovementAbility.m_bRivalTerritory;
 }
 bool CvUnitInfo::isMilitaryProduction() const
 {
@@ -3357,19 +3385,19 @@ bool CvUnitInfo::isNoDefensiveBonus() const
 }
 bool CvUnitInfo::isCanMoveImpassable() const
 {
-	return m_bCanMoveImpassable;
+	return m_baseMovementAbility.m_bCanMoveImpassable;
 }
 bool CvUnitInfo::isCanMoveAllTerrain() const
 {
-	return m_bCanMoveAllTerrain;
+	return m_baseMovementAbility.m_bCanMoveAllTerrain;
 }
 bool CvUnitInfo::isFlatMovementCost() const
 {
-	return m_bFlatMovementCost;
+	return m_baseMovementAbility.m_bFlatMovementCost;
 }
 bool CvUnitInfo::isIgnoreTerrainCost() const
 {
-	return m_bIgnoreTerrainCost;
+	return m_baseMovementAbility.m_bIgnoreTerrainCost;
 }
 bool CvUnitInfo::isMechUnit() const
 {
@@ -3383,6 +3411,17 @@ bool CvUnitInfo::isHiddenNationality() const
 {
 	return m_bHiddenNationality;
 }
+// WTP, Schmiddie, Unit Travel Restrictions - START
+bool CvUnitInfo::canSailToEurope() const
+{
+	return m_bCanSailToEurope;
+}
+
+bool CvUnitInfo::canSailToAfrica() const
+{
+	return m_bCanSailToAfrica;
+}
+// WTP, Schmiddie, Unit Travel Restrictions - END
 // WTP, ray Slave Ship - START
 bool CvUnitInfo::isSlaveShip() const
 {
@@ -3403,7 +3442,12 @@ bool CvUnitInfo::isTroopShip() const
 	return m_bTroopShip;
 }
 // WTP, ray Troop Ship - END
-
+//WTP, Schmiddie, REF modernization 
+int CvUnitInfo::getREFShipClass() const
+{
+	return m_iREFShipClass;
+}
+//WTP, Schmiddie, REF modernization 
 bool CvUnitInfo::isAlwaysHostile() const
 {
 	return m_bAlwaysHostile;
@@ -3636,13 +3680,13 @@ bool CvUnitInfo::getTerrainImpassable(int i) const
 {
 	FAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
 	FAssertMsg(i > -1, "Index out of bounds");
-	return m_abTerrainImpassable ? m_abTerrainImpassable[i] : false;
+	return m_baseMovementAbility.m_abTerrainImpassable ? m_baseMovementAbility.m_abTerrainImpassable[i] : false;
 }
 bool CvUnitInfo::getFeatureImpassable(int i) const
 {
 	FAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
 	FAssertMsg(i > -1, "Index out of bounds");
-	return m_abFeatureImpassable ? m_abFeatureImpassable[i] : false;
+	return m_baseMovementAbility.m_abFeatureImpassable ? m_baseMovementAbility.m_abFeatureImpassable[i] : false;
 }
 
 // < JAnimals Mod Start >
@@ -3888,15 +3932,15 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bOnlyDefensive);
 	stream->Read(&m_bNoCapture);
 	stream->Read(&m_bQuickCombat);
-	stream->Read(&m_bRivalTerritory);
+	stream->Read(&m_baseMovementAbility.m_bRivalTerritory);
 	stream->Read(&m_bMilitaryProduction);
 	stream->Read(&m_bFound);
 	stream->Read(&m_bInvisible);
 	stream->Read(&m_bNoDefensiveBonus);
-	stream->Read(&m_bCanMoveImpassable);
-	stream->Read(&m_bCanMoveAllTerrain);
-	stream->Read(&m_bFlatMovementCost);
-	stream->Read(&m_bIgnoreTerrainCost);
+	stream->Read(&m_baseMovementAbility.m_bCanMoveImpassable);
+	stream->Read(&m_baseMovementAbility.m_bCanMoveAllTerrain);
+	stream->Read(&m_baseMovementAbility.m_bFlatMovementCost);
+	stream->Read(&m_baseMovementAbility.m_bIgnoreTerrainCost);
 	stream->Read(&m_bMechanized);
 	stream->Read(&m_bLineOfSight);
 	stream->Read(&m_bHiddenNationality);
@@ -3994,12 +4038,12 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	SAFE_DELETE_ARRAY(m_abBuilds);
 	m_abBuilds = new bool[GC.getNumBuildInfos()];
 	stream->Read(GC.getNumBuildInfos(), m_abBuilds);
-	SAFE_DELETE_ARRAY(m_abTerrainImpassable);
-	m_abTerrainImpassable = new bool[GC.getNumTerrainInfos()];
-	stream->Read(GC.getNumTerrainInfos(), m_abTerrainImpassable);
-	SAFE_DELETE_ARRAY(m_abFeatureImpassable);
-	m_abFeatureImpassable = new bool[GC.getNumFeatureInfos()];
-	stream->Read(GC.getNumFeatureInfos(), m_abFeatureImpassable);
+	SAFE_DELETE_ARRAY(m_baseMovementAbility.m_abTerrainImpassable);
+	m_baseMovementAbility.m_abTerrainImpassable = new bool[GC.getNumTerrainInfos()];
+	stream->Read(GC.getNumTerrainInfos(), m_baseMovementAbility.m_abTerrainImpassable);
+	SAFE_DELETE_ARRAY(m_baseMovementAbility.m_abFeatureImpassable);
+	m_baseMovementAbility.m_abFeatureImpassable = new bool[GC.getNumFeatureInfos()];
+	stream->Read(GC.getNumFeatureInfos(), m_baseMovementAbility.m_abFeatureImpassable);
 	// < JAnimals Mod Start >
 	SAFE_DELETE_ARRAY(m_abTerrainNative);
 	m_abTerrainNative = new bool[GC.getNumTerrainInfos()];
@@ -4117,15 +4161,15 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bOnlyDefensive);
 	stream->Write(m_bNoCapture);
 	stream->Write(m_bQuickCombat);
-	stream->Write(m_bRivalTerritory);
+	stream->Write(m_baseMovementAbility.m_bRivalTerritory);
 	stream->Write(m_bMilitaryProduction);
 	stream->Write(m_bFound);
 	stream->Write(m_bInvisible);
 	stream->Write(m_bNoDefensiveBonus);
-	stream->Write(m_bCanMoveImpassable);
-	stream->Write(m_bCanMoveAllTerrain);
-	stream->Write(m_bFlatMovementCost);
-	stream->Write(m_bIgnoreTerrainCost);
+	stream->Write(m_baseMovementAbility.m_bCanMoveImpassable);
+	stream->Write(m_baseMovementAbility.m_bCanMoveAllTerrain);
+	stream->Write(m_baseMovementAbility.m_bFlatMovementCost);
+	stream->Write(m_baseMovementAbility.m_bIgnoreTerrainCost);
 	stream->Write(m_bMechanized);
 	stream->Write(m_bLineOfSight);
 	stream->Write(m_bHiddenNationality);
@@ -4183,8 +4227,8 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	stream->Write(NUM_UNITAI_TYPES, m_abUnitAIType);
 	stream->Write(NUM_UNITAI_TYPES, m_abNotUnitAIType);
 	stream->Write(GC.getNumBuildInfos(), m_abBuilds);
-	stream->Write(GC.getNumTerrainInfos(), m_abTerrainImpassable);
-	stream->Write(GC.getNumFeatureInfos(), m_abFeatureImpassable);
+	stream->Write(GC.getNumTerrainInfos(), m_baseMovementAbility.m_abTerrainImpassable);
+	stream->Write(GC.getNumFeatureInfos(), m_baseMovementAbility.m_abFeatureImpassable);
 	// < JAnimals Mod Start >
 	stream->Write(GC.getNumTerrainInfos(), m_abTerrainNative);
 	// < JAnimals Mod End >
@@ -4259,21 +4303,24 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bOnlyDefensive, "bOnlyDefensive");
 	pXML->GetChildXmlValByName(&m_bNoCapture, "bNoCapture");
 	pXML->GetChildXmlValByName(&m_bQuickCombat, "bQuickCombat");
-	pXML->GetChildXmlValByName(&m_bRivalTerritory, "bRivalTerritory");
+	pXML->GetChildXmlValByName(&m_baseMovementAbility.m_bRivalTerritory, "bRivalTerritory");
 	pXML->GetChildXmlValByName(&m_bMilitaryProduction, "bMilitaryProduction");
 	pXML->GetChildXmlValByName(&m_bFound, "bFound");
 	pXML->GetChildXmlValByName(&m_bInvisible, "bInvisible");
 	pXML->GetChildXmlValByName(&m_bNoDefensiveBonus, "bNoDefensiveBonus");
-	pXML->GetChildXmlValByName(&m_bCanMoveImpassable, "bCanMoveImpassable");
-	pXML->GetChildXmlValByName(&m_bCanMoveAllTerrain, "bCanMoveAllTerrain");
-	pXML->GetChildXmlValByName(&m_bFlatMovementCost, "bFlatMovementCost");
-	pXML->GetChildXmlValByName(&m_bIgnoreTerrainCost, "bIgnoreTerrainCost");
+	pXML->GetChildXmlValByName(&m_baseMovementAbility.m_bCanMoveImpassable, "bCanMoveImpassable");
+	pXML->GetChildXmlValByName(&m_baseMovementAbility.m_bCanMoveAllTerrain, "bCanMoveAllTerrain");
+	pXML->GetChildXmlValByName(&m_baseMovementAbility.m_bFlatMovementCost, "bFlatMovementCost");
+	pXML->GetChildXmlValByName(&m_baseMovementAbility.m_bIgnoreTerrainCost, "bIgnoreTerrainCost");
 	pXML->GetChildXmlValByName(&m_bMechanized,"bMechanized",false);
 	pXML->GetChildXmlValByName(&m_bLineOfSight,"bLineOfSight",false);
 	pXML->GetChildXmlValByName(&m_bHiddenNationality,"bHiddenNationality",false);
+	pXML->GetChildXmlValByName(&m_bCanSailToEurope,"bCanSailToEurope",true); // WTP, Schmiddie, Unit Travel Restrictions
+	pXML->GetChildXmlValByName(&m_bCanSailToAfrica,"bCanSailToAfrica",true); // WTP, Schmiddie, Unit Travel Restrictions
 	pXML->GetChildXmlValByName(&m_bSlaveShip,"bSlaveShip",false); // WTP, ray Slave Ship
 	pXML->GetChildXmlValByName(&m_bTreasureShip,"bTreasureShip",false); // WTP, ray Treasure Ship
 	pXML->GetChildXmlValByName(&m_bTroopShip,"bTroopShip",false); // WTP, ray Troop Ship
+	pXML->GetChildXmlValByName(&m_iREFShipClass, "iREFShipClass"); // WTP, Schmiddie, REF Navy Modernization
 	pXML->GetChildXmlValByName(&m_bAlwaysHostile,"bAlwaysHostile",false);
 	pXML->GetChildXmlValByName(&m_bTreasure,"bTreasure",false);
 	pXML->GetEnum(getType(), m_eEthnicity, "eEthnicity", false); // WTP, ray, Ethnically correct Population Growth - START
@@ -4306,7 +4353,7 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bAnimal, "bAnimal", false);
 	// < JAnimals Mod End >
 	/// Move Into Peak - start - Nightinggale
-	pXML->GetChildXmlValByName(&m_bMoveIntoPeak, "bMoveIntoPeak");
+	pXML->GetChildXmlValByName(&m_baseMovementAbility.m_bMoveIntoPeak, "bMoveIntoPeak");
 	/// Move Into Peak - end - Nightinggale
 	pXML->SetVariableListTagPair(&m_abUpgradeUnitClass, "UnitClassUpgrades", GC.getNumUnitClassInfos(), false);
 	pXML->SetVariableListTagPair(&m_abUnitAIType, "UnitAIs", NUM_UNITAI_TYPES, false);
@@ -4317,13 +4364,14 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_abPrereqOrBuilding, "PrereqOrBuildings", GC.getNumBuildingClassInfos(), false);
 	pXML->SetVariableListTagPair(&m_aiProductionTraits, "ProductionTraits", GC.getNumTraitInfos(), 0);
 	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");
+	pXML->GetChildXmlValByName(&m_iGameYearAvailable, "iGameYearAvailable");  // WTP, Schmiddie, Availability Change Project
+	pXML->GetChildXmlValByName(&m_iGameYearObsolete, "iGameYearObsolete");  // WTP, Schmiddie, Availability Change Project
 	pXML->GetChildXmlValByName(&m_iHurryCostModifier, "iHurryCostModifier");
 	pXML->GetChildXmlValByName(&m_iProductionWhenUsed, "iProductionWhenUsed"); // WTP, ray, Construction Supplies - START
 	pXML->GetChildXmlValByName(&m_iExpeditionSuppliesWhenUsed, "iExpeditionSuppliesWhenUsed"); // Ramstormp, PTSD, Expedition Supplies
 	pXML->GetChildXmlValByName(&m_iAdvancedStartCost, "iAdvancedStartCost");
 	pXML->GetChildXmlValByName(&m_iAdvancedStartCostIncrease, "iAdvancedStartCostIncrease");
 	pXML->GetChildXmlValByName(&m_iEuropeCost, "iEuropeCost");
-	pXML->GetChildXmlValByName(&m_iGameYearAvailable, "iGameYearAvailable"); // Ramstormp, PTSD, Unit Year Availability
 	pXML->GetChildXmlValByName(&m_iEuropeCostIncrease, "iEuropeCostIncrease");
 	/*** TRIANGLETRADE 10/24/08 by DPII ***/
 	pXML->GetChildXmlValByName(&m_iAfricaCost, "iAfricaCost", -1);
@@ -4337,13 +4385,15 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iImmigrationWeightDecay, "iImmigrationWeightDecay");
 	pXML->GetChildXmlValByName(&m_iMinAreaSize, "iMinAreaSize");
 	pXML->GetChildXmlValByName(&m_iMoves, "iMoves");
+	pXML->GetChildXmlValByName(&m_iNavalControlCost, "iNavalControlCost", 0); // WTP, Schmiddie, Naval Control Movement 
+	pXML->GetChildXmlValByName(&m_iNavalControlRadius, "iNavalControlRadius", 0); // WTP, Schmiddie, Naval Control Movement
 	pXML->GetChildXmlValByName(&m_iWorkRate, "iWorkRate");
 	pXML->GetChildXmlValByName(&m_iWorkRateModifier, "iWorkRateModifier");
 	pXML->GetChildXmlValByName(&m_iGoldFromGoodiesAndChiefsModifier, "iGoldFromGoodiesAndChiefsModifier"); // WTP, ray, Scout Gold Modifier for Goodies and Chiefs at Unit - START
 	pXML->GetChildXmlValByName(&m_iMissionaryRateModifier, "iMissionaryRateModifier");
 	pXML->GetChildXmlValByName(&m_iNativeTradeRateModifier, "iNativeTradeRateModifier"); // WTP, ray, Native Trade Posts - START
-	pXML->SetVariableListTagPair(&m_abTerrainImpassable, "TerrainImpassables", GC.getNumTerrainInfos(), false);
-	pXML->SetVariableListTagPair(&m_abFeatureImpassable, "FeatureImpassables", GC.getNumFeatureInfos(), false);
+	pXML->SetVariableListTagPair(&m_baseMovementAbility.m_abTerrainImpassable, "TerrainImpassables", GC.getNumTerrainInfos(), false);
+	pXML->SetVariableListTagPair(&m_baseMovementAbility.m_abFeatureImpassable, "FeatureImpassables", GC.getNumFeatureInfos(), false);
 	// < JAnimals Mod Start >
 	pXML->SetVariableListTagPair(&m_abTerrainNative, "TerrainNatives", GC.getNumTerrainInfos(), false);
 	// < JAnimals Mod End >
@@ -5220,6 +5270,7 @@ m_iMaxStartEra(NO_ERA),
 m_iFreePromotion(NO_PROMOTION),
 m_iRouteTypeCreated(NO_ROUTE), //ray, removing hardcoded Roads for Buildings
 m_iAIWeight(0),
+m_iGameYearAvailable(0),  // WTP, Schmiddie, Availability Change Project
 m_iHurryCostModifier(0),
 m_iAdvancedStartCost(0),
 m_iAdvancedStartCostIncrease(0),
@@ -5238,7 +5289,6 @@ m_iAssetValue(0),
 m_iPowerValue(0),
 m_iYieldStorage(0),
 m_iFoodStorage(0), // Ramstormp, PTSD, Food Storage
-m_iGameYearAvailable(0), // Ramstormp, PTSD, Game Year Available for Buildings
 m_iMaxHarbourSpaceProvided(0), // WTP, ray, new Harbour System - START
 m_iMaxBarracksSpaceProvided(0), // WTP, ray, new Barracks System - START
 m_iSpecialBuildingType(NO_SPECIALBUILDING),
@@ -5328,6 +5378,12 @@ int CvBuildingInfo::getAIWeight() const
 {
 	return m_iAIWeight;
 }
+// WTP, Schmiddie, Availability Change Project
+int CvBuildingInfo::getGameYearAvailable() const
+{
+	return m_iGameYearAvailable;
+}
+// WTP, Schmiddie, Availability Change Project
 int CvBuildingInfo::getHurryCostModifier() const
 {
 	return m_iHurryCostModifier;
@@ -5403,10 +5459,6 @@ int CvBuildingInfo::getFoodStorage() const
 }
 // Ramstormp - end
 // Ramstormp, PTSD, Game Year Available for Buildings - start
-int CvBuildingInfo::getGameYearAvailable() const
-{
-	return m_iGameYearAvailable;
-}
 // Ramstormp - end
 // WTP, ray, new Harbour System - START
 int CvBuildingInfo::getMaxHarbourSpaceProvided() const
@@ -5910,6 +5962,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bNeverCapture, "bNeverCapture");
 	pXML->GetChildXmlValByName(&m_bCenterInCity, "bCenterInCity");
 	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");
+	pXML->GetChildXmlValByName(&m_iGameYearAvailable, "iGameYearAvailable");  // WTP, Schmiddie, Availability Change Project
 	pXML->GetChildXmlValByName(&m_iHurryCostModifier, "iHurryCostModifier");
 	pXML->GetChildXmlValByName(&m_iAdvancedStartCost, "iAdvancedStartCost");
 	pXML->GetChildXmlValByName(&m_iAdvancedStartCostIncrease, "iAdvancedStartCostIncrease");
@@ -5936,7 +5989,6 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iPowerValue, "iPower");
 	pXML->GetChildXmlValByName(&m_iYieldStorage, "iYieldStorage");
 	pXML->GetChildXmlValByName(&m_iFoodStorage, "iFoodStorage"); // Ramstormp, PTSD, Food Storage
-	pXML->GetChildXmlValByName(&m_iGameYearAvailable, "iGameYearAvailable"); // Ramstormp, PTSD, Game Year Available for Buildings
 	pXML->GetChildXmlValByName(&m_iMaxHarbourSpaceProvided, "iMaxHarbourSpaceProvided"); // WTP, ray, new Harbour System - START
 	pXML->GetChildXmlValByName(&m_iMaxBarracksSpaceProvided, "iMaxBarracksSpaceProvided"); // WTP, ray, new Barracks System - START
 	pXML->GetChildXmlValByName(&m_fVisibilityPriority, "fVisibilityPriority");
@@ -8560,6 +8612,7 @@ m_aiRiverSideYieldChange(NULL),
 m_aiHillsYieldChange(NULL),
 m_abTerrainMakesValid(NULL),
 m_abFeatureMakesValid(NULL),
+m_aiFeatureYieldIncrease(NULL),
 m_paImprovementBonus(NULL)
 {
 }
@@ -8578,6 +8631,7 @@ CvImprovementInfo::~CvImprovementInfo()
 	SAFE_DELETE_ARRAY(m_aiHillsYieldChange);
 	SAFE_DELETE_ARRAY(m_abTerrainMakesValid);
 	SAFE_DELETE_ARRAY(m_abFeatureMakesValid);
+	SAFE_DELETE_ARRAY(m_aiFeatureYieldIncrease);
 	SAFE_DELETE_ARRAY(m_paImprovementBonus);
 	for (uint iI=0;iI<m_aaiRouteYieldChanges.size();iI++)
 		{
@@ -8866,6 +8920,12 @@ bool CvImprovementInfo::getFeatureMakesValid(int i) const
 	FAssertMsg(i > -1, "Index out of bounds");
 	return m_abFeatureMakesValid ? m_abFeatureMakesValid[i] : false;
 }
+int CvImprovementInfo::getFeatureYieldIncrease(int i) const
+{
+	FAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_aiFeatureYieldIncrease ? m_aiFeatureYieldIncrease[i] : 0;
+}
 int CvImprovementInfo::getRouteYieldChanges(int i, int j) const
 {
 	FAssertMsg(i < GC.getNumRouteInfos(), "Index out of bounds");
@@ -8981,6 +9041,9 @@ void CvImprovementInfo::read(FDataStreamBase* stream)
 	SAFE_DELETE_ARRAY(m_abFeatureMakesValid);
 	m_abFeatureMakesValid = new bool[GC.getNumFeatureInfos()];
 	stream->Read(GC.getNumFeatureInfos(), m_abFeatureMakesValid);
+	SAFE_DELETE_ARRAY(m_aiFeatureYieldIncrease);
+	m_aiFeatureYieldIncrease = new int[GC.getNumFeatureInfos()];
+	stream->Read(GC.getNumFeatureInfos(), m_aiFeatureYieldIncrease);
 	SAFE_DELETE_ARRAY(m_paImprovementBonus);
 	m_paImprovementBonus = new CvImprovementBonusInfo[GC.getNumBonusInfos()];
 	for (int i = 0; i < GC.getNumBonusInfos(); i++)
@@ -9056,6 +9119,7 @@ void CvImprovementInfo::write(FDataStreamBase* stream)
 	stream->Write(NUM_YIELD_TYPES, m_aiHillsYieldChange);
 	stream->Write(GC.getNumTerrainInfos(), m_abTerrainMakesValid);
 	stream->Write(GC.getNumFeatureInfos(), m_abFeatureMakesValid);
+	stream->Write(GC.getNumFeatureInfos(), m_aiFeatureYieldIncrease);
 	int i;
 	for (i = 0; i < GC.getNumBonusInfos(); i++)
 	{
@@ -9125,6 +9189,7 @@ bool CvImprovementInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->SetVariableListTagPair(&m_abTerrainMakesValid, "TerrainMakesValids", GC.getNumTerrainInfos(), false);
 	pXML->SetVariableListTagPair(&m_abFeatureMakesValid, "FeatureMakesValids", GC.getNumFeatureInfos(), false);
+	pXML->SetVariableListTagPair(&m_aiFeatureYieldIncrease, "FeatureYieldIncreases", GC.getNumFeatureInfos(), 0);
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"BonusTypeStructs"))
 	{
 		// call the function that sets the bonus booleans
@@ -13984,7 +14049,7 @@ char const* CvGameText::getLanguageName(int iLanguageID)
 	case 17: return "Faroese";
 	case 18: return "Galician";
 	case 19: return "Icelandic";
-	case 20: return "PortugueseBR";
+	case 20: return "Portuguese";
 	case 21: return "PortuguesePT";
 	case 22: return "Norwegian";
 	case 23: return "Scottish";
@@ -14816,6 +14881,7 @@ CvEventTriggerInfo::CvEventTriggerInfo() :
 	m_iNumPlotsRequired(0),
 	m_iOtherPlayerShareBorders(0),
 	m_eCivic(NO_CIVIC),
+	m_eRequiredColonialStatus(COLONIAL_STATUS_ANY),
 	m_iMinPopulation(0),
 	m_iMaxPopulation(0),
 	m_iMinMapLandmass(0),
@@ -14829,6 +14895,7 @@ CvEventTriggerInfo::CvEventTriggerInfo() :
 	m_bRecurring(false),
 	m_bGlobal(false),
 	m_bPickPlayer(false),
+	m_bOtherPlayerPlotOwner(false),
 	m_bOtherPlayerWar(false),
 	m_bOtherPlayerAI(false),
 	m_bOtherPlayerNative(false),
@@ -14906,6 +14973,10 @@ int CvEventTriggerInfo::getOtherPlayerShareBorders() const
 CivicTypes CvEventTriggerInfo::getCivic() const
 {
 	return m_eCivic;
+}
+ColonialStatusTypes CvEventTriggerInfo::getRequiredColonialStatus() const
+{
+	return m_eRequiredColonialStatus;
 }
 int CvEventTriggerInfo::PY_getCivic() const
 {
@@ -15080,6 +15151,10 @@ bool CvEventTriggerInfo::isGlobal() const
 {
 	return m_bGlobal;
 }
+bool CvEventTriggerInfo::isOtherPlayerPlotOwner() const
+{
+	return m_bOtherPlayerPlotOwner;
+}
 bool CvEventTriggerInfo::isPickPlayer() const
 {
 	return m_bPickPlayer;
@@ -15178,6 +15253,7 @@ void CvEventTriggerInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iNumPlotsRequired);
 	stream->Read(&m_iOtherPlayerShareBorders);
 	stream->Read(&m_eCivic);
+	stream->Read(&m_eRequiredColonialStatus);
 	stream->Read(&m_iMinPopulation);
 	stream->Read(&m_iMaxPopulation);
 	stream->Read(&m_iMinMapLandmass);
@@ -15208,6 +15284,10 @@ void CvEventTriggerInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bProbabilityBuildingMultiply);
 	stream->Read(&m_bPrereqEventCity);
 	stream->Read(&m_bFrontPopup);
+	if (uiFlag > 1)
+	{
+		stream->Read(&m_bOtherPlayerPlotOwner);
+	}
 	stream->Read(&iNumElements);
 	m_aszText.clear();
 	for (int i = 0; i < iNumElements; ++i)
@@ -15239,7 +15319,7 @@ void CvEventTriggerInfo::read(FDataStreamBase* stream)
 void CvEventTriggerInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
-	uint uiFlag=1; // Added iMinTurn
+	uint uiFlag=2; // Added iMinTurn and bOtherPlayerPlotOwner
 	stream->Write(uiFlag);		// flag for expansion
 	stream->Write(m_iPercentGamesActive);
 	stream->Write(m_iProbability);
@@ -15248,6 +15328,7 @@ void CvEventTriggerInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iNumPlotsRequired);
 	stream->Write(m_iOtherPlayerShareBorders);
 	stream->Write(m_eCivic);
+	stream->Write(m_eRequiredColonialStatus);
 	stream->Write(m_iMinPopulation);
 	stream->Write(m_iMaxPopulation);
 	stream->Write(m_iMinMapLandmass);
@@ -15277,6 +15358,7 @@ void CvEventTriggerInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bProbabilityBuildingMultiply);
 	stream->Write(m_bPrereqEventCity);
 	stream->Write(m_bFrontPopup);
+	stream->Write(m_bOtherPlayerPlotOwner);
 	stream->Write(m_aszText.size());
 	for (std::vector<CvWString>::iterator it = m_aszText.begin(); it != m_aszText.end(); ++it)
 	{
@@ -15339,6 +15421,26 @@ bool CvEventTriggerInfo::read(CvXMLLoadUtility* pXML)
 	}
 
 	pXML->GetEnum(getType(), m_eCivic, "eCivic", false);
+	CvString szRequiredColonialStatus;
+	if (pXML->GetChildXmlValByName(szRequiredColonialStatus, "RequiredColonialStatus"))
+	{
+		if (szRequiredColonialStatus == "COLONIAL_STATUS_COLONIAL")
+		{
+			m_eRequiredColonialStatus = COLONIAL_STATUS_COLONIAL;
+		}
+		else if (szRequiredColonialStatus == "COLONIAL_STATUS_IN_REVOLUTION")
+		{
+			m_eRequiredColonialStatus = COLONIAL_STATUS_IN_REVOLUTION;
+		}
+		else if (szRequiredColonialStatus == "COLONIAL_STATUS_INDEPENDENT")
+		{
+			m_eRequiredColonialStatus = COLONIAL_STATUS_INDEPENDENT;
+		}
+		else
+		{
+			m_eRequiredColonialStatus = COLONIAL_STATUS_ANY;
+		}
+	}
 	pXML->GetChildXmlValByName(&m_iOtherPlayerShareBorders, "iOtherPlayerShareBorders");
 	pXML->GetChildXmlValByName(&m_iMinPopulation, "iMinPopulation");
 	pXML->GetChildXmlValByName(&m_iMaxPopulation, "iMaxPopulation");
@@ -15449,6 +15551,7 @@ bool CvEventTriggerInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bRecurring, "bRecurring");
 	pXML->GetChildXmlValByName(&m_bGlobal, "bGlobal");
 	pXML->GetChildXmlValByName(&m_bPickPlayer, "bPickPlayer");
+	pXML->GetChildXmlValByName(&m_bOtherPlayerPlotOwner, "bOtherPlayerPlotOwner");
 	pXML->GetChildXmlValByName(&m_bOtherPlayerWar, "bOtherPlayerWar");
 	pXML->GetChildXmlValByName(&m_bOtherPlayerAI, "bOtherPlayerAI");
 	pXML->GetChildXmlValByName(&m_bOtherPlayerNative, "bOtherPlayerNative");
@@ -16513,12 +16616,13 @@ bool CvMainMenuInfo::read(CvXMLLoadUtility* pXML)
 	}
 	return true;
 }
-
+//WTP, Schmiddie, Units Availability Change Projekt START
 CvFatherInfo::CvFatherInfo() :
 	m_eFatherCategory(NO_FATHERCATEGORY),
 	m_eTrait(NO_TRAIT),
 	m_eCivEffect(NO_CIV_EFFECT),
 	m_aiFreeUnits(NULL),
+	m_aiAlternativeFreeUnits(NULL),
 	m_aiPointCost(NULL),
 	m_abRevealImprovement(NULL)
 {
@@ -16527,10 +16631,11 @@ CvFatherInfo::CvFatherInfo() :
 CvFatherInfo::~CvFatherInfo()
 {
 	SAFE_DELETE_ARRAY(m_aiFreeUnits);
+	SAFE_DELETE_ARRAY(m_aiAlternativeFreeUnits);
 	SAFE_DELETE_ARRAY(m_aiPointCost);
 	SAFE_DELETE_ARRAY(m_abRevealImprovement);
 }
-
+//WTP, Schmiddie, Units Availability Change Projekt END
 FatherCategoryTypes CvFatherInfo::getFatherCategory() const
 {
 	return m_eFatherCategory;
@@ -16561,7 +16666,13 @@ int CvFatherInfo::getFreeUnits(int iUnitClass) const
 	FAssert(iUnitClass >= 0 && iUnitClass < GC.getNumUnitClassInfos());
 	return m_aiFreeUnits ? m_aiFreeUnits[iUnitClass] : -1;
 }
-
+//WTP, Schmiddie, Units Availability Change Projekt START
+int CvFatherInfo::getAlternativeFreeUnitClass(int iUnitClass) const
+{
+	FAssert(iUnitClass >= 0 && iUnitClass < GC.getNumUnitClassInfos());
+	return m_aiAlternativeFreeUnits ? m_aiAlternativeFreeUnits[iUnitClass] : NO_UNITCLASS;
+}
+//WTP, Schmiddie, Units Availability Change Projekt END
 int CvFatherInfo::getPointCost(int i) const
 {
 	FAssert((i >= 0) && (i < GC.getNumFatherPointInfos()));
@@ -16593,7 +16704,7 @@ const char* CvFatherInfo::getSoundMP() const
 {
 	return m_szSoundMP;
 }
-
+//WTP, Schmiddie, Units Availability Change Projekt START
 void CvFatherInfo::read(FDataStreamBase* stream)
 {
 	CvInfoBase::read(stream);
@@ -16606,6 +16717,10 @@ void CvFatherInfo::read(FDataStreamBase* stream)
 	SAFE_DELETE_ARRAY(m_aiFreeUnits);
 	m_aiFreeUnits = new int [GC.getNumUnitClassInfos()];
 	stream->Read(GC.getNumUnitClassInfos(), m_aiFreeUnits);
+
+	SAFE_DELETE_ARRAY(m_aiAlternativeFreeUnits);
+	m_aiAlternativeFreeUnits = new int [GC.getNumUnitClassInfos()];
+	stream->Read(GC.getNumUnitClassInfos(), m_aiAlternativeFreeUnits);
 
 	SAFE_DELETE_ARRAY(m_aiPointCost);
 	m_aiPointCost = new int [GC.getNumFatherPointInfos()];
@@ -16630,6 +16745,7 @@ void CvFatherInfo::write(FDataStreamBase* stream)
 	//stream->Write(m_iFatherCategory);
 	stream->Write(m_eTrait);
 	stream->Write(GC.getNumUnitClassInfos(), m_aiFreeUnits);
+	stream->Write(GC.getNumUnitClassInfos(), m_aiAlternativeFreeUnits);
 	stream->Write(GC.getNumFatherPointInfos(), m_aiPointCost);
 	stream->Write(GC.getNumImprovementInfos(), m_abRevealImprovement);
 	stream->WriteString(m_szQuoteKey);
@@ -16653,6 +16769,43 @@ bool CvFatherInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetEnum(getType(), m_eCivEffect, "eCivEffect", false);
 
 	pXML->SetVariableListTagPair(&m_aiFreeUnits, "FreeUnits", GC.getNumUnitClassInfos(), 0);
+
+	SAFE_DELETE_ARRAY(m_aiAlternativeFreeUnits);
+	pXML->InitList(&m_aiAlternativeFreeUnits, GC.getNumUnitClassInfos(), (int)NO_UNITCLASS);
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FreeUnits"))
+	{
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FreeUnit"))
+		{
+			do
+			{
+				CvString szUnitClass;
+				CvString szAlternativeUnitClass;
+
+				pXML->GetChildXmlValByName(szUnitClass, "UnitClass");
+
+				const int iUnitClass = pXML->FindInInfoClass(szUnitClass);
+
+				if (iUnitClass != -1)
+				{
+					if (pXML->GetChildXmlValByName(szAlternativeUnitClass, "AlternativeUnitClass"))
+					{
+						const int iAlternativeUnitClass = pXML->FindInInfoClass(szAlternativeUnitClass);
+
+						if (iAlternativeUnitClass != -1)
+						{
+							m_aiAlternativeFreeUnits[iUnitClass] = iAlternativeUnitClass;
+						}
+					}
+				}
+			} while (gDLL->getXMLIFace()->NextSibling(pXML->GetXML()));
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
 	pXML->SetVariableListTagPair(&m_aiPointCost, "FatherPointCosts", GC.getNumFatherPointInfos(), 0);
 	pXML->SetVariableListTagPair(&m_abRevealImprovement, "RevealImprovements", GC.getNumImprovementInfos(), false);
 
@@ -16661,7 +16814,7 @@ bool CvFatherInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(m_szSoundMP, "SoundMP");
 	return true;
 }
-
+//WTP, Schmiddie, Units Availability Change Projekt END
 CvFatherPointInfo::CvFatherPointInfo() :
 	m_iChar(0),
 	m_iFontButtonIndex(0),

@@ -79,6 +79,8 @@ public:
 	int countNumBuildings(int /*BuildingTypes*/ eBuilding);
 	bool canContact(int /*PlayerTypes*/ ePlayer);
 	void contact(int /*PlayerTypes*/ ePlayer);
+	bool triggerEuropeanWarDemand(int /*PlayerTypes*/ eEnemyPlayer); // WTP Schmiddie King demands war exposed to Python
+	void modernizeRevolutionEuropeNavy(); // WTP, Schmiddie, Availability Change Project
 	bool canTradeWith(int /*PlayerTypes*/ eWhoTo);
 	bool canTradeItem(int /*PlayerTypes*/ eWhoTo, TradeData item, bool bTestDenial);
 	DenialTypes getTradeDenial(int /*PlayerTypes*/ eWhoTo, TradeData item);
@@ -96,6 +98,7 @@ public:
 	bool canFound(int iX, int iY);
 	void found(int iX, int iY);
 	bool canTrain(int /*UnitTypes*/ eUnit, bool bContinue, bool bTestVisible);
+	bool isUnitWithinGameYearWindow(int /*UnitTypes*/ eUnit); // WTP, Schmiddie Availability Change Project
 	bool canConstruct(int /*BuildingTypes*/eBuilding, bool bContinue, bool bTestVisible, bool bIgnoreCost);
 	int getUnitYieldProductionNeeded(int /*UnitTypes*/ eUnit, int /*YieldTypes*/ eYield) const;
 	int getBuildingYieldProductionNeeded(int /*BuildingTypes*/ eBuilding, int /*YieldTypes*/ eYield) const;
@@ -308,6 +311,7 @@ public:
 	CyUnit* buyYieldUnitFromEurope(int /*YieldTypes*/ eYield, int iAmount, CyUnit* pTransport);
 	int getEuropeUnitBuyPrice(int /*UnitTypes*/ eUnit);
 	CyUnit* buyEuropeUnit(int /*UnitTypes*/ eUnit);
+	CyUnit* grantEuropeUnit(int /*UnitTypes*/ eUnit);
 	int getYieldBoughtTotal(TradeLocationTypes eLocation, int /*YieldTypes*/ eYield) const;
 	int getNumRevolutionEuropeUnits() const;
 	int getRevolutionEuropeUnit(int iIndex) const;
@@ -346,6 +350,7 @@ public:
 
 	int addTradeRoute(int iSourceCityOwner, int iSourceCityId, int iDestinationCityOwner, int iDestinationCityId, int /*YieldTypes*/ eYield);
 	bool removeTradeRoute(int iId);
+	int addPrivateTradeRoute(int iSourceCityId, int iDestinationCityId, int /*YieldTypes*/ eYield); // WTP
 	CyTradeRoute* getTradeRoute(int iId) const;
 	int getNumTradeRoutes() const;
 	CyTradeRoute* getTradeRouteByIndex(int iIndex) const;
@@ -443,6 +448,8 @@ public:
 	void setScriptData(std::string szNewValue);
 	int AI_maxGoldTrade(int iPlayer);
 	void forcePeace(int iPlayer);
+	void setDiploYieldAmount(int /*YieldTypes*/ eYield, int iAmount);
+	void clearDiploYieldAmounts();
 	python::list getViableTradeRoutesForUnit(CyUnit* pUnit) const;
 
 private:

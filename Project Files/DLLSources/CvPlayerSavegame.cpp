@@ -107,6 +107,10 @@ const int defaultNBMOD_REF_StartValue = 0;
 const int defaultNativeCombatModifier = 0;
 const int defaultDominateNativeBordersCount = 0;
 const int defaultRevolutionEuropeTradeCount = 0;
+// WTP, Schmiddie, Slave Emancipation - START
+const int defaultSlaveEmancipationCount = 0;
+const int defaultSlaveEmancipationCooldownEndTurn = 0;
+// WTP, Schmiddie, Slave Emancipation - END
 const int defaultFatherPointMultiplier = 100;
 const int defaultMissionaryRateModifier = 0;
 const int defaultNativeTradeModifier = 0;
@@ -330,6 +334,17 @@ enum SavegameVariableTypes
 	PlayerSave_WillingToBargain_Enummap,
 	PlayerSave_TimeNoTrade_Enummap,
 	PlayerSave_TimerUsedShipsAndImmigrants,
+	// WTP, Schmiddie, persistent quest log texts - START
+	PlayerSave_mapQuestMessages,
+	// WTP, Schmiddie, persistent quest log texts - END
+	// WTP, Schmiddie, Slave Emancipation - START
+	PlayerSave_SlaveEmancipationCount,
+	PlayerSave_SlaveEmancipationCooldownEndTurn,
+	// WTP, Schmiddie, Slave Emancipation - END
+	// WTP, Schmiddie, Trade Post Mestizo - START
+	PlayerSave_TradePostMestizoPoints,
+	PlayerSave_TradePostMestizoThresholdMultiplier,
+	// WTP, Schmiddie, Trade Post Mestizo - END
 
 	NUM_SAVE_ENUM_VALUES,
 };
@@ -541,6 +556,17 @@ const char* getSavedEnumNamePlayer(SavegameVariableTypes eType)
 	case PlayerSave_WillingToBargain_Enummap: return "PlayerSave_WillingToBargain_Enummap";
 	case PlayerSave_TimeNoTrade_Enummap: return "PlayerSave_TimeNoTrade_Enummap";
 	case PlayerSave_TimerUsedShipsAndImmigrants: return "PlayerSave_TimerUsedShipsAndImmigrants";
+	// WTP, Schmiddie, persistent quest log texts - START
+	case PlayerSave_mapQuestMessages: return "PlayerSave_mapQuestMessages";
+	// WTP, Schmiddie, persistent quest log texts - END
+	// WTP, Schmiddie, Slave Emancipation - START
+	case PlayerSave_SlaveEmancipationCount: return "PlayerSave_SlaveEmancipationCount";
+	case PlayerSave_SlaveEmancipationCooldownEndTurn: return "PlayerSave_SlaveEmancipationCooldownEndTurn";
+	// WTP, Schmiddie, Slave Emancipation - END
+	// WTP, Schmiddie, Trade Post Mestizo - START
+	case PlayerSave_TradePostMestizoPoints: return "PlayerSave_TradePostMestizoPoints";
+	case PlayerSave_TradePostMestizoThresholdMultiplier: return "PlayerSave_TradePostMestizoThresholdMultiplier";
+	// WTP, Schmiddie, Trade Post Mestizo - END
 	}
 	FAssertMsg(0, "Missing case");
 	return "";
@@ -699,6 +725,10 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 	m_em_iSpecialBuildingNotRequiredCount.reset();
 	m_em_iMissionaryPoints.reset();
 	m_em_iMissionaryThresholdMultiplier.reset();
+	// WTP, Schmiddie, Trade Post Mestizo - START
+	m_em_iTradePostMestizoPoints.reset();
+	m_em_iTradePostMestizoThresholdMultiplier.reset();
+	// WTP, Schmiddie, Trade Post Mestizo - END
 	m_em_iProfessionEquipmentModifier.reset();
 	m_em_iTraitCount.reset();
 
@@ -728,6 +758,10 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 	m_iNativeCombatModifier = defaultNativeCombatModifier;
 	m_iDominateNativeBordersCount = defaultDominateNativeBordersCount;
 	m_iRevolutionEuropeTradeCount = defaultRevolutionEuropeTradeCount;
+	// WTP, Schmiddie, Slave Emancipation - START
+	m_iSlaveEmancipationCount = defaultSlaveEmancipationCount;
+	m_iSlaveEmancipationCooldownEndTurn = defaultSlaveEmancipationCooldownEndTurn;
+	// WTP, Schmiddie, Slave Emancipation - END
 	m_iFatherPointMultiplier = defaultFatherPointMultiplier;
 	m_iMissionaryRateModifier = defaultMissionaryRateModifier;
 	m_iNativeTradeModifier = defaultNativeTradeModifier;
@@ -751,7 +785,9 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 	m_mapCultureHistory.clear();
 	m_mapEventsOccured.clear();
 	m_mapEventCountdown.clear();
-
+	// WTP, Schmiddie, persistent quest log texts - START
+	m_mapQuestMessages.clear();
+	// WTP, Schmiddie, persistent quest log texts - END
 	m_aFreeUnitCombatPromotions.clear();
 	m_aFreeUnitClassPromotions.clear();
 	m_aEuropeRevolutionUnits.clear();
@@ -962,6 +998,10 @@ void CvPlayer::read(CvSavegameReader reader)
 		case PlayerSave_SpecialBuildingNotRequiredCount: reader.Read(m_em_iSpecialBuildingNotRequiredCount); break;
 		case PlayerSave_MissionaryPoints: reader.Read(m_em_iMissionaryPoints); break;
 		case PlayerSave_MissionaryThresholdMultiplier: reader.Read(m_em_iMissionaryThresholdMultiplier); break;
+		// WTP, Schmiddie, Trade Post Mestizo - START
+		case PlayerSave_TradePostMestizoPoints: reader.Read(m_em_iTradePostMestizoPoints); break;
+		case PlayerSave_TradePostMestizoThresholdMultiplier: reader.Read(m_em_iTradePostMestizoThresholdMultiplier); break;
+		// WTP, Schmiddie, Trade Post Mestizo - END
 		case PlayerSave_ProfessionEquipmentModifier: reader.Read(m_em_iProfessionEquipmentModifier); break;
 		case PlayerSave_TraitCount: reader.Read(m_em_iTraitCount); break;
 
@@ -991,6 +1031,15 @@ void CvPlayer::read(CvSavegameReader reader)
 		case PlayerSave_NativeCombatModifier: reader.Read(m_iNativeCombatModifier); break;
 		case PlayerSave_DominateNativeBordersCount: reader.Read(m_iDominateNativeBordersCount); break;
 		case PlayerSave_RevolutionEuropeTradeCount: reader.Read(m_iRevolutionEuropeTradeCount); break;
+		// WTP, Schmiddie, Slave Emancipation - START
+		case PlayerSave_SlaveEmancipationCount:
+			reader.Read(m_iSlaveEmancipationCount);
+			break;
+
+		case PlayerSave_SlaveEmancipationCooldownEndTurn:
+			reader.Read(m_iSlaveEmancipationCooldownEndTurn);
+			break;
+		// WTP, Schmiddie, Slave Emancipation - END
 		case PlayerSave_FatherPointMultiplier: reader.Read(m_iFatherPointMultiplier); break;
 		case PlayerSave_MissionaryRateModifier: reader.Read(m_iMissionaryRateModifier); break;
 		case PlayerSave_NativeTradeModifier: reader.Read(m_iNativeTradeModifier); break;
@@ -1014,7 +1063,25 @@ void CvPlayer::read(CvSavegameReader reader)
 		case PlayerSave_mapCultureHistory: reader.Read(m_mapCultureHistory); break;
 		case PlayerSave_mapEventsOccured: reader.Read(m_mapEventsOccured); break;
 		case PlayerSave_mapEventCountdown: reader.Read(m_mapEventCountdown); break;
+		// WTP, Schmiddie, persistent quest log texts - START
+		case PlayerSave_mapQuestMessages:
+		{
+			int iSize;
+			reader.Read(iSize);
 
+			for (int i = 0; i < iSize; ++i)
+			{
+				int iTriggeredId;
+				CvWString szMessage;
+
+				reader.Read(iTriggeredId);
+				reader.Read(szMessage);
+
+				m_mapQuestMessages[iTriggeredId] = szMessage;
+			}
+			break;
+		}
+		// WTP, Schmiddie, persistent quest log texts - END
 		case PlayerSave_FreeUnitCombatPromotions: reader.Read(m_aFreeUnitCombatPromotions); break;
 		case PlayerSave_FreeUnitClassPromotions: reader.Read(m_aFreeUnitClassPromotions); break;
 		case PlayerSave_EuropeRevolutionUnits: reader.Read(m_aEuropeRevolutionUnits); break;
@@ -1041,6 +1108,20 @@ void CvPlayer::read(CvSavegameReader reader)
 		}
 	}
 
+	// remove NO_UNIT from revolutionary units
+	// They are no longer possible to add, but savegames might still hold on to them
+	for (unsigned int i = 0; i < m_aEuropeRevolutionUnits.size();)
+	{
+		if (m_aEuropeRevolutionUnits[i].first == NO_UNIT)
+		{
+			m_aEuropeRevolutionUnits.erase(m_aEuropeRevolutionUnits.begin() + i);
+		}
+		else
+		{
+			// only iterate when nothing was removed
+			++i;
+		}
+	}
 
 	// We need to defer this until we have loaded the actual m_units
 	if (iTempUnitId != -1)
@@ -1211,6 +1292,10 @@ void CvPlayer::write(CvSavegameWriter writer)
 	writer.Write(PlayerSave_SpecialBuildingNotRequiredCount, m_em_iSpecialBuildingNotRequiredCount);
 	writer.Write(PlayerSave_MissionaryPoints, m_em_iMissionaryPoints);
 	writer.Write(PlayerSave_MissionaryThresholdMultiplier, m_em_iMissionaryThresholdMultiplier);
+	// WTP, Schmiddie, Trade Post Mestizo - START
+	writer.Write(PlayerSave_TradePostMestizoPoints, m_em_iTradePostMestizoPoints);
+	writer.Write(PlayerSave_TradePostMestizoThresholdMultiplier, m_em_iTradePostMestizoThresholdMultiplier);
+	// WTP, Schmiddie, Trade Post Mestizo - END
 	writer.Write(PlayerSave_ProfessionEquipmentModifier, m_em_iProfessionEquipmentModifier);
 	writer.Write(PlayerSave_TraitCount, m_em_iTraitCount);
 
@@ -1232,6 +1317,10 @@ void CvPlayer::write(CvSavegameWriter writer)
 	writer.Write(PlayerSave_NativeCombatModifier, m_iNativeCombatModifier, defaultNativeCombatModifier);
 	writer.Write(PlayerSave_DominateNativeBordersCount, m_iDominateNativeBordersCount, defaultDominateNativeBordersCount);
 	writer.Write(PlayerSave_RevolutionEuropeTradeCount, m_iRevolutionEuropeTradeCount, defaultRevolutionEuropeTradeCount);
+	// WTP, Schmiddie, Slave Emancipation - START
+	writer.Write(PlayerSave_SlaveEmancipationCount, m_iSlaveEmancipationCount, defaultSlaveEmancipationCount);
+	writer.Write(PlayerSave_SlaveEmancipationCooldownEndTurn, m_iSlaveEmancipationCooldownEndTurn, defaultSlaveEmancipationCooldownEndTurn);
+	// WTP, Schmiddie, Slave Emancipation - END
 	writer.Write(PlayerSave_FatherPointMultiplier, m_iFatherPointMultiplier, defaultFatherPointMultiplier);
 	writer.Write(PlayerSave_MissionaryRateModifier, m_iMissionaryRateModifier, defaultMissionaryRateModifier);
 	writer.Write(PlayerSave_NativeTradeModifier, m_iNativeTradeModifier, defaultNativeTradeModifier);
@@ -1288,7 +1377,19 @@ void CvPlayer::write(CvSavegameWriter writer)
 	writer.Write(PlayerSave_mapCultureHistory, m_mapCultureHistory);
 	writer.Write(PlayerSave_mapEventsOccured, m_mapEventsOccured);
 	writer.Write(PlayerSave_mapEventCountdown, m_mapEventCountdown);
+	// WTP, Schmiddie, persistent quest log texts - START
+	if (!m_mapQuestMessages.empty())
+	{
+		writer.Write(PlayerSave_mapQuestMessages);
+		writer.Write((int)m_mapQuestMessages.size());
 
+		for (std::map<int, CvWString>::const_iterator it = m_mapQuestMessages.begin(); it != m_mapQuestMessages.end(); ++it)
+		{
+			writer.Write(it->first);
+			writer.Write(it->second);
+		}
+	}
+	// WTP, Schmiddie, persistent quest log texts - END
 	writer.Write(PlayerSave_FreeUnitCombatPromotions, m_aFreeUnitCombatPromotions);
 	writer.Write(PlayerSave_FreeUnitClassPromotions, m_aFreeUnitClassPromotions);
 	writer.Write(PlayerSave_EuropeRevolutionUnits, m_aEuropeRevolutionUnits);

@@ -12,6 +12,82 @@
 int KmodPathFinder::admissible_scaled_weight = 1;
 int KmodPathFinder::admissible_base_weight = 1;
 
+// WTP: memory: the node map of a path finder covers the whole map (about 88 bytes per plot, 3 MB on Americas Gigantic). Every temporary
+// path finder (a move of a group in groupPathTo, an attack, ...; only the group's own path finder is static) allocated such a block and
+// freed it again, in a late game thousands of times per turn. In the 32 bit process of the game the block needs that much free address
+// space in one piece: when the address space is nearly used up and broken into pieces, it can be missing (a crash), and fresh memory costs
+// page faults every time. The blocks of the path finders go back to a small pool and are used again.
+namespace
+{
+	const int WTP_NODE_POOL_SIZE = 2; // blocks kept (temporary path finders that exist at the same time); more are allocated and freed as before
+	FAStarNode* g_apNodePool[WTP_NODE_POOL_SIZE];
+	int g_aiNodePoolNodes[WTP_NODE_POOL_SIZE]; // the number of nodes of a block in the pool
+	volatile LONG g_iNodePoolLock = 0; // (the path finders are made in the main thread, the lock is only for safety)
+
+	class NodePoolLock
+	{
+	public:
+		NodePoolLock()
+		{
+			while (InterlockedExchange(&g_iNodePoolLock, 1) != 0)
+			{
+				Sleep(0);
+			}
+		}
+		~NodePoolLock()
+		{
+			InterlockedExchange(&g_iNodePoolLock, 0);
+		}
+	};
+
+	// a block of iNodes nodes from the pool, NULL: there is none (blocks for a map of another size are freed)
+	FAStarNode* takeNodeBlock(int iNodes)
+	{
+		FAStarNode* pBlock = NULL;
+		NodePoolLock kLock;
+		for (int i = 0; i < WTP_NODE_POOL_SIZE; ++i)
+		{
+			if (g_apNodePool[i] == NULL)
+			{
+				continue;
+			}
+			if (g_aiNodePoolNodes[i] != iNodes)
+			{
+				free(g_apNodePool[i]);
+				g_apNodePool[i] = NULL;
+			}
+			else if (pBlock == NULL)
+			{
+				pBlock = g_apNodePool[i];
+				g_apNodePool[i] = NULL;
+			}
+		}
+		return pBlock;
+	}
+
+	// the block goes back into the pool, or is freed when the pool is full
+	void giveNodeBlock(FAStarNode* pBlock, int iNodes)
+	{
+		if (pBlock == NULL)
+		{
+			return;
+		}
+		{
+			NodePoolLock kLock;
+			for (int i = 0; i < WTP_NODE_POOL_SIZE; ++i)
+			{
+				if (g_apNodePool[i] == NULL)
+				{
+					g_apNodePool[i] = pBlock;
+					g_aiNodePoolNodes[i] = iNodes;
+					return;
+				}
+			}
+		}
+		free(pBlock);
+	}
+}
+
 CvPathSettings::CvPathSettings(const CvSelectionGroup* pGroup, int iFlags, int iMaxPath, int iHW)
 	: pGroup(const_cast<CvSelectionGroup*>(pGroup)), iFlags(iFlags), iMaxPath(iMaxPath), iHeuristicWeight(iHW)
 // I'm really sorry about the const_cast. I can't fix the const-correctness of all the relevant functions,
@@ -67,7 +143,7 @@ KmodPathFinder::KmodPathFinder() :
 
 KmodPathFinder::~KmodPathFinder()
 {
-	free(node_data);
+	giveNodeBlock(node_data, map_width * map_height); // WTP: memory: back into the pool (see takeNodeBlock)
 }
 
 bool KmodPathFinder::ValidateNodeMap()
@@ -76,26 +152,32 @@ bool KmodPathFinder::ValidateNodeMap()
 	if (!GC.getGame().isFinalInitialized())
 		return false;
 
-	if (map_width != GC.getMap().getGridWidth() || map_height != GC.getMap().getGridHeight())
+	// WTP: memory: the node map comes from the pool of the path finders if there is one (see takeNodeBlock), the block of the old map
+	// size goes back (it is freed there when the size does not fit). When there was no memory for it, the next call tries again and the
+	// path finder finds no path until then (SetSettings), instead of reading the missing node map (a crash).
+	if (node_data == NULL || map_width != GC.getMap().getGridWidthINLINE() || map_height != GC.getMap().getGridHeightINLINE())
 	{
-		map_width = GC.getMap().getGridWidth();
-		map_height = GC.getMap().getGridHeight();
-		//node_data = (FAStarNode*)
-		// <advc> According to cppcheck, the above is a "common realloc mistake".
-		FAStarNode* new_node_data = static_cast<FAStarNode*>(
-				realloc(node_data, sizeof(*node_data)*map_width*map_height));
-		if(new_node_data == NULL) {
-			free(node_data);
-			FAssertMsg(new_node_data != NULL, "Failed to re-allocate memory");
+		giveNodeBlock(node_data, map_width * map_height);
+		map_width = GC.getMap().getGridWidthINLINE();
+		map_height = GC.getMap().getGridHeightINLINE();
+		node_data = takeNodeBlock(map_width * map_height);
+		if (node_data == NULL)
+		{
+			node_data = static_cast<FAStarNode*>(malloc(sizeof(*node_data) * map_width * map_height));
+			FAssertMsg(node_data != NULL, "Failed to allocate memory");
 		}
-		else node_data = new_node_data; // </advc>
 		end_node = NULL;
+		// A block from the pool or from malloc is not cleared. Without this, stale or garbage nodes
+		// could be read as valid search data.
+		if (node_data != NULL)
+			Reset();
 	}
-	return true;
+	return node_data != NULL;
 }
 
 bool KmodPathFinder::GeneratePath(int x1, int y1, int x2, int y2)
 {
+	WtpTiming::Scope wtpTimer(WtpTiming::SLOT_PATH_GENERATE);
 	PROFILE_FUNC();
 
 	FAssertBounds(0, map_width , x1);
@@ -170,6 +252,7 @@ bool KmodPathFinder::GeneratePath(int x1, int y1, int x2, int y2)
 
 bool KmodPathFinder::GeneratePath(const CvPlot* pToPlot)
 {
+	WtpTiming::Scope wtpTimer(WtpTiming::SLOT_PATH_GENERATE);
 	if (!settings.pGroup || !pToPlot)
 		return false;
 
@@ -451,9 +534,9 @@ struct ProcessNodesInternal
 					if (child_node->m_iX == dest_x && child_node->m_iY == dest_y)
 						nodeFlags |= NF_DESTINATION_NODE;
 
-					// “first edge from start” means parent is the start node (no parent)
+					// â€œfirst edge from startâ€ means parent is the start node (no parent)
 					if (parent_node->m_pParent == NULL && (nodeFlags & NF_DESTINATION_NODE)) {
-						// only treat as “adjacent click” if the dest is actually adjacent
+						// only treat as â€œadjacent clickâ€ if the dest is actually adjacent
 						if (abs(child_node->m_iX - start_x) <= 1 && abs(child_node->m_iY - start_y) <= 1)
 							nodeFlags |= NF_ADJACENT_TO_START;
 					}
@@ -535,7 +618,18 @@ bool KmodPathFinder::ProcessNode()
 	ProcessNodesInternal pni(parent_node, child_nodes, settings, start_x, start_y, dest_x, dest_y, pno);
 	const int grainSize = 3; // 1 seems to result in too little work per task
 	const tbb::blocked_range<size_t> range = tbb::blocked_range<size_t>(0, child_nodes.size(), grainSize);
-	Threads::parallel_for(range, pni, tbb::auto_partitioner());
+	// WTP: MOVE_ATTACK_STACK computes the battle cost per plot in pathCost, and AI_localDefenceStrength writes the team's strength
+	// memory there (its first write resizes the vector): not from several threads (reproducible runtime error, a Swedish stack
+	// on its way to a native village)
+	// WTP: PathfinderParallel / PathfinderMinChildren in WTP_Settings.txt switch the threading off for comparison
+	if ((settings.iFlags & MOVE_ATTACK_STACK) || !WtpTiming::pathfinderParallel(child_nodes.size()))
+	{
+		pni(range);
+	}
+	else
+	{
+		Threads::parallel_for(range, pni, tbb::auto_partitioner());
+	}
 
 	for (size_t i=0; i<pno.size(); i++)
 	{
@@ -641,15 +735,15 @@ void KmodPathFinder::ForwardPropagate(FAStarNode* head, int cost_delta)
 			// the path history for path symmetry breaking.
 			// But anyway, according to the profiler, this is only going to cost us about a milisecond per turn.
 			
-			// Always recompute the edge step-cost — symmetry breaking and “GUI hints”
-			// may change the step-cost even if moves/turns didn’t.
+			// Always recompute the edge step-cost â€” symmetry breaking and â€œGUI hintsâ€
+			// may change the step-cost even if moves/turns didnâ€™t.
 			int nodeFlags = NF_NONE;
 
 			// Destination?
 			if (child->m_iX == dest_x && child->m_iY == dest_y)
 				nodeFlags |= NF_DESTINATION_NODE;
 
-			// “First edge from start” -> prefer exact adjacent goal step
+			// â€œFirst edge from startâ€ -> prefer exact adjacent goal step
 			if (head->m_pParent == NULL && (nodeFlags & NF_DESTINATION_NODE))
 			{
 				if (std::abs(child->m_iX - start_x) <= 1 && std::abs(child->m_iY - start_y) <= 1)

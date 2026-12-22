@@ -262,6 +262,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	// Dale - AoD: AI Autoplay END
 
 	m_uiStartTime = 0;
+	m_em_iDiploYieldAmount.reset();
 
 	m_aszTradeMessages.clear();
 
@@ -365,9 +366,9 @@ void CvPlayer::initFreeUnits()
 		CvPlot* pStartingPlot = getStartingPlot();
 		if (NULL != pStartingPlot)
 		{
-			for (int iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); ++iPlotLoop)
+			for (int iPlotLoop = 0; iPlotLoop < GC.getMap().numPlotsINLINE(); ++iPlotLoop)
 			{
-				CvPlot* pPlot = GC.getMap().plotByIndex(iPlotLoop);
+				CvPlot* pPlot = GC.getMap().plotByIndexINLINE(iPlotLoop);
 
 				if (plotDistance(pPlot, pStartingPlot) <= GC.getDefineINT("ADVANCED_START_SIGHT_RANGE"))
 				{
@@ -389,7 +390,15 @@ void CvPlayer::initFreeUnits()
 			UnitClassTypes eLoopUnitClass = kCivilizationInfo.getCivilizationFreeUnitsClass(iI);
 			ProfessionTypes eLoopUnitProfession = (ProfessionTypes) kCivilizationInfo.getCivilizationFreeUnitsProfession(iI);
 			UnitTypes eLoopUnit = kCivilizationInfo.getCivilizationUnits(eLoopUnitClass);
-
+// WTP, Schmiddie, Availability Change Project
+			if (eLoopUnit != NO_UNIT)
+			{
+				if (!isUnitWithinGameYearWindow(eLoopUnit))
+				{
+					continue;
+				}
+			}
+// WTP, Schmiddie, Availability Change Project
 			if (eLoopUnit != NO_UNIT)
 			{
 				int iFreeCount = (GC.getEraInfo(GC.getGameINLINE().getStartEra()).getStartingUnitMultiplier() + ((!isHuman()) ? GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIStartingUnitMultiplier() : 0));
@@ -505,6 +514,7 @@ void CvPlayer::initImmigration()
 
 // Make sure the number of units on the dock matches what the player is supposed to have by add/remove units.
 // Also replace any unit, which is no longer able to be available on the dock.
+// WTP, Schmiddie, Availability Change Project
 void CvPlayer::verifyImmigration()
 {
 	FAssert(!this->isEurope());
@@ -514,9 +524,9 @@ void CvPlayer::verifyImmigration()
 	for (unsigned int i = 0; i < m_aDocksNextUnits.size(); ++i)
 	{
 		UnitTypes eUnit = m_aDocksNextUnits[i];
-		if (eUnit != NO_UNIT && (!CivEffect().canUseUnit(eUnit) || !CivEffect().canUseImmigrant(eUnit)))
+		if (eUnit != NO_UNIT && (!CivEffect().canUseUnit(eUnit) || !CivEffect().canUseImmigrant(eUnit) || !isUnitWithinGameYearWindow(eUnit)))
 		{
-			if (eUnit != NO_UNIT && (!CivEffect().canUseUnit(eUnit) || !CivEffect().canUseImmigrant(eUnit)))
+			if (eUnit != NO_UNIT && (!CivEffect().canUseUnit(eUnit) || !CivEffect().canUseImmigrant(eUnit) || !isUnitWithinGameYearWindow(eUnit)))
 			{
 				m_aDocksNextUnits.erase(m_aDocksNextUnits.begin() + i);
 				--i; // compensate for ++i as next iteration needs to use the same value for i
@@ -539,7 +549,7 @@ void CvPlayer::verifyImmigration()
 		}
 	}
 }
-
+// WTP, Schmiddie, Availability Change Project
 
 void CvPlayer::addFreeUnitAI(UnitAITypes eUnitAI, int iCount)
 {
@@ -1409,7 +1419,7 @@ void CvPlayer::killCities()
 	for (int iI = 0; iI < GC.getMap().numPlotsINLINE(); iI++)
 	{
 		CvPlot* pLoopPlot = GC.getMap().plotByIndexINLINE(iI);
-		if (pLoopPlot != NULL && pLoopPlot->getOwner() == ePlayer) //R&R mod, vetiarvind, super forts merge - added null check
+		if (pLoopPlot != NULL && pLoopPlot->getOwnerINLINE() == ePlayer) //R&R mod, vetiarvind, super forts merge - added null check
 		{
 			pLoopPlot->setOwner(pLoopPlot->calculateCulturalOwner(), true);
 		}
@@ -1638,6 +1648,7 @@ bool CvPlayer::initEuropeSettler(bool bPayEquipment)
 //WTP, ray, Settler Professsion - END
 
 //WTP, jooe, new respawn logic - START
+// WTP, Schmiddie, Availability Change Project
 bool CvPlayer::initEuropeTransport(bool bPay)
 {
 	CvCivilizationInfo& kCivilizationInfo = GC.getCivilizationInfo(getCivilizationType());
@@ -1647,21 +1658,28 @@ bool CvPlayer::initEuropeTransport(bool bPay)
 		ProfessionTypes eLoopUnitProfession = kCivilizationInfo.getCivilizationFreeUnitsProfession(iI);
 		UnitTypes eLoopUnit = (UnitTypes)kCivilizationInfo.getCivilizationUnits(eLoopUnitClass);
 
-		if (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == UNITAI_TRANSPORT_SEA)
+		if (eLoopUnit != NO_UNIT)
 		{
-			int iPrice = 0;
-			if(bPay)
-				iPrice = getEuropeUnitBuyPrice(eLoopUnit);
-
-			if(getGold() >= iPrice)
+			if (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == UNITAI_TRANSPORT_SEA)
 			{
-				CvUnit* pUnit = buyEuropeUnit(eLoopUnit, bPay ? 100 : 0);
-				return true;
+				if (canTrain(eLoopUnit, false, false, true))
+				{
+					int iPrice = 0;
+					if(bPay)
+						iPrice = getEuropeUnitBuyPrice(eLoopUnit);
+
+					if(getGold() >= iPrice)
+					{
+						CvUnit* pUnit = buyEuropeUnit(eLoopUnit, bPay ? 100 : 0);
+						return true;
+					}
+				}
 			}
 		}
 	}
 	return false;
 }
+// WTP, Schmiddie, Availability Change Project
 //WTP, jooe, new respawn logic - END
 
 /*** TRIANGLETRADE 10/23/08 by DPII ***/
@@ -1930,6 +1948,38 @@ void CvPlayer::updateHuman()
 	// cache CvPlayer::getYieldEquipmentAmount - Nightinggale
 }
 
+// WTP, Schmiddie, Slave Emancipation - START
+int CvPlayer::getSlaveEmancipationCount() const
+{
+	return m_iSlaveEmancipationCount;
+}
+
+void CvPlayer::changeSlaveEmancipationCount(int iChange)
+{
+	m_iSlaveEmancipationCount += iChange;
+
+	if (m_iSlaveEmancipationCount < 0)
+	{
+		m_iSlaveEmancipationCount = 0;
+	}
+}
+
+int CvPlayer::getSlaveEmancipationCooldownEndTurn() const
+{
+	return m_iSlaveEmancipationCooldownEndTurn;
+}
+
+void CvPlayer::setSlaveEmancipationCooldownEndTurn(int iTurn)
+{
+	m_iSlaveEmancipationCooldownEndTurn = std::max(0, iTurn);
+}
+
+bool CvPlayer::isSlaveEmancipationOnCooldown() const
+{
+	return GC.getGameINLINE().getGameTurn() < m_iSlaveEmancipationCooldownEndTurn;
+}
+// WTP, Schmiddie, Slave Emancipation - END
+
 bool CvPlayer::isNative() const
 {
 	CivilizationTypes eCivilizationType = getCivilizationType();
@@ -2130,6 +2180,11 @@ char const* CvPlayer::getUnitButton(UnitTypes eUnit) const
 
 void CvPlayer::doTurn()
 {
+	WtpTiming::Scope wtpTimer(WtpTiming::SLOT_PLAYER_DOTURN);
+	WtpTiming::PlayerScope wtpPlayerTimer(WtpTiming::PS_DOTURN, (int)getID());
+#ifdef PROFILING_ENABLED
+	Profiler profileSession(isNative() ? "CvPlayer::doTurn (native)" : "CvPlayer::doTurn");
+#endif
 	OOS_LOG("CvPlayer::doTurn start", getID());
 	PROFILE_FUNC();
 
@@ -2173,6 +2228,13 @@ void CvPlayer::doTurn()
 	doBells();
 
 	EXTRA_POWER_CHECK
+
+	// WTP, Schmiddie, REF Minimum Fleet START
+	if (GC.getNBMOD_REF_ENABLE() == 1 && getParent() != NO_PLAYER)
+	{
+		NBMOD_MaintainMinimumREFNavy(true);
+	}
+	// WTP, Schmiddie, REF Minimum Fleet END
 
 	// doCrosses(); CBM 0.7.020 - moved to player's nature check below
 
@@ -2295,6 +2357,7 @@ void CvPlayer::doTurn()
 		doPrices();
 		doAfricaPrices(); // R&R, ray, Africa
 		doPortRoyalPrices(); // R&R, ray, Port Royal
+		refreshHumanQuestMessages();
 		doTaxRaises();
 		// Ramstormp, PTSD, Europe Stock - START
 		doEuropeStock();
@@ -2431,6 +2494,7 @@ int CvPlayer::NBMOD_GetNewTaxRate(int iWantedTax) const
 
 void CvPlayer::doTurnUnits()
 {
+	WtpTiming::Scope wtpTimer(WtpTiming::SLOT_PLAYER_DOTURNUNITS);
 	PROFILE_FUNC();
 
 	CvSelectionGroup* pLoopSelectionGroup;
@@ -2467,11 +2531,14 @@ void CvPlayer::doTurnUnits()
 					if (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == UNITAI_TRANSPORT_SEA)
 					// TAC - AI Improved Navel AI - koma13 - END
 					{
-						int iCost = getEuropeUnitBuyPrice(eLoopUnit);
-						if (iCost < iLowestCost && iCost >= 0)
+						if (canTrain(eLoopUnit, false, false, true))
 						{
-							iLowestCost = iCost;
-							eCheapestShip = eLoopUnit;
+							int iCost = getEuropeUnitBuyPrice(eLoopUnit);
+							if (iCost < iLowestCost && iCost >= 0)
+							{
+								iLowestCost = iCost;
+								eCheapestShip = eLoopUnit;
+							}
 						}
 					}
 				}
@@ -2749,39 +2816,41 @@ bool CvPlayer::hasBusyUnit() const
 	return false;
 }
 
+// advc (caveat): Needs to be consistent with CvGameTextMgr::setScoreHelp
 int CvPlayer::calculateScore(bool bFinal, bool bVictory) const
 {
 	PROFILE_FUNC();
 
-	if (!isAlive())
-	{
+	if (!isAlive() || GET_TEAM(getTeam()).getNumMembers() <= 0)
 		return 0;
-	}
 
-	if (GET_TEAM(getTeam()).getNumMembers() == 0)
-	{
-		return 0;
-	}
-
-    // R&R, Robert Surcouf, No More Variables Hidden game option START
-	//if (isNative())
 	if (isNative() && !GC.getGameINLINE().isOption(GAMEOPTION_NO_MORE_VARIABLES_HIDDEN))
-	{
 		return 0;
-	}
-    // R&R, Robert Surcouf, No More Variables Hidden game option END
 
-	long iScore = 0;
+	/*  <advc.003y> Ported from CvGameUtils.py; WTP: callback deleted.
+		Apart from CvGame::getScoreComponent, the auxiliary functions were already
+		in the DLL. */
+	static int const iSCORE_POPULATION_FACTOR = GC.getDefineINT("SCORE_POPULATION_FACTOR");
+	static int const iSCORE_LAND_FACTOR = GC.getDefineINT("SCORE_LAND_FACTOR");
+	static int const iSCORE_FATHER_FACTOR = GC.getDefineINT("SCORE_FATHER_FACTOR");
+	CvGame const& kGame = GC.getGame();
+	// WTP: Component that were not supported has been removed (wonders, tech)
+	const int iPopulationScore = kGame.getScoreComponent(getPopScore(), kGame.getInitPopulation(),
+		kGame.getMaxPopulation(), iSCORE_POPULATION_FACTOR, true, bFinal, bVictory);
+	const int iLandScore = kGame.getScoreComponent(getLandScore(), kGame.getInitLand(),
+		kGame.getMaxLand(), iSCORE_LAND_FACTOR, true, bFinal, bVictory);
+	const int iFatherScore = kGame.getScoreComponent(getFatherScore(), kGame.getInitFather(),
+		kGame.getMaxFather(), iSCORE_FATHER_FACTOR, true, bFinal, bVictory);
 
-	gDLL->getPythonIFace()->pythonCalculateScore(getID(), &iScore, bFinal, bVictory);
+	int iTotal = iPopulationScore + iLandScore + iFatherScore;
 
 	if (is(CIV_CATEGORY_COLONIAL))
 	{
-		iScore *= getScoreTaxFactor();
-		iScore /= 100;
+		iTotal *= getScoreTaxFactor();
+		iTotal /= 100;
 	}
 
-	return ((int)iScore);
+	return iTotal;
 }
 
 int CvPlayer::getScoreTaxFactor() const
@@ -4081,12 +4150,36 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 		break;
 	// R&R, ray, Conquistadors - END
 
-
+	//WTP, Schmiddie, Availability Change Projekt START
 	// R&R, ray, Pirates - START
 	case DIPLOEVENT_ACQUIRE_PIRATES:
-		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_PIRATE_FRIGATE, 1, "TXT_KEY_HIRED_PIRATES", iData1, LocationFlags::LocationFlagDeepCoastal, false);
-		break;
+		{
+			CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 
+			UnitClassTypes ePirateUnitClass = NO_UNITCLASS;
+
+			UnitTypes ePirateFrigate = GC.getCivilizationInfo(kPlayer.getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_FRIGATE);
+			if (ePirateFrigate != NO_UNIT && kPlayer.canTrain(ePirateFrigate, false, false, true))
+			{
+				ePirateUnitClass = UNITCLASS_PIRATE_FRIGATE;
+			}
+
+			if (ePirateUnitClass == NO_UNITCLASS)
+			{
+				UnitTypes ePirateShip = GC.getCivilizationInfo(kPlayer.getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_SHIP);
+				if (ePirateShip != NO_UNIT && kPlayer.canTrain(ePirateShip, false, false, true))
+				{
+					ePirateUnitClass = UNITCLASS_PIRATE_SHIP;
+				}
+			}
+
+			if (ePirateUnitClass != NO_UNITCLASS)
+			{
+				kPlayer.buyUnitFromPlayer(getID(), ePirateUnitClass, 1, "TXT_KEY_HIRED_PIRATES", iData1, LocationFlags::LocationFlagDeepCoastal, false);
+			}
+		}
+		break;
+	//WTP, Schmiddie, Availability Change Projekt END
 	case DIPLOEVENT_BRIBE_PIRATES:
 		{
 			int pricetopay = iData1 / 10;
@@ -4708,7 +4801,13 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 		{
 			YieldTypes eYield = (YieldTypes) item.m_iData1;
 			CvUnit* pTransport = ::getUnit(item.m_kTransport);
-			return (getTradeYieldAmount(eYield, pTransport) > 0);
+			const int iCargo = getTradeYieldCargoAmount(eYield, pTransport);
+			const int iDiploAmount = getDiploYieldAmount(eYield);
+			if (iDiploAmount >= 0)
+			{
+				return (iCargo - iDiploAmount) > 0;
+			}
+			return (iCargo > 0);
 		}
 		break;
 
@@ -5275,7 +5374,7 @@ void CvPlayer::disband(CvCity* pCity, bool bAbandon)
 	}
 
 
-	if (pCityPlot->getOwner() == NO_PLAYER)
+	if (pCityPlot->getOwnerINLINE() == NO_PLAYER)
 	{
 		// Remove road if we don't own the plot
 		pCityPlot->setRouteType(NO_ROUTE);
@@ -5298,6 +5397,20 @@ bool CvPlayer::canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, const CvUnit* p
 		return false;
 	}
 	// R&R, ray, Goodies on Water - END
+
+	// Map reward from sea wreckage. GOODY_MAP_SEA and its reveal logic are unchanged; flip this to re-enable.
+	const bool bEnableSeaWreckageMap = false;
+	if (!bEnableSeaWreckageMap && 0 == strcmp(kGoody.getType(), "GOODY_MAP_SEA"))
+	{
+		return false;
+	}
+
+	// Map reward from land ruins. GOODY_MAP and its reveal logic are unchanged; flip this to re-enable.
+	const bool bEnableLandRuinMap = false;
+	if (!bEnableLandRuinMap && 0 == strcmp(kGoody.getType(), "GOODY_MAP"))
+	{
+		return false;
+	}
 
 	if (kGoody.isWar())
 	{
@@ -5414,7 +5527,7 @@ bool CvPlayer::canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, const CvUnit* p
 			return false;
 		}
 
-		UnitTypes eUnit = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits((UnitClassTypes)kGoody.getTeachUnitClassType());
+		UnitTypes eUnit = (UnitTypes)GC.getUnitClassInfo((UnitClassTypes)kGoody.getTeachUnitClassType()).getDefaultUnitIndex();
 
 		if (eUnit == NO_UNIT)
 		{
@@ -5890,12 +6003,20 @@ void CvPlayer::doGoody(CvPlot* pPlot, CvUnit* pUnit)
 							// Water Goodies
 							if (kGoodyInfo.isWaterGoody())
 							{
-								aGoodyFactors[iGoody] = aGoodyFactors[iGoody] * (100 +kTraitInfo.getGoodUniqueGoodyChanceModifierWater()) / 100;
+								aGoodyFactors[iGoody] =
+									range((scaled(aGoodyFactors[iGoody]) *
+										per100(100 + clamp_additive_modifier(kTraitInfo.getGoodUniqueGoodyChanceModifierWater()))
+										).round(),
+										1, INT_MAX);
 							}
 							// Land Goodies
 							else
 							{
-								aGoodyFactors[iGoody] = aGoodyFactors[iGoody] * (100 +kTraitInfo.getGoodUniqueGoodyChanceModifierLand()) / 100;
+								aGoodyFactors[iGoody] =
+									range((scaled(aGoodyFactors[iGoody]) *
+										per100(100 + clamp_additive_modifier(kTraitInfo.getGoodUniqueGoodyChanceModifierLand()))
+										).round(),
+										1, INT_MAX);
 							}
 						}
 						// WTP, ray, Unique Goody Chance Modifiers - END
@@ -6044,6 +6165,42 @@ void CvPlayer::doGoody(CvPlot* pPlot, CvUnit* pUnit)
 }
 
 
+int CvPlayer::getFoundCityMinRange(const CvPlot* pPlot) const
+{
+	int iRange = GC.getMIN_CITY_RANGE();
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_REDUCED_CITY_DISTANCE) || iRange <= 1)
+	{
+		return iRange;
+	}
+
+	// 2-plot radius: always reduce by 1. 1-plot keeps the 3x3 ownership check
+	// so close colonies are for filling gaps, not the first wave.
+	// Use CITY_PLOTS_RADIUS: random maps can set radius without the game option.
+	if (CITY_PLOTS_RADIUS == 2)
+	{
+		return iRange - 1;
+	}
+
+	if (pPlot == NULL)
+	{
+		return iRange;
+	}
+
+	for (int iDX = -1; iDX <= 1; ++iDX)
+	{
+		for (int iDY = -1; iDY <= 1; ++iDY)
+		{
+			CvPlot* pLoopPlot = (pPlot->coord() + RelCoordinates(iDX, iDY)).plot();
+			if (pLoopPlot != NULL && pLoopPlot->getOwnerINLINE() != getID())
+			{
+				return iRange;
+			}
+		}
+	}
+
+	return iRange - 1;
+}
+
 bool CvPlayer::canFound(Coordinates foundCoord, bool bTestVisible) const
 {
 	CvPlot* pPlot;
@@ -6151,29 +6308,7 @@ bool CvPlayer::canFound(Coordinates foundCoord, bool bTestVisible) const
 
 	if (!bTestVisible)
 	{
-		iRange = GC.getMIN_CITY_RANGE();
-
-		/// reduced city distance - start - Nightinggale
-		if (GC.getGameINLINE().isOption(GAMEOPTION_REDUCED_CITY_DISTANCE))
-		{
-			bool bOwnsAll = true;
-			for (iDX = -1; iDX <= 1 && bOwnsAll; iDX++)
-			{
-				for (iDY = -1; iDY <= 1 && bOwnsAll; iDY++)
-				{
-					pLoopPlot = (pPlot->coord() + RelCoordinates(iDX, iDY)).plot();
-					if (pLoopPlot != NULL && pLoopPlot->getOwnerINLINE() != getID())
-					{
-						bOwnsAll = false;
-					}
-				}
-			}
-			if (bOwnsAll)
-			{
-				--iRange;
-			}
-		}
-		/// reduced city distance - end - Nightinggale
+		iRange = getFoundCityMinRange(pPlot);
 
 		for (iDX = -(iRange); iDX <= iRange; iDX++)
 		{
@@ -6209,8 +6344,47 @@ CvCity* CvPlayer::found(Coordinates foundCoord)
 		return NULL;
 	}
 
+	// WTP: why a colonial AI founds where it does (found value, distance to its nearest colony and to its primary colony)
+	if (gPlayerLogLevel >= 1 && !isHuman() && is(CIV_CATEGORY_COLONIAL) && getNumCities() > 0)
+	{
+		const CvPlot* const pFoundPlot = GC.getMap().plotINLINE(foundCoord.x(), foundCoord.y());
+		int iNearest = MAX_INT;
+		int iLoop;
+		for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			const int iDistance = plotDistance(foundCoord.x(), foundCoord.y(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+			if (iDistance < iNearest)
+			{
+				iNearest = iDistance;
+			}
+		}
+		CvCity* const pPrimary = AI().AI_getPrimaryCity();
+		logWTP(WTP_LOG_SETTLER, getID(), "WTP found: Player %d (%S) turn %d founds at %d,%d: found value %d, area best %d, nearest own colony %d plots, primary colony %S %d plots%s, AI city distance %d, resource site value (gold, silver, gems around) %d",
+			getID(), getCivilizationDescription(0), GC.getGameINLINE().getGameTurn(), foundCoord.x(), foundCoord.y(),
+			AI().AI_foundValue(foundCoord.x(), foundCoord.y()), pFoundPlot->area()->getBestFoundValue(getID()), iNearest,
+			(pPrimary != NULL) ? pPrimary->getName().GetCString() : L"-",
+			(pPrimary != NULL) ? plotDistance(foundCoord.x(), foundCoord.y(), pPrimary->getX_INLINE(), pPrimary->getY_INLINE()) : -1,
+			(pPrimary != NULL && pPrimary->area() != pFoundPlot->area()) ? " (other landmass)" : "",
+			AI().AI_cityDistance(const_cast<CvPlot*>(pFoundPlot)), AI().AI_earlyResourceSiteValue(*pFoundPlot));
+	}
+
 	CvCity* pCity = initCity(foundCoord, true);
 	FAssertMsg(pCity != NULL, "City is not assigned a valid value");
+
+	// WTP: AI colonial players get a hardy pioneer once, when they found their first colony
+	if (pCity != NULL && !isHuman() && is(CIV_CATEGORY_COLONIAL) && getNumCities() == 1 && getCitiesLost() == 0)
+	{
+		const UnitClassTypes ePioneerClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_PIONEER");
+		const ProfessionTypes ePioneerProfession = (ProfessionTypes)GC.getInfoTypeForString("PROFESSION_PIONEER");
+		if (ePioneerClass != NO_UNITCLASS && ePioneerProfession != NO_PROFESSION)
+		{
+			const UnitTypes ePioneer = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(ePioneerClass);
+			if (ePioneer != NO_UNIT)
+			{
+				initUnit(ePioneer, ePioneerProfession, pCity->coord(), NO_UNITAI);
+			}
+		}
+	}
 
 	for (BuildingClassTypes eBuildingClass = FIRST_BUILDINGCLASS; eBuildingClass < NUM_BUILDINGCLASS_TYPES; ++eBuildingClass)
 	{
@@ -6246,13 +6420,110 @@ CvCity* CvPlayer::found(Coordinates foundCoord)
 	gDLL->getEventReporterIFace()->cityBuilt(pCity);
 	if (gPlayerLogLevel >= 1) logBBAI(" Player %d (%S) founds new city %S at %d, %d", getID(), getCivilizationDescription(0), pCity->getName(0).GetCString(), foundCoord.x(), foundCoord.y()); // BETTER_BTS_AI_MOD, AI logging, 10/02/09, jdog5000
 
+	// WTP: a colonial AI gets a scout with its first colony (exploring brings gold and shows the villages nearby)
+	if (!isHuman() && !isNative() && !isEurope() && getParent() != NO_PLAYER && getNumCities() == 1)
+	{
+		// a free colonist with scout equipment, not a seasoned scout
+		const ProfessionTypes eScoutProfession = (ProfessionTypes)GC.getInfoTypeForString("PROFESSION_SCOUT");
+		const UnitTypes eScout = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(GLOBAL_DEFINE_DEFAULT_POPULATION_UNIT);
+		if (eScout != NO_UNIT && eScoutProfession != NO_PROFESSION)
+		{
+			CvUnit* const pScout = initUnit(eScout, eScoutProfession, foundCoord, UNITAI_SCOUT);
+			if (pScout != NULL && gPlayerLogLevel >= 1)
+			{
+				logWTP(WTP_LOG_STATUS, getID(), " WTP: Player %d (%S) gets a free scout with its first colony", getID(), getCivilizationDescription(0));
+			}
+		}
+	}
+
 	return pCity;
+}
+
+// WTP, Schmiddie, Availability Change Project Start
+bool CvPlayer::isUnitWithinGameYearWindow(UnitTypes eUnit) const
+{
+	if (eUnit == NO_UNIT)
+	{
+		return true;
+	}
+
+	const CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
+
+	const int iCurrentYear = GC.getGameINLINE().getGameTurnYear();
+
+	const int iAvailableYear = kUnit.getGameYearAvailable();
+	const int iObsoleteYear = kUnit.getGameYearObsolete();
+
+	if (iAvailableYear > 0 && iCurrentYear < iAvailableYear)
+	{
+		return false;
+	}
+
+	if (iObsoleteYear > 0 && iCurrentYear >= iObsoleteYear)
+	{
+		return false;
+	}
+
+	return true;
+}
+
+bool CvPlayer::isProfessionWithinGameYearWindow(ProfessionTypes eProfession) const
+{
+	if (eProfession == NO_PROFESSION)
+	{
+		return true;
+	}
+
+	const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+
+	const int iCurrentYear = GC.getGameINLINE().getGameTurnYear();
+
+	const int iAvailableYear = kProfession.getGameYearAvailable();
+	const int iObsoleteYear = kProfession.getGameYearObsolete();
+
+	if (iAvailableYear > 0 && iCurrentYear < iAvailableYear)
+	{
+		return false;
+	}
+
+	if (iObsoleteYear > 0 && iCurrentYear >= iObsoleteYear)
+	{
+		return false;
+	}
+
+	return true;
+}
+
+bool CvPlayer::isBuildingAvailableByGameYear(BuildingTypes eBuilding) const
+{
+	if (eBuilding == NO_BUILDING)
+	{
+		return true;
+	}
+
+	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+
+	const int iCurrentYear = GC.getGameINLINE().getGameTurnYear();
+
+	const int iAvailableYear = kBuilding.getGameYearAvailable();
+
+	if (iAvailableYear > 0 && iCurrentYear < iAvailableYear)
+	{
+		return false;
+	}
+
+	return true;
 }
 
 
 bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool bIgnoreCost) const
 {
 	PROFILE_FUNC();
+
+	if (!bContinue && !isUnitWithinGameYearWindow(eUnit))
+	{
+		return false;
+	}
 
 	const UnitClassTypes eUnitClass = GC.getUnitInfo(eUnit).getUnitClassType();
 
@@ -6307,6 +6578,11 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 {
 	BuildingClassTypes eBuildingClass;
 	CvTeamAI& currentTeam = GET_TEAM(getTeam());
+
+	if (!isBuildingAvailableByGameYear(eBuilding))
+	{
+		return false;
+	}
 
 	eBuildingClass = ((BuildingClassTypes)(GC.getBuildingInfo(eBuilding).getBuildingClassType()));
 
@@ -6393,6 +6669,7 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 
 	return true;
 }
+// WTP, Schmiddie, Availability Change Project End
 
 int CvPlayer::getYieldProductionNeeded(UnitTypes eUnit, YieldTypes eYield) const
 {
@@ -6802,19 +7079,34 @@ void CvPlayer::processFatherOnce(FatherTypes eFather)
 	const CvFatherInfo& kFatherInfo = GC.getFatherInfo(eFather);
 
 	CivEffect().applyCivEffect(kFatherInfo.getCivEffect());
-
+//WTP, Schmiddie, Units Availability Change Projekt START
 	for (UnitClassTypes eUnitClass = FIRST_UNITCLASS; eUnitClass < NUM_UNITCLASS_TYPES; ++eUnitClass)
 	{
-		if (kFatherInfo.getFreeUnits(eUnitClass) == 0)
+		const int iFreeUnits = kFatherInfo.getFreeUnits(eUnitClass);
+
+		if (iFreeUnits == 0)
 		{
 			continue;
 		}
 
-		UnitTypes eUnit = (UnitTypes) GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eUnitClass);
+		UnitClassTypes eRewardUnitClass = eUnitClass;
+		UnitTypes eUnit = (UnitTypes) GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eRewardUnitClass);
 
-		if (eUnit == NO_UNIT)
+		if (eUnit == NO_UNIT || !isUnitWithinGameYearWindow(eUnit))
 		{
-			continue;
+			eRewardUnitClass = (UnitClassTypes) kFatherInfo.getAlternativeFreeUnitClass(eUnitClass);
+
+			if (eRewardUnitClass == NO_UNITCLASS)
+			{
+				continue;
+			}
+
+			eUnit = (UnitTypes) GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eRewardUnitClass);
+
+			if (eUnit == NO_UNIT || !isUnitWithinGameYearWindow(eUnit))
+			{
+				continue;
+			}
 		}
 
 		const CvUnitInfo& UnitInfo = GC.getUnitInfo(eUnit);
@@ -6822,7 +7114,7 @@ void CvPlayer::processFatherOnce(FatherTypes eFather)
 		// add the units one by one. This is the least CPU efficient approach, but it is also the least likely solution to break something.
 		// adding FFs is so rare that performance doesn't matter at all. We just need to get the right result here.
 		//    Nightinggale
-		for (int i = 0; i < kFatherInfo.getFreeUnits(eUnitClass); ++i)
+		for (int i = 0; i < iFreeUnits; ++i)
 		{
 			if (eUnit != NO_UNIT && getGameYearAvailable(eUnit, GC.getGame().getTeamRank(getTeam())) <= GC.getGame().getGameTurnYear()) // Ramstormp, PTSD, Profession Turn Availability
 			{
@@ -7923,6 +8215,21 @@ int CvPlayer::getPower() const
 	return m_iPower;
 }
 
+// WTP: the part of the power that comes from ships (transports count a lot, but do not fight on land)
+int CvPlayer::getNavalPower() const
+{
+	int iPower = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() == DOMAIN_SEA)
+		{
+			iPower += pLoopUnit->getPower();
+		}
+	}
+	return iPower;
+}
+
 void CvPlayer::changePower(int iChange)
 {
 	OOS_LOG_3("Player change power A", getID(), iChange);
@@ -8632,7 +8939,7 @@ void CvPlayer::setTurnActiveForPbem(bool bActive)
 	}
 }
 
-
+	// WTP, Schmiddie: Fix for Quest log bug
 void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 {
 	if (isTurnActive() != bNewValue)
@@ -8711,6 +9018,12 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 				}
 
 				doWarnings();
+			}
+
+			if (getID() == GC.getGameINLINE().getActivePlayer())
+			{
+				// WTP, Schmiddie: Fix for Quest log bug
+				refreshQuestMessages();
 			}
 
 			if (getID() == GC.getGameINLINE().getActivePlayer())
@@ -9341,97 +9654,57 @@ int CvPlayer::getYieldRate(YieldTypes eIndex) const
 	return iTotalRate;
 }
 
+namespace
+{
+	// pCityGetter: pointer to city getter (e.g., &CvCity::getCityHappiness)
+	// eFreeYield: which free-yield to add from CIV info (e.g., YIELD_HAPPINESS)
+	// Templated to allow inlining
+	template<int (CvCity::* Getter)() const, YieldTypes eFreeYield>
+	inline int avgCityRateCommon(const CvPlayer& kPlayer)
+	{
+		const int n = kPlayer.getNumCities();
+		if (n <= 0)
+			return 0;
+
+		int total = GC.getCivilizationInfo(kPlayer.getCivilizationType()).getFreeYields(eFreeYield);
+
+		int iLoop = 0;
+		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop);
+			pLoopCity != NULL;
+			pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			total += (pLoopCity->*Getter)();
+		}
+
+		// we calculate the average because it is supposed to be a percentage later
+		// note: rounded average to avoid truncation bias
+		return intdiv::round(total, n);
+	}
+}
+
 // WTP, ray, Happiness - START
 int CvPlayer::getHappinessRate() const
 {
-	if (getNumCities() == 0)
-	{
-		return 0;
-	}
-
-	int iTotalRate = GC.getCivilizationInfo(getCivilizationType()).getFreeYields(YIELD_HAPPINESS);
-	int iLoop;
-	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
-	{
-		iTotalRate += pLoopCity->getCityHappiness();
-	}
-
-	iTotalRate = iTotalRate / getNumCities(); // we calculate the average because it is supposed to be a percentage later
-
-	return iTotalRate;
+	return avgCityRateCommon<&CvCity::getCityHappiness, YIELD_HAPPINESS>(*this);
 }
 
 int CvPlayer::getUnHappinessRate() const
 {
-	if (getNumCities() == 0)
-	{
-		return 0;
-	}
-
-	// small AI cheat to prevent issues
-	if (!isHuman())
-	{
-		return 0;
-	}
-
-	int iTotalRate = GC.getCivilizationInfo(getCivilizationType()).getFreeYields(YIELD_UNHAPPINESS);
-	int iLoop;
-	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
-	{
-		iTotalRate += pLoopCity->getCityUnHappiness();
-	}
-
-	iTotalRate = iTotalRate / getNumCities(); // we calculate the average because it is supposed to be a percentage later
-
-	return iTotalRate;
+	return avgCityRateCommon<&CvCity::getCityUnHappiness, YIELD_UNHAPPINESS>(*this);
 }
 // WTP, ray, Happiness - END
 
 // WTP, ray, Crime and Law - START
 int CvPlayer::getLawRate() const
 {
-	if (getNumCities() == 0)
-	{
-		return 0;
-	}
-
-	int iTotalRate = GC.getCivilizationInfo(getCivilizationType()).getFreeYields(YIELD_LAW);
-	int iLoop;
-	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
-	{
-		iTotalRate += pLoopCity->getCityLaw();
-	}
-
-	iTotalRate = iTotalRate / getNumCities(); // we calculate the average because it is supposed to be a percentage later
-
-	return iTotalRate;
+	return avgCityRateCommon<&CvCity::getCityLaw, YIELD_LAW>(*this);
 }
 
 int CvPlayer::getCrimeRate() const
 {
-	if (getNumCities() == 0)
-	{
-		return 0;
-	}
-
-	// small AI cheat to prevent issues
-	if (!isHuman())
-	{
-		return 0;
-	}
-
-	int iTotalRate = GC.getCivilizationInfo(getCivilizationType()).getFreeYields(YIELD_CRIME);
-	int iLoop;
-	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
-	{
-		iTotalRate += pLoopCity->getCityCrime();
-	}
-
-	iTotalRate = iTotalRate / getNumCities(); // we calculate the average because it is supposed to be a percentage later
-
-	return iTotalRate;
+	return avgCityRateCommon<&CvCity::getCityCrime, YIELD_CRIME>(*this);
 }
-/// WTP, ray, Crime and Law - END
+// WTP, ray, Crime and Law - END
 
 bool CvPlayer::isYieldEuropeTradable(YieldTypes eYield) const
 {
@@ -10385,7 +10658,7 @@ void CvPlayer::updateGroupCycle(CvUnit* pUnit)
 	int iValue;
 	int iBestValue;
 
-	if (!(pUnit->isOnMap()))
+	if (!(pUnit->isOnMap_()))
 	{
 		return;
 	}
@@ -11314,7 +11587,7 @@ int CvPlayer::getCultureHistory(int iTurn) const
 }
 
 
-int CvPlayer::addTradeRoute(const IDInfo& kSource, const IDInfo& kDestination, YieldTypes eYield)
+int CvPlayer::addTradeRoute(const IDInfo& kSource, const IDInfo& kDestination, YieldTypes eYield, bool bPrivate)
 {
 	FAssert(eYield != NO_YIELD);
 
@@ -11340,7 +11613,8 @@ int CvPlayer::addTradeRoute(const IDInfo& kSource, const IDInfo& kDestination, Y
 		CvTradeRoute* pTradeRoute = it->second;
 		if (pTradeRoute->getSourceCity() == kSource
 			&& pTradeRoute->getDestinationCity() == kDestination
-			&& pTradeRoute->getYield() == eYield)
+			&& pTradeRoute->getYield() == eYield
+			&& pTradeRoute->isPrivate() == bPrivate) // WTP: a private route beside the public one of the same goods
 		{
 			return pTradeRoute->getID();
 		}
@@ -11348,14 +11622,26 @@ int CvPlayer::addTradeRoute(const IDInfo& kSource, const IDInfo& kDestination, Y
 
 	CvTradeRoute* pTradeRoute = m_tradeRoutes.addNew();
 	pTradeRoute->init(kSource, kDestination, eYield);
-	pSourceCity->addExport(eYield, false);
-	if (pDestinationCity != NULL)
+	// WTP: a private route leaves the export and import settings alone
+	if (bPrivate)
 	{
-		pDestinationCity->addImport(eYield, false);
+		pTradeRoute->setPrivate(true);
+	}
+	else
+	{
+		pSourceCity->addExport(eYield, false);
+		if (pDestinationCity != NULL)
+		{
+			pDestinationCity->addImport(eYield, false);
+		}
 	}
 	if (getID() == GC.getGameINLINE().getActivePlayer())
 	{
 		gDLL->getInterfaceIFace()->setDirty(Domestic_Advisor_DIRTY_BIT, true);
+		if (bPrivate)
+		{
+			gDLL->getInterfaceIFace()->setDirty(TradeRoutesAdvisor_DIRTY_BIT, true);
+		}
 	}
 
 	return pTradeRoute->getID();
@@ -11406,17 +11692,18 @@ bool CvPlayer::removeTradeRoute(int iId, bool bRemoveImport) // auto traderoute 
 
 	CvCity* pSourceCity = ::getCity(pTradeRoute->getSourceCity());
 	CvCity* pDestinationCity = ::getCity(pTradeRoute->getDestinationCity());
+	const bool bPrivate = pTradeRoute->isPrivate(); // WTP: a private route leaves the export and import settings alone
 	if(!m_tradeRoutes.removeById(iId))
 	{
 		return false;
 	}
 
-	if (pSourceCity != NULL)
+	if (pSourceCity != NULL && !bPrivate)
 	{
 		pSourceCity->updateExports();
 	}
 
-	if (pDestinationCity != NULL && bRemoveImport) // auto traderoute - Nightinggale
+	if (pDestinationCity != NULL && bRemoveImport && !bPrivate) // auto traderoute - Nightinggale
 	{
 		pDestinationCity->updateImports();
 	}
@@ -11424,6 +11711,7 @@ bool CvPlayer::removeTradeRoute(int iId, bool bRemoveImport) // auto traderoute 
 	if (getID() == GC.getGameINLINE().getActivePlayer())
 	{
 		gDLL->getInterfaceIFace()->setDirty(Domestic_Advisor_DIRTY_BIT, true);
+		gDLL->getInterfaceIFace()->setDirty(TradeRoutesAdvisor_DIRTY_BIT, true);
 	}
 
 	return true;
@@ -12099,6 +12387,217 @@ void CvPlayer::NBMOD_AddEuropeShipUnit(bool bDisplay)
     return;
 }
 
+// WTP, Schmiddie, REF Minimum Fleet START
+bool CvPlayer::NBMOD_AddBestREFShip(int iREFShipClass, bool bDisplay)
+{
+	if (getParent() == NO_PLAYER)
+	{
+		return false;
+	}
+
+	CvPlayer& kParent = GET_PLAYER(getParent());
+
+	if (!kParent.isEurope())
+	{
+		return false;
+	}
+
+	UnitTypes eBestUnit = NO_UNIT;
+	int iBestValue = 0;
+
+	for (int iI = 0; iI < GC.getNumUnitInfos(); ++iI)
+	{
+		UnitTypes eLoopUnit = (UnitTypes)iI;
+
+		if (!isUnitWithinGameYearWindow(eLoopUnit))
+		{
+			continue;
+		}
+
+		const CvUnitInfo& kUnitInfo = GC.getUnitInfo(eLoopUnit);
+
+		if (kUnitInfo.getDomainType() != DOMAIN_SEA)
+		{
+			continue;
+		}
+
+		if (kUnitInfo.isHiddenNationality())
+		{
+			continue;
+		}
+
+		if (kUnitInfo.getREFShipClass() != iREFShipClass)
+		{
+			continue;
+		}
+
+		int iValue = 0;
+
+		if (iREFShipClass == 1)
+		{
+			iValue = kUnitInfo.getGameYearAvailable() * 10000
+				+ kUnitInfo.getCargoSpace() * 100
+				+ kUnitInfo.getMoves() * 10
+				+ kUnitInfo.getCombat();
+		}
+		else
+		{
+			iValue = kUnitInfo.getGameYearAvailable() * 10000
+				+ kUnitInfo.getCombat() * 100
+				+ kUnitInfo.getMoves() * 10
+				+ kUnitInfo.getCargoSpace();
+		}
+
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			eBestUnit = eLoopUnit;
+		}
+	}
+
+	if (eBestUnit == NO_UNIT)
+	{
+		return false;
+	}
+
+	addRevolutionEuropeUnit(eBestUnit, NO_PROFESSION);
+
+	if (bDisplay && m_bNBMOD_REF_Display)
+	{
+		CvWString szBuffer = gDLL->getText(
+			"TXT_KEY_NEW_EUROPE_ARMY",
+			kParent.getCivilizationShortDescriptionKey(),
+			getCivilizationShortDescriptionKey(),
+			GC.getUnitInfo(eBestUnit).getTextKeyWide(),
+			kParent.getCivilizationAdjectiveKey());
+
+		gDLL->UI().addPlayerMessage(
+			getID(),
+			true,
+			GC.getEVENT_MESSAGE_TIME(),
+			szBuffer,
+			"AS2D_UNIT_GREATPEOPLE",
+			MESSAGE_TYPE_INFO,
+			GC.getUnitInfo(eBestUnit).getButton(),
+			COLOR_UNIT_TEXT);
+
+		m_bNBMOD_REF_Display = false;
+		m_iNBMOD_REF_DisplayTurn = 0;
+	}
+
+	return true;
+}
+
+
+bool CvPlayer::NBMOD_MaintainMinimumREFNavy(bool bDisplay)
+{
+	if (getParent() == NO_PLAYER)
+	{
+		return false;
+	}
+
+	CvPlayer& kParent = GET_PLAYER(getParent());
+
+	if (!kParent.isAlive() || !kParent.isEurope())
+	{
+		return false;
+	}
+
+	const int REF_SHIPCLASS_TRANSPORT = 1;
+	const int REF_SHIPCLASS_FRIGATE = 2;
+	const int REF_SHIPCLASS_LINE = 3;
+
+	const int MIN_REF_TRANSPORTS = 4;
+	const int MIN_REF_WARSHIPS = 8;
+
+	int iLandUnits = kParent.countNumDomainUnits(DOMAIN_LAND);
+	int iTransportShips = 0;
+	int iWarShips = 0;
+
+	// Count REF ships which have already been deployed by the King.
+	int iLoop;
+	for (CvUnit* pLoopUnit = kParent.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kParent.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() != DOMAIN_SEA)
+		{
+			continue;
+		}
+
+		const int iREFShipClass = pLoopUnit->getUnitInfo().getREFShipClass();
+
+		if (iREFShipClass == REF_SHIPCLASS_TRANSPORT)
+		{
+			++iTransportShips;
+		}
+		else if (iREFShipClass == REF_SHIPCLASS_FRIGATE || iREFShipClass == REF_SHIPCLASS_LINE)
+		{
+			++iWarShips;
+		}
+	}
+
+	// Count units which are still waiting in the REF Europe pool.
+	for (int iI = 0; iI < getNumRevolutionEuropeUnits(); ++iI)
+	{
+		UnitTypes eUnit = getRevolutionEuropeUnit(iI);
+
+		if (eUnit == NO_UNIT)
+		{
+			continue;
+		}
+
+		const CvUnitInfo& kUnitInfo = GC.getUnitInfo(eUnit);
+
+		if (kUnitInfo.getDomainType() == DOMAIN_LAND)
+		{
+			++iLandUnits;
+			continue;
+		}
+
+		if (kUnitInfo.getDomainType() != DOMAIN_SEA)
+		{
+			continue;
+		}
+
+		const int iREFShipClass = kUnitInfo.getREFShipClass();
+
+		if (iREFShipClass == REF_SHIPCLASS_TRANSPORT)
+		{
+			++iTransportShips;
+		}
+		else if (iREFShipClass == REF_SHIPCLASS_FRIGATE || iREFShipClass == REF_SHIPCLASS_LINE)
+		{
+			++iWarShips;
+		}
+	}
+
+	// No land forces left: no more replacement ships are needed.
+	if (iLandUnits <= 0)
+	{
+		return false;
+	}
+
+	// Transporters have priority.
+	if (iTransportShips < MIN_REF_TRANSPORTS)
+	{
+		return NBMOD_AddBestREFShip(REF_SHIPCLASS_TRANSPORT, bDisplay);
+	}
+
+	// Then maintain at least the minimum warships.
+	if (iWarShips < MIN_REF_WARSHIPS)
+	{
+		// Prefer the best available ship of the line.
+		if (NBMOD_AddBestREFShip(REF_SHIPCLASS_LINE, bDisplay))
+		{
+			return true;
+		}
+
+		// If no ship of the line is available yet, use the best available frigate.
+		return NBMOD_AddBestREFShip(REF_SHIPCLASS_FRIGATE, bDisplay);
+	}
+
+	return false;
+}
+// WTP, Schmiddie, REF Minimum Fleet END
 
 /***************************************************************************/
 /**                                                                       **/
@@ -12423,6 +12922,8 @@ void CvPlayer::doCrosses()
 	{
 		return;
 	}
+
+	verifyImmigration(); // WTP, Schmiddie, Availability Change Project
 
 	int iCrossRate = getYieldRate(YIELD_CROSSES);
 	// WTP, ray, Happiness - START
@@ -13521,7 +14022,7 @@ int CvPlayer::getAdvancedStartRouteCost(RouteTypes eRoute, bool bAdd, CvPlot* pP
 		}
 
 		// Must be owned by me
-		if (pPlot->getOwner() != getID())
+		if (pPlot->getOwnerINLINE() != getID())
 		{
 			return -1;
 		}
@@ -13532,9 +14033,9 @@ int CvPlayer::getAdvancedStartRouteCost(RouteTypes eRoute, bool bAdd, CvPlot* pP
 		int iPlotLoop = 0;
 		CvPlot* pPlot;
 
-		for (iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
+		for (iPlotLoop = 0; iPlotLoop < GC.getMap().numPlotsINLINE(); iPlotLoop++)
 		{
-			pPlot = GC.getMap().plotByIndex(iPlotLoop);
+			pPlot = GC.getMap().plotByIndexINLINE(iPlotLoop);
 
 			if (pPlot->getRouteType() == eRoute)
 			{
@@ -13632,7 +14133,7 @@ int CvPlayer::getAdvancedStartImprovementCost(ImprovementTypes eImprovement, boo
 			}
 		}
 		// Must be owned by me
-		if (pPlot->getOwner() != getID())
+		if (pPlot->getOwnerINLINE() != getID())
 		{
 			return -1;
 		}
@@ -13642,9 +14143,9 @@ int CvPlayer::getAdvancedStartImprovementCost(ImprovementTypes eImprovement, boo
 	{
 		int iPlotLoop = 0;
 		CvPlot* pPlot;
-		for (iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
+		for (iPlotLoop = 0; iPlotLoop < GC.getMap().numPlotsINLINE(); iPlotLoop++)
 		{
-			pPlot = GC.getMap().plotByIndex(iPlotLoop);
+			pPlot = GC.getMap().plotByIndexINLINE(iPlotLoop);
 			if (pPlot->getImprovementType() == eImprovement)
 			{
 				++iNumImprovements;
@@ -13713,9 +14214,9 @@ int CvPlayer::getAdvancedStartVisibilityCost(bool bAdd, CvPlot* pPlot)
 		int iPlotLoop = 0;
 		CvPlot* pPlot;
 
-		for (iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
+		for (iPlotLoop = 0; iPlotLoop < GC.getMap().numPlotsINLINE(); iPlotLoop++)
 		{
-			pPlot = GC.getMap().plotByIndex(iPlotLoop);
+			pPlot = GC.getMap().plotByIndexINLINE(iPlotLoop);
 
 			if (pPlot->isRevealed(getTeam(), false))
 			{
@@ -13774,7 +14275,7 @@ void CvPlayer::doWarnings()
 							// R&R, ray, changes to Wild Animals - START
 							// Erik: Make sure that the unit is actually an animal (and not a pirate) when giving the warning about
 							// animals being spotted
-							if (pUnit->isBarbarian() && pUnit->getUnitInfo().isAnimal())
+							if (pUnit->getUnitInfo().isAnimal())
 							{
 								CvWString szBuffer = gDLL->getText("TXT_KEY_ANIMALS_SPOTTED", pNearestCity->getNameKey());
 								gDLL->UI().addPlayerMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, pLoopPlot, NULL, MESSAGE_TYPE_INFO, pUnit->getButton(), COLOR_RED, true, true);
@@ -14230,9 +14731,72 @@ void CvPlayer::resetEventOccured(EventTypes eEvent, bool bAnnounce)
 
 	if (it != m_mapEventsOccured.end())
 	{
+	// WTP, Schmiddie: Fix for Quest log bug
+		const int iTriggeredId = (*it).second.getID();
+
 		expireEvent((*it).first, (*it).second, bAnnounce);
 		m_mapEventsOccured.erase(it);
+
+		m_mapQuestMessages.erase(iTriggeredId);
 	}
+}
+
+void CvPlayer::refreshQuestMessages()
+{
+	CxDesyncMonitor StartAsyncExecution;
+
+	for (CvEventMap::iterator it = m_mapEventsOccured.begin(); it != m_mapEventsOccured.end(); ++it)
+	{
+		const EventTypes eEvent = (*it).first;
+		EventTriggeredData& kTriggeredData = (*it).second;
+		CvEventInfo& kEvent = GC.getEventInfo(eEvent);
+		if (!kEvent.isQuest())
+		{
+			continue;
+		}
+
+		CvWStringBuffer szMessageBuffer;
+		szMessageBuffer.append(kEvent.getDescription());
+
+		if (!isEmpty(kEvent.getPythonHelp()))
+		{
+			CvWString szHelp;
+			CyArgsList argsList;
+			argsList.add(gDLL->getPythonIFace()->makePythonObject(&kTriggeredData));
+			argsList.add(eEvent);
+			gDLL->getPythonIFace()->callFunction(PYRandomEventModule, kEvent.getPythonHelp(), argsList.makeFunctionArgs(), &szHelp);
+			szMessageBuffer.append(NEWLINE);
+			szMessageBuffer.append(szHelp);
+		}
+
+		const CvWString szNew = szMessageBuffer.getCString();
+		m_mapQuestMessages[kTriggeredData.getID()] = szNew;
+
+		gDLL->getInterfaceIFace()->addQuestMessage(getID(), szNew, kTriggeredData.getID());
+
+		CvMessageQueue::iterator itMessage = m_listGameMessages.begin();
+		while (itMessage != m_listGameMessages.end())
+		{
+			if (itMessage->getLength() == kTriggeredData.getID() && itMessage->getMessageType() == MESSAGE_TYPE_QUEST)
+			{
+				itMessage = m_listGameMessages.erase(itMessage);
+			}
+			else
+			{
+				++itMessage;
+			}
+		}
+
+		CvTalkingHeadMessage questMessage(
+			kTriggeredData.m_iTurn + 1,
+			kTriggeredData.getID(),
+			szNew,
+			NULL,
+			MESSAGE_TYPE_QUEST);
+		addMessage(questMessage);
+	}
+
+	gDLL->getInterfaceIFace()->dirtyTurnLog(getID());
 }
 
 void CvPlayer::setEventOccured(EventTypes eEvent, const EventTriggeredData& kEventTriggered, bool bOthers)
@@ -14244,9 +14808,14 @@ void CvPlayer::setEventOccured(EventTypes eEvent, const EventTriggeredData& kEve
 	if (GC.getEventInfo(eEvent).isQuest())
 	{
 		CvWStringBuffer szMessageBuffer;
+
 		szMessageBuffer.append(GC.getEventInfo(eEvent).getDescription());
 		GAMETEXT.setEventHelp(szMessageBuffer, eEvent, kEventTriggered.getID(), getID());
+
 		gDLL->getInterfaceIFace()->addQuestMessage(getID(), szMessageBuffer.getCString(), kEventTriggered.getID());
+	// WTP, Schmiddie: Fix for Quest log bug	
+
+		m_mapQuestMessages[kEventTriggered.getID()] = szMessageBuffer.getCString();
 	}
 
 	if (bOthers)
@@ -14431,6 +15000,33 @@ EventTriggeredData* CvPlayer::initTriggeredData(EventTriggerTypes eEventTrigger,
 {
 	CvEventTriggerInfo& kTrigger = GC.getEventTriggerInfo(eEventTrigger);
 
+	switch (kTrigger.getRequiredColonialStatus())
+	{
+	case COLONIAL_STATUS_COLONIAL:
+		if (getParent() == NO_PLAYER || isInRevolution() || checkIndependence())
+		{
+			return NULL;
+		}
+		break;
+
+	case COLONIAL_STATUS_IN_REVOLUTION:
+		if (!isInRevolution())
+		{
+			return NULL;
+		}
+		break;
+
+	case COLONIAL_STATUS_INDEPENDENT:
+		if (!checkIndependence())
+		{
+			return NULL;
+		}
+		break;
+
+	default:
+		break;
+	}
+
 	// expire quest events, which allowed this event trigger to fire
 	{
 		const InfoArray<EventTypes>& array = kTrigger.getPrereqEvents();
@@ -14455,7 +15051,7 @@ EventTriggeredData* CvPlayer::initTriggeredData(EventTriggerTypes eEventTrigger,
 	{
 		pOtherPlayerCity = GET_PLAYER(eOtherPlayer).getCity(iOtherPlayerCityId);
 	}
-	CvPlot* pPlot = GC.getMap().plot(iPlotX, iPlotY);
+	CvPlot* pPlot = GC.getMap().plotINLINE(iPlotX, iPlotY);
 	CvUnit* pUnit = getUnit(iUnitId);
 
 	std::vector<CvPlot*> apPlots;
@@ -14697,46 +15293,86 @@ EventTriggeredData* CvPlayer::initTriggeredData(EventTriggerTypes eEventTrigger,
 
 		if (NO_PLAYER == eOtherPlayer)
 		{
-			for (int i = 0; i < MAX_PLAYERS; i++)
+			if (kTrigger.isOtherPlayerPlotOwner())
 			{
-				if (GET_PLAYER((PlayerTypes)i).canTrigger(eEventTrigger, getID()))
+				if (NULL == pPlot)
 				{
-					if (kTrigger.isPickOtherPlayerCity())
+					return NULL;
+				}
+
+				eOtherPlayer = pPlot->getOwnerINLINE();
+
+				if (NO_PLAYER == eOtherPlayer)
+				{
+					return NULL;
+				}
+
+				if (!GET_PLAYER(eOtherPlayer).canTrigger(eEventTrigger, getID()))
+				{
+					return NULL;
+				}
+
+				if (kTrigger.isPickOtherPlayerCity())
+				{
+					if (pPlot->isCity())
 					{
-						CvCity* pBestCity = NULL;
+						CvCity* pPlotCity = pPlot->getPlotCity();
 
-						if (NULL != pCity)
+						if (NULL != pPlotCity && pPlotCity->getOwnerINLINE() == eOtherPlayer)
 						{
-							pBestCity = GC.getMap().findCity(pCity->coord(), (PlayerTypes)i);
-						}
-						else
-						{
-							pBestCity = GET_PLAYER((PlayerTypes)i).pickTriggerCity(eEventTrigger);
-						}
-
-						if (NULL != pBestCity)
-						{
-							apCities.push_back(pBestCity);
-							aePlayers.push_back((PlayerTypes)i);
+							pOtherPlayerCity = pPlotCity;
 						}
 					}
-					else
+
+					if (NULL == pOtherPlayerCity)
 					{
-						apCities.push_back(NULL);
-						aePlayers.push_back((PlayerTypes)i);
+						return NULL;
 					}
 				}
 			}
-
-			if (aePlayers.size() > 0)
-			{
-				int iChosen = GC.getGameINLINE().getSorenRandNum(aePlayers.size(), "Event pick player");
-				eOtherPlayer = aePlayers[iChosen];
-				pOtherPlayerCity = apCities[iChosen];
-			}
 			else
 			{
-				return NULL;
+				for (int i = 0; i < MAX_PLAYERS; i++)
+				{
+					if (GET_PLAYER((PlayerTypes)i).canTrigger(eEventTrigger, getID()))
+					{
+						if (kTrigger.isPickOtherPlayerCity())
+						{
+							CvCity* pBestCity = NULL;
+
+							if (NULL != pCity)
+							{
+								pBestCity = GC.getMap().findCity(pCity->coord(), (PlayerTypes)i);
+							}
+							else
+							{
+								pBestCity = GET_PLAYER((PlayerTypes)i).pickTriggerCity(eEventTrigger);
+							}
+
+							if (NULL != pBestCity)
+							{
+								apCities.push_back(pBestCity);
+								aePlayers.push_back((PlayerTypes)i);
+							}
+						}
+						else
+						{
+							apCities.push_back(NULL);
+							aePlayers.push_back((PlayerTypes)i);
+						}
+					}
+				}
+
+				if (aePlayers.size() > 0)
+				{
+					int iChosen = GC.getGameINLINE().getSorenRandNum(aePlayers.size(), "Event pick player");
+					eOtherPlayer = aePlayers[iChosen];
+					pOtherPlayerCity = apCities[iChosen];
+				}
+				else
+				{
+					return NULL;
+				}
 			}
 		}
 	}
@@ -14810,7 +15446,7 @@ EventTriggeredData* CvPlayer::initTriggeredData(EventTriggerTypes eEventTrigger,
 				return NULL;
 			}
 
-			Coordinates coord (pTriggerData->m_iPlotX, pTriggerData->m_iPlotX);
+			Coordinates coord (pTriggerData->m_iPlotX, pTriggerData->m_iPlotY);
 
 			// python may change pTriggerData
 			pCity = getCity(pTriggerData->m_iCityId);
@@ -15416,6 +16052,9 @@ void CvPlayer::applyEvent(EventTypes eEvent, const EventTriggeredData& kTriggere
 					pUnitCity = getPrimaryCity();
 				}
 
+				if (gPlayerLogLevel >= 1 && !isHuman()) logWTP(WTP_LOG_BUY, getID(), " WTP event unit: Player %d (%S) turn %d gets %d x %S from event %S",
+					getID(), getCivilizationDescription(0), GC.getGameINLINE().getGameTurn(), kEvent.getNumUnits(), GC.getUnitInfo(eUnit).getDescription(), CvWString(kEvent.getType()).GetCString());
+
 				// WTP, ray, let us do this for all Ships, it is safer
 				// Ramstormp, PTSD, Always spawn at sea and Doesn't DOMAIN_SEA only mess up coastal ships? - start
 				if (GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_SEA && GC.getUnitInfo(eUnit).getTerrainImpassable(TERRAIN_SHALLOW_COAST))
@@ -16011,7 +16650,12 @@ bool CvPlayer::checkExpireEvent(EventTypes eEvent, const EventTriggeredData& kTr
 		}
 	}
 
-	if (kTriggeredData.m_iUnitId != -1)
+	// Only fail the quest because the stored unit is gone when the trigger
+	// asked to track that unit. Start triggers like six warships / slave
+	// barques pick a unit to test "you have N of these", but bTrackUnit is
+	// 0: giving the king that frigate, or assigning that slave to a city,
+	// must not fail the unrelated quest.
+	if (kTriggeredData.m_iUnitId != -1 && kTrigger.unitTriggers().Tracked)
 	{
 		if (NULL == kPlayer.getUnit(kTriggeredData.m_iUnitId))
 		{
@@ -16594,8 +17238,8 @@ int CvPlayer::getGrowthThreshold(int iPopulation) const
 		iThreshold /= 100;
 	}
 
-	return std::max(1, iThreshold);
-}
+		return std::max(1, iThreshold);
+	}
 
 void CvPlayer::verifyUnitStacksValid()
 {
@@ -17324,6 +17968,9 @@ CvUnit* CvPlayer::buyYieldUnit(YieldTypes eYield, int iAmount, CvUnit* pTranspor
 			pTransport->groupTransportedYieldUnits(pUnit);
 		}
 		changeGold(-iPrice);
+		if (gPlayerLogLevel >= 1 && !isHuman()) logWTP(WTP_LOG_BUY, getID(), " WTP buy: Player %d (%S) turn %d buys %d %S in %s for %d gold (gold left %d)",
+			getID(), getCivilizationDescription(0), GC.getGameINLINE().getGameTurn(), iAmount, GC.getYieldInfo(eYield).getDescription(),
+			eLocation == TRADE_LOCATION_EUROPE ? "EUROPE" : (eLocation == TRADE_LOCATION_AFRICA ? "AFRICA" : "PORT ROYAL"), iPrice, getGold());
 
 		// R&R, vetiarvind, Price dependent tax rate change - Start
 		const int iBuyValue = iYieldSellPrice / 2; // buying should only contribute 50% of sell to tax incr. score
@@ -17404,7 +18051,12 @@ int CvPlayer::getEuropeUnitBuyPrice(UnitTypes eUnit, bool bIncrease) const
 // TAC - AI purchases military units - koma13 - END
 {
 	CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
-
+// WTP, Schmiddie, Availability Change Project
+	if (!isUnitWithinGameYearWindow(eUnit))
+	{
+		return -1;
+	}
+// WTP, Schmiddie, Availability Change Project
 	int iCost = kUnit.getEuropeCost();
 
 	bool bNegative = (iCost < 0);
@@ -17878,17 +18530,27 @@ void CvPlayer::setYieldAfricaBuyPrice(YieldTypes eYield, int iPrice, bool bMessa
 
 		gDLL->getInterfaceIFace()->setDirty(AfricaScreen_DIRTY_BIT, true);
 
-		// no message because it would get too much
-		/*if (bMessage)
+		if (bMessage &&
+			(eYield == YIELD_MUSKETS ||
+			 eYield == YIELD_CANNONS ||
+			 eYield == YIELD_TOOLS ||
+			 eYield == YIELD_BLADES ||
+			 eYield == YIELD_HORSES ||
+			 eYield == YIELD_GOLD ||
+			 eYield == YIELD_SILVER ||
+			 eYield == YIELD_GEMS ||
+			 eYield == YIELD_BLACK_POWDER ||
+			 eYield == YIELD_TRADE_GOODS ||
+			 eYield == YIELD_LUXURY_GOODS))
 		{
 			CvWString szMessage;
 			if (iPrice > iOldPrice)
 			{
-				szMessage = gDLL->getText("TXT_KEY_PRICE_RISE", GC.getYieldInfo(eYield).getTextKeyWide(), GC.getCivilizationInfo(getCivilizationType()).getShortDescriptionKey(), getYieldBuyPrice(eYield));
+				szMessage = gDLL->getText("TXT_KEY_PRICE_RISE_AFRICA", GC.getYieldInfo(eYield).getTextKeyWide(), GC.getCivilizationInfo(getCivilizationType()).getShortDescriptionKey(), getYieldAfricaBuyPriceNoModifier(eYield));
 			}
 			else
 			{
-				szMessage = gDLL->getText("TXT_KEY_PRICE_FALL", GC.getYieldInfo(eYield).getTextKeyWide(), GC.getCivilizationInfo(getCivilizationType()).getShortDescriptionKey(), getYieldBuyPrice(eYield));
+				szMessage = gDLL->getText("TXT_KEY_PRICE_FALL_AFRICA", GC.getYieldInfo(eYield).getTextKeyWide(), GC.getCivilizationInfo(getCivilizationType()).getShortDescriptionKey(), getYieldAfricaBuyPriceNoModifier(eYield));
 			}
 
 			// R&R, ray price messages only displayed to Colony, not all players, as long as no according features
@@ -17902,7 +18564,7 @@ void CvPlayer::setYieldAfricaBuyPrice(YieldTypes eYield, int iPrice, bool bMessa
 					gDLL->UI().addPlayerMessage(kLoopPlayer.getID(), true, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_ADVISOR_SUGGEST", MESSAGE_TYPE_INFO, NULL);
 				}
 			}
-		}*/
+		}
 	}
 }
 
@@ -18489,17 +19151,27 @@ void CvPlayer::setYieldPortRoyalBuyPrice(YieldTypes eYield, int iPrice, bool bMe
 
 		gDLL->getInterfaceIFace()->setDirty(PortRoyalScreen_DIRTY_BIT, true);
 
-		// no message because it would get too much
-		/*if (bMessage)
+		if (bMessage &&
+			(eYield == YIELD_MUSKETS ||
+			 eYield == YIELD_CANNONS ||
+			 eYield == YIELD_TOOLS ||
+			 eYield == YIELD_BLADES ||
+			 eYield == YIELD_HORSES ||
+			 eYield == YIELD_GOLD ||
+			 eYield == YIELD_SILVER ||
+			 eYield == YIELD_GEMS ||
+			 eYield == YIELD_BLACK_POWDER ||
+			 eYield == YIELD_TRADE_GOODS ||
+			 eYield == YIELD_LUXURY_GOODS))
 		{
 			CvWString szMessage;
 			if (iPrice > iOldPrice)
 			{
-				szMessage = gDLL->getText("TXT_KEY_PRICE_RISE", GC.getYieldInfo(eYield).getTextKeyWide(), GC.getCivilizationInfo(getCivilizationType()).getShortDescriptionKey(), getYieldBuyPrice(eYield));
+				szMessage = gDLL->getText("TXT_KEY_PRICE_RISE_PORT_ROYAL", GC.getYieldInfo(eYield).getTextKeyWide(), GC.getCivilizationInfo(getCivilizationType()).getShortDescriptionKey(), getYieldPortRoyalBuyPriceNoModifier(eYield));
 			}
 			else
 			{
-				szMessage = gDLL->getText("TXT_KEY_PRICE_FALL", GC.getYieldInfo(eYield).getTextKeyWide(), GC.getCivilizationInfo(getCivilizationType()).getShortDescriptionKey(), getYieldBuyPrice(eYield));
+				szMessage = gDLL->getText("TXT_KEY_PRICE_FALL_PORT_ROYAL", GC.getYieldInfo(eYield).getTextKeyWide(), GC.getCivilizationInfo(getCivilizationType()).getShortDescriptionKey(), getYieldPortRoyalBuyPriceNoModifier(eYield));
 			}
 
 			// R&R, ray price messages only displayed to Colony, not all players, as long as no according features
@@ -18513,7 +19185,7 @@ void CvPlayer::setYieldPortRoyalBuyPrice(YieldTypes eYield, int iPrice, bool bMe
 					gDLL->UI().addPlayerMessage(kLoopPlayer.getID(), true, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_ADVISOR_SUGGEST", MESSAGE_TYPE_INFO, NULL);
 				}
 			}
-		}*/
+		}
 	}
 }
 
@@ -18657,6 +19329,20 @@ CvUnit* CvPlayer::buyEuropeUnit(UnitTypes eUnit, int iPriceModifier)
 		return NULL;
 	}
 	// Ramstormp - end
+
+	// WTP: colonial AIs only buy warships from 3 colonies and turn 45 on (or during war plans), whatever path the purchase comes from
+	if (!isHuman() && !isNative() && !isEurope() && getParent() != NO_PLAYER)
+	{
+		const UnitAITypes eDefaultAI = (UnitAITypes)GC.getUnitInfo(eUnit).getDefaultUnitAIType();
+		if ((eDefaultAI == UNITAI_COMBAT_SEA || eDefaultAI == UNITAI_PIRATE_SEA || eDefaultAI == UNITAI_ASSAULT_SEA || eDefaultAI == UNITAI_ESCORT_SEA)
+			&& GET_TEAM(getTeam()).getAnyWarPlanCount() == 0 && (getNumCities() < 3 || GC.getGameINLINE().getGameTurn() < 45))
+		{
+			if (gPlayerLogLevel >= 1) logWTP(WTP_LOG_BUY, getID(), " WTP buy: Player %d (%S) turn %d blocked warship %S (price modifier %d)",
+				getID(), getCivilizationDescription(0), GC.getGameINLINE().getGameTurn(), GC.getUnitInfo(eUnit).getDescription(), iPriceModifier);
+			return NULL;
+		}
+	}
+
 	int iPrice = getEuropeUnitBuyPrice(eUnit) * iPriceModifier / 100;
 	if (iPrice > getGold())
 	{
@@ -18696,19 +19382,53 @@ CvUnit* CvPlayer::buyEuropeUnit(UnitTypes eUnit, int iPriceModifier)
 		changeGold(-iPrice);
 		GET_TEAM(getTeam()).changeUnitsPurchasedHistory(pUnit->getUnitClassType(), 1);
 		gDLL->getEventReporterIFace()->unitBoughtFromEurope(getID(), pUnit->getID());
-		if (gPlayerLogLevel >= 1) logBBAI(" Player %d (%S) buys Unit:%S Gold:%d",
-			getID(), getCivilizationDescription(0), pUnit->getNameAndProfession().GetCString(), iPrice);
+		if (gPlayerLogLevel >= 1) logWTP(WTP_LOG_BUY, getID(), " WTP buy: Player %d (%S) turn %d buys %S in EUROPE for %d gold (gold left %d)",
+			getID(), getCivilizationDescription(0), GC.getGameINLINE().getGameTurn(), pUnit->getNameAndProfession().GetCString(), iPrice, getGold());
 	}
 
 
 	return pUnit;
 }
 
+CvUnit* CvPlayer::grantEuropeUnit(UnitTypes eUnit)
+{
+	CvUnit* pUnit = NULL;
+	CvPlot* pStartingPlot = getStartingPlot();
+
+	if (GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_SEA && pStartingPlot != NULL)
+	{
+		pUnit = initUnit(
+			eUnit,
+			GC.getUnitInfo(eUnit).getDefaultProfession(),
+			INVALID_PLOT_COORD,
+			INVALID_PLOT_COORD
+		);
+
+		if (pUnit != NULL)
+		{
+			pUnit->setUnitTravelState(UNIT_TRAVEL_STATE_IN_EUROPE, false);
+
+			// Add unit to map after setting Europe state so that it doesn't bump enemy units.
+			pUnit->addToMap(pStartingPlot->coord());
+		}
+	}
+	else
+	{
+		pUnit = initEuropeUnit(eUnit);
+	}
+
+	return pUnit;
+}
 /*** TRIANGLETRADE 10/23/08 by DPII ***/
 int CvPlayer::getAfricaUnitBuyPrice(UnitTypes eUnit) const
 {
 	CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
-
+// WTP, Schmiddie, Availability Change Project
+	if (!isUnitWithinGameYearWindow(eUnit))
+	{
+		return -1;
+	}
+// WTP, Schmiddie, Availability Change Project
 	int iCost = kUnit.getAfricaCost();
 	if (iCost < 0)
 	{
@@ -18805,6 +19525,8 @@ CvUnit* CvPlayer::buyAfricaUnit(UnitTypes eUnit, int iPriceModifier)
 		changeGold(-iPrice);
 		GET_TEAM(getTeam()).changeUnitsPurchasedHistory(pUnit->getUnitClassType(), 1);
 		//gDLL->getEventReporterIFace()->unitBoughtFromEurope(getID(), pUnit->getID());
+		if (gPlayerLogLevel >= 1) logWTP(WTP_LOG_BUY, getID(), " WTP buy: Player %d (%S) turn %d buys %S in AFRICA for %d gold (gold left %d)",
+			getID(), getCivilizationDescription(0), GC.getGameINLINE().getGameTurn(), pUnit->getNameAndProfession().GetCString(), iPrice, getGold());
 	}
 
 	return pUnit;
@@ -18815,7 +19537,12 @@ CvUnit* CvPlayer::buyAfricaUnit(UnitTypes eUnit, int iPriceModifier)
 int CvPlayer::getPortRoyalUnitBuyPrice(UnitTypes eUnit) const
 {
 	CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
-
+// WTP, Schmiddie, Availability Change Project
+	if (!isUnitWithinGameYearWindow(eUnit))
+	{
+		return -1;
+	}
+// WTP, Schmiddie, Availability Change Project
 	int iCost = kUnit.getPortRoyalCost();
 	if (iCost < 0)
 	{
@@ -18912,6 +19639,8 @@ CvUnit* CvPlayer::buyPortRoyalUnit(UnitTypes eUnit, int iPriceModifier)
 		changeGold(-iPrice);
 		GET_TEAM(getTeam()).changeUnitsPurchasedHistory(pUnit->getUnitClassType(), 1);
 		//gDLL->getEventReporterIFace()->unitBoughtFromEurope(getID(), pUnit->getID());
+		if (gPlayerLogLevel >= 1) logWTP(WTP_LOG_BUY, getID(), " WTP buy: Player %d (%S) turn %d buys %S in PORT ROYAL for %d gold (gold left %d)",
+			getID(), getCivilizationDescription(0), GC.getGameINLINE().getGameTurn(), pUnit->getNameAndProfession().GetCString(), iPrice, getGold());
 	}
 
 	return pUnit;
@@ -19160,7 +19889,7 @@ int CvPlayer::getHighestStoredYieldCityId(YieldTypes eYield) const
 	return iBestCityId;
 }
 
-void CvPlayer::changeYieldTradedTaxCounter(TradeLocationTypes eLocation, YieldTypes eYield, int iAmountSold)
+void CvPlayer::changeYieldTradedTaxCounter(TradeLocationTypes eLocation, YieldTypes eYield, int iAmountSold, bool bRefreshQuests)
 {
 	const int MAX = 2000000000;
 
@@ -19186,6 +19915,25 @@ void CvPlayer::changeYieldTradedTaxCounter(TradeLocationTypes eLocation, YieldTy
 			m_em_iYieldSoldTotal[eLocation].set(eYield, -MAX);
 		}
 	}
+
+	if (bRefreshQuests)
+	{
+		refreshHumanQuestMessages();
+	}
+}
+
+// WTP: the quest texts are rebuilt with python calls, so the price decay of the kings (every yield, every
+// trade location, every king) refreshes them once per turn instead of once per counter change
+void CvPlayer::refreshHumanQuestMessages()
+{
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (kPlayer.isAlive() && kPlayer.isHuman())
+		{
+			kPlayer.refreshQuestMessages();
+		}
+	}
 }
 
 
@@ -19202,10 +19950,12 @@ void CvPlayer::applyYieldTradedModifier(TradeLocationTypes eLocation, YieldTypes
 	FAssert(eYield >= 0 && eYield < NUM_YIELD_TYPES);
 	FAssert(is(CIV_CATEGORY_KING));
 	
-	long long iCountBuffer = m_em_iYieldSoldTotal[eLocation].get(eYield);
-	iCountBuffer *= iMultiplier;
-	iCountBuffer = iCountBuffer >> 10;
-	m_em_iYieldSoldTotal[eLocation].set(eYield, (int)iCountBuffer);
+	// Prevent negative multipliers and use scaled to avoid overflow and to round properly
+	const int mult1024 = branchless::max(iMultiplier, 0);
+	const int cur = m_em_iYieldSoldTotal[eLocation].get(eYield);
+	const scaled f(mult1024, 1024);
+	int next = (scaled(cur) * f).round();
+	m_em_iYieldSoldTotal[eLocation].set(eYield, next);
 }
 // WTP, ray, Yields Traded Total for Africa and Port Royal - END
 
@@ -19468,6 +20218,9 @@ void CvPlayer::doAction(PlayerActionTypes eAction, int iData1, int iData2, int i
 	case PLAYER_ACTION_UPDATE_NATIVE_BARGAIN_EFFECT:
 		applyBargainOutcome((PlayerTypes)iData1, iData2, iData3);
 		break;
+	case PLAYER_ACTION_SET_DIPLO_YIELD_AMOUNT:
+		GET_PLAYER((PlayerTypes)iData3).setDiploYieldAmount((YieldTypes)iData1, iData2);
+		break;
 	default:
 		FAssertMsg(false, "Unknown action");
 		break;
@@ -19483,7 +20236,8 @@ int CvPlayer::getMaxYieldTradeAmount() const
 	return m_iMaxYieldTradeAmount;
 }
 // Ramstormp - end
-int CvPlayer::getTradeYieldAmount(YieldTypes eYield, CvUnit* pTransport) const
+
+int CvPlayer::getTradeYieldCargoAmount(YieldTypes eYield, CvUnit* pTransport) const
 {
 	FAssert(pTransport != NULL);
 	if (pTransport == NULL)
@@ -19557,6 +20311,85 @@ int CvPlayer::getTradeYieldAmount(YieldTypes eYield, CvUnit* pTransport) const
 	return iAmount;
 }
 
+int CvPlayer::getTradeYieldAmount(YieldTypes eYield, CvUnit* pTransport) const
+{
+	const int iAmount = getTradeYieldCargoAmount(eYield, pTransport);
+	const int iDiploAmount = getDiploYieldAmount(eYield);
+	if (iDiploAmount >= 0)
+	{
+		return std::min(iAmount, iDiploAmount);
+	}
+
+	return iAmount;
+}
+
+int CvPlayer::getDiploYieldAmount(YieldTypes eYield) const
+{
+	if (eYield == NO_YIELD)
+	{
+		return -1;
+	}
+
+	return m_em_iDiploYieldAmount.get(eYield);
+}
+
+void CvPlayer::setDiploYieldAmount(YieldTypes eYield, int iAmount)
+{
+	if (eYield == NO_YIELD)
+	{
+		return;
+	}
+
+	m_em_iDiploYieldAmount.set(eYield, iAmount);
+	if (iAmount >= 0)
+	{
+		gDLL->updateDiplomacyAttitude(true);
+	}
+}
+
+void CvPlayer::clearDiploYieldAmounts()
+{
+	m_em_iDiploYieldAmount.reset();
+}
+
+void CvPlayer::tryLaunchDiploYieldAmountPopup(YieldTypes eYield, const IDInfo& kTransport)
+{
+	if (eYield == NO_YIELD)
+	{
+		return;
+	}
+
+	const int iState = getDiploYieldAmount(eYield);
+	if (iState != DIPLO_YIELD_AMOUNT_ASK)
+	{
+		// Backup if the widget click never ran: still ask when shift is held as the row is added.
+		if (iState != DIPLO_YIELD_AMOUNT_UNSET || !GC.shiftKey())
+		{
+			return;
+		}
+	}
+
+	CvUnit* pTransport = ::getUnit(kTransport);
+	if (pTransport == NULL)
+	{
+		return;
+	}
+
+	const int iMaxAmount = getTradeYieldAmount(eYield, pTransport);
+	if (iMaxAmount <= 0)
+	{
+		return;
+	}
+
+	setDiploYieldAmount(eYield, DIPLO_YIELD_AMOUNT_WAITING);
+
+	CyArgsList argsList;
+	argsList.add(getID());
+	argsList.add(eYield);
+	argsList.add(iMaxAmount);
+	gDLL->getPythonIFace()->callFunction(PYScreensModule, "showDiploYieldAmount", argsList.makeFunctionArgs());
+}
+
 void CvPlayer::setCityBillboardDirty(bool bNewValue)
 {
 	int iLoop;
@@ -19609,27 +20442,53 @@ bool CvPlayer::checkIndependence() const
 
 		if (kParent.isAlive() && GET_TEAM(kParent.getTeam()).isParentOf(getTeam()))
 		{
-			// land units on map
-			int iNumUnits = kParent.countNumTravelUnits(NO_UNIT_TRAVEL_STATE, DOMAIN_LAND);
-			if (iNumUnits > 0)
+			// WTP: only military land units count (a treasure of the king or the colonists of a city he took kept the war going forever)
+			// military land units on map
+			int iLoop;
+			int iNumLandUnits = 0;
+			for (CvUnit* pLoopUnit = kParent.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kParent.nextUnit(&iLoop))
 			{
-				return false;
+				if (isIndependenceMilitaryUnit(*pLoopUnit))
+				{
+					if (pLoopUnit->getUnitTravelState() == NO_UNIT_TRAVEL_STATE)
+					{
+						return false;
+					}
+					++iNumLandUnits;
+				}
 			}
 
-			// need both ships and land units
-			int iNumLandUnits = kParent.countNumDomainUnits(DOMAIN_LAND);
+			// need both ships and military land units
 			int iShips = kParent.countNumDomainUnits(DOMAIN_SEA);
+			const std::vector<CvUnit*>* const apOffMapUnits[3] = { &kParent.m_aEuropeUnits, &kParent.m_aAfricaUnits, &kParent.m_aPortRoyalUnits };
+			for (int iList = 0; iList < 3; ++iList)
+			{
+				for (uint i = 0; i < apOffMapUnits[iList]->size(); ++i)
+				{
+					if (isIndependenceMilitaryUnit(*(*apOffMapUnits[iList])[i]))
+					{
+						++iNumLandUnits;
+					}
+				}
+			}
 
 			for (int i = 0; i < getNumRevolutionEuropeUnits(); ++i)
 			{
-				switch (GC.getUnitInfo(getRevolutionEuropeUnit(i)).getDomainType())
+				const CvUnitInfo& kUnitInfo = GC.getUnitInfo(getRevolutionEuropeUnit(i));
+				switch (kUnitInfo.getDomainType())
 				{
 				case DOMAIN_SEA:
 					++iShips;
 					break;
 				case DOMAIN_LAND:
-					++iNumLandUnits;
+				{
+					const ProfessionTypes eProfession = getRevolutionEuropeProfession(i);
+					if (eProfession != NO_PROFESSION ? !GC.getProfessionInfo(eProfession).isUnarmed() : (kUnitInfo.getCombat() > 0 && !kUnitInfo.isOnlyDefensive()))
+					{
+						++iNumLandUnits;
+					}
 					break;
+				}
 				default:
 					break;
 				}
@@ -19646,6 +20505,12 @@ bool CvPlayer::checkIndependence() const
 }
 
 
+// WTP: a land unit that keeps the war of independence going: one that can attack (no treasure, no colonist)
+bool CvPlayer::isIndependenceMilitaryUnit(const CvUnit& kUnit)
+{
+	return kUnit.getDomainType() == DOMAIN_LAND && !kUnit.isOnlyDefensive() && !kUnit.isUnarmed();
+}
+
 void CvPlayer::applyMissionaryPoints(CvCity* pCity)
 {
 	FAssert(pCity->getOwnerINLINE() == getID());
@@ -19655,7 +20520,7 @@ void CvPlayer::applyMissionaryPoints(CvCity* pCity)
 		int iModifier = 100 + getMissionaryRateModifier() + GET_PLAYER(ePlayer).getMissionaryRateModifier();
 		changeMissionaryPoints(ePlayer, pCity->getMissionaryRate() * iModifier / 100);
 		int iThreshold = missionaryThreshold(ePlayer);
-		if (getMissionaryPoints(ePlayer) >= iThreshold)
+		if (getMissionaryPoints(ePlayer) >= iThreshold && pCity->getPopulation() > 1)
 		{
 			//spawn converted native
 			bool bUnitCreated = false;
@@ -19665,17 +20530,26 @@ void CvPlayer::applyMissionaryPoints(CvCity* pCity)
 				UnitTypes eUnit = (UnitTypes) GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getCivilizationUnits(eUnitClass);
 				if (eUnit != NO_UNIT)
 				{
-					CvUnit* pUnit = GET_PLAYER(ePlayer).initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), pCity->coord());
-					if(pUnit != NULL)
+					CvUnit* pNativeUnit = pCity->getPopulationUnitByIndex(0);
+
+					if (pNativeUnit != NULL)
 					{
-						bUnitCreated = true;
-						gDLL->getEventReporterIFace()->missionaryConvertedUnit(pUnit);
+						if (pCity->removePopulationUnit(CREATE_ASSERT_DATA, pNativeUnit, true, NO_PROFESSION))
+						{
+							CvUnit* pUnit = GET_PLAYER(ePlayer).initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), pCity->coord());
 
-						CvWString szBuffer = gDLL->getText("TXT_KEY_NATIVES_CONVERTED", pCity->getNameKey());
-						gDLL->UI().addPlayerMessage(ePlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, pCity, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_INFO, GC.getUnitInfo(eUnit).getButton(), COLOR_UNIT_TEXT, true, true);
+							if (pUnit != NULL)
+							{
+								bUnitCreated = true;
+								gDLL->getEventReporterIFace()->missionaryConvertedUnit(pUnit);
 
-						changeMissionaryPoints(ePlayer, -iThreshold);
-						setMissionaryThresholdMultiplier(ePlayer, (getMissionaryThresholdMultiplier(ePlayer) * (100 + GC.getDefineINT("MISSIONARY_THRESHOLD_INCREASE"))) / 100);
+								CvWString szBuffer = gDLL->getText("TXT_KEY_NATIVES_CONVERTED", pCity->getNameKey());
+								gDLL->UI().addPlayerMessage(ePlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, pCity, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_INFO, GC.getUnitInfo(eUnit).getButton(), COLOR_UNIT_TEXT, true, true);
+
+								changeMissionaryPoints(ePlayer, -iThreshold);
+								setMissionaryThresholdMultiplier(ePlayer, (getMissionaryThresholdMultiplier(ePlayer) * (100 + GC.getDefineINT("MISSIONARY_THRESHOLD_INCREASE"))) / 100);
+							}
+						}
 					}
 				}
 			}
@@ -19725,6 +20599,101 @@ int CvPlayer::missionaryThreshold(PlayerTypes ePlayer) const
 
 	return std::max(1, iThreshold);
 }
+
+// WTP, Schmiddie, Trade Post Mestizo - START
+int CvPlayer::getTradePostMestizoPoints(PlayerTypes ePlayer) const
+{
+	FAssert(ePlayer >= 0 && ePlayer < MAX_PLAYERS);
+	return m_em_iTradePostMestizoPoints.get(ePlayer);
+}
+
+void CvPlayer::changeTradePostMestizoPoints(PlayerTypes ePlayer, int iChange)
+{
+	FAssert(ePlayer >= 0 && ePlayer < MAX_PLAYERS);
+	if (iChange != 0)
+	{
+		m_em_iTradePostMestizoPoints.add(ePlayer, iChange);
+		FAssert(m_em_iTradePostMestizoPoints.get(ePlayer) >= 0);
+	}
+}
+
+int CvPlayer::getTradePostMestizoThresholdMultiplier(PlayerTypes ePlayer) const
+{
+	FAssert(ePlayer >= 0 && ePlayer < MAX_PLAYERS);
+	return m_em_iTradePostMestizoThresholdMultiplier.get(ePlayer);
+}
+
+void CvPlayer::setTradePostMestizoThresholdMultiplier(PlayerTypes ePlayer, int iValue)
+{
+	FAssert(ePlayer >= 0 && ePlayer < MAX_PLAYERS);
+	m_em_iTradePostMestizoThresholdMultiplier.set(ePlayer, iValue);
+	FAssert(getTradePostMestizoThresholdMultiplier(ePlayer) > 0);
+}
+
+int CvPlayer::tradePostMestizoThreshold(PlayerTypes ePlayer) const
+{
+	int iThreshold = ((GC.getDefineINT("TRADE_POST_MESTIZO_THRESHOLD") * std::max(0, getTradePostMestizoThresholdMultiplier(ePlayer))) / 100);
+
+	iThreshold *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent();
+	iThreshold /= 100;
+
+	iThreshold *= GC.getEraInfo(GC.getGameINLINE().getStartEra()).getGrowthPercent();
+	iThreshold /= 100;
+
+	return std::max(1, iThreshold);
+}
+// WTP, Schmiddie, Trade Post Mestizo - END
+
+// WTP, Schmiddie, Trade Post Mestizo - START
+void CvPlayer::applyTradePostMestizoPoints(CvCity* pCity)
+{
+	FAssert(pCity->getOwnerINLINE() == getID());
+
+	PlayerTypes ePlayer = pCity->getTradePostPlayer();
+
+	if (ePlayer != NO_PLAYER)
+	{
+		int iModifier = 100 + getNativeTradeModifier() + GET_PLAYER(ePlayer).getNativeTradeModifier();
+
+		changeTradePostMestizoPoints(ePlayer, pCity->getNativeTradeRate() * iModifier / 100);
+
+		int iThreshold = tradePostMestizoThreshold(ePlayer);
+
+		if (getTradePostMestizoPoints(ePlayer) >= iThreshold && pCity->getPopulation() > 1)
+		{
+			UnitClassTypes eUnitClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_MESTIZZO");
+			UnitTypes eUnit = (UnitTypes)GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getCivilizationUnits(eUnitClass);
+
+			if (eUnit != NO_UNIT)
+			{
+				CvUnit* pNativeUnit = pCity->getPopulationUnitByIndex(0);
+
+				if (pNativeUnit != NULL)
+				{
+					if (pCity->removePopulationUnit(CREATE_ASSERT_DATA, pNativeUnit, true, NO_PROFESSION))
+					{
+						CvUnit* pUnit = GET_PLAYER(ePlayer).initUnit(
+							eUnit,
+							GC.getUnitInfo(eUnit).getDefaultProfession(),
+							pCity->coord()
+						);
+
+						if (pUnit != NULL)
+						{
+							gDLL->getEventReporterIFace()->missionaryConvertedUnit(pUnit);
+
+							CvWString szBuffer = gDLL->getText("TXT_KEY_TRADE_POST_MESTIZO_CREATED", pCity->getNameKey());
+							gDLL->UI().addPlayerMessage(ePlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, pCity, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_INFO, GC.getUnitInfo(eUnit).getButton(), COLOR_UNIT_TEXT, true, true);
+
+							changeTradePostMestizoPoints(ePlayer, -iThreshold);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+// WTP, Schmiddie, Trade Post Mestizo - END
 
 void CvPlayer::burnMissions(PlayerTypes ePlayer)
 {
@@ -20323,16 +21292,184 @@ ProfessionTypes CvPlayer::getRevolutionEuropeProfession(int i) const
 	return m_aEuropeRevolutionUnits[i].second;
 }
 
+// WTP, Schmiddie, Availability Change Project START
 void CvPlayer::addRevolutionEuropeUnit(UnitTypes eUnit, ProfessionTypes eProfession)
 {
+	if (eUnit == NO_UNIT)
+	{
+		FAssertMsg(eUnit != NO_UNIT, "Trying to add NO_UNIT as a revolutionary unit");
+		return;
+	}
+
+	if (!isUnitWithinGameYearWindow(eUnit))
+	{
+		return;
+	}
+
+	if (!isProfessionWithinGameYearWindow(eProfession))
+	{
+		return;
+	}
+
 	m_aEuropeRevolutionUnits.push_back(std::make_pair(eUnit, eProfession));
 }
 
+void CvPlayer::modernizeRevolutionEuropeNavy()
+{
+	if (getParent() == NO_PLAYER)
+	{
+		return;
+	}
+
+	CvPlayer& kParent = GET_PLAYER(getParent());
+
+	if (!kParent.isEurope())
+	{
+		return;
+	}
+
+	const int iCurrentYear = GC.getGameINLINE().getGameTurnYear();
+
+	if (iCurrentYear < 1650)
+	{
+		return;
+	}
+
+	const int REF_SHIPCLASS_TRANSPORT = 1;
+	const int REF_SHIPCLASS_FRIGATE = 2;
+	const int REF_SHIPCLASS_LINE = 3;
+
+	int iTransportCount = 0;
+	int iWarShipCount = 0;
+
+	for (int iI = 0; iI < (int)m_aEuropeRevolutionUnits.size(); ++iI)
+	{
+		UnitTypes eUnit = m_aEuropeRevolutionUnits[iI].first;
+
+		if (eUnit == NO_UNIT)
+		{
+			continue;
+		}
+
+		const CvUnitInfo& kUnitInfo = GC.getUnitInfo(eUnit);
+
+		if (kUnitInfo.getREFShipClass() == REF_SHIPCLASS_TRANSPORT)
+		{
+			++iTransportCount;
+		}
+		else if (kUnitInfo.getREFShipClass() == REF_SHIPCLASS_FRIGATE || kUnitInfo.getREFShipClass() == REF_SHIPCLASS_LINE)
+		{
+			++iWarShipCount;
+		}
+	}
+
+	const int iMaxTransportShips = std::max(2, (iWarShipCount + 3) / 4);
+
+	for (int iI = 0; iI < (int)m_aEuropeRevolutionUnits.size(); ++iI)
+	{
+		UnitTypes eOldUnit = m_aEuropeRevolutionUnits[iI].first;
+
+		if (eOldUnit == NO_UNIT)
+		{
+			continue;
+		}
+
+		const CvUnitInfo& kOldUnitInfo = GC.getUnitInfo(eOldUnit);
+
+		if (kOldUnitInfo.getDomainType() != DOMAIN_SEA)
+		{
+			continue;
+		}
+
+		const int iOldREFShipClass = kOldUnitInfo.getREFShipClass();
+
+		if (iOldREFShipClass <= 0)
+		{
+			continue;
+		}
+
+		int iTargetREFShipClass = iOldREFShipClass;
+
+		if (iOldREFShipClass == REF_SHIPCLASS_TRANSPORT && iTransportCount > iMaxTransportShips)
+		{
+			iTargetREFShipClass = REF_SHIPCLASS_FRIGATE;
+		}
+
+		UnitTypes eBestUnit = NO_UNIT;
+		int iBestValue = 0;
+
+		for (int iJ = 0; iJ < GC.getNumUnitInfos(); ++iJ)
+		{
+			UnitTypes eLoopUnit = (UnitTypes)iJ;
+
+			if (eLoopUnit == eOldUnit)
+			{
+				continue;
+			}
+
+			if (!isUnitWithinGameYearWindow(eLoopUnit))
+			{
+				continue;
+			}
+
+			const CvUnitInfo& kLoopUnitInfo = GC.getUnitInfo(eLoopUnit);
+
+			if (kLoopUnitInfo.getDomainType() != DOMAIN_SEA)
+			{
+				continue;
+			}
+
+			if (kLoopUnitInfo.isHiddenNationality())
+			{
+				continue;
+			}
+
+			if (kLoopUnitInfo.getREFShipClass() != iTargetREFShipClass)
+			{
+				continue;
+			}
+
+			if (kLoopUnitInfo.getGameYearAvailable() <= kOldUnitInfo.getGameYearAvailable())
+			{
+				continue;
+			}
+
+			int iValue = 0;
+
+			if (iTargetREFShipClass == REF_SHIPCLASS_TRANSPORT)
+			{
+				iValue = kLoopUnitInfo.getGameYearAvailable() * 10000 + kLoopUnitInfo.getCargoSpace() * 100 + kLoopUnitInfo.getMoves() * 10 + kLoopUnitInfo.getCombat();
+			}
+			else
+			{
+				iValue = kLoopUnitInfo.getGameYearAvailable() * 10000 + kLoopUnitInfo.getCombat() * 100 + kLoopUnitInfo.getMoves() * 10 + kLoopUnitInfo.getCargoSpace();
+			}
+
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				eBestUnit = eLoopUnit;
+			}
+		}
+
+		if (eBestUnit != NO_UNIT)
+		{
+			m_aEuropeRevolutionUnits[iI] = std::make_pair(eBestUnit, NO_PROFESSION);
+
+			if (iOldREFShipClass == REF_SHIPCLASS_TRANSPORT && iTargetREFShipClass == REF_SHIPCLASS_FRIGATE)
+			{
+				--iTransportCount;
+				++iWarShipCount;
+			}
+		}
+	}
+}
+// WTP, Schmiddie, Availability Change Project END
 void CvPlayer::clearRevolutionEuropeUnits()
 {
 	m_aEuropeRevolutionUnits.clear();
 }
-
+// WTP, Schmiddie, Availability Change Project Start
 UnitTypes CvPlayer::getDocksNextUnit(int i) const
 {
 	if (!canTradeWithEurope())
@@ -20340,7 +21477,11 @@ UnitTypes CvPlayer::getDocksNextUnit(int i) const
 		return NO_UNIT;
 	}
 
-	FAssert(i < (int)m_aDocksNextUnits.size());
+	if (i < 0 || i >= (int)m_aDocksNextUnits.size())
+	{
+		return NO_UNIT;
+	}
+
 	return m_aDocksNextUnits[i];
 }
 
@@ -20349,7 +21490,7 @@ UnitTypes CvPlayer::pickBestImmigrant()
 	std::vector<int> aiWeights(NUM_UNIT_TYPES, 0);
 	for (UnitTypes eUnit = FIRST_UNIT; eUnit < NUM_UNIT_TYPES; ++eUnit)
 	{
-		if (CivEffect().canUseUnit(eUnit) && CivEffect().canUseImmigrant(eUnit))
+		if (CivEffect().canUseUnit(eUnit) && CivEffect().canUseImmigrant(eUnit) && isUnitWithinGameYearWindow(eUnit))
 		{
 			const CvUnitInfo& kInfo = GC.getUnitInfo(eUnit);
 			int iWeight = kInfo.getImmigrationWeight();
@@ -20372,7 +21513,7 @@ UnitTypes CvPlayer::pickBestImmigrant()
 
 	return eBestUnit;
 }
-
+// WTP, Schmiddie, Availability Change Project END
 bool CvPlayer::canHurry(HurryTypes eHurry, int iIndex) const
 {
 	CvHurryInfo& kHurry = GC.getHurryInfo(eHurry);
@@ -20421,6 +21562,8 @@ void CvPlayer::hurry(HurryTypes eHurry, int iIndex)
 		if (kHurry.getGoldPerCross() > 0)
 		{
 			OOS_LOG("hurry gold", getHurryGold(eHurry, iIndex));
+			if (gPlayerLogLevel >= 1) logWTP(WTP_LOG_BUY, getID(), " WTP buy: Player %d (%S) turn %d hurries immigrant %S (dock %d) for %d gold (gold before %d)",
+				getID(), getCivilizationDescription(0), GC.getGameINLINE().getGameTurn(), GC.getUnitInfo(getDocksNextUnit(iIndex)).getDescription(), iIndex, getHurryGold(eHurry, iIndex), getGold());
 			changeGold(-getHurryGold(eHurry, iIndex));
 
 			int iMissingCrosses = immigrationThreshold() - getCrossesStored();
@@ -20830,7 +21973,22 @@ bool CvPlayer::getItemTradeString(PlayerTypes eOtherPlayer, bool bOffer, bool bS
 			FAssert(pTransport != NULL);
 			if (pTransport != NULL)
 			{
-				int iAmount = bOffer ? GET_PLAYER(eOtherPlayer).getTradeYieldAmount(eYield, pTransport) : getTradeYieldAmount(eYield, pTransport);
+				const CvPlayer* pOwner = bOffer ? &GET_PLAYER(eOtherPlayer) : this;
+				const int iCargo = pOwner->getTradeYieldCargoAmount(eYield, pTransport);
+				const int iDiploAmount = pOwner->getDiploYieldAmount(eYield);
+				int iAmount = iCargo;
+				if (iDiploAmount >= 0)
+				{
+					// Available list: leftover. Offer table: the amount they picked.
+					if (!bOffer && !bShowingCurrent)
+					{
+						iAmount = std::max(0, iCargo - iDiploAmount);
+					}
+					else
+					{
+						iAmount = std::min(iCargo, iDiploAmount);
+					}
+				}
 				szString.Format( L"%s (%d%c)", kYield.getDescription(), iAmount, kYield.getChar());
 			}
 		}
@@ -20945,6 +22103,85 @@ void CvPlayer::updateTradeList(PlayerTypes eOtherPlayer, CLinkList<TradeData>& o
 					}
 				}
 			}
+		}
+	}
+
+	const PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
+	if (eActivePlayer != NO_PLAYER && getID() == eActivePlayer && GET_PLAYER(eActivePlayer).isHuman())
+	{
+		CvPlayer* pThis = const_cast<CvPlayer*>(this);
+		for (CLLNode<TradeData>* pOfferNode = ourOffer.head(); pOfferNode != NULL; pOfferNode = ourOffer.next(pOfferNode))
+		{
+			if (pOfferNode->m_data.m_eItemType == TRADE_YIELD)
+			{
+				pThis->tryLaunchDiploYieldAmountPopup((YieldTypes)pOfferNode->m_data.m_iData1, kTransport);
+			}
+		}
+
+		CvPlayer& kOther = GET_PLAYER(eOtherPlayer);
+		for (CLLNode<TradeData>* pOfferNode = theirOffer.head(); pOfferNode != NULL; pOfferNode = theirOffer.next(pOfferNode))
+		{
+			if (pOfferNode->m_data.m_eItemType == TRADE_YIELD)
+			{
+				kOther.tryLaunchDiploYieldAmountPopup((YieldTypes)pOfferNode->m_data.m_iData1, kTransport);
+			}
+		}
+	}
+
+	CvPlayer* pThis = const_cast<CvPlayer*>(this);
+	CvUnit* pTransport = ::getUnit(kTransport);
+	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_CARGO_YIELD_TYPES; ++eYield)
+	{
+		bool bOffered = false;
+		for (CLLNode<TradeData>* pOfferNode = ourOffer.head(); pOfferNode != NULL; pOfferNode = ourOffer.next(pOfferNode))
+		{
+			if (pOfferNode->m_data.m_eItemType == TRADE_YIELD && (YieldTypes)pOfferNode->m_data.m_iData1 == eYield)
+			{
+				bOffered = true;
+				break;
+			}
+		}
+
+		if (!bOffered)
+		{
+			if (getDiploYieldAmount(eYield) != DIPLO_YIELD_AMOUNT_UNSET)
+			{
+				pThis->setDiploYieldAmount(eYield, DIPLO_YIELD_AMOUNT_UNSET);
+			}
+			continue;
+		}
+
+		const int iDiploAmount = getDiploYieldAmount(eYield);
+		if (iDiploAmount < 0 || pTransport == NULL)
+		{
+			continue;
+		}
+
+		const int iRemaining = getTradeYieldCargoAmount(eYield, pTransport) - iDiploAmount;
+		if (iRemaining <= 0)
+		{
+			continue;
+		}
+
+		CLLNode<TradeData>* pInventoryNode = NULL;
+		for (CLLNode<TradeData>* pNode = ourInventory.head(); pNode != NULL; pNode = ourInventory.next(pNode))
+		{
+			if (pNode->m_data.m_eItemType == TRADE_YIELD && (YieldTypes)pNode->m_data.m_iData1 == eYield)
+			{
+				pInventoryNode = pNode;
+				break;
+			}
+		}
+
+		if (pInventoryNode != NULL)
+		{
+			pInventoryNode->m_data.m_bHidden = false;
+		}
+		else
+		{
+			TradeData item;
+			setTradeItem(&item, TRADE_YIELD, eYield, &kTransport);
+			ourInventory.insertAtEnd(item);
 		}
 	}
 }
@@ -23073,7 +24310,42 @@ void CvPlayer::checkForEuropeanWars()
 	return;
 }
 //End TAC European Wars
+// WTP Schmiddie King demands war exposed to Python Start
+bool CvPlayer::triggerEuropeanWarDemand(PlayerTypes eEnemyPlayer) const
+{
+	if (getParent() == NO_PLAYER)
+	{
+		return false;
+	}
 
+	if (eEnemyPlayer == NO_PLAYER || eEnemyPlayer == getID())
+	{
+		return false;
+	}
+
+	CvPlayer& kEnemyPlayer = GET_PLAYER(eEnemyPlayer);
+
+	if (!kEnemyPlayer.isAlive())
+	{
+		return false;
+	}
+
+	if (kEnemyPlayer.getParent() == NO_PLAYER)
+	{
+		return false;
+	}
+
+	CvDiploParameters* pDiplo = new CvDiploParameters(getParent());
+	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_EUROPE_WAR"));
+	pDiplo->addDiploCommentVariable(GC.getLeaderHeadInfo(GET_PLAYER(kEnemyPlayer.getParent()).getLeaderType()).getDescription());
+	pDiplo->setData(kEnemyPlayer.getID());
+	pDiplo->setAIContact(true);
+
+	gDLL->beginDiplomacy(pDiplo, getID());
+
+	return true;
+}
+// WTP Schmiddie King demands war exposed to Python End
 // R&R, Stealing Immigrant - START
 void CvPlayer::checkForStealingImmigrant()
 {
@@ -23582,12 +24854,35 @@ void CvPlayer::checkForPirates()
 		m_iTimerPirates = GC.getTIMER_PIRATES() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent() / 100;
 		return;
 	}
-
-	if (countNumCoastalCities() <= getUnitClassCount((UnitClassTypes)GC.getDefineINT("UNITCLASS_PIRATE_FRIGATE")))
+	//WTP, Schmiddie, Availability Change Projekt START
+	if (countNumCoastalCities() <= getUnitClassCount(UNITCLASS_PIRATE_FRIGATE) + getUnitClassCount(UNITCLASS_PIRATE_SHIP))
 	{
 		return;
 	}
 
+
+	UnitTypes PirateShipType = NO_UNIT;
+
+	UnitTypes ePirateFrigate = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_FRIGATE);
+	if (ePirateFrigate != NO_UNIT && canTrain(ePirateFrigate, false, false, true))
+	{
+		PirateShipType = ePirateFrigate;
+	}
+
+	if (PirateShipType == NO_UNIT)
+	{
+		UnitTypes ePirateShip = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_SHIP);
+		if (ePirateShip != NO_UNIT && canTrain(ePirateShip, false, false, true))
+		{
+			PirateShipType = ePirateShip;
+		}
+	}
+
+	if (PirateShipType == NO_UNIT)
+	{
+		return;
+	}
+	//WTP, Schmiddie, Availability Change Projekt END
 	// simple logic for AI
 	if (!isHuman())
 	{
@@ -23595,7 +24890,6 @@ void CvPlayer::checkForPirates()
 		if (!AI().AI_isStrategy(STRATEGY_MILITARY_BUILDUP))
 		{
 			//create the pirate ship
-			UnitTypes PirateShipType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_FRIGATE);
 			CvUnit* PirateShipUnit;
 			PirateShipUnit = initUnit(PirateShipType, GC.getUnitInfo(PirateShipType).getDefaultProfession(), locationToAppear->coord(), NO_UNITAI);
 			//pay
@@ -24100,13 +25394,13 @@ void CvPlayer::createEnemyPirates()
 	}
 
 	CvPlayer& barbarianPlayer = GET_PLAYER(GC.getGameINLINE().getBarbarianPlayer());
-
+	//WTP, Schmiddie, Availability Change Projekt START
 	// we never want to have too many of these
-	if (barbarianPlayer.getUnitClassCount((UnitClassTypes)GC.getDefineINT("UNITCLASS_PIRATE_FRIGATE")) > 6)
+	if (barbarianPlayer.getUnitClassCount(UNITCLASS_PIRATE_FRIGATE) + barbarianPlayer.getUnitClassCount(UNITCLASS_PIRATE_SHIP) > 6)
 	{
 		return;
 	}
-
+	//WTP, Schmiddie, Availability Change Projekt END
 	//get City
 	CvCity* pLoopCity = NULL;
 	CvCity* cityToAttack = NULL;
@@ -24148,11 +25442,32 @@ void CvPlayer::createEnemyPirates()
 			}
 		}
 	}
+	//WTP, Schmiddie, Availability Change Projekt START
+	UnitTypes PirateShipType = NO_UNIT;
 
+	UnitTypes ePirateFrigate = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_FRIGATE);
+	if (ePirateFrigate != NO_UNIT && canTrain(ePirateFrigate, false, false, true))
+	{
+		PirateShipType = ePirateFrigate;
+	}
+
+	if (PirateShipType == NO_UNIT)
+	{
+		UnitTypes ePirateShip = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_SHIP);
+		if (ePirateShip != NO_UNIT && canTrain(ePirateShip, false, false, true))
+		{
+			PirateShipType = ePirateShip;
+		}
+	}
+
+	if (PirateShipType == NO_UNIT)
+	{
+		return;
+	}
+	//WTP, Schmiddie, Availability Change Projekt END
 	// init Pirate Ship
 	if (pBestPlot != NULL)
 	{
-		UnitTypes PirateShipType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIRATE_FRIGATE);
 		CvUnit* PirateShipUnit;
 		PirateShipUnit = barbarianPlayer.initUnit(PirateShipType, GC.getUnitInfo(PirateShipType).getDefaultProfession(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), NO_UNITAI);
 		PirateShipUnit->setBarbarian(true);
@@ -24655,7 +25970,7 @@ int CvPlayer::getUsedShipPrice(UnitClassTypes iUsedShipClassType) const
 
 	return iPrice;
 }
-
+//WTP, Schmiddie, naval availability changes START
 UnitClassTypes CvPlayer::getRandomUsedShipClassTypeID() const
 {
 	UnitClassTypes eBestUnitClass = NO_UNITCLASS;
@@ -24676,6 +25991,11 @@ UnitClassTypes CvPlayer::getRandomUsedShipClassTypeID() const
 		const UnitTypes eUnit = getUnitType(iI);
 		if (eUnit != NO_UNIT)
 		{
+			if (!isUnitWithinGameYearWindow(eUnit))
+			{
+				continue;
+			}
+
 			const CvUnitInfo& UnitInfo = GC.getUnitInfo(eUnit);
 			if (UnitInfo.getDomainType() == DOMAIN_SEA && !UnitInfo.getTerrainImpassable(TERRAIN_OCEAN) && UnitInfo.getEuropeCost() > 0 && getGold() > UnitInfo.getEuropeCost())
 			{
@@ -24697,7 +26017,7 @@ UnitClassTypes CvPlayer::getRandomUsedShipClassTypeID() const
 	// FAssert(eBestUnitClass != NO_UNITCLASS);
 	return eBestUnitClass;
 }
-
+//WTP, Schmiddie, naval availability changes END
 bool CvPlayer::isKingWillingToTradeUsedShips() const
 {
 	if (!isAlive())
@@ -26490,4 +27810,5 @@ int CvPlayer::calculateEuropeTravelTime(EuropeTypes eEurope) const
 	FAssertMsg(iTravelTime >= 0, "Europe travel time cannot be negative");
 	return iTravelTime;
 }
+
 

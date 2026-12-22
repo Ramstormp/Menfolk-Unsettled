@@ -393,6 +393,8 @@ public:
 	int getBarracksSpaceNeededChange() const;	// WTP, ray, new Barracks System - START
 	int getMovesChange() const;
 	int getWorkRate() const;
+	int getGameYearAvailable() const;  // WTP, Schmiddie, Availability Change Project
+	int getGameYearObsolete() const;  // WTP, Schmiddie, Availability Change Project
 	int getMissionaryRate() const;
 	int getNativeTradeRate() const; // WTP, ray, Native Trade Posts - START
 	int getPowerValue() const;
@@ -415,8 +417,8 @@ public:
 	int getYieldsConsumed(int i) const;
 	int getNumYieldsConsumed() const;
 	int getYieldsConsumedPercent() const; // Ramstormp, PTSD, Profession Yields Consumed Percent
+	int getYieldDemand(int iYield) const;
 	// R&R, ray , MYCP partially based on code of Aymerick - END
-	int getGameYearAvailable() const; // Ramstormp, PTSD, Profession Year Availability
 	const InfoArray<YieldTypes, int>& getYieldDemands() const;
 
 	bool isWorkSlot() const;
@@ -447,6 +449,8 @@ protected:
 	int m_iBarracksSpaceNeededChange; // WTP, ray, new Barracks System - START
 	int m_iMovesChange;
 	int m_iWorkRate;
+	int m_iGameYearAvailable;  // WTP, Schmiddie, Availability Change Project
+	int m_iGameYearObsolete;  // WTP, Schmiddie, Availability Change Project
 	int m_iMissionaryRate;
 	int m_iNativeTradeRate; // WTP, ray, Native Trade Posts - START
 	int m_iPowerValue;
@@ -487,7 +491,6 @@ protected:
 	int m_iYieldsConsumedPercent; // Ramstomp, PTSD, Profession Yields Consumed Percent
 	//InfoArray<ProfessionTypes, int> m_info_YieldsConsumedPercent; // Ramstomp, PTSD, Profession Yields Consumed Percent - perhaps use this instead
 	// R&R, ray , MYCP partially based on code of Aymerick - END
-	int m_iGameYearAvailable; 	// Ramstormp, PTSD, Profession Year Availability
 	bool m_bHideFromPedia; // Ramstormp, PTSD, Hide Native Professions
 };
 
@@ -730,11 +733,12 @@ public:
     float NBMOD_GetStrengthWeight() const;
 /** NBMOD EDU **/
 	int getAIWeight() const;
+	int getGameYearAvailable() const; // WTP, Schmiddie, Availability Change Project
+	int getGameYearObsolete() const; // WTP, Schmiddie, Availability Change Project
 	int getHurryCostModifier() const;
 	int getProductionWhenUsed() const; // WTP, ray, Construction Supplies - START
 	int getExpeditionSuppliesWhenUsed() const; // Ramstormp, PTSD, Expedition Supplies
 	int getEuropeCost() const;
-	int getGameYearAvailable() const; // Ramstormp, PTSD, Unit Year Availability
 	int getEuropeCostIncrease() const;
 	/*** TRIANGLETRADE 10/24/08 by DPII ***/
 	int getAfricaCost() const;
@@ -750,6 +754,8 @@ public:
 	int getAdvancedStartCostIncrease() const;
 	int getMinAreaSize() const;
 	int getMoves() const;
+	int getNavalControlCost() const; // WTP, Schmiddie, Naval Control Movement 
+	int getNavalControlRadius() const; // WTP, Schmiddie, Naval Control Movement
 	int getWorkRate() const;
 	int getWorkRateModifier() const;
 	int getGoldFromGoodiesAndChiefsModifier() const; // WTP, ray, Scout Gold Modifier for Goodies and Chiefs at Unit - START
@@ -815,9 +821,12 @@ public:
 	DllExport bool isMechUnit() const;
 	bool isLineOfSight() const;
 	bool isHiddenNationality() const;
+	bool canSailToEurope() const; // WTP, Schmiddie, Unit Travel Restrictions
+	bool canSailToAfrica() const; // WTP, Schmiddie, Unit Travel Restrictions
 	bool isSlaveShip() const; // WTP, ray Slave Ship
 	bool isTreasureShip() const;// WTP, ray Treasure Ship
 	bool isTroopShip() const;// WTP, ray Troop Ship
+	int getREFShipClass() const; // WTP, Schmiddie, REF Navy Modernization
 	bool isAlwaysHostile() const;
 	bool isTreasure() const;
 	EthnicityTypes getEthnicity() const; // WTP, ray, Ethnically correct Population Growth - START
@@ -855,7 +864,7 @@ public:
 	DllExport float getUnitPadTime(int iProfession) const;
 
 	/// Move Into Peak - start - Nightinggale
-	bool allowsMoveIntoPeak() const {return m_bMoveIntoPeak;}
+	bool allowsMoveIntoPeak() const {return m_baseMovementAbility.m_bMoveIntoPeak;}
 	/// Move Into Peak - end - Nightinggale
 
 	// Arrays
@@ -916,6 +925,38 @@ public:
 
 	int PYgetYieldCost(int i) const;
 
+	// Unit movement abilities that are fixed by xml.
+	// Note that some of these abilities can be overridden by the profession,
+	//  which can toggle the ability to enter large rivers terrain or the peak plot type
+	struct UnitBaseMovementAbility
+	{
+		// Modifiers that may allow faster movement
+		bool m_bFlatMovementCost;
+		bool m_bIgnoreTerrainCost;
+
+		// Binary "impassable" switches that allow certain plot/terrain/features to be entered
+		bool m_bRivalTerritory;
+		bool m_bCanMoveImpassable;
+		bool m_bCanMoveAllTerrain;
+		/// Move Into Peak - start - Nightinggale
+		bool m_bMoveIntoPeak;
+		/// Move Into Peak - end - Nightinggale
+		bool* m_abTerrainImpassable;
+		bool* m_abFeatureImpassable;
+
+		void reset()
+		{
+			m_bRivalTerritory = false;
+			m_bCanMoveImpassable = false;
+			m_bCanMoveAllTerrain = false;
+			m_bFlatMovementCost = false;
+			m_bIgnoreTerrainCost = false;
+			m_bMoveIntoPeak = false;
+			m_abTerrainImpassable = NULL;
+			m_abFeatureImpassable = NULL;
+		}
+	};
+
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 
@@ -929,12 +970,13 @@ protected:
     /** NBMOD EDU **/
 
 	int m_iAIWeight;
+	int m_iGameYearAvailable;  // WTP, Schmiddie, Availability Change Project
+	int m_iGameYearObsolete;  // WTP, Schmiddie, Availability Change Project
 	int m_iHurryCostModifier;
 	int m_iProductionWhenUsed; // WTP, ray, Construction Supplies - START
 	int m_iExpeditionSuppliesWhenUsed; // Ramstormp, PTSD, Expedition Supplies
 	int m_iEuropeCost;
 	int m_iYieldsConsumedPercent; // Ramstormp, PTSD, Profession Yields Consumed Percent
-	int m_iGameYearAvailable; // Ramstormp, PTSD, Unit Year Availability
 	int m_iEuropeCostIncrease;
 	/*** TRIANGLETRADE 10/24/08 by DPII ***/
 	int m_iAfricaCost;
@@ -950,6 +992,8 @@ protected:
 	int m_iAdvancedStartCostIncrease;
 	int m_iMinAreaSize;
 	int m_iMoves;
+	int m_iNavalControlCost; // WTP, Schmiddie, Naval Control Movement 
+	int m_iNavalControlRadius; // WTP, Schmiddie, Naval Control Movement
 	int m_iWorkRate;
 	int m_iWorkRateModifier;
 	int m_iGoldFromGoodiesAndChiefsModifier; // WTP, ray, Scout Gold Modifier for Goodies and Chiefs at Unit - START
@@ -994,22 +1038,20 @@ protected:
 	bool m_bOnlyDefensive;
 	bool m_bNoCapture;
 	bool m_bQuickCombat;
-	bool m_bRivalTerritory;
 	bool m_bMilitaryProduction;
 	bool m_bPillage;
 	bool m_bFound;
 	bool m_bInvisible;
 	bool m_bNoDefensiveBonus;
-	bool m_bCanMoveImpassable;
-	bool m_bCanMoveAllTerrain;
-	bool m_bFlatMovementCost;
-	bool m_bIgnoreTerrainCost;
 	bool m_bMechanized;
 	bool m_bLineOfSight;
 	bool m_bHiddenNationality;
+	bool m_bCanSailToEurope; // WTP, Schmiddie, Unit Travel Restrictions
+	bool m_bCanSailToAfrica; // WTP, Schmiddie, Unit Travel Restrictions
 	bool m_bSlaveShip; // WTP, ray Slave Ship
 	bool m_bTreasureShip; // WTP, ray Treasure Ship
-	bool m_bTroopShip; // WTP, ray Treasure Ship
+	bool m_bTroopShip; // WTP, ray troop Ship
+	int m_iREFShipClass; // WTP, Schmiddie, REF Navy Modernization
 	bool m_bAlwaysHostile;
 	bool m_bTreasure;
 	EthnicityTypes m_eEthnicity; // WTP, ray, Ethnically correct Population Growth - START
@@ -1041,9 +1083,6 @@ protected:
 	// < JAnimals Mod End >
 	PromotionTypes m_eLeaderPromotion;
 
-	/// Move Into Peak - start - Nightinggale
-	bool m_bMoveIntoPeak;
-	/// Move Into Peak - end - Nightinggale
 
 	// Arrays
 	int* m_aiProductionTraits;
@@ -1066,8 +1105,6 @@ protected:
 	bool* m_abUnitAIType;
 	bool* m_abNotUnitAIType;
 	bool* m_abBuilds;
-	bool* m_abTerrainImpassable;
-	bool* m_abFeatureImpassable;
 	// < JAnimals Mod Start >
 	bool* m_abTerrainNative;
 	// < JAnimals Mod End >
@@ -1085,6 +1122,7 @@ protected:
 	CvString m_szArtDefineButton;
 	std::vector<CvUnitMeshGroups> m_aProfessionGroups;
 	std::vector<int> m_aiSeeInvisibleTypes;
+	UnitBaseMovementAbility m_baseMovementAbility;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -1336,6 +1374,7 @@ public:
 	int getFreePromotion() const;
 	int getRouteTypeCreated() const; //ray, removing hardcoded Roads for Buildings
 	int getAIWeight() const;
+	int getGameYearAvailable() const; // WTP, Schmiddie, Availability Change Project
 	int getHurryCostModifier() const;
 	int getAdvancedStartCost() const;
 	int getAdvancedStartCostIncrease() const;
@@ -1354,7 +1393,6 @@ public:
 	int getPowerValue() const;
 	int getYieldStorage() const;
 	int getFoodStorage() const; // Ramstormp, PTSD, Food Storage
-	int getGameYearAvailable() const;// Ramstormp, PTSD, Game Year Availability
 	int getMaxHarbourSpaceProvided() const; // WTP, ray, new Harbour System - START
 	int getMaxBarracksSpaceProvided() const; // WTP, ray, new Barracks System - START
 	int getSpecialBuildingType() const;
@@ -1444,6 +1482,7 @@ protected:
 	int m_iFreePromotion;
 	int m_iRouteTypeCreated; //ray, removing hardcoded Roads for Buildings
 	int m_iAIWeight;
+	int m_iGameYearAvailable; // WTP, Schmiddie, Availability Change Project
 	int m_iHurryCostModifier;
 	int m_iAdvancedStartCost;
 	int m_iAdvancedStartCostIncrease;
@@ -1462,7 +1501,6 @@ protected:
 	int m_iPowerValue;
 	int m_iYieldStorage;
 	int m_iFoodStorage; // Ramstormp, PTSD, Food Storage
-	int m_iGameYearAvailable;// Ramstormp, PTSD, Game Year Availability
 	int m_iMaxHarbourSpaceProvided; // WTP, ray, new Harbour System - START
 	int m_iMaxBarracksSpaceProvided; // WTP, ray, new Barracks System - START
 	int m_iSpecialBuildingType;
@@ -2489,6 +2527,7 @@ public:
 	int* getHillsYieldChangeArray();
 	bool getTerrainMakesValid(int i) const;
 	bool getFeatureMakesValid(int i) const;
+	int getFeatureYieldIncrease(int i) const;
 
 	int getRouteYieldChanges(int i, int j) const;
 	int* getRouteYieldChangesArray(int i);				// For Moose - CvWidgetData XXX
@@ -2561,6 +2600,7 @@ protected:
 	int* m_aiHillsYieldChange;
 	bool* m_abTerrainMakesValid;
 	bool* m_abFeatureMakesValid;
+	int* m_aiFeatureYieldIncrease;
 	std::vector<int*> m_aaiRouteYieldChanges;
 	CvImprovementBonusInfo* m_paImprovementBonus;
 };
@@ -4530,6 +4570,7 @@ public:
 	int getOtherPlayerShareBorders() const;
 	int getCityFoodWeight() const;
 	CivicTypes getCivic() const;
+	ColonialStatusTypes getRequiredColonialStatus() const;
 	int getMinPopulation() const;
 	int getMaxPopulation() const;
 	int getMinMapLandmass() const;
@@ -4564,6 +4605,7 @@ public:
 	bool isRecurring() const;
 	bool isGlobal() const;
 	bool isPickPlayer() const;
+	bool isOtherPlayerPlotOwner() const;
 	bool isOtherPlayerWar() const;
 	bool isOtherPlayerAI() const;
 	bool isOtherPlayerNative() const;
@@ -4606,6 +4648,7 @@ private:
 	int m_iOtherPlayerShareBorders;
 	int m_iCityFoodWeight;
 	CivicTypes m_eCivic;
+	ColonialStatusTypes m_eRequiredColonialStatus;
 	int m_iMinPopulation;
 	int m_iMaxPopulation;
 	int m_iMinMapLandmass;
@@ -4639,6 +4682,7 @@ private:
 	bool m_bRecurring;
 	bool m_bGlobal;
 	bool m_bPickPlayer;
+	bool m_bOtherPlayerPlotOwner;
 	bool m_bOtherPlayerWar;
 	bool m_bOtherPlayerAI;
 	bool m_bOtherPlayerNative;
@@ -4851,6 +4895,7 @@ protected:
 //  class : CvFatherInfo
 //
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//WTP, Schmiddie, Units Availability Change Projekt START
 class CvFatherInfo : public CvInfoBase
 {
 public:
@@ -4860,6 +4905,7 @@ public:
 	FatherPointTypes getFatherPointType() const;
 	TraitTypes getTrait() const;
 	int getFreeUnits(int iUnitClass) const;
+	int getAlternativeFreeUnitClass(int iUnitClass) const;
 	int getPointCost(int iFatherPointType) const;
 	bool isRevealImprovement(int iImprovement) const;
 	const char* getPortrait() const;
@@ -4879,6 +4925,7 @@ protected:
 	TraitTypes m_eTrait;
 	CivEffectTypes m_eCivEffect;
 	int* m_aiFreeUnits;
+	int* m_aiAlternativeFreeUnits;
 	int* m_aiPointCost;
 	bool* m_abRevealImprovement;
 
@@ -4887,7 +4934,7 @@ protected:
 	CvString m_szSound;
 	CvString m_szSoundMP;
 };
-
+//WTP, Schmiddie, Units Availability Change Projekt END
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //
 //  class : CvFatherPointInfo

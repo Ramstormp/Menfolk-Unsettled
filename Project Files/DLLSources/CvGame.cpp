@@ -3,6 +3,7 @@
 #include "CvGameCoreDLL.h"
 #include "CvGameCoreUtils.h"
 #include "CvGameCoreUtils.h"
+#include <time.h>
 #include "CvGame.h"
 #include "CvGameAI.h"
 #include "CvMap.h"
@@ -68,6 +69,8 @@ void CvGame::init(HandicapTypes eHandicap)
 	//--------------------------------
 	// Init saved data
 	reset(eHandicap);
+	// WTP: a new game: its AI logs go to a folder of their own (named by this time, see logWTP)
+	m_iLogGameStart = (int)time(NULL);
 
 	//--------------------------------
 	// Init containers
@@ -487,6 +490,7 @@ void CvGame::uninit()
 // Initializes data members that are serialized.
 void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 {
+	WtpTiming::newGame(); // WTP: the caches of the AI and of the logs that live longer than one call start new (see WtpTiming::gameNumber)
 #ifndef CHECK_GLOBAL_CONSTANTS
 	GAME_IS_STARTING_UP = true;
 #endif
@@ -1234,9 +1238,36 @@ int CvGame::getTeamClosenessScore(int** aaiDistances, int* aiStartingLocs)
 }
 
 
+// The EXE mouseEvent enum has no middle button, so Python never sees wheel-click.
+// Bit 0 of GetAsyncKeyState is set if the button went down since the last poll,
+// so a short click is not missed when update() skips frames.
+void CvGame::doCloseCityScreenOnMiddleMouse()
+{
+	static bool bWasDown = false;
+	const SHORT iState = GetAsyncKeyState(VK_MBUTTON);
+	const bool bDown = (iState < 0);
+	const bool bPressedSincePoll = (iState & 1) != 0;
+	const bool bClicked = bPressedSincePoll || (bDown && !bWasDown);
+	bWasDown = bDown;
+	if (!bClicked)
+	{
+		return;
+	}
+	if (gDLL->isDiplomacy() || gDLL->getInterfaceIFace()->isPopupUp())
+	{
+		return;
+	}
+	if (!gDLL->getInterfaceIFace()->isCityScreenUp())
+	{
+		return;
+	}
+	gDLL->getInterfaceIFace()->clearSelectedCities();
+}
+
 void CvGame::update()
 {
 	MOD_PROFILE("CvGame::update");
+	doCloseCityScreenOnMiddleMouse();
 
 	if (!gDLL->GetWorldBuilderMode() || isInAdvancedStart())
 	{
@@ -1386,6 +1417,46 @@ void CvGame::updateScore(bool bForce)
 	}
 }
 
+// advc.003y: Ported from CvUtil.py
+int CvGame::getScoreComponent(int iRawScore, int iInitial, int iMax,
+	int iMultiplier, bool bExponential, bool bFinal, bool bVictory) const
+{
+	if (getEstimateEndTurn() <= 0)
+		return 0;
+
+	static scaled const rSCORE_FREE_PERCENT = per100(GC.getDefineINT(
+		"SCORE_FREE_PERCENT"));
+	static scaled const rSCORE_VICTORY_PERCENT = per100(GC.getDefineINT(
+		"SCORE_VICTORY_PERCENT"));
+	static scaled const rSCORE_HANDICAP_PERCENT_OFFSET = per100(GC.getDefineINT(
+		"SCORE_HANDICAP_PERCENT_OFFSET"));
+	static scaled const rSCORE_HANDICAP_PERCENT_PER = per100(GC.getDefineINT(
+		"SCORE_HANDICAP_PERCENT_PER"));
+
+	scaled rMax = iMax;
+	if (bFinal && bVictory) // Not synchronized; floating point math is fine here.
+	{
+		scaled rTurnRatio(getGameTurn(), getEstimateEndTurn());
+		if (bExponential && iInitial > 0)
+			rMax = iInitial * (rMax / iInitial).pow(rTurnRatio);
+		else rMax = iInitial + rTurnRatio * (rMax - iInitial);
+	}
+	scaled rFreeScore = rSCORE_FREE_PERCENT * rMax;
+	scaled rScore = iMultiplier;
+	scaled rDiv = rFreeScore + rMax;
+	if (rDiv >= 1)
+		rScore = (iRawScore + rFreeScore) * (iMultiplier / rDiv);
+	if (!bVictory && !bFinal)
+		return rScore.round();
+	if (bVictory)
+		rScore *= 1 + rSCORE_VICTORY_PERCENT;
+	if (bFinal)
+	{
+		rScore *= 1 + rSCORE_HANDICAP_PERCENT_OFFSET +
+			scaled((int)getHandicapType()) * rSCORE_HANDICAP_PERCENT_PER;
+	}
+	return rScore.round();
+}
 
 void CvGame::updateColoredPlots()
 {
@@ -1428,9 +1499,9 @@ void CvGame::updateColoredPlots()
 	// City circles when in Advanced Start
 	if (gDLL->getInterfaceIFace()->isInAdvancedStart())
 	{
-		for (int iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
+		for (int iPlotLoop = 0; iPlotLoop < GC.getMap().numPlotsINLINE(); iPlotLoop++)
 		{
-			CvPlot* pLoopPlot = GC.getMap().plotByIndex(iPlotLoop);
+			CvPlot* pLoopPlot = GC.getMap().plotByIndexINLINE(iPlotLoop);
 
 			if (pLoopPlot != NULL)
 			{
@@ -1468,9 +1539,9 @@ void CvGame::updateColoredPlots()
 	// WTP, ray, Game Option Goodies always display coloured circle - START
 	if (isOption(GAMEOPTION_GOODIES_ALWAYS_DISPLAY_COLOURED_CIRCLE))
 	{
-		for (int iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
+		for (int iPlotLoop = 0; iPlotLoop < GC.getMap().numPlotsINLINE(); iPlotLoop++)
 		{
-			CvPlot* pLoopPlot = GC.getMap().plotByIndex(iPlotLoop);
+			CvPlot* pLoopPlot = GC.getMap().plotByIndexINLINE(iPlotLoop);
 			if (pLoopPlot != NULL)
 			{
 				if (pLoopPlot->isGoody() && pLoopPlot->isRevealed(getActiveTeam(), false))
@@ -2173,6 +2244,13 @@ void CvGame::selectionListMove(CvPlot* pPlot, bool bAlt, bool bShift, bool bCtrl
 		//if (pSelectedUnit->cargoSpace() == 0 && eRivalTeam != NO_TEAM)
 		if (!GET_PLAYER(getActivePlayer()).isOption(PLAYEROPTION_MOVEMENT_NEVER_MEANS_WAR) && pSelectedUnit != NULL && eRivalTeam != NO_TEAM && (pSelectedUnit->cargoSpace() == 0 || pSelectedUnit->getUnitInfo().isTroopShip()))
 		{
+			const PlayerTypes eRivalLeader = GET_TEAM(eRivalTeam).getLeaderID();
+			// natives: no ask, no auto-war. just MOVE_TO. war stays on the diplomacy screen.
+			if (eRivalLeader != NO_PLAYER && GET_PLAYER(eRivalLeader).isNative())
+			{
+				break;
+			}
+
 			CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_DECLAREWARMOVE);
 			if (NULL != pInfo)
 			{
@@ -4441,6 +4519,135 @@ bool CvGame::isFinalInitialized() const
 	return m_bFinalInitialized;
 }
 
+// Setup caches to support "passthrough yields". Shared by all players
+void CvGame::initPassthroughYieldCache()
+{
+	int i;
+	g_aePassthroughYields.clear();
+	g_aeGatedOutputs.clear();
+
+	for (i = 0; i < NUM_YIELD_TYPES; ++i)
+	{
+		g_aeCapacityYieldsForOutput[i].clear();
+		g_aPassthroughProfsForYield[i].clear();
+	}
+
+	bool abPassthrough[NUM_YIELD_TYPES];
+	bool abOutputRegistered[NUM_YIELD_TYPES];
+	for (i = 0; i < NUM_YIELD_TYPES; ++i)
+	{
+		abPassthrough[i] = false;
+		abOutputRegistered[i] = false;
+	}
+
+	const int iNumProf = GC.getNumProfessionInfos();
+	for (int iProf = 0; iProf < iNumProf; ++iProf)
+	{
+		const CvProfessionInfo& kProf = GC.getProfessionInfo((ProfessionTypes)iProf);
+
+		const int iNumProduced = kProf.getNumYieldsProduced();
+		const int iNumConsumed = kProf.getNumYieldsConsumed();
+		if (iNumProduced <= 0 || iNumConsumed <= 0)
+		{
+			continue;
+		}
+
+		// For each consumed yield, check if it is also produced (passthrough).
+		for (int iC = 0; iC < iNumConsumed; ++iC)
+		{
+			YieldTypes eConsumed = (YieldTypes)kProf.getYieldsConsumed(iC);
+			if (eConsumed == NO_YIELD)
+			{
+				continue;
+			}
+
+			bool bProducedAlso = false;
+			for (int iP = 0; iP < iNumProduced; ++iP)
+			{
+				YieldTypes eProd = (YieldTypes)kProf.getYieldsProduced(iP);
+				if (eProd == eConsumed)
+				{
+					bProducedAlso = true;
+					break;
+				}
+			}
+
+			if (!bProducedAlso)
+			{
+				continue;
+			}
+
+			const int iYIndex = (int)eConsumed;
+			if (iYIndex < 0 || iYIndex >= NUM_YIELD_TYPES)
+			{
+				continue;
+			}
+
+			// Mark global passthrough yield once.
+			if (!abPassthrough[iYIndex])
+			{
+				abPassthrough[iYIndex] = true;
+				g_aePassthroughYields.push_back(eConsumed);
+			}
+
+			// Add this profession as a passthrough profession for this yield.
+			std::vector<ProfessionTypes>& kProfList = g_aPassthroughProfsForYield[iYIndex];
+			bool bHaveProf = false;
+			int iProfIdx;
+			for (iProfIdx = 0; iProfIdx < (int)kProfList.size(); ++iProfIdx)
+			{
+				if (kProfList[iProfIdx] == (ProfessionTypes)iProf)
+				{
+					bHaveProf = true;
+					break;
+				}
+			}
+			if (!bHaveProf)
+			{
+				kProfList.push_back((ProfessionTypes)iProf);
+			}
+
+			// eConsumed is also a capacity yield for other outputs of this profession.
+			for (int iPOut = 0; iPOut < iNumProduced; ++iPOut)
+			{
+				YieldTypes eOutput = (YieldTypes)kProf.getYieldsProduced(iPOut);
+				if (eOutput == NO_YIELD || eOutput == eConsumed)
+				{
+					continue;
+				}
+
+				const int iOutIndex = (int)eOutput;
+				if (iOutIndex < 0 || iOutIndex >= NUM_YIELD_TYPES)
+				{
+					continue;
+				}
+
+				std::vector<YieldTypes>& vCapList = g_aeCapacityYieldsForOutput[iOutIndex];
+
+				bool bHaveCap = false;
+				int iCapIdx;
+				for (iCapIdx = 0; iCapIdx < (int)vCapList.size(); ++iCapIdx)
+				{
+					if (vCapList[iCapIdx] == eConsumed)
+					{
+						bHaveCap = true;
+						break;
+					}
+				}
+				if (!bHaveCap)
+				{
+					vCapList.push_back(eConsumed);
+				}
+
+				if (!abOutputRegistered[iOutIndex])
+				{
+					abOutputRegistered[iOutIndex] = true;
+					g_aeGatedOutputs.push_back(eOutput);
+				}
+			}
+		}
+	}
+}
 
 void CvGame::setFinalInitialized(bool bNewValue)
 {
@@ -5263,6 +5470,48 @@ void CvGame::addShipName(const CvWString& szName)
 
 void CvGame::doTurn()
 {
+	// WTP: the data of the timing report (map, players: type, civilization, cities, units)
+	WtpTiming::noteMap(GC.getMap().getGridWidthINLINE(), GC.getMap().getGridHeightINLINE());
+	WtpTiming::noteGame(
+		((int)getGameSpeedType() >= 0) ? GC.getGameSpeedInfo(getGameSpeedType()).getType() : "",
+		((int)getHandicapType() >= 0) ? GC.getHandicapInfo(getHandicapType()).getType() : "",
+		((int)GC.getMap().getWorldSize() >= 0) ? GC.getWorldInfo(GC.getMap().getWorldSize()).getType() : "",
+		((int)GC.getMap().getClimate() >= 0) ? GC.getClimateInfo(GC.getMap().getClimate()).getType() : "",
+		((int)GC.getMap().getSeaLevel() >= 0) ? GC.getSeaLevelInfo(GC.getMap().getSeaLevel()).getType() : "",
+		isGameMultiPlayer());
+	for (int iWtpPlayer = 0; iWtpPlayer < MAX_PLAYERS; ++iWtpPlayer)
+	{
+		const CvPlayer& kWtpPlayer = GET_PLAYER((PlayerTypes)iWtpPlayer);
+		if (kWtpPlayer.isAlive())
+		{
+			const char cWtpType = kWtpPlayer.isHuman() ? 'H' : (kWtpPlayer.isNative() ? 'N' : (kWtpPlayer.isEurope() ? 'K' : 'A'));
+			const char* szWtpCiv = (kWtpPlayer.getCivilizationType() != NO_CIVILIZATION) ? GC.getCivilizationInfo(kWtpPlayer.getCivilizationType()).getType() : "";
+			WtpTiming::notePlayer(iWtpPlayer, cWtpType, kWtpPlayer.getNumCities(), kWtpPlayer.getNumUnits(), szWtpCiv);
+		}
+	}
+	{
+		// WTP: the data of the DLL for the memory line of the timing report (all players, also dead ones: their lists stay)
+		int iWtpMessages = 0;
+		int iWtpMessagesNotHuman = 0;
+		int iWtpEvents = 0;
+		int iWtpLandCostKB = 0;
+		for (int iWtpPlayer = 0; iWtpPlayer < MAX_PLAYERS; ++iWtpPlayer)
+		{
+			const CvPlayerAI& kWtpPlayer = GET_PLAYER((PlayerTypes)iWtpPlayer);
+			const int iWtpPlayerMessages = (int)kWtpPlayer.getGameMessages().size();
+			iWtpMessages += iWtpPlayerMessages;
+			if (!GC.getInitCore().getHuman((PlayerTypes)iWtpPlayer))
+			{
+				iWtpMessagesNotHuman += iWtpPlayerMessages;
+			}
+			iWtpEvents += kWtpPlayer.getNumEventsTriggered();
+			iWtpLandCostKB += kWtpPlayer.AI_wfLandCostKB();
+		}
+		WtpTiming::noteMemory(iWtpMessages, iWtpMessagesNotHuman, iWtpEvents, iWtpLandCostKB);
+	}
+	WtpTiming::flush(getGameTurn());
+	WtpTiming::Scope wtpTimer(WtpTiming::SLOT_GAME_DOTURN);
+	MOD_PROFILE("CvGame::doTurn");
 	PROFILE_FUNC();
 
 	int iLoopPlayer;
@@ -5836,6 +6085,7 @@ void CvGame::updateWar()
 
 void CvGame::updateMoves()
 {
+	WtpTiming::Scope wtpTimer(WtpTiming::SLOT_GAME_UPDATEMOVES);
 	MOD_PROFILE("CvGame::updateMoves");
 
 	CvSelectionGroup* pLoopSelectionGroup;
@@ -6588,8 +6838,8 @@ int CvGame::calculateSyncChecksum(CvString* pLogString) const
 		iValue += getNumCities();
 		iValue += getNumDeals();
 
-		iValue += GC.getMapINLINE().getOwnedPlots();
-		iValue += GC.getMapINLINE().getNumAreas();
+		iValue += GC.getMap().getOwnedPlots();
+		iValue += GC.getMap().getNumAreas();
 		*/
 
 		*pLogString += CvString::format("Map seed = %d\n", getMapRand().getSeed());
@@ -6843,6 +7093,7 @@ uint CvGame::getNumReplayMessages() const
 
 void CvGame::read(FDataStreamBase* pStream)
 {
+	WtpTiming::noteSaveLoaded(); // WTP: timing log: a savegame is loaded, the next report starts new
 	CvSavegameReaderBase readerbase(pStream);
 	CvSavegameReader reader(readerbase);
 
@@ -7029,7 +7280,7 @@ void CvGame::setPlotExtraYield(int iX, int iY, YieldTypes eYield, int iExtraYiel
 		m_aPlotExtraYields.push_back(kExtraYield);
 	}
 
-	CvPlot* pPlot = GC.getMap().plot(iX, iY);
+	CvPlot* const pPlot = GC.getMap().plotINLINE(iX, iY);
 	if (NULL != pPlot)
 	{
 		pPlot->updateYield(true);
@@ -7047,7 +7298,7 @@ void CvGame::removePlotExtraYield(int iX, int iY)
 		}
 	}
 
-	CvPlot* pPlot = GC.getMap().plot(iX, iY);
+	CvPlot* pPlot = GC.getMap().plotINLINE(iX, iY);
 	if (NULL != pPlot)
 	{
 		pPlot->updateYield(true);
@@ -7341,7 +7592,7 @@ void CvGame::changeYieldBoughtTotal(TradeLocationTypes eLocation, PlayerTypes eM
 			}
 
 			//affect non-mercantile amounts
-			kEuropePlayer.changeYieldTradedTaxCounter(eLocation, eYield, iChange * iMercantilePercent / 100);
+			kEuropePlayer.changeYieldTradedTaxCounter(eLocation, eYield, iChange * iMercantilePercent / 100, false);
 		}
 	}
 }
@@ -7406,7 +7657,7 @@ void CvGame::updateOceanDistances()
 	}
 
 	//DannyDaemonic fix
-	//OutputDebugStr(CvString::format("[CvGame::updateOceanDistances] Plots: %i, Visits: %i\n", GC.getMapINLINE().numPlotsINLINE(), iVisits).GetCString());
+	//OutputDebugStr(CvString::format("[CvGame::updateOceanDistances] Plots: %i, Visits: %i\n", GC.getMap().numPlotsINLINE(), iVisits).GetCString());
 	OutputDebugString(CvString::format("[CvGame::updateOceanDistances] Plots: %i, Visits: %i\n", GC.getMap().numPlotsINLINE(), iVisits).GetCString());
 	//end
 }

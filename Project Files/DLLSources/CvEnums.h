@@ -520,6 +520,21 @@ enum CivCategoryTypes
 	FIRST_CIV_CATEGORY = 0,
 };
 
+enum ColonialStatusTypes
+{
+	NO_COLONIAL_STATUS = -1,
+
+	COLONIAL_STATUS_ANY,
+	COLONIAL_STATUS_COLONIAL,
+	COLONIAL_STATUS_IN_REVOLUTION,
+	COLONIAL_STATUS_INDEPENDENT,
+
+	NUM_COLONIAL_STATUS_TYPES,
+	COMPILE_TIME_NUM_COLONIAL_STATUS_TYPES = NUM_COLONIAL_STATUS_TYPES,
+
+	FIRST_COLONIAL_STATUS = 0,
+};
+
 /*
 enum GameOptionTypes
 {
@@ -701,7 +716,10 @@ enum TaskTypes
 	// Teacher List - end - Nightinggale
 	TASK_YIELD_TRADEROUTE, // transport feeder - Nightinggale
 	TASK_AUTO_TRADEROUTE, // auto traderoute - Nightinggale
+	TASK_TRADEROUTE_PRESET, // WTP: trade route presets of the city screen
 	TASK_CHOOSE_CITY_PLOT_YIELD,
+	// WTP, Slave Emancipation
+	TASK_GRANT_FREEDOM,
 
 	NUM_TASK_TYPES
 };
@@ -745,6 +763,7 @@ enum PlayerActionTypes
 	PLAYER_ACTION_NETWORK_canDoGoody,
 	PLAYER_ACTION_ASYNC_RANDOM,
 	PLAYER_ACTION_UPDATE_NATIVE_BARGAIN_EFFECT,
+	PLAYER_ACTION_SET_DIPLO_YIELD_AMOUNT,
 
 	NUM_PLAYER_ACTION_TYPES
 };
@@ -2110,6 +2129,15 @@ enum UnitAIStates
 	UNITAI_STATE_YIELD_BOUGHT_OFFMAP,
 
 	UNITAI_STATE_TRANSPORT_SETTLER,
+
+	// WTP: native trade ship (the role is the state): buying goods at the villages, bringing goods to Europe, selling goods to the villages
+	UNITAI_STATE_NATIVE_TRADE_BUY,
+	UNITAI_STATE_NATIVE_TRADE_EUROPE,
+	UNITAI_STATE_NATIVE_TRADE_SELL,
+	// WTP: the ship of the early strategy Explorer only explores
+	UNITAI_STATE_EXPLORER_SHIP,
+	// WTP: a unit aboard the explorer ship (rescued from a shipwreck): inactive until it is put ashore in our colony
+	UNITAI_STATE_EXPLORER_PASSENGER,
 	NUM_UNITAI_STATES,
 };
 

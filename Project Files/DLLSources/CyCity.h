@@ -8,6 +8,7 @@
 
 //#include "CvEnums.h"
 #include <string>
+#include <boost/python/list.hpp>
 #include <boost/python/tuple.hpp>
 namespace python = boost::python;
 
@@ -114,6 +115,7 @@ public:
 	int cultureDistance(int iDX, int iDY);
 	bool isHasBuilding(int /*BuildingTypes*/ iIndex);
 	int getProfessionOutput(int /*ProfessionTypes*/ iIndex, CyUnit* pUnit);
+	int getProfessionActualOutput(int /*ProfessionTypes*/ iIndex, CyUnit* pUnit);
 	int getID();
 	int getX();
 	int getY();
@@ -165,6 +167,8 @@ public:
 	void setBombarded(int iNewValue);
 	void setAllCitizensAutomated(bool bAutomated);
 	bool isProductionAutomated();
+	bool isAutoAssignTarget(); // WTP
+	void setAutoAssignTarget(bool bNewValue); // WTP
 	void setProductionAutomated(bool bNewValue);
 	bool isWallOverride() const;
 	void setWallOverride(bool bOverride);
@@ -202,7 +206,8 @@ public:
 	void setYieldStored(int /*YieldTypes*/ eYield, int iValue);
 	void changeYieldStored(int /*YieldTypes*/ eYield, int iChange);
 	int getYieldRushed(int /*YieldTypes*/ eYield) const;
-	int calculateNetYield(int /*YieldTypes*/ eYield);
+	int calculateNetYield(int /*YieldTypes*/ eYield) const;
+	python::list calculateNetYieldList() const;
 	int calculateActualYieldProduced(int /*YieldTypes*/ eYield) const;
 	int calculateActualYieldConsumed(int /*YieldTypes*/ eYield) const;
 
@@ -214,6 +219,11 @@ public:
 	bool isEverOwned(int /*PlayerTypes*/ eIndex);
 	PlayerTypes getMissionaryPlayer() const; // R&R, Robert Surcouf, No More Variables Hidden game option START
 	int getMissionaryRate() const; // R&R, Robert Surcouf, No More Variables Hidden game option END
+	void setMissionaryPlayer(PlayerTypes ePlayer, bool bAnnounce);
+	void setMissionaryRate(int iRate);
+	void ejectMissionary(); // WTP Schmiddie, entry for destroy mission event
+	void ejectTrader(); // WTP Schmiddie, entry for pressured native village event
+	void abandonNativeVillage(); // WTP Schmiddie, entry for pressured native village event
 	
 	PlayerTypes getTradePostPlayer() const; // WTP, ray, Native Trade Posts - START
 	int getNativeTradeRate() const; // WTP, ray, Native Trade Posts - START

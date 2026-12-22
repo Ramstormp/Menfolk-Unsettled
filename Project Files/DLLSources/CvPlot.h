@@ -170,6 +170,7 @@ public:
 	void setCultureRangeForts(PlayerTypes ePlayer, int iNewValue);
 	void changeCultureRangeForts(PlayerTypes ePlayer, int iChange);
 	bool isWithinFortCultureRange(PlayerTypes ePlayer) const;
+	int getFortCultureStrength(PlayerTypes ePlayer) const;
 	void changeCultureRangeFortsWithinRange(PlayerTypes ePlayer, int iChange, int iRange, bool bUpdate);
 	void doImprovementCulture();
 	// Super Forts end
@@ -188,8 +189,8 @@ public:
 	int defenseModifier(TeamTypes eDefender, bool bHelp = false) const;
 	int movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot,														// Exposed to Python
 		bool bAssumeRevealed = false) const; // advc.001i, WTP: default is false rather than true
-	//int expeditionCost(const CvUnit* pUnit, const CvPlot* pFromPlot,														
-	//	bool bAssumeRevealed = true) const; // Ramstormp, PTSD, Expedtions - start
+	int navalControlMovementCost(const CvUnit* pMovingUnit) const; // WTP, Schmiddie, Naval Control Movement
+	
 	bool isAdjacentOwned() const;
 	bool isAdjacentPlayer(PlayerTypes ePlayer, bool bLandOnly = false) const;
 	bool isAdjacentTeam(TeamTypes eTeam, bool bLandOnly = false) const;
@@ -394,6 +395,7 @@ public:
 	void setRouteType(RouteTypes eNewValue);
 	void updateCityRoute();
 	DllExport CvCity* getPlotCity() const;
+	CvCityAI* AI_getPlotCity() const;
 	void setPlotCity(CvCity* pNewValue);
 	CvCity* getWorkingCity() const;
 	void updateWorkingCity();
@@ -435,6 +437,9 @@ public:
 	int calculateMaxYield(YieldTypes eYield) const;
 	int getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUpgrade) const;
 	DllExport int getCulture(PlayerTypes eIndex) const;
+	bool isNotCulture(PlayerTypes eIndex) const;
+	bool canSetNotCulture(PlayerTypes eIndex) const;
+	void setNotCulture(PlayerTypes eIndex, bool bNewValue);
 	DllExport int countTotalCulture() const;
 	int countFriendlyCulture(TeamTypes eTeam) const;
 	TeamTypes findHighestCultureTeam() const;
@@ -552,6 +557,8 @@ public:
 	void writeDesyncLog(FILE *f);
 
 	int getTurnDamage() const;
+	// WTP: a water plot next to a colony of ePlayer (its harbour entrance)
+	bool isHarbourEntranceOf(PlayerTypes ePlayer) const;
 
 	EXE_Plot EXE();
 
@@ -616,6 +623,7 @@ protected:
 	EnumMap<YieldTypes , short> m_em_iYield;
 	EnumMap<PlayerTypes, short> m_em_iDangerMap;	// TAC - AI Improved Naval AI - koma13
 	EnumMap<PlayerTypes,   int> m_em_iCulture;
+	EnumMap<PlayerTypes,  bool> m_em_bNotCulture;
 	EnumMap<PlayerTypes, short> m_em_iCultureRangeForts; // Super Forts *culture*
 	EnumMap<PlayerTypes,   int> m_em_iFoundValue;
 	EnumMap<PlayerTypes,  char> m_em_iPlayerCityRadiusCount;

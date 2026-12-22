@@ -50,7 +50,11 @@ public:
 	void assignNativeTerritory();
 
 	DllExport void update();
+	void doCloseCityScreenOnMiddleMouse();
 	void updateScore(bool bForce = false);
+	// <advc.003y>
+	int getScoreComponent(int iRawScore, int iInitial, int iMax, int iMultiplier,
+		bool bExponential, bool bFinal, bool bVictory) const; // </advc.003y>
 
 	DllExport void updateColoredPlots();
 
@@ -416,6 +420,17 @@ public:
 	// tells if an OOS has been detected this turn
 	bool isNetworkOOSActive() const;
 
+	void initPassthroughYieldCache();
+
+	// Yields which are passthrough in at least one profession (consumed and produced).
+	std::vector<YieldTypes> g_aePassthroughYields;
+	// Outputs which are gated by one or more passthrough yields (capacity-based).
+	std::vector<YieldTypes> g_aeGatedOutputs;
+	// For each output E: passthrough yields Y that provide capacity for producing E.
+	std::vector<YieldTypes> g_aeCapacityYieldsForOutput[NUM_YIELD_TYPES];
+	// For each yield Y: professions that passthrough Y (consume Y and produce Y).
+	std::vector<ProfessionTypes> g_aPassthroughProfsForYield[NUM_YIELD_TYPES];
+
 	static const int PLOT_OCEAN_DISTANCE_IMPASSABLE_THRESHOLD = 1000;
 
 protected:
@@ -440,6 +455,10 @@ protected:
 
 	unsigned int m_uiInitialTime;
 	unsigned int m_uiWorldBuilderUseCount;
+	int m_iLogGameStart; // WTP: time the game was started (time_t): names its log folder
+public:
+	int getLogGameStart() const { return m_iLogGameStart; }
+protected:
 
 	bool m_bScoreDirty;
 	bool m_bDebugMode;

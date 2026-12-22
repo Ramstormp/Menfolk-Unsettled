@@ -430,6 +430,20 @@ void CvCity::kill()
 
 	removeTradeRoutes();
 
+	// WTP: private routes from or to this colony go with it (the export and import settings do not remove them)
+	{
+		CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+		std::vector<CvTradeRoute*> aRoutes;
+		kOwner.getTradeRoutes(aRoutes);
+		for (uint i = 0; i < aRoutes.size(); ++i)
+		{
+			if (aRoutes[i]->isPrivate() && (aRoutes[i]->getSourceCity() == getIDInfo() || aRoutes[i]->getDestinationCity() == getIDInfo()))
+			{
+				kOwner.removeTradeRoute(aRoutes[i]->getID());
+			}
+		}
+	}
+
 	if (isNative())
 	{
 		std::vector<CvUnit*> aUnits;
@@ -537,6 +551,10 @@ void CvCity::kill()
 
 void CvCity::doTurn()
 {
+	WtpTiming::Scope wtpTimer(WtpTiming::SLOT_CITY_DOTURN);
+#ifdef PROFILING_ENABLED
+	Profiler profileSession(isNative() ? "CvCity::doTurn (native)" : "CvCity::doTurn");
+#endif
 	OOS_LOG("CvCity::doTurn start", getID());
 
 	PROFILE_FUNC();
@@ -644,6 +662,11 @@ void CvCity::doTurn()
 		changeCultureUpdateTimer(-1);
 	}
 
+	if (getForeignBuildingBurnTimer() > 0)
+	{
+		changeForeignBuildingBurnTimer(-1);
+	}
+
 	if (getOccupationTimer() > 0)
 	{
 		changeOccupationTimer(-1);
@@ -655,6 +678,35 @@ void CvCity::doTurn()
 		}
 		// WTP, ray, Change for Request "Occupation has ended" - START
 	}
+
+	// WTP, Slave Emancipation - START
+	if (m_iSlaveEmancipationPendingUnrest > 0)
+	{
+		changeOccupationTimer(m_iSlaveEmancipationPendingUnrest);
+
+		// Inform the player and use the same sound as regular city unrest.
+		CvWString szBuffer = gDLL->getText(
+			"TXT_KEY_SLAVE_EMANCIPATION_UNREST",
+			getNameKey()
+		);
+
+		gDLL->UI().addPlayerMessage(
+			getOwnerINLINE(),
+			false,
+			GC.getEVENT_MESSAGE_TIME(),
+			szBuffer,
+			coord(),
+			"AS2D_CITYCAPTURED",
+			MESSAGE_TYPE_MAJOR_EVENT,
+			ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(),
+			COLOR_RED,
+			true,
+			true
+		);
+
+		m_iSlaveEmancipationPendingUnrest = 0;
+	}
+	// WTP, Slave Emancipation - END
 
 	for (uint i = 0; i < m_aPopulationUnits.size(); ++i)
 	{
@@ -685,7 +737,7 @@ void CvCity::doTurn()
 		{
 			// The AI will reassign its colonist the next turn so only trigger this (i.e. warn)
 			// human players
-			FAssertMsg(false, "Citizen in colony stuck with NO_PROFESSION");
+			// FAssertMsg(false, "Citizen in colony stuck with NO_PROFESSION");
 
 			const ProfessionTypes eDefaultProfession = GC.getCivilizationInfo(GET_PLAYER(getOwnerINLINE()).getCivilizationType()).getDefaultProfession();
 
@@ -965,6 +1017,11 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 		break;
 	// transport feeder - end - Nightinggale
 
+	// WTP: trade route presets of the city screen
+	case TASK_TRADEROUTE_PRESET:
+		applyTradeRoutePreset(iData1);
+		break;
+
 	// auto traderoute - start - Nightinggale
 	case TASK_AUTO_TRADEROUTE:
 		handleAutoTraderouteSetup(bOption, bAlt, bShift);
@@ -985,6 +1042,78 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 			}
 		}
 		break;
+
+	// WTP, Slave Emancipation - START
+	case TASK_GRANT_FREEDOM:
+		{
+			CvUnit* pUnit = GET_PLAYER(getOwnerINLINE()).getUnit(iData1);
+
+			if (pUnit == NULL)
+			{
+				pUnit = getPopulationUnitById(iData1);
+			}
+
+			if (pUnit != NULL && pUnit->canGrantFreedom())
+			{
+				const UnitClassTypes eUnitClass =
+					pUnit->getUnitInfo().getUnitClassType();
+
+				const UnitClassTypes eIndenturedServantClass =
+					(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_INDENTURED_SERVANT");
+
+				const UnitClassTypes eColonistClass =
+					(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_COLONIST");
+
+				UnitClassTypes eFreedUnitClass = NO_UNITCLASS;
+
+				if (eUnitClass == GLOBAL_DEFINE_UNITCLASS_AFRICAN_SLAVE)
+				{
+					eFreedUnitClass = GLOBAL_DEFINE_UNITCLASS_FREED_SLAVE;
+				}
+				else if (eUnitClass == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE)
+				{
+					eFreedUnitClass = GLOBAL_DEFINE_UNITCLASS_CONVERTED_NATIVE;
+				}
+				else if (eUnitClass == UNITCLASS_PRISONER_OF_WAR)
+				{
+					eFreedUnitClass = eIndenturedServantClass;
+				}
+				else if (eUnitClass == eIndenturedServantClass)
+				{
+					eFreedUnitClass = eColonistClass;
+				}
+
+				const UnitTypes eFreedUnit =
+					GET_PLAYER(getOwnerINLINE()).getUnitType(eFreedUnitClass);
+
+				if (eFreedUnit != NO_UNIT)
+				{
+					pUnit->grantFreedom();
+
+					CvWString szBuffer =
+						gDLL->getText(
+							"TXT_KEY_LBD_FREE_IN_CITY",
+							getNameKey()
+						);
+
+					gDLL->UI().addPlayerMessage(
+						getOwnerINLINE(),
+						false,
+						GC.getEVENT_MESSAGE_TIME(),
+						szBuffer,
+						coord(),
+						"AS2D_DEAL_CANCELLED",
+						MESSAGE_TYPE_MINOR_EVENT,
+						GET_PLAYER(getOwnerINLINE()).getUnitButton(eFreedUnit),
+						COLOR_WHITE,
+						true,
+						true
+					);
+				}
+			}
+		}
+		break;
+	// WTP, Slave Emancipation - END
 
 	case TASK_EDUCATE:
 		educateStudent(iData1, (UnitTypes) iData2);
@@ -3255,17 +3384,32 @@ int CvCity::getProfessionOutput(ProfessionTypes eProfession, const CvUnit* pUnit
 		return 0;
 	}
 
+	YieldTypes eYieldForUnitBonus = eYieldProduced;
+
+	if (pUnit != NULL && eYieldProduced == YIELD_FOOD)
+	{
+		const UnitClassTypes eExpertUnitClass = (UnitClassTypes) kProfessionInfo.LbD_getExpert();
+		const CvUnitInfo& kUnit = GC.getUnitInfo(pUnit->getUnitType());
+
+		if (eExpertUnitClass != NO_UNITCLASS &&
+			kUnit.getUnitClassType() == eExpertUnitClass &&
+			kUnit.getYieldModifier(YIELD_BAKERY_GOODS) > 0)
+		{
+			eYieldForUnitBonus = YIELD_BAKERY_GOODS;
+		}
+	}
+
 	int iModifier = 100;
 	if (pUnit != NULL)
 	{
-		iModifier += GC.getUnitInfo(pUnit->getUnitType()).getYieldModifier(eYieldProduced);
+		iModifier += GC.getUnitInfo(pUnit->getUnitType()).getYieldModifier(eYieldForUnitBonus);
 	}
 
 	int iExtra = 0;
 	if (pUnit != NULL)
 	{
 		const CvUnitInfo& kUnit = GC.getUnitInfo(pUnit->getUnitType());
-		iExtra += kUnit.getYieldChange(eYieldProduced);
+		iExtra += kUnit.getYieldChange(eYieldForUnitBonus);
 	}
 
 	int iProfessionOutput = 0;
@@ -3617,12 +3761,21 @@ void CvCity::setPopulation(int iNewValue)
 	}
 }
 
+static const int WTP_AUTO_ASSIGN_TARGET_POPULATION = 5;
+
 void CvCity::updatePopulation(int iOldPopulation)
 {
 	GET_PLAYER(getOwnerINLINE()).invalidatePopulationRankCache();
 
 	if (getPopulation() > getHighestPopulation())
 	{
+		// WTP: a colony of a human player that reaches 5 colonists for the first time takes colonists of the job automation
+		// (switched on once; the player may switch it off again)
+		if (getHighestPopulation() < WTP_AUTO_ASSIGN_TARGET_POPULATION && getPopulation() >= WTP_AUTO_ASSIGN_TARGET_POPULATION
+			&& isHuman() && !isAutoAssignTarget())
+		{
+			setAutoAssignTarget(true);
+		}
 		setHighestPopulation(getPopulation());
 	}
 
@@ -4001,6 +4154,44 @@ void CvCity::changeOccupationTimer(int iChange)
 	setOccupationTimer(getOccupationTimer() + iChange);
 }
 
+int CvCity::getForeignBuildingBurnTimer() const
+{
+	return m_iForeignBuildingBurnTimer;
+}
+
+void CvCity::setForeignBuildingBurnTimer(int iNewValue)
+{
+	m_iForeignBuildingBurnTimer = iNewValue;
+	FAssert(getForeignBuildingBurnTimer() >= 0);
+}
+
+void CvCity::changeForeignBuildingBurnTimer(int iChange)
+{
+	setForeignBuildingBurnTimer(getForeignBuildingBurnTimer() + iChange);
+}
+
+// WTP, Slave Emancipation - START
+void CvCity::changeSlaveEmancipationPendingUnrest(int iChange)
+{
+	if (iChange <= 0)
+	{
+		return;
+	}
+
+	const int iGameSpeedPercent =
+		GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent();
+
+	const int iMaxUnrestTurns = std::max(
+		1,
+		10 * iGameSpeedPercent / 100
+	);
+
+	m_iSlaveEmancipationPendingUnrest = std::min(
+		iMaxUnrestTurns,
+		m_iSlaveEmancipationPendingUnrest + iChange
+	);
+}
+// WTP, Slave Emancipation - END
 
 int CvCity::getCultureUpdateTimer() const
 {
@@ -4962,6 +5153,9 @@ void CvCity::setYieldStored(YieldTypes eYield, int iValue)
 		CvString szTitle(gDLL->getText("TXT_KEY_ERROR_NEGATIVE_YIELD_STORAGE_TITLE"));
 
 		gDLL->MessageBox(szDesc.c_str(), szTitle.c_str());
+
+		// Never allow negative non-food yield storage.
+		iValue = 0;
 	}
 
 	int iChange = iValue - getYieldStored(eYield);
@@ -5067,6 +5261,98 @@ void CvCity::calculateNetYields(int aiYields[NUM_YIELD_TYPES], int* aiProducedYi
 		aiConsumedYields[iYield] = getRawYieldConsumed(eYield);
 		aiProducedYields[iYield] = yields().getBaseRawYieldProduced(eYield);
 		aiYields[iYield] = getYieldStored(eYield) - aiConsumedYields[iYield] + aiProducedYields[iYield] * getBaseYieldRateModifier(eYield) / 100;
+	}
+
+	CvGame& game = GC.getGameINLINE();
+
+	// This section handles the special-case: "pass through yields" i.e. YIELD_MILK whose profession
+	// produce the same output yield as the input yield e.g. YIELD_CATTLE etc.
+	// gate outputs like MILK by available passthrough capacity.
+	int iOut;
+	for (iOut = 0; iOut < (int)game.g_aeGatedOutputs.size(); ++iOut)
+	{
+		YieldTypes eOutput = game.g_aeGatedOutputs[iOut];
+		const int iOutIndex = (int)eOutput;
+		if (iOutIndex < 0 || iOutIndex >= NUM_YIELD_TYPES)
+		{
+			continue;
+		}
+
+		if (aiProducedYields[iOutIndex] <= 0)
+		{
+			continue;
+		}
+
+		const std::vector<YieldTypes>& vCap = game.g_aeCapacityYieldsForOutput[iOutIndex];
+		if (vCap.empty())
+		{
+			continue;
+		}
+
+		// Capacity = sum(max(0, netProduced_raw(Y) + stored(Y))) for all capacity yields Y.
+		int iCapacityUnits = 0;
+		int iCap;
+		for (iCap = 0; iCap < (int)vCap.size(); ++iCap)
+		{
+			YieldTypes eCap = vCap[iCap];
+			const int iCapIndex = (int)eCap;
+			if (iCapIndex < 0 || iCapIndex >= NUM_YIELD_TYPES)
+			{
+				continue;
+			}
+
+			const int iNetProduced = aiProducedYields[iCapIndex] - aiConsumedYields[iCapIndex];
+			const int iAvail = iNetProduced + getYieldStored(eCap);
+			if (iAvail > 0)
+			{
+				iCapacityUnits += iAvail;
+			}
+		}
+
+		// 1. milk uses the better of its own city buff and the animals being milked.
+		//    stables boost cattle/sheep/goats; without this those building % never
+		//    reached the milk and the tooltip 20.40 extra just vanished.
+		int iMod = getBaseYieldRateModifier(eOutput);
+		for (iCap = 0; iCap < (int)vCap.size(); ++iCap)
+		{
+			YieldTypes eCap = vCap[iCap];
+			const int iCapIndex = (int)eCap;
+			if (iCapIndex < 0 || iCapIndex >= NUM_YIELD_TYPES)
+			{
+				continue;
+			}
+
+			const int iNetProduced = aiProducedYields[iCapIndex] - aiConsumedYields[iCapIndex];
+			if (iNetProduced + getYieldStored(eCap) > 0)
+			{
+				const int iCapMod = getBaseYieldRateModifier(eCap);
+				if (iCapMod > iMod)
+				{
+					iMod = iCapMod;
+				}
+			}
+		}
+
+		if (iCapacityUnits <= 0)
+		{
+			// No animals at all -> no new production of this output.
+			aiProducedYields[iOutIndex] = 0;
+			aiYields[iOutIndex] = getYieldStored(eOutput) - aiConsumedYields[iOutIndex];
+		}
+		else
+		{
+			// Enforce: raw produced output cannot exceed raw capacity from animals.
+			if (aiProducedYields[iOutIndex] > iCapacityUnits)
+			{
+				aiProducedYields[iOutIndex] = iCapacityUnits;
+			}
+			// 2. always put the city buff back on milk after the cap. old code
+			//    only did this when production was cut, so "enough cows" dropped
+			//    the rebel/building extra and only the raw 12 landed in store.
+			aiYields[iOutIndex] = getYieldStored(eOutput)
+				- aiConsumedYields[iOutIndex]
+				+ aiProducedYields[iOutIndex] * iMod / 100;
+		}
 	}
 
 	std::set<ProfessionTypes> setUnsatisfiedProfessions;
@@ -5265,12 +5551,62 @@ void CvCity::calculateNetYields(int aiYields[NUM_YIELD_TYPES], int* aiProducedYi
 		}
 	}
 
+	// 3. the deficit pass above recasts milk with milk's own modifier. put the
+	//    animal building buff back on if it is higher, using the already-capped
+	//    raw amount.
+	for (iOut = 0; iOut < (int)game.g_aeGatedOutputs.size(); ++iOut)
+	{
+		YieldTypes eOutput = game.g_aeGatedOutputs[iOut];
+		const int iOutIndex = (int)eOutput;
+		if (iOutIndex < 0 || iOutIndex >= NUM_YIELD_TYPES)
+		{
+			continue;
+		}
+		if (aiProducedYields[iOutIndex] <= 0)
+		{
+			continue;
+		}
+
+		int iMod = getBaseYieldRateModifier(eOutput);
+		const std::vector<YieldTypes>& vCap = game.g_aeCapacityYieldsForOutput[iOutIndex];
+		int iCap;
+		for (iCap = 0; iCap < (int)vCap.size(); ++iCap)
+		{
+			YieldTypes eCap = vCap[iCap];
+			const int iCapIndex = (int)eCap;
+			if (iCapIndex < 0 || iCapIndex >= NUM_YIELD_TYPES)
+			{
+				continue;
+			}
+			if (aiProducedYields[iCapIndex] - aiConsumedYields[iCapIndex] + getYieldStored(eCap) > 0)
+			{
+				const int iCapMod = getBaseYieldRateModifier(eCap);
+				if (iCapMod > iMod)
+				{
+					iMod = iCapMod;
+				}
+			}
+		}
+
+		aiYields[iOutIndex] = getYieldStored(eOutput)
+			- aiConsumedYields[iOutIndex]
+			+ aiProducedYields[iOutIndex] * iMod / 100;
+	}
+
 	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
 	{
+		if (eYield != YIELD_FOOD && aiYields[eYield] < 0)
+		{
+			aiYields[eYield] = 0;
+		}
+
 		FAssertMsg((eYield == YIELD_FOOD) || (aiYields[eYield] >= 0), CvString::format("%s=%d", GC.getYieldInfo(eYield).getType(), aiYields[eYield]).c_str());
 		aiYields[eYield] -= getYieldStored(eYield);
 	}
 
+	// 4. milkmaids return the animals they milk. city buffs apply to that
+	//    produced cattle the same as a cowboy's. stripping the extra left the
+	//    warehouse at +13 while the tooltip said +45.
 	// Immigration
 	YieldTypes eImmigrationYield = GET_PLAYER(getOwnerINLINE()).getImmigrationConversion();
 	if (eImmigrationYield != YIELD_CROSSES)
@@ -5954,7 +6290,8 @@ void CvCity::setUnitWorkingPlot(int iPlotIndex, int iUnitId)
 						continue;
 					if (!GC.getProfessionInfo(eLoopProfession).isWorkPlot())
 						continue;
-
+					if (!pUnit->canHaveProfession(eLoopProfession, false))
+						continue;
 					// get all yields for this candidate profession
 					const ProfessionYieldList pylLoop =
 						pPlot->calculatePotentialProfessionYieldAmount(
@@ -6698,9 +7035,9 @@ void CvCity::pushOrder(OrderData order, bool bPop, bool bAppend, bool bForce)
 				order.unitAI() = (UnitAITypes)GC.getUnitInfo(order.unit()).getDefaultUnitAIType();
 			}
 
-			GET_PLAYER(getOwner()).changeUnitClassMaking(GC.getUnitInfo(order.unit()).getUnitClassType(), 1);
-			area()->changeNumTrainAIUnits(getOwner(), order.unitAI(), 1);
-			GET_PLAYER(getOwner()).AI_changeNumTrainAIUnits(order.unitAI(), 1);
+			GET_PLAYER(getOwnerINLINE()).changeUnitClassMaking(GC.getUnitInfo(order.unit()).getUnitClassType(), 1);
+			area()->changeNumTrainAIUnits(getOwnerINLINE(), order.unitAI(), 1);
+			GET_PLAYER(getOwnerINLINE()).AI_changeNumTrainAIUnits(order.unitAI(), 1);
 
 			bValid = true;
 			gDLL->getEventReporterIFace()->cityBuildingUnit(this, order.unit());
@@ -7307,7 +7644,8 @@ void CvCity::doGrowth()
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
 		long lResult = 0;
 		gDLL->getPythonIFace()->callFunction(PYGameModule, "doGrowth", argsList.makeFunctionArgs(), &lResult);
-		delete pyCity;	// python fxn must not hold on to this pointer
+		delete pyCity;
+
 		if (lResult == 1)
 		{
 			return;
@@ -7343,13 +7681,12 @@ void CvCity::doGrowth()
 		{
 			// WTP, ray, Ethnically correct Population Growth - START
 			UnitTypes eUnit = NO_UNIT;
+
 			if (GLOBAL_DEFINE_ENABLE_ETHICALLY_CORRECT_GROWTH && !isNative())
 			{
-				// we have to cast from UnitClassTypes to int
 				UnitClassTypes iIDBestGrowthUnit = bestGrowthUnitClass();
 				eUnit = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iIDBestGrowthUnit);
 			}
-			// old logic in else
 			else
 			{
 				eUnit = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(GLOBAL_DEFINE_DEFAULT_POPULATION_UNIT);
@@ -7358,8 +7695,201 @@ void CvCity::doGrowth()
 
 			if (NO_UNIT != eUnit)
 			{
+				bool bNativeHasAvailableJob = false;
+				bool bNativeNeedsInitialMilitary = false;
+				bool bNativeMilitaryCapReached = false;
+				bool bNativeNeedsFoodWorkers = false;
+
+				// WTP, Schmiddie, Native military unit cap START
+				if (isNative())
+				{
+					CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+
+					bNativeMilitaryCapReached =
+						kOwner.AI_isNativeMilitaryUnitCapReached();
+
+					// Check if the settlement still has a usable citizen job.
+					for (ProfessionTypes eProfession = FIRST_PROFESSION;
+						eProfession < NUM_PROFESSION_TYPES;
+						++eProfession)
+					{
+						const CvProfessionInfo& kProfession =
+							GC.getProfessionInfo(eProfession);
+
+						if (!kProfession.isCitizen())
+						{
+							continue;
+						}
+
+						if (GC.getUnitInfo(eUnit).getProfessionsNotAllowed(eProfession))
+						{
+							continue;
+						}
+
+						if (!kOwner.isProfessionValid(eProfession, eUnit))
+						{
+							continue;
+						}
+
+						if (!isAvailableProfessionSlot(eProfession, NULL))
+						{
+							continue;
+						}
+
+						if (kProfession.getSpecialBuilding() != NO_SPECIALBUILDING &&
+							getProfessionOutput(eProfession, NULL) <= 0)
+						{
+							continue;
+						}
+
+						bNativeHasAvailableJob = true;
+						break;
+					}
+					
+					// Count citizens currently working food-producing plots.
+					int iNativeFoodWorkers = 0;
+
+					for (int i = 0; i < getPopulation(); ++i)
+					{
+						CvUnit* pUnit = getPopulationUnitByIndex(i);
+
+						if (pUnit == NULL)
+						{
+							continue;
+						}
+
+						const ProfessionTypes eProfession = pUnit->getProfession();
+
+						if (eProfession == NO_PROFESSION)
+						{
+							continue;
+						}
+
+						const CvProfessionInfo& kProfession =
+							GC.getProfessionInfo(eProfession);
+
+						if (!kProfession.isWorkPlot())
+						{
+							continue;
+						}
+
+						if (!isUnitWorkingAnyPlot(pUnit))
+						{
+							continue;
+						}
+
+						for (int iYield = 0;
+							iYield < kProfession.getNumYieldsProduced();
+							++iYield)
+						{
+							if ((YieldTypes)kProfession.getYieldsProduced(iYield) == YIELD_FOOD)
+							{
+								++iNativeFoodWorkers;
+								break;
+							}
+						}
+					}
+
+					const int iMinFoodWorkers =
+						GC.getDefineINT("NATIVE_MIN_FOOD_WORKERS_PER_CITY");
+
+					bNativeNeedsFoodWorkers =
+						(iNativeFoodWorkers < iMinFoodWorkers);
+
+					// Count military map units belonging to this settlement.
+					int iHomeCityMilitaryUnits = 0;
+
+					int iLoop;
+					for (CvUnit* pLoopUnit = kOwner.firstUnit(&iLoop);
+						pLoopUnit != NULL;
+						pLoopUnit = kOwner.nextUnit(&iLoop))
+					{
+						const UnitAITypes eUnitAI =
+							pLoopUnit->AI_getUnitAIType();
+
+						if (pLoopUnit->getHomeCity() == this &&
+							(eUnitAI == UNITAI_DEFENSIVE ||
+							 eUnitAI == UNITAI_OFFENSIVE ||
+							 eUnitAI == UNITAI_COUNTER))
+						{
+							++iHomeCityMilitaryUnits;
+						}
+					}
+
+					const bool bBorderContact =
+						kOwner.AI_hasNativeColonialBorderContact();
+
+					const int iInitialMilitaryUnits =
+						GC.getDefineINT(
+							bBorderContact ?
+							"NATIVE_MILITARY_INITIAL_UNITS_PER_CITY_BORDER_CONTACT" :
+							"NATIVE_MILITARY_INITIAL_UNITS_PER_CITY");
+
+					bNativeNeedsInitialMilitary =
+						(iHomeCityMilitaryUnits < iInitialMilitaryUnits);
+
+					// If there is no job, the tribal cap is reached and no
+					// local initial force is allowed either, keep the food stored.
+					if (!bNativeHasAvailableJob &&
+						bNativeMilitaryCapReached)
+					{
+						return;
+					}
+				}
+				// WTP, Schmiddie, Native military unit cap END
+
 				OOS_LOG_3("City growth unit", CvString(getName()).c_str(), getTypeStr(eUnit));
-				GET_PLAYER(getOwnerINLINE()).initUnit(eUnit, GC.getCivilizationInfo(GET_PLAYER(getOwnerINLINE()).getCivilizationType()).getDefaultProfession(), getX_INLINE(), getY_INLINE());
+
+				CvUnit* pGrowthUnit =
+					GET_PLAYER(getOwnerINLINE()).initUnit(
+						eUnit,
+						GC.getCivilizationInfo(
+							GET_PLAYER(getOwnerINLINE()).getCivilizationType())
+							.getDefaultProfession(),
+						getX_INLINE(),
+						getY_INLINE());
+
+				// WTP, Schmiddie, Native military unit cap START
+				if (isNative() && pGrowthUnit != NULL)
+				{
+					// Global tribal cap always has priority over creating
+					// additional map Braves.
+					if (bNativeMilitaryCapReached)
+					{
+						if (bNativeHasAvailableJob)
+						{
+							addPopulationUnit(pGrowthUnit, NO_PROFESSION);
+						}
+						else
+						{
+							pGrowthUnit->kill(false);
+							return;
+						}
+					}
+					// First establish a minimum food-producing workforce.
+					else if (bNativeNeedsFoodWorkers && bNativeHasAvailableJob)
+					{
+						addPopulationUnit(pGrowthUnit, NO_PROFESSION);
+					}
+					// Then build the small local military reserve.
+					else if (bNativeNeedsInitialMilitary)
+					{
+						pGrowthUnit->setHomeCity(this);
+					}
+					// After the local reserve is complete, fill the village.
+					else if (bNativeHasAvailableJob)
+					{
+						addPopulationUnit(pGrowthUnit, NO_PROFESSION);
+					}
+					// Once the village is full, continue adding map Braves
+					// until the tribal cap is reached.
+					else
+					{
+						pGrowthUnit->setHomeCity(this);
+					}
+				}
+				// WTP, Schmiddie, Native military unit cap END
+
 				// WTP, ray, making this error save to prevent negative Storage bug - START
 				//int iFoodUsedForGrowth = growthThreshold() - getFoodKept();
 				//if (iFoodUsedForGrowth > getFood())
@@ -7373,8 +7903,6 @@ void CvCity::doGrowth()
 
 			gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CITY_GROWTH", getNameKey()), coord(), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, GC.getYieldInfo(YIELD_FOOD).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), true, true);
 
-
-			// ONEVENT - City growth
 			gDLL->getEventReporterIFace()->cityGrowth(this, getOwnerINLINE());
 		}
 	}
@@ -7421,7 +7949,7 @@ void CvCity::doGrowth()
 		if (!isNative())
 		{
 			iDyingLot = GC.getGameINLINE().getSorenRandNum((aPopulationUnits.size() + 2), "Choose starving soul");
-			pTargetUnit = aPopulationUnits[iDyingLot];
+			pTargetUnit = (iDyingLot < aPopulationUnits.size()) ? aPopulationUnits[iDyingLot] : NULL;
 
 			if (iDyingLot < aPopulationUnits.size() && pTargetUnit != NULL)
 			{
@@ -7573,11 +8101,11 @@ void CvCity::doYields()
 				iTotalProfitFromDomesticMarket = iTotalProfitFromDomesticMarket + iProfit;
 			}
 		}
-		if (iTotalProfitFromDomesticMarket != 0 && GC.getDOMESTIC_SALES_MESSAGES() == 1)
-		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_GOODS_DOMESTIC_SOLD", getNameKey(), iTotalProfitFromDomesticMarket);
-			gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, coord(), NULL, MESSAGE_TYPE_MINOR_EVENT, NULL, COLOR_WHITE, true, true);
-		}
+		//if (iTotalProfitFromDomesticMarket != 0 && GC.getDOMESTIC_SALES_MESSAGES() == 1)
+		//{
+		//	CvWString szBuffer = gDLL->getText("TXT_KEY_GOODS_DOMESTIC_SOLD", getNameKey(), iTotalProfitFromDomesticMarket);
+		//	gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, coord(), NULL, MESSAGE_TYPE_MINOR_EVENT, NULL, COLOR_WHITE, true, true);
+		//}
 	}
 	// R&R, ray, adjustment Domestic Markets, END
 
@@ -8184,6 +8712,8 @@ void CvCity::doNativeTradePost()
 	//PlayerTypes eNativePlayer = getOwnerINLINE();
 	if (ePlayer != NO_PLAYER)
 	{
+		GET_PLAYER(getOwnerINLINE()).applyTradePostMestizoPoints(this);
+		
 		int iNativeTradeModifierNation = 100 + GET_PLAYER(getOwnerINLINE()).getNativeTradeModifier();
 		int iNativeTradeModifierTradePostOwner = 100 + GET_PLAYER(ePlayer).getNativeTradeModifier();
 		int iNativeTradeRateCity = 100 + getNativeTradeRate();
@@ -8333,6 +8863,30 @@ void CvCity::getVisibleBuildings(std::list<BuildingTypes>& kChosenVisible, int& 
 		iTotalVisibleBuildings = int(((fHi - fLo) / 50.0f) * fCurSize + fLo);
 	}
 
+	if (isNative())
+	{
+		iTotalVisibleBuildings = std::max(1, (iTotalVisibleBuildings * 50) / 100);
+	}
+
+	else if (getPopulation() > 15)
+	{
+		int iVisibleAt15;
+
+		if (bIsExp)
+		{
+			const static float fCitySizeExpMod = GC.getDefineFLOAT("GAME_CITY_SIZE_EXP_MODIFIER");
+			iVisibleAt15 = 10 + ((int)(pow(15.0f, fCitySizeExpMod))) * 2;
+		}
+		else
+		{
+			const static float fLo = GC.getDefineFLOAT("GAME_CITY_SIZE_LINMAP_AT_0");
+			const static float fHi = GC.getDefineFLOAT("GAME_CITY_SIZE_LINMAP_AT_50");
+			iVisibleAt15 = int(((fHi - fLo) / 50.0f) * 15.0f + fLo);
+		}
+
+		iTotalVisibleBuildings = iVisibleAt15 + ((iTotalVisibleBuildings - iVisibleAt15) * 50) / 100;
+	}
+
 	const static float fMaxUniquePercent = GC.getDefineFLOAT("GAME_CITY_SIZE_MAX_PERCENT_UNIQUE");
 	const int iMaxNumUniques = (int)(fMaxUniquePercent * iTotalVisibleBuildings);
 
@@ -8354,6 +8908,28 @@ void CvCity::getVisibleBuildings(std::list<BuildingTypes>& kChosenVisible, int& 
 	{
 		kChosenVisible.push_back(kVisible[i]);
 	}
+	// WTP, Schmiddie, Native Mission Station - START
+	if (isNative() && getMissionaryPlayer() != NO_PLAYER)
+	{
+		const BuildingTypes eMissionStation = (BuildingTypes)GC.getInfoTypeForString("BUILDING_NATIVE_MISSION_STATION");
+
+		if (eMissionStation != NO_BUILDING)
+		{
+			kChosenVisible.push_back(eMissionStation);
+		}
+	}
+	// WTP, Schmiddie, Native Mission Station - END
+	// WTP, Schmiddie, Native Trade Post - START
+	if (isNative() && getTradePostPlayer() != NO_PLAYER)
+	{
+		const BuildingTypes eTradePost = (BuildingTypes)GC.getInfoTypeForString("BUILDING_NATIVE_TRADE_POST");
+
+		if (eTradePost != NO_BUILDING)
+		{
+			kChosenVisible.push_back(eTradePost);
+		}
+	}
+	// WTP, Schmiddie, Native Trade Post - END
 }
 
 static int natGetDeterministicRandom(int iMin, int iMax, int iSeedX, int iSeedY)
@@ -8364,7 +8940,7 @@ static int natGetDeterministicRandom(int iMin, int iMax, int iSeedX, int iSeedY)
 
 void CvCity::getVisibleEffects(ZoomLevelTypes eCurZoom, std::vector<char const*>& kEffectNames) const
 {
-	if (isOccupation() && isVisible(getTeam(), false))
+	if ((isOccupation() || getForeignBuildingBurnTimer() > 0) && isVisible(getTeam(), false))
 	{
 		if (eCurZoom  == ZOOM_DETAIL)
 		{
@@ -9269,6 +9845,11 @@ void CvCity::addPopulationUnit(CvUnit* pUnit, ProfessionTypes eProfession)
 	CvUnit* pTransferUnit = GET_PLAYER(pUnit->getOwnerINLINE()).getAndRemoveUnit(pUnit->getID());
 	FAssert(pTransferUnit == pUnit);
 
+	if (pTransferUnit == NULL)
+	{
+		return;
+	}
+
 	int iOldPopulation = getPopulation();
 	m_aPopulationUnits.push_back(pTransferUnit);
 	area()->changePower(getOwnerINLINE(), pTransferUnit->getPower());
@@ -9325,7 +9906,13 @@ bool CvCity::removePopulationUnit(AssertCallerData assertData, CvUnit* pUnit, bo
 	{
 		//transfer back to player
 		GET_PLAYER(getOwnerINLINE()).addExistingUnit(pUnit);
-		pUnit->addToMap(coord());
+
+		if (pUnit->getX_INLINE() == INVALID_PLOT_COORD &&
+			pUnit->getY_INLINE() == INVALID_PLOT_COORD)
+		{
+			pUnit->addToMap(coord());
+		}
+
 		pUnit->setProfession(eProfession);
 
 		if (pUnit->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
@@ -9612,6 +10199,41 @@ void CvCity::ejectTrader()
 	}
 }
 
+// WTP Schmiddie, entry for pressured native village event Start
+
+void CvCity::abandonNativeVillage()
+{
+	if (!isNative())
+	{
+		return;
+	}
+
+	ejectTeachUnits();
+	ejectMissionary();
+	ejectTrader();
+
+	for (int i = 0; i < NUM_CITY_PLOTS; ++i)
+	{
+		CvPlot* pLoopPlot = ::plotCity(getX_INLINE(), getY_INLINE(), i);
+		if (pLoopPlot != NULL)
+		{
+			pLoopPlot->setCulture(getOwnerINLINE(), 0, false);
+		}
+	}
+
+	while (getPopulation() > 1)
+	{
+		if (!AI_removeWorstPopulationUnit(false))
+		{
+			FAssertMsg(false, "Could not eject unit");
+			break;
+		}
+	}
+
+	GET_PLAYER(getOwnerINLINE()).disband(this);
+}
+// WTP Schmiddie, entry for pressured native village event End
+
 bool CvCity::canProduceYield(YieldTypes eYield) const
 {
 	CvPlayer& kPlayer = GET_PLAYER(getOwnerINLINE());
@@ -9892,9 +10514,11 @@ void CvCity::setMissionaryPlayer(PlayerTypes ePlayer, bool bBurnMessage)
 
 		if (bBurnMessage && eOldPlayer != NO_PLAYER)
 		{
+			setForeignBuildingBurnTimer(1);
+
 			CvWString szBuffer = gDLL->getText("TXT_KEY_MISSION_REMOVED", getNameKey(), GET_PLAYER(eOldPlayer).getCivilizationAdjectiveKey());
 
-			gDLL->UI().addAllPlayersMessage(false, GC.getEVENT_MESSAGE_TIME(), szBuffer, coord(), "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_MINOR_EVENT, NULL, COLOR_HIGHLIGHT_TEXT, false, false);
+			gDLL->UI().addAllPlayersMessage(false, GC.getEVENT_MESSAGE_TIME(), szBuffer, coord(), "AS2D_CITYCAPTURED", MESSAGE_TYPE_MINOR_EVENT, NULL, COLOR_HIGHLIGHT_TEXT, false, false);
 		}
 
 		if (getMissionaryPlayer() != NO_PLAYER)
@@ -9905,6 +10529,7 @@ void CvCity::setMissionaryPlayer(PlayerTypes ePlayer, bool bBurnMessage)
 		}
 
 		setBillboardDirty(true);
+		setLayoutDirty(true);
 	}
 }
 
@@ -9929,9 +10554,11 @@ void CvCity::setTradePostPlayer(PlayerTypes ePlayer, bool bBurnMessage)
 
 		if (bBurnMessage && eOldPlayer != NO_PLAYER)
 		{
+			setForeignBuildingBurnTimer(1);
+
 			CvWString szBuffer = gDLL->getText("TXT_KEY_TRADE_POST_REMOVED", getNameKey(), GET_PLAYER(eOldPlayer).getCivilizationAdjectiveKey());
 
-			gDLL->UI().addAllPlayersMessage(false, GC.getEVENT_MESSAGE_TIME(), szBuffer, coord(), "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_MINOR_EVENT, NULL, COLOR_HIGHLIGHT_TEXT, false, false);
+			gDLL->UI().addAllPlayersMessage(false, GC.getEVENT_MESSAGE_TIME(), szBuffer, coord(), "AS2D_CITYCAPTURED", MESSAGE_TYPE_MINOR_EVENT, NULL, COLOR_HIGHLIGHT_TEXT, false, false);
 		}
 
 		if (getTradePostPlayer() != NO_PLAYER)
@@ -9942,6 +10569,7 @@ void CvCity::setTradePostPlayer(PlayerTypes ePlayer, bool bBurnMessage)
 		}
 
 		setBillboardDirty(true);
+		setLayoutDirty(true);
 	}
 }
 
@@ -10517,7 +11145,7 @@ void CvCity::doCityCrime()
 		kPlayer.changeGold(-iCityCrime);
 
 		// add message
-		CvWString szBuffer = gDLL->getText("TXT_KEY_CITY_GOLD_STOLEN_BECAUSE_CRIME", getNameKey());
+		CvWString szBuffer = gDLL->getText("TXT_KEY_CITY_GOLD_STOLEN_BECAUSE_CRIME", getNameKey(), iCityCrime);
 		gDLL->UI().addPlayerMessage(eOwner, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, coord(), "AS2D_CITYCRIME", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_SHOW_CTIYCRIME")->getPath(), COLOR_RED, true, true);
 
 	}
@@ -10972,6 +11600,10 @@ int CvCity::getUnhappinessFromSlavery() const
 	}
 	// Ramstormp - END
 
+	// A limited number of slaves can be absorbed by the city population
+	// without causing additional unhappiness.
+	iUnHapSlav = std::max(0, iUnHapSlav - getPopulation() / 3);
+
 	// adjustment for Traits that reduce Unhappiness from Slaves
 	// we only need to check this if we have slaves at all
 	if (iUnHapSlav > 0)
@@ -11056,9 +11688,10 @@ int CvCity::getUnhappinessFromTaxRate() const
 {
 	const CvPlayer& owner = GET_PLAYER(getOwnerINLINE());
 
-	if (!owner.is(CIV_CATEGORY_COLONIAL))
+	if (!owner.is(CIV_CATEGORY_COLONIAL) || owner.isInRevolution())
 	{
 		// only colonial players pay tax and as such has settings for taxes
+		// Dyllin: Colonies involved in Revolution should not experience Tax Rate anger either.
 		return 0;
 	}
 
@@ -11694,160 +12327,960 @@ int CvCity::educationThreshold() const
 }
 
 
-
+//WTP, Schmiddie, code against negativ yield_storage bug start
 void CvCity::setRebelSentiment(int iValue)
 {
-	m_iRebelSentiment = iValue;
+	m_iRebelSentiment = std::max(0, iValue);
 	FAssert(getRebelSentiment() >= 0);
 }
+//WTP, Schmiddie, code against negativ yield_storage bug end
 
-UnitClassTypes CvCity::bestTeachUnitClass()
+namespace
 {
-	PROFILE_FUNC();
-	int iBestValue = 0;
-	UnitClassTypes eBestUnitClass = NO_UNITCLASS;
+	const int NATIVE_TEACH_SCAN_RANGE = 2;
+	const int NATIVE_TEACH_NEAR_DISTANCE_WEIGHT = 3;
+	const int NATIVE_TEACH_FAR_DISTANCE_WEIGHT = 1;
+	// Suitability tiers as halves (Schmiddie): 0, x0.5, x1, x1.5, x2.
+	const int NATIVE_TEACH_SUIT_UNSUITABLE = 0;
+	const int NATIVE_TEACH_SUIT_WEAK = 1;
+	const int NATIVE_TEACH_SUIT_SUITABLE = 2;
+	const int NATIVE_TEACH_SUIT_GOOD = 3;
+	const int NATIVE_TEACH_SUIT_VERY_GOOD = 4;
+	// Matching bonus boosts weight; it does not gate eligibility.
+	const int NATIVE_TEACH_BONUS_BOOST_NONE = 100;
+	const int NATIVE_TEACH_BONUS_BOOST_FAR = 125;
+	const int NATIVE_TEACH_BONUS_BOOST_NEAR = 150;
+	const int NATIVE_TEACH_MAX_CANDIDATES = 64;
 
-	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
-
-	std::vector<int> values(GC.getNumUnitClassInfos(), 0);
-	for (UnitClassTypes eUnitClass = FIRST_UNITCLASS; eUnitClass < NUM_UNITCLASS_TYPES; ++eUnitClass)
+	bool isArcticTerrain(TerrainTypes eTerrain)
 	{
-		if (GC.getCivilizationInfo(kOwner.getCivilizationType()).getTeachUnitClassWeight(eUnitClass) > 0)
-		{
-			UnitTypes eLoopUnit = (UnitTypes)GC.getUnitClassInfo(eUnitClass).getDefaultUnitIndex();
-			if (eLoopUnit != NO_UNIT)
-			{
-				int iValue = 0;
-				ProfessionTypes eIdealProfession = kOwner.AI_idealProfessionForUnit(eLoopUnit);
+		return eTerrain == TERRAIN_TUNDRA || eTerrain == TERRAIN_SNOW;
+	}
 
-				if (eIdealProfession == NO_PROFESSION)
+	bool isSeaCoastTerrain(TerrainTypes eTerrain)
+	{
+		return eTerrain == TERRAIN_COAST || eTerrain == TERRAIN_SHALLOW_COAST || eTerrain == TERRAIN_OCEAN;
+	}
+
+	bool isSealHunterUnitClass(UnitClassTypes eUnitClass)
+	{
+		return eUnitClass != NO_UNITCLASS &&
+			0 == strcmp(GC.getUnitClassInfo(eUnitClass).getType(), "UNITCLASS_SEALS_HUNTER");
+	}
+
+	// BONUS_SEALS / BONUS_FUR_SEAL. Generic fur (capybara, deer) is not a seal.
+	bool isSealBonus(BonusTypes eBonus)
+	{
+		if (eBonus == NO_BONUS)
+		{
+			return false;
+		}
+
+		const char* szType = GC.getBonusInfo(eBonus).getType();
+		return szType != NULL && strstr(szType, "SEAL") != NULL;
+	}
+
+	bool isUnitClassType(UnitClassTypes eUnitClass, const char* szType)
+	{
+		return eUnitClass != NO_UNITCLASS &&
+			0 == strcmp(GC.getUnitClassInfo(eUnitClass).getType(), szType);
+	}
+
+	bool isGenericTeachUnitClass(UnitClassTypes eUnitClass)
+	{
+		// Hunter/trapper may match generic fur/deer bonuses. Named crops
+		// still prefer a name/yield match via bonusBelongsToSpecialist.
+		return isUnitClassType(eUnitClass, "UNITCLASS_HUNTER") ||
+			isUnitClassType(eUnitClass, "UNITCLASS_TRAPPER");
+	}
+
+	int nativeTeachBaseWeight(UnitClassTypes eUnitClass)
+	{
+		if (isUnitClassType(eUnitClass, "UNITCLASS_FARMER")) return 70;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_FISHERMAN")) return 65;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_TOBACCO_PLANTER")) return 65;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_SUGAR_PLANTER")) return 65;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_HEMP_PLANTER")) return 65;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_FRUITS_PICKER")) return 60;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_INDIGO_PLANTER")) return 60;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_COTTON_PLANTER")) return 60;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_TRAPPER")) return 55;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_RICE_FARMER")) return 55;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_CASSAVA_PLANTER")) return 50;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_HUNTER")) return 50;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_COFFEE_PLANTER")) return 50;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_COCOA_PLANTER")) return 50;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_LINEN_PLANTER")) return 50;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_YERBA_PLANTER")) return 50;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_SCOUT")) return 50;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_RAPE_PLANTER")) return 45;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_PEANUT_PLANTER")) return 45;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_GRAPES_PICKER")) return 40;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_OLIVES_PLANTER")) return 40;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_COCA_COLLECTOR")) return 35;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_LOGWOOD_COLLECTOR")) return 30;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_COCHINEAL_COLLECTOR")) return 30;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_RED_PEPPER_PLANTER")) return 30;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_VANILLA_COLLECTOR")) return 30;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_KAUTSCHUK_COLLECTOR")) return 30;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_MAPLE_SIRUP_COLLECTOR")) return 25;
+		if (isSealHunterUnitClass(eUnitClass)) return 20;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_PEARLS_HUNTER")) return 20;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_MINER")) return 10;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_PEAT_CUTTER")) return 10;
+		if (isUnitClassType(eUnitClass, "UNITCLASS_PROSPECTOR")) return 10;
+		return 40;
+	}
+
+	int teachSuitabilityTier(int iLocalScore)
+	{
+		if (iLocalScore <= 0)
+		{
+			return NATIVE_TEACH_SUIT_UNSUITABLE;
+		}
+		if (iLocalScore < 9)
+		{
+			return NATIVE_TEACH_SUIT_WEAK;
+		}
+		if (iLocalScore < 21)
+		{
+			return NATIVE_TEACH_SUIT_SUITABLE;
+		}
+		if (iLocalScore < 42)
+		{
+			return NATIVE_TEACH_SUIT_GOOD;
+		}
+		return NATIVE_TEACH_SUIT_VERY_GOOD;
+	}
+
+	int teachFinalWeight(int iBaseWeight, int iSuitTier, int iBonusPercent)
+	{
+		if (iBaseWeight <= 0 || iSuitTier <= 0 || iBonusPercent <= 0)
+		{
+			return 0;
+		}
+		return (iBaseWeight * iSuitTier * iBonusPercent) / 200;
+	}
+
+	int pickWeightedIndex(const int* aiWeights, int iCount)
+	{
+		int iTotal = 0;
+		for (int i = 0; i < iCount; ++i)
+		{
+			iTotal += aiWeights[i];
+		}
+		if (iTotal <= 0)
+		{
+			return -1;
+		}
+
+		int iRoll = GC.getGameINLINE().getSorenRandNum(iTotal, "Native teach profession");
+		for (int i = 0; i < iCount; ++i)
+		{
+			iRoll -= aiWeights[i];
+			if (iRoll < 0)
+			{
+				return i;
+			}
+		}
+		return iCount - 1;
+	}
+
+	bool isSharedGenericYield(YieldTypes eYield)
+	{
+		return eYield == YIELD_FOOD || eYield == YIELD_FUR || eYield == YIELD_PREMIUM_FUR;
+	}
+
+	YieldTypes teachProfessionYield(const CvProfessionInfo& kProfession)
+	{
+		YieldTypes eWantedYield = (YieldTypes)kProfession.getYieldsProduced(0);
+		if (!kProfession.isWorkPlot())
+		{
+			eWantedYield = (YieldTypes)kProfession.getYieldsConsumed(0);
+		}
+		return eWantedYield;
+	}
+
+	void stripPrefix(CvString& szText, const char* szPrefix)
+	{
+		const unsigned int iPrefixLen = (unsigned int)strlen(szPrefix);
+		if (szText.size() >= iPrefixLen && strncmp(szText.c_str(), szPrefix, iPrefixLen) == 0)
+		{
+			szText = szText.substr(iPrefixLen);
+		}
+	}
+
+	void stripTrailingDigitTag(CvString& szText)
+	{
+		const int iUnderscore = (int)szText.rfind('_');
+		if (iUnderscore == (int)std::string::npos || iUnderscore + 1 >= (int)szText.size())
+		{
+			return;
+		}
+
+		for (int i = iUnderscore + 1; i < (int)szText.size(); ++i)
+		{
+			if (szText[i] < '0' || szText[i] > '9')
+			{
+				return;
+			}
+		}
+
+		szText = szText.substr(0, iUnderscore);
+	}
+
+	void stripJobSuffix(CvString& szText)
+	{
+		static const char* const apszSuffixes[] =
+		{
+			"_PLANTER",
+			"_COLLECTOR",
+			"_HUNTER",
+			"_PICKER",
+			"_FARMER",
+			"_CUTTER"
+		};
+
+		const unsigned int iCount = sizeof(apszSuffixes) / sizeof(apszSuffixes[0]);
+		for (unsigned int i = 0; i < iCount; ++i)
+		{
+			const unsigned int iSuffixLen = (unsigned int)strlen(apszSuffixes[i]);
+			if (szText.size() > iSuffixLen &&
+				szText.compare(szText.size() - iSuffixLen, iSuffixLen, apszSuffixes[i]) == 0)
+			{
+				szText = szText.substr(0, szText.size() - iSuffixLen);
+				return;
+			}
+		}
+	}
+
+	bool tokensMatchResource(const CvString& szLeft, const CvString& szRight)
+	{
+		if (szLeft == szRight)
+		{
+			return true;
+		}
+
+		if (szLeft.size() >= 4 && szRight.size() == szLeft.size() + 1 &&
+			szRight.find(szLeft) == 0 && szRight[(int)szRight.size() - 1] == 'S')
+		{
+			return true;
+		}
+
+		if (szRight.size() >= 4 && szLeft.size() == szRight.size() + 1 &&
+			szLeft.find(szRight) == 0 && szLeft[(int)szLeft.size() - 1] == 'S')
+		{
+			return true;
+		}
+
+		return false;
+	}
+
+	bool namesShareResourceToken(const CvString& szLeft, const CvString& szRight)
+	{
+		if (tokensMatchResource(szLeft, szRight))
+		{
+			return true;
+		}
+
+		std::vector<CvString> aLeft;
+		std::vector<CvString> aRight;
+		CvString szToken;
+		for (int iPass = 0; iPass < 2; ++iPass)
+		{
+			const CvString& szSrc = (iPass == 0) ? szLeft : szRight;
+			std::vector<CvString>& aOut = (iPass == 0) ? aLeft : aRight;
+			szToken.clear();
+			for (unsigned int i = 0; i <= szSrc.size(); ++i)
+			{
+				if (i == szSrc.size() || szSrc[(int)i] == '_')
 				{
-					iValue += 100;
+					if (szToken.size() >= 4)
+					{
+						aOut.push_back(szToken);
+					}
+					szToken.clear();
 				}
 				else
 				{
-					CvProfessionInfo& kIdealProfession = GC.getProfessionInfo(eIdealProfession);
+					szToken += szSrc[(int)i];
+				}
+			}
+		}
 
-					if (!kIdealProfession.isCitizen())
+		for (unsigned int i = 0; i < aLeft.size(); ++i)
+		{
+			for (unsigned int j = 0; j < aRight.size(); ++j)
+			{
+				if (tokensMatchResource(aLeft[i], aRight[j]))
+				{
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	int teachPlotDistance(int iCityX, int iCityY, int iPlotX, int iPlotY)
+	{
+		int iDX = iPlotX - iCityX;
+		int iDY = iPlotY - iCityY;
+		if (iDX < 0)
+		{
+			iDX = -iDX;
+		}
+		if (iDY < 0)
+		{
+			iDY = -iDY;
+		}
+		return (iDX > iDY) ? iDX : iDY;
+	}
+
+	int teachDistanceWeight(int iDistance)
+	{
+		return (iDistance <= 1) ? NATIVE_TEACH_NEAR_DISTANCE_WEIGHT : NATIVE_TEACH_FAR_DISTANCE_WEIGHT;
+	}
+
+	// BONUS_PEARLS / UNITCLASS_PEARLS_HUNTER. Tokens, not substrings
+	// (GRAPES must not unlock RAPE_PLANTER).
+	bool isBonusNamedForUnitClass(BonusTypes eBonus, UnitClassTypes eUnitClass)
+	{
+		if (eBonus == NO_BONUS || eUnitClass == NO_UNITCLASS)
+		{
+			return false;
+		}
+
+		CvString szBonus = GC.getBonusInfo(eBonus).getType();
+		CvString szClass = GC.getUnitClassInfo(eUnitClass).getType();
+
+		stripPrefix(szBonus, "BONUS_");
+		stripTrailingDigitTag(szBonus);
+		stripPrefix(szClass, "UNITCLASS_");
+		stripJobSuffix(szClass);
+
+		if (szBonus.size() < 4 || szClass.empty())
+		{
+			return false;
+		}
+
+		return namesShareResourceToken(szBonus, szClass);
+	}
+
+	bool bonusGivesYield(BonusTypes eBonus, YieldTypes eYield)
+	{
+		return eBonus != NO_BONUS && eYield != NO_YIELD && GC.getBonusInfo(eBonus).getYieldChange(eYield) > 0;
+	}
+
+	bool isPreciousMetalBonus(BonusTypes eBonus)
+	{
+		if (eBonus == NO_BONUS)
+		{
+			return false;
+		}
+
+		CvString szBonus = GC.getBonusInfo(eBonus).getType();
+		stripPrefix(szBonus, "BONUS_");
+		stripTrailingDigitTag(szBonus);
+		return 0 == strcmp(szBonus.c_str(), "GOLD") ||
+			0 == strcmp(szBonus.c_str(), "SILVER") ||
+			0 == strcmp(szBonus.c_str(), "GEMS");
+	}
+
+	bool isFishBonus(BonusTypes eBonus)
+	{
+		if (eBonus == NO_BONUS)
+		{
+			return false;
+		}
+
+		const char* szType = GC.getBonusInfo(eBonus).getType();
+		if (szType == NULL || strstr(szType, "PEARL") != NULL ||
+			strstr(szType, "WHALE") != NULL || strstr(szType, "SEAL") != NULL)
+		{
+			return false;
+		}
+
+		if (GC.getBonusInfo(eBonus).isFishingboatWorkable())
+		{
+			return true;
+		}
+
+		return strstr(szType, "FISH") != NULL || strstr(szType, "CRAB") != NULL ||
+			strstr(szType, "SHRIMP") != NULL;
+	}
+
+	bool isLandFoodBonus(BonusTypes eBonus)
+	{
+		if (!bonusGivesYield(eBonus, YIELD_FOOD))
+		{
+			return false;
+		}
+
+		const CvBonusInfo& kBonus = GC.getBonusInfo(eBonus);
+		return kBonus.isHills() || kBonus.isFlatlands() || kBonus.isPeaks();
+	}
+
+	bool isHorseBonus(BonusTypes eBonus)
+	{
+		if (eBonus == NO_BONUS)
+		{
+			return false;
+		}
+
+		if (bonusGivesYield(eBonus, YIELD_HORSES))
+		{
+			return true;
+		}
+
+		const char* szType = GC.getBonusInfo(eBonus).getType();
+		return szType != NULL && strstr(szType, "HORSE") != NULL;
+	}
+
+	bool bonusBelongsToSpecialist(BonusTypes eBonus, UnitClassTypes eUnitClass)
+	{
+		if (eBonus == NO_BONUS || eUnitClass == NO_UNITCLASS)
+		{
+			return false;
+		}
+
+		if (isSealHunterUnitClass(eUnitClass))
+		{
+			return isSealBonus(eBonus);
+		}
+
+		if (isUnitClassType(eUnitClass, "UNITCLASS_PEARLS_HUNTER"))
+		{
+			const char* szType = GC.getBonusInfo(eBonus).getType();
+			return szType != NULL && strstr(szType, "PEARL") != NULL;
+		}
+
+		if (isUnitClassType(eUnitClass, "UNITCLASS_PROSPECTOR"))
+		{
+			return isPreciousMetalBonus(eBonus);
+		}
+
+		if (isUnitClassType(eUnitClass, "UNITCLASS_MINER"))
+		{
+			return bonusGivesYield(eBonus, YIELD_ORE) || bonusGivesYield(eBonus, YIELD_RAW_SALT);
+		}
+
+		if (isUnitClassType(eUnitClass, "UNITCLASS_FISHERMAN"))
+		{
+			return isFishBonus(eBonus);
+		}
+
+		if (isUnitClassType(eUnitClass, "UNITCLASS_FARMER"))
+		{
+			return isLandFoodBonus(eBonus);
+		}
+
+		if (isUnitClassType(eUnitClass, "UNITCLASS_SCOUT"))
+		{
+			return isHorseBonus(eBonus);
+		}
+
+		if (isBonusNamedForUnitClass(eBonus, eUnitClass))
+		{
+			return true;
+		}
+
+		for (ProfessionTypes eProfession = FIRST_PROFESSION; eProfession < NUM_PROFESSION_TYPES; ++eProfession)
+		{
+			const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+			if (!kProfession.isCitizen() || kProfession.LbD_getExpert() != eUnitClass)
+			{
+				continue;
+			}
+
+			const YieldTypes eWantedYield = teachProfessionYield(kProfession);
+			if (!isSharedGenericYield(eWantedYield) && bonusGivesYield(eBonus, eWantedYield))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	bool anyTeachUnitClaimsBonusByName(BonusTypes eBonus, const CvCivilizationInfo& kCiv)
+	{
+		if (eBonus == NO_BONUS)
+		{
+			return false;
+		}
+
+		for (UnitClassTypes eUnitClass = FIRST_UNITCLASS; eUnitClass < NUM_UNITCLASS_TYPES; ++eUnitClass)
+		{
+			if (kCiv.getTeachUnitClassWeight(eUnitClass) > 0 && isBonusNamedForUnitClass(eBonus, eUnitClass))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	bool bonusMatchesProfession(BonusTypes eBonus, UnitClassTypes eUnitClass, const CvProfessionInfo& kProfession, YieldTypes eWantedYield, const CvCivilizationInfo& kCiv)
+	{
+		if (eBonus == NO_BONUS)
+		{
+			return false;
+		}
+
+		if (!isGenericTeachUnitClass(eUnitClass))
+		{
+			return bonusBelongsToSpecialist(eBonus, eUnitClass);
+		}
+
+		if (isBonusNamedForUnitClass(eBonus, eUnitClass))
+		{
+			return true;
+		}
+
+		if (anyTeachUnitClaimsBonusByName(eBonus, kCiv))
+		{
+			return false;
+		}
+
+		return bonusGivesYield(eBonus, eWantedYield);
+	}
+}
+
+// Native village specialty: weighted pool from local land/yield (2-plot
+// Chebyshev). A matching bonus boosts weight by +25% (range 2) or +50%
+// (adjacent). Base weights control rarity. Adjacent tiles outrank range-2
+// tiles. Coastal and great-river villages may teach Fisherman from water
+// alone. A tribe prefers specialties not yet taught by another of its
+// villages, limited to candidates within one suitability tier of the best
+// available unique option. On Huge+ maps, a globally missing profession is
+// filled first if local suitability is good, or suitable with a matching bonus.
+UnitClassTypes CvCity::bestTeachUnitClass()
+{
+	PROFILE_FUNC();
+					
+											  
+
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(kOwner.getCivilizationType());
+	CvMap& kMap = GC.getMap();
+
+	int iArcticLandPlots = 0;
+	int iLandPlots = 0;
+	bool bHasSeaCoast = false;
+	bool bHasLargeRiver = false;
+	LOOP_ADJACENT_PLOTS(getX_INLINE(), getY_INLINE(), NATIVE_TEACH_SCAN_RANGE)
+	{
+		CvPlot* pLoopPlot = kMap.plotINLINE(iLoopX, iLoopY);
+		if (pLoopPlot == NULL)
+		{
+			continue;
+		}
+
+		if (pLoopPlot->getTerrainType() == TERRAIN_LARGE_RIVERS)
+		{
+			bHasLargeRiver = true;
+		}
+
+		if (pLoopPlot->isWater())
+		{
+			if (isSeaCoastTerrain(pLoopPlot->getTerrainType()))
+			{
+				bHasSeaCoast = true;
+			}
+		}
+		else
+		{
+			++iLandPlots;
+			if (isArcticTerrain(pLoopPlot->getTerrainType()))
+			{
+				++iArcticLandPlots;
+			}
+		}
+	}
+
+	const bool bArcticVillage = isArcticTerrain(plot()->getTerrainType()) || (iLandPlots > 0 && iArcticLandPlots * 2 >= iLandPlots);
+	const bool bCoastalVillage = bHasSeaCoast || plot()->isCoastalLand();
+	const bool bArcticCoast = bArcticVillage && bCoastalVillage;
+	const bool bFishermanWaterVillage = bCoastalVillage || bHasLargeRiver;
+
+	const char* szWorld = GC.getWorldInfo(GC.getMap().getWorldSize()).getType();
+	const bool bHugePlus = szWorld != NULL && (
+		0 == strcmp(szWorld, "WORLDSIZE_HUGE") ||
+		0 == strcmp(szWorld, "WORLDSIZE_MASSIVE") ||
+		0 == strcmp(szWorld, "WORLDSIZE_GIGANTIC"));
+
+	UnitClassTypes aeClass[NATIVE_TEACH_MAX_CANDIDATES];
+	int aiBase[NATIVE_TEACH_MAX_CANDIDATES];
+	int aiSuit[NATIVE_TEACH_MAX_CANDIDATES];
+	int aiWeight[NATIVE_TEACH_MAX_CANDIDATES];
+	int aiBonusDistWeight[NATIVE_TEACH_MAX_CANDIDATES];
+	int iCandidateCount = 0;
+	UnitClassTypes eFallbackUnitClass = NO_UNITCLASS;
+
+	for (UnitClassTypes eUnitClass = FIRST_UNITCLASS; eUnitClass < NUM_UNITCLASS_TYPES; ++eUnitClass)
+	{
+		if (kCiv.getTeachUnitClassWeight(eUnitClass) <= 0)
+		{
+			continue;
+		}
+
+		const int iBaseWeight = nativeTeachBaseWeight(eUnitClass);
+		const bool bFishermanOnWater = isUnitClassType(eUnitClass, "UNITCLASS_FISHERMAN") && bFishermanWaterVillage;
+		const UnitTypes eLoopUnit = (UnitTypes)GC.getUnitClassInfo(eUnitClass).getDefaultUnitIndex();
+		if (eLoopUnit == NO_UNIT)
+		{
+			continue;
+		}
+
+		int iBestLocalScore = 0;
+		int iBestBonusDistWeight = 0;
+		bool bHasTeachProfession = false;
+
+		for (ProfessionTypes eProfession = FIRST_PROFESSION; eProfession < NUM_PROFESSION_TYPES; ++eProfession)
+		{
+			const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+			if (!kProfession.isCitizen() || kProfession.LbD_getExpert() != eUnitClass)
+			{
+				continue;
+			}
+
+			bHasTeachProfession = true;
+
+			YieldTypes eWantedYield = (YieldTypes)kProfession.getYieldsProduced(0);
+			if (!kProfession.isWorkPlot())
+			{
+				eWantedYield = (YieldTypes)kProfession.getYieldsConsumed(0);
+			}
+			if (eWantedYield == NO_YIELD)
+			{
+				continue;
+			}
+
+			int iYieldAmount = 0;
+			int iFeatureMatches = 0;
+			int iBonusDistWeight = 0;
+			int iLargeRiverMatches = 0;
+
+			LOOP_ADJACENT_PLOTS(getX_INLINE(), getY_INLINE(), NATIVE_TEACH_SCAN_RANGE)
+			{
+				CvPlot* pLoopPlot = kMap.plotINLINE(iLoopX, iLoopY);
+				if (pLoopPlot == NULL)
+				{
+					continue;
+				}
+
+				if (!pLoopPlot->isValidYieldChanges(eLoopUnit))
+				{
+					continue;
+				}
+
+				if (eWantedYield == YIELD_FOOD && pLoopPlot->isHills())
+				{
+					continue;
+				}
+
+				const int iDistance = teachPlotDistance(getX_INLINE(), getY_INLINE(), iLoopX, iLoopY);
+				const int iDistWeight = teachDistanceWeight(iDistance);
+
+				const BonusTypes eBonus = pLoopPlot->getBonusType();
+				const bool bBonusMatch = bonusMatchesProfession(eBonus, eUnitClass, kProfession, eWantedYield, kCiv);
+
+				if (bBonusMatch)
+				{
+					if (iDistWeight > iBonusDistWeight)
 					{
-						iValue += 100;
+						iBonusDistWeight = iDistWeight;
 					}
-					else
+		 
+	  
+																	
+																				  
+										 
+	   
+																		
+				}
+
+				const int iNatureYield = pLoopPlot->calculateNatureYield(eWantedYield, getTeam(), false);
+				if (iNatureYield > 0)
+				{
+					iYieldAmount += iNatureYield * iDistWeight;
+				}
+
+				const FeatureTypes eFeature = pLoopPlot->getFeatureType();
+				const int iFeatureYieldChange =
+					eFeature != NO_FEATURE
+					? GC.getFeatureInfo(eFeature).getYieldChange(eWantedYield)
+					: 0;
+	   
+
+				const bool bFeatureMatch =
+					eFeature != NO_FEATURE &&
+					iFeatureYieldChange > 0;
+																	  
+							  
+		 
+																												
+		  
+																						  
+							 
+		   
+						   
+		   
+
+				if (bFeatureMatch)
+				{
+					iFeatureMatches += iDistWeight;
+											  
+			
+														   
+			
+											 
+			
+														   
+				}
+		   
+
+				const bool bLargeRiverMatch =
+					kProfession.isWater() &&
+					eWantedYield == YIELD_FOOD &&
+					pLoopPlot->getTerrainType() == TERRAIN_LARGE_RIVERS;
+															 
+			
+		   
+		  
+		 
+		
+
+				if (bLargeRiverMatch)
+				{
+					iLargeRiverMatches += iDistWeight;
+				}
+			}
+
+			int iLocalScore = iYieldAmount + iFeatureMatches * 2 + iLargeRiverMatches * 2;
+			if (bFishermanOnWater)
+			{
+				iLocalScore += bArcticCoast ? 21 : 5;
+			}
+
+			if (iLocalScore > iBestLocalScore)
+			{
+				iBestLocalScore = iLocalScore;
+			}
+			if (iBonusDistWeight > iBestBonusDistWeight)
+			{
+				iBestBonusDistWeight = iBonusDistWeight;
+			}
+		}
+  
+
+		if (!bHasTeachProfession)
+				
+													
+  
+					 
+		{
+			if (isUnitClassType(eUnitClass, "UNITCLASS_SCOUT"))
+			{
+				iBestLocalScore = 8;
+			}
+			
+			if (iBestLocalScore <= 0)
+			{
+				if (eFallbackUnitClass == NO_UNITCLASS)
+				{
+					eFallbackUnitClass = eUnitClass;
+				}
+
+				continue;
+			}
+		}
+
+		if (isUnitClassType(eUnitClass, "UNITCLASS_FISHERMAN"))
+		{
+			iBestLocalScore = (iBestLocalScore * 70) / 100;
+		}
+		else if (isUnitClassType(eUnitClass, "UNITCLASS_FARMER"))
+		{
+			iBestLocalScore = (iBestLocalScore * 70) / 100;
+		}
+		else if (isUnitClassType(eUnitClass, "UNITCLASS_HUNTER"))
+		{
+			iBestLocalScore = (iBestLocalScore * 50) / 100;
+		}
+		else if (isUnitClassType(eUnitClass, "UNITCLASS_MINER"))
+		{
+			iBestLocalScore = (iBestLocalScore * 60) / 100;
+		}
+		else if (isUnitClassType(eUnitClass, "UNITCLASS_PEAT_CUTTER"))
+		{
+			iBestLocalScore = (iBestLocalScore * 65) / 100;
+		}
+
+		const int iSuitTier = teachSuitabilityTier(iBestLocalScore);
+		int iBonusPercent = NATIVE_TEACH_BONUS_BOOST_NONE;
+
+		if (iBestBonusDistWeight >= NATIVE_TEACH_NEAR_DISTANCE_WEIGHT)
+		{
+			iBonusPercent = NATIVE_TEACH_BONUS_BOOST_NEAR;
+		}
+		else if (iBestBonusDistWeight > 0)
+		{
+			iBonusPercent = NATIVE_TEACH_BONUS_BOOST_FAR;
+		}
+
+		const int iFinalWeight = teachFinalWeight(iBaseWeight, iSuitTier, iBonusPercent);
+
+		if (iFinalWeight <= 0)
+		{
+			continue;
+		}
+
+		if (iCandidateCount < NATIVE_TEACH_MAX_CANDIDATES)
+		{
+			aeClass[iCandidateCount] = eUnitClass;
+			aiBase[iCandidateCount] = iBaseWeight;
+			aiSuit[iCandidateCount] = iSuitTier;
+			aiWeight[iCandidateCount] = iFinalWeight;
+			aiBonusDistWeight[iCandidateCount] = iBestBonusDistWeight;
+			++iCandidateCount;
+		}
+	}
+
+	if (iCandidateCount <= 0)
+	{
+		return eFallbackUnitClass;
+	}
+
+	if (bHugePlus)
+				   
+																								   
+	{
+		int iBestMissing = -1;
+
+		for (int i = 0; i < iCandidateCount; ++i)
+		{
+			// On Huge+ maps a missing profession may be forced with good
+			// suitability, or with suitable surroundings and a matching bonus.
+			const bool bSuitableForMissing =
+				aiSuit[i] >= NATIVE_TEACH_SUIT_GOOD ||
+				(aiSuit[i] >= NATIVE_TEACH_SUIT_SUITABLE && aiBonusDistWeight[i] > 0);
+
+			if (!bSuitableForMissing)
+			{
+				continue;
+			}
+
+			bool bTaughtAnywhere = false;
+
+			for (PlayerTypes ePlayer = FIRST_PLAYER; ePlayer < NUM_PLAYER_TYPES; ++ePlayer)
+			{
+				const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+
+				if (!kPlayer.isAlive() || !kPlayer.isNative())
+				{
+					continue;
+				}
+
+				int iLoop = 0;
+				for (const CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+				{
+					if (pLoopCity != this && pLoopCity->getTeachUnitClass() == aeClass[i])
 					{
-						// R&R, ray , MYCP partially based on code of Aymerick - START
-						YieldTypes eWantedYield = (YieldTypes)kIdealProfession.getYieldsProduced(0);
-						if (!kIdealProfession.isWorkPlot())
-						{
-							eWantedYield = (YieldTypes)kIdealProfession.getYieldsConsumed(0);
-						}
-
-						// R&R, ray , MYCP partially based on code of Aymerick - END
-
-						if (eWantedYield == NO_YIELD)
-						{
-							iValue += 100;
-						}
-						else
-						{
-
-							int iPlotValue = 0;
-							for (int j = 0; j < NUM_CITY_PLOTS; ++j)
-							{
-								CvPlot* pLoopPlot = plotCity(getX_INLINE(), getY_INLINE(), j);
-								if (pLoopPlot != NULL)
-								{
-									if (pLoopPlot->isValidYieldChanges(eLoopUnit) && !(eWantedYield == YIELD_FOOD && pLoopPlot->isHills()))
-									{
-										int iBaseYield = pLoopPlot->calculateNatureYield(eWantedYield, getTeam(), true);
-										if (iBaseYield > 0)
-										{
-											iPlotValue += 2;
-										}
-
-										if (pLoopPlot->getFeatureType() != NO_FEATURE)
-										{
-											int iChange = GC.getFeatureInfo(pLoopPlot->getFeatureType()).getYieldChange(eWantedYield);
-											if (iChange > 0 && iBaseYield == 0)
-											{
-												iPlotValue ++; //R&R, ray, changes from agnat86
-											}
-											if (iChange < 0 && iBaseYield > 0)
-											{
-												iPlotValue --; //R&R, ray, changes from agnat86
-											}
-										}
-
-										if (pLoopPlot->getBonusType() != NO_BONUS)
-										{
-											if (GC.getBonusInfo(pLoopPlot->getBonusType()).getYieldChange(eWantedYield) > 0)
-											{
-												iPlotValue += 8; //R&R, ray, changes from agnat86
-											}
-										}
-									}
-								}
-							}
-
-							iValue = 25 + 125 * iPlotValue / NUM_CITY_PLOTS;
-						}
+						bTaughtAnywhere = true;
+						break;
 					}
 				}
 
-				iValue *= GC.getCivilizationInfo(kOwner.getCivilizationType()).getTeachUnitClassWeight(eUnitClass);
-				values[eUnitClass] = iValue;
+				if (bTaughtAnywhere)
+				{
+					break;
+				}
 			}
-		}
-	}
 
-	int iTotal = 0;
-	int iCount = 0;
-	for (int i = 0; i < GC.getNumUnitClassInfos(); ++i)
-	{
-		if (values[i] != 0)
-		{
-			iTotal += values[i];
-			iCount ++;
-		}
-	}
-
-	if (iCount == 0)
-	{
-		return NO_UNITCLASS;
-	}
-
-	int iLoop = 0;
-	CvCity* pLoopCity;
-	for (pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
-	{
-		if (pLoopCity->getTeachUnitClass() != NO_UNITCLASS)
-		{
-			values[pLoopCity->getTeachUnitClass()] ++;
-			values[pLoopCity->getTeachUnitClass()] /= 2;
-		}
-	}
-
-	//This dampens the favortism towards the most abundant yields.
-	int iAverage = iTotal / iCount;
-	for (int i = 0; i < GC.getNumUnitClassInfos(); ++i)
-	{
-		int iValue = values[i];
-		if (iValue > 0)
-		{
-			if (iValue > iAverage)
+			if (bTaughtAnywhere)
 			{
-				iValue = ((iValue - iAverage) / 4) + iAverage;
+				continue;
 			}
-			iValue = 1 + GC.getGameINLINE().getSorenRandNum(iValue, "Pick City Training");
 
-			if (iValue > iBestValue)
+			if (iBestMissing < 0 ||
+				aiSuit[i] > aiSuit[iBestMissing] ||
+				(aiSuit[i] == aiSuit[iBestMissing] && aiWeight[i] > aiWeight[iBestMissing]))
 			{
-				iBestValue = iValue;
-				eBestUnitClass = (UnitClassTypes)i;
+				iBestMissing = i;
 			}
+		}
+
+		if (iBestMissing >= 0)
+		{
+			return aeClass[iBestMissing];
 		}
 	}
 
-	return eBestUnitClass;
+	int iBestUniqueSuit = NATIVE_TEACH_SUIT_UNSUITABLE;
+
+	for (int i = 0; i < iCandidateCount; ++i)
+	{
+		bool bAlreadyTaught = false;
+		int iLoop = 0;
+		for (const CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+		{
+			if (pLoopCity != this && pLoopCity->getTeachUnitClass() == aeClass[i])
+			{
+				bAlreadyTaught = true;
+				break;
+			}
+		}
+
+		if (!bAlreadyTaught && aiSuit[i] > iBestUniqueSuit)
+		{
+			iBestUniqueSuit = aiSuit[i];
+		}
+	}
+
+	int aiUniqueWeight[NATIVE_TEACH_MAX_CANDIDATES];
+	int aiUniqueIndex[NATIVE_TEACH_MAX_CANDIDATES];
+	int iUniqueCount = 0;
+	for (int i = 0; i < iCandidateCount; ++i)
+	{
+		bool bAlreadyTaught = false;
+		int iLoop = 0;
+		for (const CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+		{
+			if (pLoopCity != this && pLoopCity->getTeachUnitClass() == aeClass[i])
+			{
+				bAlreadyTaught = true;
+				break;
+			}
+		}
+
+		if (!bAlreadyTaught && aiSuit[i] >= iBestUniqueSuit - 1)
+		{
+			aiUniqueWeight[iUniqueCount] = aiWeight[i];
+			aiUniqueIndex[iUniqueCount] = i;
+			++iUniqueCount;
+		}
+	}
+
+	if (iUniqueCount > 0)
+	{
+		const int iPick = pickWeightedIndex(aiUniqueWeight, iUniqueCount);
+		if (iPick >= 0)
+		{
+			const int iSelectedIndex = aiUniqueIndex[iPick];
+			return aeClass[iSelectedIndex];
+		}
+	}	
+
+	const int iPick = pickWeightedIndex(aiWeight, iCandidateCount);
+
+	if (iPick >= 0)
+	{
+		return aeClass[iPick];
+	}
+
+	return eFallbackUnitClass;
 }
 
 // WTP, ray, Ethnically correct Population Growth - START
@@ -12136,15 +13569,20 @@ bool CvCity::canTradeAway(PlayerTypes eToPlayer) const
 	{
 		return false;
 	}
-
+// WTP Schmiddie "giving native cities to European player "by respect" event deactivated - Start
 	if (isNative() && !GET_PLAYER(eToPlayer).isNative())
 	{
-		if (plot()->getCulture(eToPlayer) < plot()->getCulture(getOwnerINLINE()))
-		{
-			return false;
-		}
+		return false;
 	}
 
+//	if (isNative() && !GET_PLAYER(eToPlayer).isNative())
+//	{
+//		if (plot()->getCulture(eToPlayer) < plot()->getCulture(getOwnerINLINE()))
+//		{
+//			return false;
+//		}
+//	}
+// WTP Schmiddie "giving native cities to European player "by respect" event deactivated - End
 	return true;
 }
 
@@ -12446,7 +13884,7 @@ void CvCity::removeExport(YieldTypes eYield, bool bUpdateRoutes)
 				for (uint i = 0; i < aiRoutes.size(); ++i)
 				{
 					CvTradeRoute* pRoute = aiRoutes[i];
-					if (pRoute != NULL && pRoute->getSourceCity() == getIDInfo() && pRoute->getYield() == eYield)
+					if (pRoute != NULL && pRoute->getSourceCity() == getIDInfo() && pRoute->getYield() == eYield && !pRoute->isPrivate())
 					{
 						aiRouteIds.push_back(pRoute->getID());
 					}
@@ -12480,7 +13918,7 @@ void CvCity::updateExport(YieldTypes eYield)
 			for (uint i = 0; i < aiRoutes.size(); ++i)
 			{
 				CvTradeRoute* pRoute = aiRoutes[i];
-				if (pRoute != NULL && pRoute->getSourceCity() == getIDInfo() && pRoute->getYield() == eYield)
+				if (pRoute != NULL && pRoute->getSourceCity() == getIDInfo() && pRoute->getYield() == eYield && !pRoute->isPrivate())
 				{
 					++iExportCount;
 				}
@@ -12580,7 +14018,7 @@ void CvCity::removeImport(YieldTypes eYield, bool bUpdateRoutes)
 				for (uint i = 0; i < aiRoutes.size(); ++i)
 				{
 					CvTradeRoute* pRoute = aiRoutes[i];
-					if (pRoute != NULL && pRoute->getDestinationCity() == getIDInfo() && pRoute->getYield() == eYield)
+					if (pRoute != NULL && pRoute->getDestinationCity() == getIDInfo() && pRoute->getYield() == eYield && !pRoute->isPrivate())
 					{
 						aiRouteIds.push_back(pRoute->getID());
 					}
@@ -12614,7 +14052,7 @@ void CvCity::updateImport(YieldTypes eYield)
 			for (uint i = 0; i < aiRoutes.size(); ++i)
 			{
 				CvTradeRoute* pRoute = aiRoutes[i];
-				if (pRoute != NULL && pRoute->getDestinationCity() == getIDInfo() && pRoute->getYield() == eYield)
+				if (pRoute != NULL && pRoute->getDestinationCity() == getIDInfo() && pRoute->getYield() == eYield && !pRoute->isPrivate())
 				{
 					++iImportCount;
 				}
@@ -12909,10 +14347,14 @@ void CvCity::handleAutoTraderouteSetup(bool bReset, bool bImportAll, bool bAutoE
 				int iMaintainLevel   = getMaintainLevel(eYield);
 				int iImportLimitLevel= getImportsLimit(eYield);
 
-				int iBuffer = iMaintainLevel & 0xFFFF; // lowest 16 bits
-				iBuffer |= (iImportLimitLevel & 0xFFFF) << 16; // next 16 bits
+				// same layout as CvDLLButtonPopup::OnOkClicked() and the reader in doTask(TASK_YIELD_TRADEROUTE) (NetworkDataTradeRouteInts):
+				// the import limit in the lower, the maintain level in the upper 16 bits
+				// (it was packed the other way round here, which swapped both values of every good)
+				NetworkDataTradeRouteInts buffer;
+				buffer.iImportLimitLevel = (unsigned short)iImportLimitLevel;
+				buffer.iMaintainLevel    = (unsigned short)iMaintainLevel;
 
-				doTask(TASK_YIELD_TRADEROUTE, eYield, iBuffer, bImport, bExport, bMaintainImport, bAutoExport);
+				doTask(TASK_YIELD_TRADEROUTE, eYield, buffer.iNetwork, bImport, bExport, bMaintainImport, bAutoExport);
 			}
 		}
 	}
@@ -13133,6 +14575,14 @@ bool CvCity::LbD_try_get_free(CvUnit* convUnit, int base, int increase, int pre_
 		return false;
 	}
 
+	// WTP, Slave Emancipation - START
+	// Do not check for freedom again while the unit is on cooldown.
+	if (GC.getGameINLINE().getGameTurn() < convUnit->getLbDFreeReadyTurn())
+	{
+		return false;
+	}
+	// WTP, Slave Emancipation - END
+
 	//cases criminal or servant
 	UnitClassTypes modcase = convUnit->getUnitInfo().getUnitClassType();
 
@@ -13200,6 +14650,24 @@ bool CvCity::LbD_try_get_free(CvUnit* convUnit, int base, int increase, int pre_
 	{
 		return false;
 	}
+
+	// WTP, Slave Emancipation - START
+	if (isHuman() && (modcase == GLOBAL_DEFINE_UNITCLASS_AFRICAN_SLAVE || modcase == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE))
+	{
+		const int iTrainPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent();
+		const int iBaseCooldownTurns = GC.getDefineINT("SLAVE_EMANCIPATION_LBD_COOLDOWN");
+		const int iCooldownTurns = std::max(1, iBaseCooldownTurns * iTrainPercent / 100);
+
+		convUnit->setLbDFreeReadyTurn(GC.getGameINLINE().getGameTurn() + iCooldownTurns);
+
+		CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_CONFIRMTASK, getID(), convUnit->getID(), TASK_GRANT_FREEDOM);
+		pInfo->setText(gDLL->getText("TXT_KEY_LBD_GRANT_FREEDOM"));
+		gDLL->getInterfaceIFace()->lookAtCityOffset(getID());
+		gDLL->getInterfaceIFace()->addPopup(pInfo, getOwnerINLINE(), true, true);
+
+		return true;
+	}
+	// WTP, Slave Emancipation - END
 
 	// spawn the Unit
 	//ray16
@@ -14559,3 +16027,46 @@ int CvCity::getExportAvailable(YieldTypes eYield) const
 		- getAutoMaintainThreshold(eYield));
 }
 
+// WTP: trade route presets of the city screen (TASK_TRADEROUTE_PRESET). 0: building material: clay, stone and tools imported
+// with the feeder (at least 100, at most 150); horses, sailcloth, hardwood and rope imported with the feeder, their levels
+// unchanged; 1 and 2: the goods the domestic market of the colony asks for, imported with the feeder (20/20 or 40/40). Export
+// settings stay as they are
+void CvCity::applyTradeRoutePreset(int iPreset)
+{
+	if (iPreset == 0)
+	{
+		const YieldTypes aeMaterial[3] = { YIELD_CLAY, YIELD_STONE, YIELD_TOOLS };
+		for (int i = 0; i < 3; ++i)
+		{
+			setImportFeeder(aeMaterial[i], 100, 150);
+		}
+		const YieldTypes aeOther[4] = { YIELD_HORSES, YIELD_SAILCLOTH, YIELD_HARDWOOD, YIELD_ROPE };
+		for (int i = 0; i < 4; ++i)
+		{
+			setImportFeeder(aeOther[i], getMaintainLevel(aeOther[i]), getImportsLimit(aeOther[i]));
+		}
+	}
+	else if (iPreset == 1 || iPreset == 2)
+	{
+		const int iLevel = (iPreset == 1) ? 20 : 40;
+		YieldCargoArray<int> aiDemand;
+		getYieldDemands(aiDemand);
+		for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_CARGO_YIELD_TYPES; ++eYield)
+		{
+			if (aiDemand.get(eYield) > 0)
+			{
+				setImportFeeder(eYield, iLevel, iLevel);
+			}
+		}
+	}
+}
+
+// WTP: import with the feeder: the transports keep at least iMaintainLevel in the colony and bring at most iImportLimit; the
+// export and auto export settings of the yield stay as they are
+void CvCity::setImportFeeder(YieldTypes eYield, int iMaintainLevel, int iImportLimit)
+{
+	NetworkDataTradeRouteInts buffer;
+	buffer.iImportLimitLevel = (unsigned short)iImportLimit;
+	buffer.iMaintainLevel = (unsigned short)iMaintainLevel;
+	doTask(TASK_YIELD_TRADEROUTE, eYield, buffer.iNetwork, true, isExport(eYield), true, isAutoExport(eYield));
+}

@@ -424,6 +424,11 @@ int CyCity::getProfessionOutput(int /*ProfessionTypse*/ iIndex, CyUnit* pUnit)
 	return m_pCity ? m_pCity->getProfessionOutput((ProfessionTypes) iIndex, pUnit->getUnit()) : -1;
 }
 
+int CyCity::getProfessionActualOutput(int /*ProfessionTypes*/ iIndex, CyUnit* pUnit)
+{
+	return m_pCity ? m_pCity->getProfessionActualOutput((ProfessionTypes) iIndex, *pUnit->getUnit()) : -1;
+}
+
 int CyCity::getID()
 {
 	return m_pCity ? m_pCity->getID() : -1;
@@ -668,6 +673,19 @@ void CyCity::setAllCitizensAutomated(bool bAutomated)
 		pointer(CREATE_ASSERT_DATA)->setAllCitizensAutomated(bAutomated);
 }
 
+bool CyCity::isAutoAssignTarget()
+{
+	return m_pCity ? m_pCity->isAutoAssignTarget() : false;
+}
+
+void CyCity::setAutoAssignTarget(bool bNewValue)
+{
+	if (m_pCity)
+	{
+		pointer(CREATE_ASSERT_DATA)->setAutoAssignTarget(bNewValue);
+	}
+}
+
 bool CyCity::isProductionAutomated()
 {
 	return m_pCity ? m_pCity->isProductionAutomated() : false;
@@ -847,9 +865,30 @@ int CyCity::getYieldRushed(int /*YieldTypes*/ eYield) const
 	return m_pCity ? m_pCity->getYieldRushed((YieldTypes)eYield) : -1;
 }
 
-int CyCity::calculateNetYield(int /*YieldTypes*/ eYield)
+int CyCity::calculateNetYield(int /*YieldTypes*/ eYield) const
 {
 	return m_pCity ? m_pCity->calculateNetYield((YieldTypes)eYield) : -1;
+}
+
+boost::python::list CyCity::calculateNetYieldList() const
+{
+	boost::python::list result;
+
+	if (m_pCity == NULL)
+	{
+		// Return an empty list
+		return result;
+	}
+
+	int aiYields[NUM_YIELD_TYPES];
+	m_pCity->calculateNetYields(aiYields);
+
+	for (int i = 0; i < NUM_YIELD_TYPES; ++i)
+	{
+		result.append(aiYields[i]);
+	}
+
+	return result;
 }
 
 int CyCity::calculateActualYieldProduced(int /*YieldTypes*/ eYield) const
@@ -891,7 +930,43 @@ int CyCity::getMissionaryRate() const
 	return m_pCity ? m_pCity->getMissionaryRate() : -1;
 }
 // R&R, Robert Surcouf, No More Variables Hidden game option END
-
+// WTP Schmiddie, entry for destroy mission event START
+void CyCity::ejectMissionary()
+{
+	if (m_pCity)
+	{
+		getCity()->ejectMissionary();
+	}
+}
+void CyCity::ejectTrader()
+{
+	if (m_pCity)
+	{
+		const_cast<CvCity*>(m_pCity)->ejectTrader();
+	}
+}
+void CyCity::abandonNativeVillage()
+{
+	if (m_pCity)
+	{
+		const_cast<CvCity*>(m_pCity)->abandonNativeVillage();
+	}
+}
+void CyCity::setMissionaryPlayer(PlayerTypes ePlayer, bool bAnnounce)
+{
+	if (m_pCity)
+	{
+		getCity()->setMissionaryPlayer(ePlayer, bAnnounce);
+	}
+}
+void CyCity::setMissionaryRate(int iRate)
+{
+	if (m_pCity)
+	{
+		getCity()->setMissionaryRate(iRate);
+	}
+}
+// WTP Schmiddie, entry for destroy mission event END
 // WTP, ray, Native Trade Posts - START
 PlayerTypes CyCity::getTradePostPlayer() const
 {
@@ -1214,19 +1289,18 @@ int CyCity::getTeachUnitClass()
 // native advisor update - start - Nightinggale
 int CyCity::getTeachUnit() const
 {
-	PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
-	if (m_pCity == NULL || ePlayer == NO_PLAYER)
+	if (m_pCity == NULL)
 	{
 		return NO_UNIT;
 	}
+
 	UnitClassTypes eClassType = m_pCity->getTeachUnitClass();
 	if (eClassType == NO_UNITCLASS)
 	{
 		return NO_UNIT;
 	}
-	//return GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getCivilizationUnits(eClassType);
-	return (UnitTypes)GC.getUnitClassInfo(eClassType).getDefaultUnitIndex(); // Ramstormp, PTSD, No Native Fiskers
 
+	return GC.getUnitClassInfo(eClassType).getDefaultUnitIndex();
 }
 // native advisor update - end - Nightinggale
 

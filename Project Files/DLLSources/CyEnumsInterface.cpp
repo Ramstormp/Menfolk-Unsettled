@@ -166,6 +166,7 @@ void CyEnumsPythonInterface()
 // python_enum_check.pl NEXT STATE
 	addEnumValues(NO_BUTTON_POPUP      , "ButtonPopupTypes"   , "NO_BUTTON_POPUP"  , "NUM_BUTTONPOPUP_TYPES"    );
 	addEnumValues(NO_COLOR             , "ColorTypes"         , "NO_COLOR"         , "NUM_COLOR_TYPES"          );
+	addEnumValues(NO_BUILDINGCLASS     , "BuildingClassTypes" , "NO_BUILDINGCLASS" , "NUM_BUILDINGCLASS_TYPES"  );
 	addEnumValues(NO_CONCEPT           , "ConceptTypes"       , "NO_CONCEPT"       , "NUM_CONCEPT_TYPES"        );
 	addEnumValues(NO_EUROPE            , "EuropeTypes"        , "NO_EUROPE"        , "NUM_EUROPE_TYPES"         );
 	addEnumValues(NO_FEATURE           , "FeatureTypes"       , "NO_FEATURE"       , "NUM_FEATURE_TYPES"        );
@@ -299,6 +300,7 @@ void CyEnumsPythonInterface()
 		.value("INTERFACEMODE_SAVE_PLOT_NIFS", INTERFACEMODE_SAVE_PLOT_NIFS)
 		.value("INTERFACEMODE_ROUTE_TO_ROAD", INTERFACEMODE_ROUTE_TO_ROAD)
 		.value("INTERFACEMODE_ROUTE_TO_COUNTRY_ROAD", INTERFACEMODE_ROUTE_TO_COUNTRY_ROAD)
+		.value("INTERFACEMODE_TRANSPORT_TO", INTERFACEMODE_TRANSPORT_TO) // WTP
 		.value("NUM_INTERFACEMODE_TYPES", NUM_INTERFACEMODE_TYPES)
 		;
 	python::enum_<InterfaceMessageTypes>("InterfaceMessageTypes")
@@ -589,6 +591,7 @@ void CyEnumsPythonInterface()
 		.value("TASK_YIELD_EXPORT", TASK_YIELD_EXPORT)
 		.value("TASK_YIELD_LEVEL", TASK_YIELD_LEVEL)
 		.value("TASK_YIELD_TRADEROUTE", TASK_YIELD_TRADEROUTE) // transport feeder - Nightinggale
+		.value("TASK_TRADEROUTE_PRESET", TASK_TRADEROUTE_PRESET) // WTP
 		.value("TASK_CLEAR_SPECIALTY", TASK_CLEAR_SPECIALTY)
 		.value("TASK_EDUCATE", TASK_EDUCATE)
 		.value("TASK_PUSH_TRAIN_UNIT", TASK_PUSH_TRAIN_UNIT)
@@ -632,9 +635,6 @@ void CyEnumsPythonInterface()
 		.value("PLAYER_ACTION_UNLOAD_UNIT_TO_PORT_ROYAL", PLAYER_ACTION_UNLOAD_UNIT_TO_PORT_ROYAL)
 		.value("PLAYER_ACTION_TRANSFER_UNIT_IN_PORT_ROYAL", PLAYER_ACTION_TRANSFER_UNIT_IN_PORT_ROYAL)
 		.value("NUM_PLAYER_ACTION_TYPES", NUM_PLAYER_ACTION_TYPES)
-		;
-	python::enum_<BuildingClassTypes>("BuildingClassTypes")
-		.value("NO_BUILDINGCLASS", NO_BUILDINGCLASS)
 		;
 	python::enum_<BuildingTypes>("BuildingTypes")
 		.value("NO_BUILDING", NO_BUILDING)
@@ -761,6 +761,12 @@ void CyEnumsPythonInterface()
 		.value("AUTOMATE_TRANSPORT_FULL", AUTOMATE_TRANSPORT_FULL)
 		.value("AUTOMATE_WORKER_SEA", AUTOMATE_WORKER_SEA) //TAC Whaling, ray
 		.value("AUTOMATE_FULL", AUTOMATE_FULL)
+		.value("AUTOMATE_NATIVE_TRADE", AUTOMATE_NATIVE_TRADE) // WTP
+		.value("AUTOMATE_NATIVE_SUPPLY", AUTOMATE_NATIVE_SUPPLY) // WTP
+		.value("AUTOMATE_ASSIGN_JOB", AUTOMATE_ASSIGN_JOB) // WTP
+		.value("AUTOMATE_TRAVEL", AUTOMATE_TRAVEL) // WTP
+		.value("AUTOMATE_TREASURE", AUTOMATE_TREASURE) // WTP
+		.value("AUTOMATE_TREASURE_SHIP", AUTOMATE_TREASURE_SHIP) // WTP
 		.value("NUM_AUTOMATE_TYPES", NUM_AUTOMATE_TYPES)
 		;
 	python::enum_<MissionTypes>("MissionTypes")
@@ -770,6 +776,7 @@ void CyEnumsPythonInterface()
 		.value("MISSION_ROUTE_TO_ROAD", MISSION_ROUTE_TO)
 		.value("MISSION_ROUTE_TO_COUNTRY_ROAD", MISSION_ROUTE_TO)
 		.value("MISSION_MOVE_TO_UNIT", MISSION_MOVE_TO_UNIT)
+		.value("MISSION_TRANSPORT_TO", MISSION_TRANSPORT_TO) // WTP
 		.value("MISSION_SKIP", MISSION_SKIP)
 		.value("MISSION_SLEEP", MISSION_SLEEP)
 		.value("MISSION_FORTIFY", MISSION_FORTIFY)
@@ -869,6 +876,8 @@ void CyEnumsPythonInterface()
 		.value("COMMAND_USE_CONSTRUCTION_SUPPLIES", COMMAND_USE_CONSTRUCTION_SUPPLIES) // WTP, ray, Construction Supplies - START
 		.value("COMMAND_USE_EXPEDITION_SUPPLIES", COMMAND_USE_EXPEDITION_SUPPLIES) // Ramstormp, PTSD, Expedition Supplies
 		.value("COMMAND_YIELD_TRADE_MAX_AMOUNT", COMMAND_YIELD_TRADE_MAX_AMOUNT) // Ramstormp, PTSD, Trade in Smaller Chunks
+		.value("COMMAND_TRANSPORT_TO_CITY", COMMAND_TRANSPORT_TO_CITY) // WTP
+		.value("COMMAND_ASSIGN_JOB", COMMAND_ASSIGN_JOB) // WTP
 		.value("NUM_COMMAND_TYPES", NUM_COMMAND_TYPES)
 		;
 	python::enum_<ControlTypes>("ControlTypes")

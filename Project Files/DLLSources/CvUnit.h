@@ -13,6 +13,7 @@
 
 class CvPlot;
 class CvArea;
+class CvUnitAI;
 class CvUnitInfo;
 class CvSelectionGroup;
 class FAStarNode;
@@ -77,6 +78,9 @@ class CvUnit : public CvDLLEntity
 
 public:
 
+	__forceinline CvUnitAI& AI() { return (CvUnitAI&)*this; }
+	__forceinline const CvUnitAI& AI() const { return (CvUnitAI&)*this; }
+
     /** NBMOD REF **/
 
     float NBMOD_GetShipStrength() const;
@@ -137,6 +141,7 @@ public:
 	bool isValidPlot(const CvPlot* pPlot) const;
 
 	bool canAutomate(AutomateTypes eAutomate) const;
+	bool canTransportTo() const; // WTP: transport to a city or plot
 	void automate(AutomateTypes eAutomate);
 	bool canScrap() const;
 	void scrap();
@@ -174,6 +179,7 @@ public:
 	bool canUnload() const;
 	void unload();
 	void unloadStoredAmount(int iAmount);
+	void unloadStoredAmountIntoCity(int iAmount);
 	bool canUnloadAll() const;
 	void unloadAll();
 
@@ -217,6 +223,16 @@ public:
 	void mergeTreasures();
 	void createTreasures(int overallAmount, int maxTreasureGold);
 	// WTP, merge Treasures, of Raubwuerger - END
+
+	// WTP, Slave Emancipation - START
+	bool canGrantFreedom() const;
+	void grantFreedom();
+	// WTP, Slave Emancipation - END
+	// WTP, Slave Sale Start
+	bool canSellSlave() const;
+	int getSlaveSellPrice() const;
+	void sellSlave();
+	// WTP, Slave Sale - END
 
 	// WTP, ray, Construction Supplies - START
 	bool canUseProductionSupplies() const;
@@ -276,6 +292,10 @@ public:
 	int canGiveExperience(const CvPlot* pPlot) const;
 	bool giveExperience();
 	int getStackExperienceToGive(int iNumUnits) const;
+	// WTP, Attached Land Leader
+	bool canDetachLeader() const;
+	bool detachLeader();
+	bool isLeaderInitialBonusGranted() const;
 	int upgradePrice(UnitTypes eUnit) const;
 	bool upgradeAvailable(UnitTypes eFromUnit, UnitClassTypes eToUnitClass, int iCount = 0) const;
 	bool canUpgrade(UnitTypes eUnit, bool bTestVisible = false) const;
@@ -390,6 +410,8 @@ public:
 	int bombardRate() const;
 	SpecialUnitTypes specialCargo() const;
 	DomainTypes domainCargo() const;
+	// WTP: a ship that can take colonists aboard (not a goods-only ship like the smuggling ship or a privateer)
+	bool canCarryPeople() const { return getDomainType() == DOMAIN_SEA && cargoSpace() > 0 && specialCargo() == NO_SPECIALUNIT && domainCargo() == DOMAIN_LAND; }
 	int cargoSpace() const;
 	void changeCargoSpace(int iChange);
 	bool isFull() const;
@@ -447,8 +469,10 @@ public:
 	void jumpTo(CvPlot *plot, bool bGroup = false, bool bUpdate = true, bool bShow = false, bool bCheckPlotVisible = false);
 	bool at(int iX, int iY) const;
 	bool at(Coordinates testCoord) const;
+	bool at(CvPlot const& kPlot) const { return atPlot(&kPlot); }
 	DllExport bool atPlot(const CvPlot* pPlot) const;
 	DllExport CvPlot* plot() const;
+	CvPlot& getPlot() const { return *plot(); } // advc
 	CvCity* getCity() const;
 	int getArea() const;
 	int getLandArea() const;
@@ -514,8 +538,8 @@ public:
 	bool isAlwaysHeal() const;
 	void changeAlwaysHealCount(int iChange);
 
-	int getHillsDoubleMoveCount() const;
-	bool isHillsDoubleMove() const;
+	int getHillOrPeakDoubleMoveCount() const;
+	bool isHillOrPeakDoubleMove() const;
 	void changeHillsDoubleMoveCount(int iChange);
 
 	int getExtraVisibilityRange() const;
@@ -580,6 +604,8 @@ public:
 	void setLbDrounds(int newRounds);
 	ProfessionTypes getLastLbDProfession() const;
 	void setLastLbDProfession(ProfessionTypes eProfession);
+	int getLbDFreeReadyTurn() const;
+	void setLbDFreeReadyTurn(int iNewValue);
 	// TAC - LbD - Ray - END
 
 
@@ -637,9 +663,17 @@ public:
 	UnitTypes getUnitType() const;
 	DllExport CvUnitInfo &getUnitInfo() const;
 	UnitClassTypes getUnitClassType() const;
+	// WTP, Schmiddie: units that cannot capture cities
+	bool isNoCityCaptureUnit() const;
+	bool raidCityByRebels(CvCity* pCity);
+	UnitClassTypes getRaidCaptureUnitClass() const;
+
 
 	DllExport UnitTypes getLeaderUnitType() const;
 	void setLeaderUnitType(UnitTypes leaderUnitType);
+	// WTP, Attached Land Leader
+	const CvWString& getAttachedLeaderName() const;
+	// WTP, Attached Land Leader - END
 
 	DllExport CvUnit* getCombatUnit() const;
 	void setCombatUnit(CvUnit* pUnit, bool bAttacking = false);
@@ -709,6 +743,7 @@ public:
 	int getSubUnitsAlive(int iDamage) const;
 
 	DllExport bool isEnemy(TeamTypes eTeam, const CvPlot* pPlot = NULL) const;
+	bool isEnemy(CvPlot const& kPlot) const;
 	bool isPotentialEnemy(TeamTypes eTeam, const CvPlot* pPlot = NULL) const;
 
 	int getTriggerValue(EventTriggerTypes eTrigger, const CvPlot* pPlot, bool bCheckPlot) const;
@@ -730,6 +765,7 @@ public:
 	bool isGoods() const;
 	int getBerthSize() const;// Ramstormp, PTSD, Fill the slots with treasures
 
+	bool isExpertNativeTrader() const; // WTP
 	bool hasAnyUnitInCargo() const;
 	// Ramstormp, PTSD, Goods and slaves go to the hold - START
 	void setCabinPassengers(int iPassengers);
@@ -750,6 +786,7 @@ public:
 	void setUnitTravelState(UnitTravelStates eState, bool bShowEuropeScreen);
 
 	bool setSailEurope(EuropeTypes eEurope);
+	CvPlot* findEuropeArrivalPlot(const CvPlot& kTarget) const; // WTP: Europe plot nearest to kTarget by sea
 	bool canSailEurope(EuropeTypes eEurope) const;
 
 	void setHomeCity(CvCity* pNewValue);
@@ -757,10 +794,10 @@ public:
 
 	DllExport bool isOnMap() const
 	{
-		return isOnMapInternal(); 
+		return isOnMap_(); 
 	}
 	
-	bool isOnMapInternal() const
+	bool isOnMap_() const
 	{
 		if (getUnitTravelState() != NO_UNIT_TRAVEL_STATE) 
 			return false;
@@ -846,10 +883,6 @@ public:
 	bool canSailToPortRoyal(const CvPlot* pPlot, UnitTravelStates eNewState = NO_UNIT_TRAVEL_STATE) const;
 	void sailToPortRoyal(UnitTravelStates eNewState = NO_UNIT_TRAVEL_STATE);
 
-	// WTP, ray, prevent Coastal Ships to Display EUROPE, AFRICA and Port Royal in GO-TO -START
-	int canCrossCoastOnly() const;
-	// WTP, ray, prevent Coastal Ships to Display EUROPE, AFRICA and Port Royal in GO-TO - END
-
 	bool isProfessionalMilitary() const;
 
 	// WTP, ray, helper methods for Python Event System - Spawning Units and Barbarians on Plots - START
@@ -878,6 +911,31 @@ public:
 	int getRemainingMovesAfterPFMoves(int iPFMoves) const;
 
 	void writeDesyncLog(FILE* f) const;
+	std::string CvUnit::debugString() const;
+	bool canMoveIntoPeak() const;
+
+	// Unit movement abilities that may change due to traits, promotions etc.
+	struct UnitVariableMovementAbility
+	{
+		// Modifiers that may allow faster movement
+		// Note that none of these toggle impassables
+		int m_iEnemyRouteCount;
+		int m_iHillOrPeakDoubleMoveCount;
+		int m_iExtraMoves;
+		int m_iExtraMoveDiscount;
+		TerrainArray<int> m_ja_iTerrainDoubleMoveCount;
+		FeatureArray<int> m_ja_iFeatureDoubleMoveCount;
+
+		void reset()
+		{
+			m_iEnemyRouteCount = 0;
+			m_iHillOrPeakDoubleMoveCount = 0;
+			m_iExtraMoves = 0;
+			m_iExtraMoveDiscount = 0;
+			m_ja_iTerrainDoubleMoveCount.reset();
+			m_ja_iFeatureDoubleMoveCount.reset();
+		}
+	};
 
 	// Ramstormp, PTSD, Tactics - start
 	/*
@@ -904,9 +962,6 @@ protected:
 
 	// Ramstormp - end
 
-	void updateVisibilityCache(int iNewRange);
-
-
 	int m_iID;
 	int m_iGroupID;
 	int m_iHotKeyNumber;
@@ -930,12 +985,8 @@ protected:
 	int m_iBlitzCount;
 	int m_iAmphibCount;
 	int m_iRiverCount;
-	int m_iEnemyRouteCount;
 	int m_iAlwaysHealCount;
-	int m_iHillsDoubleMoveCount;
 	int m_iVisibilityRange;
-	int m_iExtraMoves;
-	int m_iExtraMoveDiscount;
 	int m_iExtraWithdrawal;
 	int m_iExtraBombardRate;
 	int m_iExtraEnemyHeal;
@@ -986,12 +1037,24 @@ protected:
 	PlayerTypes m_eCapturingPlayer;
 	UnitTypes m_eUnitType;
 	UnitTypes m_eLeaderUnitType;
+	
+	// WTP, Attached Land Leader
+	bool m_bLeaderInitialBonusGranted;
+	int m_iLeaderReadyTurn;
+	CvWString m_szAttachedLeaderName;
+	int m_iAttachedLeaderExperience;
+	int m_iAttachedLeaderLevel;
+	bool m_bAttachedLeaderInitialBonusGranted;
+	EnumMap<PromotionTypes, bool> m_embAttachedLeaderPromotions;
+	// WTP, Attached Land Leader - END
+	
 	CvUnitInfo *m_pUnitInfo;
 	ProfessionTypes m_eProfession;
 
 	// TAC - LbD - Ray - START
 	int m_iLbDrounds;
 	ProfessionTypes m_eLastProfession;
+	int m_iLbDFreeReadyTurn;
 	// TAC - LbD - Ray - END
 
 	// WTP, ray, saving 1 more Profession for Fisher Issue - START
@@ -1026,8 +1089,6 @@ protected:
 
 	EnumMap<PromotionTypes, bool> m_embHasRealPromotion;
 	PromotionArray<int> m_ja_iFreePromotionCount;
-	TerrainArray<int> m_ja_iTerrainDoubleMoveCount;
-	FeatureArray<int> m_ja_iFeatureDoubleMoveCount;
 	// Ramstormp, PTSD, Expeditions - start
 	TerrainArray<int> m_ja_iTerrainMovementCostModifier;
 	FeatureArray<int> m_ja_iFeatureMovementCostModifier;
@@ -1040,6 +1101,8 @@ protected:
 	UnitClassArray<int> m_ja_iExtraUnitClassDefenseModifier;
 	UnitCombatArray<int> m_ja_iExtraUnitCombatModifier;
 
+	UnitVariableMovementAbility m_movementAbility;
+
 	bool canAdvance(const CvPlot* pPlot, int iThreshold) const;
 
 	int planBattle( CvBattleDefinition & kBattleDefinition ) const;
@@ -1048,7 +1111,6 @@ protected:
 	void increaseBattleRounds( CvBattleDefinition & battleDefinition ) const;
 	int computeWaveSize( bool bRangedRound, int iAttackerMax, int iDefenderMax ) const;
 
-	void getDefenderCombatValues(CvUnit& kDefender, const CvPlot* pPlot, int iOurStrength, int iOurFirepower, int& iTheirOdds, int& iTheirStrength, int& iOurDamage, int& iTheirDamage, CombatDetails* pTheirDetails = NULL) const;
 
 	bool isCombatVisible(const CvUnit* pDefender) const;
 	void resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition& kBattle);
@@ -1066,21 +1128,19 @@ protected:
 	float doPillageInfluence();
 	float doFortifyInfluence();
 	// ------ END InfluenceDrivenWar ---------------------------------
+	void updateVisibilityCache(int iNewRange);
 
-// unit yield cache - start - Nightinggale
-protected:
+	// unit yield cache - start - Nightinggale
 	void updateYieldCache();
 	YieldTypes getYieldUncached() const;
 	YieldTypes m_eCachedYield;
-// unit yield cache - end - Nightinggale
+	// unit yield cache - end - Nightinggale
 	int getCargoValue(TradeLocationTypes eLocation) const;
-	// WTP, ray, prevent Coastal Ships to Display EUROPE, AFRICA and Port Royal in GO-TO - START
-	//int canCrossCoastOnly() const;
-	// WTP, ray, prevent Coastal Ships to Display EUROPE, AFRICA and Port Royal in GO-TO - END
 
 	EnumMap<PromotionTypes, bool> m_embisPromotionApplied;
 
 public:
+	void getDefenderCombatValues(CvUnit& kDefender, const CvPlot* pPlot, int iOurStrength, int iOurFirepower, int& iTheirOdds, int& iTheirStrength, int& iOurDamage, int& iTheirDamage, CombatDetails* pTheirDetails = NULL) const;
 	int getForcedLaborFactor() const;
 	int getDiscriminationFactor() const;
 

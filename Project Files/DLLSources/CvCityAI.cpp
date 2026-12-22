@@ -1,6 +1,7 @@
 // cityAI.cpp
 
 #include "CvGameCoreDLL.h"
+#include "WtpTiming.h"
 #include "CvGlobals.h"
 #include "CvGameCoreUtils.h"
 #include "CvCityAI.h"
@@ -24,6 +25,8 @@
 
 #include "TBB.h"
 #include <boost/array.hpp>
+
+#include "DeferredPopEject.h"
 
 #define BUILDINGFOCUS_NO_RECURSION			(1 << 31)
 #define BUILDINGFOCUS_BUILD_ANYTHING		(1 << 30)
@@ -61,7 +64,7 @@ void CvCityAI::AI_init()
 
 	AI_assignDesiredYield();
 
-	m_iFoundValue = plot()->getFoundValue(getOwner());
+	m_iFoundValue = plot()->getFoundValue(getOwnerINLINE());
 }
 
 
@@ -78,11 +81,27 @@ void CvCityAI::AI_reset()
 	AI_resetSavedData();
 
 	m_iWorkforceHack = 0;
+	m_iCacheHammerJobMinTurn = -1;
+	m_iCacheHammerJobMinValue = 0;
+	m_iCacheTaughtYieldsTurn = -1;
+	m_iCacheNativeFoodTurn = -100;
+	m_iCacheNativeFoodSurplus = 0;
+	m_iNativeAssignTurn = -100;
+	m_iNativeAssignPopulation = -1;
+	m_iNativeAssignIdle = -1;
+	m_iCacheAngryNativeTurn = -1;
+	m_iCacheAngryNativeDefenders = 0;
+	m_iFoodShortageTurn = -100;
+	m_iWfFoodRequestTurn = -100;
 }
 
 
 void CvCityAI::AI_doTurn()
 {
+	WtpTiming::Scope wtpTimer(WtpTiming::SLOT_CITYAI_DOTURN);
+#ifdef PROFILING_ENABLED
+	Profiler profileSession(isNative() ? "CvCityAI::AI_doTurn (native)" : "CvCityAI::AI_doTurn");
+#endif
 	PROFILE_FUNC();
 
 	UnitTypes eUnit = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(GLOBAL_DEFINE_DEFAULT_POPULATION_UNIT);
@@ -97,7 +116,11 @@ void CvCityAI::AI_doTurn()
 
 	AI_updateWorkersNeededHere();
 
-	AI_updateBestBuild();
+	// WTP: native villages choose their plot improvements only every 3 turns (spread over the villages)
+	if (!isNative() || (GC.getGameINLINE().getGameTurn() + getID()) % 3 == 0)
+	{
+		AI_updateBestBuild();
+	}
 
 	AI_updateRouteToCity();
 
@@ -160,6 +183,9 @@ tbb::mutex jobMutex;
 
 void CvCityAI::AI_assignWorkingPlots()
 {
+#ifdef PROFILING_ENABLED
+	Profiler profileSession(isNative() ? "CvCityAI::AI_assignWorkingPlots (native)" : "CvCityAI::AI_assignWorkingPlots");
+#endif
 	PROFILE_FUNC();
 
 	if (isOccupation())
@@ -172,14 +198,44 @@ void CvCityAI::AI_assignWorkingPlots()
 		return;
 	}
 
+	// WTP: a full job assignment of a native village is very expensive (it was most of the AI turn time) and
+	// called several times per turn. Natives reassign at most every 3 turns, unless the population changed
+	// or more villagers have no job (or have lost their plot) than at the last reassignment: villages with
+	// more villagers than plots had someone without a job all the time and reassigned on every call
+	// (about a quarter of the game's time in the profile)
+	if (isNative() && !isHuman())
+	{
+		const int iTurn = GC.getGameINLINE().getGameTurn();
+		int iIdle = 0;
+		for (uint i = 0; i < m_aPopulationUnits.size(); ++i)
+		{
+			const CvUnit* const pCitizen = m_aPopulationUnits[i];
+			if (pCitizen == NULL || pCitizen->getProfession() == NO_PROFESSION
+				|| (GC.getProfessionInfo(pCitizen->getProfession()).isWorkPlot() && getPlotWorkedByUnit(pCitizen) == NULL))
+			{
+				++iIdle;
+			}
+		}
+		if (iIdle <= m_iNativeAssignIdle && getPopulation() == m_iNativeAssignPopulation && iTurn >= m_iNativeAssignTurn && iTurn - m_iNativeAssignTurn < 3)
+		{
+			return;
+		}
+		m_iNativeAssignTurn = iTurn;
+		m_iNativeAssignPopulation = getPopulation();
+		m_iNativeAssignIdle = iIdle;
+	}
+
+	// 1. needed yields are workforce-invariant. compute them first so the city-center
+	//    crop and citizen jobs see this turn's indoor inputs (berries, ore, cotton),
+	//    not last turn. last turn is why a new roaster still grew food/sugar.
+	AI_updateNeededYields();
+
 	AI_assignCityPlot();
 
 	jobMutex.lock();
 
 	// No need to call this here, once per turn should be enough
 	//GET_PLAYER(getOwnerINLINE()).AI_manageEconomy();
-
-	AI_updateNeededYields();
 
 	//remove non-city people
 	removeNonCityPopulationUnits();
@@ -295,6 +351,19 @@ void CvCityAI::AI_assignWorkingPlots()
 		}
 	}
 
+	// WTP: the loop above stops after a number of displacements. Citizens left without a job (or with a plot job
+	// but no plot) used to idle, even next to a free carpenter slot; they now get the best free job
+	for (uint i = 0; i < m_aPopulationUnits.size(); ++i)
+	{
+		CvUnit* const pCitizen = m_aPopulationUnits[i];
+		if (pCitizen != NULL && !pCitizen->isColonistLocked()
+			&& (pCitizen->getProfession() == NO_PROFESSION
+				|| (GC.getProfessionInfo(pCitizen->getProfession()).isWorkPlot() && getPlotWorkedByUnit(pCitizen) == NULL)))
+		{
+			AI_assignFreeJob(*pCitizen);
+		}
+	}
+
 	if (isNative())
 	{
 		AI_setAssignWorkDirty(false);
@@ -318,6 +387,9 @@ void CvCityAI::AI_assignWorkingPlots()
 		}
 	}
 
+	// WTP: no negative food while non-experts work ordinary plots for other goods
+	AI_fixFoodShortage();
+
 	AI_setAssignWorkDirty(false);
 
 	if ((getOwnerINLINE() == GC.getGameINLINE().getActivePlayer()) && isCitySelected())
@@ -328,36 +400,51 @@ void CvCityAI::AI_assignWorkingPlots()
 		jobMutex.unlock();
 	}
 
-	// lock scope
+	// If we failed to find a job for this citizen, just remove it from the city.
+	// In the parallel caller, we defer removals to a deterministic serial phase.
+
+	DeferredPopEjectQueue* pQ = g_pDeferredPopEjectQ;
+
+	const int iDefaultProf =
+		GC.getCivilizationInfo(GET_PLAYER(getOwnerINLINE()).getCivilizationType()).getDefaultProfession();
+
+	// Serial callers must also respect the "leave 1 colonist" rule.
+	int maxRemoveSerial = getPopulation() - 1;
+
+	for (int i = (int)m_aPopulationUnits.size() - 1; i >= 0; --i)
 	{ 
-		tbb::mutex::scoped_lock lock(jobMutex);
+		CvUnit* const pUnit = m_aPopulationUnits[i];
+		if (pUnit == NULL)
+			continue;
 
-		// If we failed to find a job for this citizen, just remove it from the city
-		int remaining = static_cast<int>(m_aPopulationUnits.size());
-		for (int i = remaining - 1; i >= 0 && remaining > 1; --i)
+		if (pUnit->getProfession() != NO_PROFESSION)
+			continue;
+
+		if (pQ != NULL)
 		{
-			CvUnit* const pUnit = m_aPopulationUnits[i];
-			const ProfessionTypes eProfession = pUnit->getProfession();
+			// Parallel caller: defer mutation
+			DeferredPopEject it;
+			it.pCity = this;
+			it.pUnit = pUnit;
+			pQ->push(it);
+		}
+		else
+		{
+			// Serial callers: remove now, but never remove last citizen.
+			if (maxRemoveSerial <= 0)
+				break;
 
-			// Only remove NO_PROFESSION citizens, but never remove the last one.
-			if (eProfession == NO_PROFESSION)
-			{
-				// TODO: Also check if the citizen can actually leave (movement points, etc.)
-				const bool res = removePopulationUnit(
-					CREATE_ASSERT_DATA,
-					pUnit,
-					false,
-					GC.getCivilizationInfo(GET_PLAYER(getOwnerINLINE()).getCivilizationType()).getDefaultProfession());
+			const bool ok = removePopulationUnit(
+				CREATE_ASSERT_DATA,
+				pUnit,
+				false,
+				(ProfessionTypes)iDefaultProf);
 
-				FAssertMsg(res, "Failed to remove NO_PROFESSION citizen");
-
-				if (res)
-				{
-					--remaining;
-				}
-			}
+			if (ok)
+				--maxRemoveSerial;
 		}
 	}
+
 }
 
 void CvCityAI::AI_updateAssignWork()
@@ -422,6 +509,9 @@ bool CvCityAI::AI_ignoreGrowth() const
 
 void CvCityAI::AI_chooseProduction()
 {
+#ifdef PROFILING_ENABLED
+	Profiler profileSession(isNative() ? "CvCityAI::AI_chooseProduction (native)" : "CvCityAI::AI_chooseProduction");
+#endif
 	PROFILE_FUNC();
 
 	CvArea* pWaterArea;
@@ -515,18 +605,39 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	// WTP: Early Improvement focuses on the Village Hall, then the Town Hall
+	if (!isNative() && kPlayer.AI_isEarlyImprovement())
+	{
+		const char* const aszFocus[2] = { "BUILDINGCLASS_VILLAGEHALL", "BUILDINGCLASS_TOWNHALL" };
+		for (int iFocus = 0; iFocus < 2; ++iFocus)
+		{
+			const BuildingClassTypes eFocusClass = (BuildingClassTypes)GC.getInfoTypeForString(aszFocus[iFocus]);
+			const BuildingTypes eFocusBuilding = (eFocusClass != NO_BUILDINGCLASS) ? GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eFocusClass) : NO_BUILDING;
+			if (eFocusBuilding != NO_BUILDING && canConstruct(eFocusBuilding))
+			{
+				pushOrder(ORDER_CONSTRUCT, eFocusBuilding, -1, false, false, false);
+				return;
+			}
+		}
+	}
+
 	if (AI_chooseBuilding(0, MAX_INT, 8))
 	{
 		return;
 	}
 
+	// WTP, Schmiddie, Native military unit cap START
 	if (isNative())
 	{
-		if (AI_chooseUnit(UNITAI_DEFENSIVE, false))
+		if (!kPlayer.AI_isNativeMilitaryUnitCapReached())
 		{
-			return;
+			if (AI_chooseUnit(UNITAI_DEFENSIVE, false))
+			{
+				return;
+			}
 		}
 	}
+	// WTP, Schmiddie, Native military unit cap END
 
 	if (AI_chooseUnit(NO_UNITAI, false))
 	{
@@ -606,7 +717,7 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, UnitAITypes* peBestUnitAI, bool bPi
 	for (UnitAITypes eUnitAI = FIRST_UNITAI; eUnitAI < NUM_UNITAI_TYPES; ++eUnitAI)
 	{
 		// Erik: Note that no leader is currently making use of this
-		aiUnitAIVal[eUnitAI] *= std::max(0, (GC.getLeaderHeadInfo(getPersonalityType()).getUnitAIWeightModifier(eUnitAI) + 100));
+		aiUnitAIVal[eUnitAI] *= branchless::max(0, (GC.getLeaderHeadInfo(getPersonalityType()).getUnitAIWeightModifier(eUnitAI) + 100));
 		aiUnitAIVal[eUnitAI] /= 100;
 
 		if (!bPickAny)
@@ -685,6 +796,15 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, UnitAITypes* peBestUnitAI, bool bPi
 		}
 	}
 	// TAC - AI Training - koma13 - END
+
+	// WTP, Schmiddie, Native military unit cap START
+	if (GET_PLAYER(getOwnerINLINE()).AI_isNativeMilitaryUnitCapReached())
+	{
+		aiUnitAIVal[UNITAI_DEFENSIVE] = 0;
+		aiUnitAIVal[UNITAI_OFFENSIVE] = 0;
+		aiUnitAIVal[UNITAI_COUNTER] = 0;
+	}
+	// WTP, Schmiddie, Native military unit cap END
 
 	for (UnitAITypes eUnitAI = FIRST_UNITAI; eUnitAI < NUM_UNITAI_TYPES; ++eUnitAI)
 	{
@@ -842,9 +962,9 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync) const
 						FAssert((MAX_INT / 1000) > iValue);
 						iValue *= 1000;
 
-						iValue /= std::max(1, (4 + getProductionTurnsLeft(eLoopUnit, 0)));
+						iValue /= branchless::max(1, (4 + getProductionTurnsLeft(eLoopUnit, 0)));
 
-						iValue = std::max(1, iValue);
+						iValue = branchless::max(1, iValue);
 
 						if (iValue > iBestValue)
 						{
@@ -883,7 +1003,7 @@ bool CvCityAI::AI_hasCoastalRoute() const
 				FAssert(eShipUnit != NO_UNIT);
 
 				// Check if there's a coastal / cultural route between the cities
-				const bool found = generatePathForHypotheticalUnit(plot(), pLoopCity->plot(), getOwner(), eShipUnit, MOVE_SAFE_TERRITORY, iMaxTurns);
+				const bool found = generatePathForHypotheticalUnit(plot(), pLoopCity->plot(), getOwnerINLINE(), eShipUnit, MOVE_SAFE_TERRITORY, iMaxTurns);
 				if (found)
 					return true;
 			}
@@ -936,7 +1056,7 @@ BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns,
 					const int iBuildingProduction = getBuildingProduction(eLoopBuilding);
 					const int iTurnsLeft = getProductionTurnsLeft(eLoopBuilding, 0);
 
-					iValue += (iBuildingProduction +  std::max(1, 10 - iTurnsLeft));
+					iValue += (iBuildingProduction + branchless::max(1, 10 - iTurnsLeft));
 
 
 					bool bValid = ((iMaxTurns <= 0) ? true : false);
@@ -1128,8 +1248,8 @@ bool CvCityAI::AI_isProductionBuilding(BuildingTypes eBuilding, bool bMajorCity)
 					int iOutput = pLoopCity->getPotentialProductionOutput(eProfessionConsumed);
 					if (iOutput > 0)
 					{
-						iBestYield = std::max(iBestYield, iOutput);
-						iWorstYield = std::min(iWorstYield, iOutput);
+						iBestYield = branchless::max(iBestYield, iOutput);
+						iWorstYield = branchless::min(iWorstYield, iOutput);
 					}
 				}
 			}
@@ -1165,6 +1285,13 @@ bool CvCityAI::AI_isProductionBuilding(BuildingTypes eBuilding, bool bMajorCity)
 	return false;
 }
 // TAC - AI Buildings - koma13 - END
+
+// WTP: the Wheelwright's Workshop and the level above it: the AI built them too early
+static bool isLateHammerBuilding(const CvBuildingInfo& kBuilding)
+{
+	static const int iHammers = GC.getInfoTypeForString("SPECIALBUILDING_HAMMERS");
+	return kBuilding.getSpecialBuildingType() == iHammers && kBuilding.getSpecialBuildingPriority() >= 2;
+}
 
 int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags) const
 {
@@ -1208,7 +1335,7 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags) const
 			iExcess = iCoef / 2;
 		}
 		iTotalExcess = (iCityCapacity * iCoef) / iExcess;
-		iHighestPercentFull = std::max(iHighestPercentFull, 100 * getTotalYieldStored() / iCityCapacity);
+		iHighestPercentFull = branchless::max(iHighestPercentFull, 100 * getTotalYieldStored() / iCityCapacity);
 		int iTempValue = kBuildingInfo.getYieldStorage();
 
 		iValue += iTempValue / 3;
@@ -1251,7 +1378,7 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags) const
 				{
 					if (pLoopPlot->isWater())
 					{
-						iValue += 8 * std::max(0, pLoopPlot->getYield(YIELD_FOOD) - GLOBAL_DEFINE_FOOD_CONSUMPTION_PER_POPULATION);
+						iValue += 8 * branchless::max(0, pLoopPlot->getYield(YIELD_FOOD) - GLOBAL_DEFINE_FOOD_CONSUMPTION_PER_POPULATION);
 					}
 				}
 			}
@@ -1302,7 +1429,9 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags) const
 				}
 
 				//if ((eYieldProduced != NO_YIELD) && !kOwner.AI_isYieldFinalProduct(eYieldProduced) && (eYieldProduced != YIELD_HAMMERS) || bIsMajorCity)
-				if (((eYieldConsumed == NO_YIELD) && !bSpecialBuildingLimit) || bProductionBuilding || bIsBestPortCity)
+				// WTP: a colony that produces the raw material itself may always process it
+				const bool bLocalRawMaterial = eYieldConsumed != NO_YIELD && eYieldProduced != YIELD_HAMMERS && getRawYieldProduced(eYieldConsumed) > 0;
+				if (((eYieldConsumed == NO_YIELD) && !bSpecialBuildingLimit) || bProductionBuilding || bIsBestPortCity || bLocalRawMaterial)
 				// TAC - AI Buildings - koma13 - END
 				{
 					int iHighestOutput = kOwner.AI_highestProfessionOutput(eLoopProfession, this);
@@ -1348,14 +1477,14 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags) const
 
 								if (eYieldConsumed != NO_YIELD)
 								{
-									int iAvailable = getRawYieldProduced(eYieldConsumed) + std::max(0, AI_getTradeBalance(eYieldConsumed));
+									int iAvailable = getRawYieldProduced(eYieldConsumed) + branchless::max(0, AI_getTradeBalance(eYieldConsumed));
 
 									if (iAvailable < iOutput)
 									{
-										int iMax = std::max(1, GC.getGameINLINE().getCargoYieldCapacity());
+										int iMax = branchless::max(1, GC.getGameINLINE().getCargoYieldCapacity());
 
 										int iPercent = 100 * getYieldStored(eYieldConsumed) / iMax;
-										iPercent = std::max(iPercent, 100 * kOwner.AI_getBestPlotYield(eYieldConsumed) / iOutput);
+										iPercent = branchless::max(iPercent, 100 * kOwner.AI_getBestPlotYield(eYieldConsumed) / iOutput);
 
 										if (iPercent > 100)
 										{
@@ -1365,6 +1494,12 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags) const
 										iTempValue *= iPercent;
 										iTempValue /= 100;
 									}
+								}
+								// WTP: production buildings for the resources of this colony come first (2 to 4 times the value)
+								if (bLocalRawMaterial)
+								{
+									iTempValue *= 200 + std::min(200, 10 * getRawYieldProduced(eYieldConsumed));
+									iTempValue /= 100;
 								}
 								if ((eYieldProduced == YIELD_HORSES))
 								{
@@ -1603,7 +1738,7 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags) const
 			if ((iBuildingCount < iTargetBuildingCount) || (kOwner.getGold() > 25000) || (iFocusFlags & BUILDINGFOCUS_MILITARY))
 			{
 				//iValue += 5 * calculateNetYield(YIELD_HAMMERS);
-				iValue += std::max(10, 5 * calculateNetYield(YIELD_HAMMERS));
+				iValue += branchless::max(10, 5 * calculateNetYield(YIELD_HAMMERS));
 			}
 			// TAC - AI Buildings - koma13 - END
 			bIsMilitary = true;
@@ -1710,6 +1845,12 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags) const
 	{
 		iValue += kBuildingInfo.getAIWeight();
 
+		// WTP: as for the chosen production colony, in every colony with the raw material
+		if (!bProductionBuilding && eYieldConsumed != NO_YIELD && eYieldProduced != YIELD_HAMMERS && getRawYieldProduced(eYieldConsumed) > 0)
+		{
+			iValue += 100 + 10 * getRawYieldProduced(eYieldConsumed);
+		}
+
 		if (bProductionBuilding)
 		{
 			iValue += 100 + 10 * getRawYieldProduced(eYieldConsumed);
@@ -1742,8 +1883,13 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags) const
 		}
 	}
 
+	if (isLateHammerBuilding(kBuildingInfo))
+	{
+		iValue /= 2;
+	}
+
 	//return iValue;
-	return std::max(0, iValue);
+	return branchless::max(0, iValue);
 	// TAC - AI Buildings - koma13 - END
 }
 
@@ -1859,6 +2005,37 @@ int CvCityAI::AI_neededDefenders() const
 	{
 		iDefenders++;
 	}
+
+	// WTP: angry natives nearby: +1 defender if a village within 8 plots is annoyed, +2 if furious (once per turn)
+	if (m_iCacheAngryNativeTurn != GC.getGameINLINE().getGameTurn())
+	{
+		m_iCacheAngryNativeTurn = GC.getGameINLINE().getGameTurn();
+		m_iCacheAngryNativeDefenders = 0;
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS && m_iCacheAngryNativeDefenders < 2; ++iPlayer)
+		{
+			CvPlayerAI& kNative = GET_PLAYER((PlayerTypes)iPlayer);
+			if (!kNative.isAlive() || !kNative.isNative())
+			{
+				continue;
+			}
+			const AttitudeTypes eAttitude = kNative.AI_getAttitude(getOwnerINLINE());
+			const int iExtra = (eAttitude <= ATTITUDE_FURIOUS) ? 2 : ((eAttitude <= ATTITUDE_ANNOYED) ? 1 : 0);
+			if (iExtra <= m_iCacheAngryNativeDefenders)
+			{
+				continue;
+			}
+			int iLoop;
+			for (CvCity* pVillage = kNative.firstCity(&iLoop); pVillage != NULL; pVillage = kNative.nextCity(&iLoop))
+			{
+				if (plotDistance(pVillage->getX_INLINE(), pVillage->getY_INLINE(), getX_INLINE(), getY_INLINE()) <= 8)
+				{
+					m_iCacheAngryNativeDefenders = iExtra;
+					break;
+				}
+			}
+		}
+	}
+	iDefenders += m_iCacheAngryNativeDefenders;
 	return iDefenders;
 }
 
@@ -1887,7 +2064,7 @@ int CvCityAI::AI_numPotentialDefenders() const
 			{
 				// TAC - AI City Defense - koma13 - START
 				//int iEquipable = getPopulation();
-				int iEquipable = std::max(0, getPopulation() - 1);
+				int iEquipable = branchless::max(0, getPopulation() - 1);
 				// TAC - AI City Defense - koma13 - END
 				if (kOwner.hasContentsYieldEquipmentAmount(eLoopProfession)) // cache CvPlayer::getYieldEquipmentAmount - Nightinggale
 				{
@@ -1899,14 +2076,14 @@ int CvCityAI::AI_numPotentialDefenders() const
 						{
 							// TAC - AI Buildings - koma13 - START
 							//iEquipable = std::min(iEquipable, getYieldStored((YieldTypes)iYield) / iAmount);
-							int iYieldsAvailabe = std::min(getYieldStored((YieldTypes)iYield), getMaxYieldCapacity() * 60 / 100);
-							iEquipable = std::min(iEquipable, iYieldsAvailabe / iAmount);
+							int iYieldsAvailabe = branchless::min(getYieldStored((YieldTypes)iYield), getMaxYieldCapacity() * 60 / 100);
+							iEquipable = branchless::min(iEquipable, iYieldsAvailabe / iAmount);
 							// TAC - AI Buildings - koma13 - END
 						}
 					}
 				}
 
-				iMaxEquipable = std::max(iEquipable, iMaxEquipable);
+				iMaxEquipable = branchless::max(iEquipable, iMaxEquipable);
 			}
 		}
 	}
@@ -1944,7 +2121,7 @@ void CvCityAI::AI_updateNeededFloatingDefenders()
 {
 	int iFloatingDefenders = GET_PLAYER(getOwnerINLINE()).AI_getTotalFloatingDefendersNeeded(area());
 
-	int iTotalThreat = std::max(1, GET_PLAYER(getOwnerINLINE()).AI_getTotalAreaCityThreat(area()));
+	int iTotalThreat = branchless::max(1, GET_PLAYER(getOwnerINLINE()).AI_getTotalAreaCityThreat(area()));
 
 	iFloatingDefenders -= area()->getCitiesPerPlayer(getOwnerINLINE());
 
@@ -2242,6 +2419,9 @@ int CvCityAI::AI_countBestBuilds(CvArea* pArea) const
 // Improved worker AI provided by Blake - thank you!
 void CvCityAI::AI_updateBestBuild()
 {
+#ifdef PROFILING_ENABLED
+	Profiler profileSession(isNative() ? "CvCityAI::AI_updateBestBuild (native)" : "CvCityAI::AI_updateBestBuild");
+#endif
 	PROFILE_FUNC();
 
 	// reset all data, but do not release the memory if allocated
@@ -2285,6 +2465,85 @@ void CvCityAI::AI_updateBestBuild()
 
 // Protected Functions...
 
+// WTP: a building that only waits for its hurried resources is urgent when people already work in its predecessor
+// (chapel and church, level 1 and level 2 of a production building) or when the storage is more than 80% full and it is
+// a warehouse. Not in the early game, whose strategies decide about the money alone
+bool CvCityAI::AI_isUrgentHurryBuilding(BuildingTypes eBuilding) const
+{
+	if (GET_PLAYER(getOwnerINLINE()).AI_isEarlyPhaseActive())
+	{
+		return false;
+	}
+	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	if (isLateHammerBuilding(kBuilding))
+	{
+		return false;
+	}
+	if (kBuilding.getYieldStorage() > 0 && getTotalYieldStored() * 100 > getMaxYieldCapacity() * 80)
+	{
+		return true;
+	}
+	const int iSpecialBuilding = kBuilding.getSpecialBuildingType();
+	if (iSpecialBuilding == NO_SPECIALBUILDING)
+	{
+		return false;
+	}
+	for (uint i = 0; i < m_aPopulationUnits.size(); ++i)
+	{
+		const ProfessionTypes eProfession = m_aPopulationUnits[i]->getProfession();
+		if (eProfession != NO_PROFESSION && GC.getProfessionInfo(eProfession).getSpecialBuilding() == iSpecialBuilding)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// WTP: the cheapest urgent building this colony could hurry with enough gold, NO_BUILDING if there is none
+BuildingTypes CvCityAI::AI_urgentHurryBuilding(int& iCost)
+{
+	iCost = MAX_INT;
+	BuildingTypes eBest = NO_BUILDING;
+	HurryTypes eGoldHurry = NO_HURRY;
+	for (int i = FIRST_HURRY; i < GC.getNumHurryInfos() && eGoldHurry == NO_HURRY; ++i)
+	{
+		if (GC.getHurryInfo((HurryTypes)i).getGoldPerProduction() > 0)
+		{
+			eGoldHurry = (HurryTypes)i;
+		}
+	}
+	if (eGoldHurry == NO_HURRY)
+	{
+		return NO_BUILDING;
+	}
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	for (BuildingClassTypes eBuildingClass = FIRST_BUILDINGCLASS; eBuildingClass < NUM_BUILDINGCLASS_TYPES; ++eBuildingClass)
+	{
+		const BuildingTypes eLoopBuilding = GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eBuildingClass);
+		if (!canConstruct(eLoopBuilding) || getBuildingProduction(eLoopBuilding) < getYieldProductionNeeded(eLoopBuilding, YIELD_HAMMERS)
+			|| checkRequiredYields(ORDER_CONSTRUCT, eLoopBuilding, YIELD_HAMMERS) || !AI_isUrgentHurryBuilding(eLoopBuilding))
+		{
+			continue;
+		}
+		// the hurry functions only look at the current build
+		pushOrderInternal(eLoopBuilding);
+		// a resource Europe does not sell (boycott) would make the AI save for nothing
+		bool bPossible = canHurry(eGoldHurry, true);
+		for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES && bPossible; ++eYield)
+		{
+			bPossible = !GC.getYieldInfo(eYield).isCargo() || getHurryYieldDeficit(eGoldHurry, eYield) <= 0 || kOwner.isYieldEuropeTradable(eYield);
+		}
+		const int iLoopCost = hurryGold(eGoldHurry);
+		popOrderInternal();
+		if (bPossible && iLoopCost < iCost)
+		{
+			iCost = iLoopCost;
+			eBest = eLoopBuilding;
+		}
+	}
+	return eBest;
+}
+
 void CvCityAI::AI_doHurry(bool bForce)
 {
 	PROFILE_FUNC();
@@ -2292,6 +2551,9 @@ void CvCityAI::AI_doHurry(bool bForce)
 
 	// Previously hurried builds must have been processed before considering another hurry
 	FAssert(!m_bHasHurried);
+
+	// WTP: while the player saves for a transport, the colonial militia or the treasure galleon only urgent buildings are hurried
+	const bool bSaving = !bForce && GET_PLAYER(getOwnerINLINE()).AI_isSavingGold();
 
 	// TODO: Cache this
 	HurryTypes eGoldHurry = NO_HURRY;
@@ -2308,12 +2570,17 @@ void CvCityAI::AI_doHurry(bool bForce)
 
 	typedef std::pair<int, BuildingTypes> BuildingHurryCost;
 	std::vector<BuildingHurryCost> buildingHurryCostList;
+	std::vector<BuildingHurryCost> urgentHurryCostList;
 
 	for (BuildingClassTypes eBuildingClass = FIRST_BUILDINGCLASS; eBuildingClass < NUM_BUILDINGCLASS_TYPES; ++eBuildingClass)
 	{
 		const BuildingTypes eLoopBuilding = GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eBuildingClass);
 
 		if (!canConstruct(eLoopBuilding))
+			continue;
+
+		// WTP: in the early game only the Town Hall (and the Village Hall) may be hurried
+		if (!GET_PLAYER(getOwnerINLINE()).AI_mayHurryBuildingEarly(eLoopBuilding))
 			continue;
 
 		// Only consider buildings that are "hammer complete"
@@ -2323,14 +2590,24 @@ void CvCityAI::AI_doHurry(bool bForce)
 			// Need to push the order to make the hurry computation correct since only the current build is considered
 			pushOrderInternal(eLoopBuilding);
 			const int iHurryCost = hurryGold(eGoldHurry);
-			buildingHurryCostList.push_back(std::make_pair(iHurryCost, eLoopBuilding));
+			(AI_isUrgentHurryBuilding(eLoopBuilding) ? urgentHurryCostList : buildingHurryCostList).push_back(std::make_pair(iHurryCost, eLoopBuilding));
 			popOrderInternal();
 		}
 	}
 
-	if (!buildingHurryCostList.empty())
+	// WTP: urgent buildings first; a colony that cannot pay yet keeps its production while the player saves
+	if (bSaving)
 	{
-		const BuildingHurryCost bhc = *std::min_element(buildingHurryCostList.begin(), buildingHurryCostList.end());
+		buildingHurryCostList.clear();
+	}
+	const std::vector<BuildingHurryCost>& hurryCostList = urgentHurryCostList.empty() ? buildingHurryCostList : urgentHurryCostList;
+	if (!hurryCostList.empty())
+	{
+		const BuildingHurryCost bhc = *std::min_element(hurryCostList.begin(), hurryCostList.end());
+		if (bSaving && GET_PLAYER(getOwnerINLINE()).getGold() < bhc.first)
+		{
+			return;
+		}
 		const BuildingTypes eHurryBuilding = bhc.second;
 
 		// Need to push the order for the hurry functions to process the correct build
@@ -2354,11 +2631,19 @@ void CvCityAI::AI_doHurry(bool bForce)
 		{
 			// TODO: Log that we can't hurry
 			//pushOrder(ORDER_CONSTRUCT, eHurryBuilding, -1, false, false, false);
+			if (gCityLogLevel >= 1) logWTP(WTP_LOG_BUY, getOwnerINLINE(), " WTP buy: Player %S City %S hurries %S for %d gold (gold before %d)", GET_PLAYER(getOwnerINLINE()).getCivilizationDescription(),
+				getName().GetCString(), GC.getBuildingInfo(eHurryBuilding).getDescription(), bhc.first, GET_PLAYER(getOwnerINLINE()).getGold());
 			hurry(eGoldHurry);
 			m_bHasHurried = true;
 			// Return here so we don't attempt to rush more than a single build per turn
 			return;
 		}
+	}
+
+	// WTP: no units are hurried in the early game
+	if (bSaving || GET_PLAYER(getOwnerINLINE()).AI_isEarlyPhaseActive())
+	{
+		return;
 	}
 
 	const UnitTypes eCurrentUnit = getProductionUnit();
@@ -2408,6 +2693,8 @@ void CvCityAI::AI_doHurry(bool bForce)
 		}
 		else
 		{
+			if (gCityLogLevel >= 1) logWTP(WTP_LOG_BUY, getOwnerINLINE(), " WTP buy: Player %S City %S hurries %S for %d gold (gold before %d)", GET_PLAYER(getOwnerINLINE()).getCivilizationDescription(),
+				getName().GetCString(), GC.getUnitInfo(eHurryUnit).getDescription(), uhc.first, GET_PLAYER(getOwnerINLINE()).getGold());
 			hurry(eGoldHurry);
 			m_bHasHurried = true;
 			return;
@@ -2471,16 +2758,16 @@ void CvCityAI::AI_doNativeTrade()
 	int iBestCityValue = 0;
 
 	CvYieldInfo& kBestYield = GC.getYieldInfo(eBestYield);
-	CvPlayer& kOwner = GET_PLAYER(getOwner());
+	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
 	int iLoop;
 	CvCity* pLoopCity;
 	for (pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
 	{
 		if (pLoopCity != this)
 		{
-			int iValue = 10 * std::max(0, pLoopCity->AI_getRequiredYieldLevel(eBestYield) - pLoopCity->getYieldStored(eBestYield));
+			int iValue = 10 * branchless::max(0, pLoopCity->AI_getRequiredYieldLevel(eBestYield) - pLoopCity->getYieldStored(eBestYield));
 
-			iValue = std::max(iValue, pLoopCity->getMaxYieldCapacity() - pLoopCity->getTotalYieldStored());
+			iValue = branchless::max(iValue, pLoopCity->getMaxYieldCapacity() - pLoopCity->getTotalYieldStored());
 
 			if (eBestYield == YIELD_HORSES)
 			{
@@ -2522,7 +2809,7 @@ void CvCityAI::AI_doNativeTrade()
 	if (pBestCity->AI_getRequiredYieldLevel(eBestYield) > pBestCity->getYieldStored(eBestYield))
 	{
 		iChange = pBestCity->AI_getRequiredYieldLevel(eBestYield) - pBestCity->getYieldStored(eBestYield);
-		iChange = std::min(iChange, getYieldStored(eBestYield));
+		iChange = branchless::min(iChange, getYieldStored(eBestYield));
 	}
 	else
 	{
@@ -2542,7 +2829,7 @@ void CvCityAI::AI_doNative()
 	AI_doNativeTrade();
 
 	FAssert(isNative());
-	CvPlayer& kPlayer = GET_PLAYER(getOwner());
+	CvPlayer& kPlayer = GET_PLAYER(getOwnerINLINE());
 	for (int iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{
 		YieldTypes eYield = (YieldTypes)iI;
@@ -2563,10 +2850,10 @@ void CvCityAI::AI_doNative()
 
 			if (GC.getGame().getSorenRandNum(100, "AI doNative destroy more yield") < (iDestructionModifier / 3))
 			{
-				iAmountLost += std::min(getYieldStored(eYield), getPopulation());
+				iAmountLost += branchless::min(getYieldStored(eYield), getPopulation());
 			}
 
-			iAmountLost = std::min(iAmountLost, getYieldStored(eYield));
+			iAmountLost = branchless::min(iAmountLost, getYieldStored(eYield));
 
 			if (iAmountLost > 0)
 			{
@@ -2699,9 +2986,9 @@ bool CvCityAI::AI_chooseBuild()
 
 					FAssert((MAX_INT / 1000) > iValue);
 					iValue *= 1000;
-					iValue /= std::max(1, (iTurnsLeft + 3));
+					iValue /= branchless::max(1, (iTurnsLeft + 3));
 
-					iValue = std::max(1, iValue);
+					iValue = branchless::max(1, iValue);
 
 					if (iValue > iBestValue)
 					{
@@ -2733,9 +3020,9 @@ bool CvCityAI::AI_chooseBuild()
 				FAssert((MAX_INT / 1000) > iValue);
 				iValue *= 1000;
 
-				iValue /= std::max(1, (4 + getProductionTurnsLeft(eLoopUnit, 0)));
+				iValue /= branchless::max(1, (4 + getProductionTurnsLeft(eLoopUnit, 0)));
 
-				iValue = std::max(1, iValue);
+				iValue = branchless::max(1, iValue);
 
 				if (iValue > iBestValue)
 				{
@@ -2927,7 +3214,7 @@ FatherPointTypes CvCityAI::AI_bestFatherPoint() const
 								iBestValue = iValue;
 								eBestPoint = ePoint;
 							}
-							iTotalValue += std::max(0, iValue);
+							iTotalValue += branchless::max(0, iValue);
 						}
 					}
 				}
@@ -3275,7 +3562,7 @@ struct BestJob
 // Note: cannot be a member since it must be called from the functor
 BestJob AI_findBestJob(const CvCityAI& kCity, ProfessionTypes eProfession, const CvUnit& kUnit, bool bIndoorOnly)
 {
-	int iBestValue = 0;
+	int iBestValue = -1;
 	CityPlotTypes eBestPlot = NO_CITY_PLOT;
 	ProfessionTypes eBestProfession = NO_PROFESSION;
 
@@ -3360,6 +3647,193 @@ BestJob AI_findBestJob(const CvCityAI& kCity, ProfessionTypes eProfession, const
 
 	return BestJob(iBestValue, eBestPlot, eBestProfession, kUnit.getID());
 }
+
+// WTP, Slave AI - START
+bool CvCityAI::AI_hasSuitableJob(const CvUnit& kUnit, bool bIndoorOnly) const
+{
+	WtpTiming::Scope wtpColTimer(WtpTiming::SLOT_COL_HASJOB); // WTP: timing log
+	const std::vector<std::vector<ProfessionTypes> >& groups =
+		GET_PLAYER(getOwnerINLINE()).m_professionGroups;
+
+	for (size_t iGroup = 0; iGroup < groups.size(); ++iGroup)
+	{
+		const std::vector<ProfessionTypes>& group = groups[iGroup];
+
+		for (size_t iProfession = 0; iProfession < group.size(); ++iProfession)
+		{
+			const ProfessionTypes eProfession = group[iProfession];
+
+			// false = outdoor only
+			// true  = indoor only
+			if (bIndoorOnly == GC.getProfessionInfo(eProfession).isWorkPlot())
+			{
+				continue;
+			}
+
+			const BestJob kBestJob =
+				AI_findBestJob(*this, eProfession, kUnit, bIndoorOnly);
+
+			if (kBestJob.iBestValue > 0)
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+// WTP, Slave AI - END
+
+// WTP, Slave AI - START
+bool CvCityAI::AI_hasSuitableIndoorJob(UnitTypes eUnit) const
+{
+	if (eUnit == NO_UNIT)
+	{
+		return false;
+	}
+
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	const CvUnitInfo& kUnitInfo = GC.getUnitInfo(eUnit);
+
+	for (ProfessionTypes eProfession = FIRST_PROFESSION; eProfession < NUM_PROFESSION_TYPES; ++eProfession)
+	{
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+
+		// Indoor citizen professions only.
+		if (!kProfession.isCitizen() || kProfession.isWorkPlot())
+		{
+			continue;
+		}
+
+		if (!GC.getCivilizationInfo(getCivilizationType()).isValidProfession(eProfession))
+		{
+			continue;
+		}
+
+		if (kUnitInfo.getProfessionsNotAllowed(eProfession))
+		{
+			continue;
+		}
+
+		if (!kOwner.isProfessionValid(eProfession, eUnit))
+		{
+			continue;
+		}
+
+		// Units which cannot be students must not be considered for education.
+		bool bValidProfession = true;
+
+		for (int i = 0; i < kProfession.getNumYieldsProduced(); ++i)
+		{
+			if (kProfession.getYieldsProduced(i) == YIELD_EDUCATION &&
+				kUnitInfo.getStudentWeight() <= 0)
+			{
+				bValidProfession = false;
+				break;
+			}
+		}
+
+		if (!bValidProfession)
+		{
+			continue;
+		}
+
+		// The required building must actually provide output for this unit.
+		if (AI_professionBasicOutput(eProfession, eUnit, NULL) <= 0)
+		{
+			continue;
+		}
+
+		const int iNewSuitability =
+			kOwner.AI_professionSuitability(eUnit, eProfession);
+
+		if (iNewSuitability <= 0)
+		{
+			continue;
+		}
+
+		// Check whether there is a free slot in a matching building.
+		bool bFreeSlot = false;
+
+		for (BuildingTypes eBuilding = FIRST_BUILDING; eBuilding < NUM_BUILDING_TYPES; ++eBuilding)
+		{
+			if (!isHasBuilding(eBuilding))
+			{
+				continue;
+			}
+
+			if (GC.getBuildingInfo(eBuilding).getSpecialBuildingType() !=
+				kProfession.getSpecialBuilding())
+			{
+				continue;
+			}
+
+			int iSlots = GC.getBuildingInfo(eBuilding).getMaxWorkers();
+
+			for (int i = 0; i < getPopulation(); ++i)
+			{
+				const CvUnit* pLoopUnit = getPopulationUnitByIndex(i);
+
+				if (pLoopUnit == NULL ||
+					pLoopUnit->getProfession() == NO_PROFESSION)
+				{
+					continue;
+				}
+
+				if (GC.getProfessionInfo(pLoopUnit->getProfession()).getSpecialBuilding() ==
+					kProfession.getSpecialBuilding())
+				{
+					--iSlots;
+				}
+			}
+
+			if (iSlots > 0)
+			{
+				bFreeSlot = true;
+				break;
+			}
+		}
+
+		if (bFreeSlot)
+		{
+			return true;
+		}
+
+		// No free slot: freeing is still useful if the new unit would
+		// replace a worse, unlocked indoor worker.
+		for (int i = 0; i < getPopulation(); ++i)
+		{
+			const CvUnit* pLoopUnit = getPopulationUnitByIndex(i);
+
+			if (pLoopUnit == NULL ||
+				pLoopUnit->isColonistLocked() ||
+				pLoopUnit->getProfession() == NO_PROFESSION)
+			{
+				continue;
+			}
+
+			if (GC.getProfessionInfo(pLoopUnit->getProfession()).getSpecialBuilding() !=
+				kProfession.getSpecialBuilding())
+			{
+				continue;
+			}
+
+			const int iOldSuitability =
+				kOwner.AI_professionSuitability(
+					pLoopUnit->getUnitType(),
+					pLoopUnit->getProfession()
+				);
+
+			if (iNewSuitability > iOldSuitability)
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+// WTP, Slave AI - END
 
 struct FindBestJob
 {
@@ -3459,13 +3933,92 @@ CvUnit* CvCityAI::AI_parallelAssignToBestJob(CvUnit& kUnit, bool bIndoorOnly)
 
 	FAssertMsg(rngStatePrior == rngStatePost, "It looks like at least one random number has been generated between the invokation of tbb::* !");
 
-	const int iBestValue = fbj.bestJob.iBestValue;
-	const CityPlotTypes eBestPlot = (CityPlotTypes)fbj.bestJob.iBestPlot;
-	const ProfessionTypes eBestProfession = fbj.bestJob.eBestProfession;
+	int iBestValue = fbj.bestJob.iBestValue;
+	CityPlotTypes eBestPlot = (CityPlotTypes)fbj.bestJob.iBestPlot;
+	ProfessionTypes eBestProfession = fbj.bestJob.eBestProfession;
 
 	// Do the regular serial code here
 
 	jobMutex.lock();
+
+	// WTP, Schmiddie, Native citizen fallback START
+	if (eBestProfession == NO_PROFESSION && isNative() && !bIndoorOnly)
+	{
+		int iNativeBestValue = MIN_INT;
+		CityPlotTypes eNativeBestPlot = NO_CITY_PLOT;
+		ProfessionTypes eNativeBestProfession = NO_PROFESSION;
+
+		FOREACH(CityPlot)
+		{
+			if (eLoopCityPlot == CITY_HOME_PLOT)
+			{
+				continue;
+			}
+
+			if (isPlotProducingYields(eLoopCityPlot))
+			{
+				continue;
+			}
+
+			CvPlot* pLoopPlot = getCityIndexPlot(eLoopCityPlot);
+
+			if (pLoopPlot == NULL)
+			{
+				continue;
+			}
+
+			if (!canWork(pLoopPlot))
+			{
+				continue;
+			}
+
+			for (ProfessionTypes eLoopProfession = FIRST_PROFESSION; eLoopProfession < NUM_PROFESSION_TYPES; ++eLoopProfession)
+			{
+				const CvProfessionInfo& kProfession = GC.getProfessionInfo(eLoopProfession);
+
+				if (!kProfession.isCitizen())
+				{
+					continue;
+				}
+
+				if (!kProfession.isWorkPlot())
+				{
+					continue;
+				}
+
+				if (!GC.getCivilizationInfo(getCivilizationType()).isValidProfession(eLoopProfession))
+				{
+					continue;
+				}
+
+				if (!kUnit.canHaveProfession(eLoopProfession, false))
+				{
+					continue;
+				}
+
+				const int iValue = AI_citizenProfessionValue(
+					eLoopProfession,
+					kUnit,
+					pLoopPlot,
+					NULL);
+
+				if (iValue > iNativeBestValue)
+				{
+					iNativeBestValue = iValue;
+					eNativeBestProfession = eLoopProfession;
+					eNativeBestPlot = eLoopCityPlot;
+				}
+			}
+		}
+
+		if (eNativeBestProfession != NO_PROFESSION && eNativeBestPlot != NO_CITY_PLOT)
+		{
+			iBestValue = iNativeBestValue;
+			eBestProfession = eNativeBestProfession;
+			eBestPlot = eNativeBestPlot;
+		}
+	}
+	// WTP, Schmiddie, Native citizen fallback END
 
 	if (eBestProfession == NO_PROFESSION)
 	{
@@ -3712,6 +4265,175 @@ CvUnit* CvCityAI::AI_assignToBestJob(CvUnit* pUnit, bool bIndoorOnly)
 //iValueB1  - Value of loop unit with original profession.
 //iValueB2 - Value of loop unit with loop profession.
 
+// WTP: give a citizen the best job that is free (no other citizen is displaced)
+// WTP: while the colony loses food, non-experts working a plot without a resource for another good move to the best free
+// food plot (at least 3 food), the least productive first. Pioneers then build farms first for 5 turns (AI_isFoodShortage).
+void CvCityAI::AI_fixFoodShortage()
+{
+	// WTP: the workforce plan of the colonial AI keeps the food itself
+	if (isNative() || isHuman() || GET_PLAYER(getOwnerINLINE()).AI_isWorkforcePlanned())
+	{
+		return;
+	}
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
+	for (int iGuard = 0; iGuard < getPopulation() && foodDifference() < 0; ++iGuard)
+	{
+		// the least productive non-expert on an ordinary plot for another good
+		CvUnit* pWorst = NULL;
+		int iWorstValue = MAX_INT;
+		for (uint i = 0; i < m_aPopulationUnits.size(); ++i)
+		{
+			CvUnit* const pCitizen = m_aPopulationUnits[i];
+			if (pCitizen == NULL || pCitizen->isColonistLocked() || pCitizen->getProfession() == NO_PROFESSION)
+			{
+				continue;
+			}
+			const ProfessionTypes eProfession = pCitizen->getProfession();
+			const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+			const YieldTypes eYield = (YieldTypes)kProfession.getYieldsProduced(0);
+			const CvPlot* const pWorked = getPlotWorkedByUnit(pCitizen);
+			if (!kProfession.isWorkPlot() || pWorked == NULL || eYield == YIELD_FOOD || pCitizen->AI_getIdealProfession() == eProfession)
+			{
+				continue;
+			}
+			const BonusTypes eBonus = pWorked->getBonusType();
+			if (eBonus != NO_BONUS && GC.getBonusInfo(eBonus).getYieldChange(eYield) > 0)
+			{
+				continue;
+			}
+			const int iValue = AI_citizenProfessionValue(eProfession, *pCitizen, pWorked, NULL);
+			if (iValue < iWorstValue)
+			{
+				iWorstValue = iValue;
+				pWorst = pCitizen;
+			}
+		}
+		if (pWorst == NULL)
+		{
+			return;
+		}
+		// the best free food plot for it
+		int iBestFood = 0;
+		ProfessionTypes eBestProfession = NO_PROFESSION;
+		CityPlotTypes eBestPlot = NO_CITY_PLOT;
+		for (ProfessionTypes eProfession = FIRST_PROFESSION; eProfession < NUM_PROFESSION_TYPES; ++eProfession)
+		{
+			const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+			if (!kProfession.isCitizen() || !kProfession.isWorkPlot() || (YieldTypes)kProfession.getYieldsProduced(0) != YIELD_FOOD
+				|| !kCiv.isValidProfession(eProfession) || !pWorst->canHaveProfession(eProfession, false))
+			{
+				continue;
+			}
+			FOREACH(CityPlot)
+			{
+				if (eLoopCityPlot == CITY_HOME_PLOT || isPlotProducingYields(eLoopCityPlot))
+				{
+					continue;
+				}
+				const CvPlot* const pLoopPlot = getCityIndexPlot(eLoopCityPlot);
+				if (pLoopPlot == NULL || !canWork(pLoopPlot))
+				{
+					continue;
+				}
+				const int iFood = pLoopPlot->calculatePotentialYield(YIELD_FOOD, pWorst, false);
+				if (iFood > iBestFood)
+				{
+					iBestFood = iFood;
+					eBestProfession = eProfession;
+					eBestPlot = eLoopCityPlot;
+				}
+			}
+		}
+		// WTP: a food plot only helps from 3 food on (the colonist eats 2 itself); otherwise the player moves a colonist
+		// to a colony with food to spare (the colonial AI's workforce plan keeps the food itself)
+		if (eBestProfession == NO_PROFESSION || iBestFood < 3)
+		{
+			return;
+		}
+		if (gCityLogLevel >= 1) logWTPCity(*this, "WTP food: Player %S City %S food %d: %S (%S) moves to a food plot (%d food)", GET_PLAYER(getOwnerINLINE()).getCivilizationDescription(),
+			getName().GetCString(), foodDifference(), pWorst->getName().GetCString(), GC.getProfessionInfo(pWorst->getProfession()).getDescription(), iBestFood);
+		clearUnitWorkingPlot(getPlotWorkedByUnit(pWorst));
+		pWorst->setProfession(eBestProfession);
+		setUnitWorkingPlot(eBestPlot, pWorst->getID());
+		m_iFoodShortageTurn = GC.getGameINLINE().getGameTurn();
+	}
+}
+
+bool CvCityAI::AI_isFoodShortage() const
+{
+	const int iTurn = GC.getGameINLINE().getGameTurn();
+	return iTurn - m_iFoodShortageTurn <= 5 || iTurn - m_iWfFoodRequestTurn <= 1;
+}
+
+// WTP: the workforce plan has a valuable job in this colony that lacks food: pioneers improve its food plots first
+void CvCityAI::AI_setWfFoodRequest()
+{
+	m_iWfFoodRequestTurn = GC.getGameINLINE().getGameTurn();
+}
+
+bool CvCityAI::AI_assignFreeJob(CvUnit& kUnit)
+{
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
+	int iBestValue = 0;
+	ProfessionTypes eBestProfession = NO_PROFESSION;
+	CityPlotTypes eBestPlot = NO_CITY_PLOT;
+	for (ProfessionTypes eProfession = FIRST_PROFESSION; eProfession < NUM_PROFESSION_TYPES; ++eProfession)
+	{
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+		if (!kProfession.isCitizen() || !kCiv.isValidProfession(eProfession) || !kUnit.canHaveProfession(eProfession, false))
+		{
+			continue;
+		}
+		if (kProfession.isWorkPlot())
+		{
+			FOREACH(CityPlot)
+			{
+				if (eLoopCityPlot == CITY_HOME_PLOT || isPlotProducingYields(eLoopCityPlot))
+				{
+					continue;
+				}
+				const CvPlot* const pLoopPlot = getCityIndexPlot(eLoopCityPlot);
+				if (pLoopPlot == NULL || !canWork(pLoopPlot))
+				{
+					continue;
+				}
+				const int iValue = AI_citizenProfessionValue(eProfession, kUnit, pLoopPlot, NULL);
+				if (iValue > iBestValue)
+				{
+					iBestValue = iValue;
+					eBestProfession = eProfession;
+					eBestPlot = eLoopCityPlot;
+				}
+			}
+		}
+		else
+		{
+			const int iValue = AI_citizenProfessionValue(eProfession, kUnit, NULL, NULL);
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				eBestProfession = eProfession;
+				eBestPlot = NO_CITY_PLOT;
+			}
+		}
+	}
+	if (eBestProfession == NO_PROFESSION)
+	{
+		return false;
+	}
+	CvPlot* const pWorked = getPlotWorkedByUnit(&kUnit);
+	if (pWorked != NULL)
+	{
+		clearUnitWorkingPlot(pWorked);
+	}
+	kUnit.setProfession(eBestProfession);
+	if (eBestPlot != NO_CITY_PLOT)
+	{
+		setUnitWorkingPlot(eBestPlot, kUnit.getID());
+	}
+	return true;
+}
+
 CvUnit* CvCityAI::AI_juggleColonist(CvUnit* pUnit)
 {
 	const ProfessionTypes eProfession = pUnit->getProfession();
@@ -3759,6 +4481,7 @@ CvUnit* CvCityAI::AI_juggleColonist(CvUnit* pUnit)
 
 	if (pBestUnit != NULL)
 	{
+		tbb::mutex::scoped_lock lock(jobMutex);
 		AI_swapUnits(pUnit, pBestUnit);
 	}
 
@@ -3789,30 +4512,39 @@ void CvCityAI::AI_swapUnits(CvUnit* pUnitA, CvUnit* pUnitB)
 	pUnitA->setProfession(NO_PROFESSION);
 	pUnitB->setProfession(NO_PROFESSION);
 
-	const bool bResA = pUnitA->setProfession(eProfessionB);
-	if (pPlotB != NULL)
+	// Validate before swapping — after clearing both professions the game state
+	// has changed (equipment released, slots freed) so re-check eligibility
+	const bool bCanA = pUnitA->canHaveProfession(eProfessionB, false);
+	const bool bCanB = pUnitB->canHaveProfession(eProfessionA, false);
+
+	if (bCanA && bCanB)
 	{
-		setUnitWorkingPlot(pPlotB, pUnitA->getID());
+		pUnitA->setProfession(eProfessionB);
+		if (pPlotB != NULL)
+		{
+			setUnitWorkingPlot(pPlotB, pUnitA->getID());
+		}
+
+		pUnitB->setProfession(eProfessionA);
+		if (pPlotA != NULL)
+		{
+			setUnitWorkingPlot(pPlotA, pUnitB->getID());
+		}
 	}
-
-	const bool bResB = pUnitB->setProfession(eProfessionA);
-
-	while (!bResB)
+	else
 	{
-		const bool bRes = pUnitB->setProfession(eProfessionA);
-	}
-
-	if (pPlotA != NULL)
-	{
-		setUnitWorkingPlot(pPlotA, pUnitB->getID());
-	}
-
-	if (!(bResA && bResB))
-	{
-		CvWString szTempBuffer;
-		szTempBuffer.Format(L"Units: %s and %s in city: %s failed to swap!", pUnitA->getNameAndProfession().GetCString(), pUnitB->getNameAndProfession().GetCString(), getName().GetCString());
-		std::string s(szTempBuffer.begin(), szTempBuffer.end());
-		FAssertMsg(false, s.c_str());
+		// Swap failed — restore original professions
+		FAssertMsg(false, "AI_swapUnits: units cannot swap professions, restoring originals");
+		pUnitA->setProfession(eProfessionA);
+		if (pPlotA != NULL)
+		{
+			setUnitWorkingPlot(pPlotA, pUnitA->getID());
+		}
+		pUnitB->setProfession(eProfessionB);
+		if (pPlotB != NULL)
+		{
+			setUnitWorkingPlot(pPlotB, pUnitB->getID());
+		}
 	}
 }
 
@@ -3852,7 +4584,7 @@ int CvCityAI::AI_citizenProfessionValue(
 	const CvUnit* const pUnit = &kUnit;
 
 	// 1) off-map feasibility
-	if (!pUnit->isOnMap())
+	if (!pUnit->isOnMap_())
 	{
 		if (!pUnit->canHaveProfession(eProfession,
 			(pDisplaceUnit != NULL), pPlot))
@@ -3864,6 +4596,22 @@ int CvCityAI::AI_citizenProfessionValue(
 	// 2) only citizen professions
 	if (!kProfInfo.isCitizen())
 		return 0;
+
+	// WTP: natives have at most 2 villagers producing culture
+	if (isNative() && !kProfInfo.isWorkPlot() && (YieldTypes)kProfInfo.getYieldsProduced(0) == YIELD_CULTURE)
+	{
+		int iCultureWorkers = 0;
+		for (uint i = 0; i < m_aPopulationUnits.size(); ++i)
+		{
+			const CvUnit* const pOther = m_aPopulationUnits[i];
+			if (pOther != NULL && pOther != &kUnit && pOther != pDisplaceUnit && pOther->getProfession() == eProfession)
+			{
+				++iCultureWorkers;
+			}
+		}
+		if (iCultureWorkers >= 2)
+			return 0;
+	}
 
 	// 3) gather consumed yields
 	YieldTypes inYields[MAX_INPUT_YIELDS];
@@ -3906,9 +4654,19 @@ int CvCityAI::AI_citizenProfessionValue(
 	for (int i = 0; i < numIn; ++i)
 	{
 		YieldTypes y = inYields[i];
-		int avail = getRawYieldProduced(y) + getYieldStored(y);
+		// WTP: subtract what other workers already use up, so no more workers are put on a job than input exists
+		int avail = getRawYieldProduced(y) + getYieldStored(y) - getRawYieldConsumed(y);
+		if (pUnit->getProfession() == eProfession)
+		{
+			avail += getProfessionInput(eProfession, pUnit);
+		}
 		if (avail <= 0)
+		{
+			// 3. empty store used to hard-zero the roaster/smith. then nobody grew berries
+			//    either, because extra food still scored higher. keep indoor at 0 until
+			//    input exists; plot jobs for that input are boosted below.
 			return 0;
+		}
 	}
 
 	// 7) per-yield evaluation
@@ -3970,17 +4728,59 @@ int CvCityAI::AI_citizenProfessionValue(
 			{
 				realInput += getProfessionInput(eProfession, pUnit);
 			}
-			int useInput = std::min(realInput, pv.iYieldInput);
+			int useInput = branchless::min(realInput, pv.iYieldInput);
 			iOutputValue = 100
 				* AI_estimateYieldValue(eY, 1)
 				* pv.iYieldOutput
 				* useInput
-				/ std::max(1, pv.iYieldInput);
+				/ branchless::max(1, pv.iYieldInput);
 			// subtract total value of all inputs (assuming single‐type or sum of inYields)
 			int inValue = 0;
 			for (int k = 0; k < numIn; ++k)
 				inValue += AI_estimateYieldValue(inYields[k], useInput);
 			iInputValue = 100 * inValue;
+		}
+
+		// WTP, Schmiddie, Native food surplus START
+		if (isNative() && eY == YIELD_FOOD && getYieldStored(YIELD_FOOD) >= 500)
+		{
+			iOutputValue /= 4;
+		}
+		// WTP, Schmiddie, Native food surplus END
+
+		// WTP: a village producing less food than it eats works food first (checked cheaply on every evaluation;
+		// the 5 turn surplus below is too slow for that and let villages starve for lumber)
+		const bool bNativeFoodDeficit = isNative() && getRawYieldProduced(YIELD_FOOD) < getPopulation() * GLOBAL_DEFINE_FOOD_CONSUMPTION_PER_POPULATION;
+		if (bNativeFoodDeficit)
+		{
+			if (eY == YIELD_FOOD)
+			{
+				iOutputValue *= 3;
+			}
+			else
+			{
+				iOutputValue /= 3;
+			}
+		}
+
+		// WTP: villages with a food surplus below 14 focus a bit more on food (surplus refreshed every 5 turns)
+		const int iNativeFoodSurplus = isNative() ? AI_nativeFoodSurplus() : 0;
+		if (isNative() && !bNativeFoodDeficit && eY == YIELD_FOOD && iNativeFoodSurplus < 14)
+		{
+			iOutputValue = iOutputValue * 3 / 2;
+		}
+
+		// WTP: villages with a food surplus of 20 or more work less food and furs and more other goods (lumber unchanged)
+		if (isNative() && !bNativeFoodDeficit && iNativeFoodSurplus >= 20)
+		{
+			if (eY == YIELD_FOOD || eY == YIELD_FUR)
+			{
+				iOutputValue /= 3;
+			}
+			else if (eY != YIELD_LUMBER)
+			{
+				iOutputValue *= 2;
+			}
 		}
 
 		// … other AI tweaks (culture, cargo, etc.) unchanged …
@@ -3994,7 +4794,147 @@ int CvCityAI::AI_citizenProfessionValue(
 	for (int j = 0; j < yieldsOut.count && j < MAX_OUTPUT_YIELDS; ++j)
 		combined += vals[j].iNetValue;
 
-	return std::max(0, combined);
+	// 3. staff the INPUT first when food is safely covered.
+	if (!isNative() && kProfInfo.isWorkPlot() && yieldsOut.count > 0)
+	{
+		const YieldTypes eY = yieldsOut.yields[0].eYield;
+
+		if (eY == YIELD_FOOD)
+		{
+			if (AI_getEmphasizeYieldCount(YIELD_FOOD) <= 0)
+			{
+				const int iFoodNeed = getPopulation() * GLOBAL_DEFINE_FOOD_CONSUMPTION_PER_POPULATION;
+				const int iFoodProduced = getRawYieldProduced(YIELD_FOOD);
+				const int iFoodStored = getYieldStored(YIELD_FOOD);
+
+				if (iFoodNeed > 0)
+				{
+					if (iFoodProduced < iFoodNeed)
+					{
+						combined *= 4;
+					}
+					// WTP: aim for a food surplus of at least 6 per turn before other jobs
+					else if (iFoodProduced < iFoodNeed + 6)
+					{
+						combined *= 3;
+					}
+					else if (iFoodProduced > (iFoodNeed * 3) / 2 &&
+						iFoodStored > iFoodNeed * 4)
+					{
+						combined /= 4;
+					}
+				}
+			}
+		}
+		// WTP: keep the lumber stock from running out: a lumber job is wanted while the city uses more lumber than it
+		// makes without this worker and the stock would drop below 30 within 5 turns (AI_isLumberShort; the worker's own
+		// lumber is left out, so no flip-flopping); only from 150 on it is worth less
+		else if (eY == YIELD_LUMBER)
+		{
+			// WTP: while lumber runs short only lumber is worth more (x4); other goods on forest plots keep their value
+			if (AI_isLumberShort(pUnit))
+			{
+				combined *= 4;
+			}
+			else if (getYieldStored(YIELD_LUMBER) >= 150)
+			{
+				combined /= 2;
+			}
+		}
+		else if (AI_getNeededYield(eY) > getYieldStored(eY))
+		{
+			combined *= 3;
+		}
+	}
+
+	// WTP: as long as lumber is available, making hammers beats any non-food plot job producing fewer than 10
+	// units (precious metals and gems excepted, they keep their own value).
+	// None of these job floors apply while the colony does not produce enough food.
+	const bool bFoodDeficit = getRawYieldProduced(YIELD_FOOD) < getPopulation() * GLOBAL_DEFINE_FOOD_CONSUMPTION_PER_POPULATION;
+	if (!isNative() && yieldsOut.count > 0 && !bFoodDeficit)
+	{
+		if (!kProfInfo.isWorkPlot() && totalInput > 0)
+		{
+			bool bMakesHammers = false;
+			for (int j = 0; j < yieldsOut.count && j < MAX_OUTPUT_YIELDS; ++j)
+			{
+				if (yieldsOut.yields[j].eYield == YIELD_HAMMERS)
+				{
+					bMakesHammers = true;
+				}
+			}
+			int iLumberLeft = getYieldStored(YIELD_LUMBER) + getRawYieldProduced(YIELD_LUMBER) - getRawYieldConsumed(YIELD_LUMBER);
+			if (pUnit->getProfession() == eProfession)
+			{
+				iLumberLeft += totalInput;
+			}
+			if (bMakesHammers && iLumberLeft >= totalInput)
+			{
+				combined = branchless::max(combined, AI_hammerJobMinValue());
+			}
+		}
+		// WTP: job order for colonists: preachers, then lumber (while the stockpile is low), then statesmen, then
+		// carpenters (see above), all before mining or gathering small amounts of raw materials.
+		// H = AI_hammerJobMinValue() = value of 10 units of the city's best non-food raw material
+		else if (!kProfInfo.isWorkPlot() && totalInput == 0)
+		{
+			const YieldTypes eY = yieldsOut.yields[0].eYield;
+			if (eY == YIELD_CROSSES)
+			{
+				combined = branchless::max(combined, AI_hammerJobMinValue() * 2);
+			}
+			else if (eY == YIELD_BELLS)
+			{
+				combined = branchless::max(combined, AI_hammerJobMinValue() * 6 / 5);
+			}
+		}
+		else if (kProfInfo.isWorkPlot())
+		{
+			const YieldTypes eY = yieldsOut.yields[0].eYield;
+			// additive, so better lumber plots stay ahead; statesmen get 1.2 H, preachers 2 H
+			if (eY == YIELD_LUMBER && yieldsOut.yields[0].iAmount >= 3 && AI_isLumberShort(pUnit))
+			{
+				combined = branchless::max(combined, 0) + AI_hammerJobMinValue() * 5 / 4;
+			}
+			else if ((eY == YIELD_SILVER || eY == YIELD_GOLD || eY == YIELD_GEMS) && getYieldStored(YIELD_LUMBER) + getRawYieldProduced(YIELD_LUMBER) > 0)
+			{
+				combined = branchless::max(combined, AI_hammerJobMinValue());
+			}
+		}
+	}
+
+	// Prefer specialists in their ideal profession.
+	if (!isNative() && kUnit.AI_getIdealProfession() != NO_PROFESSION)
+	{
+		if (eProfession == kUnit.AI_getIdealProfession())
+		{
+			combined *= 2;
+		}
+		else
+		{
+			combined /= 2;
+		}
+	}
+
+	// WTP: the workforce plan reserved this job for this unit
+	if (!isNative() && static_cast<const CvUnitAI&>(kUnit).AI_isWfJob(*this, eProfession, kProfInfo.isWorkPlot() ? pPlot : NULL))
+	{
+		combined = branchless::max(combined, 1) * 4;
+	}
+
+	// WTP: indentured and enslaved units have a heavy malus on all building jobs. They should work plots, so a
+	// building job is only their last resort (not 0, that would throw them out of the city) and swapping with a
+	// free colonist on a plot is always better
+	if (!kProfInfo.isWorkPlot() && combined > 0)
+	{
+		const CitizenStatusTypes eStatus = pUnit->getUnitInfo().getCitizenStatus();
+		if (eStatus == CITIZEN_STATUS_INDENTURED || eStatus == CITIZEN_STATUS_ENSLAVED)
+		{
+			return 1;
+		}
+	}
+
+	return branchless::max(0, combined);
 }
 
 int CvCityAI::AI_professionBasicOutput(ProfessionTypes eProfession, UnitTypes eUnit, const CvPlot* pPlot) const
@@ -4021,7 +4961,7 @@ int CvCityAI::AI_professionBasicOutput(ProfessionTypes eProfession, UnitTypes eU
 		iProfessionOutput = pPlot->calculatePotentialYield(eYieldProduced, getOwnerINLINE(), pPlot->getImprovementType(), true, pPlot->getRouteType(), eUnit, false);
 		if (pPlot->getFeatureType() != NO_FEATURE)
 		{
-			iProfessionOutput = std::max(iProfessionOutput, pPlot->calculatePotentialYield(eYieldProduced, getOwnerINLINE(), pPlot->getImprovementType(), false, pPlot->getRouteType(), eUnit, false));
+			iProfessionOutput = branchless::max(iProfessionOutput, pPlot->calculatePotentialYield(eYieldProduced, getOwnerINLINE(), pPlot->getImprovementType(), false, pPlot->getRouteType(), eUnit, false));
 		}
 	}
 	else
@@ -4150,7 +5090,7 @@ int CvCityAI::AI_unitJoinCityValueInternal(const CvUnit& kUnit, ProfessionTypes*
 		CvPlot* pLoopPlot = plotCity(getX_INLINE(), getY_INLINE(), eLoopCityPlot);
 		if (pLoopPlot != NULL)
 		{
-			iFood += std::max(0, pLoopPlot->getYield(YIELD_FOOD) - GLOBAL_DEFINE_FOOD_CONSUMPTION_PER_POPULATION);
+			iFood += branchless::max(0, pLoopPlot->getYield(YIELD_FOOD) - GLOBAL_DEFINE_FOOD_CONSUMPTION_PER_POPULATION);
 		}
 	}
 	if (iFood < getPopulation())
@@ -4363,14 +5303,14 @@ int CvCityAI::AI_calculateAlarm(PlayerTypes eIndex) const
 					CvCity* pLoopCity = pLoopPlot->getPlotCity();
 					if (pLoopCity != NULL)
 					{
-						if (pLoopCity->getOwner() == eIndex)
+						if (pLoopCity->getOwnerINLINE() == eIndex)
 						{
 							iPlotAlarm += kAlarm.getColony();
 							iPlotAlarm += pLoopCity->getPopulation() * kAlarm.getPopulation();
 						}
 					}
 
-					iPlotAlarm = iPlotAlarm * std::max(0, iRange - iDistance + 1) / std::max(1, iRange + 1);
+					iPlotAlarm = iPlotAlarm * branchless::max(0, iRange - iDistance + 1) / branchless::max(1, iRange + 1);
 
 					iPositiveAlarm += iPlotAlarm;
 				}
@@ -4390,7 +5330,7 @@ int CvCityAI::AI_calculateAlarm(PlayerTypes eIndex) const
 
 	int iModifier = 100;
 	iModifier += GET_PLAYER(eIndex).getNativeAngerModifier();
-	iModifier = std::max(0, iModifier);
+	iModifier = branchless::max(0, iModifier);
 
 	iPositiveAlarm *= iModifier;
 	iPositiveAlarm /= 100;
@@ -4398,15 +5338,182 @@ int CvCityAI::AI_calculateAlarm(PlayerTypes eIndex) const
 	return (iPositiveAlarm + iNegativeAlarm);
 }
 
-const int YIELD_BELLS_BASE_VALUE = 10;
+const int YIELD_BELLS_BASE_VALUE = 8;
 const int YIELD_HAMMERS_BASE_VALUE = 10;
 const int YIELD_TOOLS_BASE_VALUE = 10;
 
 
 
+// WTP: the value a hammer job is worth at least while lumber is available: 10 units of the most valuable
+// non-food yield found on the city's plots, precious metals and gems not counted
+// WTP: food surplus of a native village for its job priorities, refreshed every 5 turns
+int CvCityAI::AI_nativeFoodSurplus() const
+{
+	const int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iTurn - m_iCacheNativeFoodTurn >= 5 || iTurn < m_iCacheNativeFoodTurn)
+	{
+		m_iCacheNativeFoodSurplus = foodDifference();
+		m_iCacheNativeFoodTurn = iTurn;
+	}
+	return m_iCacheNativeFoodSurplus;
+}
+
+// WTP: lumber stock in 5 turns if this unit does not cut lumber (its current lumber output is taken out)
+// WTP: lumber runs short: without this worker's lumber the city uses more lumber than it makes, and the stock would
+// drop below 30 within 5 turns
+bool CvCityAI::AI_isLumberShort(const CvUnit* pUnit) const
+{
+	const int iProjected = AI_projectedLumberWithout(pUnit);
+	return iProjected < getYieldStored(YIELD_LUMBER) && iProjected < 30;
+}
+
+int CvCityAI::AI_projectedLumberWithout(const CvUnit* pUnit) const
+{
+	int iFlow = getRawYieldProduced(YIELD_LUMBER) - getRawYieldConsumed(YIELD_LUMBER);
+	if (pUnit != NULL)
+	{
+		const CvPlot* const pWorked = getPlotWorkedByUnit(pUnit);
+		if (pWorked != NULL && pUnit->getProfession() != NO_PROFESSION && GC.getProfessionInfo(pUnit->getProfession()).getYieldsProduced(0) == YIELD_LUMBER)
+		{
+			iFlow -= pWorked->getYield(YIELD_LUMBER);
+		}
+	}
+	return getYieldStored(YIELD_LUMBER) + 5 * iFlow;
+}
+
+// WTP: marks the plot yields whose expert a native village within 8 plots on the same landmass teaches
+void CvCityAI::AI_getYieldsTaughtNearby(bool* abYields) const
+{
+	if (m_iCacheTaughtYieldsTurn == GC.getGameINLINE().getGameTurn())
+	{
+		for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+		{
+			abYields[iYield] = m_abCacheTaughtYields[iYield];
+		}
+		return;
+	}
+	for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+	{
+		abYields[iYield] = false;
+	}
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+	{
+		CvPlayer& kNative = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kNative.isAlive() || !kNative.isNative())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pVillage = kNative.firstCity(&iLoop); pVillage != NULL; pVillage = kNative.nextCity(&iLoop))
+		{
+			const UnitClassTypes eTeach = pVillage->getTeachUnitClass();
+			if (eTeach == NO_UNITCLASS || pVillage->area() != area()
+				|| plotDistance(pVillage->getX_INLINE(), pVillage->getY_INLINE(), getX_INLINE(), getY_INLINE()) > 8)
+			{
+				continue;
+			}
+			for (ProfessionTypes eProfession = FIRST_PROFESSION; eProfession < NUM_PROFESSION_TYPES; ++eProfession)
+			{
+				const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+				if (kProfession.isWorkPlot() && (UnitClassTypes)kProfession.LbD_getExpert() == eTeach && kProfession.getYieldsProduced(0) != NO_YIELD)
+				{
+					abYields[kProfession.getYieldsProduced(0)] = true;
+				}
+			}
+		}
+	}
+	for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+	{
+		m_abCacheTaughtYields[iYield] = abYields[iYield];
+	}
+	m_iCacheTaughtYieldsTurn = GC.getGameINLINE().getGameTurn();
+}
+
+// WTP: whether a forest on pPlot may be cleared without leaving the colony short of lumber plots: at least 1 forest
+// has to stay in the 3x3 around the city center and at least 3 in the colony radius (the 5x5 without its corners;
+// forests on the corners are not worked by the colony, do not count and may always be cleared)
+bool CvCityAI::AI_canClearLumberFeature(const CvPlot* pPlot) const
+{
+	int iNear = 0;
+	int iTotal = 0;
+	bool bTargetInRadius = false;
+	bool bTargetNear = false;
+	for (int iDX = -2; iDX <= 2; ++iDX)
+	{
+		for (int iDY = -2; iDY <= 2; ++iDY)
+		{
+			const CvPlot* const pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || (iDX == 0 && iDY == 0) || (std::abs(iDX) == 2 && std::abs(iDY) == 2))
+			{
+				continue;
+			}
+			const bool bNear = std::abs(iDX) <= 1 && std::abs(iDY) <= 1;
+			if (pLoopPlot == pPlot)
+			{
+				bTargetInRadius = true;
+				bTargetNear = bNear;
+				continue;
+			}
+			const FeatureTypes eLoopFeature = pLoopPlot->getFeatureType();
+			if (eLoopFeature != NO_FEATURE && GC.getFeatureInfo(eLoopFeature).getYieldChange(YIELD_LUMBER) > 0)
+			{
+				++iTotal;
+				if (bNear)
+				{
+					++iNear;
+				}
+			}
+		}
+	}
+
+	if (!bTargetInRadius)
+	{
+		return true;
+	}
+	if (bTargetNear && iNear < 1)
+	{
+		return false;
+	}
+	return iTotal >= 3;
+}
+
+int CvCityAI::AI_hammerJobMinValue() const
+{
+	// the value only depends on the city's plots and market values, so compute it once per turn
+	if (m_iCacheHammerJobMinTurn == GC.getGameINLINE().getGameTurn())
+	{
+		return m_iCacheHammerJobMinValue;
+	}
+
+	int iBestUnitValue = 0;
+	FOREACH(CityPlot)
+	{
+		const CvPlot* const pLoopPlot = getCityIndexPlot(eLoopCityPlot);
+		if (pLoopPlot == NULL || eLoopCityPlot == CITY_HOME_PLOT || pLoopPlot->getWorkingCity() != this)
+		{
+			continue;
+		}
+		for (YieldTypes eLoopYield = FIRST_YIELD; eLoopYield < NUM_YIELD_TYPES; ++eLoopYield)
+		{
+			if (eLoopYield == YIELD_FOOD || eLoopYield == YIELD_SILVER || eLoopYield == YIELD_GOLD || eLoopYield == YIELD_GEMS)
+			{
+				continue;
+			}
+			if (GC.getYieldInfo(eLoopYield).isCargo() && pLoopPlot->calculateBestNatureYield(eLoopYield, getTeam()) > 0)
+			{
+				iBestUnitValue = branchless::max(iBestUnitValue, AI_estimateYieldValue(eLoopYield, 1));
+			}
+		}
+	}
+	m_iCacheHammerJobMinTurn = GC.getGameINLINE().getGameTurn();
+	m_iCacheHammerJobMinValue = 100 * 10 * iBestUnitValue;
+	return m_iCacheHammerJobMinValue;
+}
+
 int CvCityAI::AI_estimateYieldValue(YieldTypes eYield, int iAmount) const
 {
 	int iValue = iAmount * GET_PLAYER(getOwnerINLINE()).AI_yieldValue(eYield);
+	int iEmphasizedYield = AI_getEmphasizeYieldCount(eYield);
 
 	switch (eYield)
 	{
@@ -4524,11 +5631,11 @@ int CvCityAI::AI_estimateYieldValue(YieldTypes eYield, int iAmount) const
 						// decrement the estimated value by 1 to "punish" overproduction
 						// Note: This should only be applied to input yields and
 						// not final products like muskets etc.
-						const int iExcessSurplus = std::max(0, getYieldStored(eYield) - getMaintainLevel(eYield)) - iBaselineAmount;
+						const int iExcessSurplus = branchless::max(0, getYieldStored(eYield) - getMaintainLevel(eYield)) - iBaselineAmount;
 						const int iReductionFactor = iExcessSurplus / 100;
 						// TODO: Consider domestic prices as well
-						const int iBestSellPrice = std::max(kParent.getYieldBuyPrice(eYield), kParent.getYieldAfricaBuyPrice(eYield));
-						iValue = iAmount * std::max(1, iBestSellPrice - iReductionFactor);
+						const int iBestSellPrice = branchless::max(kParent.getYieldBuyPrice(eYield), kParent.getYieldAfricaBuyPrice(eYield));
+						iValue = iAmount * branchless::max(1, iBestSellPrice - iReductionFactor);
 					}
 				}
 			}
@@ -4541,7 +5648,7 @@ int CvCityAI::AI_estimateYieldValue(YieldTypes eYield, int iAmount) const
 			break;
 		case YIELD_TOOLS:
 			{
-				const int populationMultiplier = std::max(1U, m_aPopulationUnits.size() / 5);
+				const int populationMultiplier = branchless::max(1U, m_aPopulationUnits.size() / 5);
 				iValue = static_cast<int>(iAmount * YIELD_TOOLS_BASE_VALUE + populationMultiplier);
 
 				if (AI_isPort() || AI_isMajorCity())
@@ -4562,8 +5669,9 @@ int CvCityAI::AI_estimateYieldValue(YieldTypes eYield, int iAmount) const
 			break;
 		case YIELD_HAMMERS:
 			{
-				const int populationMultiplier = std::max(1U, m_aPopulationUnits.size() / 5);
-				iValue = static_cast<int>(iAmount * YIELD_HAMMERS_BASE_VALUE + populationMultiplier);
+				// WTP: a hammer is worth 1.5 times the lumber it is made of (was a flat 10 plus 1 per 5 citizens,
+				// which made carpenters worth less than the lumber they use)
+				iValue = AI_estimateYieldValue(YIELD_LUMBER, iAmount) * 3 / 2;
 
 				if (AI_isPort() || AI_isMajorCity())
 				{
@@ -4583,7 +5691,7 @@ int CvCityAI::AI_estimateYieldValue(YieldTypes eYield, int iAmount) const
 				// Note that the doubles are necessary for the calculation to round correctly
 				const int rebelPercent = getRebelPercent();
 				const double rebelFactor = (125 - getRebelPercent()) / (double)100;
-				const double populationMultiplier = std::max(1U, m_aPopulationUnits.size() / 5);
+				const double populationMultiplier = branchless::max(1U, m_aPopulationUnits.size() / 5);
 
 				iValue = static_cast<int>(iAmount * ((YIELD_BELLS_BASE_VALUE + populationMultiplier) * (getRebelPercent() < 50 ? rebelFactor : 1.0)));
 			}
@@ -4614,6 +5722,17 @@ int CvCityAI::AI_estimateYieldValue(YieldTypes eYield, int iAmount) const
 			break;
 		default:
 			FAssert(false);
+	}
+
+	if (iEmphasizedYield > 0)
+	{
+		iValue *= (100 + 50 * iEmphasizedYield);
+		iValue /= 100;
+	}
+	else if (iEmphasizedYield < 0)
+	{
+		iValue *= 100;
+		iValue /= (100 - 50 * iEmphasizedYield);
 	}
 
 	return iValue;
@@ -4761,37 +5880,51 @@ void CvCityAI::AI_updateNeededYields()
 
 	m_em_iNeededYield.reset();
 
-
 	for (uint i = 0; i < m_aPopulationUnits.size(); ++i)
 	{
 		CvUnit* pLoopUnit = m_aPopulationUnits[i];
+
 		if (pLoopUnit != NULL)
 		{
 			if (pLoopUnit->isColonistLocked())
 			{
 				if (pLoopUnit->getProfession() != NO_PROFESSION)
 				{
-					// R&R, ray , MYCP partially based on code of Aymerick - START
-					YieldTypes eConsumedYield = (YieldTypes)GC.getProfessionInfo(pLoopUnit->getProfession()).getYieldsConsumed(0);
-					// R&R, ray , MYCP partially based on code of Aymerick - END
-					if (eConsumedYield != NO_YIELD)
+					const ProfessionTypes eProfession = pLoopUnit->getProfession();
+					const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+					const int iInput = getProfessionInput(eProfession, pLoopUnit);
+
+					for (int iYield = 0; iYield < kProfession.getNumYieldsConsumed(); ++iYield)
 					{
-						m_em_iNeededYield.add(eConsumedYield, getProfessionInput(pLoopUnit->getProfession(), pLoopUnit));
+						const YieldTypes eConsumedYield =
+							(YieldTypes)kProfession.getYieldsConsumed(iYield);
+
+						if (eConsumedYield != NO_YIELD)
+						{
+							m_em_iNeededYield.add(eConsumedYield, iInput);
+						}
 					}
 				}
 			}
 			else
 			{
-				ProfessionTypes eIdealProfession = pLoopUnit->AI_getIdealProfession();
+				const ProfessionTypes eIdealProfession = pLoopUnit->AI_getIdealProfession();
 
-				if (eIdealProfession != NO_PROFESSION && pLoopUnit->canHaveProfession(eIdealProfession, true, NULL))
+				if (eIdealProfession != NO_PROFESSION
+					&& pLoopUnit->canHaveProfession(eIdealProfession, true, NULL))
 				{
-					// R&R, ray , MYCP partially based on code of Aymerick - START
-					YieldTypes eConsumedYield = (YieldTypes)GC.getProfessionInfo(eIdealProfession).getYieldsConsumed(0);
-					// R&R, ray , MYCP partially based on code of Aymerick - END
-					if (eConsumedYield != NO_YIELD)
+					const CvProfessionInfo& kProfession = GC.getProfessionInfo(eIdealProfession);
+					const int iInput = getProfessionInput(eIdealProfession, pLoopUnit);
+
+					for (int iYield = 0; iYield < kProfession.getNumYieldsConsumed(); ++iYield)
 					{
-						m_em_iNeededYield.add(eConsumedYield, getProfessionInput(eIdealProfession, pLoopUnit));
+						const YieldTypes eConsumedYield =
+							(YieldTypes)kProfession.getYieldsConsumed(iYield);
+
+						if (eConsumedYield != NO_YIELD)
+						{
+							m_em_iNeededYield.add(eConsumedYield, iInput);
+						}
 					}
 				}
 			}
@@ -4799,25 +5932,47 @@ void CvCityAI::AI_updateNeededYields()
 	}
 
 	//Now, buildings.
-	for (int iI = 0; iI < GC.getNumProfessionInfos(); iI++)
+	for (int iI = 0; iI < GC.getNumProfessionInfos(); ++iI)
 	{
-		ProfessionTypes eLoopProfession = (ProfessionTypes)iI;
+		const ProfessionTypes eLoopProfession = (ProfessionTypes)iI;
+
 		if (GC.getCivilizationInfo(getCivilizationType()).isValidProfession(eLoopProfession))
 		{
-			CvProfessionInfo& kLoopProfession = GC.getProfessionInfo(eLoopProfession);
-			if (kLoopProfession.isCitizen())
+			const CvProfessionInfo& kLoopProfession = GC.getProfessionInfo(eLoopProfession);
+
+			if (kLoopProfession.isCitizen() && !kLoopProfession.isWorkPlot())
 			{
-				if (!kLoopProfession.isWorkPlot())
+				// WTP: only the slots that are worked need their input (an empty workshop used to mark its input
+				// as needed for good and gave e.g. exotic wood plots three times their value)
+				int iSlots = 0;
+				for (uint iCitizen = 0; iCitizen < m_aPopulationUnits.size(); ++iCitizen)
 				{
-					// R&R, ray , MYCP partially based on code of Aymerick - START
-					YieldTypes eYieldProduced = (YieldTypes)kLoopProfession.getYieldsProduced(0);
-					YieldTypes eYieldConsumed = (YieldTypes)kLoopProfession.getYieldsConsumed(0);
-					// R&R, ray , MYCP partially based on code of Aymerick - END
-					if (eYieldConsumed != NO_YIELD)
+					if (m_aPopulationUnits[iCitizen] != NULL && m_aPopulationUnits[iCitizen]->getProfession() == eLoopProfession)
 					{
-						if (AI_getYieldAdvantage(eYieldProduced) == 100)
+						++iSlots;
+					}
+				}
+				iSlots = std::min(iSlots, getNumProfessionBuildingSlots(eLoopProfession));
+
+				if (iSlots > 0)
+				{
+					const int iInputNeed =
+						iSlots * getProfessionInput(eLoopProfession, NULL);
+
+					for (int iYield = 0;
+						iYield < kLoopProfession.getNumYieldsConsumed();
+						++iYield)
+					{
+						const YieldTypes eYieldConsumed =
+							(YieldTypes)kLoopProfession.getYieldsConsumed(iYield);
+
+						if (eYieldConsumed != NO_YIELD)
 						{
-							m_em_iNeededYield.set(eYieldProduced, std::max(m_em_iNeededYield.get(eYieldProduced), getNumProfessionBuildingSlots(eLoopProfession) * getProfessionInput(eLoopProfession, NULL)));
+							m_em_iNeededYield.set(
+								eYieldConsumed,
+								branchless::max(
+									m_em_iNeededYield.get(eYieldConsumed),
+									iInputNeed));
 						}
 					}
 				}
@@ -5019,7 +6174,7 @@ void CvCityAI::AI_updateRequiredYieldLevels()
 	{
 		aiLevels[iI] = 0;
 	}
-	CvPlayerAI& kPlayer = GET_PLAYER(getOwner());
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
 
 	// TAC - AI Economy - koma13 - START
 	/*
@@ -5100,7 +6255,7 @@ void CvCityAI::AI_updateRequiredYieldLevels()
 			for (int i = 0; i < NUM_YIELD_TYPES; ++i)
 			{
 				int iAmount = kBuilding.getYieldCost(i);
-				aiLevels[i] = std::max(iAmount, aiLevels[i]);
+				aiLevels[i] = branchless::max(iAmount, aiLevels[i]);
 			}
 		}
 
@@ -5111,7 +6266,7 @@ void CvCityAI::AI_updateRequiredYieldLevels()
 			for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
 			{
 				int iAmount = kUnit.getYieldCost(eYield);
-				aiLevels[eYield] = std::max(iAmount, aiLevels[eYield]);
+				aiLevels[eYield] = branchless::max(iAmount, aiLevels[eYield]);
 			}
 		}
 	}
@@ -5126,7 +6281,7 @@ void CvCityAI::AI_updateRequiredYieldLevels()
 
 	for (int i = 0; i < NUM_YIELD_TYPES; ++i)
 	{
-		setMaintainLevel((YieldTypes)i, std::max(getMaintainLevel((YieldTypes)i), aiLevels[i]));
+		setMaintainLevel((YieldTypes)i, branchless::max(getMaintainLevel((YieldTypes)i), aiLevels[i]));
 	}
 }
 
@@ -5306,7 +6461,7 @@ int CvCityAI::AI_plotValue(const CvPlot* pPlot, bool bAvoidGrowth, bool bRemove,
 		{
 			int iUpgradePenalty = (100 * (iUpgradeTime - pPlot->getUpgradeProgress()));
 			iUpgradePenalty *= (iTotalDiff * 5);
-			iUpgradePenalty /= std::max(1, GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getGrowthPercent());
+			iUpgradePenalty /= branchless::max(1, GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getGrowthPercent());
 			iValue -= iUpgradePenalty;
 		}
 	}
@@ -5352,7 +6507,7 @@ int CvCityAI::AI_plotYieldValue(const CvPlot* pPlot, int* piYields) const
 			}
 
 			iValue += iTempValue;
-			iBestValue = std::max(iBestValue, iTempValue);
+			iBestValue = branchless::max(iBestValue, iTempValue);
 		}
 	}
 	iValue += iBestValue * 2;
@@ -5431,7 +6586,7 @@ void CvCityAI::AI_bestPlotBuild(const CvPlot* pPlot, int* piBestValue, BuildType
 			}
 			// R&R, ray, AI builds Improvements wiser - START
 			//else if (eYield != YIELD_FOOD)
-			else if (eYield != YIELD_FOOD && eYield != YIELD_LUMBER && eYield != YIELD_FUR && eYield != YIELD_WILD_FEATHERS)
+			else if (eYield != YIELD_FOOD && eYield != YIELD_LUMBER && eYield != YIELD_WILD_FEATHERS)
 			// R&R, ray, AI builds Improvements wiser - END
 			{
 				if (aiCurrentYields[eYield] <= (kOwner.AI_getBestPlotYield(eYield) / 2))
@@ -5493,6 +6648,10 @@ void CvCityAI::AI_bestPlotBuild(const CvPlot* pPlot, int* piBestValue, BuildType
 			}
 		}
 	}
+
+	// WTP: yields whose expert a native village nearby teaches
+	bool abTaughtYields[NUM_YIELD_TYPES];
+	AI_getYieldsTaughtNearby(abTaughtYields);
 
 	for (int iI = 0; iI < GC.getNumBuildInfos(); iI++)
 	{
@@ -5558,6 +6717,35 @@ void CvCityAI::AI_bestPlotBuild(const CvPlot* pPlot, int* piBestValue, BuildType
 			}
 
 			int iValue = AI_plotYieldValue(pPlot, aiFinalYields);
+
+			// WTP: while colonists work food plots because of a food shortage, builds that raise the food come first
+			if (AI_isFoodShortage() && pPlot->getYieldWithBuild(eBuild, YIELD_FOOD, true) > pPlot->getYield(YIELD_FOOD))
+			{
+				iValue *= 4;
+			}
+
+			// WTP: keep forest for lumber: never clear the last forest next to the city or one of the last 3 in the
+			// colony radius (see AI_canClearLumberFeature); lodges and sawmills are worth double
+			if (bRemoveFeature && GC.getFeatureInfo(eFeature).getYieldChange(YIELD_LUMBER) > 0 && !AI_canClearLumberFeature(pPlot))
+			{
+				continue;
+			}
+			if (eImprovement != NO_IMPROVEMENT && (eImprovement == GC.getInfoTypeForString("IMPROVEMENT_LUMBERMILL") || eImprovement == GC.getInfoTypeForString("IMPROVEMENT_LODGE")))
+			{
+				iValue *= 2;
+			}
+			// WTP: improvements for a yield whose expert a nearby village teaches are worth 1.5 times, even on unworked plots
+			if (eImprovement != NO_IMPROVEMENT)
+			{
+				for (YieldTypes eLoopYield = FIRST_YIELD; eLoopYield < NUM_YIELD_TYPES; ++eLoopYield)
+				{
+					if (abTaughtYields[eLoopYield] && pPlot->getYieldWithBuild(eBuild, eLoopYield, true) > pPlot->getYield(eLoopYield))
+					{
+						iValue = iValue * 3 / 2;
+						break;
+					}
+				}
+			}
 
 			if (kBuild.getRoute() != NO_ROUTE)
 			{
@@ -5638,13 +6826,13 @@ void CvCityAI::AI_bestPlotBuild(const CvPlot* pPlot, int* piBestValue, BuildType
 								CvPlot* pBestYieldPlot = kOwner.AI_getBestWorkedYieldPlot(eYield);
 								if (pBestYieldPlot != NULL)
 								{
-									iBestYield = std::max(iBestYield, pBestYieldPlot->calculateBestNatureYield(eYield, getTeam()));
+									iBestYield = branchless::max(iBestYield, pBestYieldPlot->calculateBestNatureYield(eYield, getTeam()));
 								}
 
 								pBestYieldPlot = kOwner.AI_getBestUnworkedYieldPlot(eYield);
 								if (pBestYieldPlot != NULL)
 								{
-									iBestYield = std::max(iBestYield, pBestYieldPlot->calculateBestNatureYield(eYield, getTeam()));
+									iBestYield = branchless::max(iBestYield, pBestYieldPlot->calculateBestNatureYield(eYield, getTeam()));
 								}
 
 								if (pPlot->calculateBestNatureYield(eYield, getTeam()) >= iBestYield)
@@ -5663,7 +6851,7 @@ void CvCityAI::AI_bestPlotBuild(const CvPlot* pPlot, int* piBestValue, BuildType
 					{
 						if (eImprovement != NO_IMPROVEMENT)
 						{
-							iValue *= std::max(0, (GC.getLeaderHeadInfo(getPersonalityType()).getImprovementWeightModifier(eImprovement) + 100));
+							iValue *= branchless::max(0, (GC.getLeaderHeadInfo(getPersonalityType()).getImprovementWeightModifier(eImprovement) + 100));
 							iValue /= 100;
 						}
 					}
@@ -5853,7 +7041,7 @@ int CvCityAI::AI_calculateWaterWorldPercent() const
 	}
 	else
 	{
-		iWaterPercent = 100 - ((iTeamCityCount + iOtherCityCount) * 100) / std::max(1, (GC.getGame().getNumCities()));
+		iWaterPercent = 100 - ((iTeamCityCount + iOtherCityCount) * 100) / branchless::max(1, (GC.getGame().getNumCities()));
 	}
 
 	iWaterPercent *= 50;
@@ -5861,7 +7049,7 @@ int CvCityAI::AI_calculateWaterWorldPercent() const
 
 	iWaterPercent += (50 * (2 + iTeamCityCount)) / (2 + iTeamCityCount + iOtherCityCount);
 
-	iWaterPercent = std::max(1, iWaterPercent);
+	iWaterPercent = branchless::max(1, iWaterPercent);
 
 	return iWaterPercent;
 }
@@ -5992,7 +7180,7 @@ int CvCityAI::AI_buildingSpecialYieldChangeValue(BuildingTypes eBuilding, YieldT
 						int iFood = pLoopPlot->calculatePotentialYield(YIELD_FOOD, NULL, false);
 						iFood += (eYield == YIELD_FOOD) ? iYieldChange : 0;
 
-						iValue += std::max(0, iFood * 2 - 1);
+						iValue += branchless::max(0, iFood * 2 - 1);
 						if (pLoopPlot->isBeingWorked())
 						{
 							iValue += 4;
@@ -6125,7 +7313,7 @@ void CvCityAI::AI_cachePlayerCloseness(int iMaxDistance) const
 
 						//reduce for small islands.
 						int iAreaCityCount = pLoopCity->area()->getNumCities();
-						iTempValue *= std::min(iAreaCityCount, 5);
+						iTempValue *= branchless::min(iAreaCityCount, 5);
 						iTempValue /= 5;
 						if (iAreaCityCount < 3)
 						{
@@ -6133,7 +7321,7 @@ void CvCityAI::AI_cachePlayerCloseness(int iMaxDistance) const
 						}
 
 						iValue += iTempValue;
-						iBestValue = std::max(iBestValue, iTempValue);
+						iBestValue = branchless::max(iBestValue, iTempValue);
 					}
 				}
 			}
@@ -6152,7 +7340,7 @@ int CvCityAI::AI_cityThreat(bool bDangerPercent) const
 
 	for (int iI = 0; iI < MAX_PLAYERS; iI++)
 	{
-		if ((iI != getOwner()) && GET_PLAYER((PlayerTypes)iI).isAlive())
+		if ((iI != getOwnerINLINE()) && GET_PLAYER((PlayerTypes)iI).isAlive())
 		{
 			int iTempValue = AI_playerCloseness((PlayerTypes)iI, 5);
 
@@ -6245,7 +7433,7 @@ int CvCityAI::AI_getWorkersNeeded() const
 void CvCityAI::AI_changeWorkersHave(int iChange)
 {
 	m_iWorkersHave += iChange;
-	m_iWorkersHave = std::max(0, m_iWorkersHave);
+	m_iWorkersHave = branchless::max(0, m_iWorkersHave);
 }
 
 //This needs to be serialized for human workers.
@@ -6297,13 +7485,18 @@ void CvCityAI::AI_updateWorkersNeededHere()
 	}
 	else
 	{
-		m_iWorkersNeeded = std::max(1, iValue / 100);
+		m_iWorkersNeeded = branchless::max(1, iValue / 100);
+	}
+	// WTP: a colony with a food shortage wants two more pioneers for farms
+	if (AI_isFoodShortage())
+	{
+		m_iWorkersNeeded += 2;
 	}
 }
 
 BuildingTypes CvCityAI::AI_bestAdvancedStartBuilding(int iPass) const
 {
-	return AI_bestBuildingThreshold(0, 0, std::max(0, 20 - iPass * 5));
+	return AI_bestBuildingThreshold(0, 0, branchless::max(0, 20 - iPass * 5));
 }
 
 void CvCityAI::AI_educateStudent(int iUnitId)
@@ -6428,8 +7621,8 @@ bool CvCityAI::AI_isMajorCity() const
 }
 
 
-// Choose the yield with the highest export value for the city plot
-// TODO: Extend this by considering deficit input yields for slotworkers
+// Choose the yield with the highest export value for the city plot.
+// 1. also boost yields indoor jobs are short of, when the center can grow them.
 void CvCityAI::AI_assignCityPlot()
 {
 	// Natives are not supported yet
@@ -6447,6 +7640,7 @@ void CvCityAI::AI_assignCityPlot()
 	YieldTypes eBestYield = NO_YIELD;
 
 	const CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	const int iDeficitWeight = GC.getDefineINT("AI_CITY_PLOT_DEFICIT_WEIGHT");
 
 	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
 	{
@@ -6454,7 +7648,13 @@ void CvCityAI::AI_assignCityPlot()
 
 		if (iYield > 0)
 		{
-			const int iValue = kPlayer.AI_getYieldBestExportPrice(eYield) * iYield;
+			int iValue = kPlayer.AI_getYieldBestExportPrice(eYield) * iYield;
+			const int iNeed = AI_getNeededYield(eYield);
+			const int iHave = getYieldStored(eYield) + getRawYieldProduced(eYield);
+			if (iNeed > iHave)
+			{
+				iValue += (iNeed - iHave) * iDeficitWeight * iYield;
+			}
 
 			if (iValue > iBestValue)
 			{
@@ -6611,7 +7811,7 @@ bool CvCityAI::canHaveCitizenProfession(const CvUnit& kUnit, ProfessionTypes ePr
 
 	// Special case that checks if the unit can transition from an outdoor
 	// profession to being a citizen
-	if (kUnit.isOnMap())
+	if (kUnit.isOnMap_())
 	{
 		if (!kUnit.canJoinCity(plot()))
 		{

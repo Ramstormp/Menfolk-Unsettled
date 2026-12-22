@@ -38,6 +38,104 @@
 // Moving from 10 (vanilla guess at max visual range) to a realistic 3 will reduce the number of looped plots by 89%.
 // In general the game will use a low realistic number while it can increase if a rare promotion combo comes up.
 
+// WTP, Schmiddie, Naval Control Movement - START
+int CvPlot::navalControlMovementCost(const CvUnit* pMovingUnit) const
+{
+	if (pMovingUnit == NULL)
+	{
+		return 0;
+	}
+
+	if (pMovingUnit->getDomainType() != DOMAIN_SEA)
+	{
+		return 0;
+	}
+
+	if (!isWater())
+	{
+		return 0;
+	}
+
+	int iExtraCost = 0;
+	const int iMaxExtraCost = 15;
+	const int iSearchRadius = 3;
+
+	for (int iDX = -iSearchRadius; iDX <= iSearchRadius; ++iDX)
+	{
+		for (int iDY = -iSearchRadius; iDY <= iSearchRadius; ++iDY)
+		{
+			if (iDX == 0 && iDY == 0)
+			{
+				continue;
+			}
+
+			CvPlot* pControlPlot = GC.getMap().plot(getX_INLINE() + iDX, getY_INLINE() + iDY);
+
+			if (pControlPlot == NULL || !pControlPlot->isWater())
+			{
+				continue;
+			}
+
+			if (!pControlPlot->isVisible(pMovingUnit->getTeam(), false))
+			{
+				continue;
+			}
+
+			for (int iUnit = 0; iUnit < pControlPlot->getNumUnits(); ++iUnit)
+			{
+				CvUnit* pControlUnit = pControlPlot->getUnitByIndex(iUnit);
+
+				if (pControlUnit == NULL)
+				{
+					continue;
+				}
+
+				if (pControlUnit->getDomainType() != DOMAIN_SEA)
+				{
+					continue;
+				}
+
+				const CvUnitInfo& kControlUnitInfo = pControlUnit->getUnitInfo();
+				const int iNavalControlCost = kControlUnitInfo.getNavalControlCost();
+				const int iNavalControlRadius = kControlUnitInfo.getNavalControlRadius();
+
+				if (iNavalControlCost <= 0 || iNavalControlRadius <= 0)
+				{
+					continue;
+				}
+
+				if (std::max(abs(iDX), abs(iDY)) > iNavalControlRadius)
+				{
+					continue;
+				}
+
+				// Own and allied ships never exert Naval Control against each other.
+				if (pControlUnit->getTeam() == pMovingUnit->getTeam())
+				{
+					continue;
+				}
+
+				// Non-hostile foreign units have no Naval Control effect.
+				if (!pControlUnit->isAlwaysHostile(pControlPlot) &&
+					!pMovingUnit->isEnemy(pControlUnit->getTeam(), pControlPlot))
+				{
+					continue;
+				}
+
+				iExtraCost += iNavalControlCost;
+
+				if (iExtraCost >= iMaxExtraCost)
+				{
+					return iMaxExtraCost * GLOBAL_DEFINE_MOVE_DENOMINATOR;
+				}
+			}
+		}
+	}
+
+	return iExtraCost * GLOBAL_DEFINE_MOVE_DENOMINATOR;
+}
+// WTP, Schmiddie, Naval Control Movement - END
+
 #ifndef CHECK_GLOBAL_CONSTANTS
 int MAX_VISIBILITY_RANGE_PLOT;
 int MAX_VISIBILITY_RANGE_PLOT_BONUS;
@@ -317,7 +415,7 @@ void CvPlot::doTurn()
 		PlayerTypes BarbarianPlayerType = GC.getGameINLINE().getBarbarianPlayer();
 
 		//remove Animal Goodies in Native Territory
-		if (getOwner() != NO_PLAYER)
+		if (getOwnerINLINE() != NO_PLAYER)
 		{
 			removeGoody();
 		}
@@ -386,7 +484,7 @@ void CvPlot::doTurn()
 		PlayerTypes BarbarianPlayerType = GC.getGameINLINE().getBarbarianPlayer();
 
 		//remove Hostile Native Goodies in Native Territory
-		if (getOwner() != NO_PLAYER)
+		if (getOwnerINLINE() != NO_PLAYER)
 		{
 			removeGoody();
 		}
@@ -417,7 +515,7 @@ void CvPlot::doTurn()
 		PlayerTypes BarbarianPlayerType = GC.getGameINLINE().getBarbarianPlayer();
 
 		//remove Raider Goodies in Native Territory
-		if (getOwner() != NO_PLAYER)
+		if (getOwnerINLINE() != NO_PLAYER)
 		{
 			removeGoody();
 		}
@@ -1589,7 +1687,7 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, C
 
 	if(pUnit != NULL)
 	{
-		if(!pUnit->isOnMap())
+		if(!pUnit->isOnMap_())
 		{
 			return;
 		}
@@ -1848,7 +1946,7 @@ void CvPlot::updateSight(bool bIncrement)
 	for (CLLNode<IDInfo>* pUnitNode = headUnitNode(); pUnitNode != NULL; pUnitNode = nextUnitNode(pUnitNode))
 	{
 		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
-		if (pLoopUnit != NULL && pLoopUnit->isOnMap())
+		if (pLoopUnit != NULL && pLoopUnit->isOnMap_())
 		{
 			changeAdjacentSight(pLoopUnit->getTeam(), pLoopUnit->visibilityRange(), bIncrement, pLoopUnit);
 		}
@@ -2403,32 +2501,35 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 					return false;
 				}
 			}
-			//R&R, ray, preventing exploit to build Monasteries or Forts directly next to a Native Village in own culture - START
-			//still allowing to build Monasteries and Forts next to own cities
+			// R&R, ray, preventing exploit to build Monasteries or Forts directly next to a Native Village in own culture - START
+			// WTP: allow Monasteries next to Native Villages, but keep blocking Forts and other OutsideBorders improvements
 			else
 			{
 				if (GC.getImprovementInfo(eImprovement).isOutsideBorders())
 				{
-					bool bFoundNeighbourCity = false;
-					for (int i = 0; i < NUM_DIRECTION_TYPES; ++i)
+					if (eImprovement != GC.getInfoTypeForString("IMPROVEMENT_MONASTERY"))
 					{
-						const CvPlot* const pLoopPlot = ::plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes) i);
-						if (pLoopPlot != NULL && pLoopPlot->getTeam() != GET_PLAYER(ePlayer).getTeam())
+						bool bFoundNeighbourCity = false;
+						for (int i = 0; i < NUM_DIRECTION_TYPES; ++i)
 						{
-							if (pLoopPlot->isCity())
+							const CvPlot* const pLoopPlot = ::plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes) i);
+							if (pLoopPlot != NULL && pLoopPlot->getTeam() != GET_PLAYER(ePlayer).getTeam())
 							{
-								bFoundNeighbourCity = true;
-								break;
+								if (pLoopPlot->isCity())
+								{
+									bFoundNeighbourCity = true;
+									break;
+								}
 							}
 						}
-					}
-					if (bFoundNeighbourCity)
-					{
-						return false;
+						if (bFoundNeighbourCity)
+						{
+							return false;
+						}
 					}
 				}
 			}
-			//R&R, ray, preventing exploit to build directly next to a Native Village in own culture - END
+			// R&R, ray, preventing exploit to build directly next to a Native Village in own culture - END
 
 
 			//R&R, vetiarvind, Super Forts begin *AI_worker* - prevent workers from two different players from building a fort in the same plot
@@ -2440,7 +2541,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 				while (pUnitNode != NULL)
 				{
 					CvUnit* const pLoopUnit = getUnitNodeLoop(pUnitNode);
-					if (pLoopUnit != NULL && pLoopUnit->getOwner() != ePlayer)
+					if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() != ePlayer)
 					{
 						if(pLoopUnit->getBuildType() != NO_BUILD)
 						{
@@ -2544,6 +2645,13 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 			return false;
 		}
 		// R&R, ray, one Route Type after the other - START
+
+		// WTP: the colonial AI builds the first road level only, it is enough (its pioneers upgraded roads early and were
+		// missing for the improvements)
+		if (ePlayer != NO_PLAYER && GC.getRouteInfo(eRoute).getValue() > 1 && GET_PLAYER(ePlayer).AI_isWorkforcePlanned())
+		{
+			return false;
+		}
 
 		//WTP, ray, Large Rivers - START
 		// no routes on Large Rivers
@@ -2766,7 +2874,7 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 	{
 		pLoopUnit = getUnitNodeLoop(pUnitNode);
 
-		if (pLoopUnit != NULL && pLoopUnit->isOnMap() && !pLoopUnit->isCargo())
+		if (pLoopUnit != NULL && pLoopUnit->isOnMap_() && !pLoopUnit->isCargo())
 		{
 			if ((eOwner == NO_PLAYER) || (pLoopUnit->getOwnerINLINE() == eOwner))
 			{
@@ -2808,7 +2916,7 @@ bool CvPlot::hasDefender(bool bCheckCanAttack, PlayerTypes eOwner, PlayerTypes e
 	{
 		pLoopUnit = getUnitNodeLoop(pUnitNode);
 
-		if (pLoopUnit != NULL && pLoopUnit->isOnMap() && !pLoopUnit->isCargo())
+		if (pLoopUnit != NULL && pLoopUnit->isOnMap_() && !pLoopUnit->isCargo())
 		{
 			if ((eOwner == NO_PLAYER) || (pLoopUnit->getOwnerINLINE() == eOwner))
 			{
@@ -3003,6 +3111,57 @@ void CvPlot::changeCultureRangeForts(PlayerTypes ePlayer, int iChange)
 bool CvPlot::isWithinFortCultureRange(PlayerTypes ePlayer) const
 {
 	return (getCultureRangeForts(ePlayer) > 0);
+}
+
+int CvPlot::getFortCultureStrength(PlayerTypes ePlayer) const
+{
+	if (!isWithinFortCultureRange(ePlayer))
+	{
+		return 0;
+	}
+
+	int iBestStrength = 0;
+	int iMaxRange = 0;
+
+	for (int iI = 0; iI < GC.getNumImprovementInfos(); ++iI)
+	{
+		CvImprovementInfo& kImprovement = GC.getImprovementInfo((ImprovementTypes)iI);
+
+		if (kImprovement.isActsAsCity())
+		{
+			iMaxRange = std::max(iMaxRange, kImprovement.getCultureRange());
+		}
+	}
+
+	for (int iDX = -iMaxRange; iDX <= iMaxRange; ++iDX)
+	{
+		for (int iDY = -iMaxRange; iDY <= iMaxRange; ++iDY)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+
+			if (pLoopPlot != NULL && pLoopPlot->getOwnerINLINE() == ePlayer)
+			{
+				ImprovementTypes eImprovement = pLoopPlot->getImprovementType();
+
+				if (eImprovement != NO_IMPROVEMENT)
+				{
+					CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
+
+					if (kImprovement.isActsAsCity())
+					{
+						int iCultureRange = kImprovement.getCultureRange();
+
+						if (plotDistance(0, 0, iDX, iDY) <= iCultureRange)
+						{
+							iBestStrength = std::max(iBestStrength, kImprovement.getCulture());
+						}
+					}
+				}
+			}
+		}
+	}
+
+	return iBestStrength;
 }
 
 void CvPlot::changeCultureRangeFortsWithinRange(PlayerTypes ePlayer, int iChange, int iRange, bool bUpdate)
@@ -3460,6 +3619,7 @@ int CvPlot::defenseModifier(TeamTypes eDefender, bool bHelp) const
 
 // bAssumeRevealed=true will allow a unit (AI or player controlled) to use the actual cost rather
 // than the worst-case estimate if not revealed
+// WTP, Schmiddie, Naval Control Movement - START
 int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot,
 	bool bAssumeRevealed) const // advc.001i
 {
@@ -3554,7 +3714,7 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot,
 	if (bHasTerrainCost)
 	{
 		if (((getFeatureType() == NO_FEATURE) ? pUnit->isTerrainDoubleMove(getTerrainType()) : pUnit->isFeatureDoubleMove(getFeatureType())) ||
-			((isHills() || isPeak()) && pUnit->isHillsDoubleMove()))
+			((isHills() || isPeak()) && pUnit->isHillOrPeakDoubleMove()))
 		{
 			iRegularCost /= 2;
 		}
@@ -3692,16 +3852,17 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot,
 		iRouteCost = MAX_INT;
 		iRouteFlatCost = MAX_INT;
 	}
-	/*if (isAdjacentNonrevealed(GC.getGameINLINE().getActiveTeam()))
-	{
-		if (pUnit->getTerrainMovementCostModifier(getTerrainType()) != 0)
-		{
-			iRegularCost *= pUnit->getTerrainMovementCostModifier(getTerrainType()) / 100;
-		}
-	}*/
-	return std::max(1, std::min(iRegularCost, std::min(iRouteCost, iRouteFlatCost)));
-}
 
+	int iMovementCost = std::max(1, std::min(iRegularCost, std::min(iRouteCost, iRouteFlatCost)));
+
+	if (!USE_CLASSIC_MOVEMENT_SYSTEM)
+	{
+		iMovementCost += navalControlMovementCost(pUnit);
+	}
+
+	return iMovementCost;
+}
+// WTP, Schmiddie, Naval Control Movement - END
 bool CvPlot::isAdjacentOwned() const
 {
 	CvPlot* pAdjacentPlot;
@@ -3825,6 +3986,7 @@ PlayerTypes CvPlot::calculateCulturalOwner() const
 	}
 
 	int iBestCulture = 0;
+	int iBestFortStrength = 0;
 	PlayerTypes eBestPlayer = NO_PLAYER;
 
 	//calculate who deserves to own this plot
@@ -3832,26 +3994,60 @@ PlayerTypes CvPlot::calculateCulturalOwner() const
 	{
 		if (GET_PLAYER((PlayerTypes)iI).isAlive())
 		{
-			int iCulture = getCulture((PlayerTypes)iI);
+			PlayerTypes ePlayer = (PlayerTypes)iI;
+			int iCulture = getCulture(ePlayer);
+			int iFortStrength = getFortCultureStrength(ePlayer);
 
-			if (iCulture > 0)
+			if (iCulture > 0 || iFortStrength > 0)
 			{
 				// Super Forts begin *culture* - modified if statement
-				if (isWithinCultureRange((PlayerTypes)iI) || isWithinFortCultureRange((PlayerTypes)iI))
+				if (isWithinCultureRange(ePlayer) || isWithinFortCultureRange(ePlayer))
 				//if (isWithinCultureRange((PlayerTypes)iI)) - Original Code
 				// Super Forts end
 				{
-					if (eBestPlayer != NO_PLAYER && GET_PLAYER(eBestPlayer).isNative() && GET_PLAYER((PlayerTypes)iI).getDominateNativeBordersCount() > 0)
+					if (eBestPlayer != NO_PLAYER)
+					{
+						int iCurrentFortStrength = iFortStrength;
+						int iCurrentBestFortStrength = iBestFortStrength;
+
+						// Limit Territorial Influence:
+						// Fort dominance is ignored only between a native player and
+						// a non-native player who has released this plot.
+						if (GET_PLAYER(eBestPlayer).isNative() && !GET_PLAYER(ePlayer).isNative() && isNotCulture(ePlayer))
+						{
+							iCurrentFortStrength = 0;
+						}
+						else if (!GET_PLAYER(eBestPlayer).isNative() && GET_PLAYER(ePlayer).isNative() && isNotCulture(eBestPlayer))
+						{
+							iCurrentBestFortStrength = 0;
+						}
+
+						if (iCurrentFortStrength > iCurrentBestFortStrength)
+						{
+							iBestCulture = iCulture;
+							iBestFortStrength = iFortStrength;
+							eBestPlayer = ePlayer;
+							continue;
+						}
+						else if (iCurrentFortStrength < iCurrentBestFortStrength)
+						{
+							continue;
+						}
+					}
+
+					if (eBestPlayer != NO_PLAYER && GET_PLAYER(eBestPlayer).isNative() && GET_PLAYER(ePlayer).getDominateNativeBordersCount() > 0)
 					{
 						iBestCulture = iCulture;
-						eBestPlayer = ((PlayerTypes)iI);
+						iBestFortStrength = iFortStrength;
+						eBestPlayer = ePlayer;
 					}
-					else if (eBestPlayer == NO_PLAYER || GET_PLAYER(eBestPlayer).getDominateNativeBordersCount() == 0 || !GET_PLAYER((PlayerTypes)iI).isNative())
+					else if (eBestPlayer == NO_PLAYER || GET_PLAYER(eBestPlayer).getDominateNativeBordersCount() == 0 || !GET_PLAYER(ePlayer).isNative())
 					{
 						if ((iCulture > iBestCulture) || ((iCulture == iBestCulture) && (getOwnerINLINE() == iI)))
 						{
 							iBestCulture = iCulture;
-							eBestPlayer = ((PlayerTypes)iI);
+							iBestFortStrength = iFortStrength;
+							eBestPlayer = ePlayer;
 						}
 					}
 				}
@@ -4684,7 +4880,7 @@ bool CvPlot::isNorthernHemisphere() const
 
 int CvPlot::getFOWIndex() const
 {
-	return ((((GC.getMap().getGridHeight() - 1) - getY_INLINE()) * GC.getMap().getGridWidth() * LANDSCAPE_FOW_RESOLUTION * LANDSCAPE_FOW_RESOLUTION) + (getX_INLINE() * LANDSCAPE_FOW_RESOLUTION));
+	return ((((GC.getMap().getGridHeightINLINE() - 1) - getY_INLINE()) * GC.getMap().getGridWidthINLINE() * LANDSCAPE_FOW_RESOLUTION * LANDSCAPE_FOW_RESOLUTION) + (getX_INLINE() * LANDSCAPE_FOW_RESOLUTION));
 }
 
 
@@ -6571,7 +6767,9 @@ void CvPlot::updateWorkingCity()
 					{
 						// XXX use getGameTurnAcquired() instead???
 						if ((pBestCity == NULL) ||
-							(!pLoopCity->isHuman() && (pLoopCity->getGameTurnAcquired() < pBestCity->getGameTurnAcquired())) ||
+							(!pLoopCity->isHuman() &&
+							 !GET_PLAYER(pLoopCity->getOwnerINLINE()).isNative() &&
+							 (pLoopCity->getGameTurnAcquired() < pBestCity->getGameTurnAcquired())) ||
 							  (GC.getCityPlotPriority()[iI] < GC.getCityPlotPriority()[iBestPlot]) ||
 							  ((GC.getCityPlotPriority()[iI] == GC.getCityPlotPriority()[iBestPlot]) &&
 							   ((pLoopCity->getGameTurnFounded() < pBestCity->getGameTurnFounded()) ||
@@ -6873,6 +7071,16 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 		}
 	}
 
+	FeatureTypes eFeature = getFeatureType();
+
+	if (eFeature != NO_FEATURE)
+	{
+		if (GC.getFeatureInfo(eFeature).getYieldChange(eYield) > 0)
+		{
+			iYield += GC.getImprovementInfo(eImprovement).getFeatureYieldIncrease(eFeature);
+		}
+	}
+
 	if (GC.getImprovementInfo(eImprovement).getYieldIncrease(eYield) != 0)
 	{
 		TeamTypes eTeam = NO_TEAM;
@@ -6992,6 +7200,64 @@ int CvPlot::calculatePotentialYield(YieldTypes eYield, PlayerTypes ePlayer, Impr
 			}
 		}
 		// R&R, ray, Landplot Yields - END
+		// WTP, Schmiddie, Gift of Native Knowledge - START
+		if (!isWater() && !isImpassable())
+		{
+			CvCity* pWorkingCity = getWorkingCity();
+
+			if (pWorkingCity != NULL)
+			{
+				CvWString szScriptData = pWorkingCity->getScriptData();
+
+				if (eYield == YIELD_FOOD)
+				{
+					if (szScriptData.find(L"[[WTP_GIFT_NATIVE_KNOWLEDGE_FARM=1]]") != CvWString::npos)
+					{
+						if (eImprovement == GC.getInfoTypeForString("IMPROVEMENT_FARM") ||
+							eImprovement == GC.getInfoTypeForString("IMPROVEMENT_LARGE_FARM"))
+						{
+							iYield += 2;
+						}
+					}
+				}
+
+				if (szScriptData.find(L"[[WTP_GIFT_NATIVE_KNOWLEDGE_PLANTATION=1]]") != CvWString::npos)
+				{
+					if (!isPeak() && !isCity())
+					{
+						if (iYield > 0)
+						{
+							if (eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_RICE") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_CASSAVA") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_HEMP") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_FLAX") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_COCOA_FRUITS") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_COFFEE_BERRIES") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_PEANUTS") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_TOBACCO") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_YERBA_LEAVES") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_COTTON") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_INDIGO") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_COCHINEAL") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_RED_PEPPER") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_VANILLA_PODS") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_BARLEY") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_SUGAR") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_FRUITS") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_GRAPES") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_OLIVES") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_RAPE") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_COCA_LEAVES") ||
+								eYield == (YieldTypes)GC.getInfoTypeForString("YIELD_KAUTSCHUK"))
+							{
+								iYield += 2;
+							}
+						}
+					}
+				}
+			}
+		}
+		// WTP, Schmiddie, Gift of Native Knowledge - END
 
 		if (isWater())
 		{
@@ -7404,6 +7670,11 @@ void CvPlot::updateYield(bool bUpdateCity)
 
 int CvPlot::getCulture(PlayerTypes eIndex) const
 {
+	if (isNotCulture(eIndex))
+	{
+		return 0;
+	}
+
 	return m_em_iCulture.get(eIndex);
 }
 
@@ -7426,6 +7697,60 @@ int CvPlot::countTotalCulture() const
 	return iTotalCulture;
 }
 
+
+bool CvPlot::isNotCulture(PlayerTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "iIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_PLAYERS, "iIndex is expected to be within maximum bounds (invalid Index)");
+
+	return m_em_bNotCulture.get(eIndex);
+}
+
+bool CvPlot::canSetNotCulture(PlayerTypes eIndex) const
+{
+	CvCity* pCity;
+	CvPlot* pAdjacentPlot;
+
+	FAssertMsg(eIndex >= 0, "iIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_PLAYERS, "iIndex is expected to be within maximum bounds (invalid Index)");
+
+	pCity = getPlotCity();
+
+	if (pCity != NULL)
+	{
+		return pCity->isNative();
+	}
+
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; ++iI)
+	{
+		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
+
+		if (pAdjacentPlot != NULL)
+		{
+			pCity = pAdjacentPlot->getPlotCity();
+
+			if (pCity != NULL && !pCity->isNative())
+			{
+				return false;
+			}
+		}
+	}
+
+	return true;
+}
+
+void CvPlot::setNotCulture(PlayerTypes eIndex, bool bNewValue)
+{
+	PROFILE_FUNC();
+
+	FAssertMsg(eIndex >= 0, "iIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_PLAYERS, "iIndex is expected to be within maximum bounds (invalid Index)");
+
+	if (!bNewValue || canSetNotCulture(eIndex))
+	{
+		m_em_bNotCulture.set(eIndex, bNewValue);
+	}
+}
 
 TeamTypes CvPlot::findHighestCultureTeam() const
 {
@@ -7552,7 +7877,21 @@ int CvPlot::getBuyCultureAmount(PlayerTypes ePlayer) const
 
 int CvPlot::getBuyPrice(PlayerTypes ePlayer) const
 {
-	int iBuyPrice = getBuyCultureAmount(ePlayer) * GC.getDefineINT("BUY_PLOT_BASE_CULTURE_COST");
+	int iBuyCultureAmount = getBuyCultureAmount(ePlayer);
+
+	// WTP, Schmiddie, Native Land Price Scaling - START
+	if (getOwnerINLINE() != NO_PLAYER && GET_PLAYER(getOwnerINLINE()).isNative())
+	{
+		const int iFullCulturePriceThreshold = 200;
+
+		if (iBuyCultureAmount > iFullCulturePriceThreshold)
+		{
+			iBuyCultureAmount = iFullCulturePriceThreshold + (iBuyCultureAmount - iFullCulturePriceThreshold) / 5;
+		}
+	}
+	// WTP, Schmiddie, Native Land Price Scaling - END
+
+	int iBuyPrice = iBuyCultureAmount * GC.getDefineINT("BUY_PLOT_BASE_CULTURE_COST");
 
 	int iModifier = 100;
 	if (getOwnerINLINE() != NO_PLAYER)
@@ -7715,11 +8054,12 @@ void CvPlot::changeVisibilityCount(TeamTypes eTeam, int iChange, InvisibleTypes 
 		bOldVisible = isVisible(eTeam, false);
 
 		m_em_iVisibilityCount.add(eTeam, iChange);
-		FAssert(getVisibilityCount(eTeam) >= 0);
 		//R&R mod, vetiarvind, bug fix for visibilty going below zero. - start
 		if(m_em_iVisibilityCount.get(eTeam) < 0)
 			m_em_iVisibilityCount.set(eTeam, 0);
 		//R&R mod, vetiarvind, bug fix for visibilty going below zero. - end
+
+		FAssert(getVisibilityCount(eTeam) >= 0);
 
 		if (eSeeInvisible != NO_INVISIBLE)
 		{
@@ -9060,7 +9400,7 @@ void CvPlot::doCulture()
 						CvUnit* pLoopUnit = getUnitNodeLoop(pUnitNode);
 						if (pLoopUnit != NULL && pLoopUnit->canDefend(this)) //R&R mod, vetiarvind, super forts merge, added null check
 						{
-							if (pLoopUnit->getOwner() == getOwnerINLINE())
+							if (pLoopUnit->getOwnerINLINE() == getOwnerINLINE())
 							{
 								bDefenderFound = true;
 								break;
@@ -10005,8 +10345,7 @@ const char* CvPlot::getResourceLayerIcon(ResourceLayerOptions eOption, CvWString
 				UnitClassTypes eUnitClass = (UnitClassTypes) pCity->getTeachUnitClass();
 				if (eUnitClass != NO_UNITCLASS)
 				{
-					//UnitTypes eUnit = (UnitTypes) GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getCivilizationUnits(eUnitClass);
-					UnitTypes eUnit = (UnitTypes)GC.getUnitClassInfo(eUnitClass).getDefaultUnitIndex(); // Ramstormp, PTSD, No Native Fiskers
+					UnitTypes eUnit = (UnitTypes)GC.getUnitClassInfo(eUnitClass).getDefaultUnitIndex();
 					if (eUnit != NO_UNIT)
 					{
 						szIcon = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getUnitButton(eUnit);
@@ -10213,7 +10552,7 @@ void CvPlot::doFort()
 	CvUnit* pDefenseUnit = getFortDefender();
 	if(pDefenseUnit == NULL)
 		return;
-	PlayerTypes FortOwner = pDefenseUnit->getOwner();
+	PlayerTypes FortOwner = pDefenseUnit->getOwnerINLINE();
 
 	bool alreadyFired = false;
 
@@ -10378,11 +10717,11 @@ void CvPlot::doMonastery()
 		return;
 
 	bool hasExpertMissionary = missionaryUnit->getUnitInfo().getMissionaryRateModifier() > 0;
-	PlayerTypes MonasteryOwner = missionaryUnit->getOwner();
+	PlayerTypes MonasteryOwner = missionaryUnit->getOwnerINLINE();
 
 	//WTP, ray, fix for Monasteries not Growing by giving them Culture - START
 	//if(getOwner() == NO_PLAYER)
-	if(getOwner() != MonasteryOwner)
+	if(getOwnerINLINE() != MonasteryOwner)
 	{
 		if (getCulture(MonasteryOwner) < GC.getDefineINT("FREE_CITY_CULTURE"))
 		{
@@ -10392,6 +10731,26 @@ void CvPlot::doMonastery()
 		setOwner(MonasteryOwner, true);
 	}
 	//WTP, ray, fix for Monasteries not Growing by giving them Culture - END
+	//WTP, Schmiddie, Monasteries generate religion points with stationed missionary - START
+	if (MonasteryOwner != NO_PLAYER)
+	{
+		int iReligionPoints = 0;
+
+		if (getImprovementType() == GC.getInfoTypeForString("IMPROVEMENT_MONASTERY"))
+		{
+			iReligionPoints = 5;
+		}
+		else if (getImprovementType() == GC.getInfoTypeForString("IMPROVEMENT_LARGE_MONASTERY"))
+		{
+			iReligionPoints = 10;
+		}
+
+		if (iReligionPoints > 0)
+		{
+			GET_TEAM(GET_PLAYER(MonasteryOwner).getTeam()).changeFatherPoints(FATHER_POINT_RELIGION, iReligionPoints);
+		}
+	}
+	//WTP, Schmiddie, Monasteries generate religion points with stationed missionary - END
 
 	bool alreadyDoneMonastery = false;
 
@@ -10769,7 +11128,27 @@ int CvPlot::getTurnDamage() const
 	return 0;
 }
 
+// WTP: a water plot next to a colony of ePlayer. The AI avoids plots with turn damage (storms), but a damaging feature
+// (e.g. a stone reef) can be the only water access of a colony; ships of the owner may pass such a harbour entrance
+bool CvPlot::isHarbourEntranceOf(PlayerTypes ePlayer) const
+{
+	if (!isWater())
+		return false;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; ++iI)
+	{
+		const CvPlot* const pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
+		if (pAdjacentPlot != NULL && pAdjacentPlot->isCity() && pAdjacentPlot->getOwnerINLINE() == ePlayer)
+			return true;
+	}
+	return false;
+}
+
 EXE_Plot CvPlot::EXE()
 {
 	return EXE_Plot(*this);
 }
+
+CvCityAI * CvPlot::AI_getPlotCity() const
+{
+	return static_cast<CvCityAI*>(getPlotCity());
+} // </advc.003u>

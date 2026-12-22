@@ -1,0 +1,808 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts taken from WTP-Resettled for the ported AI, automation, UI and Territorial Influence features -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_ATTACH_LEADER</Tag>
+		<English>Assigns this commander to an eligible unit. The commander can later be detached from the unit.</English>
+		<German>Der Befehlshaber wird einer geeigneten Einheit zugeteilt und kann später wieder von ihr abkommandiert werden.</German>
+		<Russian>Назначает этого командира в выбранный отряд. Впоследствии командира можно будет убрать из отряда.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_DISPLACED</Tag>
+		<English>%s1 makes room in %s2 for %s3 and stands on the colony plot.</English>
+		<Portuguese>%s1 dá lugar em %s2 a %s3 e fica no terreno da colônia.</Portuguese>
+		<French>%s1 cède sa place à %s3 dans %s2 et attend sur la case de la colonie.</French>
+		<German>%s1 macht in %s2 Platz für %s3 und steht auf dem Stadtfeld.</German>
+		<Italian>%s1 lascia il posto a %s3 a %s2 e resta sulla casella della colonia.</Italian>
+		<Spanish>%s1 deja su puesto en %s2 a %s3 y queda en la casilla de la colonia.</Spanish>
+		<Russian>%s1 уступает место в %s2 для %s3 и стоит на клетке колонии.</Russian>
+		<Hungarian>%s1 átadja a helyét %s2 kolóniában %s3 számára, és a kolónia mezőjén áll.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_JOINED</Tag>
+		<English>%s1 now works as %s2 in %s3.</English>
+		<Portuguese>%s1 agora trabalha como %s2 em %s3.</Portuguese>
+		<French>%s1 travaille maintenant comme %s2 à %s3.</French>
+		<German>%s1 arbeitet jetzt als %s2 in %s3.</German>
+		<Italian>%s1 ora lavora come %s2 a %s3.</Italian>
+		<Spanish>%s1 ahora trabaja como %s2 en %s3.</Spanish>
+		<Russian>%s1 теперь работает как %s2 в %s3.</Russian>
+		<Hungarian>%s1 mostantól %s2 munkát végez itt: %s3.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_MENU_FOOD_SHORTAGE</Tag>
+		<English> - food short</English>
+		<Portuguese> - comida escassa</Portuguese>
+		<French> - nourriture rare</French>
+		<German> - Knappe Nahrung</German>
+		<Italian> - cibo scarso</Italian>
+		<Spanish> - comida escasa</Spanish>
+		<Russian> - нехватка еды</Russian>
+		<Hungarian> - kevés élelem</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_MENU_HAPPINESS</Tag>
+		<English> - happiness with those on their way %d1</English>
+		<Portuguese> - felicidade com os a caminho %d1</Portuguese>
+		<French> - bonheur avec ceux en route %d1</French>
+		<German> - Zufriedenheit mit den Geplanten %d1</German>
+		<Italian> - soddisfazione con quelli in arrivo %d1</Italian>
+		<Spanish> - satisfacción con los que van en camino %d1</Spanish>
+		<Russian> - счастье с теми, кто в пути, %d1</Russian>
+		<Hungarian> - boldogság az úton lévőkkel %d1</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_MENU_LOW_FOOD</Tag>
+		<English> - little [ICON_FOOD]</English>
+		<Portuguese> - pouca [ICON_FOOD]</Portuguese>
+		<French> - peu de [ICON_FOOD]</French>
+		<German> - wenig [ICON_FOOD]</German>
+		<Italian> - poco [ICON_FOOD]</Italian>
+		<Spanish> - poca [ICON_FOOD]</Spanish>
+		<Russian> - мало [ICON_FOOD]</Russian>
+		<Hungarian> - kevés [ICON_FOOD]</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_MENU_SELECTION</Tag>
+		<English>%s1 in %s2: %d3 gold per turn, %d4 turns away</English>
+		<Portuguese>%s1 em %s2: %d3 de ouro por turno, a %d4 turnos</Portuguese>
+		<French>%s1 à %s2 : %d3 pièces d'or par tour, à %d4 tours</French>
+		<German>%s1 in %s2: %d3 Gold pro Runde, %d4 Runden entfernt</German>
+		<Italian>%s1 a %s2: %d3 monete d'oro per turno, a %d4 turni</Italian>
+		<Spanish>%s1 en %s2: %d3 de oro por turno, a %d4 turnos</Spanish>
+		<Russian>%s1 в %s2: %d3 золота за ход, %d4 ходов пути</Russian>
+		<Hungarian>%s1 itt: %s2: %d3 arany körönként, %d4 kör távolságra</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_MENU_SELECTION_NO_GOLD</Tag>
+		<English>%s1 in %s2: %d3 turns away</English>
+		<Portuguese>%s1 em %s2: a %d3 turnos</Portuguese>
+		<French>%s1 à %s2 : à %d3 tours</French>
+		<German>%s1 in %s2: %d3 Runden entfernt</German>
+		<Italian>%s1 a %s2: a %d3 turni</Italian>
+		<Spanish>%s1 en %s2: a %d3 turnos</Spanish>
+		<Russian>%s1 в %s2: %d3 ходов пути</Russian>
+		<Hungarian>%s1 itt: %s2: %d3 kör távolságra</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_MENU_SELECTION_NO_GOLD_REPLACE</Tag>
+		<English>%s1 in %s2: %d3 turns away (replaces %s4)</English>
+		<Portuguese>%s1 em %s2: a %d3 turnos (substitui %s4)</Portuguese>
+		<French>%s1 à %s2 : à %d3 tours (remplace %s4)</French>
+		<German>%s1 in %s2: %d3 Runden entfernt (ersetzt %s4)</German>
+		<Italian>%s1 a %s2: a %d3 turni (sostituisce %s4)</Italian>
+		<Spanish>%s1 en %s2: a %d3 turnos (sustituye a %s4)</Spanish>
+		<Russian>%s1 в %s2: %d3 ходов пути (заменяет %s4)</Russian>
+		<Hungarian>%s1 itt: %s2: %d3 kör távolságra (%s4 helyére)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_MENU_SELECTION_REPLACE</Tag>
+		<English>%s1 in %s2: %d3 gold per turn, %d4 turns away (replaces %s5)</English>
+		<Portuguese>%s1 em %s2: %d3 de ouro por turno, a %d4 turnos (substitui %s5)</Portuguese>
+		<French>%s1 à %s2 : %d3 pièces d'or par tour, à %d4 tours (remplace %s5)</French>
+		<German>%s1 in %s2: %d3 Gold pro Runde, %d4 Runden entfernt (ersetzt %s5)</German>
+		<Italian>%s1 a %s2: %d3 monete d'oro per turno, a %d4 turni (sostituisce %s5)</Italian>
+		<Spanish>%s1 en %s2: %d3 de oro por turno, a %d4 turnos (sustituye a %s5)</Spanish>
+		<Russian>%s1 в %s2: %d3 золота за ход, %d4 ходов пути (заменяет %s5)</Russian>
+		<Hungarian>%s1 itt: %s2: %d3 arany körönként, %d4 kör távolságra (%s5 helyére)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_MENU_TITLE</Tag>
+		<English>Which job for %s1?</English>
+		<Portuguese>Qual trabalho para %s1?</Portuguese>
+		<French>Quel emploi pour %s1 ?</French>
+		<German>Welcher Job für %s1?</German>
+		<Italian>Quale lavoro per %s1?</Italian>
+		<Spanish>¿Qué trabajo para %s1?</Spanish>
+		<Russian>Какую работу дать %s1?</Russian>
+		<Hungarian>Milyen munka legyen %s1 számára?</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_NONE</Tag>
+		<English>%s1 finds no suitable job in your colonies. Only colonies switched on for it in the city screen take colonists.</English>
+		<Portuguese>%s1 não encontra nenhum trabalho adequado nas suas colônias. Só as colônias ativadas para isso na tela da cidade recebem colonos.</Portuguese>
+		<French>%s1 ne trouve aucun emploi convenable dans vos colonies. Seules les colonies activées pour cela dans l'écran de la ville reçoivent des colons.</French>
+		<German>%s1 findet keine passende Arbeit in deinen Kolonien. Nur im Stadtbildschirm dafür eingeschaltete Kolonien bekommen Kolonisten.</German>
+		<Italian>%s1 non trova un lavoro adatto nelle tue colonie. Solo le colonie attivate per questo nella schermata della città ricevono coloni.</Italian>
+		<Spanish>%s1 no encuentra ningún trabajo adecuado en tus colonias. Solo las colonias activadas para ello en la pantalla de la ciudad reciben colonos.</Spanish>
+		<Russian>%s1 не находит подходящей работы в ваших колониях. Колонистов получают только колонии, включённые для этого на экране города.</Russian>
+		<Hungarian>%s1 nem talál megfelelő munkát a kolóniáidban. Csak a városképernyőn ehhez bekapcsolt kolóniák kapnak telepeseket.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_TARGET</Tag>
+		<English>%s1 goes to %s2 to work as %s3 (%d4 turns, about %d5 gold per turn).</English>
+		<Portuguese>%s1 vai para %s2 para trabalhar como %s3 (%d4 turnos, cerca de %d5 de ouro por turno).</Portuguese>
+		<French>%s1 se rend à %s2 pour travailler comme %s3 (%d4 tours, environ %d5 pièces d'or par tour).</French>
+		<German>%s1 geht nach %s2 und arbeitet dort als %s3 (%d4 Runden, etwa %d5 Gold pro Runde).</German>
+		<Italian>%s1 va a %s2 per lavorare come %s3 (%d4 turni, circa %d5 monete d'oro per turno).</Italian>
+		<Spanish>%s1 va a %s2 para trabajar como %s3 (%d4 turnos, unos %d5 de oro por turno).</Spanish>
+		<Russian>%s1 направляется в %s2, чтобы работать как %s3 (%d4 ход., около %d5 золота за ход).</Russian>
+		<Hungarian>%s1 %s2 felé indul, hogy ott %s3 legyen (%d4 kör, körönként kb. %d5 arany).</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTO_ASSIGN_UNREACHABLE</Tag>
+		<English>%s1 cannot reach %s2 and looks for another job.</English>
+		<Portuguese>%s1 não consegue chegar a %s2 e procura outro trabalho.</Portuguese>
+		<French>%s1 ne peut pas atteindre %s2 et cherche un autre emploi.</French>
+		<German>%s1 kann %s2 nicht erreichen und sucht eine andere Arbeit.</German>
+		<Italian>%s1 non riesce a raggiungere %s2 e cerca un altro lavoro.</Italian>
+		<Spanish>%s1 no puede llegar a %s2 y busca otro trabajo.</Spanish>
+		<Russian>%s1 не может добраться до %s2 и ищет другую работу.</Russian>
+		<Hungarian>%s1 nem tudja elérni %s2 kolóniát, és másik munkát keres.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_TRANSPORT_TO_MENU_SELECTION</Tag>
+		<English>%s1 (%d2) - Happiness %d3</English>
+		<Portuguese>%s1 (%d2) - Felicidade %d3</Portuguese>
+		<French>%s1 (%d2) - Bonheur %d3</French>
+		<German>%s1 (%d2) - Zufriedenheit %d3</German>
+		<Italian>%s1 (%d2) - Soddisfazione %d3</Italian>
+		<Spanish>%s1 (%d2) - Satisfacción %d3</Spanish>
+		<Russian>%s1 (%d2) - Счастье %d3</Russian>
+		<Hungarian>%s1 (%d2) - Boldogság %d3</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_TRANSPORT_TO_MENU_SELECTION_PLANNED</Tag>
+		<English>%s1 (%d2) - Happiness %d3, with %d5 on their way %d4</English>
+		<Portuguese>%s1 (%d2) - Felicidade %d3, com %d5 a caminho %d4</Portuguese>
+		<French>%s1 (%d2) - Bonheur %d3, avec %d5 en route %d4</French>
+		<German>%s1 (%d2) - Zufriedenheit %d3, mit %d5 unterwegs %d4</German>
+		<Italian>%s1 (%d2) - Soddisfazione %d3, con %d5 in arrivo %d4</Italian>
+		<Spanish>%s1 (%d2) - Satisfacción %d3, con %d5 en camino %d4</Spanish>
+		<Russian>%s1 (%d2) - Счастье %d3, с %d5 в пути %d4</Russian>
+		<Hungarian>%s1 (%d2) - Boldogság %d3, %d5 úton lévővel %d4</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_TRANSPORT_TO_MENU_TITLE</Tag>
+		<English>Transport to which colony?</English>
+		<Portuguese>Transportar para qual colônia?</Portuguese>
+		<French>Transporter vers quelle colonie ?</French>
+		<German>In welche Kolonie transportieren?</German>
+		<Italian>Trasportare in quale colonia?</Italian>
+		<Spanish>¿Transportar a qué colonia?</Spanish>
+		<Russian>В какую колонию перевезти?</Russian>
+		<Hungarian>Melyik kolóniába szállítsuk?</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FATHER_ALTERNATIVE_UNIT</Tag>
+		<English>[ICON_BULLET]Alternative available unit: [LINK=literal]%s1:1[\LINK]</English>
+		<Portuguese>[ICON_BULLET]Unidade alternativa disponível: [LINK=literal]%s1:1[\LINK]</Portuguese>
+		<German>[ICON_BULLET]Alternativ verfügbare Einheit: [LINK=literal]%s1:1[\LINK]</German>
+		<Russian>[ICON_BULLET]Альтернативный доступный юнит: [LINK=literal]%s1:1[\LINK]</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEATURE_DAMAGE</Tag>
+		<English>[ICON_BULLET]Units takes [COLOR_RED]%d1%% damage[COLOR_REVERT] each turn</English>
+		<Portuguese>[ICON_BULLET]As unidades sofrem [COLOR_RED]%d1%% de dano[COLOR_REVERT] a cada turno</Portuguese>
+		<Russian>[ICON_BULLET]Каждый ход получает [COLOR_RED]урон[COLOR_REVERT] в [COLOR_RED]%d1%%[COLOR_REVERT] от общего здоровья</Russian>
+		<Hungarian>[ICON_BULLET]Az egység [COLOR_RED]%d1%% sebzést szenved[COLOR_REVERT] minden körben</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GRANT_FREEDOM_CONFIRM</Tag>
+		<English>Do you want to grant this slave freedom?</English>
+		<German>Möchtest du diesen Sklaven in die Freiheit entlassen?</German>
+		<Russian>Желаете даровать этому рабу свободу?</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GRANT_FREEDOM_INDENTURED_CONFIRM</Tag>
+		<English>Do you really want to release this Indentured Servant from service for %d1 gold?</English>
+		<German>Möchtet Ihr diesen Fronarbeiter wirklich für %d1 Gold aus seinem Dienst freikaufen?</German>
+		<Russian>Вы действительно хотите освободить этого кабального слугу за %d1 золота?</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GRANT_FREEDOM_POW_CONFIRM</Tag>
+		<English>Do you really want to release this Prisoner of War into indentured service?</English>
+		<German>Möchtet Ihr diesen Kriegsgefangenen wirklich als Fronarbeiter in ein Dienstverhältnis entlassen?</German>
+		<Russian>Вы действительно хотите отдать этого военнопленного на кабальную службу?</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LBD_GRANT_FREEDOM</Tag>
+		<English>This slave has earned freedom through years of hard labor. Grant freedom now?</English>
+		<German>Dieser Sklave hat sich durch jahrelange harte Arbeit seine Freiheit verdient. Soll ihm nun die Freiheit gewährt werden?</German>
+		<Russian>Этот раб заслужил свободу годами тяжелого труда. Хотите освободить его?</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NATIVE_SUPPLY_REPORT_HOME</Tag>
+		<English>%s1 brings %s2 to %s3</English>
+		<Portuguese>%s1 leva %s2 para %s3</Portuguese>
+		<French>%s1 apporte %s2 à %s3</French>
+		<German>%s1 bringt %s2 nach %s3</German>
+		<Italian>%s1 porta %s2 a %s3</Italian>
+		<Spanish>%s1 lleva %s2 a %s3</Spanish>
+		<Russian>%s1 привозит %s2 в %s3</Russian>
+		<Hungarian>%s1 elviszi ide: %s3 - %s2</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NATIVE_TRADE_REPORT_EUROPE</Tag>
+		<English>%s1 in Europe - sold: %s2 for %d3 gold; bought: %s4</English>
+		<Portuguese>%s1 na Europa - vendido: %s2 por %d3 de ouro; comprado: %s4</Portuguese>
+		<French>%s1 en Europe - vendu : %s2 pour %d3 pièces d'or ; acheté : %s4</French>
+		<German>%s1 in Europa - verkauft: %s2 für %d3 Gold; gekauft: %s4</German>
+		<Italian>%s1 in Europa - venduto: %s2 per %d3 monete d'oro; comprato: %s4</Italian>
+		<Spanish>%s1 en Europa - vendido: %s2 por %d3 de oro; comprado: %s4</Spanish>
+		<Russian>%s1 в Европе - продано: %s2 за %d3 золота; куплено: %s4</Russian>
+		<Hungarian>%s1 Európában - eladva: %s2 %d3 aranyért; vásárolva: %s4</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NATIVE_TRADE_REPORT_NOTHING</Tag>
+		<English>nothing</English>
+		<Portuguese>nada</Portuguese>
+		<French>rien</French>
+		<German>nichts</German>
+		<Italian>niente</Italian>
+		<Spanish>nada</Spanish>
+		<Russian>ничего</Russian>
+		<Hungarian>semmi</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NATIVE_TRADE_REPORT_VILLAGE</Tag>
+		<English>%s1 at %s2 - sold: %s3; bought: %s4</English>
+		<Portuguese>%s1 em %s2 - vendido: %s3; comprado: %s4</Portuguese>
+		<French>%s1 à %s2 - vendu : %s3 ; acheté : %s4</French>
+		<German>%s1 in %s2 - verkauft: %s3; gekauft: %s4</German>
+		<Italian>%s1 a %s2 - venduto: %s3; comprato: %s4</Italian>
+		<Spanish>%s1 en %s2 - vendido: %s3; comprado: %s4</Spanish>
+		<Russian>%s1 в %s2 - продано: %s3; куплено: %s4</Russian>
+		<Hungarian>%s1 itt: %s2 - eladva: %s3; vásárolva: %s4</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PRICE_FALL_AFRICA</Tag>
+		<English>The price of [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] in Africa has fallen to %d3[ICON_GOLD]</English>
+		<Portuguese>O preço de [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] na África caiu para %d3[ICON_GOLD]</Portuguese>
+		<French>Le prix de [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] en Afrique a chuté pour atteindre %d3[ICON_GOLD]</French>
+		<German>Der Preis für [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] in Afrika ist auf %d3[ICON_GOLD] gefallen</German>
+		<Italian>Il prezzo di [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] in Africa è sceso a %d3[ICON_GOLD]</Italian>
+		<Spanish>El precio [NUM1:del:de la:de los:de las] [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] en África ha bajado a %d3[ICON_GOLD].</Spanish>
+		<Russian>Цена на [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] в Африке упала до %d3[ICON_GOLD]</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PRICE_FALL_PORT_ROYAL</Tag>
+		<English>The price of [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] in Port Royal has fallen to %d3[ICON_GOLD]</English>
+		<Portuguese>O preço de [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] em Port Royal caiu para %d3[ICON_GOLD]</Portuguese>
+		<French>Le prix de [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] à Port Royal a chuté pour atteindre %d3[ICON_GOLD]</French>
+		<German>Der Preis für [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] in Port Royal ist auf %d3[ICON_GOLD] gefallen</German>
+		<Italian>Il prezzo di [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] a Port Royal è sceso a %d3[ICON_GOLD]</Italian>
+		<Spanish>El precio [NUM1:del:de la:de los:de las] [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] en Port Royal ha bajado a %d3[ICON_GOLD].</Spanish>
+		<Russian>Цена на [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] в Порт-Ройале упала до %d3[ICON_GOLD]</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PRICE_RISE_AFRICA</Tag>
+		<English>The price of [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] in Africa has risen to %d3[ICON_GOLD]</English>
+		<Portuguese>O preço de [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] na África aumentou para %d3[ICON_GOLD]</Portuguese>
+		<French>Le prix de [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] en Afrique a augmenté pour atteindre %d3[ICON_GOLD]</French>
+		<German>Der Preis für [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] in Afrika ist auf %d3[ICON_GOLD] gestiegen</German>
+		<Italian>Il prezzo di [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] in Africa è salito a %d3[ICON_GOLD]</Italian>
+		<Spanish>El precio [NUM1:del:de la:de los:de las] [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] en África ha subido a %d3[ICON_GOLD].</Spanish>
+		<Russian>Цена на [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] в Африке выросла до %d3[ICON_GOLD]</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PRICE_RISE_PORT_ROYAL</Tag>
+		<English>The price of [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] in Port Royal has risen to %d3[ICON_GOLD]</English>
+		<Portuguese>O preço de [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] em Port Royal aumentou para %d3[ICON_GOLD]</Portuguese>
+		<French>Le prix de [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] à Port Royal a augmenté pour atteindre %d3[ICON_GOLD]</French>
+		<German>Der Preis für [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] in Port Royal ist auf %d3[ICON_GOLD] gestiegen</German>
+		<Italian>Il prezzo di [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] a Port Royal è salito a %d3[ICON_GOLD]</Italian>
+		<Spanish>El precio [NUM1:del:de la:de los:de las] [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] en Port Royal ha subido a %d3[ICON_GOLD].</Spanish>
+		<Russian>Цена на [COLOR_HIGHLIGHT_TEXT]%s1_yield[COLOR_REVERT] в Порт-Ройале выросла до %d3[ICON_GOLD]</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REBEL_RAID_CAPTURED_AFRICAN_SLAVE</Tag>
+		<English>During the attack on %s1_city, one of the rebelling slaves was captured alive.</English>
+		<Portuguese>Durante o ataque a %s1_city, um dos escravos rebeldes foi capturado vivo.</Portuguese>
+		<German>Bei dem Angriff auf %s1_city wurde einer der aufständischen Sklaven lebend gefangen genommen.</German>
+		<Russian>Во время нападения на город %s1_city один из восставших рабов был захвачен живым.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REBEL_RAID_CAPTURED_CRIMINAL</Tag>
+		<English>During the attack on %s1_city, one of the blackmailers was seized and clapped in irons.</English>
+		<Portuguese>Durante o ataque a %s1_city, um dos chantagistas foi preso e acorrentado.</Portuguese>
+		<German>Bei dem Angriff auf %s1_city wurde einer der Übeltäter überwältigt und in Ketten gelegt.</German>
+		<Russian>Во время нападения на город %s1_city одного из преступников схватили и заковали в кандалы.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REBEL_RAID_CAPTURED_NATIVE_SLAVE</Tag>
+		<English>During the attack on %s1_city, one of the rebelling Native slaves was captured alive.</English>
+		<Portuguese>Durante o ataque a %s1_city, um dos escravos nativos rebeldes foi capturado vivo.</Portuguese>
+		<German>Bei dem Angriff auf %s1_city wurde einer der aufständischen eingeborenen Sklaven lebend gefangen genommen.</German>
+		<Russian>Во время нападения на  город %s1_city один из восставших рабов-индейцев был захвачен живым.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REBEL_RAID_CAPTURED_PRISONER_OF_WAR</Tag>
+		<English>During the attack on %s1_city, one of the rebelling prisoners was taken back into custody.</English>
+		<Portuguese>Durante o ataque a %s1_city, um dos prisioneiros rebeldes foi levado novamente sob custódia.</Portuguese>
+		<German>Bei dem Angriff auf %s1_city wurde einer der aufständischen Gefangenen wieder in Gewahrsam genommen.</German>
+		<Russian>Во время нападения на город %s1_city один из восставших заключенных был вновь взят под стражу.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REBEL_RAID_GOLD</Tag>
+		<English>After the attack on %s1_city, the raiders made off with gold from the treasury.</English>
+		<Portuguese>Após o ataque a %s1_city, os invasores fugiram com ouro do tesouro.</Portuguese>
+		<German>Nach dem Angriff auf %s1_city entkamen die Plünderer mit Gold aus der Stadtkasse.</German>
+		<Russian>После нападения на город %s1_city, грабители скрылись с золотом из казны.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REBEL_RAID_GOODS</Tag>
+		<English>After the attack on %s1_city, the raiders looted goods and provisions.</English>
+		<Portuguese>Após o ataque a %s1_city, os invasores saquearam bens e provisões.</Portuguese>
+		<German>Nach dem Angriff auf %s1_city plünderten die Aufständischen Waren und Vorräte.</German>
+		<Russian>Во время нападения на город %s1_city, грабители утащили товары и припасы.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REBEL_RAID_NOTHING</Tag>
+		<English>The attack on %s1_city was put down before lasting harm was done.</English>
+		<Portuguese>O ataque a %s1_city foi reprimido antes que danos permanentes fossem causados.</Portuguese>
+		<German>Der Angriff auf %s1_city wurden niedergeschlagen, bevor bleibender Schaden entstand.</German>
+		<Russian>Атака на город %s1_city была отбита до того, как был нанесен непоправимый ущерб.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REBEL_RAID_WEAPONS</Tag>
+		<English>After the attack on %s1_city, the raiders seized weapons from the stores.</English>
+		<Portuguese>Após o ataque a %s1_city, os invasores apreenderam armas nas lojas.</Portuguese>
+		<German>Nach dem Angriff auf %s1_city brachten die Aufständischen Waffen an sich.</German>
+		<Russian>Во время нападения на город %s1_city, грабители захватили оружие со складов.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SELL_SLAVE_CONFIRM</Tag>
+		<English>Do you want to sell this slave for %d1 gold?</English>
+		<German>Möchtet Ihr diesen Sklaven für %d1 Gold verkaufen?</German>
+		<Russian>Вы готовы продать этого раба за %d1 золота?</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SLAVE_EMANCIPATION_UNREST</Tag>
+		<English>The emancipation of slaves has caused unrest in %s1.</English>
+		<German>Die Freilassung von Sklaven hat in %s1 Unruhe ausgelöst.</German>
+		<Russian>Освобождение рабов вызвало волнения в городе %s1.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADEROUTE_PRESET_BUILD</Tag>
+		<English>Building material: import clay, stone, tools (feeder 100/150), feeder for horses, sailcloth, hardwood, rope</English>
+		<Portuguese>Material de construção: importar argila, pedra, ferramentas (alimentador 100/150), alimentador para cavalos, lona, madeira de lei, cordas</Portuguese>
+		<French>Matériaux : importer argile, pierre, outils (approvisionnement 100/150), approvisionnement pour chevaux, toile, bois dur, cordes</French>
+		<German>Baumaterial: Lehm, Stein, Werkzeug importieren (Feeder 100/150), Feeder für Pferde, Segeltuch, Hartholz, Seile</German>
+		<Italian>Materiali edili: importa argilla, pietra, attrezzi (rifornimento 100/150), rifornimento per cavalli, tela, legno duro, corde</Italian>
+		<Spanish>Materiales: importar arcilla, piedra, herramientas (abastecimiento 100/150), abastecimiento para caballos, lona, madera dura, cuerdas</Spanish>
+		<Russian>Стройматериалы: импорт глины, камня, инструментов (подвоз 100/150), подвоз лошадей, парусины, твёрдой древесины, канатов</Russian>
+		<Hungarian>Építőanyag: agyag, kő, szerszám importja (utánpótlás 100/150), utánpótlás lóhoz, vitorlavászonhoz, keményfához, kötélhez</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADEROUTE_PRESET_MARKET_20</Tag>
+		<English>Market: import all goods the market asks for (feeder 20/20)</English>
+		<Portuguese>Mercado: importar todos os bens que o mercado procura (alimentador 20/20)</Portuguese>
+		<French>Marché : importer toutes les marchandises demandées par le marché (approvisionnement 20/20)</French>
+		<German>Markt: alle vom Markt nachgefragten Waren importieren (Feeder 20/20)</German>
+		<Italian>Mercato: importa tutte le merci richieste dal mercato (rifornimento 20/20)</Italian>
+		<Spanish>Mercado: importar todos los bienes que pide el mercado (abastecimiento 20/20)</Spanish>
+		<Russian>Рынок: импорт всех товаров, нужных рынку (подвоз 20/20)</Russian>
+		<Hungarian>Piac: a piac által keresett összes áru importja (utánpótlás 20/20)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADEROUTE_PRESET_MARKET_40</Tag>
+		<English>Market: import all goods the market asks for (feeder 40/40)</English>
+		<Portuguese>Mercado: importar todos os bens que o mercado procura (alimentador 40/40)</Portuguese>
+		<French>Marché : importer toutes les marchandises demandées par le marché (approvisionnement 40/40)</French>
+		<German>Markt: alle vom Markt nachgefragten Waren importieren (Feeder 40/40)</German>
+		<Italian>Mercato: importa tutte le merci richieste dal mercato (rifornimento 40/40)</Italian>
+		<Spanish>Mercado: importar todos los bienes que pide el mercado (abastecimiento 40/40)</Spanish>
+		<Russian>Рынок: импорт всех товаров, нужных рынку (подвоз 40/40)</Russian>
+		<Hungarian>Piac: a piac által keresett összes áru importja (utánpótlás 40/40)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_POST_MESTIZO_CREATED</Tag>
+		<English>Milord, your trading post in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] has fostered more than trade. The trader has fathered a child with a Native woman, who now wishes to live among the Europeans!</English>
+		<German>Milord, Eurer Handelsposten in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] befruchtet nicht nur den Handel. Der Händler hat einer Eingeborenen ein Kind gemacht, das nun bei den Weißen leben will!</German>
+		<Russian>Милорд, наш торговый пост в деревне [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] способствовал не только торговле. От туземной женщины у торговца родился ребенок. Сейчас он уже взрослый и хочет жить среди европейцев!</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAVEL_ARRIVED</Tag>
+		<English>%s1 has reached its destination.</English>
+		<Portuguese>%s1 chegou ao destino.</Portuguese>
+		<French>%s1 est arrivé à destination.</French>
+		<German>%s1 hat sein Ziel erreicht.</German>
+		<Italian>%s1 ha raggiunto la destinazione.</Italian>
+		<Spanish>%s1 ha llegado a su destino.</Spanish>
+		<Russian>%s1 прибыл к цели.</Russian>
+		<Hungarian>%s1 elérte a célját.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAVEL_BOARDED</Tag>
+		<English>%s1 boards %s2 in %s3 (about %d4 turns to its destination).</English>
+		<Portuguese>%s1 embarca no %s2 em %s3 (cerca de %d4 turnos até o destino).</Portuguese>
+		<French>%s1 embarque sur le %s2 à %s3 (environ %d4 tours jusqu'à destination).</French>
+		<German>%s1 geht in %s3 an Bord der %s2 (etwa %d4 Runden bis zum Ziel).</German>
+		<Italian>%s1 si imbarca sulla %s2 a %s3 (circa %d4 turni alla destinazione).</Italian>
+		<Spanish>%s1 embarca en el %s2 en %s3 (unos %d4 turnos hasta su destino).</Spanish>
+		<Russian>%s1 садится на %s2 в %s3 (около %d4 ходов до цели).</Russian>
+		<Hungarian>%s1 felszáll a(z) %s2 hajóra itt: %s3 (kb. %d4 kör a célig).</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAVEL_BOARDED_FOR</Tag>
+		<English>%s1 boards %s2 in %s3 for %s5 (about %d4 turns).</English>
+		<Portuguese>%s1 embarca no %s2 em %s3 rumo a %s5 (cerca de %d4 turnos).</Portuguese>
+		<French>%s1 embarque sur le %s2 à %s3 pour %s5 (environ %d4 tours).</French>
+		<German>%s1 geht in %s3 an Bord der %s2, Ziel %s5 (etwa %d4 Runden).</German>
+		<Italian>%s1 si imbarca sulla %s2 a %s3 per %s5 (circa %d4 turni).</Italian>
+		<Spanish>%s1 embarca en el %s2 en %s3 rumbo a %s5 (unos %d4 turnos).</Spanish>
+		<Russian>%s1 садится на %s2 в %s3, цель %s5 (около %d4 ходов).</Russian>
+		<Hungarian>%s1 felszáll a(z) %s2 hajóra itt: %s3, cél: %s5 (kb. %d4 kör).</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAVEL_BOARDED_NEAR</Tag>
+		<English>%s1 boards %s2 in %s3 for a plot near %s5 (about %d4 turns).</English>
+		<Portuguese>%s1 embarca no %s2 em %s3 rumo a uma casa perto de %s5 (cerca de %d4 turnos).</Portuguese>
+		<French>%s1 embarque sur le %s2 à %s3 pour une case près de %s5 (environ %d4 tours).</French>
+		<German>%s1 geht in %s3 an Bord der %s2, Ziel ein Feld nahe %s5 (etwa %d4 Runden).</German>
+		<Italian>%s1 si imbarca sulla %s2 a %s3 per una casella vicino a %s5 (circa %d4 turni).</Italian>
+		<Spanish>%s1 embarca en el %s2 en %s3 rumbo a una casilla cerca de %s5 (unos %d4 turnos).</Spanish>
+		<Russian>%s1 садится на %s2 в %s3, цель — клетка у %s5 (около %d4 ходов).</Russian>
+		<Hungarian>%s1 felszáll a(z) %s2 hajóra itt: %s3, cél: egy mező %s5 közelében (kb. %d4 kör).</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAVEL_NO_WAY</Tag>
+		<English>%s1 finds no way to its destination, neither on foot nor with an automated transport.</English>
+		<Portuguese>%s1 não encontra caminho até o destino, nem a pé nem com um transporte automatizado.</Portuguese>
+		<French>%s1 ne trouve aucun chemin vers sa destination, ni à pied ni avec un transport automatique.</French>
+		<German>%s1 findet keinen Weg zum Ziel, weder zu Fuß noch mit einem automatisierten Transport.</German>
+		<Italian>%s1 non trova una via per la destinazione, né a piedi né con un trasporto automatico.</Italian>
+		<Spanish>%s1 no encuentra camino a su destino, ni a pie ni con un transporte automatizado.</Spanish>
+		<Russian>%s1 не находит пути к цели ни пешком, ни на автоматическом транспорте.</Russian>
+		<Hungarian>%s1 nem talál utat a céljához, sem gyalog, sem automatikus szállítással.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAVEL_WALK</Tag>
+		<English>%s1 walks to its destination (about %d2 turns).</English>
+		<Portuguese>%s1 vai a pé até o destino (cerca de %d2 turnos).</Portuguese>
+		<French>%s1 se rend à pied à sa destination (environ %d2 tours).</French>
+		<German>%s1 geht zu Fuß zum Ziel (etwa %d2 Runden).</German>
+		<Italian>%s1 va a piedi alla destinazione (circa %d2 turni).</Italian>
+		<Spanish>%s1 va a pie a su destino (unos %d2 turnos).</Spanish>
+		<Russian>%s1 идёт к цели пешком (около %d2 ходов).</Russian>
+		<Hungarian>%s1 gyalog megy a célhoz (kb. %d2 kör).</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELP_COMMANDED_BY</Tag>
+		<English>Unit is commanded by </English>
+		<German>Einheit wird kommandiert von </German>
+		<Russian>Подразделением командует </Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_NAVAL_CONTROL</Tag>
+		<English>[ICON_BULLET]Naval Control: Radius %d1_Num plots; Movement Cost deduction from other ships -%d2_Num</English>
+		<Portuguese>[ICON_BULLET]Controle Naval: Raio de %d1_Num lotes; Dedução do custo de movimento de outros navios -%d2_Num</Portuguese>
+		<German>[ICON_BULLET]Seekontrolle: Radius %d1_Num Felder; Bewegungskosten-Abzug bei anderen Schiffen -%d2_Num</German>
+		<Russian>[ICON_BULLET]Зона контроля: радиус — %d1_Num; увеличивает стоимость перемещения для других кораблей на %d2_Num</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TRADE_ORDER_BRING</Tag>
+		<English>[COLOR_CYAN]Brings %F1_Icon %s2_yield[NEWLINE]from %s3_from to %s4_to[COLOR_REVERT]</English>
+		<German>[COLOR_CYAN]Bringt %F1_Icon %s2_yield[NEWLINE]von %s3_from nach %s4_to[COLOR_REVERT]</German>
+		<Russian>[COLOR_CYAN]Доставляет %F1_Icon %s2_yield[NEWLINE]из %s3_from в %s4_to[COLOR_REVERT]</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TRADE_ORDER_FETCH</Tag>
+		<English>[COLOR_CYAN]Fetches %F1_Icon %s2_yield[NEWLINE]from %s3_from to %s4_to[COLOR_REVERT]</English>
+		<German>[COLOR_CYAN]Holt %F1_Icon %s2_yield[NEWLINE]von %s3_from nach %s4_to[COLOR_REVERT]</German>
+		<Russian>[COLOR_CYAN]Забирает %F1_Icon %s2_yield[NEWLINE]из %s3_from в %s4_to[COLOR_REVERT]</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TRADE_ORDER_STOP</Tag>
+		<English>[COLOR_CYAN]Stop on the way: %s1_city[NEWLINE]loads%s2_yields[COLOR_REVERT]</English>
+		<German>[COLOR_CYAN]Zwischenstopp: %s1_city[NEWLINE]lädt%s2_yields[COLOR_REVERT]</German>
+		<Russian>[COLOR_CYAN]Остановка в пути: %s1_city[NEWLINE]загружает%s2_yields[COLOR_REVERT]</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TRADE_ORDER_WAIT</Tag>
+		<English>[COLOR_CYAN]Waits in %s1_city[NEWLINE]for the production of%s2_yields[COLOR_REVERT]</English>
+		<German>[COLOR_CYAN]Wartet in %s1_city[NEWLINE]auf die Produktion von%s2_yields[COLOR_REVERT]</German>
+		<Russian>[COLOR_CYAN]Ждёт в %s1_city[NEWLINE]производства:%s2_yields[COLOR_REVERT]</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_YIELD_PRICE_COMPACT_AF</Tag>
+		<English>  AF %d1/%d2</English>
+		<Portuguese>  AF %d1/%d2</Portuguese>
+		<French>  AF %d1/%d2</French>
+		<German>  AF %d1/%d2</German>
+		<Italian>  AF %d1/%d2</Italian>
+		<Spanish>  AF %d1/%d2</Spanish>
+		<Russian>  АФ %d1/%d2</Russian>
+		<Hungarian>  AF %d1/%d2</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_YIELD_PRICE_COMPACT_DOMESTIC</Tag>
+		<English>  %d1@%d2[ICON_GOLD]</English>
+		<Portuguese>  %d1@%d2[ICON_GOLD]</Portuguese>
+		<French>  %d1@%d2[ICON_GOLD]</French>
+		<German>  %d1@%d2[ICON_GOLD]</German>
+		<Italian>  %d1@%d2[ICON_GOLD]</Italian>
+		<Spanish>  %d1@%d2[ICON_GOLD]</Spanish>
+		<Russian>  %d1@%d2[ICON_GOLD]</Russian>
+		<Hungarian>  %d1@%d2[ICON_GOLD]</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_YIELD_PRICE_COMPACT_EU</Tag>
+		<English>  EU %d1/%d2</English>
+		<Portuguese>  EU %d1/%d2</Portuguese>
+		<French>  EU %d1/%d2</French>
+		<German>  EU %d1/%d2</German>
+		<Italian>  EU %d1/%d2</Italian>
+		<Spanish>  EU %d1/%d2</Spanish>
+		<Russian>  ЕУ %d1/%d2</Russian>
+		<Hungarian>  EU %d1/%d2</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_YIELD_PRICE_COMPACT_PR</Tag>
+		<English>  PR %d1/%d2</English>
+		<Portuguese>  PR %d1/%d2</Portuguese>
+		<French>  PR %d1/%d2</French>
+		<German>  PR %d1/%d2</German>
+		<Italian>  PR %d1/%d2</Italian>
+		<Spanish>  PR %d1/%d2</Spanish>
+		<Russian>  ПР %d1/%d2</Russian>
+		<Hungarian>  PR %d1/%d2</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_ASSIGN_JOB</Tag>
+		<English>Auto Assign Job</English>
+		<Portuguese>Atribuir trabalho automaticamente</Portuguese>
+		<French>Affecter un emploi automatiquement</French>
+		<German>Automatisch zuweisen</German>
+		<Italian>Assegna lavoro automaticamente</Italian>
+		<Spanish>Asignar trabajo automáticamente</Spanish>
+		<Russian>Автоматически назначить работу</Russian>
+		<Hungarian>Munka automatikus kiosztása</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_ASSIGN_JOB_HELP</Tag>
+		<English>You pick one of the 12 best free jobs in your colonies for the colonist (an expert also the job of a regular colonist in his trade), it goes there on foot or by an automated transport and joins the colony in that job. Regular colonists go at most 12 turns far; the colony must keep 2 food to spare unless the job produces food.</English>
+		<Portuguese>Você escolhe para o colono um dos 12 melhores trabalhos livres nas suas colônias (um especialista também o trabalho de um colono comum no seu ofício), ele vai até lá a pé ou num transporte automatizado e junta-se à colônia nesse trabalho. Colonos comuns vão no máximo a 12 turnos de distância; a colônia deve manter 2 de comida de sobra, a menos que o trabalho produza comida.</Portuguese>
+		<French>Vous choisissez pour le colon l'un des 12 meilleurs emplois libres dans vos colonies (un expert aussi l'emploi d'un colon ordinaire de son métier), il s'y rend à pied ou par un transport automatisé et rejoint la colonie à cet emploi. Les colons ordinaires vont à 12 tours au plus ; la colonie doit garder 2 de nourriture en surplus, sauf si l'emploi produit de la nourriture.</French>
+		<German>Du wählst für den Kolonisten eine der 12 besten freien Stellen in deinen Kolonien (für einen Experten auch die Stelle eines regulären Kolonisten in seinem Beruf), er geht zu Fuß oder mit einem automatischen Transporter dorthin und tritt der Kolonie mit dieser Arbeit bei. Reguläre Kolonisten gehen höchstens 12 Runden weit; die Kolonie muss 2 Nahrung übrig behalten, außer die Arbeit erzeugt Nahrung.</German>
+		<Italian>Scegli per il colono uno degli 12 migliori lavori liberi nelle tue colonie (per un esperto anche il lavoro di un colono comune del suo mestiere), lui ci va a piedi o con un trasporto automatizzato e si unisce alla colonia con quel lavoro. I coloni comuni vanno al massimo a 12 turni di distanza; la colonia deve conservare 2 di cibo in eccesso, a meno che il lavoro produca cibo.</Italian>
+		<Spanish>Eliges para el colono uno de los 12 mejores trabajos libres en tus colonias (para un experto también el trabajo de un colono común de su oficio), él va allí a pie o en un transporte automatizado y se une a la colonia en ese trabajo. Los colonos comunes van como máximo a 12 turnos de distancia; la colonia debe conservar 2 de comida de sobra, salvo que el trabajo produzca comida.</Spanish>
+		<Russian>Вы выбираете для колониста одну из 12 лучших свободных работ в ваших колониях (для эксперта — также место обычного колониста по своей специальности), он идёт туда пешком или на автоматическом транспорте и вступает в колонию на эту работу. Обычные колонисты идут не дальше 12 ходов; у колонии должно оставаться 2 избытка еды, если работа сама не производит еду.</Russian>
+		<Hungarian>A telepesnek kiválasztod a kolóniáid 12 legjobb szabad munkájának egyikét (szakértőnek a saját szakmájában egy közönséges telepes munkáját is), ő gyalog vagy automatikus szállítóval odamegy, és ezzel a munkával csatlakozik a kolóniához. A közönséges telepesek legfeljebb 12 környi távolságra mennek; a kolóniának 2 élelmiszer-többletet kell megtartania, hacsak a munka nem termel élelmiszert.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_NATIVE_SUPPLY</Tag>
+		<English>Native Supply Runs</English>
+		<Portuguese>Viagens de compra aos indígenas</Portuguese>
+		<French>Tournées d'achat chez les indigènes</French>
+		<German>Einkaufsfahrten zu den Indianern</German>
+		<Italian>Viaggi di acquisto dai nativi</Italian>
+		<Spanish>Viajes de compra a los indígenas</Spanish>
+		<Russian>Закупки у индейцев</Russian>
+		<Hungarian>Beszerzés a bennszülöttektől</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_NATIVE_SUPPLY_HELP</Tag>
+		<English>The coastal ship buys goods in the native villages within 35 plots of the nearest colony and brings them to that colony, then starts again. It sails home when all cargo slots are taken, no village is worth a visit or 20 turns after it left. It sells nothing and never sails to Europe.</English>
+		<Portuguese>O navio costeiro compra mercadorias nas aldeias indígenas em torno da colônia mais próxima e leva-as para essa colônia; depois recomeça. Volta para casa quando todos os espaços de carga estão ocupados, nenhuma aldeia vale a visita ou 20 turnos depois de partir. Não vende nada e nunca navega para a Europa.</Portuguese>
+		<French>Le navire côtier achète des marchandises dans les villages indigènes autour de la colonie la plus proche et les rapporte à cette colonie, puis recommence. Il rentre quand toutes ses cales sont occupées, quand aucun village ne vaut la visite ou 20 tours après son départ. Il ne vend rien et ne va jamais en Europe.</French>
+		<German>Das Küstenschiff kauft in den Indianerdörfern im Umkreis von 35 Feldern um die nächste Kolonie Waren und bringt sie in diese Kolonie, dann beginnt es von vorn. Es fährt heim, wenn alle Laderäume belegt sind, kein Dorf einen Besuch lohnt oder 20 Runden nach der Abfahrt. Es verkauft nichts und fährt nie nach Europa.</German>
+		<Italian>La nave costiera compra merci nei villaggi nativi intorno alla colonia più vicina e le porta in quella colonia, poi ricomincia. Torna a casa quando tutte le stive sono occupate, nessun villaggio vale la visita o 20 turni dopo la partenza. Non vende nulla e non va mai in Europa.</Italian>
+		<Spanish>El barco costero compra mercancías en las aldeas indígenas alrededor de la colonia más cercana y las lleva a esa colonia; luego vuelve a empezar. Regresa cuando todas las bodegas están ocupadas, ninguna aldea merece la visita o 20 turnos después de partir. No vende nada y nunca navega a Europa.</Spanish>
+		<Russian>Каботажное судно закупает товары в индейских деревнях вокруг ближайшей колонии и привозит их в эту колонию, затем начинает заново. Оно возвращается, когда все трюмы заняты, ни одна деревня не стоит визита или через 20 ходов после отплытия. Оно ничего не продаёт и никогда не плывёт в Европу.</Russian>
+		<Hungarian>A parti hajó árut vásárol a legközelebbi kolónia körüli bennszülött falvakban, elviszi azt a kolóniába, majd újrakezdi. Hazaindul, ha minden raktere megtelt, egyik falu sem éri meg a látogatást, vagy 20 körrel az indulás után. Semmit sem ad el, és soha nem hajózik Európába.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_NATIVE_TRADE</Tag>
+		<English>Automate Native Trade</English>
+		<Portuguese>Automatizar comércio indígena</Portuguese>
+		<French>Automatiser le commerce indigène</French>
+		<German>Automatischer Indianerhandel</German>
+		<Italian>Automatizza il commercio con i nativi</Italian>
+		<Spanish>Automatizar comercio indígena</Spanish>
+		<Russian>Автоматизировать торговлю с индейцами</Russian>
+		<Hungarian>Bennszülött kereskedelem automatizálása</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_NATIVE_TRADE_HELP</Tag>
+		<English>The ship trades with the native villages around the nearest colony: it buys their goods and sells them in Europe, where it buys Trade Goods for the natives (at most 1000 gold per trip, 500 gold stay in the treasury) and comes back to that colony. It sells no weapons or horses to the natives and takes no passengers.</English>
+		<Portuguese>O navio comercia com as aldeias indígenas em torno da colônia mais próxima: compra os seus produtos e vende-os na Europa, onde compra Bugigangas para os indígenas (no máximo 1000 de ouro por viagem, 500 de ouro ficam no tesouro) e volta para essa colônia. Não vende armas nem cavalos aos indígenas e não leva passageiros.</Portuguese>
+		<French>Le navire commerce avec les villages indigènes autour de la colonie la plus proche : il achète leurs marchandises et les vend en Europe, où il achète des marchandises de traite pour les indigènes (au plus 1000 pièces d'or par voyage, 500 pièces d'or restent dans le trésor) et revient à cette colonie. Il ne vend ni armes ni chevaux aux indigènes et ne prend pas de passagers.</French>
+		<German>Das Schiff handelt mit den Indianerdörfern rund um die nächste Kolonie: Es kauft ihre Waren und verkauft sie in Europa, kauft dort Handelswaren für die Indianer (höchstens 1000 Gold pro Fahrt, 500 Gold bleiben in der Kasse) und kehrt zu dieser Kolonie zurück. Es verkauft keine Waffen oder Pferde an Indianer und nimmt keine Passagiere mit.</German>
+		<Italian>La nave commercia con i villaggi nativi intorno alla colonia più vicina: compra le loro merci e le vende in Europa, dove compra merci di scambio per i nativi (al massimo 1000 monete d'oro per viaggio, 500 monete d'oro restano nel tesoro) e torna a quella colonia. Non vende armi né cavalli ai nativi e non trasporta passeggeri.</Italian>
+		<Spanish>El barco comercia con las aldeas indígenas alrededor de la colonia más cercana: compra sus mercancías y las vende en Europa, donde compra bienes de comercio para los indígenas (como máximo 1000 de oro por viaje, 500 de oro quedan en el tesoro) y vuelve a esa colonia. No vende armas ni caballos a los indígenas y no lleva pasajeros.</Spanish>
+		<Russian>Корабль торгует с индейскими поселениями вокруг ближайшей колонии: покупает их товары и продаёт их в Европе, где покупает товары для обмена с индейцами (не более 1000 золота за рейс, 500 золота остаются в казне), и возвращается в эту колонию. Он не продаёт индейцам оружие и лошадей и не берёт пассажиров.</Russian>
+		<Hungarian>A hajó a legközelebbi kolónia körüli bennszülött falvakkal kereskedik: megveszi az áruikat és eladja őket Európában, ahol csereárut vásárol a bennszülötteknek (útonként legfeljebb 1000 arany, 500 arany a kincstárban marad), majd visszatér ehhez a kolóniához. Nem ad el fegyvert vagy lovat a bennszülötteknek, és nem visz utasokat.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_TRAVEL</Tag>
+		<English>Transport to Destination</English>
+		<Portuguese>Transporte ao destino</Portuguese>
+		<French>Transport vers la destination</French>
+		<German>Transport zum Ziel</German>
+		<Italian>Trasporto alla destinazione</Italian>
+		<Spanish>Transporte al destino</Spanish>
+		<Russian>Перевозка к цели</Russian>
+		<Hungarian>Szállítás a célhoz</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_TRAVEL_HELP</Tag>
+		<English>Choose a plot on the map: the unit travels there on foot, or to a port (a coastal colony or a coastal native village at peace), there aboard a ship with [COLOR_HIGHLIGHT_TEXT]Automate Transport[COLOR_REVERT], ashore near the destination and on foot for the rest. Long voyages are made by the fastest ship, never by a coastal ship. On arrival the unit waits for orders.</English>
+		<Portuguese>Escolha uma casa no mapa: a unidade vai até lá a pé, ou até um porto (uma colônia costeira ou uma aldeia nativa costeira em paz), lá embarca num navio com [COLOR_HIGHLIGHT_TEXT]Automatizar transporte[COLOR_REVERT], desembarca perto do destino e segue a pé. Viagens longas são feitas pelo navio mais rápido, nunca por um navio costeiro. Ao chegar, a unidade aguarda ordens.</Portuguese>
+		<French>Choisissez une case sur la carte : l'unité s'y rend à pied, ou jusqu'à un port (une colonie côtière ou un village indigène côtier en paix), où elle embarque sur un navire en [COLOR_HIGHLIGHT_TEXT]Automatiser le transport[COLOR_REVERT], débarque près de la destination et finit à pied. Les longs voyages sont faits par le navire le plus rapide, jamais par un navire côtier. À l'arrivée, l'unité attend des ordres.</French>
+		<German>Wähle ein Feld auf der Karte: die Einheit reist dorthin zu Fuß, oder zu einem Hafen (Küstenkolonie oder Ureinwohnerdorf an der Küste, mit dem Frieden herrscht), dort an Bord eines Schiffs mit [COLOR_HIGHLIGHT_TEXT]Transporteinheit komplett automatisieren[COLOR_REVERT], an Land nahe dem Ziel und den Rest zu Fuß. Lange Fahrten übernimmt das schnellste Schiff, nie ein Küstenschiff. Am Ziel wartet die Einheit auf Befehle.</German>
+		<Italian>Scegli una casella sulla mappa: l'unità ci va a piedi, oppure fino a un porto (una colonia costiera o un villaggio nativo costiero in pace), dove si imbarca su una nave con [COLOR_HIGHLIGHT_TEXT]Automatizza i trasporti[COLOR_REVERT], sbarca vicino alla destinazione e prosegue a piedi. I viaggi lunghi li fa la nave più veloce, mai una nave costiera. All'arrivo l'unità attende ordini.</Italian>
+		<Spanish>Elige una casilla del mapa: la unidad va allí a pie, o hasta un puerto (una colonia costera o una aldea nativa costera en paz), allí embarca en un barco con [COLOR_HIGHLIGHT_TEXT]Automatizar transporte[COLOR_REVERT], desembarca cerca del destino y sigue a pie. Los viajes largos los hace el barco más rápido, nunca un barco costero. Al llegar, la unidad espera órdenes.</Spanish>
+		<Russian>Выберите клетку на карте: отряд идёт туда пешком или до порта (прибрежной колонии или прибрежной деревни туземцев, с которыми мир), там садится на корабль с режимом [COLOR_HIGHLIGHT_TEXT]Автоматизировать транспорт[COLOR_REVERT], высаживается рядом с целью и идёт дальше пешком. Дальние рейсы выполняет самый быстрый корабль, но никогда не каботажный. По прибытии отряд ждёт приказов.</Russian>
+		<Hungarian>Válassz egy mezőt a térképen: az egység gyalog megy oda, vagy egy kikötőig (part menti kolónia vagy békés part menti bennszülött falu), ott felszáll egy [COLOR_HIGHLIGHT_TEXT]Szállítás Automatizálása[COLOR_REVERT] módú hajóra, a cél közelében partra száll, és gyalog megy tovább. Hosszú utakat a leggyorsabb hajó tesz meg, parti hajó soha. Megérkezés után az egység parancsra vár.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_TREASURE</Tag>
+		<English>Automate Treasure</English>
+		<Portuguese>Automatizar tesouro</Portuguese>
+		<French>Automatiser le trésor</French>
+		<German>Schatz automatisieren</German>
+		<Italian>Automatizza tesoro</Italian>
+		<Spanish>Automatizar tesoro</Spanish>
+		<Russian>Автоматизировать сокровище</Russian>
+		<Hungarian>Kincs automatizálása</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_TREASURE_HELP</Tag>
+		<English>The treasure is handled like those of the computer players: it goes to the nearest own colony with a deep water harbour (merging with other treasures there) and waits for a ship with the automation Fetch Treasures. If you have no such ship that can carry it, the king transports it from a coastal colony with a harbour, for his commission.</English>
+		<Portuguese>O tesouro é tratado como os dos jogadores do computador: vai para a colônia própria mais próxima com porto de águas profundas (juntando-se aos outros tesouros de lá) e espera por um navio com a automação Buscar tesouros. Se você não tiver um navio assim que possa levá-lo, o rei o transporta a partir de uma colônia costeira com porto, pela comissão dele.</Portuguese>
+		<French>Le trésor est géré comme ceux des joueurs ordinateur : il se rend dans la colonie la plus proche dotée d'un port en eau profonde (où il fusionne avec les autres trésors) et y attend un navire avec l'automatisation Récupérer les trésors. Si vous n'avez aucun navire de ce type capable de le transporter, le roi le transporte depuis une colonie côtière dotée d'un port, contre sa commission.</French>
+		<German>Der Schatz wird wie die der Computerspieler behandelt: Er geht in die nächste eigene Kolonie mit Tiefwasserhafen (und vereinigt sich dort mit anderen Schätzen) und wartet auf ein Schiff mit der Automatik Schätze abholen. Habt Ihr kein solches Schiff, das ihn tragen kann, transportiert ihn der König aus einer Küstenkolonie mit Hafen, gegen seine Provision.</German>
+		<Italian>Il tesoro è gestito come quelli dei giocatori del computer: va nella colonia propria più vicina con un porto in acque profonde (unendosi agli altri tesori lì) e aspetta una nave con l'automazione Recupera tesori. Se non hai una nave del genere in grado di trasportarlo, il re lo trasporta da una colonia costiera con un porto, in cambio della sua commissione.</Italian>
+		<Spanish>El tesoro se gestiona como los de los jugadores del ordenador: va a la colonia propia más cercana con puerto de aguas profundas (uniéndose a los demás tesoros de allí) y espera un barco con la automatización Recoger tesoros. Si no tienes ningún barco así que pueda llevarlo, el rey lo transporta desde una colonia costera con puerto, a cambio de su comisión.</Spanish>
+		<Russian>Сокровище ведёт себя как сокровища компьютерных игроков: оно идёт в ближайшую свою колонию с глубоководной гаванью (объединяясь там с другими сокровищами) и ждёт корабль с автоматизацией «Забирать сокровища». Если у вас нет такого корабля, способного его увезти, король перевозит его из прибрежной колонии с гаванью за свою комиссию.</Russian>
+		<Hungarian>A kincset úgy kezeli a játék, mint a gépi játékosokét: a legközelebbi saját, mélyvízi kikötős kolóniába megy (ott egyesül a többi kinccsel), és egy Kincsek begyűjtése automatizálású hajóra vár. Ha nincs ilyen hajód, amely elvihetné, a király szállítja el egy kikötős tengerparti kolóniából, a jutalékáért.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_TREASURE_SHIP</Tag>
+		<English>Fetch Treasures</English>
+		<Portuguese>Buscar tesouros</Portuguese>
+		<French>Récupérer les trésors</French>
+		<German>Schätze abholen</German>
+		<Italian>Recupera tesori</Italian>
+		<Spanish>Recoger tesoros</Spanish>
+		<Russian>Забирать сокровища</Russian>
+		<Hungarian>Kincsek begyűjtése</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_TREASURE_SHIP_HELP</Tag>
+		<English>The ship fetches the treasures waiting for a ship (treasures with the automation Automate Treasure) like the transports of the computer players and takes them to Europe, where they are sold. From Europe it sails straight to the next waiting treasure; with none it waits in Europe. On the map with nothing to fetch it waits in the nearest own colony.</English>
+		<Portuguese>O navio busca os tesouros que esperam por um navio (tesouros com a automação Automatizar tesouro) como os transportes dos jogadores do computador e os leva para a Europa, onde são vendidos. Da Europa navega direto para o próximo tesouro à espera; sem nenhum, espera na Europa. No mapa, sem nada para buscar, espera na colônia própria mais próxima.</Portuguese>
+		<French>Le navire récupère les trésors qui attendent un navire (trésors avec l'automatisation Automatiser le trésor) comme les transports des joueurs ordinateur et les emmène en Europe, où ils sont vendus. Depuis l'Europe, il fait route directement vers le prochain trésor en attente ; s'il n'y en a aucun, il attend en Europe. Sur la carte, sans rien à récupérer, il attend dans la colonie la plus proche.</French>
+		<German>Das Schiff holt die Schätze, die auf ein Schiff warten (Schätze mit der Automatik Schatz automatisieren), wie die Transporter der Computerspieler ab und bringt sie nach Europa, wo sie verkauft werden. Von Europa fährt es direkt zum nächsten wartenden Schatz; gibt es keinen, wartet es in Europa. Auf der Karte wartet es ohne Schatz in der nächsten eigenen Kolonie.</German>
+		<Italian>La nave recupera i tesori che aspettano una nave (tesori con l'automazione Automatizza tesoro) come i trasporti dei giocatori del computer e li porta in Europa, dove vengono venduti. Dall'Europa salpa direttamente verso il prossimo tesoro in attesa; se non ce ne sono, aspetta in Europa. Sulla mappa, senza nulla da recuperare, aspetta nella colonia propria più vicina.</Italian>
+		<Spanish>El barco recoge los tesoros que esperan un barco (tesoros con la automatización Automatizar tesoro) como los transportes de los jugadores del ordenador y los lleva a Europa, donde se venden. Desde Europa navega directamente al siguiente tesoro en espera; si no hay ninguno, espera en Europa. En el mapa, sin nada que recoger, espera en la colonia propia más cercana.</Spanish>
+		<Russian>Корабль забирает сокровища, ожидающие корабль (сокровища с автоматизацией «Автоматизировать сокровище»), как транспорты компьютерных игроков, и отвозит их в Европу, где они продаются. Из Европы он плывёт прямо к следующему ожидающему сокровищу; если таких нет, ждёт в Европе. На карте, если забирать нечего, он ждёт в ближайшей своей колонии.</Russian>
+		<Hungarian>A hajó a gépi játékosok szállítóihoz hasonlóan begyűjti a hajóra váró kincseket (a Kincs automatizálása automatizálású kincseket), és Európába viszi őket, ahol eladják őket. Európából egyenesen a következő várakozó kincshez hajózik; ha nincs ilyen, Európában vár. A térképen, ha nincs mit begyűjteni, a legközelebbi saját kolóniában vár.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_DETACH_LEADER</Tag>
+		<English>Detach Commander</English>
+		<German>Befehlshaber abkommandieren</German>
+		<Russian>Отозвать офицера</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_DETACH_LEADER_HELP</Tag>
+		<English>Detach the General or Lieutenant from this unit.</English>
+		<German>Beruft den General oder Leutnant von dieser Einheit ab.</German>
+		<Russian>Отзовите генерала, капитана или лейтенанта из этого подразделения</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_GRANT_FREEDOM</Tag>
+		<English>Grant Freedom</English>
+		<German>Freiheit gewähren</German>
+		<Russian>Предоставление свободы</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_GRANT_FREEDOM_HELP</Tag>
+		<English>Grant this slave freedom.</English>
+		<German>Diesem Sklaven die Freiheit gewähren.</German>
+		<Russian>Предоставьте этому рабу свободу.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_SELL_SLAVE</Tag>
+		<English>Sell Slave</English>
+		<German>Sklaven verkaufen</German>
+		<Russian>Продать раба</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_SELL_SLAVE_HELP</Tag>
+		<English>Sell this slave.</English>
+		<German>Diesen Sklaven verkaufen.</German>
+		<Russian>Продать этого раба</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_TRANSPORT_TO_CITY</Tag>
+		<English>Transport to City</English>
+		<Portuguese>Transportar para cidade</Portuguese>
+		<French>Transport vers une ville</French>
+		<German>Transport zur Stadt</German>
+		<Italian>Trasporto verso una città</Italian>
+		<Spanish>Transporte a una ciudad</Spanish>
+		<Russian>Перевезти в город</Russian>
+		<Hungarian>Szállítás városba</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_TRANSPORT_TO_CITY_HELP</Tag>
+		<English>The unit travels to one of your colonies: on foot, or to a port (a coastal colony or a coastal native village at peace), there aboard a ship with [COLOR_HIGHLIGHT_TEXT]Automate Transport[COLOR_REVERT], ashore near the destination and on foot for the rest. Long voyages are made by the fastest ship, never by a coastal ship. On arrival the unit waits for orders.</English>
+		<Portuguese>A unidade viaja para uma de suas colônias: a pé, ou até um porto (uma colônia costeira ou uma aldeia nativa costeira em paz), lá embarca num navio com [COLOR_HIGHLIGHT_TEXT]Automatizar transporte[COLOR_REVERT], desembarca perto do destino e segue a pé. Viagens longas são feitas pelo navio mais rápido, nunca por um navio costeiro. Ao chegar, a unidade aguarda ordens.</Portuguese>
+		<French>L'unité se rend dans l'une de vos colonies : à pied, ou jusqu'à un port (une colonie côtière ou un village indigène côtier en paix), où elle embarque sur un navire en [COLOR_HIGHLIGHT_TEXT]Automatiser le transport[COLOR_REVERT], débarque près de la destination et finit à pied. Les longs voyages sont faits par le navire le plus rapide, jamais par un navire côtier. À l'arrivée, l'unité attend des ordres.</French>
+		<German>Die Einheit reist in eine deiner Kolonien: zu Fuß, oder zu einem Hafen (Küstenkolonie oder Ureinwohnerdorf an der Küste, mit dem Frieden herrscht), dort an Bord eines Schiffs mit [COLOR_HIGHLIGHT_TEXT]Transporteinheit komplett automatisieren[COLOR_REVERT], an Land nahe dem Ziel und den Rest zu Fuß. Lange Fahrten übernimmt das schnellste Schiff, nie ein Küstenschiff. Am Ziel wartet die Einheit auf Befehle.</German>
+		<Italian>L'unità si reca in una delle tue colonie: a piedi, oppure fino a un porto (una colonia costiera o un villaggio nativo costiero in pace), dove si imbarca su una nave con [COLOR_HIGHLIGHT_TEXT]Automatizza i trasporti[COLOR_REVERT], sbarca vicino alla destinazione e prosegue a piedi. I viaggi lunghi li fa la nave più veloce, mai una nave costiera. All'arrivo l'unità attende ordini.</Italian>
+		<Spanish>La unidad viaja a una de tus colonias: a pie, o hasta un puerto (una colonia costera o una aldea nativa costera en paz), allí embarca en un barco con [COLOR_HIGHLIGHT_TEXT]Automatizar transporte[COLOR_REVERT], desembarca cerca del destino y sigue a pie. Los viajes largos los hace el barco más rápido, nunca un barco costero. Al llegar, la unidad espera órdenes.</Spanish>
+		<Russian>Отряд отправляется в одну из ваших колоний: пешком или до порта (прибрежной колонии или прибрежной деревни туземцев, с которыми мир), там садится на корабль с режимом [COLOR_HIGHLIGHT_TEXT]Автоматизировать транспорт[COLOR_REVERT], высаживается рядом с целью и идёт дальше пешком. Дальние рейсы выполняет самый быстрый корабль, но никогда не каботажный. По прибытии отряд ждёт приказов.</Russian>
+		<Hungarian>Az egység az egyik kolóniádba utazik: gyalog, vagy egy kikötőig (part menti kolónia vagy békés part menti bennszülött falu), ott felszáll egy [COLOR_HIGHLIGHT_TEXT]Szállítás Automatizálása[COLOR_REVERT] módú hajóra, a cél közelében partra száll, és gyalog megy tovább. Hosszú utakat a leggyorsabb hajó tesz meg, parti hajó soha. Megérkezés után az egység parancsra vár.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_FASTER_SHIPS</Tag>
+		<English>Faster Ships</English>
+		<German>Schnellere Schiffe</German>
+		<Russian>Быстрые корабли</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_FASTER_SHIPS_HELP</Tag>
+		<English>Increases the movement range of all ships. Recommended for large maps. The range can be configured in GlobalDefinesAlt.xml.</English>
+		<German>Erhöht die Bewegungsreichweite aller Schiffe. Besonders für große Karten empfohlen. Reichweitere kann in der GlobalDefinesAlt.xml eingestellt werden.</German>
+		<Russian>Увеличивает дальность передвижения всех кораблей. Рекомендуется для больших карт. Диапазон можно настроить в GlobalDefinesAlt.xml.</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_TRANSPORT_TO</Tag>
+		<English>Transport to Plot</English>
+		<Portuguese>Transportar para casa</Portuguese>
+		<French>Transport vers une case</French>
+		<German>Transport zum Feld</German>
+		<Italian>Trasporto verso una casella</Italian>
+		<Spanish>Transporte a una casilla</Spanish>
+		<Russian>Перевезти на клетку</Russian>
+		<Hungarian>Szállítás mezőre</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_TRANSPORT_TO_HELP</Tag>
+		<English>Choose a plot on the map: the unit travels there on foot, or to a port (a coastal colony or a coastal native village at peace), there aboard a ship with [COLOR_HIGHLIGHT_TEXT]Automate Transport[COLOR_REVERT], ashore near the destination and on foot for the rest. Long voyages are made by the fastest ship, never by a coastal ship. On arrival the unit waits for orders.</English>
+		<Portuguese>Escolha uma casa no mapa: a unidade vai até lá a pé, ou até um porto (uma colônia costeira ou uma aldeia nativa costeira em paz), lá embarca num navio com [COLOR_HIGHLIGHT_TEXT]Automatizar transporte[COLOR_REVERT], desembarca perto do destino e segue a pé. Viagens longas são feitas pelo navio mais rápido, nunca por um navio costeiro. Ao chegar, a unidade aguarda ordens.</Portuguese>
+		<French>Choisissez une case sur la carte : l'unité s'y rend à pied, ou jusqu'à un port (une colonie côtière ou un village indigène côtier en paix), où elle embarque sur un navire en [COLOR_HIGHLIGHT_TEXT]Automatiser le transport[COLOR_REVERT], débarque près de la destination et finit à pied. Les longs voyages sont faits par le navire le plus rapide, jamais par un navire côtier. À l'arrivée, l'unité attend des ordres.</French>
+		<German>Wähle ein Feld auf der Karte: die Einheit reist dorthin zu Fuß, oder zu einem Hafen (Küstenkolonie oder Ureinwohnerdorf an der Küste, mit dem Frieden herrscht), dort an Bord eines Schiffs mit [COLOR_HIGHLIGHT_TEXT]Transporteinheit komplett automatisieren[COLOR_REVERT], an Land nahe dem Ziel und den Rest zu Fuß. Lange Fahrten übernimmt das schnellste Schiff, nie ein Küstenschiff. Am Ziel wartet die Einheit auf Befehle.</German>
+		<Italian>Scegli una casella sulla mappa: l'unità ci va a piedi, oppure fino a un porto (una colonia costiera o un villaggio nativo costiero in pace), dove si imbarca su una nave con [COLOR_HIGHLIGHT_TEXT]Automatizza i trasporti[COLOR_REVERT], sbarca vicino alla destinazione e prosegue a piedi. I viaggi lunghi li fa la nave più veloce, mai una nave costiera. All'arrivo l'unità attende ordini.</Italian>
+		<Spanish>Elige una casilla del mapa: la unidad va allí a pie, o hasta un puerto (una colonia costera o una aldea nativa costera en paz), allí embarca en un barco con [COLOR_HIGHLIGHT_TEXT]Automatizar transporte[COLOR_REVERT], desembarca cerca del destino y sigue a pie. Los viajes largos los hace el barco más rápido, nunca un barco costero. Al llegar, la unidad espera órdenes.</Spanish>
+		<Russian>Выберите клетку на карте: отряд идёт туда пешком или до порта (прибрежной колонии или прибрежной деревни туземцев, с которыми мир), там садится на корабль с режимом [COLOR_HIGHLIGHT_TEXT]Автоматизировать транспорт[COLOR_REVERT], высаживается рядом с целью и идёт дальше пешком. Дальние рейсы выполняет самый быстрый корабль, но никогда не каботажный. По прибытии отряд ждёт приказов.</Russian>
+		<Hungarian>Válassz egy mezőt a térképen: az egység gyalog megy oda, vagy egy kikötőig (part menti kolónia vagy békés part menti bennszülött falu), ott felszáll egy [COLOR_HIGHLIGHT_TEXT]Szállítás Automatizálása[COLOR_REVERT] módú hajóra, a cél közelében partra száll, és gyalog megy tovább. Hosszú utakat a leggyorsabb hajó tesz meg, parti hajó soha. Megérkezés után az egység parancsra vár.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_TRANSPORT_TO</Tag>
+		<English>Transport to Plot</English>
+		<Portuguese>Transportar para casa</Portuguese>
+		<French>Transport vers une case</French>
+		<German>Transport zum Feld</German>
+		<Italian>Trasporto verso una casella</Italian>
+		<Spanish>Transporte a una casilla</Spanish>
+		<Russian>Перевезти на клетку</Russian>
+		<Hungarian>Szállítás mezőre</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_TRANSPORT_TO_HELP</Tag>
+		<English>Choose a plot on the map: the unit travels there on foot, or to a port (a coastal colony or a coastal native village at peace), there aboard a ship with [COLOR_HIGHLIGHT_TEXT]Automate Transport[COLOR_REVERT], ashore near the destination and on foot for the rest. Long voyages are made by the fastest ship, never by a coastal ship. On arrival the unit waits for orders.</English>
+		<Portuguese>Escolha uma casa no mapa: a unidade vai até lá a pé, ou até um porto (uma colônia costeira ou uma aldeia nativa costeira em paz), lá embarca num navio com [COLOR_HIGHLIGHT_TEXT]Automatizar transporte[COLOR_REVERT], desembarca perto do destino e segue a pé. Viagens longas são feitas pelo navio mais rápido, nunca por um navio costeiro. Ao chegar, a unidade aguarda ordens.</Portuguese>
+		<French>Choisissez une case sur la carte : l'unité s'y rend à pied, ou jusqu'à un port (une colonie côtière ou un village indigène côtier en paix), où elle embarque sur un navire en [COLOR_HIGHLIGHT_TEXT]Automatiser le transport[COLOR_REVERT], débarque près de la destination et finit à pied. Les longs voyages sont faits par le navire le plus rapide, jamais par un navire côtier. À l'arrivée, l'unité attend des ordres.</French>
+		<German>Wähle ein Feld auf der Karte: die Einheit reist dorthin zu Fuß, oder zu einem Hafen (Küstenkolonie oder Ureinwohnerdorf an der Küste, mit dem Frieden herrscht), dort an Bord eines Schiffs mit [COLOR_HIGHLIGHT_TEXT]Transporteinheit komplett automatisieren[COLOR_REVERT], an Land nahe dem Ziel und den Rest zu Fuß. Lange Fahrten übernimmt das schnellste Schiff, nie ein Küstenschiff. Am Ziel wartet die Einheit auf Befehle.</German>
+		<Italian>Scegli una casella sulla mappa: l'unità ci va a piedi, oppure fino a un porto (una colonia costiera o un villaggio nativo costiero in pace), dove si imbarca su una nave con [COLOR_HIGHLIGHT_TEXT]Automatizza i trasporti[COLOR_REVERT], sbarca vicino alla destinazione e prosegue a piedi. I viaggi lunghi li fa la nave più veloce, mai una nave costiera. All'arrivo l'unità attende ordini.</Italian>
+		<Spanish>Elige una casilla del mapa: la unidad va allí a pie, o hasta un puerto (una colonia costera o una aldea nativa costera en paz), allí embarca en un barco con [COLOR_HIGHLIGHT_TEXT]Automatizar transporte[COLOR_REVERT], desembarca cerca del destino y sigue a pie. Los viajes largos los hace el barco más rápido, nunca un barco costero. Al llegar, la unidad espera órdenes.</Spanish>
+		<Russian>Выберите клетку на карте: отряд идёт туда пешком или до порта (прибрежной колонии или прибрежной деревни туземцев, с которыми мир), там садится на корабль с режимом [COLOR_HIGHLIGHT_TEXT]Автоматизировать транспорт[COLOR_REVERT], высаживается рядом с целью и идёт дальше пешком. Дальние рейсы выполняет самый быстрый корабль, но никогда не каботажный. По прибытии отряд ждёт приказов.</Russian>
+		<Hungarian>Válassz egy mezőt a térképen: az egység gyalog megy oda, vagy egy kikötőig (part menti kolónia vagy békés part menti bennszülött falu), ott felszáll egy [COLOR_HIGHLIGHT_TEXT]Szállítás Automatizálása[COLOR_REVERT] módú hajóra, a cél közelében partra száll, és gyalog megy tovább. Hosszú utakat a leggyorsabb hajó tesz meg, parti hajó soha. Megérkezés után az egység parancsra vár.</Hungarian>
+	</TEXT>
+</Civ4GameText>

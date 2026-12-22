@@ -224,6 +224,8 @@
 		<ButtonPopupType>BUTTONPOPUP_DESYNC_LOG_COMPLETE</ButtonPopupType>
 		<ButtonPopupType>BUTTONPOPUP_NETWORK_OOS_MENU</ButtonPopupType>
 		<!-- OOS hunting tools END -->
+		<ButtonPopupType>BUTTONPOPUP_TRANSPORT_TO_MENU</ButtonPopupType> <!-- WTP-Resettled -->
+		<ButtonPopupType>BUTTONPOPUP_ASSIGN_JOB_MENU</ButtonPopupType> <!-- WTP-Resettled -->
 	</ButtonPopupTypes>
 	<WidgetTypes>
 		<!-- vanilla widgets are script inserted to ensure exe compatibility -->

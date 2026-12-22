@@ -1877,4 +1877,83 @@
 		<iDefineIntVal>128</iDefineIntVal>
 	</Define>
 
+	<!-- WTP-Resettled port: values the AI, native and performance code reads -->
+	<Define>
+		<!-- 1. city-center crop used to be export-price only. this multiplies
+		     the missing indoor-input amount so a short ore/cotton/tobacco can
+		     beat a richer cash crop when the center tile can grow it. -->
+		<DefineName>AI_CITY_PLOT_DEFICIT_WEIGHT</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>FASTER_SHIPS_EXTRA_MOVES</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI: minimum number of a team's land plots bordering the AI's territory for it to count as a land target (vanilla 8) -->
+		<DefineName>LAND_TARGET_MIN_ADJACENT_PLOTS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 1. native braves used AI_group(UNITAI_DEFENSIVE) with no size or path cap.
+		     after a village was abandoned they all joined one roaming stack. keep
+		     warbands small. -->
+		<DefineName>NATIVE_DEFENSIVE_GROUP_MAX</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>NATIVE_MILITARY_INITIAL_UNITS_PER_CITY</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>NATIVE_MILITARY_INITIAL_UNITS_PER_CITY_BORDER_CONTACT</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>NATIVE_MILITARY_UNIT_CAP</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>NATIVE_MILITARY_UNIT_CAP_BORDER_CONTACT</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>NATIVE_MIN_FOOD_WORKERS_PER_CITY</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- WTP: native supply automation (coastal ships): villages within this many plots of the home colony are visited -->
+		<DefineName>NATIVE_SUPPLY_HOME_RANGE</DefineName>
+		<iDefineIntVal>35</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- WTP: native supply automation: the ship brings its goods home this many turns after it left (also the longest trip to a village); the help text TXT_KEY_ACTION_AUTOMATE_NATIVE_SUPPLY_HELP names it -->
+		<DefineName>NATIVE_SUPPLY_TRIP_TURNS</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>SLAVE_EMANCIPATION_LBD_COOLDOWN</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>SLAVE_EMANCIPATION_PLAYER_COOLDOWN</DefineName>
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>SLAVE_EMANCIPATION_PLAYER_LIMIT</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>SLAVE_EMANCIPATION_UNREST_TURNS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>SLAVE_SELL_PRICE_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>TRADE_POST_MESTIZO_THRESHOLD</DefineName>
+		<iDefineIntVal>4000</iDefineIntVal>
+	</Define>
+	<!-- WTP-Resettled port: values the AI, native and performance code reads -->
 </Civ4Defines>

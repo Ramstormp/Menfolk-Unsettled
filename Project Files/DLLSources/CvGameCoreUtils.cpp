@@ -385,7 +385,7 @@ bool shouldUnitMove(const CvUnit* pUnit)
 	{
 		return false;
 	}
-	if (!pUnit->isOnMap())
+	if (!pUnit->isOnMap_())
 	{
 		if (!((pUnit->getUnitTravelState() == UNIT_TRAVEL_STATE_IN_EUROPE) || (pUnit->getUnitTravelState() == UNIT_TRAVEL_STATE_IN_AFRICA)))
 		{
@@ -416,164 +416,6 @@ ImprovementTypes finalImprovementUpgrade(ImprovementTypes eImprovement, int iCou
 	{
 		return eImprovement;
 	}
-}
-
-// FUNCTION: getBinomialCoefficient
-// Needed for getCombatOdds
-// Returns int value, being the possible number of combinations
-// of k draws out of a population of n
-// Written by DeepO
-__int64 getBinomialCoefficient(int iN, int iK)
-{
-	__int64 iTemp = 1;
-	//take advantage of symmetry in combination, eg. 15C12 = 15C3
-	iK = std::min(iK, iN - iK);
-
-	//eg. 15C3 = (15 * 14 * 13) / (1 * 2 * 3) = 15 / 1 * 14 / 2 * 13 / 3 = 455
-	for(int i=1;i<=iK;i++)
-		iTemp = (iTemp * (iN - i + 1)) / i;
-
-	// Make sure iTemp fits in an integer (and thus doesn't overflow)
-	FAssert(iTemp < MAX_INT);
-
-	return iTemp;
-}
-
-
-// FUNCTION: getCombatOdds
-// Calculates combat odds, given two units
-// Returns value from 0-1000
-// Written by DeepO
-int getCombatOdds(CvUnit* pAttacker, CvUnit* pDefender)
-{
-	// setup battle, calculate strengths and odds
-	//////
-
-	int iAttackerStrength = pAttacker->currCombatStr(NULL, NULL);
-	int iAttackerFirepower = pAttacker->currFirepower(NULL, NULL);
-
-	int iDefenderStrength = pDefender->currCombatStr(pDefender->plot(), pAttacker);
-	int iDefenderFirepower = pDefender->currFirepower(pDefender->plot(), pAttacker);
-
-	FAssert((iAttackerStrength + iDefenderStrength) > 0);
-	FAssert((iAttackerFirepower + iDefenderFirepower) > 0);
-
-	int iDefenderOdds = ((GC.getDefineINT("COMBAT_DIE_SIDES") * iDefenderStrength) / (iAttackerStrength + iDefenderStrength));
-	if (iDefenderOdds == 0)
-	{
-		return 1000;
-	}
-	int iAttackerOdds = GC.getDefineINT("COMBAT_DIE_SIDES") - iDefenderOdds;
-	if (iAttackerOdds == 0)
-	{
-		return 0;
-	}
-
-	int iStrengthFactor = ((iAttackerFirepower + iDefenderFirepower + 1) / 2);
-
-	// calculate damage done in one round
-	//////
-
-	int iDamageToAttacker = std::max(1,((GC.getDefineINT("COMBAT_DAMAGE") * (iDefenderFirepower + iStrengthFactor)) / (iAttackerFirepower + iStrengthFactor)));
-	int iDamageToDefender = std::max(1,((GC.getDefineINT("COMBAT_DAMAGE") * (iAttackerFirepower + iStrengthFactor)) / (iDefenderFirepower + iStrengthFactor)));
-
-	// calculate needed rounds.
-	// Needed rounds = round_up(health/damage)
-	//////
-
-	int iNeededRoundsAttacker = (std::max(0, pDefender->currHitPoints()) + iDamageToDefender - 1 ) / iDamageToDefender;
-	int iNeededRoundsDefender = (pAttacker->currHitPoints() + iDamageToAttacker - 1 ) / iDamageToAttacker;
-	int iMaxRounds = iNeededRoundsAttacker + iNeededRoundsDefender - 1;
-
-	// Erik: This number should be in XML!
-	int iMaxCombatRounds = 7;
-
-	int iLastCombatRound = std::min(iMaxRounds, iMaxCombatRounds);
-
-	float fOdds = 0;
-
-	// Erik: I've modified this so we only compute the odds until the last round
-	for (int iI4 = iNeededRoundsAttacker; iI4 <= iLastCombatRound; iI4++)
-	{
-		// Erik: Old comment was totally wrong LOL
-		// odds of exactly iI4 out of iLastCombatRound draws.
-		// f(k;n,p)=C(n,k)*(p^k)*((1-p)^(n-k))
-		// this needs to be in floating point math
-		//////
-
-		fOdds += ((float)getBinomialCoefficient(iLastCombatRound, iI4)) * pow((((float)iAttackerOdds) / GC.getDefineINT("COMBAT_DIE_SIDES")), iI4) * pow((1.0f - (((float)iAttackerOdds) / GC.getDefineINT("COMBAT_DIE_SIDES"))), (iLastCombatRound - iI4));
-	}
-
-	return ((int)(1000.0 * (fOdds + 0.0005f)));
-}
-
-int getCombatOddsDraw(CvUnit* pAttacker, CvUnit* pDefender)
-{
-	// setup battle, calculate strengths and odds
-	//////
-
-
-	// Erik: TODO, Cache this variable
-	const int iCombatDieSides = GC.getDefineINT("COMBAT_DIE_SIDES");
-
-	int iAttackerStrength = pAttacker->currCombatStr(NULL, NULL);
-	int iAttackerFirepower = pAttacker->currFirepower(NULL, NULL);
-
-	int iDefenderStrength = pDefender->currCombatStr(pDefender->plot(), pAttacker);
-	int iDefenderFirepower = pDefender->currFirepower(pDefender->plot(), pAttacker);
-
-	FAssert((iAttackerStrength + iDefenderStrength) > 0);
-	FAssert((iAttackerFirepower + iDefenderFirepower) > 0);
-
-	int iDefenderOdds = ((GC.getDefineINT("COMBAT_DIE_SIDES") * iDefenderStrength) / (iAttackerStrength + iDefenderStrength));
-	if (iDefenderOdds == 0)
-	{
-		return 1000;
-	}
-	int iAttackerOdds = GC.getDefineINT("COMBAT_DIE_SIDES") - iDefenderOdds;
-	if (iAttackerOdds == 0)
-	{
-		return 0;
-	}
-
-	int iStrengthFactor = ((iAttackerFirepower + iDefenderFirepower + 1) / 2);
-
-	// calculate damage done in one round
-	//////
-
-	int iDamageToAttacker = std::max(1, ((GC.getDefineINT("COMBAT_DAMAGE") * (iDefenderFirepower + iStrengthFactor)) / (iAttackerFirepower + iStrengthFactor)));
-	int iDamageToDefender = std::max(1, ((GC.getDefineINT("COMBAT_DAMAGE") * (iAttackerFirepower + iStrengthFactor)) / (iDefenderFirepower + iStrengthFactor)));
-
-	// calculate needed rounds.
-	// Needed rounds = round_up(health/damage)
-	//////
-
-	int iNeededRoundsAttacker = (std::max(0, pDefender->currHitPoints()) + iDamageToDefender - 1) / iDamageToDefender;
-	int iNeededRoundsDefender = (pAttacker->currHitPoints() + iDamageToAttacker - 1) / iDamageToAttacker;
-
-	// Erik: This is not true anymore since the limited combat rounds feature was introduced
-	int iMaxRounds = iNeededRoundsAttacker + iNeededRoundsDefender - 1;
-
-	// Erik: This number should be in XML!
-	int iMaxCombatRounds = 7;
-
-	int iLastCombatRound = std::min(iMaxRounds, iMaxCombatRounds);
-
-	// Now we determine the chance of a draw
-	// The number of combat rounds must be equal to the combat limit (currently 7) and there cannot have been a winner
-	// during this round.
-	// The interval for draw outcomes is one less than iNeededRoundsAttacker for victory and iLastCombatRound - iNeededRoundsDefender + 1 turns for victory (Inclusive)
-	// Other outcomes need not be considered
-
-	float fDrawOdds = 0;
-
-	for (int i = (iLastCombatRound - iNeededRoundsDefender + 1); i < iNeededRoundsAttacker; i++)
-	{
-		// odds of no winner during the last round
-		fDrawOdds += ((float)getBinomialCoefficient(iLastCombatRound, i)) * pow((((float)iAttackerOdds) / GC.getDefineINT("COMBAT_DIE_SIDES")), i) * pow((1.0f - (((float)iAttackerOdds) / GC.getDefineINT("COMBAT_DIE_SIDES"))), (iLastCombatRound - i));
-	}
-
-	return ((int)(1000.0 * (fDrawOdds + 0.0005f)));
 }
 
 void setTradeItem(TradeData* pItem, TradeableItems eItemType, int iData1, const IDInfo* pTransport)
@@ -956,6 +798,15 @@ bool PUF_isUnitAITypeGroupie(const CvUnit* pUnit, int iData1, int iData2)
 }
 // TAC - AI Assault Sea - koma13, jdog5000(BBAI) - END
 
+// K-Mod:
+bool PUF_isMissionAIType(CvUnit const* pUnit, int iMissionAI, int iDummy)
+{
+	FAssert(iDummy == -1);
+	MissionAITypes eMissionAI = (MissionAITypes)iMissionAI;
+	//FAssertEnumBounds(eMissionAI);
+	return (pUnit->AI().AI_getGroup()->AI_getMissionAIType_() == eMissionAI);
+}
+
 namespace
 {
 	// Returns true if no enemy was found near the kGroup's potential target plot x,y. False otherwise
@@ -979,7 +830,8 @@ namespace
 
 			if (kGroup.getDomainType() == DOMAIN_LAND)
 			{
-				if (kPlayer.AI_getPlotDanger(pPlot, 2, false) > 0)
+				// WTP: only hostile tribes and colonies count: animals and hostile natives are too weak
+				if (kPlayer.AI_getPlotDanger(pPlot, 2, false, false, true) > 0)
 					return false;
 			}
 		}
@@ -1043,7 +895,8 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 	if (bAIControl)
 	{	/*  BETTER_BTS_AI_MOD, Efficiency, 11/04/09, jdog5000: START
 		switch order as AI_getAnyPlotDanger is more expensive */
-		if (pSelectionGroup->getDomainType() == DOMAIN_LAND)
+		// WTP: MOVE_ANY_AREA: the way starts on another landmass (transport to a plot: on foot from the landing plot)
+		if (pSelectionGroup->getDomainType() == DOMAIN_LAND && !(iFlags & MOVE_ANY_AREA))
 		{
 			CvArea const& kGroupArea = *pSelectionGroup->area();
 			if (!kToPlot.isArea(kGroupArea) &&
@@ -1573,7 +1426,9 @@ int pathValid_join(FAStarNode* parent, FAStarNode* node, CvSelectionGroup* pSele
 		!pSelectionGroup->canMoveAllTerrain()*/) // WTP: Not supported
 		return FALSE;
 
-	if (kToPlot.getTurnDamage() > 0 && !pSelectionGroup->getHeadUnit()->isAllowDangerousPath())
+	if (kToPlot.getTurnDamage() > 0 && !pSelectionGroup->getHeadUnit()->isAllowDangerousPath()
+		// WTP: the harbour entrance of an own colony may be its only water access
+		&& !(pSelectionGroup->AI_isControlled() && pSelectionGroup->getDomainType() == DOMAIN_SEA && kToPlot.isHarbourEntranceOf(pSelectionGroup->getOwnerINLINE())))
 	{
 		return FALSE;
 	}
@@ -1604,7 +1459,7 @@ int pathValid_source(FAStarNode* parent, CvSelectionGroup* pSelectionGroup, int 
 		if (kFromPlot.getRevealedRouteType(pSelectionGroup->getHeadTeam(), false) == NO_ROUTE &&
 			!pSelectionGroup->isHuman())
 		{
-			PlayerTypes eOwner = kFromPlot.getOwner();
+			PlayerTypes eOwner = kFromPlot.getOwnerINLINE();
 			if (eOwner != NO_PLAYER && GET_PLAYER(eOwner).isHuman())
 				return FALSE;
 		}
@@ -1612,6 +1467,10 @@ int pathValid_source(FAStarNode* parent, CvSelectionGroup* pSelectionGroup, int 
 
 	if (iFlags & MOVE_NO_ENEMY_TERRITORY && kFromPlot.isOwned() &&
 		atWar(kFromPlot.getTeam(), pSelectionGroup->getHeadTeam()))
+		return FALSE;
+
+	// WTP: peaks with a road can be passed as usual
+	if ((iFlags & MOVE_NO_PEAK) && kFromPlot.isPeak() && kFromPlot.getRouteType() == NO_ROUTE)
 		return FALSE;
 
 	bool const bAIControl = pSelectionGroup->AI_isControlled();
@@ -2021,7 +1880,8 @@ int routeValid(FAStarNode* parent, FAStarNode* node, int data, const void* point
 
 	ePlayer = ((PlayerTypes)(gDLL->getFAStarIFace()->GetInfo(finder)));
 
-	if (!(pNewPlot->isOwned()) || (pNewPlot->getTeam() == GET_PLAYER(ePlayer).getTeam()))
+	// WTP: also through the land of others we are at peace with (natives): the AI's pioneers build roads there
+	if (!(pNewPlot->isOwned()) || (pNewPlot->getTeam() == GET_PLAYER(ePlayer).getTeam()) || !atWar(pNewPlot->getTeam(), GET_PLAYER(ePlayer).getTeam()))
 	{
 		if (pNewPlot->getRouteType() == GET_PLAYER(ePlayer).getBestRoute(pNewPlot))
 		{
@@ -2467,6 +2327,8 @@ void postLoadGameFixes()
 
 #endif
 	GC.getGameINLINE().postLoadFixes();
+
+	GC.getGameINLINE().initPassthroughYieldCache();
 }
 /// post load function - end - Nightinggale
 

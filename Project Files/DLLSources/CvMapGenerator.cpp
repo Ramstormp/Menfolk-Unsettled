@@ -229,6 +229,9 @@ void CvMapGenerator::addGameElements()
 	addBonuses();
 	gDLL->logMemState("CvMapGen after add bonuses");
 
+	addImpassableMountains();
+	gDLL->logMemState("CvMapGen after add impassable mountains");
+
 	addGoodies();
 	gDLL->logMemState("CvMapGen after add goodies");
 }
@@ -758,6 +761,170 @@ void CvMapGenerator::addBonuses()
 					}
 				}
 			}
+		}
+	}
+}
+
+void CvMapGenerator::addImpassableMountains()
+{
+	PROFILE_FUNC();
+
+	const FeatureTypes eMountain1 = (FeatureTypes)GC.getInfoTypeForString("FEATURE_REMARKABLE_MOUNTAIN1");
+	const FeatureTypes eMountain2 = (FeatureTypes)GC.getInfoTypeForString("FEATURE_REMARKABLE_MOUNTAIN2");
+	const FeatureTypes eMountain3 = (FeatureTypes)GC.getInfoTypeForString("FEATURE_REMARKABLE_MOUNTAIN3");
+
+	if (eMountain1 == NO_FEATURE || eMountain2 == NO_FEATURE || eMountain3 == NO_FEATURE)
+	{
+		return;
+	}
+
+	gDLL->NiTextOut("Adding Impassable Mountains...");
+
+	for (int iI = 0; iI < GC.getMap().numPlotsINLINE(); iI++)
+	{
+		CvPlot* pPlot = GC.getMap().plotByIndexINLINE(iI);
+		FAssertMsg(pPlot != NULL, "addImpassableMountains(): pPlot is null");
+
+		if (pPlot == NULL)
+		{
+			continue;
+		}
+
+		// Only place the large mountain models on peak plots.
+		if (!pPlot->isPeak())
+		{
+			continue;
+		}
+
+		// Never cover a bonus resource with a large mountain model.
+		if (pPlot->getBonusType() != NO_BONUS)
+		{
+			continue;
+		}
+
+		// Do not overwrite another feature.
+		if (pPlot->getFeatureType() != NO_FEATURE)
+		{
+			continue;
+		}
+
+		int iAdjacentPeaks = 0;
+		bool bAdjacentImpassableMountain = false;
+		bool abAdjacentPeaks[NUM_DIRECTION_TYPES];
+
+		for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; iDirection++)
+		{
+			abAdjacentPeaks[iDirection] = false;
+
+			CvPlot* pAdjacentPlot = plotDirection(
+				pPlot->getX_INLINE(),
+				pPlot->getY_INLINE(),
+				(DirectionTypes)iDirection);
+
+			if (pAdjacentPlot == NULL)
+			{
+				continue;
+			}
+
+			if (pAdjacentPlot->isPeak())
+			{
+				iAdjacentPeaks++;
+				abAdjacentPeaks[iDirection] = true;
+			}
+
+			const FeatureTypes eAdjacentFeature = pAdjacentPlot->getFeatureType();
+
+			if (eAdjacentFeature == eMountain1 ||
+				eAdjacentFeature == eMountain2 ||
+				eAdjacentFeature == eMountain3)
+			{
+				bAdjacentImpassableMountain = true;
+			}
+		}
+
+		// Normally prevent two of the large mountain NIFs from standing
+		// directly next to each other. Rarely allow adjacent high peaks
+		// to create more irregular mountain ranges.
+		if (bAdjacentImpassableMountain)
+		{
+			if (GC.getGameINLINE().getMapRandNum(100, "Adjacent Impassable Mountain") >= 5)
+			{
+				continue;
+			}
+		}
+
+		bool bMountainChain = false;
+
+		// Two peak neighbours on opposite sides indicate that this plot
+		// is part of a continuous mountain chain.
+		if (iAdjacentPeaks == 2)
+		{
+			for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; iDirection++)
+			{
+				if (abAdjacentPeaks[iDirection] &&
+					abAdjacentPeaks[(iDirection + (NUM_DIRECTION_TYPES / 2)) % NUM_DIRECTION_TYPES])
+				{
+					bMountainChain = true;
+					break;
+				}
+			}
+		}
+
+		int iAppearanceChance = 0;
+
+		if (iAdjacentPeaks == 0)
+		{
+			// Rare isolated landmark mountain.
+			iAppearanceChance = 5;
+		}
+		else if (iAdjacentPeaks == 1)
+		{
+			iAppearanceChance = 10;
+		}
+		else if (iAdjacentPeaks == 2)
+		{
+			// Peaks forming a continuous chain are more likely to receive
+			// a large summit than irregular two-peak formations.
+			iAppearanceChance = bMountainChain ? 25 : 15;
+		}
+		else if (iAdjacentPeaks <= 4)
+		{
+			iAppearanceChance = 30;
+		}
+		else if (iAdjacentPeaks <= 6)
+		{
+			iAppearanceChance = 45;
+		}
+		else
+		{
+			iAppearanceChance = 55;
+		}
+
+		if (GC.getGameINLINE().getMapRandNum(100, "Impassable Mountain Placement") >= iAppearanceChance)
+		{
+			continue;
+		}
+
+		FeatureTypes eMountainFeature;
+
+		switch (GC.getGameINLINE().getMapRandNum(3, "Impassable Mountain Variety"))
+		{
+		case 0:
+			eMountainFeature = eMountain1;
+			break;
+
+		case 1:
+			eMountainFeature = eMountain2;
+			break;
+
+		default:
+			eMountainFeature = eMountain3;
+			break;
+		}
+
+		if (pPlot->canHaveFeature(eMountainFeature))
+		{
+			pPlot->setFeatureType(eMountainFeature);
 		}
 	}
 }

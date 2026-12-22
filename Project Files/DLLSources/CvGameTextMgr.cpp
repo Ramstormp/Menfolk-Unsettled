@@ -12,6 +12,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CvGameTextMgr.h"
+#include "CombatOdds.h"
 #include "CvGameCoreUtils.h"
 #include "CvDLLUtilityIFaceBase.h"
 #include "CvDLLInterfaceIFaceBase.h"
@@ -509,6 +510,30 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		}
 	}
 
+	// WTP, Attached Land Leader - START
+	if (pUnit->getLeaderUnitType() != NO_UNIT)
+	{
+		const UnitClassTypes eLeaderUnitClassType = (UnitClassTypes)GC.getUnitInfo(pUnit->getLeaderUnitType()).getUnitClassType();
+
+		if (eLeaderUnitClassType == UNITCLASS_GREAT_GENERAL || eLeaderUnitClassType == UNITCLASS_BRAVE_LIEUTENANT)
+		{
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_UNIT_HELP_COMMANDED_BY"));
+
+			if (!pUnit->getAttachedLeaderName().empty())
+			{
+				szString.append(pUnit->getAttachedLeaderName());
+			}
+			else
+			{
+				szString.append(GC.getUnitInfo(pUnit->getLeaderUnitType()).getDescription());
+			}
+
+			szString.append(NEWLINE);
+		}
+	}
+	// WTP, Attached Land Leader - END
+
 	//WTP, ray fixed Nationality Text displayed for Barbarians / Wild Animals
 	if (pUnit->getOwnerINLINE() != GC.getGameINLINE().getActivePlayer() && !pUnit->getUnitInfo().isHiddenNationality() && pUnit->getOwnerINLINE() != GC.getGameINLINE().getBarbarianPlayer())
 	{
@@ -684,6 +709,60 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			{
 				szString.append(NEWLINE);
 				szString.append(gDLL->getText("TXT_KEY_UNIT_ONLY_DEFENSIVE"));
+			}
+
+			// WTP: the current orders of an automated transport (cyan): what it brings or fetches, from colony to colony
+			if (pUnit->getTeam() == GC.getGameINLINE().getActiveTeam() && pUnit->getGroup() != NULL && pUnit->getGroup()->getAutomateType() != NO_AUTOMATE)
+			{
+				const CvSelectionGroupAI* pGroupAI = static_cast<const CvSelectionGroupAI*>(pUnit->getGroup());
+				const std::vector<CvSelectionGroupAI::WtpTradeOrder>& aOrders = pGroupAI->getTradeOrders();
+				for (uint i = 0; i < aOrders.size(); ++i)
+				{
+					const CvSelectionGroupAI::WtpTradeOrder& kOrder = aOrders[i];
+					const CvCity* pSource = ::getCity(kOrder.kSource);
+					const CvCity* pDestination = ::getCity(kOrder.kDestination);
+					if (pSource == NULL || pDestination == NULL)
+					{
+						continue;
+					}
+					// a yield to bring must be on board, yields to fetch are shown while the transport is empty
+					bool bOnBoard = false;
+					bool bAnyCargo = false;
+					CLinkList<IDInfo> aCargoUnits;
+					pUnit->getGroup()->buildCargoUnitList(aCargoUnits);
+					for (CLLNode<IDInfo>* pNode = aCargoUnits.head(); pNode != NULL; pNode = aCargoUnits.next(pNode))
+					{
+						const CvUnit* pCargo = ::getUnit(pNode->m_data);
+						if (pCargo != NULL && pCargo->getYield() != NO_YIELD && pCargo->getYieldStored() > 0)
+						{
+							bAnyCargo = true;
+							bOnBoard = bOnBoard || pCargo->getYield() == kOrder.eYield;
+						}
+					}
+					if (kOrder.bLoaded ? !bOnBoard : bAnyCargo)
+					{
+						continue;
+					}
+					szString.append(NEWLINE);
+					szString.append(gDLL->getText(kOrder.bLoaded ? "TXT_KEY_WTP_TRADE_ORDER_BRING" : "TXT_KEY_WTP_TRADE_ORDER_FETCH",
+						GC.getYieldInfo(kOrder.eYield).getChar(), GC.getYieldInfo(kOrder.eYield).getDescription(), pSource->getName().GetCString(), pDestination->getName().GetCString()));
+				}
+				// the stop on the way (loads yields there) or the waiting for production
+				const CvCity* pStopCity = ::getCity(pGroupAI->getTooltipStop());
+				if (pStopCity != NULL)
+				{
+					CvWString szStopYields;
+					const std::vector<int>& aiStopYields = pGroupAI->getTooltipStopYields();
+					for (uint iStopYield = 0; iStopYield < aiStopYields.size() && iStopYield < (uint)NUM_YIELD_TYPES; ++iStopYield)
+					{
+						if (aiStopYields[iStopYield] > 0)
+						{
+							szStopYields += CvWString::format(L" %c", GC.getYieldInfo((YieldTypes)iStopYield).getChar());
+						}
+					}
+					szString.append(NEWLINE);
+					szString.append(gDLL->getText(pGroupAI->isTooltipWaiting() ? "TXT_KEY_WTP_TRADE_ORDER_WAIT" : "TXT_KEY_WTP_TRADE_ORDER_STOP", pStopCity->getName().GetCString(), szStopYields.GetCString()));
+				}
 			}
 		}
 
@@ -923,7 +1002,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 				szString.append(gDLL->getText("TXT_KEY_PROMOTION_ALWAYS_HEAL_TEXT"));
 			}
 
-			if (pUnit->isHillsDoubleMove())
+			if (pUnit->isHillOrPeakDoubleMove())
 			{
 				szString.append(NEWLINE);
 				szString.append(gDLL->getText("TXT_KEY_PROMOTION_HILLS_MOVE_TEXT"));
@@ -1470,6 +1549,22 @@ void CvGameTextMgr::setProfessionHelp(CvWStringBuffer &szBuffer, ProfessionTypes
 		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_ONLY_DEFENSIVE"));
 	}
 
+	// R&R, Androrc, Domestic Market
+	// R&R, ray, adjustment Domestic Markets, displaying as list
+	CvWString szYieldsDemandedList;
+	const InfoArray<YieldTypes, int> &infoYieldDemands = kProfession.getYieldDemands();
+	for (int iI = 0; iI < infoYieldDemands.getLength(); ++iI)
+	{
+		szYieldsDemandedList += GC.getYieldInfo(infoYieldDemands.getYield(iI)).getCharLink();
+	}
+	if (!isEmpty(szYieldsDemandedList))
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(GC.getSymbolID(BULLET_CHAR));
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_YIELD_DEMAND", szYieldsDemandedList.GetCString()));
+	}
+	//Androrc End
+
 	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
 	{
 		int iYieldAmount = GC.getGameINLINE().getActivePlayer() != NO_PLAYER ? GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getYieldEquipmentAmount(eProfession, eYield) : kProfession.getYieldEquipmentAmount(eYield);
@@ -1748,10 +1843,10 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPl
 							szString.append(NEWLINE);
 							CvWString szTempBuffer;
 
-							CvCity* pTargetCity = pPlot->area()->getTargetCity(pHeadGroup->getOwner());
+							CvCity* pTargetCity = pPlot->area()->getTargetCity(pHeadGroup->getOwnerINLINE());
 							if (pTargetCity != NULL)
 							{
-								szString.append(CvWString::format(L"\nTarget City: %s (%s)", pTargetCity->getName().c_str(), GET_PLAYER(pTargetCity->getOwner()).getName()));
+								szString.append(CvWString::format(L"\nTarget City: %s (%s)", pTargetCity->getName().c_str(), GET_PLAYER(pTargetCity->getOwnerINLINE()).getName()));
 							}
 							else
 							{
@@ -1925,32 +2020,29 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			pDefender = pCity->getBestDefender(&eProfession, pDefender, pAttacker);
 		}
 
-		CvUnitTemporaryStrengthModifier kTemporaryStrength(pDefender, eProfession);
 		if (pDefender != NULL && pDefender != pAttacker && pDefender->canDefend(pPlot))
 		{
-			// Erik: I've adapted and modified PieceOfMind's Advanced Combat Odds for use in RaR			
+			// Erik: Advanced Combat Odds display, with corrected outcome calculation
 			CvWString szTempBuffer2;
 		
-			float AttackerKillOdds = getCombatOdds(pAttacker, pDefender) / 1000.0F;
-			float PullOutOdds = 0;
-			float RetreatOdds = getCombatOddsDraw(pAttacker, pDefender) / 1000.0F;
-			// Erik: Ensure that the odds are positive
-			float DefenderKillOdds = std::max(0.0F, 1.0F - AttackerKillOdds - RetreatOdds);
+			const CombatPreviewOdds kOdds = getCombatPreviewOdds(pAttacker, pDefender, pPlot);
 
-			// Erik: We have to add in the actual retreat chance as well
-			float prob1 = 100.0f*(AttackerKillOdds + PullOutOdds);//up to win odds
-			float prob2 = prob1 + 100.0f*RetreatOdds;//up to retreat odds
+			const float AttackerKillOdds = kOdds.iAttackerWin / 1000.0f;
+			const float UnresolvedOdds = kOdds.iUnresolved / 1000.0f;
+			const float DefenderKillOdds = kOdds.iDefenderWin / 1000.0f;
 
-			szTempBuffer.Format(L"%.2f%%", 100.0f*(AttackerKillOdds + RetreatOdds + PullOutOdds));
-			szTempBuffer2.Format(L"%.2f%%", 100.0f*(RetreatOdds + PullOutOdds + DefenderKillOdds));
+			float prob1 = 100.0f * AttackerKillOdds; // up to win odds
+			float prob2 = prob1 + 100.0f * UnresolvedOdds; // up to unresolved odds
+
+			szTempBuffer.Format(L"%.2f%%", 100.0f * (AttackerKillOdds + UnresolvedOdds));
 			szString.append(gDLL->getText("TXT_ACO_SurvivalOdds"));
 
 			// Assign the color based on the most likely outcome
-			if (AttackerKillOdds > RetreatOdds && AttackerKillOdds > DefenderKillOdds)
+			if (AttackerKillOdds > UnresolvedOdds && AttackerKillOdds > DefenderKillOdds)
 			{
 				szString.append(gDLL->getText("[COLOR_POSITIVE_TEXT]%s1[COLOR_REVERT]", szTempBuffer.GetCString()));
 			}
-			else if (RetreatOdds > AttackerKillOdds && RetreatOdds > DefenderKillOdds)
+			else if (UnresolvedOdds > AttackerKillOdds && UnresolvedOdds > DefenderKillOdds)
 			{
 				szString.append(gDLL->getText("[COLOR_UNIT_TEXT]%s1[COLOR_REVERT]", szTempBuffer.GetCString()));
 			}
@@ -1961,13 +2053,12 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			
 			szString.append(NEWLINE);
 
-			float prob = 100.0f*(AttackerKillOdds + RetreatOdds + PullOutOdds);
-			int pixels_left = 199;// 1 less than 200 to account for right end bar
+			int pixels_left = 199; // 1 less than 200 to account for right end bar
 			int pixels;
 			int fullBlocks;
 			int lastBlock;
 
-			pixels = (2 * ((int)(prob1 + 0.5))) - 1;  // 1% per pixel // subtracting one to account for left end bar
+			pixels = (2 * ((int)(prob1 + 0.5f))) - 1; // 1% per pixel, subtract 1 for left end bar
 			fullBlocks = pixels / 10;
 			lastBlock = pixels % 10;
 
@@ -1984,7 +2075,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				pixels_left -= lastBlock;
 			}
 
-			pixels = 2 * ((int)(prob2 + 0.5)) - (pixels + 1);//the number up to the next one...
+			pixels = 2 * ((int)(prob2 + 0.5f)) - (pixels + 1); // the number up to the next one
 			fullBlocks = pixels / 10;
 			lastBlock = pixels % 10;
 			for (int i = 0; i < fullBlocks; ++i)
@@ -2017,66 +2108,23 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			// Individual outcomes
 
 			szTempBuffer.Format(L": " SETCOLR L"%.2f%% " L"" ENDCOLR,
-				TEXT_COLOR("COLOR_POSITIVE_TEXT"), 100.0f*AttackerKillOdds);
+				TEXT_COLOR("COLOR_POSITIVE_TEXT"), 100.0f * AttackerKillOdds);
 			szString.append(gDLL->getText("TXT_ACO_Victory"));
 			szString.append(szTempBuffer.GetCString());
 			szString.append(NEWLINE);
 
 			szTempBuffer.Format(L": " SETCOLR L"%.2f%% " ENDCOLR SETCOLR L"" ENDCOLR,
-				TEXT_COLOR("COLOR_UNIT_TEXT"), 100.0f*RetreatOdds, TEXT_COLOR("COLOR_POSITIVE_TEXT"));
-			szString.append(gDLL->getText("TXT_ACO_Retreat"));
+				TEXT_COLOR("COLOR_UNIT_TEXT"), 100.0f * UnresolvedOdds, TEXT_COLOR("COLOR_POSITIVE_TEXT"));
+			szString.append(gDLL->getText("TXT_ACO_Unresolved"));
 			szString.append(szTempBuffer.GetCString());
 			szString.append(NEWLINE);
 
 			szTempBuffer.Format(L": " SETCOLR L"%.2f%% " L"" ENDCOLR,
-				TEXT_COLOR("COLOR_NEGATIVE_TEXT"), 100.0f*DefenderKillOdds);
+				TEXT_COLOR("COLOR_NEGATIVE_TEXT"), 100.0f * DefenderKillOdds);
 			szString.append(gDLL->getText("TXT_ACO_Defeat"));
 			szString.append(szTempBuffer.GetCString());
 			szString.append(NEWLINE);
-
 			// ACO end
-
-			// Erik: Old combat odds below
-			/*
-			int iCombatOdds = getCombatOdds(pAttacker, pDefender);
-
-			if (iCombatOdds > 999)
-			{
-				szTempBuffer = L"&gt; 99.9";
-			}
-			else if (iCombatOdds < 1)
-			{
-				szTempBuffer = L"&lt; 0.1";
-			}
-			else
-			{
-				szTempBuffer.Format(L"%.1f", ((float)iCombatOdds) / 10.0f);
-			}
-			szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_ODDS", szTempBuffer.GetCString()));
-
-			int iWithdrawal = 0;
-
-			iWithdrawal += std::min(100, pAttacker->withdrawalProbability()) * (1000 - iCombatOdds);
-
-			if (iWithdrawal > 0)
-			{
-				if (iWithdrawal > 99900)
-				{
-					szTempBuffer = L"&gt; 99.9";
-				}
-				else if (iWithdrawal < 100)
-				{
-					szTempBuffer = L"&lt; 0.1";
-				}
-				else
-				{
-					szTempBuffer.Format(L"%.1f", iWithdrawal / 1000.0f);
-				}
-
-				szString.append(NEWLINE);
-				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_ODDS_RETREAT", szTempBuffer.GetCString()));
-			}
-			*/
 
 			szOffenseOdds.Format(L"%.2f", pAttacker->currCombatStrFloat(NULL, NULL));
 			szDefenseOdds.Format(L"%.2f", pDefender->currCombatStrFloat(pPlot, pAttacker));
@@ -2146,7 +2194,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				}
 			}
 
-			if (pPlot->getOwner() == pAttacker->getOwner())
+			if (pPlot->getOwnerINLINE() == pAttacker->getOwnerINLINE())
 			{
 				iModifier = pAttacker->DomesticBonusModifier();
 
@@ -2314,7 +2362,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				}
 			}
 
-			if (pPlot->getOwner() == pDefender->getOwner())
+			if (pPlot->getOwnerINLINE() == pDefender->getOwnerINLINE())
 			{
 				iModifier = pDefender->DomesticBonusModifier();
 
@@ -2615,7 +2663,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		// R&R, ray, Natives raiding party - START
 		if (pPlot->isOwned())
 		{
-			CvCity* pTargetCity = pPlot->area()->getTargetCity(pPlot->getOwner());
+			CvCity* pTargetCity = pPlot->area()->getTargetCity(pPlot->getOwnerINLINE());
 			if (pTargetCity != NULL)
 			{
 				szString.append(CvWString::format(L"\nTarget City: %s", pTargetCity->getName().c_str()));
@@ -5721,7 +5769,15 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CAN_SAIL_TO_PORT_ROYAL"));
 	}
-	// WTP, ray, display Info if Ship can sail to Port Royal - START
+	// WTP, ray, display Info if Ship can sail to Port Royal - END
+
+	// WTP, Schmiddie, Naval Control Movement - START
+	if (kUnitInfo.getNavalControlCost() > 0 && kUnitInfo.getNavalControlRadius() > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_NAVAL_CONTROL", kUnitInfo.getNavalControlRadius(), kUnitInfo.getNavalControlCost()));
+	}
+	// WTP, Schmiddie, Naval Control Movement - END
 
 	// WTP, ray Slave Ship - START
 	if (kUnitInfo.isSlaveShip())
@@ -6437,7 +6493,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 			szBuffer.append(NEWLINE);
 			for (int iUnitAI = 0; iUnitAI < NUM_UNITAI_TYPES; iUnitAI++)
 			{
-				int iTempValue = GET_PLAYER(pCity->getOwner()).AI_unitValue(eUnit, (UnitAITypes)iUnitAI, pCity->area());
+				int iTempValue = GET_PLAYER(pCity->getOwnerINLINE()).AI_unitValue(eUnit, (UnitAITypes)iUnitAI, pCity->area());
 				if (iTempValue != 0)
 				{
 					CvWString szTempString;
@@ -8533,6 +8589,35 @@ void CvGameTextMgr::setYieldPriceHelp(CvWStringBuffer &szBuffer, PlayerTypes ePl
 	szBuffer.append(ENDCOLR);
 }
 
+static void appendProfessionConsumedYields(CvWStringBuffer &szBuffer, const CvProfessionInfo& kProfession)
+{
+	bool bFirst = true;
+
+	for (int iConsumed = 0; iConsumed < kProfession.getNumYieldsConsumed(); ++iConsumed)
+	{
+		YieldTypes eYieldConsumed = (YieldTypes) kProfession.getYieldsConsumed(iConsumed);
+
+		if (eYieldConsumed == NO_YIELD)
+		{
+			continue;
+		}
+
+		if (bFirst)
+		{
+			szBuffer.append(L" (");
+			szBuffer.append(gDLL->getText("TXT_KEY_YIELD_CONSUMED"));
+			bFirst = false;
+		}
+
+		szBuffer.append(CvWString::format(L"%c", GC.getYieldInfo(eYieldConsumed).getChar()));
+	}
+
+	if (!bFirst)
+	{
+		szBuffer.append(L")");
+	}
+}
+
 void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldTypes eYieldType)
 {
 	CxDesyncMonitor StartAsyncExecution;
@@ -8722,6 +8807,77 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 			}
 		}
 	}
+	// Meat/weaver/etc: several professions share one building. The city
+	// yield icon hover used to list only the currently working ones, so
+	// butcher looked like downs+wool when the building recipe lists all six.
+	for (ProfessionTypes eProfession = FIRST_PROFESSION; eProfession < NUM_PROFESSION_TYPES; ++eProfession)
+	{
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+		// WTP: not for culture and happiness: an unworked entertainer slot read like a part of the sum
+		if (!kProfession.isCitizen() || kProfession.isWorkPlot() || eYieldType == YIELD_CULTURE || eYieldType == YIELD_HAPPINESS)
+		{
+			continue;
+		}
+		if (!GC.getCivilizationInfo(owner.getCivilizationType()).isValidProfession(eProfession))
+		{
+			continue;
+		}
+
+		bool bProducesThisYield = false;
+		for (int iProduced = 0; iProduced < kProfession.getNumYieldsProduced(); ++iProduced)
+		{
+			if ((YieldTypes) kProfession.getYieldsProduced(iProduced) == eYieldType)
+			{
+				bProducesThisYield = true;
+				break;
+			}
+		}
+		if (!bProducesThisYield)
+		{
+			continue;
+		}
+		if (city.getNumProfessionBuildingSlots(eProfession) <= 0)
+		{
+			continue;
+		}
+
+		bool bAlreadyShown = false;
+		if (eProfession >= 0 && eProfession < (int)aaiProfessionYields.size())
+		{
+			for (uint j = 0; j < aaiProfessionYields[eProfession].size(); ++j)
+			{
+				if (aaiProfessionYields[eProfession][j] > 0)
+				{
+					bAlreadyShown = true;
+					break;
+				}
+			}
+		}
+		if (bAlreadyShown)
+		{
+			continue;
+		}
+
+		const int iRecipeOutput = city.getProfessionOutput(eProfession, NULL);
+		if (iRecipeOutput <= 0)
+		{
+			continue;
+		}
+
+		szBuffer.append(NEWLINE);
+		szBuffer.append(GC.getSymbolID(BULLET_CHAR));
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_PROFESSION_OUTPUT", iRecipeOutput, GC.getYieldInfo(eYieldType).getChar()));
+		for (int iProduced = 0; iProduced < kProfession.getNumYieldsProduced(); ++iProduced)
+		{
+			YieldTypes eExtraYield = (YieldTypes) kProfession.getYieldsProduced(iProduced);
+			if (eExtraYield != NO_YIELD && eExtraYield != eYieldType)
+			{
+				szBuffer.append(CvWString::format(L"%c", GC.getYieldInfo(eExtraYield).getChar()));
+			}
+		}
+		szBuffer.append(CvWString::format(L" %s", kProfession.getDescription()));
+		appendProfessionConsumedYields(szBuffer, kProfession);
+	}
 	// R&R, ray , MYCP partially based on code of Aymerick - END
 
 	//city plot
@@ -8818,7 +8974,9 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 	// unproduced is lost production due to lack of input yields
 	iModifiedProduction -= iUnproduced;
 
-	if (iBaseProduction != 0)
+	// WTP: the modifiers apply to all the production (buildings and indoor jobs too), not only to the plots: culture
+	// never showed its percent bonus although the total contained it
+	if (city.yields().getBaseRawYieldProduced(eYieldType) != 0)
 	{
 		int iModifier = setCityYieldModifierString(szBuffer, eYieldType, city);
 		if (iModifier != 100)
@@ -9021,8 +9179,15 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		szBuffer.append(SEPARATOR);
 		szBuffer.append(NEWLINE);
 
-		city.updateCityHappiness();
-		int iTotalCityHappiness = city.getCityHappiness();
+		int iTotalCityHappiness = city.yields().getBaseRawYieldProduced(YIELD_HAPPINESS)
+			+ iCrossesHappiness
+			+ iBellsHappiness
+			+ iHealthHappiness
+			+ iCultureHappiness
+			+ iLawHappiness
+			+ iEducationHappiness
+			+ iDomesticDemandHappiness
+			+ iTreatiesHappiness;
 		szBuffer.append(gDLL->getText("TXT_KEY_TOTAL_CITY_HAPPINESS", info.getTextKeyWide(), iTotalCityHappiness, info.getChar()));
 	}
 	else if (eYieldType == YIELD_UNHAPPINESS)
@@ -9077,8 +9242,13 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		szBuffer.append(SEPARATOR);
 		szBuffer.append(NEWLINE);
 
-		city.updateCityUnHappiness();
-		int iTotalCityUnHappiness = city.getCityUnHappiness();
+		int iTotalCityUnHappiness = city.yields().getBaseRawYieldProduced(YIELD_UNHAPPINESS)
+			+ iPopulationUnHappiness
+			+ iCrimeUnHappiness
+			+ iSlaveryUnHappiness
+			+ iWarsUnHappiness
+			+ iMissingDefenseUnHappiness
+			+ iTaxRateUnHappiness;
 		szBuffer.append(gDLL->getText("TXT_KEY_TOTAL_CITY_UNHAPPINESS", info.getTextKeyWide(), iTotalCityUnHappiness, info.getChar()));
 	}
 	// WTP, ray, Happiness - END
@@ -9104,8 +9274,9 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		szBuffer.append(SEPARATOR);
 		szBuffer.append(NEWLINE);
 
-		city.updateCityLaw();
-		int iTotalCityLaw = city.getCityLaw();
+		int iTotalCityLaw = city.calculateNetYield(YIELD_LAW)
+			+ iLawFromDefenders
+			+ iLawFromCrosses;
 		szBuffer.append(gDLL->getText("TXT_KEY_TOTAL_CITY_LAW", info.getTextKeyWide(), iTotalCityLaw, info.getChar()));
 	}
 	else if (eYieldType == YIELD_CRIME)
@@ -9141,8 +9312,11 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		szBuffer.append(SEPARATOR);
 		szBuffer.append(NEWLINE);
 
-		city.updateCityCrime();
-		int iTotalCityCrime = city.getCityCrime();
+		int iTotalCityCrime = city.yields().getBaseRawYieldProduced(YIELD_CRIME)
+			+ iCrimeFromPouluation
+			+ iCrimeFromUnhappiness
+			+ iCrimeFromWars;
+		iTotalCityCrime = iTotalCityCrime * (100 + iCrimBonusFactorFromOverflow) / 100;
 		szBuffer.append(gDLL->getText("TXT_KEY_TOTAL_CITY_CRIME", info.getTextKeyWide(), iTotalCityCrime, info.getChar()));
 	}
 	// WTP, ray, Crime and Law - END
@@ -9157,8 +9331,7 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		// WTP, ray, correcting Yield Help for Culture - missing Culture from Citizens - END
 		else 
 		{
-			szBuffer.append(gDLL->getText("TXT_KEY_YIELD_TOTAL", info.getTextKeyWide(), iModifiedProduction, info.getChar()));
-			FAssert(iModifiedProduction == aiYields[eYieldType]);
+			szBuffer.append(gDLL->getText("TXT_KEY_YIELD_TOTAL", info.getTextKeyWide(), aiYields[eYieldType], info.getChar()));
 		}
 	}
 	// R&R, ray, Health - END
@@ -9295,7 +9468,7 @@ int CvGameTextMgr::setCityYieldModifierString(CvWStringBuffer& szBuffer, YieldTy
 
 	// WTP, ray, trying to fix Rebel Rate Modifier on Happiness for Balancing - START
 	// just if condition added
-	if (eYieldType != YIELD_HAPPINESS && eYieldType != YIELD_UNHAPPINESS && eYieldType != YIELD_CRIME)
+	if (eYieldType != YIELD_HAPPINESS && eYieldType != YIELD_UNHAPPINESS && eYieldType != YIELD_LAW && eYieldType != YIELD_CRIME)
 	{
 		int iRebelMod = kCity.getRebelPercent() * GC.getMAX_REBEL_YIELD_MODIFIER() / 100;
 		if (0 != iRebelMod)
@@ -9305,21 +9478,21 @@ int CvGameTextMgr::setCityYieldModifierString(CvWStringBuffer& szBuffer, YieldTy
 			iBaseModifier += iRebelMod;
 		}
 
-		// R&R, ray, Health - START
-		int iHealthMod = kCity.getCityHealth();
-		if (0 != iHealthMod)
-		{
-			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_HEALTH", iHealthMod, info.getChar()));
-			iBaseModifier += iHealthMod;
-		}
-		// R&R, ray, Health - END
-
 		// WTP, ray, Happiness - START
 		// YIELD Modifier Helptext would be here - currently not planned
 
 	}
 	// WTP, ray, trying to fix Rebel Rate Modifier on Happiness for Balancing - END
+
+	// R&R, ray, Health - START
+	int iHealthMod = kCity.getCityHealth();
+	if (0 != iHealthMod)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_HEALTH", iHealthMod, info.getChar()));
+		iBaseModifier += iHealthMod;
+	}
+	// R&R, ray, Health - END
 
 	// WTP, ray, Improvements give Bonus to their City - START
 	if (eYieldType == YIELD_CROSSES)
@@ -9588,7 +9761,7 @@ void CvGameTextMgr::buildCityBillboardProductionString( CvWStringBuffer& szBuffe
 		UnitClassTypes eUnitClass = pCity->getTeachUnitClass();
 		if (eUnitClass != NO_UNITCLASS)
 		{
-			UnitTypes eUnit = (UnitTypes) GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getCivilizationUnits(eUnitClass);
+			UnitTypes eUnit = (UnitTypes) GC.getUnitClassInfo(eUnitClass).getDefaultUnitIndex();
 			if (eUnit != NO_UNIT)
 			{
 				szBuffer.append(GC.getUnitInfo(eUnit).getDescription());
@@ -10151,7 +10324,7 @@ void CvGameTextMgr::setEventHelp(CvWStringBuffer& szBuffer, EventTypes eEvent, i
 
 	CvCity* pCity = kActivePlayer.getCity(pTriggeredData->m_iCityId);
 	CvCity* pOtherPlayerCity = NULL;
-	CvPlot* pPlot = GC.getMap().plot(pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY);
+	CvPlot* const pPlot = GC.getMap().plotINLINE(pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY);
 	CvUnit* pUnit = kActivePlayer.getUnit(pTriggeredData->m_iUnitId);
 
 	if (NO_PLAYER != pTriggeredData->m_eOtherPlayer)
@@ -10749,6 +10922,25 @@ void CvGameTextMgr::setFatherHelp(CvWStringBuffer &szBuffer, FatherTypes eFather
 				szTempBuffer = gDLL->getText("TXT_KEY_FATHER_FREE_UNITS", kFatherInfo.getFreeUnits(eUnitClass), GC.getUnitInfo(eUnit).getTextKeyWide());
 				szBuffer.append(NEWLINE);
 				szBuffer.append(szTempBuffer);
+
+				UnitClassTypes eAlternativeUnitClass = (UnitClassTypes)kFatherInfo.getAlternativeFreeUnitClass(eUnitClass);
+
+				if (eAlternativeUnitClass != NO_UNITCLASS)
+				{
+					UnitClassTypes eAlternativeUnitClass = (UnitClassTypes)kFatherInfo.getAlternativeFreeUnitClass(eUnitClass);
+
+					if (eAlternativeUnitClass != NO_UNITCLASS)
+					{
+						UnitTypes eAlternativeUnit = (UnitTypes)GC.getUnitClassInfo(eAlternativeUnitClass).getDefaultUnitIndex();
+
+						if (eAlternativeUnit != NO_UNIT)
+						{
+							szTempBuffer = gDLL->getText("TXT_KEY_FATHER_ALTERNATIVE_UNIT", GC.getUnitInfo(eAlternativeUnit).getTextKeyWide());
+							szBuffer.append(NEWLINE);
+							szBuffer.append(szTempBuffer);
+						}
+					}
+				}
 			}
 		}
 	}

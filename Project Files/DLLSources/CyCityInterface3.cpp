@@ -28,6 +28,8 @@ void CyCityPythonInterface3(python::class_<CyCity>& x)
 		.def("setBombarded", &CyCity::setBombarded, "void (iNewValue)")
 		.def("setAllCitizensAutomated", &CyCity::setAllCitizensAutomated, "void (bool bAutomated)")
 		.def("isProductionAutomated", &CyCity::isProductionAutomated, "bool () - is production under automation?")
+		.def("isAutoAssignTarget", &CyCity::isAutoAssignTarget, "bool ()") // WTP
+		.def("setAutoAssignTarget", &CyCity::setAutoAssignTarget, "void (bool bNewValue)") // WTP
 		.def("setProductionAutomated", &CyCity::setProductionAutomated, "void (bool bNewValue) - set city production automation to bNewValue")
 		.def("isWallOverride", &CyCity::isWallOverride, "bool isWallOverride()")
 		.def("setWallOverride", &CyCity::setWallOverride, "setWallOverride(bool bOverride)")
@@ -66,6 +68,7 @@ void CyCityPythonInterface3(python::class_<CyCity>& x)
 		.def("changeYieldStored", &CyCity::changeYieldStored, "void (int YieldTypes, int)")
 		.def("getYieldRushed", &CyCity::getYieldRushed, "int /*YieldTypes*/ ()")
 		.def("calculateNetYield", &CyCity::calculateNetYield, "int (int /*YieldTypes*/)")
+		.def("calculateNetYieldList", &CyCity::calculateNetYieldList, "list ()")
 		.def("calculateActualYieldProduced", &CyCity::calculateActualYieldProduced, "int (int /*YieldTypes*/)")
 		.def("calculateActualYieldConsumed", &CyCity::calculateActualYieldConsumed, "int (int /*YieldTypes*/)")
 		
@@ -77,10 +80,15 @@ void CyCityPythonInterface3(python::class_<CyCity>& x)
 		// R&R, Robert Surcouf, No More Variables Hidden game option START
 		.def("getMissionaryPlayer", &CyCity::getMissionaryPlayer, "PlayerTypes ()")
 		.def("getMissionaryRate", &CyCity::getMissionaryRate, "int ()")
+		.def("setMissionaryPlayer", &CyCity::setMissionaryPlayer, "void (int, bool)")  // WTP Schmiddie, entry for destroy mission event
+		.def("setMissionaryRate", &CyCity::setMissionaryRate, "void (int)")  // WTP Schmiddie, entry for destroy mission event
+		.def("ejectMissionary", &CyCity::ejectMissionary, "void ()") // WTP Schmiddie, entry for destroy mission event
 		// R&R, Robert Surcouf, No More Variables Hidden game option END
 		// WTP, ray, Native Trade Posts - START
 		.def("getTradePostPlayer", &CyCity::getTradePostPlayer, "PlayerTypes ()")
-		.def("getNativeTradeRate", &CyCity::getNativeTradeRate, "int ()")
+		.def("getNativeTradeRate", &CyCity::getNativeTradeRate, "int ()") 
+		.def("ejectTrader", &CyCity::ejectTrader, "void ()") // WTP Schmiddie, entry for pressured native village event
+		.def("abandonNativeVillage", &CyCity::abandonNativeVillage, "void ()") // WTP Schmiddie, entry for pressured native village event
 		// WTP, ray, Native Trade Posts - START
 		.def("isEverOwned", &CyCity::isEverOwned, "bool ()")
 		;

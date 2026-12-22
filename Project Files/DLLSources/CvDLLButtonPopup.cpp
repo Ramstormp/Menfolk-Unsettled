@@ -198,7 +198,7 @@ public:
 
 			if (bShow)
 			{
-				for (int i = 0; i < GC.getMap().numPlots(); ++i)
+				for (int i = 0; i < GC.getMap().numPlotsINLINE(); ++i)
 				{
 					CvPlot* pPlot = GC.getMap().plotByIndexINLINE(i);
 					if (!pPlot->getScriptData().empty())
@@ -555,6 +555,10 @@ void CvDLLButtonPopup::OnEscape(CvPopup& popup, CvPopupInfo &info)
 	case BUTTONPOPUP_PROMOTE:
 	case BUTTONPOPUP_SELECT_YIELD_AMOUNT:
 	case BUTTONPOPUP_SELECT_YIELD_TRADE_MAX_AMOUNT: //Ramstormp, PTSD, Trade in Smaller Chunks
+		if ((PlayerActionTypes)info.getData3() == PLAYER_ACTION_SET_DIPLO_YIELD_AMOUNT)
+		{
+			break;
+		}
 	case BUTTONPOPUP_DETAILS:
 	case BUTTONPOPUP_ADMIN_PASSWORD:
 	case BUTTONPOPUP_ADMIN:
@@ -734,7 +738,7 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 						// WTP, fixing Generals and Admirals to lead civilists or small tiny fishing boats - START
 						if (pLoopUnit != NULL && ((pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canAttack()) || (pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->baseCombatStr() >= 20)))
 						{
-							if (pLoopUnit->canPromote((PromotionTypes) info.getData1(), info.getData2()))
+							if (pLeaderUnit->canLead(pPlot, pLoopUnit->getID()))
 							{
 								iCount--;
 								if (iCount == 0)
@@ -1320,7 +1324,12 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 			}
 
 			// auto traderoute - start - Nightinggale
-			if (pPopupReturn->getButtonClicked() >= 0)
+			if (pPopupReturn->getButtonClicked() >= 3 && pPopupReturn->getButtonClicked() <= 5)
+			{
+				// WTP: trade route presets
+				gDLL->sendDoTask(info.getData1(), TASK_TRADEROUTE_PRESET, pPopupReturn->getButtonClicked() - 3, 0, false, false, false, false);
+			}
+			else if (pPopupReturn->getButtonClicked() >= 0)
 			{
 				bool bReset          = pPopupReturn->getButtonClicked() == 0;
 				bool bImportAll      = pPopupReturn->getButtonClicked() == 1;
@@ -1506,6 +1515,17 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 
 	case BUTTONPOPUP_SELECT_YIELD_AMOUNT:
 		{
+			if ((PlayerActionTypes)info.getData3() == PLAYER_ACTION_SET_DIPLO_YIELD_AMOUNT)
+			{
+				const PlayerTypes eFromPlayer = (PlayerTypes)info.getFlags();
+				if (eFromPlayer != NO_PLAYER)
+				{
+					gDLL->sendPlayerAction(GC.getGameINLINE().getActivePlayer(), PLAYER_ACTION_SET_DIPLO_YIELD_AMOUNT, info.getData1(), pPopupReturn->getCurrentSpinBoxValue(0), eFromPlayer);
+				}
+				gDLL->updateDiplomacyAttitude(true);
+				break;
+			}
+
 			CvUnit* pUnit = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getUnit(info.getData2());
 			if (pUnit != NULL)
 			{
@@ -1546,6 +1566,26 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 	case BUTTONPOPUP_ACHIEVEMENTS:
 		{
 			// just to avoid assert
+		}
+		break;
+
+	// WTP: the job for the job automation (button: colony ID * number of professions + profession)
+	case BUTTONPOPUP_ASSIGN_JOB_MENU:
+		if (pPopupReturn->getButtonClicked() >= 0)
+		{
+			gDLL->sendDoCommand(info.getData1(), COMMAND_ASSIGN_JOB, pPopupReturn->getButtonClicked() / NUM_PROFESSION_TYPES, pPopupReturn->getButtonClicked() % NUM_PROFESSION_TYPES, false);
+		}
+		break;
+
+	// WTP: transport to a city
+	case BUTTONPOPUP_TRANSPORT_TO_MENU:
+		if (pPopupReturn->getButtonClicked() >= 0)
+		{
+			CvCity* pCity = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCity(pPopupReturn->getButtonClicked());
+			if (pCity != NULL)
+			{
+				gDLL->sendPushMission(info.getData1(), MISSION_TRANSPORT_TO, pCity->getX(), pCity->getY(), 0, false);
+			}
 		}
 		break;
 
@@ -1919,6 +1959,12 @@ bool CvDLLButtonPopup::launchButtonPopup(CvPopup* pPopup, CvPopupInfo &info)
 	// TAC - Goto Menu - koma13 - START
 	case BUTTONPOPUP_GOTO_MENU:
 		bLaunched = launchGotoMenuPopup(pPopup, info);
+		break;
+	case BUTTONPOPUP_TRANSPORT_TO_MENU: // WTP
+		bLaunched = launchTransportToMenuPopup(pPopup, info);
+		break;
+	case BUTTONPOPUP_ASSIGN_JOB_MENU: // WTP
+		bLaunched = launchAssignJobMenuPopup(pPopup, info);
 		break;
 	// TAC - Goto Menu - koma13 - END
 	case BUTTONPOPUP_CHOOSE_CITY_PLOT_YIELD:
@@ -2360,6 +2406,122 @@ bool CvDLLButtonPopup::launchChooseYieldBuildPopup(CvPopup* pPopup, CvPopupInfo 
 	return (true);
 }
 
+static ProfessionTypes getProfessionForEducatedUnit(UnitTypes eUnit)
+{
+	const UnitClassTypes eUnitClass = GC.getUnitInfo(eUnit).getUnitClassType();
+	for (ProfessionTypes eProfession = FIRST_PROFESSION; eProfession < NUM_PROFESSION_TYPES; ++eProfession)
+	{
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+		if (kProfession.isCitizen() && kProfession.LbD_getExpert() == eUnitClass)
+		{
+			return eProfession;
+		}
+	}
+	return NO_PROFESSION;
+}
+
+static bool isExpertForProfession(const CvUnit* pUnit, ProfessionTypes eProfession)
+{
+	if (pUnit == NULL || eProfession == NO_PROFESSION)
+	{
+		return false;
+	}
+	return GC.getProfessionInfo(eProfession).LbD_getExpert() == pUnit->getUnitClassType();
+}
+
+// Jobs a new specialist could usefully take across all towns.
+// Empty slots count. So do slots/plots already worked by a non-expert
+// (a free colonist in the carpenter shop is still a carpenter opening).
+// Shared workplaces (several butcher professions, one meat building):
+// only another specialist already working that building fills a slot.
+static int countOpenProfessionSlots(const CvPlayer& kPlayer, ProfessionTypes eProfession)
+{
+	if (eProfession == NO_PROFESSION)
+	{
+		return -1;
+	}
+
+	const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+	if (!kProfession.isCitizen())
+	{
+		return -1;
+	}
+
+	int iOpen = 0;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (kProfession.isWorkPlot())
+		{
+			const YieldTypes eYield = (YieldTypes) kProfession.getYieldsProduced(0);
+
+			FOREACH(CityPlot)
+			{
+				if (eLoopCityPlot == CITY_HOME_PLOT)
+				{
+					continue;
+				}
+
+				CvPlot* pLoopPlot = pLoopCity->getCityIndexPlot(eLoopCityPlot);
+				if (pLoopPlot == NULL || !pLoopCity->canWork(pLoopPlot))
+				{
+					continue;
+				}
+
+				if (pLoopPlot->isWater() != kProfession.isWater())
+				{
+					continue;
+				}
+
+				if (eYield != NO_YIELD && pLoopPlot->calculateYield(eYield, false) <= 0)
+				{
+					continue;
+				}
+
+				CvUnit* pWorker = pLoopCity->getUnitWorkingPlot(eLoopCityPlot);
+				if (pWorker == NULL || !isExpertForProfession(pWorker, eProfession))
+				{
+					++iOpen;
+				}
+			}
+		}
+		else
+		{
+			int iSlots = pLoopCity->getNumProfessionBuildingSlots(eProfession);
+			const int iSpecialBuilding = kProfession.getSpecialBuilding();
+			if (iSpecialBuilding != NO_SPECIALBUILDING)
+			{
+				for (int i = 0; i < pLoopCity->getPopulation(); ++i)
+				{
+					CvUnit* pCitizen = pLoopCity->getPopulationUnitByIndex(i);
+					if (pCitizen == NULL || pCitizen->getProfession() == NO_PROFESSION)
+					{
+						continue;
+					}
+
+					const CvProfessionInfo& kCitizenProfession = GC.getProfessionInfo(pCitizen->getProfession());
+					if (kCitizenProfession.getSpecialBuilding() != iSpecialBuilding)
+					{
+						continue;
+					}
+
+					if (isExpertForProfession(pCitizen, pCitizen->getProfession()))
+					{
+						--iSlots;
+					}
+				}
+			}
+
+			if (iSlots > 0)
+			{
+				iOpen += iSlots;
+			}
+		}
+	}
+
+	return iOpen;
+}
+
 bool CvDLLButtonPopup::launchEducationPopup(CvPopup* pPopup, CvPopupInfo &info)
 {
 	CvPlayer& kPlayer = GET_PLAYER(GC.getGameINLINE().getActivePlayer());
@@ -2388,6 +2550,11 @@ bool CvDLLButtonPopup::launchEducationPopup(CvPopup* pPopup, CvPopupInfo &info)
 		if (iPrice >= 0 && iPrice <= kPlayer.getGold())
 		{
 			szText.Format(L"%s", kUnit.getDescription());
+			const int iOpenSlots = countOpenProfessionSlots(kPlayer, getProfessionForEducatedUnit(eUnitType));
+			if (iOpenSlots >= 0)
+			{
+				szText += CvWString::format(L" (%d)", iOpenSlots);
+			}
 			if (iPrice > 0)
 			{
 				szText += CvWString::format(L" (%d%c)", iPrice, GC.getSymbolID(GOLD_CHAR));
@@ -2517,26 +2684,144 @@ bool CvDLLButtonPopup::launchConfirmCommandPopup(CvPopup* pPopup, CvPopupInfo &i
 {
 	int iAction = info.getData1();
 	CvWString szBuffer;
-	szBuffer = gDLL->getText("TXT_KEY_POPUP_ARE_YOU_SURE_ACTION", GC.getActionInfo(iAction).getTextKeyWide());
-	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szBuffer);
-	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_YES").c_str(), NULL, 0);
-	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_NO").c_str());
-	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
 
-	return (true);
+	const CommandTypes eCommand = GC.getActionInfo(iAction).getCommandType();
+
+	// WTP, Slave Emancipation - START
+	if (eCommand == COMMAND_GRANT_FREEDOM)
+	{
+		CvUnit* pUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
+
+		if (pUnit == NULL || !pUnit->canGrantFreedom())
+		{
+			return false;
+		}
+
+		const UnitClassTypes eUnitClass =
+			pUnit->getUnitInfo().getUnitClassType();
+
+		const UnitClassTypes eIndenturedServantClass =
+			(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_INDENTURED_SERVANT");
+
+		if (eUnitClass == UNITCLASS_PRISONER_OF_WAR)
+		{
+			szBuffer =
+				gDLL->getText("TXT_KEY_GRANT_FREEDOM_POW_CONFIRM");
+		}
+		else if (eUnitClass == eIndenturedServantClass)
+		{
+			const CvPlayer& kOwner =
+				GET_PLAYER(pUnit->getOwnerINLINE());
+
+			const UnitClassTypes eColonistClass =
+				(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_COLONIST");
+
+			const UnitTypes eIndenturedServant =
+				kOwner.getUnitType(eIndenturedServantClass);
+
+			const UnitTypes eColonist =
+				kOwner.getUnitType(eColonistClass);
+
+			if (eIndenturedServant == NO_UNIT || eColonist == NO_UNIT)
+			{
+				return false;
+			}
+
+			const int iColonistPrice =
+				kOwner.getEuropeUnitBuyPrice(eColonist);
+
+			const int iIndenturedServantPrice =
+				kOwner.getEuropeUnitBuyPrice(eIndenturedServant);
+
+			const int iReleasePrice =
+				std::max(
+					0,
+					iColonistPrice - iIndenturedServantPrice
+				);
+
+			szBuffer =
+				gDLL->getText(
+					"TXT_KEY_GRANT_FREEDOM_INDENTURED_CONFIRM",
+					iReleasePrice
+				);
+		}
+		else
+		{
+			// African Slave / Native Slave
+			szBuffer =
+				gDLL->getText("TXT_KEY_GRANT_FREEDOM_CONFIRM");
+		}
+	}
+	// WTP, Slave Emancipation - END
+
+	// WTP, Slave Sale - START
+	else if (eCommand == COMMAND_SELL_SLAVE)
+	{
+		CvUnit* pUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
+
+		if (pUnit != NULL && pUnit->canSellSlave())
+		{
+			szBuffer = gDLL->getText(
+				"TXT_KEY_SELL_SLAVE_CONFIRM",
+				pUnit->getSlaveSellPrice()
+			);
+		}
+		else
+		{
+			return false;
+		}
+	}
+	// WTP, Slave Sale - END
+
+	else
+	{
+		szBuffer = gDLL->getText(
+			"TXT_KEY_POPUP_ARE_YOU_SURE_ACTION",
+			GC.getActionInfo(iAction).getTextKeyWide()
+		);
+	}
+
+	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szBuffer);
+	gDLL->getInterfaceIFace()->popupAddGenericButton(
+		pPopup,
+		gDLL->getText("TXT_KEY_POPUP_YES").c_str(),
+		NULL,
+		0
+	);
+	gDLL->getInterfaceIFace()->popupAddGenericButton(
+		pPopup,
+		gDLL->getText("TXT_KEY_POPUP_NO").c_str()
+	);
+	gDLL->getInterfaceIFace()->popupLaunch(
+		pPopup,
+		false,
+		POPUPSTATE_IMMEDIATE
+	);
+
+	return true;
 }
 
 bool CvDLLButtonPopup::launchConfirmTaskPopup(CvPopup* pPopup, CvPopupInfo &info)
 {
-	int iAction = info.getData1();
 	CvWString szBuffer;
-	szBuffer = gDLL->getText("TXT_KEY_POPUP_ARE_YOU_SURE_ACTION", info.getText().GetCString());
+
+	// WTP, Slave Emancipation - START
+	if ((TaskTypes)info.getData3() == TASK_GRANT_FREEDOM)
+	{
+		szBuffer = info.getText();
+	}
+	else
+	{
+		szBuffer = gDLL->getText("TXT_KEY_POPUP_ARE_YOU_SURE_ACTION", info.getText().GetCString());
+	}
+	// WTP, Slave Emancipation - END
+
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szBuffer);
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_YES").c_str(), NULL, 0);
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_NO").c_str());
 	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
 
-	return (true);
+	return true;
 }
 
 
@@ -2715,7 +3000,7 @@ bool CvDLLButtonPopup::launchLeadUnitPopup(CvPopup* pPopup, CvPopupInfo &info)
 		// WTP, fixing Generals and Admirals to lead civilists or small tiny fishing boats - START
 		if (pLoopUnit != NULL && ((pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canAttack()) || (pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->baseCombatStr() >= 20)))
 		{
-			if (pLoopUnit->canPromote((PromotionTypes) info.getData1(), info.getData2()))
+			if (pLeaderUnit->canLead(pPlot, pLoopUnit->getID()))
 			{
 				if (!pFirstUnit)
 				{
@@ -3198,7 +3483,7 @@ bool CvDLLButtonPopup::launchEventPopup(CvPopup* pPopup, CvPopupInfo &info)
 
 	if (kTrigger.isShowPlot())
 	{
-		CvPlot* pPlot = GC.getMap().plot(pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY);
+		CvPlot* pPlot = GC.getMap().plotINLINE(pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY);
 		if (NULL != pPlot)
 		{
 			gDLL->getEngineIFace()->addColoredPlot(pPlot->getX_INLINE(), pPlot->getY_INLINE(), GC.getColorInfo(COLOR_WARNING_TEXT).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
@@ -3206,7 +3491,7 @@ bool CvDLLButtonPopup::launchEventPopup(CvPopup* pPopup, CvPopupInfo &info)
 		}
 	}
 
-	gDLL->getInterfaceIFace()->popupLaunch(pPopup, !bEventAvailable, POPUPSTATE_IMMEDIATE);
+	gDLL->getInterfaceIFace()->popupLaunch(pPopup, !bEventAvailable, POPUPSTATE_IMMEDIATE, 252);
 
 	return true;
 }
@@ -3716,6 +4001,10 @@ bool CvDLLButtonPopup::launchYieldImportExportPopup(CvPopup* pPopup, CvPopupInfo
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_IMPORT_ALL").c_str(), NULL, 1);
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_IMPORT_EXPORT_ALL").c_str(), NULL, 2);
 	// auto traderoute - end - Nightinggale
+	// WTP: trade route presets (TASK_TRADEROUTE_PRESET): building material, market goods 20/20 and 40/40
+	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_TRADEROUTE_PRESET_BUILD").c_str(), NULL, 3);
+	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_TRADEROUTE_PRESET_MARKET_20").c_str(), NULL, 4);
+	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_TRADEROUTE_PRESET_MARKET_40").c_str(), NULL, 5);
 
 
 	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
@@ -3799,6 +4088,8 @@ bool CvDLLButtonPopup::launchTeacherListPopup(CvPopup* pPopup, CvPopupInfo &info
 			CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
 
 			if (kUnit.NBMOD_GetTeachLevel() < 1 || kUnit.NBMOD_GetTeachLevel() > pCity->NBMOD_GetCityTeachLevel()) continue;
+			// Skip units which are not intended to be meaningful teachable professions
+			if (kUnit.getTeacherWeight() <= 0) continue;
 
 			int iPrice = pCity->getSpecialistTuition(eUnit);
 
@@ -4036,22 +4327,37 @@ bool CvDLLButtonPopup::launchSelectYieldAmountPopup(CvPopup* pPopup, CvPopupInfo
 		return false;
 	}
 
-	//R&R, vetiarvind, bug fix for shift-key trading in africa and PR - start
-	UnitTravelStates uts = pUnit->getUnitTravelState();
-	// WTP, ray, refixing SHIFT-KEY
-	// if (uts != UNIT_TRAVEL_STATE_IN_EUROPE && uts != UNIT_TRAVEL_STATE_IN_AFRICA && uts != UNIT_TRAVEL_STATE_FROM_PORT_ROYAL)
-	if (uts != UNIT_TRAVEL_STATE_IN_EUROPE && uts != UNIT_TRAVEL_STATE_IN_AFRICA && uts != UNIT_TRAVEL_STATE_IN_PORT_ROYAL)
-	//if (pUnit->getUnitTravelState() != UNIT_TRAVEL_STATE_IN_EUROPE)
-	//R&R, vetiarvind, bug fix for shift-key trading in africa and PR - end
+	int iMaxAmount = 0;
+	if ((PlayerActionTypes)info.getData3() == PLAYER_ACTION_SET_DIPLO_YIELD_AMOUNT)
 	{
-		FAssert(pUnit->getUnitTravelState() == NO_UNIT_TRAVEL_STATE);
-		if (!pUnit->canDoCommand((CommandTypes) info.getData3(), info.getData1(), -1))
+		const PlayerTypes eFromPlayer = (PlayerTypes)info.getFlags();
+		if (eFromPlayer == NO_PLAYER)
 		{
 			return false;
 		}
+
+		iMaxAmount = GET_PLAYER(eFromPlayer).getTradeYieldAmount(eYield, pUnit);
+	}
+	else
+	{
+		//R&R, vetiarvind, bug fix for shift-key trading in africa and PR - start
+		UnitTravelStates uts = pUnit->getUnitTravelState();
+		// WTP, ray, refixing SHIFT-KEY
+		// if (uts != UNIT_TRAVEL_STATE_IN_EUROPE && uts != UNIT_TRAVEL_STATE_IN_AFRICA && uts != UNIT_TRAVEL_STATE_FROM_PORT_ROYAL)
+		if (uts != UNIT_TRAVEL_STATE_IN_EUROPE && uts != UNIT_TRAVEL_STATE_IN_AFRICA && uts != UNIT_TRAVEL_STATE_IN_PORT_ROYAL)
+		//if (pUnit->getUnitTravelState() != UNIT_TRAVEL_STATE_IN_EUROPE)
+		//R&R, vetiarvind, bug fix for shift-key trading in africa and PR - end
+		{
+			FAssert(pUnit->getUnitTravelState() == NO_UNIT_TRAVEL_STATE);
+			if (!pUnit->canDoCommand((CommandTypes) info.getData3(), info.getData1(), -1))
+			{
+				return false;
+			}
+		}
+
+		iMaxAmount = info.getOption1() ? pUnit->getMaxLoadYieldAmount(eYield) : pUnit->getYieldStored();
 	}
 
-	int iMaxAmount = info.getOption1() ? pUnit->getMaxLoadYieldAmount(eYield) : pUnit->getYieldStored();
 	if (iMaxAmount <= 0)
 	{
 		return false;
@@ -4138,7 +4444,7 @@ bool CvDLLButtonPopup::launchTalkNativesPopup(CvPopup* pPopup, CvPopupInfo& info
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_TALK_NATIVES_POPUP", pCity->getNameKey()));
 
 	int iNumActions = 0;
-	if (pUnit->canSpeakWithChief(pUnit->plot()))
+	if (pUnit->canDoCommand(COMMAND_SPEAK_WITH_CHIEF, -1, -1, false, false))
 	{
 		++iNumActions;
 		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_TALK_NATIVES_POPUP_CHIEF"), NULL, COMMAND_SPEAK_WITH_CHIEF);
@@ -4229,31 +4535,30 @@ bool CvDLLButtonPopup::launchGotoMenuPopup(CvPopup* pPopup, CvPopupInfo &info)
 
 	gDLL->getInterfaceIFace()->popupSetHeaderString(pPopup, gDLL->getText("TXT_KEY_COMMAND_GOTO_MENU_TITLE"));
 
-	// WTP, ray, prevent Coastal Ships to Display EUROPE, AFRICA and Port Royal in GO-TO -START
-	if (pUnit->canCrossCoastOnly() == false)
+	// WTP, Schmiddie, Unit Travel Restrictions - START
+	if (pUnit->getUnitInfo().canSailToEurope() && (pUnit->canCrossOcean(pUnit->plot(), UNIT_TRAVEL_STATE_TO_EUROPE) || pUnit->canAutoCrossOcean(pUnit->plot())))
+	// WTP, Schmiddie, Unit Travel Restrictions - END
 	{
-		if (pUnit->canCrossOcean(pUnit->plot(), UNIT_TRAVEL_STATE_TO_EUROPE) || pUnit->canAutoCrossOcean(pUnit->plot()))
-		{
-			CvString szArtFilename = (kPlayer.getParent() != NO_PLAYER) ? GC.getCivilizationInfo(GET_PLAYER(kPlayer.getParent()).getCivilizationType()).getButton() : ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION")->getPath();
-			gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, L"  " + gDLL->getText("TXT_KEY_COMMAND_SAIL_TO_EUROPE"), szArtFilename, -2, WIDGET_GENERAL);
-			bValid = true;
-		}
-		// R&R, vetiarvind, Goto other screens - START
-		if (pUnit->canCrossOcean(pUnit->plot(), UNIT_TRAVEL_STATE_TO_AFRICA) || pUnit->canAutoCrossOcean(pUnit->plot()))
-		{
-			CvString szArtFilename = (kPlayer.getParent() != NO_PLAYER) ? GC.getCivilizationInfo(GET_PLAYER(kPlayer.getParent()).getCivilizationType()).getButton() : ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION")->getPath();
-			gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, L"  " + gDLL->getText("TXT_KEY_COMMAND_SAIL_TO_AFRICA"), szArtFilename, -3, WIDGET_GENERAL, pUnit->getID(), -1);
-			bValid = true;
-		}
-		// WTP, ray, added a bracket around or before caSailToPortRoyal check to fix changed order a bit - fix for issue 252
-		if (pUnit->canSailToPortRoyal(NULL) && (pUnit->canCrossOcean(pUnit->plot(), UNIT_TRAVEL_STATE_TO_PORT_ROYAL) || (pUnit->canAutoCrossOcean(pUnit->plot())))) //R&R, vetiarvind fix for hidden-nationality units to sail to PR
-		{
-			const char* portRoyalImage = ARTFILEMGR.getInterfaceArtInfo("INTERFACE_PORT_ROYAL")->getPath();
-			gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, L"  " + gDLL->getText("TXT_KEY_COMMAND_SAIL_TO_PORT_ROYAL"), portRoyalImage, -4, WIDGET_GENERAL, pUnit->getID(), -1);
-			bValid = true;
-		}
+		CvString szArtFilename = (kPlayer.getParent() != NO_PLAYER) ? GC.getCivilizationInfo(GET_PLAYER(kPlayer.getParent()).getCivilizationType()).getButton() : ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION")->getPath();
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, L"  " + gDLL->getText("TXT_KEY_COMMAND_SAIL_TO_EUROPE"), szArtFilename, -2, WIDGET_GENERAL);
+		bValid = true;
 	}
-	// WTP, ray, prevent Coastal Ships to Display EUROPE, AFRICA and Port Royal in GO-TO -END
+	// R&R, vetiarvind, Goto other screens - START
+	// WTP, Schmiddie, Unit Travel Restrictions - START
+	if (pUnit->getUnitInfo().canSailToAfrica() && (pUnit->canCrossOcean(pUnit->plot(), UNIT_TRAVEL_STATE_TO_AFRICA) || pUnit->canAutoCrossOcean(pUnit->plot())))
+	// WTP, Schmiddie, Unit Travel Restrictions - END
+	{
+		CvString szArtFilename = (kPlayer.getParent() != NO_PLAYER) ? GC.getCivilizationInfo(GET_PLAYER(kPlayer.getParent()).getCivilizationType()).getButton() : ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION")->getPath();
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, L"  " + gDLL->getText("TXT_KEY_COMMAND_SAIL_TO_AFRICA"), szArtFilename, -3, WIDGET_GENERAL, pUnit->getID(), -1);
+		bValid = true;
+	}
+	// WTP, ray, added a bracket around or before caSailToPortRoyal check to fix changed order a bit - fix for issue 252
+	if (pUnit->canSailToPortRoyal(NULL) && (pUnit->canCrossOcean(pUnit->plot(), UNIT_TRAVEL_STATE_TO_PORT_ROYAL) || (pUnit->canAutoCrossOcean(pUnit->plot())))) //R&R, vetiarvind fix for hidden-nationality units to sail to PR
+	{
+		const char* portRoyalImage = ARTFILEMGR.getInterfaceArtInfo("INTERFACE_PORT_ROYAL")->getPath();
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, L"  " + gDLL->getText("TXT_KEY_COMMAND_SAIL_TO_PORT_ROYAL"), portRoyalImage, -4, WIDGET_GENERAL, pUnit->getID(), -1);
+		bValid = true;
+	}
 	// R&R, vetiarvind, Goto other screens - END
 	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 	{
@@ -4281,6 +4586,134 @@ bool CvDLLButtonPopup::launchGotoMenuPopup(CvPopup* pPopup, CvPopupInfo &info)
 	return true;
 }
 // TAC - Goto Menu - koma13 - END
+
+// WTP: the job automation: the 12 best jobs for the colonist (one per colony and profession) to pick from
+bool CvDLLButtonPopup::launchAssignJobMenuPopup(CvPopup* pPopup, CvPopupInfo &info)
+{
+	const PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
+	if (ePlayer == NO_PLAYER)
+	{
+		return false;
+	}
+	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
+	CvUnit* const pUnit = kPlayer.getUnit(info.getData1());
+	if (pUnit == NULL || !pUnit->canAutomate(AUTOMATE_ASSIGN_JOB))
+	{
+		return false;
+	}
+	std::vector<CvPlayerAI::HumanJob> aJobs;
+	std::vector<CvPlayerAI::HumanJob> aFoodJobs;
+	kPlayer.AI_humanFindJobs(*pUnit, aJobs, 12, &aFoodJobs); // WTP (user 2026-10-27): 12 instead of 8
+	// food jobs in colonies short of food that are not among the best (marked)
+	for (uint i = 0; i < aFoodJobs.size(); ++i)
+	{
+		bool bListed = false;
+		for (uint j = 0; j < aJobs.size() && !bListed; ++j)
+		{
+			bListed = aJobs[j].iCityID == aFoodJobs[i].iCityID && aJobs[j].eProfession == aFoodJobs[i].eProfession;
+		}
+		if (!bListed)
+		{
+			aJobs.push_back(aFoodJobs[i]);
+		}
+	}
+	if (aJobs.empty())
+	{
+		CvWString szBuffer = gDLL->getText("TXT_KEY_AUTO_ASSIGN_NONE", pUnit->getNameKey());
+		gDLL->UI().addPlayerMessage(ePlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, pUnit->getButton(), COLOR_WARNING_TEXT, pUnit->getX_INLINE(), pUnit->getY_INLINE());
+		return false;
+	}
+	gDLL->getInterfaceIFace()->popupSetHeaderString(pPopup, gDLL->getText("TXT_KEY_AUTO_ASSIGN_MENU_TITLE", pUnit->getNameKey()));
+	for (uint i = 0; i < aJobs.size(); ++i)
+	{
+		const CvPlayerAI::HumanJob& kJob = aJobs[i];
+		const CvCity* const pCity = kPlayer.getCity(kJob.iCityID);
+		const CvUnit* const pReplaced = (kJob.iDisplaceID >= 0) ? kPlayer.getUnit(kJob.iDisplaceID) : NULL;
+		if (pCity == NULL)
+		{
+			continue;
+		}
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo(kJob.eProfession);
+		// (no gold for students and prostitutes: their value is a rating, not money)
+		const YieldTypes eJobYield = (YieldTypes)kProfession.getYieldsProduced(0);
+		const bool bNoGold = eJobYield == YIELD_EDUCATION || eJobYield == YIELD_HAPPINESS;
+		CvWString szJob = bNoGold
+			? ((pReplaced != NULL)
+				? gDLL->getText("TXT_KEY_AUTO_ASSIGN_MENU_SELECTION_NO_GOLD_REPLACE", kProfession.getTextKeyWide(), pCity->getNameKey(), kJob.iTurns, pReplaced->getNameKey())
+				: gDLL->getText("TXT_KEY_AUTO_ASSIGN_MENU_SELECTION_NO_GOLD", kProfession.getTextKeyWide(), pCity->getNameKey(), kJob.iTurns))
+			: ((pReplaced != NULL)
+				? gDLL->getText("TXT_KEY_AUTO_ASSIGN_MENU_SELECTION_REPLACE", kProfession.getTextKeyWide(), pCity->getNameKey(), kJob.iGold, kJob.iTurns, pReplaced->getNameKey())
+				: gDLL->getText("TXT_KEY_AUTO_ASSIGN_MENU_SELECTION", kProfession.getTextKeyWide(), pCity->getNameKey(), kJob.iGold, kJob.iTurns));
+		if (kJob.bFoodShortage)
+		{
+			szJob += gDLL->getText("TXT_KEY_AUTO_ASSIGN_MENU_FOOD_SHORTAGE");
+		}
+		// WTP: the colony's food goes down with the new citizen (taken because enough food is stored)
+		if (kJob.bLowFood)
+		{
+			szJob += gDLL->getText("TXT_KEY_AUTO_ASSIGN_MENU_LOW_FOOD");
+		}
+		// happiness jobs (prostitutes): the colony's happiness with the colonists already on their way there
+		if (eJobYield == YIELD_HAPPINESS)
+		{
+			szJob += gDLL->getText("TXT_KEY_AUTO_ASSIGN_MENU_HAPPINESS", kPlayer.AI_humanPlannedHappiness(*pCity, pUnit));
+		}
+		// WTP (user 2026-10-31): what the job really produces per turn, in front of the job
+		CvWString szOutput;
+		szOutput.Format(L"%d%c ", kJob.iOutput, GC.getYieldInfo(eJobYield).getChar());
+		if (kJob.iOutputFood > 0)
+		{
+			CvWString szFood;
+			szFood.Format(L"+%d%c ", kJob.iOutputFood, GC.getYieldInfo(YIELD_FOOD).getChar());
+			szOutput += szFood;
+		}
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, L"  " + szOutput + szJob, kProfession.getButton(), kJob.iCityID * NUM_PROFESSION_TYPES + kJob.eProfession, WIDGET_GENERAL, pUnit->getID(), -1);
+	}
+	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, L"  " + gDLL->getText("TXT_KEY_NEVER_MIND"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), -1, WIDGET_GENERAL);
+	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
+	return true;
+}
+
+// WTP: transport to a city: the player's colonies (the unit walks or takes an automated transport)
+bool CvDLLButtonPopup::launchTransportToMenuPopup(CvPopup* pPopup, CvPopupInfo &info)
+{
+	const PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
+	if (ePlayer == NO_PLAYER)
+	{
+		return false;
+	}
+	const CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
+	CvUnit* const pUnit = kPlayer.getUnit(info.getData1());
+	if (pUnit == NULL || !pUnit->canTransportTo())
+	{
+		return false;
+	}
+	gDLL->getInterfaceIFace()->popupSetHeaderString(pPopup, gDLL->getText("TXT_KEY_COMMAND_TRANSPORT_TO_MENU_TITLE"));
+	bool bValid = false;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (pUnit->plot() != pLoopCity->plot())
+		{
+			// population and happiness (happiness minus unhappiness), also with the colonists of the job automation on their way there
+			const int iHappiness = pLoopCity->getCityHappiness() - pLoopCity->getCityUnHappiness();
+			const int iIncoming = kPlayer.AI_humanIncomingCitizens(*pLoopCity);
+			const CvWString szCity = (iIncoming > 0)
+				? gDLL->getText("TXT_KEY_COMMAND_TRANSPORT_TO_MENU_SELECTION_PLANNED", pLoopCity->getNameKey(), pLoopCity->getPopulation(), iHappiness, -kPlayer.AI_humanUnhappinessWith(*pLoopCity, iIncoming), iIncoming)
+				: gDLL->getText("TXT_KEY_COMMAND_TRANSPORT_TO_MENU_SELECTION", pLoopCity->getNameKey(), pLoopCity->getPopulation(), iHappiness);
+			gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, L"  " + szCity,
+				ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION")->getPath(), pLoopCity->getID(), WIDGET_GENERAL, pUnit->getID(), -1);
+			bValid = true;
+		}
+	}
+	if (!bValid)
+	{
+		return false;
+	}
+	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, L"  " + gDLL->getText("TXT_KEY_NEVER_MIND"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), -1, WIDGET_GENERAL);
+	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
+	return true;
+}
 
 /*** TRIANGLETRADE 10/24/08 by DPII ***/
 bool CvDLLButtonPopup::launchPurchaseAfricaUnitPopup(CvPopup* pPopup, CvPopupInfo &info)

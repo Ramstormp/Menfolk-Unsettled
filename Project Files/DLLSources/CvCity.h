@@ -322,6 +322,10 @@ public:
 	bool isOccupation() const;
 	void setOccupationTimer(int iNewValue);
 	void changeOccupationTimer(int iChange);
+	void changeSlaveEmancipationPendingUnrest(int iChange); // WTP, Slave Emancipation
+	int getForeignBuildingBurnTimer() const;
+	void setForeignBuildingBurnTimer(int iNewValue);
+	void changeForeignBuildingBurnTimer(int iChange);
 
 	int getCultureUpdateTimer() const;
 	void setCultureUpdateTimer(int iNewValue);
@@ -775,6 +779,7 @@ public:
 	void ejectTeachUnits();
 	void ejectMissionary();
 	void ejectTrader();
+	void abandonNativeVillage(); // WTP Schmiddie, entry for pressured native village event
 	bool canProduceYield(YieldTypes eYield) const;
 
 	bool educateStudent(int iUnitId, UnitTypes eUnit);
@@ -796,6 +801,12 @@ public:
 	int getMaintainLevel(YieldTypes eYield) const;
 	// R&R mod, vetiarvind, max yield import limit - Start
 	void setImportsLimit(YieldTypes eYield, int iValue);
+	// WTP: the colony takes colonists of the job automation (switch of the city screen, off by default)
+	bool isAutoAssignTarget() const { return m_bAutoAssignTarget; }
+	void setAutoAssignTarget(bool bNewValue) { m_bAutoAssignTarget = bNewValue; }
+	// WTP: trade route presets of the city screen
+	void applyTradeRoutePreset(int iPreset);
+	void setImportFeeder(YieldTypes eYield, int iMaintainLevel, int iImportLimit);
 	int getImportsLimit(YieldTypes eYield) const;
 	// R&R mod, vetiarvind, max yield import limit - End
 	// R&R, ray, finishing Custom House Screen START
@@ -849,6 +860,8 @@ protected:
 	int m_iDefenseDamage;
 	int m_iLastDefenseDamage;
 	int m_iOccupationTimer;
+	int m_iSlaveEmancipationPendingUnrest; // WTP, Slave Emancipation
+	int m_iForeignBuildingBurnTimer;
 	int m_iCultureUpdateTimer;
 	int m_iCitySizeBoost;
 	int m_iHammers;
@@ -938,6 +951,7 @@ protected:
 	mutable EnumMap<YieldTypes,int,-1> m_em_iYieldRank;
 	mutable EnumMap<YieldTypes,bool> m_em_bYieldRankValid;
 
+	bool m_bAutoAssignTarget; // WTP: the colony takes colonists of the job automation
 	bool m_bHasHurried; // Needed to remember (cache) if a hurry was conducted and we should complete the current build
 	int m_iSlaveWorkerProductionBonus;
 

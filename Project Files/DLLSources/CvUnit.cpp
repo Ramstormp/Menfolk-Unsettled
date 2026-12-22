@@ -1,6 +1,7 @@
 // unit.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CombatOdds.h"
 #include "CvUnit.h"
 #include "CvArea.h"
 #include "CvPlot.h"
@@ -12,7 +13,6 @@
 #include "CvPlayerAI.h"
 #include "CvRandom.h"
 #include "CvTeamAI.h"
-#include "CvGameCoreUtils.h"
 #include "CyUnit.h"
 #include "CyArgsList.h"
 #include "CyPlot.h"
@@ -499,6 +499,26 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 
 	setName(pUnit->getNameNoDesc());
 	setLeaderUnitType(pUnit->getLeaderUnitType());
+	static_cast<CvUnitAI*>(this)->AI_copyWfTask(*static_cast<CvUnitAI*>(pUnit)); // WTP: workforce plan task
+
+	// WTP, Attached Land Leader - START
+	m_szAttachedLeaderName = pUnit->m_szAttachedLeaderName;
+	m_iAttachedLeaderExperience = pUnit->m_iAttachedLeaderExperience;
+	m_iAttachedLeaderLevel = pUnit->m_iAttachedLeaderLevel;
+	m_bAttachedLeaderInitialBonusGranted = pUnit->m_bAttachedLeaderInitialBonusGranted;
+	m_embAttachedLeaderPromotions.reset();
+
+	for (int iI = 0; iI < GC.getNumPromotionInfos(); ++iI)
+	{
+		const PromotionTypes ePromotion = static_cast<PromotionTypes>(iI);
+
+		if (pUnit->m_embAttachedLeaderPromotions.get(ePromotion))
+		{
+			m_embAttachedLeaderPromotions.set(ePromotion, true);
+		}
+	}
+	// WTP, Attached Land Leader - END
+
 	if (bKill)
 	{
 		ProfessionTypes eProfession = pUnit->getProfession();
@@ -537,7 +557,7 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 
 	if (bAlive)
 	{
-		if (pUnit->IsSelected() && isOnMapInternal() && getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
+		if (pUnit->IsSelected() && isOnMap_() && getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
 		{
 			gDLL->getInterfaceIFace()->insertIntoSelectionList(this, true, false);
 		}
@@ -576,6 +596,129 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 	}
 }
 
+// WTP, Schmiddie, Maritime Wrecks and Salvage - START
+static const int WTP_SHIPWRECK_SPAWN_CHANCE = 30;
+static const int WTP_SHIPWRECK_READY_DELAY = 2;
+
+static bool isWTPShipwreckImprovement(ImprovementTypes eImprovement)
+{
+	return eImprovement == (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_GOODY_HUT3");
+}
+
+static bool isValidWTPShipwreckSpawnPlot(CvPlot* pPlot)
+{
+	if (pPlot == NULL)
+	{
+		return false;
+	}
+
+	if (!pPlot->isWater())
+	{
+		return false;
+	}
+
+	if (pPlot->isCity())
+	{
+		return false;
+	}
+
+	if (pPlot->isLake())
+	{
+		return false;
+	}
+
+	if (pPlot->isEurope())
+	{
+		return false;
+	}
+
+	if (pPlot->getTerrainType() == TERRAIN_LARGE_RIVERS)
+	{
+		return false;
+	}
+
+	if (pPlot->getFeatureType() != NO_FEATURE && GC.getFeatureInfo(pPlot->getFeatureType()).isTerrain(TERRAIN_LARGE_RIVERS))
+	{
+		return false;
+	}
+
+	if (pPlot->getImprovementType() != NO_IMPROVEMENT)
+	{
+		return false;
+	}
+
+	return true;
+}
+
+static int getWTPShipwreckReadyTurn(CvPlot* pPlot)
+{
+	if (pPlot == NULL)
+	{
+		return 0;
+	}
+
+	CvString szScriptData = pPlot->getScriptData();
+	CvString szKey = "WTP_SHIPWRECK_READY_TURN=";
+
+	int iPos = szScriptData.find(szKey);
+
+	if (iPos == -1)
+	{
+		return 0;
+	}
+
+	iPos += szKey.GetLength();
+
+	return atoi(szScriptData.substr(iPos).c_str());
+}
+
+static void setWTPShipwreckReadyTurn(CvPlot* pPlot, int iReadyTurn)
+{
+	if (pPlot == NULL)
+	{
+		return;
+	}
+
+	CvString szScriptData = pPlot->getScriptData();
+	CvString szNewEntry;
+	szNewEntry.Format("|WTP_SHIPWRECK_READY_TURN=%d", iReadyTurn);
+	szScriptData += szNewEntry;
+	pPlot->setScriptData(szScriptData);
+}
+
+static bool isWTPShipwreckProtected(CvPlot* pPlot)
+{
+	if (pPlot == NULL)
+	{
+		return false;
+	}
+
+	if (!isWTPShipwreckImprovement(pPlot->getImprovementType()))
+	{
+		return false;
+	}
+
+	return GC.getGameINLINE().getGameTurn() < getWTPShipwreckReadyTurn(pPlot);
+}
+
+static void createWTPShipwreck(CvPlot* pPlot)
+{
+	if (!isValidWTPShipwreckSpawnPlot(pPlot))
+	{
+		return;
+	}
+
+	ImprovementTypes eImprovement = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_GOODY_HUT3");
+
+	if (eImprovement == NO_IMPROVEMENT)
+	{
+		return;
+	}
+
+	pPlot->setImprovementType(eImprovement);
+	setWTPShipwreckReadyTurn(pPlot, GC.getGameINLINE().getGameTurn() + WTP_SHIPWRECK_READY_DELAY);
+}
+// WTP, Schmiddie, Maritime Wrecks and Salvage - END
 
 void CvUnit::kill(bool bDelay, CvUnit* pAttacker)
 {
@@ -586,6 +729,18 @@ void CvUnit::kill(bool bDelay, CvUnit* pAttacker)
 	FAssert(GET_PLAYER(getOwnerINLINE()).checkPopulation());
 
 	const CvCity* pCity = pPlot->getPlotCity();
+	// WTP, Schmiddie, Maritime Wrecks and Salvage - START
+	if (getDomainType() == DOMAIN_SEA
+		&& !getUnitInfo().isAnimal()
+		&& !getUnitInfo().getUnitAIType(UNITAI_ANIMAL_SEA)
+		&& getUnitInfo().getDefaultUnitAIType() != UNITAI_ANIMAL_SEA)
+	{
+		if (GC.getGameINLINE().getSorenRandNum(100, "WTP Shipwreck Spawn") < WTP_SHIPWRECK_SPAWN_CHANCE)
+		{
+			createWTPShipwreck(pPlot);
+		}
+	}
+	// WTP, Schmiddie, Maritime Wrecks and Salvage - END
 	if (pCity != NULL && getOwnerINLINE() == GC.getGameINLINE().getActivePlayer() && pCity->isCitySelected())
 	{
 		// mark city screen to be redrawn to prevent leaving a ghost behind
@@ -597,6 +752,10 @@ void CvUnit::kill(bool bDelay, CvUnit* pAttacker)
 	oldUnits.erase(oldUnits.begin(), oldUnits.end());
 	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
 
+	std::vector<UnitTypes> aeCapturedYieldCargoTypes;
+	std::vector<ProfessionTypes> aeCapturedYieldCargoProfessions;
+	std::vector<int> aiCapturedYieldCargoStored;
+
 	while (pUnitNode != NULL)
 	{
 		oldUnits.push_back(pUnitNode->m_data);
@@ -606,7 +765,7 @@ void CvUnit::kill(bool bDelay, CvUnit* pAttacker)
 	for(uint i=0;i<oldUnits.size();i++)
 	{
 		CvUnit* pLoopUnit = ::getUnit(oldUnits[i]);
-
+				// WTP, Schmiddie, fix negative cargo storage crash
 		if (pLoopUnit != NULL)
 		{
 			if (pLoopUnit->getTransportUnit() == this)
@@ -614,6 +773,32 @@ void CvUnit::kill(bool bDelay, CvUnit* pAttacker)
 				//save old units because kill will clear the static list
 				std::vector<IDInfo> tempUnits = oldUnits;
 
+				// Preserve yield cargo data of a captured land transport so it can
+				// be recreated on the replacement transport.
+				if (getDomainType() == DOMAIN_LAND &&
+					cargoSpace() > 0 &&
+					pLoopUnit->isYield())
+				{
+					if (bDelay)
+					{
+						continue;
+					}
+
+					if (getCapturingPlayer() != NO_PLAYER)
+					{
+						aeCapturedYieldCargoTypes.push_back(pLoopUnit->getUnitType());
+						aeCapturedYieldCargoProfessions.push_back(pLoopUnit->getProfession());
+						aiCapturedYieldCargoStored.push_back(pLoopUnit->getYieldStored());
+
+						pLoopUnit->setCapturingPlayer(NO_PLAYER);
+						pLoopUnit->setTransportUnit(NULL, false);
+						pLoopUnit->kill(false, pAttacker);
+
+						oldUnits = tempUnits;
+						continue;
+					}
+				}
+				
 				if (pPlot->isValidDomainForLocation(*pLoopUnit))
 				{
 					pLoopUnit->setCapturingPlayer(getCapturingPlayer());
@@ -626,6 +811,11 @@ void CvUnit::kill(bool bDelay, CvUnit* pAttacker)
 						pLoopUnit->setCapturingPlayer(pAttacker->getOwnerINLINE());
 					}
 				}
+
+				// WTP, Schmiddie, fix negative cargo storage crash
+				// Loaded cargo must be detached before it is killed or captured.
+				// Otherwise the transport can still reference the cargo while yield storage is changed.
+				pLoopUnit->setTransportUnit(NULL, false);
 
 				pLoopUnit->kill(false, pAttacker);
 
@@ -711,6 +901,23 @@ void CvUnit::kill(bool bDelay, CvUnit* pAttacker)
 
 				if (bAlive)
 				{
+					for (uint iYieldCargo = 0; iYieldCargo < aeCapturedYieldCargoTypes.size(); ++iYieldCargo)
+					{
+						CvUnit* pCapturedYieldCargo = GET_PLAYER(eCapturingPlayer).initUnit(
+							aeCapturedYieldCargoTypes[iYieldCargo],
+							aeCapturedYieldCargoProfessions[iYieldCargo],
+							pPlot->getX_INLINE(),
+							pPlot->getY_INLINE(),
+							NO_UNITAI,
+							NO_DIRECTION,
+							aiCapturedYieldCargoStored[iYieldCargo]);
+
+						if (pCapturedYieldCargo != NULL)
+						{
+							pCapturedYieldCargo->setTransportUnit(pkCapturedUnit);
+						}
+					}
+
 					pkCapturedUnit->addDamageRandom(10, 75, 5);
 					CvWString szBuffer;
 					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_CAPTURED_UNIT", GC.getUnitInfo(eCaptureUnitType).getTextKeyWide());
@@ -918,7 +1125,7 @@ void CvUnit::doTurn()
 	// R&R, bugfix: we only damage ships on Sea and not the transported units, ray, START
 	// WTP, ray, we also add logic to damage Units on Land by Land Storms like e.g. Blizzard and Sandstorm
 	// Off map units are immune from turn damage
-	if (isOnMapInternal() && (getDomainType() == DOMAIN_SEA || (getDomainType() == DOMAIN_LAND && !plot()->isWater())))
+	if (isOnMap_() && (getDomainType() == DOMAIN_SEA || (getDomainType() == DOMAIN_LAND && !plot()->isWater())))
 	{
 		const FeatureTypes eFeature = plot()->getFeatureType();
 		if (NO_FEATURE != eFeature)
@@ -1248,6 +1455,18 @@ void CvUnit::updateCombat(bool bQuick)
 		setAttackPlot(NULL);
 		setCombatUnit(NULL);
 
+		if (isNoCityCaptureUnit() && pPlot->isCity())
+		{
+			CvCity* pCity = pPlot->getPlotCity();
+			if (pCity != NULL)
+			{
+				raidCityByRebels(pCity);
+			}
+
+			getGroup()->clearMissionQueue();
+			return;
+		}
+
 		getGroup()->groupMove(pPlot, true, ((canAdvance(pPlot, 0)) ? this : NULL));
 
 		getGroup()->clearMissionQueue();
@@ -1295,6 +1514,11 @@ void CvUnit::updateCombat(bool bQuick)
 
 			setCombatUnit(pDefender, true);
 			pDefender->setCombatUnit(this, false);
+
+			if (bVisible)
+			{
+				WtpTiming::fightBegin(); // WTP: timing log: an animated fight with a human player starts
+			}
 
 			pDefender->getGroup()->clearMissionQueue();
 
@@ -1511,20 +1735,31 @@ void CvUnit::updateCombat(bool bQuick)
 				GET_TEAM(pDefender->getTeam()).AI_changeWarSuccess(getTeam(), GLOBAL_DEFINE_WAR_SUCCESS_DEFENDING);
 			}
 
-			// R&R, ray, Natives raiding party - START
-			CvCity* pCity = pPlot->getPlotCity();
-			if (pCity != NULL)
+			if (isNoCityCaptureUnit())
 			{
-				if (bIsNativeRaid)
+				CvCity* pCity = pPlot->getPlotCity();
+				if (pCity != NULL)
 				{
-					raidCity(pCity);
-				}
-				else
-				{
-					raidGoods(pCity);
+					raidCityByRebels(pCity);
 				}
 			}
-			// R&R, ray, Natives raiding party - END
+			else
+			{
+				// R&R, ray, Natives raiding party - START
+				CvCity* pCity = pPlot->getPlotCity();
+				if (pCity != NULL)
+				{
+					if (bIsNativeRaid)
+					{
+						raidCity(pCity);
+					}
+					else
+					{
+						raidGoods(pCity);
+					}
+				}
+				// R&R, ray, Natives raiding party - END
+			}
 
 			// R&R, ray, Monasteries and Forts - START
 			if (bIsNativeRaid && pPlot->isFort())
@@ -1623,7 +1858,7 @@ void CvUnit::updateCombat(bool bQuick)
 
 			// We only want to have this for Military Combat between Europeans and Kings, and only during War
 			bool bAttackingPlayerInvalid = !kOwner.isPlayable(); // only playable Civs will capture Prisoners of War, to prevent future issues
-			bool bDefendingPlayerInvalid = GET_PLAYER(pDefender->getOwner()).isNative() || GC.getGameINLINE().isBarbarianPlayer(pDefender->getOwner());
+			bool bDefendingPlayerInvalid = GET_PLAYER(pDefender->getOwnerINLINE()).isNative() || GC.getGameINLINE().isBarbarianPlayer(pDefender->getOwnerINLINE());
 			bool bAttackingUnitInvalid = getDomainType() == DOMAIN_SEA || getUnitInfo().isAnimal() || getUnitInfo().isHiddenNationality();
 			bool bDefendingUnitInvalid = pDefender->getDomainType() == DOMAIN_SEA || pDefender->getUnitInfo().isAnimal() || pDefender->isCapturableLandUnit() || pDefender->getUnitInfo().isHiddenNationality();
 			bool bAtWar = GET_TEAM(getTeam()).isAtWar(pDefender->getTeam());
@@ -1790,7 +2025,12 @@ void CvUnit::updateCombat(bool bQuick)
 			gDLL->getEventReporterIFace()->combatResult(this, pDefender);
 
 			bool bAdvance = false;
-			const bool bRaided = raidWeapons(pDefender);
+			bool bRaided = false;
+
+			if (!isNoCityCaptureUnit())
+			{
+				bRaided = raidWeapons(pDefender);
+			}
 
 			// WTP, ray, prevent Barbarian Civs to eject all the unarmed Units to defend a City it just conquered - START
 			// if (!pDefender->isUnarmed() || GET_PLAYER(getOwnerINLINE()).isNative())
@@ -1866,7 +2106,15 @@ void CvUnit::updateCombat(bool bQuick)
 							{
 								if (pLoopUnit->getTransportUnit()->getDomainType() != DOMAIN_SEA)
 								{
-									pLoopUnit->kill(false);
+									CvUnit* pTransportUnit = pLoopUnit->getTransportUnit();
+
+									if (!(pLoopUnit->isYield() &&
+										pTransportUnit->getDomainType() == DOMAIN_LAND &&
+										pTransportUnit->cargoSpace() > 0 &&
+										pTransportUnit->getCapturingPlayer() == getOwnerINLINE()))
+									{
+										pLoopUnit->kill(false);
+									}
 								}
 							}
 						}
@@ -1875,7 +2123,12 @@ void CvUnit::updateCombat(bool bQuick)
 			}
 
 			bAdvance = canAdvance(pPlot, ((pDefender->canDefend()) ? 1 : 0));
-
+			// WTP, Schmiddie, cities raided by criminals
+			if (isNoCityCaptureUnit() && pPlot->isCity())
+			{
+				bAdvance = false;
+			}
+			// WTO, Schmiddie, cities raided by criminals
 			if (!bAdvance)
 			{
 				changeMoves(pPlot->movementCost(this, plot()));
@@ -1996,13 +2249,17 @@ void CvUnit::updateCombat(bool bQuick)
 
 			if (!bRaided)
 			{
-				// R&R, ray, Natives raiding party - START
+				// R&R, ray, Natives raiding party // WTP, Schmiddie cities raided by criminals - START 
 				CvCity* pCity = pPlot->getPlotCity();
 				if (pCity != NULL)
 				{
 					if (bIsNativeRaid)
 					{
 						raidCity(pCity);
+					}
+					else if (isNoCityCaptureUnit())
+					{
+						raidCityByRebels(pCity);
 					}
 					else
 					{
@@ -2012,7 +2269,7 @@ void CvUnit::updateCombat(bool bQuick)
 						}
 					}
 				}
-				// R&R, ray, Natives raiding party - END
+				// R&R, ray, Natives raiding party // WTP, Schmiddie cities raided by criminals - END
 			}
 
 			if (pPlot->getNumVisibleEnemyDefenders(this) == 0)
@@ -2293,7 +2550,7 @@ bool CvUnit::isActionRecommended(int iAction) const
 		break;
 
 	case MISSION_BUILD:
-		if (pPlot->getOwner() == getOwnerINLINE())
+		if (pPlot->getOwnerINLINE() == getOwnerINLINE())
 		{
 			eBuild = ((BuildTypes)(GC.getActionInfo(iAction).getMissionData()));
 			FAssert(eBuild != NO_BUILD);
@@ -2461,6 +2718,16 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 	int iOurDefense;
 	int iTheirDefense;
 
+	// WTP, Schmiddie, Large Rivers - Land and sea units use separate combat layers
+	if (pAttacker != NULL &&
+		plot() != NULL &&
+		plot()->getTerrainType() == TERRAIN_LARGE_RIVERS &&
+		getDomainType() != pAttacker->getDomainType())
+	{
+		return false;
+	}
+	// WTP, Schmiddie, Large Rivers - END
+
 	if (pDefender == NULL)
 	{
 		return true;
@@ -2503,11 +2770,11 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 
 	if (iOurDefense == iTheirDefense)
 	{
-		if (isOnMapInternal() && !pDefender->isOnMapInternal())
+		if (isOnMap_() && !pDefender->isOnMap_())
 		{
 			++iOurDefense;
 		}
-		else if (!isOnMapInternal() && pDefender->isOnMapInternal())
+		else if (!isOnMap_() && pDefender->isOnMap_())
 		{
 			++iTheirDefense;
 		}
@@ -2741,6 +3008,76 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 		}
 		break;
 
+	// WTP, Slave Emancipation - START
+	case COMMAND_GRANT_FREEDOM:
+		{
+			const UnitClassTypes eUnitClass =
+				getUnitInfo().getUnitClassType();
+
+			const UnitClassTypes eIndenturedServantClass =
+				(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_INDENTURED_SERVANT");
+
+			const bool bGrantFreedomUnit =
+				eUnitClass == GLOBAL_DEFINE_UNITCLASS_AFRICAN_SLAVE ||
+				eUnitClass == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE ||
+				eUnitClass == UNITCLASS_PRISONER_OF_WAR ||
+				eUnitClass == eIndenturedServantClass;
+
+			// Keep the button visible for all generally eligible unit classes on city tiles,
+			// even if the command is currently disabled.
+			if (bTestVisible)
+			{
+				if (!bGrantFreedomUnit)
+				{
+					return false;
+				}
+
+				CvPlot* pPlot = plot();
+
+				return pPlot != NULL &&
+					pPlot->getPlotCity() != NULL &&
+					pPlot->getPlotCity()->getOwnerINLINE() == getOwnerINLINE();
+			}
+
+			if (!bGrantFreedomUnit)
+			{
+				break;
+			}
+
+			if (!canGrantFreedom())
+			{
+				break;
+			}
+
+			const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+
+			if (kOwner.isHuman() &&
+				kOwner.isSlaveEmancipationOnCooldown())
+			{
+				break;
+			}
+
+			return true;
+		}
+		break;
+	
+	case COMMAND_SELL_SLAVE:
+		if (canSellSlave())
+		{
+			return true;
+		}
+		break;
+	// WTP, Slave Emancipation - END
+
+	// WTP, Attached Land Leader - START
+	case COMMAND_DETACH_LEADER:
+		if (canDetachLeader())
+		{
+			return true;
+		}
+		break;
+	// WTP, Attached Land Leader - END
+
 	case COMMAND_UNLOAD:
 		if (canUnload())
 		{
@@ -2798,6 +3135,22 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 		{
 			return true;
 		}
+		// Mixed selection: the exe enables the button from the head unit.
+		// Treasure/wagon as head would disable Talk to Chief even when a
+		// failed trader in the same group can speak.
+		if (getGroup() != NULL)
+		{
+			CLLNode<IDInfo>* pUnitNode = getGroup()->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = getGroup()->nextUnitNode(pUnitNode);
+				if (pLoopUnit != NULL && pLoopUnit != this && pLoopUnit->canSpeakWithChief(plot()))
+				{
+					return true;
+				}
+			}
+		}
 		break;
 
 	case COMMAND_HOTKEY:
@@ -2807,18 +3160,26 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 		}
 		break;
 
+	// WTP: transport to a city (walks or takes an automated transport)
+	case COMMAND_TRANSPORT_TO_CITY:
+		if (canTransportTo())
+		{
+			return true;
+		}
+		break;
+
+	// WTP: the job the player picked for the job automation (colony iData1, profession iData2)
+	case COMMAND_ASSIGN_JOB:
+		if (canAutomate(AUTOMATE_ASSIGN_JOB))
+		{
+			return true;
+		}
+		break;
+
 	// TAC - Goto Menu - koma13 - START
 	case COMMAND_GOTO_MENU:
 		if (getTransportUnit() == NULL || plot()->isValidDomainForAction(getUnitType()))
 		{
-			// WTP, ray, prevent Coastal Ships to Display EUROPE, AFRICA and Port Royal in GO-TO -START
-			// Erik: Disable the goto menu for coastal transports for now until we figure
-			// out how to filter the unreachable cities
-			// if (canCrossCoastOnly())
-			// {
-			//	 return false;
-			// }
-			// WTP, ray, prevent Coastal Ships to Display EUROPE, AFRICA and Port Royal in GO-TO -END
 			return true;
 			/*
 			if (canCrossOcean(plot(), UNIT_TRAVEL_STATE_TO_EUROPE) || canAutoCrossOcean(plot()))
@@ -3078,12 +3439,16 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 			}
 			crossOcean((UnitTravelStates) iData1);
 			break;
+
 		/*** TRIANGLETRADE 10/25/08 by DPII ***/
 		case COMMAND_SAIL_TO_AFRICA:
 			sailToAfrica();
+			break;
+
 		// R&R, ray, Port Royal
 		case COMMAND_SAIL_TO_PORT_ROYAL:
 			sailToPortRoyal();
+			break;
 
 		case COMMAND_CHOOSE_TRADE_ROUTES:
 			// TAC - Trade Routes Advisor - koma13 - START
@@ -3208,6 +3573,104 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 			clearSpecialty();
 			break;
 
+		// WTP, Slave Emancipation - START
+		case COMMAND_GRANT_FREEDOM:
+			{
+				if (!canGrantFreedom())
+				{
+					break;
+				}
+
+				CvCity* pCity = NULL;
+
+				if (plot() != NULL)
+				{
+					pCity = plot()->getPlotCity();
+				}
+
+				CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+
+				const UnitClassTypes eUnitClass =
+					getUnitInfo().getUnitClassType();
+
+				const bool bSlaveEmancipation =
+					eUnitClass == GLOBAL_DEFINE_UNITCLASS_AFRICAN_SLAVE ||
+					eUnitClass == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE;
+
+				grantFreedom();
+
+				// Unrest only for actual slave emancipation.
+				if (pCity != NULL && bSlaveEmancipation)
+				{
+					const int iGameSpeedPercent =
+						GC.getGameSpeedInfo(
+							GC.getGameINLINE().getGameSpeedType()
+						).getGrowthPercent();
+
+					const int iBaseUnrestTurns =
+						GC.getDefineINT("SLAVE_EMANCIPATION_UNREST_TURNS");
+
+					const int iUnrestTurns =
+						std::max(
+							1,
+							iBaseUnrestTurns * iGameSpeedPercent / 100
+						);
+
+					pCity->changeSlaveEmancipationPendingUnrest(
+						iUnrestTurns
+					);
+				}
+
+				// Count manual emancipation only for human players.
+				if (kOwner.isHuman())
+				{
+					kOwner.changeSlaveEmancipationCount(1);
+
+					const int iLimit =
+						GC.getDefineINT("SLAVE_EMANCIPATION_PLAYER_LIMIT");
+
+					if (iLimit > 0 &&
+						kOwner.getSlaveEmancipationCount() >= iLimit)
+					{
+						kOwner.changeSlaveEmancipationCount(
+							-kOwner.getSlaveEmancipationCount()
+						);
+
+						const int iCooldownTurns =
+							std::max(
+								0,
+								GC.getDefineINT(
+									"SLAVE_EMANCIPATION_PLAYER_COOLDOWN"
+								)
+							);
+
+						kOwner.setSlaveEmancipationCooldownEndTurn(
+							GC.getGameINLINE().getGameTurn() +
+							iCooldownTurns
+						);
+					}
+				}
+
+				bCycle = true;
+			}
+			break;
+		// WTP, Slave Emancipation - END
+
+		// WTP, Slave Sale - START
+		case COMMAND_SELL_SLAVE:
+			{
+				sellSlave();
+				bCycle = true;
+			}
+			break;
+		// WTP, Slave Sale - END
+
+		// WTP, Attached Land Leader - START
+		case COMMAND_DETACH_LEADER:
+			detachLeader();
+			break;
+		// WTP, Attached Land Leader - END
+
 		case COMMAND_UNLOAD:
 			if (iData2 >= 0)
 			{
@@ -3259,7 +3722,7 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 		// R&R, ray , Stirring Up Natives - END
 
 		case COMMAND_SPEAK_WITH_CHIEF:
-			if (isGroupHead())
+			if (getGroup() != NULL)
 			{
 				getGroup()->speakWithChief();
 			}
@@ -3267,6 +3730,24 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 
 		case COMMAND_HOTKEY:
 			setHotKeyNumber(iData1);
+			break;
+
+		// WTP: the job the player picked for the job automation
+		case COMMAND_ASSIGN_JOB:
+			if (static_cast<CvUnitAI*>(this)->AI_startAutoAssign(iData1, (ProfessionTypes)iData2) && getGroup() != NULL)
+			{
+				getGroup()->setAutomateType(AUTOMATE_ASSIGN_JOB);
+			}
+			break;
+
+		// WTP: transport to a city: the player picks the colony
+		case COMMAND_TRANSPORT_TO_CITY:
+			if (getOwnerINLINE() == GC.getGameINLINE().getActivePlayer() && gDLL->getInterfaceIFace()->getHeadSelectedUnit() == this)
+			{
+				CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_TRANSPORT_TO_MENU);
+				pInfo->setData1(getID());
+				gDLL->getInterfaceIFace()->addPopup(pInfo, getOwnerINLINE(), true, true);
+			}
 			break;
 
 		// TAC - Goto Menu - koma13 - START
@@ -3618,7 +4099,9 @@ bool CvUnit::canMoveInto(CvPlot const& kPlot, bool bAttack, bool bDeclareWar, bo
 
 	// Prevent the AI from moving through storms and sustaining damage
 	// Strictly speaking this should preferably be handled by either the path cost or a separate PF flag
-	if (getGroup()->AI_isControlled() && (eFeature != NO_FEATURE) &&  GC.getFeatureInfo(eFeature).getTurnDamage() > 0)
+	// WTP: except the harbour entrance of an own colony (it may be the colony's only water access)
+	if (getGroup()->AI_isControlled() && (eFeature != NO_FEATURE) &&  GC.getFeatureInfo(eFeature).getTurnDamage() > 0
+		&& !(getDomainType() == DOMAIN_SEA && kPlot.isHarbourEntranceOf(getOwnerINLINE())))
 	{
 		return false;
 	}
@@ -3666,14 +4149,14 @@ bool CvUnit::canMoveInto(CvPlot const& kPlot, bool bAttack, bool bDeclareWar, bo
 				// TODO: Maybe create a new XML tag "bAllowLargeRiverMovement in XML of Terrain Features instead - might be cleaner
 				bLandUnitMayPassLargeRiverDueToTerrainFeature = (kPlot.getFeatureType() != NO_FEATURE && GC.getFeatureInfo(kPlot.getFeatureType()).isTerrain(TERRAIN_LARGE_RIVERS) && GC.getFeatureInfo(kPlot.getFeatureType()).isNoImprovement());
 				bLandUnitMayPassLargeRiverDueToProfession = (getProfession() != NO_PROFESSION && GC.getProfessionInfo(getProfession()).isCanCrossLargeRivers());
-				bLandUnitMayBeLoaded = canLoad(&kPlot, false);
+				bLandUnitMayBeLoaded = !bAttack && canLoad(&kPlot, false);
 			}
 
 			// stop large ships from entering Large Rivers in own Terrain
 			// if (DOMAIN_SEA != getDomainType() || ePlotTeam != getTeam()) // sea units can enter impassable in own cultural borders
 			if (DOMAIN_SEA != getDomainType() || ePlotTeam != getTeam() || kPlot.getTerrainType() == TERRAIN_LARGE_RIVERS || kPlot.getTerrainType() == TERRAIN_LAKE || kPlot.getTerrainType() == TERRAIN_ICE_LAKE || kPlot.getTerrainType() == TERRAIN_SHALLOW_COAST)
 			{
-				if (bIgnoreLoad || !canLoad(&kPlot, true))
+				if (bIgnoreLoad || bAttack || !canLoad(&kPlot, true))
 				{
 					if (bLandUnitMayPassLargeRiverDueToImprovement == false && bLandUnitMayPassLargeRiverDueToTerrainFeature == false && bLandUnitMayPassLargeRiverDueToProfession == false && bLandUnitMayBeLoaded == false)
 					{
@@ -3900,23 +4383,8 @@ bool CvUnit::canMoveInto(CvPlot const& kPlot, bool bAttack, bool bDeclareWar, bo
 
 	case DOMAIN_LAND:
 
-		// R&R, ray, Start Logik for Peaks
-		if (kPlot.isPeak() && kPlot.getRouteType() == NO_ROUTE)
-		{
-			// Anything else than Natives, Animals, Pioneers, Scouts, Native Mercenaries and Ranges cannot pass Peaks without Roads
-			/*
-			if (!isNative() && !m_pUnitInfo->isAnimal() && !(getProfession() != NO_PROFESSION && GC.getProfessionInfo(getProfession()).getWorkRate() != 0) && !m_pUnitInfo->isNoBadGoodies() && m_pUnitInfo->getUnitClassType() != GC.getDefineINT("UNITCLASS_NATIVE_MERC") && m_pUnitInfo->getUnitClassType() != GC.getDefineINT("UNITCLASS_RANGER"))
-			*/
-			/// Move Into Peak - start - Nightinggale
-			// replaced DLL hardcoding with pure XML setup
-			// it's more friendly to xml modders and it's actually faster at runtime because less data will have to be checked
-			if (!(m_pUnitInfo->allowsMoveIntoPeak() || (getProfession() != NO_PROFESSION && GC.getProfessionInfo(getProfession()).allowsMoveIntoPeak())))
-			/// Move Into Peak - end - Nightinggale
-			{
-				return false;
-			}
-		}
-		// R&R, ray, End Logik for Peaks
+		if (kPlot.isPeak() && kPlot.getRouteType() == NO_ROUTE && !canMoveIntoPeak())
+			return false;
 
 		// R&R, ray, Changes for Treasures, START
 		if (m_pUnitInfo->isTreasure() && kPlot.isGoody())
@@ -4002,16 +4470,53 @@ bool CvUnit::canMoveInto(CvPlot const& kPlot, bool bAttack, bool bDeclareWar, bo
 		}
 	}
 
+	const bool bBoarding = !bAttack && !bIgnoreLoad && canLoad(&kPlot, false);
+
+	bool bVisibleEnemyUnit = kPlot.isVisibleEnemyUnit(this);
+	bool bVisibleOtherUnit = kPlot.isVisibleOtherUnit(getOwnerINLINE());
+
+	// WTP, Schmiddie, Large Rivers - Land and sea units use separate combat layers
+	if (kPlot.getTerrainType() == TERRAIN_LARGE_RIVERS &&
+		(eDomainType == DOMAIN_LAND || eDomainType == DOMAIN_SEA))
+	{
+		bVisibleEnemyUnit = false;
+		bVisibleOtherUnit = false;
+
+		for (int i = 0; i < kPlot.getNumUnits(); ++i)
+		{
+			CvUnit* pLoopUnit = kPlot.getUnitByIndex(i);
+
+			if (pLoopUnit == NULL ||
+				pLoopUnit->getTransportUnit() != NULL ||
+				pLoopUnit->getDomainType() != eDomainType ||
+				pLoopUnit->isInvisible(getTeam(), false))
+			{
+				continue;
+			}
+
+			if (pLoopUnit->getOwnerINLINE() != getOwnerINLINE())
+			{
+				bVisibleOtherUnit = true;
+			}
+
+			if (isEnemy(pLoopUnit->getCombatTeam(getTeam(), &kPlot), &kPlot))
+			{
+				bVisibleEnemyUnit = true;
+			}
+		}
+	}
+	// WTP, Schmiddie, Large Rivers - END
+	
 	if (canAttack())
 	{
 		if (bAttack || !canCoexistWithEnemyUnit(NO_TEAM))
 		{
 			if (!isHuman() || (kPlot.isVisible(getTeam(), false)))
 			{
-				if (kPlot.isVisibleEnemyUnit(this) != bAttack)
+				if (!bBoarding && bVisibleEnemyUnit != bAttack)
 				{
 					//FAssertMsg(isHuman() || (!bDeclareWar || (pPlot->isVisibleOtherUnit(getOwnerINLINE()) != bAttack)), "hopefully not an issue, but tracking how often this is the case when we dont want to really declare war");
-					if (!bDeclareWar || (kPlot.isVisibleOtherUnit(getOwnerINLINE()) != bAttack && !(bAttack && kPlot.getPlotCity() && !isNoCityCapture())))
+					if (!bDeclareWar || (bVisibleOtherUnit != bAttack && !(bAttack && kPlot.getPlotCity() && !isNoCityCapture())))
 					{
 						return false;
 					}
@@ -4035,7 +4540,7 @@ bool CvUnit::canMoveInto(CvPlot const& kPlot, bool bAttack, bool bDeclareWar, bo
 					return false;
 				}
 
-				if (kPlot.isVisibleEnemyUnit(this))
+				if (bVisibleEnemyUnit)
 				{
 					return false;
 				}
@@ -4314,29 +4819,12 @@ bool CvUnit::isValidPlot(const CvPlot* pPlot) const
 	return true;
 }
 
-int CvUnit::canCrossCoastOnly() const
-{
-	CLLNode<IDInfo>* pUnitNode = getGroup()->headUnitNode();
-
-	// Determine if the unit may enter non-coast water plots
-	while (pUnitNode != NULL)
-	{
-		CvUnit *pLoopUnit = ::getUnit(pUnitNode->m_data);
-
-		if (pLoopUnit != NULL && pLoopUnit->getUnitInfo().getTerrainImpassable(TERRAIN_OCEAN))
-		{
-			return true;
-		}
-		pUnitNode = getGroup()->nextUnitNode(pUnitNode);
-	}
-
-	return false;
-}
-
 bool CvUnit::canAutomate(AutomateTypes eAutomate) const
 {
-	const bool canCrossOcean = !canCrossCoastOnly();
 	CLLNode<IDInfo>* pUnitNode = NULL;
+
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	const bool bCanUseOffMapTravel = (kOwner.getParent() != NO_PLAYER || kOwner.isEurope());
 
 	if (eAutomate == NO_AUTOMATE)
 	{
@@ -4375,7 +4863,19 @@ bool CvUnit::canAutomate(AutomateTypes eAutomate) const
 		break;
 
 	case AUTOMATE_SAIL_TO_EUROPE:
-		if (!canCrossOcean || !canAutoCrossOcean(plot()))
+		if (!bCanUseOffMapTravel)
+		{
+			return false;
+		}
+
+		// WTP, Schmiddie, Unit Travel Restrictions - START
+		if (!getUnitInfo().canSailToEurope())
+		{
+			return false;
+		}
+		// WTP, Schmiddie, Unit Travel Restrictions - END
+
+		if (!canAutoCrossOcean(plot()))
 		{
 			return false;
 		}
@@ -4383,7 +4883,19 @@ bool CvUnit::canAutomate(AutomateTypes eAutomate) const
 
 	/*** TRIANGLETRADE 10/28/08 by DPII ***/
 	case AUTOMATE_SAIL_TO_AFRICA:
-		if (!canCrossOcean || !canAutoCrossOcean(plot()))
+		if (!bCanUseOffMapTravel)
+		{
+			return false;
+		}
+
+		// WTP, Schmiddie, Unit Travel Restrictions - START
+		if (!getUnitInfo().canSailToAfrica())
+		{
+			return false;
+		}
+		// WTP, Schmiddie, Unit Travel Restrictions - END
+
+		if (!canAutoCrossOcean(plot()))
 		{
 			return false;
 		}
@@ -4391,6 +4903,11 @@ bool CvUnit::canAutomate(AutomateTypes eAutomate) const
 
 	// R&R, ray, Port Royal
 	case AUTOMATE_SAIL_TO_PORT_ROYAL:
+		if (!bCanUseOffMapTravel)
+		{
+			return false;
+		}
+
 		//RaR, ray, fix for Port Royal during WOI - START
 		/*
 		if (!canCrossOcean(plot(), UNIT_TRAVEL_STATE_TO_PORT_ROYAL)) // need to check
@@ -4461,6 +4978,58 @@ bool CvUnit::canAutomate(AutomateTypes eAutomate) const
 		}
 		break;
 
+	// WTP: native supply automation: a human player's coastal ship (cargo, no fishing or whaling boat) on the map
+	case AUTOMATE_NATIVE_SUPPLY:
+		if (!isHuman() || isNative() || getDomainType() != DOMAIN_SEA || !isOnMap_() || cargoSpace() == 0 || getUnitInfo().isGatherBoat()
+			|| getUnitInfo().getDefaultUnitAIType() != UNITAI_TRANSPORT_COAST || GET_PLAYER(getOwnerINLINE()).getNumCities() == 0)
+		{
+			return false;
+		}
+		break;
+
+	// WTP: automatic job assignment: a single colonist on the map (not aboard a ship) of a player with a colony
+	case AUTOMATE_ASSIGN_JOB:
+		if (getDomainType() != DOMAIN_LAND || !isOnMap_() || isCargo() || isNative() || !getUnitInfo().isFound()
+			|| getGroup() == NULL || getGroup()->getNumUnits() != 1 || GET_PLAYER(getOwnerINLINE()).getNumCities() == 0)
+		{
+			return false;
+		}
+		break;
+
+	// WTP: transport to a city or plot: set by its own buttons (COMMAND_TRANSPORT_TO_CITY, INTERFACEMODE_TRANSPORT_TO)
+	case AUTOMATE_TRAVEL:
+		return false;
+
+	// WTP: treasure automation: a human player's treasure on the map (not aboard a ship)
+	case AUTOMATE_TREASURE:
+		if (!isHuman() || !m_pUnitInfo->isTreasure() || !isOnMap_() || isCargo())
+		{
+			return false;
+		}
+		break;
+
+	// WTP: treasure automation: a human player's merchant ship on the map that can carry treasures (galleon, West Indiaman)
+	case AUTOMATE_TREASURE_SHIP:
+		{
+			const UnitTypes eTreasure = kOwner.getUnitType(UNITCLASS_TREASURE);
+			if (!isHuman() || isNative() || getDomainType() != DOMAIN_SEA || !isOnMap_() || getUnitInfo().isGatherBoat()
+				|| getUnitInfo().getDefaultUnitAIType() != UNITAI_TRANSPORT_SEA || eTreasure == NO_UNIT
+				|| cargoSpace() < GC.getUnitInfo(eTreasure).getRequiredTransportSize() || kOwner.getNumCities() == 0 || !kOwner.canTradeWithEurope())
+			{
+				return false;
+			}
+		}
+		break;
+
+	// WTP: native trade automation: merchant ships (no warships, no fishing or whaling boats) of a colonial player with a colony
+	case AUTOMATE_NATIVE_TRADE:
+		if (getDomainType() != DOMAIN_SEA || cargoSpace() == 0 || getUnitInfo().isGatherBoat() || getUnitInfo().getDefaultUnitAIType() != UNITAI_TRANSPORT_SEA
+			|| isNative() || GET_PLAYER(getOwnerINLINE()).getNumCities() == 0 || !GET_PLAYER(getOwnerINLINE()).canTradeWithEurope())
+		{
+			return false;
+		}
+		break;
+
 	default:
 		FAssert(false);
 		break;
@@ -4474,6 +5043,17 @@ void CvUnit::automate(AutomateTypes eAutomate)
 {
 	if (canAutomate(eAutomate))
 	{
+		// WTP: job automation of the active player's colonist: the player picks one of the best jobs (COMMAND_ASSIGN_JOB)
+		if (eAutomate == AUTOMATE_ASSIGN_JOB && getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
+		{
+			if (gDLL->getInterfaceIFace()->getHeadSelectedUnit() == this)
+			{
+				CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_ASSIGN_JOB_MENU);
+				pInfo->setData1(getID());
+				gDLL->getInterfaceIFace()->addPopup(pInfo, getOwnerINLINE(), true, true);
+			}
+			return;
+		}
 		getGroup()->setAutomateType(eAutomate);
 	}
 }
@@ -4647,11 +5227,22 @@ void CvUnit::gift(bool bTestTransport)
 	pGiftUnit->convert(this, true);
 
 	int iUnitValue = 0;
-	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
+
+	if (pGiftUnit->getUnitInfo().isTreasure())
 	{
-		iUnitValue += pGiftUnit->getUnitInfo().getYieldCost(eYield);
+		iUnitValue = pGiftUnit->getYieldStored() / 2;
 	}
-	GET_PLAYER(pGiftUnit->getOwnerINLINE()).AI_changePeacetimeGrantValue(eOwner, iUnitValue / 5);
+	else
+	{
+		for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
+		{
+			iUnitValue += pGiftUnit->getUnitInfo().getYieldCost(eYield);
+		}
+
+		iUnitValue /= 5;
+	}
+
+	GET_PLAYER(pGiftUnit->getOwnerINLINE()).AI_changePeacetimeGrantValue(eOwner, iUnitValue);
 
 	szBuffer = gDLL->getText("TXT_KEY_MISC_GIFTED_UNIT_TO_YOU", GET_PLAYER(eOwner).getNameKey(), pGiftUnit->getNameKey());
 	gDLL->UI().addPlayerMessage(pGiftUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, pGiftUnit->getButton(), COLOR_WHITE, pGiftUnit->getX_INLINE(), pGiftUnit->getY_INLINE(), true, true);
@@ -4718,7 +5309,7 @@ bool CvUnit::canLoadUnit(const CvUnit* pTransport, const CvPlot* pPlot, bool bCh
 
 	// WTP, ray, let us not have Land Transports transport other Land Transports, it feels stupid and might allow exploits - START
 	bool bTransportedUnitIsLandTransport = (getDomainType() == DOMAIN_LAND && getUnitInfo().getCargoSpace() > 0);
-	bool bTransportingUnitIsLandTransport = (pTransport->getDomainType() == DOMAIN_LAND && getUnitInfo().getCargoSpace() > 0);
+	bool bTransportingUnitIsLandTransport = (pTransport->getDomainType() == DOMAIN_LAND && pTransport->getUnitInfo().getCargoSpace() > 0);
 	if (bTransportedUnitIsLandTransport && bTransportingUnitIsLandTransport)
 	{
 		return false;
@@ -4786,16 +5377,6 @@ bool CvUnit::canLoadUnit(const CvUnit* pTransport, const CvPlot* pPlot, bool bCh
 		return false;
 	}
 
-	// Prohibit a unit with hidden nationality from boarding a non-hidden nat. transport
-	// This also fixes the bug that allows buccanneers to attack a ship if a friendly ship is 
-	// present on the same plot (see #877)
-	if (m_pUnitInfo->getDefaultUnitAIType() != UNITAI_YIELD &&
-		m_pUnitInfo->isHiddenNationality() &&
-		!pTransport->getUnitInfo().isHiddenNationality())
-	{
-		return false;
-	}
-
 	return true;
 }
 
@@ -4808,6 +5389,18 @@ void CvUnit::loadUnit(CvUnit* pTransport)
 	}
 
 	setTransportUnit(pTransport);
+}
+
+// WTP: transport to a city or plot: a human player's land unit on the map (not aboard a ship) of a player with a colony
+// and an automated transport (Automate Transport) that may take it on the way
+bool CvUnit::canTransportTo() const
+{
+	if (!isHuman() || getDomainType() != DOMAIN_LAND || !isOnMap_() || isCargo() || isNative() || isDelayedDeath())
+	{
+		return false;
+	}
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	return kOwner.getNumCities() > 0 && kOwner.AI_hasWfShip();
 }
 
 bool CvUnit::shouldLoadOnMove(const CvPlot* pPlot) const
@@ -5085,40 +5678,28 @@ int CvUnit::loadYieldAmount(YieldTypes eYield, int iAmount, bool bTrade)
 	return iAmount; //R&R mod, vetiarvind, max yield import limit
 }
 
+// Returns how much of eYield the city can safely export (stored minus auto-maintain threshold, clamped to zero).
 int CvUnit::getMaxLoadYieldAmount(YieldTypes eYield) const
 {
-	int iMaxAmount = GC.getGameINLINE().getCargoYieldCapacity();
-	iMaxAmount = std::min(iMaxAmount, getLoadYieldAmount(eYield));
-	CvCity* const pCity = plot()->getPlotCity();
+	// How much this unit can take at all (remaining space)
+	int iMaxAmount = getLoadYieldAmount(eYield);
+
+	const CvCity* const pCity = plot()->getPlotCity();
 	if (pCity != NULL)
 	{
-		int iMaxAvailable = pCity->getYieldStored(eYield);
-		if (!isHuman() || isAutomated())
-		{
-			// R&R, ray, improvement
-			if (!isHuman() && (pCity->getTotalYieldStored() > pCity->getMaxYieldCapacity() / 2))
-			{
-				// ray, making special storage capacity rules for Yields XML configurable
-				int iCargoYields = 0;
-				// for (YieldTypes eLoopYield = YIELD_HEMP; eLoopYield < NUM_YIELD_TYPES; ++eLoopYield)// without YIELD_FOOD, YIELD_LUMBER, YIELD_STONE
-				for (YieldTypes eLoopYield = FIRST_YIELD; eLoopYield < NUM_YIELD_TYPES; ++eLoopYield)
-				{
-					// ray, making special storage capacity rules for Yields XML configurable
-					if ((pCity->getYieldStored(eLoopYield) > 0) && (GC.getYieldInfo(eLoopYield).isCargo()) && !(GC.getYieldInfo(eLoopYield).isIgnoredForStorageCapacity()))
-						{iCargoYields++;}
-				}
+		int iMaxAvailable;
 
-				if (iCargoYields > 0)//R&R mod, vetiarvind, max yield import limit
-					iMaxAvailable -= pCity->getAutoMaintainThreshold(eYield);
-			}
-			else
-			{
-				//iMaxAvailable -= pCity->getMaintainLevel(eYield);
-				// transport feeder - start - Nightinggale
-				iMaxAvailable -= pCity->getAutoMaintainThreshold(eYield);
-				// transport feeder - end - Nightinggale
-			}
+		if (isHuman() && !isAutomated())
+		{
+			// Manual human: no export limit, player decides
+			iMaxAvailable = pCity->getYieldStored(eYield);
 		}
+		else
+		{
+			// AI or automated human: respect auto-maintain threshold
+			iMaxAvailable = pCity->getExportAvailable(eYield);
+		}
+
 		iMaxAmount = std::min(iMaxAmount, iMaxAvailable);
 	}
 	// Ramstormp, PTSD, Trade in Smaller Chunks - start
@@ -5376,6 +5957,12 @@ bool CvUnit::canAutoCrossOcean(const CvPlot* pPlot) const
 
 bool CvUnit::canCrossOcean(const CvPlot* pPlot, UnitTravelStates eNewState) const
 {
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (kOwner.getParent() == NO_PLAYER && !kOwner.isEurope())
+	{
+		return false;
+	}
+
 	if (getTransportUnit() != NULL)
 	{
 		return false;
@@ -5385,6 +5972,13 @@ bool CvUnit::canCrossOcean(const CvPlot* pPlot, UnitTravelStates eNewState) cons
 	{
 		return false;
 	}
+
+	// WTP, Schmiddie, Unit Travel Restrictions - START
+	if (eNewState == UNIT_TRAVEL_STATE_TO_EUROPE && !getUnitInfo().canSailToEurope())
+	{
+		return false;
+	}
+	// WTP, Schmiddie, Unit Travel Restrictions - END
 
 	switch (getUnitTravelState())
 	{
@@ -5466,6 +6060,12 @@ void CvUnit::crossOcean(UnitTravelStates eNewState)
 /*** TRIANGLETRADE 10/28/08 by DPII ***/
 bool CvUnit::canSailToAfrica(const CvPlot* pPlot, UnitTravelStates eNewState) const
 {
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (kOwner.getParent() == NO_PLAYER && !kOwner.isEurope())
+	{
+		return false;
+	}
+
 	if (getTransportUnit() != NULL)
 	{
 		return false;
@@ -5475,6 +6075,13 @@ bool CvUnit::canSailToAfrica(const CvPlot* pPlot, UnitTravelStates eNewState) co
 	{
 		return false;
 	}
+
+	// WTP, Schmiddie, Unit Travel Restrictions - START
+	if (getUnitTravelState() != UNIT_TRAVEL_STATE_IN_AFRICA && !getUnitInfo().canSailToAfrica())
+	{
+		return false;
+	}
+	// WTP, Schmiddie, Unit Travel Restrictions - END
 
 	switch (getUnitTravelState())
 	{
@@ -5553,6 +6160,12 @@ void CvUnit::sailToAfrica(UnitTravelStates eNewState)
 // R&R, ray, Port Royal
 bool CvUnit::canSailToPortRoyal(const CvPlot* pPlot, UnitTravelStates eNewState) const
 {
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (kOwner.getParent() == NO_PLAYER && !kOwner.isEurope())
+	{
+		return false;
+	}
+
 	// only Ships with hidden nationality can sail to Port Royal
 	// WTP, ray Slave Ship
 	// we allow Slave Ships to sail to Port Royal as well
@@ -5864,6 +6477,21 @@ void CvUnit::unload()
 	}
 
 	setTransportUnit(NULL);
+
+	// WTP: a colonist with the job automation (lost while aboard) goes on with its job, a unit transported to a city or
+	// plot with its journey
+	if (isHuman() && getGroup() != NULL && getGroup()->getNumUnits() == 1 && getGroup()->getAutomateType() == NO_AUTOMATE)
+	{
+		const int iTask = static_cast<CvUnitAI*>(this)->AI_getWfTask();
+		if (iTask == CvUnitAI::WF_ASSIGN)
+		{
+			getGroup()->setAutomateType(AUTOMATE_ASSIGN_JOB);
+		}
+		else if (iTask == CvUnitAI::WF_TRAVEL)
+		{
+			getGroup()->setAutomateType(AUTOMATE_TRAVEL);
+		}
+	}
 }
 
 // returns true if the unit is still alive
@@ -5882,6 +6510,21 @@ void CvUnit::unloadStoredAmount(int iAmount)
 
 	FAssert(isGoods());
 
+	doUnloadYield(iAmount);
+}
+
+void CvUnit::unloadStoredAmountIntoCity(int iAmount)
+{
+	// Native villages fail canUnload() (different team). Diplomacy still has to
+	// drop a partial cargo stack into that city the same way a full stack does.
+	FAssert(iAmount > 0);
+	FAssert(iAmount <= getYieldStored());
+	if (iAmount <= 0 || iAmount > getYieldStored())
+	{
+		return;
+	}
+
+	FAssert(isGoods());
 	doUnloadYield(iAmount);
 }
 
@@ -6033,7 +6676,7 @@ bool CvUnit::canLearn() const
 
 	// R&R, ray, Natives do not talk when furious - START
 	// Erik: natives will not teach if a they are still angry due to bargaining
-	if (isHuman() && isAutomated())
+	if (isHuman())
 	{
 		const CvCity *const pCity = plot()->getPlotCity();
 		const PlayerTypes eNativePlayer = pCity->getOwnerINLINE();
@@ -6199,9 +6842,7 @@ UnitTypes CvUnit::getLearnUnitType(const CvPlot* pPlot) const
 		return NO_UNIT;
 	}
 
-	//UnitTypes eTeachUnit = (UnitTypes) GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eTeachUnitClass);
-	UnitTypes eTeachUnit = (UnitTypes)GC.getUnitClassInfo(eTeachUnitClass).getDefaultUnitIndex(); // Ramstormp, PTSD, No Native Fiskers
-
+	UnitTypes eTeachUnit = (UnitTypes) GC.getUnitClassInfo(eTeachUnitClass).getDefaultUnitIndex();
 	if (eTeachUnit == getUnitType())
 	{
 		return NO_UNIT;
@@ -6968,7 +7609,7 @@ void CvUnit::stirUpNatives()
 		{
 			CvUnit* pUnit = kCityOwner.initUnit(DefaultUnitType, GC.getCivilizationInfo(kCityOwner.getCivilizationType()).getDefaultProfession(), getX_INLINE(), getY_INLINE());
 
-			CvPlayerAI& kNativeAI = GET_PLAYER(pCity->getOwner());
+			CvPlayerAI& kNativeAI = GET_PLAYER(pCity->getOwnerINLINE());
 			if (kNativeAI.AI_hasPotentialRaidTarget())
 			{
 				if (kNativeAI.AI_findTargetCity(pCity->area()) != NULL)
@@ -7090,6 +7731,13 @@ bool CvUnit::canSpeakWithChief(CvPlot* pPlot) const
 	{
 		return false;
 	}
+	// native chiefs will not speak with African or Native slaves, PoW, 
+	if (getUnitClassType() == UNITCLASS_AFRICAN_SLAVE
+		|| getUnitClassType() == UNITCLASS_NATIVE_SLAVE
+		|| getUnitClassType() == UNITCLASS_PRISONER_OF_WAR)
+	{
+		return false;
+	}
 	// < JAnimals Mod Start >
 	if (isBarbarian())
 	{
@@ -7134,8 +7782,7 @@ void CvUnit::speakWithChief()
 		UnitClassTypes eTeachUnitClass = pCity->getTeachUnitClass();
 		if (eTeachUnitClass != NO_UNITCLASS)
 		{
-			//UnitTypes eTeachUnit = (UnitTypes) GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eTeachUnitClass);
-			UnitTypes eTeachUnit = (UnitTypes)GC.getUnitClassInfo(eTeachUnitClass).getDefaultUnitIndex(); // Ramstormp, PTSD, No Native Fiskers
+			UnitTypes eTeachUnit = (UnitTypes)GC.getUnitClassInfo(eTeachUnitClass).getDefaultUnitIndex();
 			if (eTeachUnit != NO_UNIT)
 			{
 				szExpertText = gDLL->getText("AI_DIPLO_CHIEF_LEARN_UNIT_DESCRIPTION", GC.getUnitInfo(eTeachUnit).getTextKeyWide());
@@ -7822,12 +8469,6 @@ bool CvUnit::canFound(const CvPlot* pPlot, bool bTestVisible) const
 	}
 	// R&R, ray, changes to Wild Animals - END
 
-	// Erik: Eventually we'll check against a XML tag, but this'll have to do for now
-	if (isPrisonerOrSlave())
-	{
-		return false;
-	}
-
 	if (!m_pUnitInfo->isFound())
 	{
 		return false;
@@ -8416,12 +9057,19 @@ bool CvUnit::build(BuildTypes eBuild)
 
 	if (bFinished)
 	{
+		// WTP: pioneer log
+		if (gUnitLogLevel >= 1 && !isHuman())
+		{
+			const CvCity* const pWorkingCity = plot()->getWorkingCity();
+			logWTP(WTP_LOG_PIONEER, getOwnerINLINE(), "%S #%d finishes %S at %d,%d (%S)", getName().GetCString(), getID(), GC.getBuildInfo(eBuild).getDescription(), getX_INLINE(), getY_INLINE(),
+				(pWorkingCity != NULL) ? pWorkingCity->getName().GetCString() : L"no colony");
+		}
 		// Super Forts begin *culture*
 		if (GC.getBuildInfo(eBuild).getImprovement() != NO_IMPROVEMENT)
 		{
 			if(GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement()).isActsAsCity())
 			{
-				if(plot()->getOwner() == NO_PLAYER)
+				if(plot()->getOwnerINLINE() == NO_PLAYER)
 				{
 					plot()->setOwner(getOwnerINLINE(),true);
 				}
@@ -8611,12 +9259,71 @@ bool CvUnit::lead(int iUnitId)
 	else
 	{
 		CvUnit* pUnit = GET_PLAYER(getOwnerINLINE()).getUnit(iUnitId);
-		if (!pUnit || !pUnit->canPromote(eLeaderPromotion, getID()))
+		if (!pUnit)
 		{
 			return false;
 		}
 
-		pUnit->promote(eLeaderPromotion, getID());
+		// WTP, Attached Leader
+		const UnitClassTypes eLeaderUnitClassType = getUnitClassType();
+		const bool bLandLeader = (eLeaderUnitClassType == UNITCLASS_GREAT_GENERAL || eLeaderUnitClassType == UNITCLASS_BRAVE_LIEUTENANT);
+		const bool bNavalLeader = (eLeaderUnitClassType == UNITCLASS_GREAT_ADMIRAL || eLeaderUnitClassType == UNITCLASS_CAPABLE_CAPTAIN);
+		const bool bAttachedLeader = (bLandLeader || bNavalLeader);
+
+		if (bAttachedLeader)
+		{
+			if (bLandLeader && (pUnit->getDomainType() != DOMAIN_LAND || !pUnit->canAttack() || pUnit->getLeaderUnitType() != NO_UNIT))
+			{
+				return false;
+			}
+
+			if (bNavalLeader && (pUnit->getDomainType() != DOMAIN_SEA || pUnit->baseCombatStr() < 20 || pUnit->getLeaderUnitType() != NO_UNIT))
+			{
+				return false;
+			}
+
+			// Grant the traditional leader experience bonus only once per officer.
+			if (!m_bLeaderInitialBonusGranted)
+			{
+				giveExperience();
+				m_bLeaderInitialBonusGranted = true;
+			}
+
+			pUnit->m_eLeaderUnitType = getUnitType();
+			pUnit->m_szAttachedLeaderName = getNameNoDesc();
+			pUnit->m_iAttachedLeaderExperience = getExperience();
+			pUnit->m_iAttachedLeaderLevel = getLevel();
+			pUnit->m_bAttachedLeaderInitialBonusGranted = m_bLeaderInitialBonusGranted;
+			pUnit->m_embAttachedLeaderPromotions.reset();
+
+			for (int iI = 0; iI < GC.getNumPromotionInfos(); ++iI)
+			{
+				const PromotionTypes ePromotion = static_cast<PromotionTypes>(iI);
+				if (isHasRealPromotion(ePromotion))
+				{
+					pUnit->m_embAttachedLeaderPromotions.set(ePromotion, true);
+				}
+			}
+
+			// Keep the traditional leader promotion on the commanded unit
+			// while the officer is attached.
+			if (eLeaderPromotion != NO_PROMOTION)
+			{
+				pUnit->setHasRealPromotion(eLeaderPromotion, true);
+			}
+
+			pUnit->reloadEntity();
+			pUnit->setInfoBarDirty(true);
+		}
+		else
+		{
+			if (!pUnit->canPromote(eLeaderPromotion, getID()))
+			{
+				return false;
+			}
+
+			pUnit->promote(eLeaderPromotion, getID());
+		}
 
 		if (plot()->isActiveVisible(false))
 		{
@@ -8651,6 +9358,17 @@ int CvUnit::canLead(const CvPlot* pPlot, int iUnitId) const
 	if (NO_PROMOTION == kLeaderPromotion) //this unit is not a leader
 		return 0;
 
+	// WTP, Attached Leader
+	const UnitClassTypes eLeaderUnitClassType = getUnitClassType();
+	const bool bLandLeader = (eLeaderUnitClassType == UNITCLASS_GREAT_GENERAL || eLeaderUnitClassType == UNITCLASS_BRAVE_LIEUTENANT);
+	const bool bNavalLeader = (eLeaderUnitClassType == UNITCLASS_GREAT_ADMIRAL || eLeaderUnitClassType == UNITCLASS_CAPABLE_CAPTAIN);
+	const bool bAttachedLeader = (bLandLeader || bNavalLeader);
+
+	if (bAttachedLeader && GC.getGameINLINE().getGameTurn() < m_iLeaderReadyTurn)
+	{
+		return 0;
+	}
+
 	if (-1 == iUnitId)
 	{
 		CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
@@ -8662,7 +9380,21 @@ int CvUnit::canLead(const CvPlot* pPlot, int iUnitId) const
 			if (pUnit != NULL && pUnit != this && pUnit->getOwnerINLINE() == getOwnerINLINE() &&
 				((pUnit->getDomainType() == DOMAIN_LAND && pUnit->canAttack()) || (pUnit->getDomainType() == DOMAIN_SEA && pUnit->baseCombatStr() >= 20)))
 			{
-				if (pUnit->canPromote(kLeaderPromotion, getID()))
+				if (bLandLeader)
+				{
+					if (pUnit->getDomainType() == DOMAIN_LAND && pUnit->canAttack() && pUnit->getLeaderUnitType() == NO_UNIT)
+					{
+						++iNumUnits;
+					}
+				}
+				else if (bNavalLeader)
+				{
+					if (pUnit->getDomainType() == DOMAIN_SEA && pUnit->baseCombatStr() >= 20 && pUnit->getLeaderUnitType() == NO_UNIT)
+					{
+						++iNumUnits;
+					}
+				}
+				else if (pUnit->canPromote(kLeaderPromotion, getID()))
 				{
 					++iNumUnits;
 				}
@@ -8679,7 +9411,21 @@ int CvUnit::canLead(const CvPlot* pPlot, int iUnitId) const
 		if (pUnit != NULL && pUnit != this &&
 			((pUnit->getDomainType() == DOMAIN_LAND && pUnit->canAttack()) || (pUnit->getDomainType() == DOMAIN_SEA && pUnit->baseCombatStr() >= 20)))
 		{
-			if (pUnit->canPromote(kLeaderPromotion, getID()))
+			if (bLandLeader)
+			{
+				if (pUnit->getOwnerINLINE() == getOwnerINLINE() && pUnit->getDomainType() == DOMAIN_LAND && pUnit->canAttack() && pUnit->getLeaderUnitType() == NO_UNIT)
+				{
+					iNumUnits = 1;
+				}
+			}
+			else if (bNavalLeader)
+			{
+				if (pUnit->getOwnerINLINE() == getOwnerINLINE() && pUnit->getDomainType() == DOMAIN_SEA && pUnit->baseCombatStr() >= 20 && pUnit->getLeaderUnitType() == NO_UNIT)
+				{
+					iNumUnits = 1;
+				}
+			}
+			else if (pUnit->canPromote(kLeaderPromotion, getID()))
 			{
 				iNumUnits = 1;
 			}
@@ -8690,6 +9436,110 @@ int CvUnit::canLead(const CvPlot* pPlot, int iUnitId) const
 	return iNumUnits;
 }
 
+bool CvUnit::canDetachLeader() const
+{
+	if (isDelayedDeath())
+	{
+		return false;
+	}
+
+	if (getLeaderUnitType() == NO_UNIT)
+	{
+		return false;
+	}
+
+	if (plot() == NULL)
+	{
+		return false;
+	}
+
+	const UnitClassTypes eLeaderUnitClassType = (UnitClassTypes)GC.getUnitInfo(getLeaderUnitType()).getUnitClassType();
+
+	if (eLeaderUnitClassType != UNITCLASS_GREAT_GENERAL &&
+		eLeaderUnitClassType != UNITCLASS_BRAVE_LIEUTENANT &&
+		eLeaderUnitClassType != UNITCLASS_GREAT_ADMIRAL &&
+		eLeaderUnitClassType != UNITCLASS_CAPABLE_CAPTAIN)
+	{
+		return false;
+	}
+
+	if (eLeaderUnitClassType == UNITCLASS_GREAT_GENERAL ||
+		eLeaderUnitClassType == UNITCLASS_BRAVE_LIEUTENANT)
+	{
+		if (getTransportUnit() != NULL)
+		{
+			return false;
+		}
+	}
+	else
+	{
+		CvCity* pCity = plot()->getPlotCity();
+
+		if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE())
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
+bool CvUnit::detachLeader()
+{
+	if (!canDetachLeader())
+	{
+		return false;
+	}
+
+	const UnitTypes eLeaderUnitType = getLeaderUnitType();
+	const PromotionTypes eLeaderPromotion = GC.getUnitInfo(eLeaderUnitType).getLeaderPromotion();
+
+	CvUnit* pLeaderUnit = GET_PLAYER(getOwnerINLINE()).initUnit(
+		eLeaderUnitType,
+		NO_PROFESSION,
+		getX_INLINE(),
+		getY_INLINE(),
+		NO_UNITAI);
+
+	if (pLeaderUnit == NULL)
+	{
+		return false;
+	}
+
+	pLeaderUnit->setName(m_szAttachedLeaderName);
+	pLeaderUnit->setExperience(m_iAttachedLeaderExperience);
+	pLeaderUnit->setLevel(m_iAttachedLeaderLevel);
+	pLeaderUnit->m_bLeaderInitialBonusGranted = m_bAttachedLeaderInitialBonusGranted;
+	pLeaderUnit->m_iLeaderReadyTurn = GC.getGameINLINE().getGameTurn() + 1;
+
+	for (int iI = 0; iI < GC.getNumPromotionInfos(); ++iI)
+	{
+		const PromotionTypes ePromotion = static_cast<PromotionTypes>(iI);
+
+		if (m_embAttachedLeaderPromotions.get(ePromotion))
+		{
+			pLeaderUnit->setHasRealPromotion(ePromotion, true);
+		}
+	}
+
+	// Remove only the temporary leader promotion from the commanded unit.
+	if (eLeaderPromotion != NO_PROMOTION)
+	{
+		setHasRealPromotion(eLeaderPromotion, false);
+	}
+
+	m_eLeaderUnitType = NO_UNIT;
+	m_szAttachedLeaderName.clear();
+	m_iAttachedLeaderExperience = 0;
+	m_iAttachedLeaderLevel = 1;
+	m_bAttachedLeaderInitialBonusGranted = false;
+	m_embAttachedLeaderPromotions.reset();
+
+	reloadEntity();
+	setInfoBarDirty(true);
+
+	return true;
+}
 
 int CvUnit::canGiveExperience(const CvPlot* pPlot) const
 {
@@ -8815,7 +9665,7 @@ int CvUnit::upgradePrice(UnitTypes eUnit) const
 	int iPrice;
 
 	CyArgsList argsList;
-	argsList.add(getOwner());
+	argsList.add(getOwnerINLINE());
 	argsList.add(getID());
 	argsList.add((int) eUnit);
 	long lResult=0;
@@ -9348,10 +10198,18 @@ int CvUnit::baseMoves() const
 	iBaseMoves += getExtraMoves();
 	iBaseMoves += GET_PLAYER(getOwnerINLINE()).getUnitMoveChange(getUnitClassType());
 
-	if(getProfession() != NO_PROFESSION)
+	if (getProfession() != NO_PROFESSION)
 	{
 		iBaseMoves += GET_PLAYER(getOwnerINLINE()).getProfessionMoveChange(getProfession());
 	}
+
+	// WTP, Faster Ships game option - START
+	// Adds the configurable movement bonus to all sea units when the game option is enabled.
+	if (getDomainType() == DOMAIN_SEA && GC.getGameINLINE().isOption(GAMEOPTION_FASTER_SHIPS))
+	{
+		iBaseMoves += GC.getDefineINT("FASTER_SHIPS_EXTRA_MOVES");
+	}
+	// WTP, Faster Ships game option - END
 
 	return iBaseMoves;
 }
@@ -9395,7 +10253,7 @@ bool CvUnit::canMove() const
 		return false;
 	}
 
-	if (!isOnMapInternal())
+	if (!isOnMap_())
 	{
 		return false;
 	}
@@ -9847,7 +10705,7 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 			}
 		}
 
-			if (pPlot->getOwner() == getOwner())
+			if (pPlot->getOwnerINLINE() == getOwnerINLINE())
 		{
 			iExtraModifier = DomesticBonusModifier();
 			iModifier += iExtraModifier;
@@ -9909,7 +10767,7 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 			}
 		}
 
-		if (pAttackedPlot->getOwner() == pAttacker->getOwner())
+		if (pAttackedPlot->getOwnerINLINE() == pAttacker->getOwnerINLINE())
 		{
 			iExtraModifier = -pAttacker->DomesticBonusModifier();
 			iTempModifier += iExtraModifier;
@@ -10182,6 +11040,16 @@ bool CvUnit::canAttack() const
 
 bool CvUnit::canDefend(const CvPlot* pPlot) const
 {
+	if (pPlot != NULL && pPlot->isCity() && getUnitInfo().isTreasure())
+	{
+		return false;
+	}
+
+	if (!isOnMap_())
+	{
+		return false;
+	}
+	
 	if (pPlot == NULL)
 	{
 		pPlot = plot();
@@ -10248,7 +11116,7 @@ bool CvUnit::isFortifyable() const
 		return false;
 	}
 
-	if (!isOnMapInternal())
+	if (!isOnMap_())
 	{
 		return false;
 	}
@@ -10287,7 +11155,7 @@ int CvUnit::experienceNeeded() const
 
 		CyArgsList argsList;
 		argsList.add(getLevel());	// pass in the units level
-		argsList.add(getOwner());	// pass in the units
+		argsList.add(getOwnerINLINE());	// pass in the units
 
 		gDLL->getPythonIFace()->callFunction(PYGameModule, "getExperienceNeeded", argsList.makeFunctionArgs(), &lExperienceNeeded);
 
@@ -10359,7 +11227,7 @@ bool CvUnit::isRanged() const
 
 bool CvUnit::alwaysInvisible() const
 {
-	if (!isOnMapInternal())
+	if (!isOnMap_())
 	{
 		return true;
 	}
@@ -10408,7 +11276,7 @@ bool CvUnit::isNeverInvisible() const
 
 bool CvUnit::isInvisible(TeamTypes eTeam, bool bDebug, bool bCheckCargo) const
 {
-	if (!isOnMapInternal())
+	if (!isOnMap_())
 	{
 		return true;
 	}
@@ -10470,7 +11338,7 @@ int CvUnit::getEvasionProbability(const CvUnit& kAttacker) const
 
 CvCity* CvUnit::getEvasionCity() const
 {
-	if (!isOnMapInternal())
+	if (!isOnMap_())
 	{
 		return NULL;
 	}
@@ -10882,8 +11750,6 @@ bool CvUnit::canAssignTradeRoute(int iRouteID, bool bReusePath) const
 	// Europe destination special case (no map city)
 	if (kDst.iID == CvTradeRoute::EUROPE_CITY_ID)
 	{
-		if (canCrossCoastOnly())
-			return false;
 		if (getDomainType() != DOMAIN_SEA)
 			return false;
 		if (!kPlayer.isYieldEuropeTradable(pRoute->getYield()))
@@ -10937,6 +11803,16 @@ void CvUnit::setLastLbDProfession(ProfessionTypes eProfession)
 	m_eLastProfession = eProfession;
 }
 // TAC - LbD - Ray - END
+
+int CvUnit::getLbDFreeReadyTurn() const
+{
+	return m_iLbDFreeReadyTurn;
+}
+
+void CvUnit::setLbDFreeReadyTurn(int iNewValue)
+{
+	m_iLbDFreeReadyTurn = iNewValue;
+}
 
 // WTP, ray, saving 1 more Profession for Fisher Issue - START
 int CvUnit::getLbDroundsBefore() const
@@ -11111,7 +11987,7 @@ void CvUnit::joinGroup(CvSelectionGroup* pSelectionGroup, bool bRemoveSelected, 
 				}
 			}
 
-			if ((pNewSelectionGroup != NULL) && pNewSelectionGroup->addUnit(this, !isOnMapInternal()))
+			if ((pNewSelectionGroup != NULL) && pNewSelectionGroup->addUnit(this, !isOnMap_()))
 			{
 				m_iGroupID = pNewSelectionGroup->getID();
 			}
@@ -11405,12 +12281,12 @@ void CvUnit::jumpTo(Coordinates toCoord, bool bGroup, bool bUpdate, bool bShow, 
 		{
 			if(GC.getImprovementInfo(eImprovement).isActsAsCity() && !isNoUnitCapture())
 			{
-				if(pNewPlot->getOwner() != NO_PLAYER)
+				if(pNewPlot->getOwnerINLINE() != NO_PLAYER)
 				{
 					if(isEnemy(pNewPlot->getTeam()) && !canCoexistWithEnemyUnit(pNewPlot->getTeam()) && canFight())
 					{
 						CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_CAPTURED_BY", GC.getImprovementInfo(eImprovement).getText(), GET_PLAYER(getOwnerINLINE()).getCivilizationDescriptionKey());
-						gDLL->UI().addPlayerMessage(pNewPlot->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYCAPTURED", MESSAGE_TYPE_MAJOR_EVENT, GC.getImprovementInfo(eImprovement).getButton(), COLOR_RED, pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true);
+						gDLL->UI().addPlayerMessage(pNewPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYCAPTURED", MESSAGE_TYPE_MAJOR_EVENT, GC.getImprovementInfo(eImprovement).getButton(), COLOR_RED, pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true);
 						pNewPlot->setOwner(getOwnerINLINE(),true);
 					}
 				}
@@ -11618,15 +12494,19 @@ void CvUnit::jumpTo(Coordinates toCoord, bool bGroup, bool bUpdate, bool bShow, 
 	{
 		if (pNewPlot->isGoody(getTeam()))
 		{
-			for (int i = 0; i < GC.getNumFatherPointInfos(); ++i)
+			if (!isWTPShipwreckProtected(pNewPlot))
 			{
-				FatherPointTypes ePointType = (FatherPointTypes) i;
-				GET_PLAYER(getOwnerINLINE()).changeFatherPoints(ePointType, GC.getFatherPointInfo(ePointType).getGoodyPoints() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getFatherPercent() / 100);
+				for (int i = 0; i < GC.getNumFatherPointInfos(); ++i)
+				{
+					FatherPointTypes ePointType = (FatherPointTypes) i;
+					GET_PLAYER(getOwnerINLINE()).changeFatherPoints(ePointType, GC.getFatherPointInfo(ePointType).getGoodyPoints() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getFatherPercent() / 100);
+				}
+
+				if (pTransportUnit == NULL || !pNewPlot->isWater())//R&R, ray, transported units should not trigger goodies, so transports themself will
+				{
+					GET_PLAYER(getOwnerINLINE()).doGoody(pNewPlot, this);
+				}
 			}
-
-
-			if (pTransportUnit == NULL || !pNewPlot->isWater())//R&R, ray, transported units should not trigger goodies, so transports themself will
-				GET_PLAYER(getOwnerINLINE()).doGoody(pNewPlot, this);
 		}
 	}
 	// PatchMod: Achievements START
@@ -11776,7 +12656,7 @@ void CvUnit::setDamage(int iNewValue, CvUnit* pAttacker, bool bNotifyEntity)
 
 	FAssertMsg(currHitPoints() >= 0, "currHitPoints() is expected to be non-negative (invalid Index)");
 
-	if ((iOldValue != getDamage()) && isOnMapInternal())
+	if ((iOldValue != getDamage()) && isOnMap_())
 	{
 		if (GC.getGameINLINE().isFinalInitialized() && bNotifyEntity)
 		{
@@ -12121,7 +13001,7 @@ void CvUnit::changeRiverCount(int iChange)
 
 int CvUnit::getEnemyRouteCount() const
 {
-	return m_iEnemyRouteCount;
+	return m_movementAbility.m_iEnemyRouteCount;
 }
 
 
@@ -12133,7 +13013,7 @@ bool CvUnit::isEnemyRoute() const
 
 void CvUnit::changeEnemyRouteCount(int iChange)
 {
-	m_iEnemyRouteCount = (m_iEnemyRouteCount + iChange);
+	m_movementAbility.m_iEnemyRouteCount = (m_movementAbility.m_iEnemyRouteCount + iChange);
 	FAssert(getEnemyRouteCount() >= 0);
 }
 
@@ -12157,22 +13037,22 @@ void CvUnit::changeAlwaysHealCount(int iChange)
 }
 
 
-int CvUnit::getHillsDoubleMoveCount() const
+int CvUnit::getHillOrPeakDoubleMoveCount() const
 {
-	return m_iHillsDoubleMoveCount;
+	return m_movementAbility.m_iHillOrPeakDoubleMoveCount;
 }
 
 
-bool CvUnit::isHillsDoubleMove() const
+bool CvUnit::isHillOrPeakDoubleMove() const
 {
-	return (getHillsDoubleMoveCount() > 0);
+	return (getHillOrPeakDoubleMoveCount() > 0);
 }
 
 
 void CvUnit::changeHillsDoubleMoveCount(int iChange)
 {
-	m_iHillsDoubleMoveCount = (m_iHillsDoubleMoveCount + iChange);
-	FAssert(getHillsDoubleMoveCount() >= 0);
+	m_movementAbility.m_iHillOrPeakDoubleMoveCount = (m_movementAbility.m_iHillOrPeakDoubleMoveCount + iChange);
+	FAssert(getHillOrPeakDoubleMoveCount() >= 0);
 }
 
 int CvUnit::getExtraVisibilityRange() const
@@ -12192,27 +13072,32 @@ void CvUnit::changeVisibilityRange(int iChange)
 
 int CvUnit::getExtraMoves() const
 {
-	return m_iExtraMoves;
+	return m_movementAbility.m_iExtraMoves;
 }
 
 
 void CvUnit::changeExtraMoves(int iChange)
 {
-	m_iExtraMoves += iChange;
-	// Sanity check for the unit becoming completely immobile
-	FAssert(getExtraMoves() + m_pUnitInfo->getMoves() > 0);
+	m_movementAbility.m_iExtraMoves += iChange;
+	// Sanity check: unit should not end up completely immobile when on the map
+	// Note that basemoves can be temporarily set to 0 during the addPopulationUnit -> processPromotion
+	// call chain (for example when processing PROMOTION_FORCED_MARCH2)
+	if (isOnMap_())
+	{
+		FAssert(baseMoves() > 0);
+	}
 }
 
 
 int CvUnit::getExtraMoveDiscount() const
 {
-	return m_iExtraMoveDiscount;
+	return m_movementAbility.m_iExtraMoveDiscount;
 }
 
 
 void CvUnit::changeExtraMoveDiscount(int iChange)
 {
-	m_iExtraMoveDiscount = (m_iExtraMoveDiscount + iChange);
+	m_movementAbility.m_iExtraMoveDiscount = (m_movementAbility.m_iExtraMoveDiscount + iChange);
 	FAssert(getExtraMoveDiscount() >= 0);
 }
 
@@ -12564,7 +13449,7 @@ void CvUnit::setFacingDirection(DirectionTypes eFacingDirection)
 			m_eFacingDirection = eFacingDirection;
 		}
 
-		if (isOnMapInternal())
+		if (isOnMap_())
 		{
 			//update formation
 			NotifyEntity(NO_MISSION);
@@ -12610,7 +13495,16 @@ bool CvUnit::setProfession(ProfessionTypes eProfession, bool bForce, bool bRemov
 {
 	if (!bForce && !canHaveProfession(eProfession, false))
 	{
-		FAssertMsg(false, "Unit can not have profession");
+		CvString szAssert;
+		szAssert.Format("Unit can not have profession: Unit=%s, Profession=%s, Owner=%d, X=%d, Y=%d, CurrentProfession=%s",
+			GC.getUnitInfo(getUnitType()).getType(),
+			GC.getProfessionInfo(eProfession).getType(),
+			getOwnerINLINE(),
+			getX_INLINE(),
+			getY_INLINE(),
+			(getProfession() == NO_PROFESSION ? "NO_PROFESSION" : GC.getProfessionInfo(getProfession()).getType()));
+
+		FAssertMsg(false, szAssert.c_str());
 		return false;
 	}
 
@@ -12623,9 +13517,9 @@ bool CvUnit::setProfession(ProfessionTypes eProfession, bool bForce, bool bRemov
 				AI_setOldProfession(getProfession());
 			}
 		}
-		if (isOnMapInternal() && eProfession != NO_PROFESSION && GC.getProfessionInfo(eProfession).isCitizen())
+		if (isOnMap_() && eProfession != NO_PROFESSION && GC.getProfessionInfo(eProfession).isCitizen())
 		{
-			CvCity* pCity = plot()->getPlotCity();
+			CvCity* const pCity = plot()->getPlotCity();
 			if (pCity != NULL)
 			{
 				if (canJoinCity(plot()))
@@ -12634,7 +13528,7 @@ bool CvUnit::setProfession(ProfessionTypes eProfession, bool bForce, bool bRemov
 					bool bLock = true;
 					if (GC.getProfessionInfo(eProfession).isWorkPlot())
 					{
-						int iPlotIndex = pCity->AI_bestProfessionPlot(eProfession, this);
+						const int iPlotIndex = pCity->AI_bestProfessionPlot(eProfession, this);
 						if (iPlotIndex != -1)
 						{
 							pCity->alterUnitWorkingPlot(iPlotIndex, getID(), false);
@@ -12653,7 +13547,7 @@ bool CvUnit::setProfession(ProfessionTypes eProfession, bool bForce, bool bRemov
 
 		// clean up from old profession
 		processProfession(getProfession(), -1, false, bRemoveYieldsFromCity);
-		ProfessionTypes eOldProfession = getProfession();
+		const ProfessionTypes eOldProfession = getProfession();
 
 		// actually change profession
 		m_eProfession = eProfession;
@@ -12665,14 +13559,29 @@ bool CvUnit::setProfession(ProfessionTypes eProfession, bool bForce, bool bRemov
 		}
 		processProfession(getProfession(), 1, true, bRemoveYieldsFromCity);
 
-		//reload unit model
-		reloadEntity();
+		bool shouldReloadEntity = true;
+		if (eOldProfession != NO_PROFESSION && m_eProfession != NO_PROFESSION)
+		{
+			const CvProfessionInfo& kOldProfessionInfo = GC.getProfessionInfo(eOldProfession);
+			const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+
+			// Reloading the unit entity is not necessary when changing citizen profession since the
+			// unit is not visible on the map while working inside the city 
+			if (kOldProfessionInfo.isCitizen() && kProfession.isCitizen())
+				shouldReloadEntity = false;
+		}
+		
+		if (shouldReloadEntity)
+		{ 
+			//reload unit model
+			reloadEntity();
+		}
 		gDLL->getInterfaceIFace()->setDirty(Domestic_Advisor_DIRTY_BIT, true);
 	}
 
 	if (eProfession != NO_PROFESSION)
 	{
-		CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
 		if (!kProfession.isCitizen())
 		{
 			if (kProfession.getDefaultUnitAIType() != NO_UNITAI)
@@ -12870,7 +13779,7 @@ bool CvUnit::canHaveProfession(ProfessionTypes eProfession, bool bBumpOther, con
 			}
 
 			//do not allow leaving empty city
-			if (!kNewProfession.isCitizen() && !isOnMapInternal())
+			if (!kNewProfession.isCitizen() && !isOnMap_())
 			{
 				// R&R, ray, Abandon City, START
 				if (pCity->getPopulation() <= 1)
@@ -12922,7 +13831,7 @@ bool CvUnit::canHaveProfession(ProfessionTypes eProfession, bool bBumpOther, con
 				// R&R, ray, Abandon City,  END
 			}
 
-			if (kNewProfession.isCitizen() && isOnMapInternal())
+			if (kNewProfession.isCitizen() && isOnMap_())
 			{
 				if (!canJoinCity(pPlot))
 				{
@@ -12938,7 +13847,7 @@ bool CvUnit::canHaveProfession(ProfessionTypes eProfession, bool bBumpOther, con
 			return false;
 		}
 
-		if (isOnMapInternal())
+		if (isOnMap_())
 		{
 			//TAC Whaling, ray
 			if (!getUnitInfo().isGatherBoat() && !gDLL->GetWorldBuilderMode())
@@ -13428,6 +14337,53 @@ UnitClassTypes CvUnit::getUnitClassType() const
 	return m_pUnitInfo->getUnitClassType();
 }
 
+// >>> WTP Schmiddie city attack for criminals <<<
+bool CvUnit::isNoCityCaptureUnit() const
+{
+	const UnitClassTypes eClass = (UnitClassTypes)getUnitInfo().getUnitClassType();
+
+	if (eClass == GC.getInfoTypeForString("UNITCLASS_REVOLTING_CRIMINAL"))
+		return true;
+
+	if (eClass == GC.getInfoTypeForString("UNITCLASS_REVOLTING_SLAVE"))
+		return true;
+
+	if (eClass == GC.getInfoTypeForString("UNITCLASS_REVOLTING_NATIVE_SLAVE"))
+		return true;
+
+	if (eClass == GC.getInfoTypeForString("UNITCLASS_REVOLTING_PRISONER_OF_WAR"))
+		return true;
+
+	return false;
+}
+
+UnitClassTypes CvUnit::getRaidCaptureUnitClass() const
+{
+	const UnitClassTypes eClass = (UnitClassTypes)getUnitInfo().getUnitClassType();
+
+	if (eClass == GC.getInfoTypeForString("UNITCLASS_REVOLTING_CRIMINAL"))
+	{
+		return (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_CRIMINAL");
+	}
+
+	if (eClass == GC.getInfoTypeForString("UNITCLASS_REVOLTING_SLAVE"))
+	{
+		return (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_AFRICAN_SLAVE");
+	}
+
+	if (eClass == GC.getInfoTypeForString("UNITCLASS_REVOLTING_NATIVE_SLAVE"))
+	{
+		return (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_NATIVE_SLAVE");
+	}
+
+	if (eClass == GC.getInfoTypeForString("UNITCLASS_REVOLTING_PRISONER_OF_WAR"))
+	{
+		return (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_PRISONER_OF_WAR");
+	}
+
+	return NO_UNITCLASS;
+}
+
 UnitTypes CvUnit::getLeaderUnitType() const
 {
 	return m_eLeaderUnitType;
@@ -13442,6 +14398,18 @@ void CvUnit::setLeaderUnitType(UnitTypes leaderUnitType)
 	}
 }
 
+// WTP, Attached Land Leader
+const CvWString& CvUnit::getAttachedLeaderName() const
+{
+	return m_szAttachedLeaderName;
+}
+
+bool CvUnit::isLeaderInitialBonusGranted() const
+{
+	return m_bLeaderInitialBonusGranted;
+}
+// WTP, Attached Land Leader - END
+
 CvUnit* CvUnit::getCombatUnit() const
 {
 	return getUnit(m_combatUnit);
@@ -13450,6 +14418,11 @@ CvUnit* CvUnit::getCombatUnit() const
 
 void CvUnit::setCombatUnit(CvUnit* pCombatUnit, bool bAttacking)
 {
+	if (pCombatUnit == NULL)
+	{
+		WtpTiming::fightEnd(); // WTP: timing log: the fight is over (no effect when no animated fight with a human runs)
+	}
+
 	if (isCombatFocus())
 	{
 		gDLL->getInterfaceIFace()->setCombatFocus(false);
@@ -13628,10 +14601,19 @@ bool CvUnit::setTransportUnit(CvUnit* pTransportUnit, bool bUnload)
 				}
 			}
 
+			// WTP: a colonist with the job automation or a unit transported to a city or plot keeps it on board (its new
+			// group would wake up and ask for orders)
+			const AutomateTypes eKeepAutomate = (getGroup() != NULL && (getGroup()->getAutomateType() == AUTOMATE_ASSIGN_JOB
+				|| getGroup()->getAutomateType() == AUTOMATE_TRAVEL)) ? getGroup()->getAutomateType() : NO_AUTOMATE;
+
 			joinGroup(NULL, true); // Because what if a group of 3 tries to get in a transport which can hold 2...
 
 			m_transportUnit = pTransportUnit->getIDInfo();
 
+			if (eKeepAutomate != NO_AUTOMATE)
+			{
+				getGroup()->setAutomateType(eKeepAutomate);
+			}
 			getGroup()->setActivityType(ACTIVITY_SLEEP);
 
 			if (pPlot != pTransportUnit->plot())
@@ -13798,7 +14780,7 @@ int CvUnit::getTerrainDoubleMoveCount(TerrainTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < GC.getNumTerrainInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
-	return m_ja_iTerrainDoubleMoveCount.get(eIndex);
+	return m_movementAbility.m_ja_iTerrainDoubleMoveCount.get(eIndex);
 }
 
 
@@ -13814,7 +14796,7 @@ void CvUnit::changeTerrainDoubleMoveCount(TerrainTypes eIndex, int iChange)
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < GC.getNumTerrainInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
-	m_ja_iTerrainDoubleMoveCount.add(iChange, eIndex);
+	m_movementAbility.m_ja_iTerrainDoubleMoveCount.add(iChange, eIndex);
 	FAssert(getTerrainDoubleMoveCount(eIndex) >= 0);
 }
 
@@ -13823,7 +14805,7 @@ int CvUnit::getFeatureDoubleMoveCount(FeatureTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < GC.getNumFeatureInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
-	return m_ja_iFeatureDoubleMoveCount.get(eIndex);
+	return m_movementAbility.m_ja_iFeatureDoubleMoveCount.get(eIndex);
 }
 
 
@@ -13839,7 +14821,7 @@ void CvUnit::changeFeatureDoubleMoveCount(FeatureTypes eIndex, int iChange)
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < GC.getNumFeatureInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
-	m_ja_iFeatureDoubleMoveCount.add(iChange, eIndex);
+	m_movementAbility.m_ja_iFeatureDoubleMoveCount.add(iChange, eIndex);
 	FAssert(getFeatureDoubleMoveCount(eIndex) >= 0);
 }
 // Ramstormp, PTSD, Expeditons - start
@@ -14344,13 +15326,9 @@ void CvUnit::resetPromotions()
 	m_iBlitzCount = 0;
 	m_iAmphibCount = 0;
 	m_iRiverCount = 0;
-	m_iEnemyRouteCount = 0;
 	m_iAlwaysHealCount = 0;
-	m_iHillsDoubleMoveCount = 0;
 
 	updateVisibilityCache(GC.getUNIT_VISIBILITY_RANGE());
-	m_iExtraMoves = 0;
-	m_iExtraMoveDiscount = 0;
 	m_iExtraWithdrawal = 0;
 	m_iExtraBombardRate = 0;
 	m_iExtraEnemyHeal = 0;
@@ -14377,17 +15355,17 @@ void CvUnit::resetPromotions()
 
 	m_ja_iExtraTerrainAttackPercent.reset();
 	m_ja_iExtraTerrainDefensePercent.reset();
-	m_ja_iTerrainDoubleMoveCount.reset();
 
 	m_ja_iExtraFeatureAttackPercent.reset();
 	m_ja_iExtraFeatureDefensePercent.reset();
-	m_ja_iFeatureDoubleMoveCount.reset();
 
 	m_ja_iExtraUnitClassAttackModifier.reset();
 	m_ja_iExtraUnitClassDefenseModifier.reset();
 
 	m_ja_iExtraUnitCombatModifier.reset();
 	m_ja_iExtraDomainModifier.reset();
+
+	m_movementAbility.reset();
 
 	if (getOwnerINLINE() != NO_PLAYER)
 	{
@@ -14814,6 +15792,13 @@ int CvUnit::computeWaveSize( bool bRangedRound, int iAttackerMax, int iDefenderM
 		iDefenderMax) );
 }
 
+// advc.opt: Separate function for potentially unowned plot
+bool CvUnit::isEnemy(CvPlot const& kPlot) const
+{
+	TeamTypes const ePlotTeam = kPlot.getTeam();
+	return (ePlotTeam != NO_TEAM && isEnemy(ePlotTeam, &kPlot));
+}
+
 bool CvUnit::isEnemy(TeamTypes eTeam, const CvPlot* pPlot) const
 {
 	if (NULL == pPlot)
@@ -15070,6 +16055,8 @@ bool CvUnit::isAlwaysHostile(const CvPlot* pPlot) const
 
 bool CvUnit::verifyStackValid()
 {
+	FAssertMsg(getGroup() != NULL, "Unit must be in a group!");
+
 	if (plot()->isVisibleEnemyUnit(this))
 	{
 		return jumpToNearestValidPlot();
@@ -15195,6 +16182,15 @@ YieldTypes CvUnit::getYieldUncached() const
 	}
 
 	return NO_YIELD;
+}
+
+// WTP: expert native traders (and courageous native traders, UNITCLASS_SEASONED_TRADER) should always found trade posts
+bool CvUnit::isExpertNativeTrader() const
+{
+	static const UnitClassTypes eExpertTrader = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_EXPERT_TRADER");
+	static const UnitClassTypes eSeasonedTrader = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_SEASONED_TRADER");
+	const UnitClassTypes eClass = getUnitClassType();
+	return (eExpertTrader != NO_UNITCLASS && eClass == eExpertTrader) || (eSeasonedTrader != NO_UNITCLASS && eClass == eSeasonedTrader);
 }
 
 bool CvUnit::isGoods() const
@@ -15416,7 +16412,7 @@ void CvUnit::setUnitTravelState(UnitTravelStates eState, bool bShowEuropeScreen)
 			}
 		}
 
-		if (!isOnMapInternal())
+		if (!isOnMap_())
 		{
 			if (IsSelected())
 			{
@@ -15551,11 +16547,12 @@ bool CvUnit::setSailEurope(EuropeTypes eEurope)
 	}
 
 	CvPlayerAI& kLoopPlayer = GET_PLAYER(getOwnerINLINE());
+	// WTP: the best distance is kept over all plots (it was reset for every plot, so the last plot of the map won: the northernmost)
+	int iBestDistance = MAX_INT;
 	for (int iI = 0; iI < GC.getMap().numPlotsINLINE(); iI++)
 	{
 		CvPlot* pPlot = GC.getMap().plotByIndexINLINE(iI);
 		int iAvgDistance = 0;
-		int iBestDistance = 100000;
 		if (pPlot->getEurope() == eEurope)
 		{
 			if (pPlot->isRevealed(getTeam(), false))
@@ -15587,6 +16584,72 @@ bool CvUnit::setSailEurope(EuropeTypes eEurope)
 		return true;
 	}
 	return false;
+}
+
+// WTP: the plot a ship coming from Europe arrives at for kTarget (a colony or a water plot): the Europe plot nearest by sea,
+// found by a flood over the water plots the ship can enter (diagonal steps as ships move), the nearest as the crow flies among
+// equally near ones. Every water plot is visited once at most and the flood stops at the first Europe plots. NULL if no Europe
+// plot is linked to kTarget by water. (The nearest plots as the crow flies were taken before: for a colony behind a cape they
+// were all on its far side.)
+CvPlot* CvUnit::findEuropeArrivalPlot(const CvPlot& kTarget) const
+{
+	CvMap& kMap = GC.getMap();
+	std::vector<int> aiDist(kMap.numPlotsINLINE(), -1);
+	std::vector<int> aiQueue;
+	aiQueue.reserve(1024);
+	const int iStart = kMap.plotNumINLINE(kTarget.getX_INLINE(), kTarget.getY_INLINE());
+	aiDist[iStart] = 0;
+	aiQueue.push_back(iStart);
+
+	CvPlot* pBestPlot = NULL;
+	int iBestDist = MAX_INT;
+	int iBestAir = MAX_INT;
+	for (uint iHead = 0; iHead < aiQueue.size(); ++iHead)
+	{
+		CvPlot* const pPlot = kMap.plotByIndexINLINE(aiQueue[iHead]);
+		const int iDist = aiDist[aiQueue[iHead]];
+		if (iDist > iBestDist)
+		{
+			break;
+		}
+		if ((iDist > 0 || kTarget.isWater()) && pPlot->isEurope() && pPlot->isRevealed(getTeam(), false) && pPlot->getTurnDamage() <= 0
+			&& canCrossOcean(pPlot, UNIT_TRAVEL_STATE_FROM_EUROPE) && !pPlot->isVisibleEnemyDefender(this))
+		{
+			const int iAir = plotDistance(kTarget.getX_INLINE(), kTarget.getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			if (iAir < iBestAir)
+			{
+				iBestAir = iAir;
+				iBestDist = iDist;
+				pBestPlot = pPlot;
+			}
+			continue;
+		}
+		if (iBestDist != MAX_INT)
+		{
+			continue; // the plots as near as the Europe plot found are checked, no further plots
+		}
+		for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; ++iDir)
+		{
+			CvPlot* const pAdjacent = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)iDir);
+			if (pAdjacent == NULL || !pAdjacent->isWater())
+			{
+				continue;
+			}
+			const int iAdjacent = kMap.plotNumINLINE(pAdjacent->getX_INLINE(), pAdjacent->getY_INLINE());
+			if (aiDist[iAdjacent] >= 0 || pAdjacent->isImpassable() || m_pUnitInfo->getTerrainImpassable(pAdjacent->getTerrainType())
+				|| (pAdjacent->getFeatureType() != NO_FEATURE && m_pUnitInfo->getFeatureImpassable(pAdjacent->getFeatureType())))
+			{
+				continue;
+			}
+			if (pPlot->isWater() && !pPlot->isAdjacentWaterPassable(pAdjacent))
+			{
+				continue;
+			}
+			aiDist[iAdjacent] = iDist + 1;
+			aiQueue.push_back(iAdjacent);
+		}
+	}
+	return pBestPlot;
 }
 
 bool CvUnit::canSailEurope(EuropeTypes eEurope) const
@@ -16283,7 +17346,7 @@ bool CvUnit::raidHarbor(CvCity* pCity)
 
 		if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_SEA)
 		{
-			if (pLoopUnit->getOwner() == pCity->getOwner())
+			if (pLoopUnit->getOwnerINLINE() == pCity->getOwnerINLINE())
 			{
 				aShipUnits.push_back(pLoopUnit);
 			}
@@ -16436,6 +17499,194 @@ bool CvUnit::raidCity(CvCity* pCity)
 	return bRaided;
 }
 // R&R, ray, Natives raiding party - END
+// WTP, Schmiddie, Cities raided by criminals START
+bool CvUnit::raidCityByRebels(CvCity* pCity)
+{
+	FAssertMsg(isNoCityCaptureUnit(), "Only no-city-capture rebel units can use raidCityByRebels");
+
+	if (pCity == NULL)
+	{
+		return false;
+	}
+
+	bool bRaidingUnitDefeated = isDead();
+	bool bRaided = false;
+
+	for (int iPass = 0; iPass < 3; iPass++)
+	{
+		int iRaidStrength = GC.getGameINLINE().getSorenRandNum(1000, "Choose rebel raid resolve");
+
+		// If the raider was defeated, either capture the raider or nothing happens
+		if (bRaidingUnitDefeated)
+		{
+			if (iRaidStrength > 700)
+			{
+				CvPlayer& kPlayer = GET_PLAYER(pCity->getOwnerINLINE());
+
+				const UnitClassTypes eCapturedUnitClass = getRaidCaptureUnitClass();
+				if (eCapturedUnitClass != NO_UNITCLASS)
+				{
+					const UnitTypes eCapturedUnitType = kPlayer.getUnitType(eCapturedUnitClass);
+					if (eCapturedUnitType != NO_UNIT)
+					{
+						CvUnit* pCapturedUnit = kPlayer.initUnit(
+							eCapturedUnitType,
+							GC.getUnitInfo(eCapturedUnitType).getDefaultProfession(),
+							pCity->getX_INLINE(),
+							pCity->getY_INLINE(),
+							NO_UNITAI
+						);
+
+						if (pCapturedUnit != NULL)
+						{
+							CvWString szString;
+
+							if (eCapturedUnitClass == GC.getInfoTypeForString("UNITCLASS_CRIMINAL"))
+							{
+								szString = gDLL->getText("TXT_KEY_REBEL_RAID_CAPTURED_CRIMINAL", pCity->getNameKey());
+							}
+							else if (eCapturedUnitClass == GC.getInfoTypeForString("UNITCLASS_AFRICAN_SLAVE"))
+							{
+								szString = gDLL->getText("TXT_KEY_REBEL_RAID_CAPTURED_AFRICAN_SLAVE", pCity->getNameKey());
+							}
+							else if (eCapturedUnitClass == GC.getInfoTypeForString("UNITCLASS_NATIVE_SLAVE"))
+							{
+								szString = gDLL->getText("TXT_KEY_REBEL_RAID_CAPTURED_NATIVE_SLAVE", pCity->getNameKey());
+							}
+							else if (eCapturedUnitClass == GC.getInfoTypeForString("UNITCLASS_PRISONER_OF_WAR"))
+							{
+								szString = gDLL->getText("TXT_KEY_REBEL_RAID_CAPTURED_PRISONER_OF_WAR", pCity->getNameKey());
+							}
+							else
+							{
+								szString = gDLL->getText("TXT_KEY_REBEL_RAID_NOTHING", pCity->getNameKey());
+							}
+
+							gDLL->UI().addPlayerMessage(
+								pCity->getOwnerINLINE(),
+								true,
+								GC.getEVENT_MESSAGE_TIME(),
+								szString,
+								"AS2D_UNITCAPTURE",
+								MESSAGE_TYPE_INFO,
+								pCapturedUnit->getButton(),
+								COLOR_GREEN,
+								pCity->getX_INLINE(),
+								pCity->getY_INLINE()
+							);
+
+							bRaided = true;
+						}
+					}
+				}
+			}
+			else
+			{
+				CvWString szString = gDLL->getText("TXT_KEY_REBEL_RAID_NOTHING", pCity->getNameKey());
+				gDLL->UI().addPlayerMessage(
+					pCity->getOwnerINLINE(),
+					true,
+					GC.getEVENT_MESSAGE_TIME(),
+					szString,
+					"AS2D_REVOLTEND",
+					MESSAGE_TYPE_MINOR_EVENT,
+					NULL,
+					COLOR_GREEN
+				);
+				bRaided = true;
+			}
+		}
+		// If the raider succeeded, only gold / goods / weapons can be stolen
+		else
+		{
+			if (iRaidStrength > 666)
+			{
+				bRaided = raidTreasury(pCity);
+				if (bRaided)
+				{
+					CvWString szString = gDLL->getText("TXT_KEY_REBEL_RAID_GOLD", pCity->getNameKey());
+					gDLL->UI().addPlayerMessage(
+						pCity->getOwnerINLINE(),
+						true,
+						GC.getEVENT_MESSAGE_TIME(),
+						szString,
+						"AS2D_CITYRAID",
+						MESSAGE_TYPE_MINOR_EVENT,
+						NULL,
+						COLOR_RED,
+						pCity->getX_INLINE(),
+						pCity->getY_INLINE()
+					);
+				}
+			}
+			else if (iRaidStrength > 333)
+			{
+				bRaided = raidGoods(pCity);
+				if (bRaided)
+				{
+					CvWString szString = gDLL->getText("TXT_KEY_REBEL_RAID_GOODS", pCity->getNameKey());
+					gDLL->UI().addPlayerMessage(
+						pCity->getOwnerINLINE(),
+						true,
+						GC.getEVENT_MESSAGE_TIME(),
+						szString,
+						"AS2D_CITYRAID",
+						MESSAGE_TYPE_MINOR_EVENT,
+						NULL,
+						COLOR_RED,
+						pCity->getX_INLINE(),
+						pCity->getY_INLINE()
+					);
+				}
+			}
+			else
+			{
+				bRaided = raidWeapons(pCity);
+				if (bRaided)
+				{
+					CvWString szString = gDLL->getText("TXT_KEY_REBEL_RAID_WEAPONS", pCity->getNameKey());
+					gDLL->UI().addPlayerMessage(
+						pCity->getOwnerINLINE(),
+						true,
+						GC.getEVENT_MESSAGE_TIME(),
+						szString,
+						"AS2D_CITYRAID",
+						MESSAGE_TYPE_MINOR_EVENT,
+						NULL,
+						COLOR_RED,
+						pCity->getX_INLINE(),
+						pCity->getY_INLINE()
+					);
+				}
+			}
+		}
+
+		if (bRaided)
+		{
+			break;
+		}
+	}
+
+	if (!bRaided)
+	{
+		CvWString szString = gDLL->getText("TXT_KEY_REBEL_RAID_NOTHING", pCity->getNameKey());
+		gDLL->UI().addPlayerMessage(
+			pCity->getOwnerINLINE(),
+			true,
+			GC.getEVENT_MESSAGE_TIME(),
+			szString,
+			"AS2D_REVOLTEND",
+			MESSAGE_TYPE_MINOR_EVENT,
+			NULL,
+			COLOR_GREEN
+		);
+
+		bRaided = true;
+	}
+
+	return bRaided;
+}
+// WTP, Schmiddie, Cities raided by criminals - END
 
 bool CvUnit::raidGoods(CvCity* pCity)
 {
@@ -16566,7 +17817,7 @@ bool CvUnit::canGatherResource(const CvPlot* ePlot, bool bTestVisible) const
 	}
 	else
 	{
-		pPlot = GC.getMap().plot(ePlot->getX_INLINE(), ePlot->getY_INLINE());
+		pPlot = GC.getMap().plotINLINE(ePlot->getX_INLINE(), ePlot->getY_INLINE());
 	}
 
 	if (pPlot == NULL)
@@ -16600,7 +17851,7 @@ bool CvUnit::canGatherResource(const CvPlot* ePlot, bool bTestVisible) const
 
 		if (pPlot->isCityRadius())
 		{
-			CvCity* pNearestCity = GC.getMap().findCity(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pPlot->getOwner(), pPlot->getTeam(), false, true);
+			CvCity* pNearestCity = GC.getMap().findCity(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pPlot->getOwnerINLINE(), pPlot->getTeam(), false, true);
 
 			if (pNearestCity != NULL)
 			{
@@ -16906,13 +18157,18 @@ int CvUnit::getAmountForNativeTrade() const
 // Returns 0 if there are no yield units on the transport to evaluate
 int CvUnit::getCargoValue(TradeLocationTypes eLocation) const
 {
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	// Sanity check in case the caller does not have a parent
+	if (kOwner.getParent() == NO_PLAYER)
+		return 0;
+
 	CvPlot const* const pPlot = plot();
 
 	// TODO: Determine if the plot can  ever be NULL
 	FAssert(pPlot != NULL);
 
 	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
-	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
 	CvPlayerAI& kEuropePlayer = GET_PLAYER(kOwner.getParent());
 
 	int sellValue = 0;
@@ -16978,7 +18234,7 @@ bool CvUnit::canMergeTreasures() const
 		pLoopUnit = plot()->getUnitNodeLoop(pUnitNode);
 
 		// we only count our own treasuers and only the ones that are smaller than max gold amount
-		if (pLoopUnit != NULL && pLoopUnit->getUnitInfo().isTreasure() && pLoopUnit->getOwner() == getOwner() && pLoopUnit->getYieldStored() < maxTreasureGold)
+		if (pLoopUnit != NULL && pLoopUnit->getUnitInfo().isTreasure() && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getYieldStored() < maxTreasureGold)
 		{
 			validTreasuresCounter++;
 		}
@@ -17012,7 +18268,7 @@ void CvUnit::mergeTreasures()
 		// WTP, ray, small improvements
 		// we only count gold of our own treasuers and those that are not yet at max
 		// after that we can directly kill them, so no extra loop is needed
-		if (pLoopUnit != NULL && pLoopUnit->getUnitInfo().isTreasure() && pLoopUnit->getOwner() == getOwner() && pLoopUnit->getYieldStored() < maxTreasureGold)
+		if (pLoopUnit != NULL && pLoopUnit->getUnitInfo().isTreasure() && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getYieldStored() < maxTreasureGold)
 		{
 			overallAmount += pLoopUnit->getYieldStored();
 			pLoopUnit->kill(true);
@@ -17064,6 +18320,338 @@ void CvUnit::createTreasures(int overallAmount, int maxTreasureGold)
 	}
 }
 // WTP, merge Treasures, of Raubwuerger - END
+
+// WTP, Slave Emancipation - START
+bool CvUnit::canGrantFreedom() const
+{
+	const UnitClassTypes eUnitClass = getUnitInfo().getUnitClassType();
+
+	const UnitClassTypes eIndenturedServantClass =
+		(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_INDENTURED_SERVANT");
+
+	UnitClassTypes eFreedUnitClass = NO_UNITCLASS;
+
+	if (eUnitClass == GLOBAL_DEFINE_UNITCLASS_AFRICAN_SLAVE)
+	{
+		eFreedUnitClass = GLOBAL_DEFINE_UNITCLASS_FREED_SLAVE;
+	}
+	else if (eUnitClass == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE)
+	{
+		eFreedUnitClass = GLOBAL_DEFINE_UNITCLASS_CONVERTED_NATIVE;
+	}
+	else if (eUnitClass == UNITCLASS_PRISONER_OF_WAR)
+	{
+		eFreedUnitClass = eIndenturedServantClass;
+	}
+	else if (eUnitClass == eIndenturedServantClass)
+	{
+		// Former Prisoners of War must complete their remaining term of service
+		// before they can be released as Free Colonists.
+		if (getLbDFreeReadyTurn() > GC.getGameINLINE().getGameTurn())
+		{
+			return false;
+		}
+
+		eFreedUnitClass =
+			(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_COLONIST");
+	}
+	else
+	{
+		return false;
+	}
+
+	const CvPlayer& kPlayer = GET_PLAYER(getOwnerINLINE());
+
+	const UnitTypes eFreedUnit = kPlayer.getUnitType(eFreedUnitClass);
+	if (eFreedUnit == NO_UNIT)
+	{
+		return false;
+	}
+
+	// Indentured Servants require payment of the difference between
+	// their current Europe price and the price of a Free Colonist.
+	if (eUnitClass == eIndenturedServantClass)
+	{
+		const UnitTypes eIndenturedServant =
+			kPlayer.getUnitType(eIndenturedServantClass);
+
+		if (eIndenturedServant == NO_UNIT)
+		{
+			return false;
+		}
+
+		const int iFreeColonistPrice =
+			kPlayer.getEuropeUnitBuyPrice(eFreedUnit);
+
+		const int iIndenturedServantPrice =
+			kPlayer.getEuropeUnitBuyPrice(eIndenturedServant);
+
+		if (iFreeColonistPrice >= 0 && iIndenturedServantPrice >= 0)
+		{
+			const int iReleasePrice =
+				std::max(0, iFreeColonistPrice - iIndenturedServantPrice);
+
+			if (kPlayer.getGold() < iReleasePrice)
+			{
+				return false;
+			}
+		}
+	}
+
+	// Population unit: already inside a city
+	CvCity* pCity = kPlayer.getPopulationUnitCity(getID());
+
+	if (pCity != NULL)
+	{
+		if (pCity->isOccupation())
+		{
+			return false;
+		}
+
+		return true;
+	}
+
+	// Map unit: emancipation is only possible directly on an own city plot
+	if (plot() == NULL || !plot()->isCity())
+	{
+		return false;
+	}
+
+	pCity = plot()->getPlotCity();
+
+	if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE())
+	{
+		return false;
+	}
+
+	if (pCity->isOccupation())
+	{
+		return false;
+	}
+
+	return true;
+}
+
+void CvUnit::grantFreedom()
+{
+	if (!canGrantFreedom())
+	{
+		return;
+	}
+
+	const bool bLocked = isColonistLocked();
+	CvPlayer& kPlayer = GET_PLAYER(getOwnerINLINE());
+
+	const UnitClassTypes eUnitClass = getUnitInfo().getUnitClassType();
+
+	const UnitClassTypes eIndenturedServantClass =
+		(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_INDENTURED_SERVANT");
+
+	const UnitClassTypes eColonistClass =
+		(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_COLONIST");
+
+	UnitClassTypes eFreedUnitClass = NO_UNITCLASS;
+	int iReleasePrice = 0;
+
+	const bool bFormerPrisonerOfWar =
+		eUnitClass == UNITCLASS_PRISONER_OF_WAR;
+
+	if (eUnitClass == GLOBAL_DEFINE_UNITCLASS_AFRICAN_SLAVE)
+	{
+		eFreedUnitClass = GLOBAL_DEFINE_UNITCLASS_FREED_SLAVE;
+	}
+	else if (eUnitClass == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE)
+	{
+		eFreedUnitClass = GLOBAL_DEFINE_UNITCLASS_CONVERTED_NATIVE;
+	}
+	else if (eUnitClass == UNITCLASS_PRISONER_OF_WAR)
+	{
+		eFreedUnitClass = eIndenturedServantClass;
+	}
+	else if (eUnitClass == eIndenturedServantClass)
+	{
+		eFreedUnitClass = eColonistClass;
+
+		const UnitTypes eColonist =
+			kPlayer.getUnitType(eColonistClass);
+
+		const UnitTypes eIndenturedServant =
+			kPlayer.getUnitType(eIndenturedServantClass);
+
+		if (eColonist == NO_UNIT || eIndenturedServant == NO_UNIT)
+		{
+			return;
+		}
+
+		const int iColonistPrice =
+			kPlayer.getEuropeUnitBuyPrice(eColonist);
+
+		const int iIndenturedServantPrice =
+			kPlayer.getEuropeUnitBuyPrice(eIndenturedServant);
+
+		if (iColonistPrice >= 0 && iIndenturedServantPrice >= 0)
+		{
+			iReleasePrice =
+				std::max(0, iColonistPrice - iIndenturedServantPrice);
+		}
+
+		if (kPlayer.getGold() < iReleasePrice)
+		{
+			return;
+		}
+	}
+	else
+	{
+		return;
+	}
+
+	const UnitTypes eFreedUnit = kPlayer.getUnitType(eFreedUnitClass);
+	if (eFreedUnit == NO_UNIT)
+	{
+		return;
+	}
+
+	CvCity* pCity = kPlayer.getPopulationUnitCity(getID());
+
+	CvUnit* pNewUnit = kPlayer.initUnit(
+		eFreedUnit,
+		NO_PROFESSION,
+		getX_INLINE(),
+		getY_INLINE()
+	);
+
+	FAssert(pNewUnit != NULL);
+
+	if (pNewUnit == NULL)
+	{
+		return;
+	}
+
+	if (pCity != NULL)
+	{
+		pNewUnit->convert(this, false);
+		pCity->replaceCitizen(pNewUnit->getID(), getID(), false);
+		pNewUnit->setColonistLocked(bLocked);
+
+		if (kPlayer.getPopulationUnitCity(getID()) != NULL)
+		{
+			pCity->removePopulationUnit(CREATE_ASSERT_DATA, this, true, NO_PROFESSION);
+		}
+		else
+		{
+			kill(false);
+		}
+	}
+	else
+	{
+		pNewUnit->convert(this, true);
+	}
+
+	if (iReleasePrice > 0)
+	{
+		kPlayer.changeGold(-iReleasePrice);
+	}
+
+	// A Prisoner of War released into indentured service must serve for a while
+	// before he can be released again as a Colonist.
+	if (bFormerPrisonerOfWar)
+	{
+		const int iTrainPercent =
+			GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent();
+
+		const int iBaseCooldownTurns =
+			GC.getDefineINT("SLAVE_EMANCIPATION_LBD_COOLDOWN");
+
+		const int iCooldownTurns =
+			std::max(1, iBaseCooldownTurns * iTrainPercent / 100);
+
+		pNewUnit->setLbDFreeReadyTurn(
+			GC.getGameINLINE().getGameTurn() + iCooldownTurns
+		);
+	}
+}
+// WTP, Slave Emancipation - END
+
+// WTP, Slave Sale - START
+bool CvUnit::canSellSlave() const
+{
+	const UnitClassTypes eUnitClass = getUnitInfo().getUnitClassType();
+
+	if (eUnitClass != GLOBAL_DEFINE_UNITCLASS_AFRICAN_SLAVE &&
+		eUnitClass != GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE)
+	{
+		return false;
+	}
+
+	// Slave sale is only possible for map units directly on an own city plot.
+	if (plot() == NULL || !plot()->isCity())
+	{
+		return false;
+	}
+
+	CvCity* pCity = plot()->getPlotCity();
+
+	if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE())
+	{
+		return false;
+	}
+
+	if (pCity->isOccupation())
+	{
+		return false;
+	}
+
+	return true;
+}
+
+int CvUnit::getSlaveSellPrice() const
+{
+	const UnitClassTypes eUnitClass = getUnitInfo().getUnitClassType();
+
+	int iBasePrice = 0;
+
+	if (eUnitClass == GLOBAL_DEFINE_UNITCLASS_AFRICAN_SLAVE)
+	{
+		iBasePrice = GC.getDefineINT("BASE_AFRICAN_SLAVES_PRICE");
+	}
+	else if (eUnitClass == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE)
+	{
+		iBasePrice = GC.getDefineINT("BASE_NATIVE_SLAVE_PRICE");
+	}
+	else
+	{
+		return 0;
+	}
+
+	const int iSellPercent = GC.getDefineINT("SLAVE_SELL_PRICE_PERCENT");
+
+	const int iGameSpeedPercent =
+		GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent();
+
+	return iBasePrice * iSellPercent * iGameSpeedPercent / 10000;
+}
+
+void CvUnit::sellSlave()
+{
+	if (!canSellSlave())
+	{
+		return;
+	}
+
+	const int iSellPrice = getSlaveSellPrice();
+
+	if (iSellPrice <= 0)
+	{
+		return;
+	}
+
+	CvPlayer& kPlayer = GET_PLAYER(getOwnerINLINE());
+
+	kPlayer.changeGold(iSellPrice);
+
+	kill(false);
+}
+// WTP, Slave Sale - END
 
 // WTP, ray, Construction Supplies - START
 bool CvUnit::canUseProductionSupplies() const
@@ -17368,6 +18956,7 @@ bool CvUnit::isBarbarianUnitOnAdjacentPlotOfUnit(int /*UnitClassTypes*/ iIndex) 
 // WTP, ray, helper methods for Python Event System - Spawning Units and Barbarians on Plots - END
 
 // Erik: We should come up with a XML tag (e.g. bJoin vs. bFound) so that we don't need to hard-code this
+// TODO: Currently unused - delete if not useful ?
 bool CvUnit::isPrisonerOrSlave() const
 {
 	const UnitClassTypes unitClassIntToBeChecked = m_pUnitInfo->getUnitClassType();
@@ -17551,12 +19140,12 @@ void CvUnit::groupTransportedYieldUnits(CvUnit* pYieldUnit)
 
 void CvUnit::changeIdentity(UnitTypes eUnit)
 {
-	reset(getID(), eUnit, getOwner(), false, true);
+	reset(getID(), eUnit, getOwnerINLINE(), false, true);
 }
 
 bool CvUnit::isTempUnit() const
 {
-	return GET_PLAYER(getOwner()).isTempUnit(this);
+	return GET_PLAYER(getOwnerINLINE()).isTempUnit(this);
 }
 
 namespace 
@@ -18270,3 +19859,107 @@ float CvUnit::doFortifyInfluence()
 	return fInfluenceRatio;
 }
 // ------ END InfluenceDrivenWar ---------------------------------
+
+std::string CvUnit::debugString() const
+{
+	std::ostringstream oss;
+
+	// Basic identity
+	oss << "Unit id=" << getID()
+		<< " owner=" << getOwnerINLINE()
+		<< " team=" << GET_PLAYER(getOwnerINLINE()).getTeam()
+		<< " type=";
+
+	// XML type tag, if available (ASCII)
+	const CvUnitInfo& kInfo = getUnitInfo();
+	if (kInfo.getType() != NULL)
+	{
+		oss << kInfo.getType();
+	}
+	else
+	{
+		oss << "(unknown)";
+	}
+
+	// Position
+	oss << " plot=(" << getX_INLINE() << "," << getY_INLINE() << ")";
+
+	const CvPlot* pPlot = plot();
+	if (pPlot != NULL)
+	{
+		oss << " area=" << pPlot->getArea();
+		if (pPlot->isCity())
+		{
+			const CvCity* pCity = pPlot->getPlotCity();
+			if (pCity != NULL)
+			{
+				oss << " cityOwner=" << pCity->getOwnerINLINE()
+					<< " cityID=" << pCity->getID();
+			}
+		}
+	}
+
+	// Movement
+	oss << " movesLeft=" << movesLeft()
+		<< " maxMoves=" << maxMoves()
+		<< " domain=" << getDomainType()
+		<< " damage=" << getDamage();
+
+	// Group and mission info
+	const CvSelectionGroupAI& kGroup = getGroup()->AI();
+
+	{
+		oss << " groupID=" << kGroup.getID()
+			<< " groupSize=" << kGroup.getNumUnits();
+
+		const CvPlot* pMissionPlot = kGroup.AI_getMissionAIPlot_();
+		if (pMissionPlot != NULL)
+		{
+			oss << " missionAIPlot=("
+				<< pMissionPlot->getX_INLINE() << ","
+				<< pMissionPlot->getY_INLINE() << ")";
+		}
+	}
+
+	// Cargo / yield
+	if (isYield())
+	{
+		oss << " yieldType=" << getYield()
+			<< " yieldStored=" << getYieldStored();
+
+		const CvUnit* pTransport = getTransportUnit();
+		if (pTransport != NULL)
+		{
+			oss << " transportID=" << pTransport->getID();
+		}
+		else
+		{
+			oss << " transportID=(none)";
+		}
+	}
+	else if (cargoSpace() > 0)
+	{
+		oss << " cargoSpace=" << cargoSpace()
+			<< " cargoUsed=" << getCargo();
+	}
+
+	// Profession / travel
+	if (getProfession() != NO_PROFESSION)
+	{
+		oss << " profession=" << getProfession();
+	}
+
+	oss << " travelState=" << getUnitTravelState();
+
+	// Basic AI info
+	oss << " unitAIType=" << AI_getUnitAIType();
+
+	return oss.str();
+}
+
+bool CvUnit::canMoveIntoPeak() const
+{
+	return (m_pUnitInfo->allowsMoveIntoPeak() ||
+		(getProfession() != NO_PROFESSION && GC.getProfessionInfo(getProfession()).allowsMoveIntoPeak()));
+}
+

@@ -17,6 +17,13 @@
 
 #define	UNIT_BIRTHMARK_TEMP_UNIT	20000
 
+enum DiploYieldAmountState
+{
+	DIPLO_YIELD_AMOUNT_UNSET = -1,
+	DIPLO_YIELD_AMOUNT_ASK = -2,
+	DIPLO_YIELD_AMOUNT_WAITING = -3
+};
+
 class CvDiploParameters;
 class CvPlayerAI;
 class CvPlayerCivEffect;
@@ -129,6 +136,8 @@ public:
 
 	void checkForEuropeanWars(); //TAC European Wars
 
+	bool triggerEuropeanWarDemand(PlayerTypes eEnemyPlayer) const; // WTP Schmiddie King demands war exposed to Python
+	
 	void checkForStealingImmigrant(); // R&R, Stealing Immigrant
 
 	void checkForContinentalGuard(); // R&R, ray, Continental Guard - START
@@ -208,6 +217,11 @@ public:
     void CvPlayer::NBMOD_AddEuropeRandomUnit(bool bDisplay);
     void CvPlayer::NBMOD_AddEuropeShipUnit(bool bDisplay);
 
+	// WTP, Schmiddie, REF Minimum Fleet START
+	bool NBMOD_AddBestREFShip(int iREFShipClass, bool bDisplay);
+	bool NBMOD_MaintainMinimumREFNavy(bool bDisplay);
+	// WTP, Schmiddie, REF Minimum Fleet END
+
     int NBMOD_GetNumEuropeUnits() const;
     int NBMOD_GetNumEuropeTransporting() const;
     int NBMOD_GetEuropeShipStrength() const;
@@ -279,6 +293,13 @@ public:
 	void doTurn();
 	void doTurnUnits();
 	void doEra();
+	// WTP, Slave Emancipation - START
+	int getSlaveEmancipationCount() const;
+	void changeSlaveEmancipationCount(int iChange);
+	int getSlaveEmancipationCooldownEndTurn() const;
+	void setSlaveEmancipationCooldownEndTurn(int iTurn);
+	bool isSlaveEmancipationOnCooldown() const;
+	// WTP, Slave Emancipation - END
 
 	void verifyCivics();
 
@@ -321,9 +342,13 @@ public:
 	void receiveRandomGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit);
 	void doGoody(CvPlot* pPlot, CvUnit* pUnit);
 	bool canFound(Coordinates foundCoord, bool bTestVisible = false) const;
+	int getFoundCityMinRange(const CvPlot* pPlot) const;
 	CvCity *found(Coordinates foundCoord);
 	bool canTrain(UnitTypes eUnit, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false) const;
 	bool canConstruct(BuildingTypes eBuilding, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false) const;
+	bool isUnitWithinGameYearWindow(UnitTypes eUnit) const;  // WTP, Schmiddie, Availability Change Project
+	bool isProfessionWithinGameYearWindow(ProfessionTypes eProfession) const;  // WTP, Schmiddie, Availability Change Project
+	bool isBuildingAvailableByGameYear(BuildingTypes eBuilding) const;  // WTP, Schmiddie, Availability Change Project
 	int getYieldProductionNeeded(UnitTypes eUnit, YieldTypes eYield) const;
 	int getYieldProductionNeeded(BuildingTypes eBuilding, YieldTypes eYield) const;
 	int getProductionModifier(UnitTypes eUnit) const;
@@ -433,6 +458,7 @@ public:
 	int getAssets() const;
 	void changeAssets(int iChange);
 	int getPower() const;
+	int getNavalPower() const; // WTP: power of the ships
 	void changePower(int iChange);
 	int getPopScore() const;
 	void changePopScore(int iChange);
@@ -706,7 +732,7 @@ public:
 	int getCultureHistory(int iTurn) const;
 	void updateCultureHistory(int iTurn, int iBestCulture);
 
-	int addTradeRoute(const IDInfo& kSource, const IDInfo& kDestination, YieldTypes eYield);
+	int addTradeRoute(const IDInfo& kSource, const IDInfo& kDestination, YieldTypes eYield, bool bPrivate = false); // WTP: bPrivate, see CvTradeRoute::isPrivate
 	bool editTradeRoute(int iId, const IDInfo& kSource, const IDInfo& kDestination, YieldTypes eYield);
 	bool removeTradeRoute(int iId, bool bRemoveImport = false); // auto traderoute - Nightinggale
 	CvTradeRoute* getTradeRoute(int iId) const;
@@ -728,6 +754,7 @@ public:
 	bool isTriggerFired(EventTriggerTypes eEventTrigger) const;
 	void setEventOccured(EventTypes eEvent, const EventTriggeredData& kEventTriggered, bool bOthers = true);
 	void resetEventOccured(EventTypes eEvent, bool bAnnounce = true);
+	void refreshQuestMessages();
 	void setTriggerFired(const EventTriggeredData& kTriggeredData, bool bOthers = true, bool bAnnounce = true);
 	void resetTriggerFired(EventTriggerTypes eEventTrigger);
 	void trigger(EventTriggerTypes eEventTrigger);
@@ -820,6 +847,7 @@ public:
 	int getGameYearAvailable(ProfessionTypes eProfession, int iTechAdvantage) const; // Ramstormp, PTSD, Unit Year Availability
 	int getGameYearAvailable(BuildingTypes eBuidling, int iTechAdvantage) const; // Ramstormp, PTSD, Building Year Availability
 	CvUnit* buyEuropeUnit(UnitTypes eUnit, int iPriceModifier);
+	CvUnit* grantEuropeUnit(UnitTypes eUnit);
 	void buyUnitsFromKing();
 	int getYieldSoldTotal(TradeLocationTypes eLocation, YieldTypes eYield) const;
 	// R&R, vetiarvind, Price dependent tax rate change - Start
@@ -835,7 +863,8 @@ public:
 	// R&R, vetiarvind, Price dependent tax rate change - End
 
 	int getYieldBoughtTotal(TradeLocationTypes eLocation, YieldTypes eYield) const;
-	void changeYieldTradedTaxCounter(TradeLocationTypes eLocation, YieldTypes eYield, int iAmountSold);
+	void changeYieldTradedTaxCounter(TradeLocationTypes eLocation, YieldTypes eYield, int iAmountSold, bool bRefreshQuests = true);
+	void refreshHumanQuestMessages();
 
 	// WTP, ray, Yields Traded Total for Africa and Port Royal - START
 	//int getYieldBoughtTotalAfrica(YieldTypes eYield) const;
@@ -856,10 +885,16 @@ public:
 	int getMaxYieldTradeAmount() const;
 	// Ramstormp - end
 	int getTradeYieldAmount(YieldTypes eYield, CvUnit* pTransport) const;
+	int getTradeYieldCargoAmount(YieldTypes eYield, CvUnit* pTransport) const;
+	int getDiploYieldAmount(YieldTypes eYield) const;
+	void setDiploYieldAmount(YieldTypes eYield, int iAmount);
+	void clearDiploYieldAmounts();
+	void tryLaunchDiploYieldAmountPopup(YieldTypes eYield, const IDInfo& kTransport);
 	void setCityBillboardDirty(bool bNewValue);
 	bool isEurope() const;
 	bool isInRevolution() const;
 	bool checkIndependence() const;
+	static bool isIndependenceMilitaryUnit(const CvUnit& kUnit); // WTP
 
 	void applyMissionaryPoints(CvCity* pCity);
 	int getMissionaryPoints(PlayerTypes ePlayer) const;
@@ -867,6 +902,14 @@ public:
 	int getMissionaryThresholdMultiplier(PlayerTypes ePlayer) const;
 	void setMissionaryThresholdMultiplier(PlayerTypes ePlayer, int iValue);
 	int missionaryThreshold(PlayerTypes ePlayer) const;
+	// WTP, Schmiddie, Trade Post Mestizo - START
+	void applyTradePostMestizoPoints(CvCity* pCity);
+	int getTradePostMestizoPoints(PlayerTypes ePlayer) const;
+	void changeTradePostMestizoPoints(PlayerTypes ePlayer, int iChange);
+	int getTradePostMestizoThresholdMultiplier(PlayerTypes ePlayer) const;
+	void setTradePostMestizoThresholdMultiplier(PlayerTypes ePlayer, int iValue);
+	int tradePostMestizoThreshold(PlayerTypes ePlayer) const;
+	// WTP, Schmiddie, Trade Post Mestizo - END
 	void burnMissions(PlayerTypes ePlayer);
 	bool canHaveMission(PlayerTypes ePlayer) const;
 	void validateMissions();
@@ -903,6 +946,7 @@ public:
 	UnitTypes getRevolutionEuropeUnit(int i) const;
 	ProfessionTypes getRevolutionEuropeProfession(int i) const;
 	void addRevolutionEuropeUnit(UnitTypes eUnit, ProfessionTypes eProfession);
+	void modernizeRevolutionEuropeNavy();  // WTP, Schmidde, Availability Change Project
 	void clearRevolutionEuropeUnits();
 
 	UnitTypes getDocksNextUnit(int i) const;
@@ -940,7 +984,7 @@ public:
 	virtual void AI_makeProductionDirty() = 0;
 	virtual void AI_conquerCity(CvCity* pCity) = 0;
 	virtual int AI_foundValue(int iX, int iY, int iMinUnitRange = -1, bool bStartingLoc = false) = 0;
-	virtual int AI_getPlotDanger(CvPlot* pPlot, int iRange = -1, bool bTestMoves = true, bool bOffensive = false) const = 0;
+	virtual int AI_getPlotDanger(CvPlot* pPlot, int iRange = -1, bool bTestMoves = true, bool bOffensive = false, bool bCivilian = false) const = 0;
 	virtual bool AI_isWillingToTalk(PlayerTypes ePlayer) = 0;
 	virtual bool AI_demandRebukedSneak(PlayerTypes ePlayer) = 0;
 	virtual bool AI_demandRebukedWar(PlayerTypes ePlayer) = 0;
@@ -1081,6 +1125,10 @@ protected:
 	int m_iNativeCombatModifier;
 	int m_iDominateNativeBordersCount;
 	int m_iRevolutionEuropeTradeCount;
+	// WTP, Slave Emancipation - START
+	int m_iSlaveEmancipationCount;
+	int m_iSlaveEmancipationCooldownEndTurn;
+	// WTP, Slave Emancipation - END
 	int m_iFatherPointMultiplier;
 	int m_iMissionaryRateModifier;
 	int m_iNativeTradeModifier; // R&R, ray, new Attribute in Traits
@@ -1092,6 +1140,9 @@ protected:
 	int m_iMaxYieldTradeAmount; // Ramstormp, PTSD, Trade in Chunks
 	
 	uint m_uiStartTime;  // XXX save these?
+
+	// Unsaved: how many of each yield the human picked in the current native-trade popup
+	EnumMap<YieldTypes, int, -1> m_em_iDiploYieldAmount;
 
 	bool m_bAlive;
 	bool m_bEverAlive;
@@ -1198,6 +1249,10 @@ protected:
 	EnumMap<SpecialBuildingTypes, int> m_em_iSpecialBuildingNotRequiredCount;
 	EnumMap<PlayerTypes, int> m_em_iMissionaryPoints;
 	EnumMap<PlayerTypes, int, 100> m_em_iMissionaryThresholdMultiplier;
+	// WTP, Schmiddie, Trade Post Mestizo - START
+	EnumMap<PlayerTypes, int> m_em_iTradePostMestizoPoints;
+	EnumMap<PlayerTypes, int, 100> m_em_iTradePostMestizoThresholdMultiplier;
+	// WTP, Schmiddie, Trade Post Mestizo - END
 	EnumMap<ProfessionTypes, int> m_em_iProfessionEquipmentModifier;
 	EnumMap<TraitTypes, int> m_em_iTraitCount;
 	// cache CvPlayer::getYieldEquipmentAmount - start - Nightinggale
@@ -1220,6 +1275,9 @@ protected:
 	std::vector<CvUnit*> m_aPortRoyalUnits; // R&R, ray, Port Royal
 	FFreeListTrashArray<CvSelectionGroupAI> m_selectionGroups;
 	FFreeListTrashArray<EventTriggeredData> m_eventsTriggered;
+
+	// === NEW: Persistent quest log texts ===
+	std::map<int, CvWString> m_mapQuestMessages;
 	CvEventMap m_mapEventsOccured;
 	CvEventMap m_mapEventCountdown;
 	UnitCombatPromotionArray m_aFreeUnitCombatPromotions;

@@ -169,6 +169,21 @@ void CyPlayer::contact(int /*PlayerTypes*/ ePlayer)
 	if (m_pPlayer)
 		m_pPlayer->contact((PlayerTypes)ePlayer);
 }
+// WTP Schmiddie King demands war exposed to Python Start
+bool CyPlayer::triggerEuropeanWarDemand(int eEnemyPlayer)
+{
+	return m_pPlayer ? m_pPlayer->triggerEuropeanWarDemand((PlayerTypes)eEnemyPlayer) : false;
+}
+// WTP Schmiddie King demands war exposed to Python End
+// WTP Schmiddie Availability Change Project START
+void CyPlayer::modernizeRevolutionEuropeNavy()
+{
+	if (m_pPlayer)
+	{
+		pointer(CREATE_ASSERT_DATA)->modernizeRevolutionEuropeNavy();
+	}
+}
+// WTP Schmiddie Availability Change Project END
 bool CyPlayer::canTradeWith(int /*PlayerTypes*/ eWhoTo)
 {
 	return m_pPlayer ? m_pPlayer->canTradeWith((PlayerTypes)eWhoTo) : false;
@@ -245,6 +260,12 @@ bool CyPlayer::canTrain(int /*UnitTypes*/ eUnit, bool bContinue, bool bTestVisib
 {
 	return m_pPlayer ? m_pPlayer->canTrain((UnitTypes)eUnit, bContinue, bTestVisible) : false;
 }
+// WTP, Schmiddie Availability Change Project
+bool CyPlayer::isUnitWithinGameYearWindow(int /*UnitTypes*/ eUnit)
+{
+	return m_pPlayer ? m_pPlayer->isUnitWithinGameYearWindow((UnitTypes)eUnit) : false;
+}
+// WTP, Schmiddie Availability Change Project
 bool CyPlayer::canConstruct(int /*BuildingTypes*/eBuilding, bool bContinue, bool bTestVisible, bool bIgnoreCost)
 {
 	return m_pPlayer ? m_pPlayer->canConstruct((BuildingTypes)eBuilding, bContinue, bTestVisible, bIgnoreCost) : false;
@@ -1130,9 +1151,37 @@ int CyPlayer::getCultureHistory(int iTurn) const
 	return (NULL != m_pPlayer ? m_pPlayer->getCultureHistory(iTurn) : 0);
 }
 
+void CyPlayer::setDiploYieldAmount(int eYield, int iAmount)
+{
+	if (m_pPlayer != NULL)
+	{
+		pointer(CREATE_ASSERT_DATA)->setDiploYieldAmount((YieldTypes)eYield, iAmount);
+	}
+}
+
+void CyPlayer::clearDiploYieldAmounts()
+{
+	if (m_pPlayer != NULL)
+	{
+		pointer(CREATE_ASSERT_DATA)->clearDiploYieldAmounts();
+	}
+}
+
 int CyPlayer::addTradeRoute(int iSourceCityOwner, int iSourceCityId, int iDestinationCityOwner, int iDestinationCityId, int /*YieldTypes*/ eYield)
 {
 	return m_pPlayer ? pointer(CREATE_ASSERT_DATA)->addTradeRoute(IDInfo((PlayerTypes)iSourceCityOwner, iSourceCityId), IDInfo((PlayerTypes)iDestinationCityOwner, iDestinationCityId), (YieldTypes) eYield) : -1;
+}
+
+// WTP: a private route between two colonies of the player (destination -1: Europe), see CvTradeRoute::isPrivate
+int CyPlayer::addPrivateTradeRoute(int iSourceCityId, int iDestinationCityId, int /*YieldTypes*/ eYield)
+{
+	if (m_pPlayer == NULL || m_pPlayer->getCity(iSourceCityId) == NULL
+		|| (iDestinationCityId != CvTradeRoute::EUROPE_CITY_ID && m_pPlayer->getCity(iDestinationCityId) == NULL))
+	{
+		return -1;
+	}
+	const PlayerTypes eOwner = m_pPlayer->getID();
+	return pointer(CREATE_ASSERT_DATA)->addTradeRoute(IDInfo(eOwner, iSourceCityId), IDInfo(eOwner, iDestinationCityId), (YieldTypes)eYield, true);
 }
 
 bool CyPlayer::removeTradeRoute(int iId)
@@ -1412,6 +1461,10 @@ int CyPlayer::getEuropeUnitBuyPrice(int /*UnitTypes*/ eUnit)
 CyUnit* CyPlayer::buyEuropeUnit(int /*UnitTypes*/ eUnit)
 {
 	return m_pPlayer ? (new CyUnit(pointer(CREATE_ASSERT_DATA)->buyEuropeUnit((UnitTypes) eUnit, 100))) : NULL;
+}
+CyUnit* CyPlayer::grantEuropeUnit(int /*UnitTypes*/ eUnit)
+{
+	return m_pPlayer ? (new CyUnit(pointer(CREATE_ASSERT_DATA)->grantEuropeUnit((UnitTypes) eUnit))) : NULL;
 }
 int CyPlayer::getYieldBoughtTotal(TradeLocationTypes eLocation, int /*YieldTypes*/ eYield) const
 {
