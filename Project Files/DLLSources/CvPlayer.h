@@ -494,6 +494,7 @@ public:
 	// R&R, ray, Bargaining - End
 
 	void verifyAlive();
+	void removeSurplusStartingUnits();
 	DllExport bool isTurnActive() const;
 	DllExport void setTurnActive(bool bNewValue, bool bDoTurn = true);
 

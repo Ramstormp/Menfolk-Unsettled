@@ -390,15 +390,8 @@ void CvPlayer::initFreeUnits()
 			UnitClassTypes eLoopUnitClass = kCivilizationInfo.getCivilizationFreeUnitsClass(iI);
 			ProfessionTypes eLoopUnitProfession = (ProfessionTypes) kCivilizationInfo.getCivilizationFreeUnitsProfession(iI);
 			UnitTypes eLoopUnit = kCivilizationInfo.getCivilizationUnits(eLoopUnitClass);
-// WTP, Schmiddie, Availability Change Project
-			if (eLoopUnit != NO_UNIT)
-			{
-				if (!isUnitWithinGameYearWindow(eLoopUnit))
-				{
-					continue;
-				}
-			}
-// WTP, Schmiddie, Availability Change Project
+			// Menfolk: the starting units are given whatever their year of availability (the Dutch settler is a carpenter
+			// of 1592; without him the Dutch have no settler and get their starting units again and again)
 			if (eLoopUnit != NO_UNIT)
 			{
 				int iFreeCount = (GC.getEraInfo(GC.getGameINLINE().getStartEra()).getStartingUnitMultiplier() + ((!isHuman()) ? GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIStartingUnitMultiplier() : 0));
@@ -1634,7 +1627,7 @@ bool CvPlayer::initEuropeSettler(bool bPayEquipment)
 		// AI pays the calculated costs - wich are already calculated nicely just Sell Price
 		// if bPayEquipment is false, these are 0
 		// if it does not have the money it does not get the Settler in Europe and returns false
-		if(getGold() >= iEquipmentCosts)
+		if (!bPayEquipment || getGold() >= iEquipmentCosts)
 		{
 			changeGold(-iEquipmentCosts);
 			UnitTypes eUnit = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(GLOBAL_DEFINE_DEFAULT_POPULATION_UNIT);
@@ -8636,10 +8629,65 @@ void CvPlayer::setAlive(bool bNewValue)
 // 	}
 // }
 
+// Menfolk: saved games in which the starting units were given again and again: an AI nation that never had a colony keeps
+// two ships and two units of every other kind
+void CvPlayer::removeSurplusStartingUnits()
+{
+	if (isHuman() || !is(CIV_CATEGORY_COLONIAL) || getNumCities() > 0 || getCitiesLost() > 0 || getNumUnits() <= 60 || isUnitInActiveCombat())
+	{
+		return;
+	}
+
+	std::vector<int> aiKept(NUM_UNITAI_TYPES, 0);
+	std::vector<int> aiLandUnits;
+	std::vector<int> aiShips;
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		const UnitAITypes eUnitAI = pLoopUnit->AI_getUnitAIType();
+		if (pLoopUnit->plot() == NULL || eUnitAI == NO_UNITAI || eUnitAI == UNITAI_SETTLER)
+		{
+			continue;
+		}
+		if (aiKept[eUnitAI] < 2)
+		{
+			++aiKept[eUnitAI];
+		}
+		else if (pLoopUnit->getDomainType() == DOMAIN_SEA)
+		{
+			aiShips.push_back(pLoopUnit->getID());
+		}
+		else
+		{
+			aiLandUnits.push_back(pLoopUnit->getID());
+		}
+	}
+
+	for (size_t i = 0; i < aiLandUnits.size(); ++i)
+	{
+		CvUnit* const pUnit = getUnit(aiLandUnits[i]);
+		if (pUnit != NULL)
+		{
+			pUnit->kill(false);
+		}
+	}
+	// the land units first: a ship that still carries somebody stays
+	for (size_t i = 0; i < aiShips.size(); ++i)
+	{
+		CvUnit* const pUnit = getUnit(aiShips[i]);
+		if (pUnit != NULL && !pUnit->hasCargo())
+		{
+			pUnit->kill(false);
+		}
+	}
+}
+
 void CvPlayer::verifyAlive()
 {
 	if (isAlive())
 	{
+		removeSurplusStartingUnits();
+
 		bool bKill = false;
 		bool bRespawn = false;
 
@@ -8683,7 +8731,16 @@ void CvPlayer::verifyAlive()
 
 		if(bKill && (bRespawn || isHuman())) // we should be killed, but have a respawn chance / human players always respawn
 		{
-			initFreeUnits();
+			// Menfolk: this check runs many times per turn. A nation that still has no settler after its starting units would get
+			// them again every time (thousands of units), so it always gets a settler, and no second set while it has plenty
+			if (isHuman() || getNumUnits() < 20)
+			{
+				initFreeUnits();
+			}
+			if (!isHuman() && AI().AI_getNumAIUnits(UNITAI_SETTLER) == 0)
+			{
+				initEuropeSettler(false);
+			}
 
 			if (isTurnActive())
 			{
