@@ -14295,20 +14295,8 @@ UnitClassTypes CvUnit::getUnitClassType() const
 // >>> WTP Schmiddie city attack for criminals <<<
 bool CvUnit::isNoCityCaptureUnit() const
 {
-	const UnitClassTypes eClass = (UnitClassTypes)getUnitInfo().getUnitClassType();
-
-	if (eClass == GC.getInfoTypeForString("UNITCLASS_REVOLTING_CRIMINAL"))
-		return true;
-
-	if (eClass == GC.getInfoTypeForString("UNITCLASS_REVOLTING_SLAVE"))
-		return true;
-
-	if (eClass == GC.getInfoTypeForString("UNITCLASS_REVOLTING_NATIVE_SLAVE"))
-		return true;
-
-	if (eClass == GC.getInfoTypeForString("UNITCLASS_REVOLTING_PRISONER_OF_WAR"))
-		return true;
-
+	// Menfolk: revolting slaves and criminals can capture cities like other units.
+	// (Resettled makes them raid the city instead.)
 	return false;
 }
 

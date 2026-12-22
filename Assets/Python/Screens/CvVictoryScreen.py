@@ -481,7 +481,12 @@ class CvVictoryScreen:
 					if (gc.getBuildingClassInfo(i).getVictoryThreshold(iLoopVC) > 0):
 						iRow = screen.appendTableRow(szTable)
 						szNumber = unicode(gc.getBuildingClassInfo(i).getVictoryThreshold(iLoopVC))
-						screen.setTableText(szTable, 0, iRow, localText.getText("TXT_KEY_VICTORY_SCREEN_BUILDING", (szNumber, gc.getBuildingClassInfo(i).getTextKey())), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+						# Menfolk: name the active nation's own building, e.g. Bourbon Street for France
+						szBuildingKey = gc.getBuildingClassInfo(i).getTextKey()
+						eNationBuilding = gc.getCivilizationInfo(activePlayer.getCivilizationType()).getCivilizationBuildings(i)
+						if (eNationBuilding != -1):
+							szBuildingKey = gc.getBuildingInfo(eNationBuilding).getTextKey()
+						screen.setTableText(szTable, 0, iRow, localText.getText("TXT_KEY_VICTORY_SCREEN_BUILDING", (szNumber, szBuildingKey)), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 						screen.setTableText(szTable, 2, iRow, activeTeam.getName() + ":", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 						screen.setTableText(szTable, 3, iRow, unicode(activeTeam.getBuildingClassCount(i)), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 						if (iBestBuildingTeam != -1):
