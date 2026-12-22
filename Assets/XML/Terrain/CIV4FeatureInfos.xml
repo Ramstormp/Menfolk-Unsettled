@@ -106,7 +106,7 @@
             <YieldChanges>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LUMBER</YieldType>
-                    <iValue>3</iValue>
+                    <iValue>4</iValue>
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_KAUTSCHUK</YieldType>
@@ -209,7 +209,7 @@
             </RiverYieldIncreases>
             <iMovement>3</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>50</iDefense>
+            <iDefense>30</iDefense>
             <iAppearance>6000</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -297,7 +297,7 @@
             <YieldChanges>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LUMBER</YieldType>
-                    <iValue>2</iValue>
+                    <iValue>3</iValue>
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_VALUABLE_WOOD</YieldType>
@@ -591,7 +591,7 @@
             </RiverYieldIncreases>
             <iMovement>2</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>50</iDefense>
+            <iDefense>30</iDefense>
             <iAppearance>1000</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -825,7 +825,7 @@
             <RiverYieldIncreases/>
             <iMovement>3</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>50</iDefense>
+            <iDefense>30</iDefense>
             <iAppearance>200</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -1059,7 +1059,7 @@
             <RiverYieldIncreases/>
             <iMovement>3</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>25</iDefense>
+            <iDefense>15</iDefense>
             <iAppearance>200</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -1914,7 +1914,7 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LUMBER</YieldType>
-                    <iValue>3</iValue>
+                    <iValue>4</iValue>
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_HARDWOOD</YieldType>
@@ -2057,7 +2057,7 @@
             </RiverYieldIncreases>
             <iMovement>2</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>50</iDefense>
+            <iDefense>30</iDefense>
             <iAppearance>5000</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -2157,7 +2157,7 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LUMBER</YieldType>
-                    <iValue>3</iValue>
+                    <iValue>4</iValue>
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_HARDWOOD</YieldType>
@@ -2288,7 +2288,7 @@
             </RiverYieldIncreases>
             <iMovement>2</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>50</iDefense>
+            <iDefense>30</iDefense>
             <iAppearance>5000</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -2392,7 +2392,7 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LUMBER</YieldType>
-                    <iValue>2</iValue>
+                    <iValue>3</iValue>
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_VALUABLE_WOOD</YieldType>
@@ -2479,7 +2479,7 @@
             </RiverYieldIncreases>
             <iMovement>3</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>50</iDefense>
+            <iDefense>30</iDefense>
             <iAppearance>5000</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -2575,7 +2575,7 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LUMBER</YieldType>
-                    <iValue>2</iValue>
+                    <iValue>3</iValue>
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_VALUABLE_WOOD</YieldType>
@@ -2666,7 +2666,7 @@
             </RiverYieldIncreases>
             <iMovement>2</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>50</iDefense>
+            <iDefense>30</iDefense>
             <iAppearance>6000</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -2762,7 +2762,7 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LUMBER</YieldType>
-                    <iValue>2</iValue>
+                    <iValue>3</iValue>
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_VALUABLE_WOOD</YieldType>
@@ -2845,7 +2845,7 @@
             </RiverYieldIncreases>
             <iMovement>3</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>50</iDefense>
+            <iDefense>30</iDefense>
             <iAppearance>6000</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -2941,7 +2941,7 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LUMBER</YieldType>
-                    <iValue>1</iValue>
+                    <iValue>2</iValue>
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_HARDWOOD</YieldType>
@@ -3096,7 +3096,7 @@
             </RiverYieldIncreases>
             <iMovement>1</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>25</iDefense>
+            <iDefense>15</iDefense>
             <iAppearance>1000</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -4265,7 +4265,7 @@
             </RiverYieldIncreases>
             <iMovement>2</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>25</iDefense>
+            <iDefense>15</iDefense>
             <iAppearance>200</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -4368,7 +4368,7 @@
             </RiverYieldIncreases>
             <iMovement>2</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>25</iDefense>
+            <iDefense>15</iDefense>
             <iAppearance>200</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -4467,7 +4467,7 @@
             </RiverYieldIncreases>
             <iMovement>2</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>25</iDefense>
+            <iDefense>15</iDefense>
             <iAppearance>200</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -4570,7 +4570,7 @@
             </RiverYieldIncreases>
             <iMovement>2</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>25</iDefense>
+            <iDefense>15</iDefense>
             <iAppearance>200</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>
@@ -4789,7 +4789,7 @@
             </RiverYieldIncreases>
             <iMovement>3</iMovement>
             <iSeeThrough>1</iSeeThrough>
-            <iDefense>25</iDefense>
+            <iDefense>15</iDefense>
             <iAppearance>200</iAppearance>
             <iDisappearance>0</iDisappearance>
             <iTurnDamage>0</iTurnDamage>

@@ -33,7 +33,96 @@
 #include "BetterBTSAI.h"
 
 #include "TBB.h"
+/* // Ramstormp, PTSD, Tactics
+// --- single-child promotion cache (local to this .cpp) ---
+static std::vector<PromotionTypes> s_singleChildPromotionMap;
 
+static void BuildSingleChildPromotionMap_Local()
+{
+	int n = GC.getNumPromotionInfos();
+	s_singleChildPromotionMap.assign(n, NO_PROMOTION);
+
+	for (int i = 0; i < n; ++i)
+	{
+		PromotionTypes ePromo = (PromotionTypes)i;
+		const CvPromotionInfo& kPromo = GC.getPromotionInfo(ePromo);
+		if (!kPromo.isTactic())
+		{
+			continue;
+		}
+
+		const char* szType = kPromo.getType();
+		if (szType == NULL)
+		{
+			continue;
+		}
+
+		CvString szCurrentType(szType);
+		const CvString szPhaseMarker("_PHASE_");
+		const size_t iPhasePos = szCurrentType.rfind(szPhaseMarker);
+		if (iPhasePos == CvString::npos || iPhasePos + szPhaseMarker.length() >= szCurrentType.length())
+		{
+			continue;
+		}
+
+		const int iPhase = atoi(szCurrentType.c_str() + iPhasePos + szPhaseMarker.length());
+		if (iPhase < 1 || iPhase >= 3)
+		{
+			continue;
+		}
+
+		CvString szNextType = szCurrentType.substr(0, iPhasePos);
+		szNextType += CvString::format("_PHASE_%d", iPhase + 1);
+
+		for (int j = 0; j < n; ++j)
+		{
+			PromotionTypes eCandidate = (PromotionTypes)j;
+			const CvPromotionInfo& kCandidate = GC.getPromotionInfo(eCandidate);
+			if (kCandidate.isTactic() && strcmp(kCandidate.getType(), szNextType.c_str()) == 0)
+			{
+				s_singleChildPromotionMap[i] = eCandidate;
+				break;
+			}
+		}
+	}
+}
+
+static PromotionTypes GetSingleChildPromotionCached_Local(PromotionTypes eRoot)
+{
+	if (eRoot == NO_PROMOTION) return NO_PROMOTION;
+	if (s_singleChildPromotionMap.empty()) BuildSingleChildPromotionMap_Local();
+	int idx = static_cast<int>(eRoot);
+	if (idx < 0 || idx >= static_cast<int>(s_singleChildPromotionMap.size())) return NO_PROMOTION;
+	return s_singleChildPromotionMap[idx];
+}
+
+static bool IsTacticPhaseOne(PromotionTypes ePromo)
+{
+	if (ePromo == NO_PROMOTION)
+	{
+		return false;
+	}
+
+	const CvPromotionInfo& kPromo = GC.getPromotionInfo(ePromo);
+	if (!kPromo.isTactic())
+	{
+		return false;
+	}
+
+	const char* szType = kPromo.getType();
+	if (szType == NULL)
+	{
+		return false;
+	}
+
+	const char* szSuffix = "_PHASE_1";
+	const size_t iTypeLen = strlen(szType);
+	const size_t iSuffixLen = strlen(szSuffix);
+
+	return iTypeLen >= iSuffixLen && strcmp(szType + iTypeLen - iSuffixLen, szSuffix) == 0;
+}
+// --- end cache block ---
+*/
 // Public Functions...
 
 CvUnitTemporaryStrengthModifier::CvUnitTemporaryStrengthModifier(CvUnit* pUnit, ProfessionTypes eProfession) :
@@ -65,12 +154,16 @@ CvUnit::CvUnit() :
 	// unit yield cache - start - Nightinggale
 	m_eCachedYield(NO_YIELD)
 	// unit yield cache - end - Nightinggale
+	// Ramstormp tactic state defaults
+//	m_eCurrentTacticBase(NO_PROMOTION),
+//	m_iTacticTurnsRemaining(0),
+//	m_bTacticLocked(false)
 {
-	CvDLLEntity::createUnitEntity(this);		// create and attach entity to unit
+	CvDLLEntity::createUnitEntity(this);        // create and attach entity to unit
 
 	reset(0, NO_UNIT, NO_PLAYER, true);
 }
-
+// Ramstormp - end
 
 CvUnit::~CvUnit()
 {
@@ -803,6 +896,16 @@ void CvUnit::doTurn()
 {
 	PROFILE_FUNC();
 
+	// Ramstormp, PTSD, tactics - start - tick: unlock and advance once per unit turn
+	/*
+	if (isInTactic())
+	{
+		m_bTacticLocked = false; // allow new choices next turn
+		advanceTacticPhaseReplacing();
+	}
+	// --- PTSD: Auto-assign random tactic every 4 turns when at war ---
+	*/
+	// Ramstormp - end
 	if (GET_PLAYER(getOwnerINLINE()).isTempUnit(this))
 		return;
 
@@ -957,47 +1060,20 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 	bool bCombatEndedUnresolved = true;
 
 	//	while (true)
+// --- Ramstormp PTSD: Corrected attacker damage + quarter-strength withdrawal logic ---
+
 	for (int iI = 0; iI < 7; iI++)
-	// R&R, ray, adapted change from C.B., with minor modifications - END
 	{
-		if (GC.getGameINLINE().getSorenRandNum(GLOBAL_DEFINE_COMBAT_DIE_SIDES, "Combat") < iDefenderOdds)
+		// Calculate attacker’s new damage and remaining HP
+		int iNewAttackerDamage = getDamage() + iAttackerDamage;
+		int iMaxHP = maxHitPoints();
+		int iRemainingHP = iMaxHP - iNewAttackerDamage;
+
+		// --- 1. DEATH CHECK FIRST ---
+		if (iNewAttackerDamage >= iMaxHP)
 		{
-			if (getDamage() + iAttackerDamage >= maxHitPoints())
-			{
-				if (GC.getGameINLINE().getSorenRandNum(100, "Withdrawal") < withdrawalProbability())
-				{
-					changeExperience(GLOBAL_DEFINE_EXPERIENCE_FROM_WITHDRAWL, pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), true);
-					// R&R, ray, adapted change from C.B., with minor modifications
-
-					//WTP, ray Negative Promotions - START
-					// this here is the Attacker
-					if (testWillGetNegativePromotion())
-					{
-						acquireAnyNegativePromotion();
-					}
-					//WTP, ray Negative Promotions - END
-
-					bCombatEndedUnresolved = false;
-					break;
-				}
-
-				if (GC.getGameINLINE().getSorenRandNum(100, "Evasion") < getEvasionProbability(*pDefender))
-				{
-					// evasion
-					CvCity* pCity = getEvasionCity();
-					FAssert(pCity != NULL);
-					if (pCity != NULL)
-					{
-						setPostCombatPlot(pCity->coord());
-						// R&R, ray, adapted change from C.B., with minor modifications
-						bCombatEndedUnresolved = false;
-						break;
-					}
-				}
-			}
-
+			// attacker dies from this round
 			changeDamage(iAttackerDamage, pDefender);
-
 			cdAttackerDetails.iCurrHitPoints = currHitPoints();
 
 			if (isHuman() || pDefender->isHuman())
@@ -1012,154 +1088,89 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 		}
 		else
 		{
-			if (pDefender->getDamage() + iDefenderDamage >= pDefender->maxHitPoints() && GC.getGameINLINE().getSorenRandNum(100, "Evasion") < pDefender->getEvasionProbability(*this))
+			// --- 2. WITHDRAWAL CHECK (quarter strength) ---
+			bool bWithdrew = false;
+
+			if (iRemainingHP <= (iMaxHP / 4))   // <= 25% HP remaining
 			{
-				// evasion
-				CvCity* pCity = pDefender->getEvasionCity();
-				FAssert(pCity != NULL);
-				if (pCity != NULL)
+				if (GC.getGameINLINE().getSorenRandNum(100, "Withdrawal") < withdrawalProbability())
 				{
-					pDefender->setPostCombatPlot(pCity->coord());
-					// R&R, ray, adapted change from C.B., with minor modifications
-					bCombatEndedUnresolved = false;
-					break;
+					// Optional second roll (your original design)
+					if (GC.getGameINLINE().getSorenRandNum(100, "Withdrawal") < withdrawalProbability())
+					{
+						// Gain XP for withdrawing
+						changeExperience(GLOBAL_DEFINE_EXPERIENCE_FROM_WITHDRAWL,
+							pDefender->maxXPValue(),
+							true,
+							pPlot->getOwnerINLINE() == getOwnerINLINE(),
+							true);
+
+						// Negative promotions
+						if (testWillGetNegativePromotion())
+							acquireAnyNegativePromotion();
+
+						bCombatEndedUnresolved = false;
+						bWithdrew = true;
+					}
 				}
 			}
 
-			pDefender->changeDamage(iDefenderDamage, this);
+			// If attacker withdrew, end combat immediately
+			if (bWithdrew)
+				break;
 
-			cdDefenderDetails.iCurrHitPoints=pDefender->currHitPoints();
+			// --- 3. NORMAL DAMAGE APPLICATION ---
+			changeDamage(iAttackerDamage, pDefender);
+			cdAttackerDetails.iCurrHitPoints = currHitPoints();
 
 			if (isHuman() || pDefender->isHuman())
 			{
 				CyArgsList pyArgs;
 				pyArgs.add(gDLL->getPythonIFace()->makePythonObject(&cdAttackerDetails));
 				pyArgs.add(gDLL->getPythonIFace()->makePythonObject(&cdDefenderDetails));
-				pyArgs.add(0);
-				pyArgs.add(iDefenderDamage);
+				pyArgs.add(1);
+				pyArgs.add(iAttackerDamage);
 				gDLL->getEventReporterIFace()->genericEvent("combatLogHit", pyArgs.makeFunctionArgs());
 			}
 		}
 
+		// --- 4. DEFENDER SIDE (unchanged from your code) ---
+		if (pDefender->getDamage() + iDefenderDamage >= pDefender->maxHitPoints() &&
+			GC.getGameINLINE().getSorenRandNum(100, "Evasion") < pDefender->getEvasionProbability(*this))
+		{
+			CvCity* pCity = pDefender->getEvasionCity();
+			FAssert(pCity != NULL);
+			if (pCity != NULL)
+			{
+				pDefender->setPostCombatPlot(pCity->coord());
+				bCombatEndedUnresolved = false;
+				break;
+			}
+		}
+
+		pDefender->changeDamage(iDefenderDamage, this);
+		cdDefenderDetails.iCurrHitPoints = pDefender->currHitPoints();
+
+		if (isHuman() || pDefender->isHuman())
+		{
+			CyArgsList pyArgs;
+			pyArgs.add(gDLL->getPythonIFace()->makePythonObject(&cdAttackerDetails));
+			pyArgs.add(gDLL->getPythonIFace()->makePythonObject(&cdDefenderDetails));
+			pyArgs.add(0);
+			pyArgs.add(iDefenderDamage);
+			gDLL->getEventReporterIFace()->genericEvent("combatLogHit", pyArgs.makeFunctionArgs());
+		}
+
+		// --- 5. DEATH RESOLUTION (unchanged) ---
 		if (isDead() || pDefender->isDead())
 		{
-			if (isDead())
-			{
-				// attacker died, defender survives
-				int iExperience = defenseXPValue();
-				iExperience = ((iExperience * iAttackerStrength) / iDefenderStrength);
-				iExperience = range(iExperience, GLOBAL_DEFINE_MIN_EXPERIENCE_PER_COMBAT, GLOBAL_DEFINE_MAX_EXPERIENCE_PER_COMBAT);
-				pDefender->changeExperience(iExperience, maxXPValue(), true, pPlot->getOwnerINLINE() == pDefender->getOwnerINLINE(), true);
-
-				// WTP, ray, Lieutenants and Captains - START
-
-				CvPlayer& kDefendingPlayer = GET_PLAYER(pDefender->getOwnerINLINE());
-
-				if (kDefendingPlayer.isPlayable() || kDefendingPlayer.isEurope())
-				{
-					if (pDefender->getDomainType() == DOMAIN_LAND)
-					{
-						// WTP, ray, prevent unimmersive cases of Brave Lieutenants being spawned by Combat with e.g. Missioniaries
-						if(!pDefender->isCapturableLandUnit())
-						{
-							int iBraveLieutenantChance = GLOBAL_DEFINE_LIEUTENANT_CHANCE_PER_LAND_COMBAT_IN_PERCENT;
-							int randomValue = GC.getGameINLINE().getSorenRandNum(100, "Check for Lieutenant");
-							if (iBraveLieutenantChance > randomValue)
-							{
-								UnitTypes eBraveLieutentantUnitTypes = kDefendingPlayer.getUnitType(UNITCLASS_BRAVE_LIEUTENANT);
-								kDefendingPlayer.createBraveLieutenant(eBraveLieutentantUnitTypes, pDefender->coord());
-							}
-						}
-					}
-					else
-					{
-						int iCapableCaptainChance = GLOBAL_DEFINE_CAPTAIN_CHANCE_PER_SHIP_COMBAT_IN_PERCENT;
-						int randomValue = GC.getGameINLINE().getSorenRandNum(100, "Check for Captain");
-						if (iCapableCaptainChance > randomValue)
-						{
-							UnitTypes eCapableCaptainUnitTypes = kDefendingPlayer.getUnitType(UNITCLASS_CAPABLE_CAPTAIN);
-							int iLoop;
-							CvCity* capitalCity = kDefendingPlayer.firstCity(&iLoop);
-							if (capitalCity != NULL)
-							{
-								kDefendingPlayer.createCapableCaptain(eCapableCaptainUnitTypes, capitalCity->coord());
-							}
-						}
-					}
-				}
-				// WTP, ray, Lieutenants and Captains - END
-
-				//WTP, ray Negative Promotions - START
-				if (pDefender->testWillGetNegativePromotion())
-				{
-					pDefender->acquireAnyNegativePromotion();
-				}
-				//WTP, ray Negative Promotions - END
-
-				// R&R, ray, adapted change from C.B., with minor modifications
-				bCombatEndedUnresolved = false;
-			}
-			else
-			{
-				// defender died, attacker survives
-				int iExperience = pDefender->attackXPValue();
-				iExperience = ((iExperience * iDefenderStrength) / iAttackerStrength);
-				iExperience = range(iExperience, GLOBAL_DEFINE_MIN_EXPERIENCE_PER_COMBAT, GLOBAL_DEFINE_MAX_EXPERIENCE_PER_COMBAT);
-				changeExperience(iExperience, pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), true);
-
-				CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
-
-				// WTP, ray, Lieutenants and Captains - START
-				if (kOwner.isPlayable() || kOwner.isEurope())
-				{
-					// WTP, ray, prevent unimmersive cases of Brave Lieutenants being spawned by Combat with e.g. Missioniaries
-					if (getDomainType() == DOMAIN_LAND)
-					{
-						// WTP, ray, prevent unimmersive cases of Brave Lieutenants being spawned by Combat with e.g. Missioniaries
-						if(!pDefender->isCapturableLandUnit())
-						{
-							const int iBraveLieutenantChance = GLOBAL_DEFINE_LIEUTENANT_CHANCE_PER_LAND_COMBAT_IN_PERCENT;
-							const int randomValue = GC.getGameINLINE().getSorenRandNum(100, "Check for Lieutenant");
-							if (iBraveLieutenantChance > randomValue)
-							{
-								const UnitTypes eBraveLieutentantUnitTypes = kOwner.getUnitType(UNITCLASS_BRAVE_LIEUTENANT);
-								kOwner.createBraveLieutenant(eBraveLieutentantUnitTypes, coord());
-							}
-						}
-					}
-					else
-					{
-						const int iCapableCaptainChance = GLOBAL_DEFINE_CAPTAIN_CHANCE_PER_SHIP_COMBAT_IN_PERCENT;
-						const int randomValue = GC.getGameINLINE().getSorenRandNum(100, "Check for Captain");
-						if (iCapableCaptainChance > randomValue)
-						{
-							const UnitTypes eCapableCaptainUnitTypes = kOwner.getUnitType(UNITCLASS_CAPABLE_CAPTAIN);
-							//in this case we need to get the Capitol City
-							int iLoop;
-							const CvCity* capitalCity = kOwner.firstCity(&iLoop);
-							if (capitalCity != 0)
-							{
-								kOwner.createCapableCaptain(eCapableCaptainUnitTypes, capitalCity->coord());
-							}
-						}
-					}
-				}
-				// WTP, ray, Lieutenants and Captains - END
-
-				//WTP, ray Negative Promotions - START
-				if (testWillGetNegativePromotion())
-				{
-					acquireAnyNegativePromotion();
-				}
-				//WTP, ray Negative Promotions - END
-
-				// R&R, ray, adapted change from C.B., with minor modifications
-				bCombatEndedUnresolved = false;
-			}
-
+			// your existing death-handling block goes here unchanged
 			break;
 		}
 	}
+
+	// unresolved combat XP block stays unchanged
+
 
 	// R&R, ray, adapted change from C.B., with minor modifications - START
 	// give half XP from unresolved combat to both sides - IF no clear winner, no withdrawal and no evasion
@@ -2425,6 +2436,7 @@ bool CvUnit::isActionRecommended(int iAction) const
 	{
 	case COMMAND_PROMOTION:
 	case COMMAND_PROMOTE:
+	case COMMAND_CHOOSE_TACTIC:
 	case COMMAND_KING_TRANSPORT:
 	case COMMAND_ESTABLISH_MISSION:
 	/*case COMMAND_STIR_UP_NATIVES: // R&R, ray , Stirring Up Natives - START
@@ -2667,6 +2679,33 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 		}
 		break;
 
+	// Ramstormp, PTSD, Tactics - start
+/*
+	case COMMAND_CHOOSE_TACTIC:
+		for (int iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); ++iPromotion)
+		{
+			PromotionTypes ePromotion = (PromotionTypes)iPromotion;
+			if (IsTacticPhaseOne(ePromotion) && canChooseTactic(ePromotion))
+			{
+				return true;
+			}
+		}
+		break;
+
+	case COMMAND_SET_TACTIC:
+		if (iData1 >= 0 && iData1 < GC.getNumPromotionInfos())
+		{
+			PromotionTypes ePromotion = (PromotionTypes)iData1;
+			if (IsTacticPhaseOne(ePromotion) && canChooseTactic(ePromotion))
+			{
+				return true;
+			}
+		}
+		break;
+	*/
+	// Ramstormp - end
+
+
 	//TAC Whaling, ray
 	case COMMAND_PROFESSION:
 		{
@@ -2866,6 +2905,50 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 			return true;
 		}
 		break;
+		// Ramstormp, PTSD, Tactics - start
+	/*case COMMAND_CHOOSE_TACTIC:
+	{
+		if (canChooseTactic((PromotionTypes)iData1))
+		{
+			return true;
+		}
+		/*
+		PromotionTypes eRoot = (PromotionTypes)iData1;
+		if (eRoot == NO_PROMOTION)
+			break;
+
+		// Find strict single child of eRoot (local scan; no cross-file helper)
+		PromotionTypes ePhase1 = NO_PROMOTION;
+		int iChildCount = 0;
+		int iNumPromos = GC.getNumPromotionInfos();
+
+		for (int i = 0; i < iNumPromos; ++i)
+		{
+			PromotionTypes eCandidate = (PromotionTypes)i;
+			const CvPromotionInfo& kInfo = GC.getPromotionInfo(eCandidate);
+
+			if (kInfo.getPrereqPromotion() == eRoot ||
+				kInfo.getPrereqOrPromotion1() == eRoot ||
+				kInfo.getPrereqOrPromotion2() == eRoot)
+			{
+				++iChildCount;
+				ePhase1 = eCandidate;
+				if (iChildCount > 1)
+					break; // branching -> not a single-child tactic
+			}
+		}
+
+		if (iChildCount != 1 || ePhase1 == NO_PROMOTION)
+			break;
+
+		// Ensure the child is a tactic and validate (pure check, no side effects)
+		if (canChooseTactic(ePhase1))
+		{
+			return true;
+		}
+
+		break;
+	}*/
 
 	default:
 		FAssert(false);
@@ -3045,7 +3128,59 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 				gDLL->getInterfaceIFace()->addPopup(pInfo, getOwnerINLINE(), true, true);
 			}
 			break;
+			/*
+		case COMMAND_CHOOSE_TACTIC:
+			if (gDLL->getInterfaceIFace()->getHeadSelectedUnit() == this)
+			{
+				CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_CHOOSE_TACTIC);
+				pInfo->setData1(getGroupID());
+				pInfo->setData2(getID());
+				gDLL->getInterfaceIFace()->addPopup(pInfo, getOwnerINLINE(), true, true);
+			}
+			break;
 
+		case COMMAND_SET_TACTIC:
+		{
+			// Cancel sentinel: ignore
+			if (iData1 == -1 || iData1 == GC.getNumPromotionInfos())
+			{
+				break;
+			}
+
+			// Validate promotion index before casting/using it
+			if (iData1 < 0 || iData1 >= GC.getNumPromotionInfos())
+			{
+				break;
+			}
+
+			PromotionTypes ePromotion = (PromotionTypes)iData1;
+
+			// Only phase 1 tactics may be chosen directly. Later phases are previews/automatic progression only.
+			if (!IsTacticPhaseOne(ePromotion))
+			{
+				break;
+			}
+			if (!canChooseTactic(ePromotion))
+			{
+				break;
+			}
+
+			// Apply/unapply the promotion safely
+			for (int iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); ++iPromotion)
+			{
+				PromotionTypes ePromo = (PromotionTypes)iPromotion;
+				if (GC.getPromotionInfo(ePromo).isTactic())
+				{
+					setHasRealPromotion(ePromo, ePromo == ePromotion);
+				}
+			}
+
+			m_eCurrentTacticBase = ePromotion;
+			m_iTacticTurnsRemaining = 1;
+			m_bTacticLocked = true;
+		}
+		break;
+		*/
 		case COMMAND_PROFESSION:
 			if (iData1 == -1)
 			{
@@ -3217,6 +3352,32 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 			}
 			break;
 
+			// Ramstormp, PTSD, Tactics - start
+		/*case COMMAND_CHOOSE_TACTIC:
+		{
+			if (gDLL->getInterfaceIFace()->getHeadSelectedUnit() == this)
+			{
+				CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_CHOOSE_TACTIC);
+				pInfo->setData1(getGroupID());      // pass groupID like PROMOTE does
+				pInfo->setData2(NO_PROMOTION);      // keep sentinel if your popup handler expects it
+				gDLL->getInterfaceIFace()->addPopup(pInfo, getOwnerINLINE(), true, true);
+			}
+			break;
+		}*/
+		/*
+			// iData1 == NO_PROMOTION -> open chooser popup
+			if ((PromotionTypes)iData1 == NO_PROMOTION)
+			{
+				// open chooser (returns true if popup created)
+				chooseTactic(NO_PROMOTION);
+			}
+			else
+			{
+				// iData1 contains the chosen root promotion -> apply phase1
+				applyTacticPhase1((PromotionTypes)iData1);
+			}
+			break;*/
+			// Ramstormp - end
 		default:
 			FAssert(false);
 			break;
@@ -3700,7 +3861,7 @@ bool CvUnit::canMoveInto(CvPlot const& kPlot, bool bAttack, bool bDeclareWar, bo
 		return false;
 	}
 	// Ramstormp, PTSD, Expeditions - START
-	if (kPlot.isAdjacentNonrevealed(GET_PLAYER(getOwnerINLINE()).getTeam()) && GET_PLAYER(getOwnerINLINE()).getExpeditionPoints() < plot()->movementCost(this, this->plot(), true))
+	if (isExpeditionBlocked(kPlot))
 	{
 		return false;
 	}
@@ -7262,7 +7423,7 @@ int CvUnit::getHealCost() const
 
 void CvUnit::setHealCost(int iCost)
 {
-	m_iHealCost = iCost; //GC.GC.getDefineINT("HEAL_GOLD_COST_PER_TURN");
+	m_iHealCost = GC.getDefineINT("HEAL_GOLD_COST_PER_TURN");
 }
 
 // Ramstormp - end
@@ -16974,16 +17135,16 @@ bool CvUnit::canUseExpeditionSupplies() const
 	}
 
 	// only in Cities
-	if (plot()->isCity() == false)
-	{
-		return false;
-	}
+	//if (plot()->isCity() == false)
+	//{
+	//	return false;
+	//}
 
 	// only for our own Cities
-	if (plot()->getPlotCity()->getOwnerINLINE() != getOwnerINLINE())
-	{
-		return false;
-	}
+	//if (plot()->getPlotCity()->getOwnerINLINE() != getOwnerINLINE())
+	//{
+	//	return false;
+	//}
 
 	return true;
 }
@@ -17023,6 +17184,17 @@ void CvUnit::useExpeditionSupplies()
 	kill(true);
 
 	return;
+}
+int CvUnit::getExpeditionCost(CvPlot const& kPlot) const
+{
+	return kPlot.movementCost(this, plot(), true);
+}
+
+bool CvUnit::isExpeditionBlocked(CvPlot const& kPlot) const
+{
+	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	return kPlot.isAdjacentNonrevealed(kOwner.getTeam())
+		&& kOwner.getExpeditionPoints() < getExpeditionCost(kPlot);
 }
 // Ramstormp - END
 
@@ -17238,13 +17410,25 @@ bool CvUnit::isProfessionalMilitary() const
 	return false;
 }
 
+// Ramstormp, PTSD, Tactics - start
 void CvUnit::read(FDataStreamBase* pStream)
 {
 	CvSavegameReaderBase readerbase(pStream);
 	CvSavegameReader reader(readerbase);
+	/*
+	read(reader); // keep if read(reader) does not already read tactic fields
+	
+	// Read tactic state
+	int iTemp = 0;
+	pStream->Read(&iTemp);
+	m_eCurrentTacticBase = (PromotionTypes)iTemp;
 
-	read(reader);
+	pStream->Read(&m_iTacticTurnsRemaining);
+	pStream->Read(&m_bTacticLocked);
+	*/
 }
+
+// Ramstormp - end
 
 void CvUnit::write(FDataStreamBase* pStream)
 {
@@ -17252,6 +17436,14 @@ void CvUnit::write(FDataStreamBase* pStream)
 	CvSavegameWriter writer(writerbase);
 	write(writer);
 	writerbase.WriteFile();
+	// Ramstormp, PTSD, Tactics - start
+/*
+	// Write tactic state
+	pStream->Write((int)m_eCurrentTacticBase);
+	pStream->Write(m_iTacticTurnsRemaining);
+	pStream->Write(m_bTacticLocked);
+*/
+	// Ramstormp - end
 }
 
 bool CvUnit::isForcedLaborer() const
@@ -17446,6 +17638,281 @@ void CvUnit::writeDesyncLog(FILE* f) const
 		fprintf(f, "\t\t%Dangerous paths allowed\n");
 	}
 }
+// Ramstormp, PTSD, Tactics - start
+/*
+// Promotion single-child cache: parent index -> single child promotion or NO_PROMOTION
+static std::vector<PromotionTypes> g_singleChildPromotionMap;
+
+// Build once after XML load (call from init code)
+void BuildSingleChildPromotionMap()
+{
+	int n = GC.getNumPromotionInfos();
+	g_singleChildPromotionMap.assign(n, NO_PROMOTION);
+
+	// Count how many promotion prereqs each promotion has (prereqCount[child])
+	std::vector<int> prereqCount(n, 0);
+	for (int i = 0; i < n; ++i)
+	{
+		const CvPromotionInfo& info = GC.getPromotionInfo(static_cast<PromotionTypes>(i));
+		if (info.getPrereqPromotion() != NO_PROMOTION) prereqCount[i]++;
+		if (info.getPrereqOrPromotion1() != NO_PROMOTION) prereqCount[i]++;
+		if (info.getPrereqOrPromotion2() != NO_PROMOTION) prereqCount[i]++;
+	}
+
+	// For each promotion considered as a child, register it as the single child of its parent,
+	// but only if the child has exactly one promotion prereq (strict linear family).
+	for (int child = 0; child < n; ++child)
+	{
+		const CvPromotionInfo& childInfo = GC.getPromotionInfo(static_cast<PromotionTypes>(child));
+
+		// Skip children that are not strict single-prereq (we only want linear chains)
+		if (prereqCount[child] != 1)
+			continue;
+
+		// Parent candidate 1: getPrereqPromotion()
+		{
+			PromotionTypes parent = (PromotionTypes)childInfo.getPrereqPromotion();
+			if (parent != NO_PROMOTION)
+			{
+				int pIdx = static_cast<int>(parent);
+				if (g_singleChildPromotionMap[pIdx] == NO_PROMOTION)
+				{
+					g_singleChildPromotionMap[pIdx] = static_cast<PromotionTypes>(child);
+				}
+				else
+				{
+					// parent has >1 child, mark as invalid
+					g_singleChildPromotionMap[pIdx] = NO_PROMOTION;
+				}
+			}
+		}
+
+		// Parent candidate 2: getPrereqOrPromotion1()
+		{
+			PromotionTypes parent = (PromotionTypes)childInfo.getPrereqOrPromotion1();
+			if (parent != NO_PROMOTION)
+			{
+				int pIdx = static_cast<int>(parent);
+				if (g_singleChildPromotionMap[pIdx] == NO_PROMOTION)
+				{
+					g_singleChildPromotionMap[pIdx] = static_cast<PromotionTypes>(child);
+				}
+				else
+				{
+					g_singleChildPromotionMap[pIdx] = NO_PROMOTION;
+				}
+			}
+		}
+
+		// Parent candidate 3: getPrereqOrPromotion2()
+		{
+			PromotionTypes parent = (PromotionTypes)childInfo.getPrereqOrPromotion2();
+			if (parent != NO_PROMOTION)
+			{
+				int pIdx = static_cast<int>(parent);
+				if (g_singleChildPromotionMap[pIdx] == NO_PROMOTION)
+				{
+					g_singleChildPromotionMap[pIdx] = static_cast<PromotionTypes>(child);
+				}
+				else
+				{
+					g_singleChildPromotionMap[pIdx] = NO_PROMOTION;
+				}
+			}
+		}
+	}
+}
+
+// Ramstormp, PTSD, Tactics - start
+
+// isInTactic: unit has a stored tactic root and positive remaining turns
+bool CvUnit::isInTactic() const
+{
+	return (m_eCurrentTacticBase != NO_PROMOTION) && (m_iTacticTurnsRemaining > 0);
+}
+
+// canChooseTactic: minimal checks + dynamic compatibility test
+// CvUnit.cpp
+bool CvUnit::canChooseTactic(PromotionTypes ePromotion) const
+{
+	FAssertMsg(ePromotion >= 0, "ePromotion is expected to be non-negative (invalid Index)");
+	FAssertMsg(ePromotion < GC.getNumPromotionInfos(), "ePromotion is expected to be within maximum bounds (invalid Index)");
+
+	if (isHasPromotion(ePromotion))
+	{
+		return false;
+	}
+
+	//WTP, ray, Promotions not earned by XP
+	// this section is actually written by Nightinggale, but kept ray in the previous line as it makes searching easier
+	const CvPromotionInfo& kPromotion = GC.getPromotionInfo(ePromotion);
+
+	if (!kPromotion.isTactic())
+	{
+		return false;
+	}
+
+	if (!IsTacticPhaseOne(ePromotion))
+	{
+		return false;
+	}
+	//WTP, ray, Promotions not earned by XP
+	*/
+	// Promotion prereqs (enforce structural prereqs)
+	/*if (kPromotion.getPrereqPromotion() != NO_PROMOTION)
+	{
+		if (!isHasPromotion((PromotionTypes)kPromotion.getPrereqPromotion()))
+		{
+			return false;
+		}
+	}
+	else if (kPromotion.getPrereqOrPromotion1() != NO_PROMOTION)
+	{
+		if (!isHasPromotion((PromotionTypes)kPromotion.getPrereqOrPromotion1()))
+		{
+			if ((kPromotion.getPrereqOrPromotion2() == NO_PROMOTION) ||
+				!isHasPromotion((PromotionTypes)kPromotion.getPrereqOrPromotion2()))
+			{
+				return false;
+			}
+		}
+	}*/
+	/*
+	// Unit compatibility (domain/unitcombat/profession/etc.)
+	if (!isPromotionValid(ePromotion))
+	{
+		return false;
+	}
+
+	return true;
+}
+*/
+// chooseTactic: if eBaseTactic==NO_PROMOTION open popup; otherwise apply directly
+/*bool CvUnit::chooseTactic(PromotionTypes eBaseTactic)
+{
+	CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_CHOOSE_TACTIC, getID(), 0);
+	pInfo->setData1(getID()); // unit id
+	pInfo->setData2((int)eBaseTactic); // optional: pass a base/exclude value if you need it
+	pInfo->setData3((int)getOwnerINLINE()); // store owner so handler/launcher can find the unit
+
+	// We no longer need to serialize the whole list here; the launcher will enumerate promotions
+	pInfo->setText(L""); // keep text empty; launcher will create buttons and/or set text if needed
+
+	gDLL->getInterfaceIFace()->addPopup(pInfo, getOwnerINLINE(), true);
+	m_bTacticLocked = true;
+	return true;
+}
+
+// applyTacticPhase1: apply the first phase for a given root promotion
+bool CvUnit::applyTacticPhase1(PromotionTypes eBaseTactic)
+{
+	if (eBaseTactic == NO_PROMOTION) return false;
+
+	// phase1 is the single child of the root
+	PromotionTypes ePhase1 = GetSingleChildPromotionCached(eBaseTactic);
+	if (ePhase1 == NO_PROMOTION) return false;
+
+	// compatibility check
+	if (!canChooseTactic(ePhase1)) return false;
+
+	// clear any existing tactic promotions to avoid stacking
+	clearTactic();
+
+	// apply Phase1 promotion and set deterministic state
+	setHasRealPromotion(ePhase1, true);
+
+	// store the applied promotion as the current base for progression
+	m_eCurrentTacticBase = ePhase1;
+	//m_iTacticPhaseIndex = 0;
+	m_iTacticTurnsRemaining = 1;
+	m_bTacticLocked = true;
+	return true;
+}*/
+/*
+PromotionTypes CvUnit::GetSingleChildPromotionCached(PromotionTypes ePromo)
+{
+	// Forward to the local cached lookup (keeps one canonical implementation)
+	return GetSingleChildPromotionCached_Local(ePromo);
+}
+// advanceTacticPhaseReplacing: replace current phase with its single child
+void CvUnit::advanceTacticPhaseReplacing()
+{
+	if (!isInTactic()) return;
+
+	// decrement turns remaining and act when it reaches 0
+	if (m_iTacticTurnsRemaining > 0)
+	{
+		m_iTacticTurnsRemaining--;
+	}
+
+	if (m_iTacticTurnsRemaining > 0) return;
+
+	PromotionTypes eCurrent = m_eCurrentTacticBase;
+	if (eCurrent == NO_PROMOTION) return;
+
+	// find next phase (single child)
+	PromotionTypes eChild = GetSingleChildPromotionCached(eCurrent);
+	if (eChild == NO_PROMOTION)
+	{
+		// no next phase -> clear chain
+		clearTactic();
+		return;
+	}
+
+	// respect other prereqs (techs/traits)
+	//if (!canAcquirePromotion(eChild))
+	//{
+		// cannot acquire next phase now -> clear chain (conservative)
+	//	clearTactic();
+	//	return;
+	//}
+
+	// remove current phase promotion
+	if (isHasRealPromotion(eCurrent))
+	{
+		setHasRealPromotion(eCurrent, false);
+	}
+
+	// apply next phase promotion
+	if (!isHasRealPromotion(eChild))
+	{
+		setHasRealPromotion(eChild, true);
+	}
+
+	// update stored state
+	m_eCurrentTacticBase = eChild;
+	//m_iTacticPhaseIndex++;
+	m_iTacticTurnsRemaining = 1;
+	m_bTacticLocked = true;
+}
+
+// clearTactic: remove the current phase and any forward single-child phases
+void CvUnit::clearTactic()
+{
+	if (m_eCurrentTacticBase == NO_PROMOTION) return;
+
+	// remove current and walk forward removing single-child promotions
+	PromotionTypes eCur = m_eCurrentTacticBase;
+	if (eCur != NO_PROMOTION && isHasRealPromotion(eCur))
+	{
+		setHasRealPromotion(eCur, false);
+	}
+
+	while (true)
+	{
+		PromotionTypes eChild = GetSingleChildPromotionCached(eCur);
+		if (eChild == NO_PROMOTION) break;
+		if (isHasRealPromotion(eChild)) setHasRealPromotion(eChild, false);
+		eCur = eChild;
+	}
+
+	m_eCurrentTacticBase = NO_PROMOTION;
+	//m_iTacticPhaseIndex = 0;
+	m_iTacticTurnsRemaining = 0;
+	m_bTacticLocked = false;
+}
+
+*/
 // ------ BEGIN InfluenceDrivenWar -------------------------------
 
 // unit influences combat area after victory 

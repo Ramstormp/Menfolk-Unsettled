@@ -225,6 +225,8 @@ public:
 	// Ramstormp, PTSD, Expedition Supplies - START
 	bool canUseExpeditionSupplies() const;
 	void useExpeditionSupplies();
+	int getExpeditionCost(CvPlot const& kPlot) const;
+	bool isExpeditionBlocked(CvPlot const& kPlot) const;
 	// Ramstormp - END
 	bool canSpeakWithChief(CvPlot* pPlot) const;
 	void speakWithChief();
@@ -877,7 +879,30 @@ public:
 
 	void writeDesyncLog(FILE* f) const;
 
+	// Ramstormp, PTSD, Tactics - start
+	/*
+	// Ramstormp - CvUnit tactic state and API additions
+
+	// Tactics state
+	PromotionTypes m_eCurrentTacticBase; // saved
+	int m_iTacticTurnsRemaining;         // saved
+	bool m_bTacticLocked;                // saved
+	PromotionTypes GetSingleChildPromotionCached(PromotionTypes ePromo);
+	void BuildSingleChildPromotionMap();
+	// Tactic API
+	bool canChooseTactic(PromotionTypes eTacticPhase1) const;
+	bool chooseTactic(PromotionTypes eBaseTactic); // opens popup if NO_PROMOTION or applies if valid
+	bool applyTacticPhase1(PromotionTypes eBaseTactic); // internal apply
+	void advanceTacticPhaseReplacing();
+	void clearTactic(); // remove promotions and reset state
+	bool isInTactic() const;
+	*/
 protected:
+	// Serialization helpers (call from existing read/write)
+	//void serializeTactic(FDataStreamBase& stream);
+	//void deserializeTactic(FDataStreamBase& stream);
+
+	// Ramstormp - end
 
 	void updateVisibilityCache(int iNewRange);
 

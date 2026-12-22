@@ -585,7 +585,7 @@ CvPlot* CvSelectionGroup::lastMissionPlot() const
 		case MISSION_FOUND:
 		case MISSION_JOIN_CITY:
 		case MISSION_BUILD:
-		case MISSION_LEAD:
+		case MISSION_LEAD: 
 		//TAC Whaling, ray
 		case MISSION_WHALING:
 		case MISSION_FISHING:
@@ -768,7 +768,6 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
 				return true;
 			}
 			break;
-
 		case MISSION_BEGIN_COMBAT:
 		case MISSION_END_COMBAT:
 		case MISSION_SURRENDER:
@@ -1310,6 +1309,7 @@ void CvSelectionGroup::continueMission(int iSteps)
 
 			case MISSION_BOMBARD:
 			case MISSION_LEAD:
+				break;
 			case MISSION_PILLAGE:
 			case MISSION_FOUND:
 			case MISSION_JOIN_CITY:

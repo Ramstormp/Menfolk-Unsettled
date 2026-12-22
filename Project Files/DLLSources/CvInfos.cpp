@@ -928,6 +928,7 @@ m_iUpgradeDiscount(0),
 m_iExperiencePercent(0),
 m_bHideFromPedia(false),
 m_bNotEarnedByXP(false), //WTP, ray, Promotions not earned by XP
+//m_bIsTactic(false), // Ramstormp, PTSD, Tactics
 m_bLeader(false),
 m_bNegativePromotion(false), //WTP, ray Negative Promotions - START
 m_bBlitz(false),
@@ -982,7 +983,14 @@ bool CvPromotionInfo::isNotEarnedByXP() const
 	return m_bNotEarnedByXP;
 }
 //WTP, ray, Promotions not earned by XP - END
-
+// Ramstormp, PTSD, Tactics - START
+/*
+bool CvPromotionInfo::isTactic() const
+{
+	return m_bIsTactic;
+}
+*/
+// Ramstormp - end
 int CvPromotionInfo::getPrereqPromotion() const
 {
 	return m_iPrereqPromotion;
@@ -1472,6 +1480,7 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	setSound(szTextVal);
 	pXML->GetChildXmlValByName(&m_bHideFromPedia, "bHideFromPedia");
 	pXML->GetChildXmlValByName(&m_bNotEarnedByXP, "bNotEarnedByXP"); //WTP, ray, Promotions not earned by XP
+	//pXML->GetChildXmlValByName(&m_bIsTactic, "bIsTactic"); // Ramstormp, PTSD, Tactics
 	pXML->GetChildXmlValByName(&m_bLeader, "bLeader");
 	pXML->GetChildXmlValByName(&m_bNegativePromotion, "bNegativePromotion"); //WTP, ray Negative Promotions - START
 	pXML->GetChildXmlValByName(&m_bBlitz, "bBlitz");
@@ -1570,6 +1579,7 @@ CvProfessionInfo::CvProfessionInfo() :
 	m_iNativeTradeRate(0), // WTP, ray, Native Trade Posts - START
 	m_iPowerValue(0),
 	m_iAssetValue(0),
+	m_iYieldsConsumedPercent(100), // Ramstormp, PTSD, Profession Yields Consumed Percent
 	m_iGameYearAvailable(0), // Ramstormp, PTSD, Game Year Availability
 	m_bWorkPlot(false),
 	m_bCitizen(false),
@@ -1770,7 +1780,14 @@ int CvProfessionInfo::getYieldsConsumed(int i) const
 int CvProfessionInfo::getNumYieldsConsumed() const
 {
 	return (int)m_aiYieldsConsumed.size();
+	//return (int)m_aiYieldsConsumed.size() * getYieldsConsumedPercent() / 100; //Ramstormp, PTSD, Profession Yields Consumed Percent
 }
+// Ramstormp, PTSD, Profession Yields Consumed Percent - start
+int CvProfessionInfo::getYieldsConsumedPercent() const
+{
+	return (int)m_iYieldsConsumedPercent;
+}
+// Ramstomp - end
 // R&R, ray , MYCP partially based on code of Aymerick - END
 // Ramstormp, PTSD, Profession Year Availability - start
 int CvProfessionInfo::getGameYearAvailable() const
@@ -1821,6 +1838,7 @@ void CvProfessionInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iWorkRate);
 	stream->Read(&m_iMissionaryRate);
 	stream->Read(&m_iNativeTradeRate); // WTP, ray, Native Trade Posts - START
+	stream->Read(&m_iYieldsConsumedPercent); // Ramstormp, PTSD, Profession Yields Consumed Percent
 	stream->Read(&m_iGameYearAvailable); // Ramstormp, PTSD, Game Year Availability
 	stream->Read(&m_iPowerValue);
 	stream->Read(&m_iAssetValue);
@@ -1890,6 +1908,7 @@ void CvProfessionInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iWorkRate);
 	stream->Write(m_iMissionaryRate);
 	stream->Write(m_iNativeTradeRate); // WTP, ray, Native Trade Posts - START
+	stream->Write(m_iYieldsConsumedPercent); // Ramstormp, PTSD, Profession Yields Consumed Percent
 	stream->Write(m_iGameYearAvailable); // Ramstormp, PTSD, Game Year Availability
 	stream->Write(m_iPowerValue);
 	stream->Write(m_iAssetValue);
@@ -1962,6 +1981,7 @@ bool CvProfessionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iWorkRate, "iWorkRate");
 	pXML->GetChildXmlValByName(&m_iMissionaryRate, "iMissionaryRate");
 	pXML->GetChildXmlValByName(&m_iNativeTradeRate, "iNativeTradeRate"); // WTP, ray, Native Trade Posts - START
+	pXML->GetChildXmlValByName(&m_iYieldsConsumedPercent, "iYieldsConsumedPercent", 100); // Ramstormp, PTSD, Profession Yields Consumed Percent
 	pXML->GetChildXmlValByName(&m_iGameYearAvailable, "iGameYearAvailable"); // Ramstormp, PTSD, Game Year Availability
 	pXML->GetChildXmlValByName(&m_iPowerValue, "iPower");
 	pXML->GetChildXmlValByName(&m_iAssetValue, "iAsset");

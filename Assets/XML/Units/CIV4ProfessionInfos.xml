@@ -2531,9 +2531,11 @@
             <FreePromotions/>
             <YieldsProduced>
                 <YieldType>YIELD_BAKERY_GOODS</YieldType>
+				<YieldType>YIELD_FOOD</YieldType>
             </YieldsProduced>
             <YieldsConsumed>
                 <YieldType>YIELD_BARLEY</YieldType>
+				<YieldType>YIELD_LUMBER</YieldType>
             </YieldsConsumed>
             <Button>Art/interface/buttons/New_Profession_Buttons/Profession_Baker_Barley_Button.dds</Button>
             <bUseLbD>1</bUseLbD>
@@ -2571,9 +2573,11 @@
             <FreePromotions/>
             <YieldsProduced>
                 <YieldType>YIELD_BAKERY_GOODS</YieldType>
+				<YieldType>YIELD_FOOD</YieldType>
             </YieldsProduced>
             <YieldsConsumed>
                 <YieldType>YIELD_RICE</YieldType>
+				<YieldType>YIELD_LUMBER</YieldType>
             </YieldsConsumed>
             <Button>Art/interface/buttons/New_Profession_Buttons/Profession_Baker_Rice_Button.dds</Button>
             <bUseLbD>1</bUseLbD>
@@ -2611,9 +2615,11 @@
             <FreePromotions/>
             <YieldsProduced>
                 <YieldType>YIELD_BAKERY_GOODS</YieldType>
+				<YieldType>YIELD_FOOD</YieldType>
             </YieldsProduced>
             <YieldsConsumed>
                 <YieldType>YIELD_CASSAVA</YieldType>
+				<YieldType>YIELD_LUMBER</YieldType>
             </YieldsConsumed>
             <Button>Art/interface/buttons/New_Profession_Buttons/Profession_Baker_Cassava_Button.dds</Button>
             <bUseLbD>1</bUseLbD>
@@ -3135,7 +3141,7 @@
                 <YieldType>YIELD_POTTERY</YieldType>
             </YieldsProduced>
             <YieldsConsumed>
-                <YieldType>YIELD_PEAT</YieldType>
+                <YieldType>YIELD_LUMBER</YieldType>
                 <YieldType>YIELD_CLAY</YieldType>
             </YieldsConsumed>
             <Button>Art/interface/buttons/New_Profession_Buttons/Potter.dds</Button>
@@ -3417,6 +3423,7 @@
             </YieldsProduced>
             <YieldsConsumed>
                 <YieldType>YIELD_WHALE_BLUBBER</YieldType>
+				<YieldType>YIELD_PEAT</YieldType>
             </YieldsConsumed>
             <Button>,Art/colonization_atlas_professions_bonus.dds,8,5</Button>
             <bUseLbD>1</bUseLbD>
@@ -3619,7 +3626,8 @@
                 <YieldType>YIELD_TOOLS</YieldType>
             </YieldsProduced>
             <YieldsConsumed>
-                <YieldType>YIELD_ORE</YieldType>
+                <YieldType>YIELD_BLADES</YieldType>
+				 <YieldType>YIELD_COAL</YieldType>
             </YieldsConsumed>
             <Button>,Art/Colonization_Civilizations_Leaders.dds,4,8</Button>
             <bUseLbD>1</bUseLbD>
@@ -3660,8 +3668,51 @@
             </YieldsProduced>
             <YieldsConsumed>
                 <YieldType>YIELD_ORE</YieldType>
+				 <YieldType>YIELD_PEAT</YieldType>
             </YieldsConsumed>
             <Button>,Art/colonization_atlas_professions_bonus.dds,7,6</Button>
+            <bUseLbD>1</bUseLbD>
+            <ExpertUnit>UNITCLASS_BLACKSMITH</ExpertUnit>
+            <iLbDLearnLevel>2</iLbDLearnLevel>
+        </ProfessionInfo>
+		<ProfessionInfo>
+            <Type>PROFESSION_SMELTER</Type>
+            <Description>TXT_KEY_PROFESSION_SMELTER</Description>
+            <Civilopedia>TXT_KEY_PROFESSION_SMELTER_PEDIA</Civilopedia>
+            <Strategy>TXT_KEY_PROFESSION_SMELTER_STRATEGY</Strategy>
+            <Help>TXT_KEY_PROFESSION_SMELTER_HELP</Help>
+            <Combat>NONE</Combat>
+            <DefaultUnitAI>NONE</DefaultUnitAI>
+            <SpecialBuilding>SPECIALBUILDING_TOOLS</SpecialBuilding>
+            <bWorkPlot>0</bWorkPlot>
+            <bCitizen>1</bCitizen>
+            <bWater>0</bWater>
+            <bScout>0</bScout>
+            <bCanCrossLargeRivers>0</bCanCrossLargeRivers>
+            <bCityDefender>0</bCityDefender>
+            <bCanFound>0</bCanFound>
+            <bUnarmed>0</bUnarmed>
+            <bNoDefensiveBonus>0</bNoDefensiveBonus>
+            <iCombatChange>0</iCombatChange>
+            <iMovesChange>0</iMovesChange>
+            <bMoveIntoPeak>0</bMoveIntoPeak>
+            <iWorkRate>0</iWorkRate>
+            <iMissionaryRate>0</iMissionaryRate>
+            <iNativeTradeRate>0</iNativeTradeRate>
+			<iGameYearAvailable>1602</iGameYearAvailable>
+            <iPower>0</iPower>
+            <iAsset>450</iAsset>
+            <YieldEquipedNums/>
+            <FreePromotions/>
+            <YieldsProduced>
+                <YieldType>YIELD_BLADES</YieldType>
+            </YieldsProduced>
+            <YieldsConsumed>
+				<YieldType>YIELD_ORE</YieldType>
+				<YieldType>YIELD_CHAR_COAL</YieldType>
+            </YieldsConsumed>
+			<iYieldsConsumedPercent>75</iYieldsConsumedPercent>
+           <Button>,Art/colonization_atlas_professions_bonus.dds,7,4</Button>
             <bUseLbD>1</bUseLbD>
             <ExpertUnit>UNITCLASS_BLACKSMITH</ExpertUnit>
             <iLbDLearnLevel>2</iLbDLearnLevel>
@@ -4389,6 +4440,7 @@
             </YieldsProduced>
             <YieldsConsumed>
                 <YieldType>YIELD_CATTLE</YieldType>
+				<YieldType>YIELD_FOOD</YieldType>
             </YieldsConsumed>
             <Button>Art/interface/buttons/New_Profession_Buttons/Profession_Milkmaid_Cattle.dds</Button>
             <bUseLbD>1</bUseLbD>
@@ -4430,6 +4482,7 @@
             </YieldsProduced>
             <YieldsConsumed>
                 <YieldType>YIELD_SHEEP</YieldType>
+				 <YieldType>YIELD_FOOD</YieldType>
             </YieldsConsumed>
             <Button>Art/interface/buttons/New_Profession_Buttons/Profession_Milkmaid_Sheep.dds</Button>
             <bUseLbD>1</bUseLbD>
@@ -4471,6 +4524,7 @@
             </YieldsProduced>
             <YieldsConsumed>
                 <YieldType>YIELD_GOATS</YieldType>
+				 <YieldType>YIELD_FOOD</YieldType>
             </YieldsConsumed>
             <Button>Art/interface/buttons/New_Profession_Buttons/Profession_Milkmaid_Goat.dds</Button>
             <bUseLbD>1</bUseLbD>
@@ -5351,7 +5405,7 @@
             <iAsset>0</iAsset>
             <YieldEquipedNums>
                 <YieldEquipedNum>
-                    <YieldType>YIELD_BLADES</YieldType>
+                    <YieldType>YIELD_TOOLS</YieldType>
                     <iYieldAmount>50</iYieldAmount>
                 </YieldEquipedNum>
                 <YieldEquipedNum>
@@ -5515,7 +5569,7 @@
                     <iYieldAmount>80</iYieldAmount>
                 </YieldEquipedNum>
                 <YieldEquipedNum>
-                    <YieldType>YIELD_BLADES</YieldType>
+                    <YieldType>YIELD_TOOLS</YieldType>
                     <iYieldAmount>40</iYieldAmount>
                 </YieldEquipedNum>
                 <YieldEquipedNum>
@@ -5628,7 +5682,7 @@
                     <iYieldAmount>80</iYieldAmount>
                 </YieldEquipedNum>
                 <YieldEquipedNum>
-                    <YieldType>YIELD_BLADES</YieldType>
+                    <YieldType>YIELD_TOOLS</YieldType>
                     <iYieldAmount>40</iYieldAmount>
                 </YieldEquipedNum>
                 <YieldEquipedNum>
@@ -5809,7 +5863,7 @@
                     <iYieldAmount>70</iYieldAmount>
                 </YieldEquipedNum>
                 <YieldEquipedNum>
-                    <YieldType>YIELD_BLADES</YieldType>
+                    <YieldType>YIELD_TOOLS</YieldType>
                     <iYieldAmount>100</iYieldAmount>
                 </YieldEquipedNum>
             </YieldEquipedNums>
@@ -5864,7 +5918,7 @@
                     <iYieldAmount>70</iYieldAmount>
                 </YieldEquipedNum>
                 <YieldEquipedNum>
-                    <YieldType>YIELD_BLADES</YieldType>
+                    <YieldType>YIELD_TOOLS</YieldType>
                     <iYieldAmount>100</iYieldAmount>
                 </YieldEquipedNum>
             </YieldEquipedNums>

@@ -3510,7 +3510,20 @@ int CvPlayerAI::AI_militaryHelp(PlayerTypes ePlayer, int& iNumUnits, UnitTypes& 
 
 			//WTP, Ray, fixing Unit Variation for Buying Units from King - START
 			CvUnitInfo& kUnit = GC.getUnitInfo(eLoopUnit);
+			// Ramstormp, PTSD, Unit Date Available (Codex) - start
+			const int iTechAdvantage = GC.getGame().getTeamRank(kPlayer.getTeam());
+			if (kPlayer.getGameYearAvailable(eLoopUnit, iTechAdvantage) > GC.getGame().getGameTurnYear())
+			{
+				continue;
+			}
 
+			ProfessionTypes checkProfession = GC.getUnitInfo(eLoopUnit).getDefaultProfession();
+			if (checkProfession != NO_PROFESSION &&
+				kPlayer.getGameYearAvailable(checkProfession, iTechAdvantage) > GC.getGame().getGameTurnYear())
+			{
+				continue;
+			}
+			// Ramstormp - end
 			if (kUnit.getDomainType() == DOMAIN_LAND && kPlayer.getEuropeUnitBuyPrice(eLoopUnit) > 0)
 			{
 				// check Combat Value of Unit

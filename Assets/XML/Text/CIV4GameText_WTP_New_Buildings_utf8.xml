@@ -508,7 +508,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDINGCLASS_POTTERY_HOUSE</Tag>
-		<English>Potter's House</English>
+		<English>Brickmaker's House</English>
 		<French>Maison du potier</French>
 		<German>
 			<Text>Haus des Töpfers</Text>
@@ -519,7 +519,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDINGCLASS_POTTERY_SHOP</Tag>
-		<English>Potter's Shop</English>
+		<English>Brickmaker's Shop</English>
 		<French>Atelier du potier</French>
 		<German>
 			<Text>Töpferladen</Text>
@@ -530,7 +530,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDINGCLASS_POTTERY_FACTORY</Tag>
-		<English>Pottery Factory</English>
+		<English>Brickworks</English>
 		<French>Usine de poterie</French>
 		<German>
 			<Text>Töpferei</Text>
@@ -541,7 +541,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_POTTERY_HOUSE</Tag>
-		<English>Potter's House</English>
+		<English>Brickmaker's House</English>
 		<French>Maison du potier</French>
 		<German>
 			<Text>Haus des Töpfers</Text>
@@ -552,7 +552,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_POTTERY_SHOP</Tag>
-		<English>Potter's Shop</English>
+		<English>Brickmaker's Shop</English>
 		<French>Atelier du potier</French>
 		<German>
 			<Text>Töpferladen</Text>
@@ -563,7 +563,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_POTTERY_FACTORY</Tag>
-		<English>Pottery Factory</English>
+		<English>Brickworks</English>
 		<French>Usine de poterie</French>
 		<German>
 			<Text>Töpferei</Text>

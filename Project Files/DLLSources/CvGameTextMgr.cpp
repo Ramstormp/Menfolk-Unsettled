@@ -1654,7 +1654,7 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPl
 					while(pUnitNode2 != NULL)
 					{
 						CvUnit* pCargoUnit = pPlot->getUnitNodeLoop(pUnitNode2);
-						pUnitNode2 = pPlot->nextUnitNode(pUnitNode2);
+						//pUnitNode2 = pPlot->nextUnitNode(pUnitNode2); // Ramstormp, PTSD, Claude bugfix
 
 						// is this unit visible?
 						if (pCargoUnit != NULL && (pCargoUnit != pHeadUnit) && !pCargoUnit->isInvisible(GC.getGameINLINE().getActiveTeam(), GC.getGameINLINE().isDebugMode()))
@@ -1775,179 +1775,78 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPl
 		return;
 	}
 
+	// Compact plot tooltip: military units only (grouped with counts);
+		// civilians are shown only when no military unit is on the plot.
+	const bool bDebug = GC.getGameINLINE().isDebugMode();
+	const TeamTypes eActiveTeam = GC.getGameINLINE().getActiveTeam();
 
-	CvUnit* pLoopUnit;
-	static const uint iMaxNumUnits = 10;
-	static std::vector<CvUnit*> apUnits;
-	static std::vector<int> aiUnitNumbers;
-	static std::vector<int> aiUnitStrength;
-	static std::vector<int> aiUnitMaxStrength;
-	static std::vector<CvUnit *> plotUnits;
-
-	GC.getGame().getPlotUnits(pPlot, plotUnits);
-
-	int iNumVisibleUnits = 0;
-	if (pPlot->isVisible(GC.getGameINLINE().getActiveTeam(), GC.getGameINLINE().isDebugMode()))
+	if (!pPlot->isVisible(eActiveTeam, bDebug))
 	{
-		CLLNode<IDInfo>* pUnitNode5 = pPlot->headUnitNode();
-		while(pUnitNode5 != NULL)
-		{
-			CvUnit* pUnit =  pPlot->getUnitNodeLoop(pUnitNode5);
+		return;
+	}
 
-			if (pUnit != NULL && !pUnit->isInvisible(GC.getGameINLINE().getActiveTeam(), GC.getGameINLINE().isDebugMode()))
+	std::vector<CvUnit*> apVisible;
+	int iNumMilitary = 0;
+
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pUnit = pPlot->getUnitNodeLoop(pUnitNode);
+		if (pUnit != NULL && !pUnit->isInvisible(eActiveTeam, bDebug))
+		{
+			apVisible.push_back(pUnit);
+			if (pUnit->canFight())
 			{
-				++iNumVisibleUnits;
+				++iNumMilitary;
 			}
 		}
 	}
 
-	apUnits.erase(apUnits.begin(), apUnits.end());
-
-	if (iNumVisibleUnits > iMaxNumUnits)
+	if (apVisible.empty())
 	{
-		aiUnitNumbers.erase(aiUnitNumbers.begin(), aiUnitNumbers.end());
-		aiUnitStrength.erase(aiUnitStrength.begin(), aiUnitStrength.end());
-		aiUnitMaxStrength.erase(aiUnitMaxStrength.begin(), aiUnitMaxStrength.end());
-
-		if (m_apbPromotion.size() == 0)
-		{
-			for (int iI = 0; iI < (GC.getNumUnitInfos() * MAX_PLAYERS); ++iI)
-			{
-				m_apbPromotion.push_back(new int[numPromotionInfos]);
-			}
-		}
-
-		for (int iI = 0; iI < (GC.getNumUnitInfos() * MAX_PLAYERS); ++iI)
-		{
-			aiUnitNumbers.push_back(0);
-			aiUnitStrength.push_back(0);
-			aiUnitMaxStrength.push_back(0);
-			for (int iJ = 0; iJ < numPromotionInfos; iJ++)
-			{
-				m_apbPromotion[iI][iJ] = 0;
-			}
-		}
+		return;
 	}
 
-	int iCount = 0;
-	for (int iI = iMaxNumUnits; iI < iNumVisibleUnits && iI < (int) plotUnits.size(); ++iI)
+	const bool bMilitaryOnly = (iNumMilitary > 0);
+
+	// key = unitType * MAX_PLAYERS + owner
+	std::map<int, int> aiGroupCount;
+	for (size_t i = 0; i < apVisible.size(); ++i)
 	{
-		pLoopUnit = plotUnits[iI];
-
-		if (pLoopUnit != NULL && pLoopUnit != pPlot->getCenterUnit())
+		CvUnit* pUnit = apVisible[i];
+		if (bMilitaryOnly && !pUnit->canFight())
 		{
-			apUnits.push_back(pLoopUnit);
-
-			if (iNumVisibleUnits > iMaxNumUnits)
-			{
-				int iIndex = pLoopUnit->getUnitType() * MAX_PLAYERS + pLoopUnit->getOwner();
-				if (aiUnitNumbers[iIndex] == 0)
-				{
-					++iCount;
-				}
-				++aiUnitNumbers[iIndex];
-
-				int iBase = pLoopUnit->baseCombatStr();
-				if (iBase > 0 && pLoopUnit->maxHitPoints() > 0)
-				{
-					aiUnitMaxStrength[iIndex] += 100 * iBase;
-					aiUnitStrength[iIndex] += (100 * iBase * pLoopUnit->currHitPoints()) / pLoopUnit->maxHitPoints();
-				}
-
-				for (int iJ = 0; iJ < numPromotionInfos; iJ++)
-				{
-					if (!GC.getPromotionInfo((PromotionTypes)iJ).isGraphicalOnly() && pLoopUnit->isHasPromotion((PromotionTypes)iJ))
-					{
-						++m_apbPromotion[iIndex][iJ];
-					}
-				}
-			}
+			continue;
 		}
+		++aiGroupCount[pUnit->getUnitType() * MAX_PLAYERS + pUnit->getOwnerINLINE()];
 	}
 
-
-	if (iNumVisibleUnits > 0)
+	bool bFirst = true;
+	for (std::map<int, int>::const_iterator it = aiGroupCount.begin(); it != aiGroupCount.end(); ++it)
 	{
-		if (pPlot->getCenterUnit())
+		const UnitTypes eUnit = (UnitTypes)(it->first / MAX_PLAYERS);
+		const PlayerTypes ePlayer = (PlayerTypes)(it->first % MAX_PLAYERS);
+
+		if (!bFirst)
 		{
-			setUnitHelp(szString, pPlot->getCenterUnit(), iNumVisibleUnits > iMaxNumUnits, true);
+			szString.append(NEWLINE);
+		}
+		bFirst = false;
+
+		szString.append(CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_UNIT_TEXT"), GC.getUnitInfo(eUnit).getDescription()));
+
+		if (it->second > 1)
+		{
+			szString.append(CvWString::format(L" x%d", it->second));
 		}
 
-		uint iNumShown = std::min<uint>(iMaxNumUnits, iNumVisibleUnits);
-		for (uint iI = 0; iI < iNumShown && iI < (int) plotUnits.size(); ++iI)
+		if (ePlayer != GC.getGameINLINE().getActivePlayer() && !GC.getUnitInfo(eUnit).isHiddenNationality())
 		{
-			CvUnit* pLoopUnit = plotUnits[iI];
-			if (pLoopUnit != pPlot->getCenterUnit())
-			{
-				szString.append(NEWLINE);
-				setUnitHelp(szString, pLoopUnit, true, true);
-			}
-		}
-
-		bool bFirst = true;
-		if (iNumVisibleUnits > iMaxNumUnits)
-		{
-			for (int iI = 0; iI < GC.getNumUnitInfos(); ++iI)
-			{
-				for (int iJ = 0; iJ < MAX_PLAYERS; iJ++)
-				{
-					int iIndex = iI * MAX_PLAYERS + iJ;
-
-					if (aiUnitNumbers[iIndex] > 0)
-					{
-						if (iCount < 5 || bFirst)
-						{
-							szString.append(NEWLINE);
-							bFirst = false;
-						}
-						else
-						{
-							szString.append(L", ");
-						}
-						szString.append(CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_UNIT_TEXT"), GC.getUnitInfo((UnitTypes)iI).getDescription()));
-
-						szString.append(CvWString::format(L" (%d)", aiUnitNumbers[iIndex]));
-
-						if (aiUnitMaxStrength[iIndex] > 0)
-						{
-							int iBase = (aiUnitMaxStrength[iIndex] / aiUnitNumbers[iIndex]) / 100;
-							int iCurrent = (aiUnitStrength[iIndex] / aiUnitNumbers[iIndex]) / 100;
-							int iCurrent100 = (aiUnitStrength[iIndex] / aiUnitNumbers[iIndex]) % 100;
-							if (0 == iCurrent100)
-							{
-								if (iBase == iCurrent)
-								{
-									szString.append(CvWString::format(L" %d", iBase));
-								}
-								else
-								{
-									szString.append(CvWString::format(L" %d/%d", iCurrent, iBase));
-								}
-							}
-							else
-							{
-								szString.append(CvWString::format(L" %d.%02d/%d", iCurrent, iCurrent100, iBase));
-							}
-							szString.append(CvWString::format(L"%c", GC.getSymbolID(STRENGTH_CHAR)));
-						}
-
-
-						for (int iK = 0; iK < numPromotionInfos; iK++)
-						{
-							if (m_apbPromotion[iIndex][iK] > 0)
-							{
-								szString.append(CvWString::format(L"%d<img=%S size=16></img>", m_apbPromotion[iIndex][iK], GC.getPromotionInfo((PromotionTypes)iK).getButton()));
-							}
-						}
-
-						if (iJ != GC.getGameINLINE().getActivePlayer() && !GC.getUnitInfo((UnitTypes)iI).isHiddenNationality())
-						{
-							szString.append(L", ");
-							szString.append(CvWString::format(SETCOLR L"%s" ENDCOLR, GET_PLAYER((PlayerTypes)iJ).getPlayerTextColorR(), GET_PLAYER((PlayerTypes)iJ).getPlayerTextColorG(), GET_PLAYER((PlayerTypes)iJ).getPlayerTextColorB(), GET_PLAYER((PlayerTypes)iJ).getPlayerTextColorA(), GET_PLAYER((PlayerTypes)iJ).getName()));
-						}
-					}
-				}
-			}
+			szString.append(L", ");
+			szString.append(CvWString::format(SETCOLR L"%s" ENDCOLR,
+				GET_PLAYER(ePlayer).getPlayerTextColorR(), GET_PLAYER(ePlayer).getPlayerTextColorG(),
+				GET_PLAYER(ePlayer).getPlayerTextColorB(), GET_PLAYER(ePlayer).getPlayerTextColorA(),
+				GET_PLAYER(ePlayer).getName()));
 		}
 	}
 }
@@ -2191,7 +2090,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			szString.append(L' ');//XXX
 
 			iModifier = pAttacker->getExtraCombatPercent();
-
+	/*
 			if (iModifier != 0)
 			{
 				szString.append(NEWLINE);
@@ -2296,7 +2195,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 					szString.append(gDLL->getText("TXT_KEY_UNIT_NATIVE_COMBAT_MOD", iModifier));
 				}
 			}
-
+		*/	
 			if (pAttacker->isHurt())
 			{
 				szString.append(NEWLINE);
@@ -2310,7 +2209,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			szString.append(gDLL->getText("TXT_KEY_COLOR_NEGATIVE"));
 
 			szString.append(L' ');//XXX
-
+			/*
 			if (!(pAttacker->isRiver()))
 			{
 				if (pAttacker->plot()->isRiverCrossing(directionXY(pAttacker->plot(), pPlot)))
@@ -2384,7 +2283,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 					szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_TILE_MOD", iModifier));
 				}
 			}
-
+			*/
 			iModifier = pDefender->fortifyModifier();
 
 			if (iModifier != 0)
@@ -2403,7 +2302,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 					szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_CITY_MOD", iModifier));
 				}
 			}
-
+			/*
 			if (pPlot->isHills() || pPlot->isPeak())
 			{
 				iModifier = pDefender->hillsDefenseModifier();
@@ -2446,7 +2345,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 					szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_UNIT_MOD", iModifier, GC.getTerrainInfo(pPlot->getTerrainType()).getTextKeyWide()));
 				}
 			}
-
+			*/
 			iModifier = pDefender->rebelModifier(pAttacker->getOwnerINLINE());
 			if (iModifier != 0)
 			{
@@ -2464,7 +2363,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 					szString.append(gDLL->getText("TXT_KEY_UNIT_NATIVE_COMBAT_MOD", iModifier));
 				}
 			}
-
+			
 			if (pDefender->isHurt())
 			{
 				szString.append(NEWLINE);
@@ -2874,7 +2773,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 				szString.append(NEWLINE);
 			}
 		}
-
+		
 		iDefenseModifier = pPlot->defenseModifier((eRevealOwner != NO_PLAYER ? GET_PLAYER(eRevealOwner).getTeam() : NO_TEAM), true);
 
 		if (iDefenseModifier != 0)
@@ -2892,7 +2791,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 			szString.append(gDLL->getText("TXT_KEY_PLOT_DEFENSIVE_BONUS_OWNED_PLOT", iDefenseModifierIfOwnedPlot));
 			szString.append(NEWLINE);
 		}
-
+		
 		if (pPlot->getTerrainType() != NO_TERRAIN)
 		{
 			if (pPlot->isPeak())
@@ -3228,8 +3127,10 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		}
 	}
 	// R&R, Robert Surcouf, Damage on Storm plots, End
-	if (pPlot->isAdjacentNonrevealed(GC.getGameINLINE().getActiveTeam()))
+		// Ramstormp, PTSD, Expeditions - START
+	if (pPlot->isAdjacentNonrevealed(GC.getGameINLINE().getActiveTeam()) || !pPlot->isRevealed(GC.getGameINLINE().getActiveTeam(),false))
 	{
+	
 		PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
 		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 		int iExpeditionPoints = kPlayer.getExpeditionPoints();
@@ -3249,7 +3150,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 			}
 		}
 	}
-	
+	// Ramstormp - END
 
 }
 

@@ -64,6 +64,10 @@
                     <YieldType>YIELD_CLAY</YieldType>
                     <iValue>-2</iValue>
                 </YieldIntegerPair>
+				<YieldIntegerPair>
+                    <YieldType>YIELD_PEAT</YieldType>
+                    <iValue>-2</iValue>
+                </YieldIntegerPair>
             </Yields>
             <RiverYieldIncreases>
                 <YieldIntegerPair>
@@ -112,6 +116,10 @@
                 </YieldIntegerPair>
                  <YieldIntegerPair>
                     <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_PEAT</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>
@@ -265,6 +273,10 @@
                     <YieldType>YIELD_CLAY</YieldType>
                     <iValue>-2</iValue>
                 </YieldIntegerPair>
+				<YieldIntegerPair>
+                    <YieldType>YIELD_PEAT</YieldType>
+                    <iValue>-2</iValue>
+                </YieldIntegerPair>
             </Yields>
             <RiverYieldIncreases>
                 <YieldIntegerPair>
@@ -313,6 +325,10 @@
                 </YieldIntegerPair>
                  <YieldIntegerPair>
                     <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_PEAT</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>
@@ -820,6 +836,10 @@
                     <YieldType>YIELD_CLAY</YieldType>
                     <iValue>-1</iValue>
                 </YieldIntegerPair>
+				<YieldIntegerPair>
+                    <YieldType>YIELD_PEAT</YieldType>
+                    <iValue>-1</iValue>
+                </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_OLIVES</YieldType>
                     <iValue>-3</iValue>
@@ -884,6 +904,10 @@
                 </YieldIntegerPair>
                  <YieldIntegerPair>
                     <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>2</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_PEAT</YieldType>
                     <iValue>2</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>
@@ -1194,6 +1218,10 @@
                     <YieldType>YIELD_CLAY</YieldType>
                     <iValue>-2</iValue>
                 </YieldIntegerPair>
+				<YieldIntegerPair>
+                    <YieldType>YIELD_PEAT</YieldType>
+                    <iValue>-2</iValue>
+                </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_COCA_LEAVES</YieldType>
                     <iValue>-3</iValue>
@@ -1391,6 +1419,10 @@
                     <YieldType>YIELD_CLAY</YieldType>
                     <iValue>-2</iValue>
                 </YieldIntegerPair>
+				<YieldIntegerPair>
+                    <YieldType>YIELD_PEAT</YieldType>
+                    <iValue>-2</iValue>
+                </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_VANILLA_PODS</YieldType>
                     <iValue>-3</iValue>
@@ -1455,6 +1487,10 @@
                 </YieldIntegerPair>
                  <YieldIntegerPair>
                     <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_PEAT</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>
@@ -1570,6 +1606,10 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+				<YieldIntegerPair>
+                    <YieldType>YIELD_PEAT</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
                 <YieldIntegerPair>
@@ -1793,6 +1833,10 @@
                     <YieldType>YIELD_CLAY</YieldType>
                     <iValue>-1</iValue>
                 </YieldIntegerPair>
+				<YieldIntegerPair>
+                    <YieldType>YIELD_PEAT</YieldType>
+                    <iValue>-1</iValue>
+                </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_VANILLA_PODS</YieldType>
                     <iValue>-3</iValue>
@@ -1870,7 +1914,11 @@
                  <YieldIntegerPair>
                     <YieldType>YIELD_CLAY</YieldType>
                     <iValue>1</iValue>
-                </YieldIntegerPair>                
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_PEAT</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
             </RiverYieldIncreases>
             <bWater>0</bWater>
             <bImpassable>0</bImpassable>

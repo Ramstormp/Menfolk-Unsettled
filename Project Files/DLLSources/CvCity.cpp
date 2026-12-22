@@ -3304,13 +3304,15 @@ int CvCity::getProfessionOutput(ProfessionTypes eProfession, const CvUnit* pUnit
 
 int CvCity::getProfessionInput(ProfessionTypes eProfession, const CvUnit* pUnit) const
 {
+	// Ramstormp, PTSD, More efficient experts - start
 	FAssert(NO_PROFESSION != eProfession);
 	if (NO_PROFESSION == eProfession)
 	{
 		return 0;
 	}
-
 	const CvProfessionInfo& kProfessionInfo = GC.getProfessionInfo(eProfession);
+	int iProfessionInput = getProfessionOutput(eProfession, pUnit) * kProfessionInfo.getYieldsConsumedPercent() / 100; //Ramstormp, PTSD, Profession Yields Consumed Percent; // Ramstromp, PTSD, More efficient experts
+
 	// R&R, ray , MYCP partially based on code of Aymerick - START
 	for (int i = 0; i < kProfessionInfo.getNumYieldsConsumed(); i++)
 	{
@@ -3319,9 +3321,18 @@ int CvCity::getProfessionInput(ProfessionTypes eProfession, const CvUnit* pUnit)
 			return 0;
 		}
 	}
+	const int iOutput = getProfessionOutput(eProfession, pUnit);
+	if (iOutput <= 0)
+	{
+		return 0;
+	}
 	// R&R, ray , MYCP partially based on code of Aymerick - END
+			
 
-	return getProfessionOutput(eProfession, pUnit);
+	//return getProfessionOutput(eProfession, pUnit);
+	return iProfessionInput;
+	// Ramstomp - end
+
 }
 // R&R, ray , MYCP partially based on code of Aymerick - START
 int CvCity::getProfessionInputs(ProfessionTypes eProfession, const CvUnit* pUnit) const
@@ -6192,13 +6203,24 @@ void CvCity::alterUnitWorkingBuilding(BuildingTypes eBuilding, int iUnitId, bool
 								// R&R, ray , MYCP partially based on code of Aymerick - END
 								if (iUnproducedAmount < 0)
 								{
-									iLoopYieldAmount += (iUnproducedAmount / (getProfessionInput(eLoopProfession, pUnit) / getProfessionOutput(eLoopProfession, pUnit)));
-									//Androrc Multiple Professions per Building 1.3 Start
-									if (iLoopYieldAmount < 0)
+									// Ramstormp, PTSD, Division by zero fix - start
+									const int iInput = getProfessionInput(eLoopProfession, pUnit);
+									const int iOutput = getProfessionOutput(eLoopProfession, pUnit);
+									if ((iInput != 0) && (iOutput != 0))
 									{
-										iLoopYieldAmount = 0;
+										iLoopYieldAmount += (iUnproducedAmount * iOutput / iInput);
+										//Androrc Multiple Professions per Building 1.3 Start
+										if (iLoopYieldAmount < 0)
+										{
+											iLoopYieldAmount = 0;
+										}
+										//Androrc Multiple Professions per Building 1.3 End
 									}
-									//Androrc Multiple Professions per Building 1.3 End
+									else
+									{
+										iLoopYieldAmount += iUnproducedAmount;
+									}
+									// Ramstormp - end
 								}
 							}
 							if (iLoopYieldAmount >= iBestYieldAmount)
@@ -7384,7 +7406,7 @@ void CvCity::doGrowth()
 	else if (getFood() < 0)
 	{
 		// Food is reset to 0
-		changeFood(-(getFood()));
+		setFood(0);// -(getFood()));
 		// Ramstormp, PTSD, Starve to DEATH
 		std::vector<CvUnit*> aPopulationUnits;
 		for (int iI = 0; iI < getPopulation(); iI++)

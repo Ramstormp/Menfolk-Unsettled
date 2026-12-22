@@ -2641,7 +2641,7 @@ int CvPlot::getBuildTime(BuildTypes eBuild) const
 
 	if (getFeatureType() != NO_FEATURE)
 	{
-		iTime += GC.getBuildInfo(eBuild).getFeatureTime(getFeatureType());
+		iTime += GC.getBuildInfo(eBuild).getFeatureTime(getFeatureType()) / 4; //Ramstormp, PTSD, Slash & Burn quarter time for feature removal
 	}
 
 	iTime *= std::max(0, (GC.getTerrainInfo(getTerrainType()).getBuildModifier() + 100));
@@ -7221,7 +7221,7 @@ ProfessionYieldList CvPlot::calculatePotentialProfessionYieldAmount(
 		else
 		{
 			// every subsequent yield is half of primary
-			int secAmt = primaryAmt / 2;
+			int secAmt = primaryAmt / 2; // Ramstormp, PTSD, here is the land plot yield amount for the second yield
 			out.yields[out.count++] = YieldAmount(eY, secAmt);
 		}
 	}

@@ -24,7 +24,80 @@
 #include "CvDLLEventReporterIFaceBase.h"
 #include "CvPythonCaller.h"
 #include "DesyncMonitor.h"
+// Ramstormp - small inline helper: direct scan for a single child promotion
+/*
+static PromotionTypes GetSingleChildPromotionDirect(PromotionTypes ePromo)
+{
+	if (ePromo == NO_PROMOTION) return NO_PROMOTION;
 
+	const CvPromotionInfo& kPromo = GC.getPromotionInfo(ePromo);
+	if (!kPromo.isTactic())
+	{
+		return NO_PROMOTION;
+	}
+
+	const char* szType = kPromo.getType();
+	if (szType == NULL)
+	{
+		return NO_PROMOTION;
+	}
+
+	CvString szCurrentType(szType);
+	const CvString szPhaseMarker("_PHASE_");
+	const size_t iPhasePos = szCurrentType.rfind(szPhaseMarker);
+	if (iPhasePos == CvString::npos || iPhasePos + szPhaseMarker.length() >= szCurrentType.length())
+	{
+		return NO_PROMOTION;
+	}
+
+	const int iPhase = atoi(szCurrentType.c_str() + iPhasePos + szPhaseMarker.length());
+	if (iPhase < 1 || iPhase >= 3)
+	{
+		return NO_PROMOTION;
+	}
+
+	CvString szNextType = szCurrentType.substr(0, iPhasePos);
+	szNextType += CvString::format("_PHASE_%d", iPhase + 1);
+
+	for (int i = 0; i < GC.getNumPromotionInfos(); ++i)
+	{
+		PromotionTypes eCandidate = (PromotionTypes)i;
+		const CvPromotionInfo& kCandidate = GC.getPromotionInfo(eCandidate);
+		if (kCandidate.isTactic() && strcmp(kCandidate.getType(), szNextType.c_str()) == 0)
+		{
+			return eCandidate;
+		}
+	}
+
+	return NO_PROMOTION;
+}
+
+static bool IsTacticPhaseOne(PromotionTypes ePromo)
+{
+	if (ePromo == NO_PROMOTION)
+	{
+		return false;
+	}
+
+	const CvPromotionInfo& kPromo = GC.getPromotionInfo(ePromo);
+	if (!kPromo.isTactic())
+	{
+		return false;
+	}
+
+	const char* szType = kPromo.getType();
+	if (szType == NULL)
+	{
+		return false;
+	}
+
+	const char* szSuffix = "_PHASE_1";
+	const size_t iTypeLen = strlen(szType);
+	const size_t iSuffixLen = strlen(szSuffix);
+
+	return iTypeLen >= iSuffixLen && strcmp(szType + iTypeLen - iSuffixLen, szSuffix) == 0;
+}
+*/
 // Public Functions...
 
 #define PASSWORD_DEFAULT (L"*****")
@@ -476,6 +549,7 @@ void CvDLLButtonPopup::OnEscape(CvPopup& popup, CvPopupInfo &info)
 	case BUTTONPOPUP_LOADUNIT:
 	case BUTTONPOPUP_LOAD_CARGO:
 	case BUTTONPOPUP_LEADUNIT:
+	//case BUTTONPOPUP_CHOOSE_TACTIC: // Ramstormp, PTSD, Tactics
 	case BUTTONPOPUP_DIPLOMACY:
 	case BUTTONPOPUP_FREE_COLONY:
 	case BUTTONPOPUP_PROMOTE:
@@ -675,6 +749,31 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 			}
 		}
 		break;
+		// Ramstormp, PTSD, Tactics - start
+// Ramstormp - data-driven choose tactic handler
+/*	case BUTTONPOPUP_CHOOSE_TACTIC:
+	{
+		CvSelectionGroup* pSelectionGroup = gDLL->getInterfaceIFace()->getSelectionList();
+		int iTactic = pPopupReturn->getButtonClicked();
+		if (iTactic >= 0 && pSelectionGroup != NULL)
+		{
+			CLLNode<IDInfo>* pUnitNode = pSelectionGroup->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = pSelectionGroup->getUnitNodeLoop(pUnitNode);
+				if (pLoopUnit != NULL)
+				{
+					// send the chosen tactic promotion/command to each unit
+					gDLL->sendDoCommand(pLoopUnit->getID(), COMMAND_CHOOSE_TACTIC, iTactic, -1, false);
+					// if you need a follow-up command (like PROMOTE does), send it here
+					// gDLL->sendDoCommand(pLoopUnit->getID(), COMMAND_PROMOTE, -1, -1, false);
+				}
+				pUnitNode = pSelectionGroup->nextUnitNode(pUnitNode);
+			}
+		}
+		break;
+	}
+	*/
 	case BUTTONPOPUP_RAZECITY:
 		if (pPopupReturn->getButtonClicked() == 1)
 		{
@@ -1343,7 +1442,61 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 			}
 		}
 		break;
+/*
+	case BUTTONPOPUP_CHOOSE_TACTIC:
+		{
+			const int iButton = pPopupReturn->getButtonClicked();
+			if (iButton < 0)
+			{
+				break;
+			}
 
+			if (iButton >= GC.getNumPromotionInfos())
+			{
+				break;
+			}
+
+			PromotionTypes eChosenPromotion = (PromotionTypes)iButton;
+			if (!IsTacticPhaseOne(eChosenPromotion))
+			{
+				break;
+			}
+
+			CvPlayer& kActivePlayer = GET_PLAYER(GC.getGameINLINE().getActivePlayer());
+			CvUnit* pChosenUnit = kActivePlayer.getUnit(info.getData2());
+			if (pChosenUnit != NULL)
+			{
+				if (pChosenUnit->canDoCommand(COMMAND_SET_TACTIC, eChosenPromotion, -1))
+				{
+					gDLL->sendDoCommand(pChosenUnit->getID(), COMMAND_SET_TACTIC, eChosenPromotion, -1, false);
+				}
+
+				break;
+			}
+
+			CvSelectionGroup* pSelectionGroup = kActivePlayer.getSelectionGroup(info.getData1());
+			if (pSelectionGroup == NULL)
+			{
+				pSelectionGroup = gDLL->getInterfaceIFace()->getSelectionList();
+			}
+
+			if (pSelectionGroup != NULL)
+			{
+				CLLNode<IDInfo>* pUnitNode = pSelectionGroup->headUnitNode();
+				while (pUnitNode != NULL)
+				{
+					CvUnit* pLoopUnit = pSelectionGroup->getUnitNodeLoop(pUnitNode);
+					pUnitNode = pSelectionGroup->nextUnitNode(pUnitNode);
+
+					if (pLoopUnit != NULL)
+					{
+						gDLL->sendDoCommand(pLoopUnit->getID(), COMMAND_SET_TACTIC, eChosenPromotion, -1, false);
+					}
+				}
+			}
+		}
+		break;
+*/
 	case BUTTONPOPUP_CHOOSE_GOODY:
 		if (pPopupReturn->getButtonClicked() == 1)
 		{
@@ -1740,6 +1893,11 @@ bool CvDLLButtonPopup::launchButtonPopup(CvPopup* pPopup, CvPopupInfo &info)
 	case BUTTONPOPUP_PROMOTE:
 		bLaunched = launchPromotionPopup(pPopup, info);
 		break;
+		/*
+	case BUTTONPOPUP_CHOOSE_TACTIC:
+		bLaunched = launchChooseTacticPopup(pPopup, info);
+		break;
+		*/
 	case BUTTONPOPUP_CHOOSE_GOODY:
 		bLaunched = launchChooseGoodyPopup(pPopup, info);
 		break;
@@ -1775,7 +1933,11 @@ bool CvDLLButtonPopup::launchButtonPopup(CvPopup* pPopup, CvPopupInfo &info)
 	case BUTTONPOPUP_NETWORK_OOS_MENU:
 		bLaunched = PopupButtonContainer<BUTTONPOPUP_NETWORK_OOS_MENU>::launch(pPopup, info);
 		break;
-
+		// Ramstormp, PTSD, Tactics - start
+	/*case BUTTONPOPUP_CHOOSE_TACTIC:
+		bLaunched = launchChooseTacticPopup(pPopup, info);
+		break;*/
+		// Ramstormp - end
 	default:
 		FAssert(false);
 		break;
@@ -2582,7 +2744,162 @@ bool CvDLLButtonPopup::launchLeadUnitPopup(CvPopup* pPopup, CvPopupInfo &info)
 
 	return (true);
 }
+// Ramstormp, PTSD, Tactics - start
+/*
+bool CvDLLButtonPopup::launchChooseTacticPopup(CvPopup* pPopup, CvPopupInfo& info)
+{
+	PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
+	if (ePlayer == NO_PLAYER)
+	{
+		return false;
+	}
 
+	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+
+	// Try to get a selection group from info; fall back to unit->getGroup() or UI selection list
+	CvSelectionGroup* pSelectionGroup = kPlayer.getSelectionGroup(info.getData1());
+	if (pSelectionGroup == NULL)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(info.getData2());
+		if (pUnit != NULL)
+		{
+			pSelectionGroup = pUnit->getGroup();
+		}
+	}
+
+	if (pSelectionGroup == NULL)
+	{
+		// getSelectionList returns a CvSelectionGroup* in many builds; if not, this will be NULL and we fallback to interface selection list snapshot below
+		pSelectionGroup = gDLL->getInterfaceIFace()->getSelectionList();
+	}
+
+	// Header + cancel button
+	gDLL->getInterfaceIFace()->popupSetHeaderString(pPopup, gDLL->getText("TXT_KEY_POPUP_CHOOSE_TACTIC"));
+	gDLL->getInterfaceIFace()->popupAddGenericButton(
+		pPopup,
+		gDLL->getText("TXT_KEY_NEVER_MIND"),
+		ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(),
+		-1,
+		WIDGET_GENERAL
+	);
+
+	// Build a stable snapshot of units to iterate safely
+	std::vector<CvUnit*> aUnits;
+
+	if (pSelectionGroup != NULL)
+	{
+		// Iterate the group's internal node list safely
+		CLLNode<IDInfo>* pNode = pSelectionGroup->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pSelectionGroup->nextUnitNode(pNode);
+			if (pLoopUnit != NULL)
+				aUnits.push_back(pLoopUnit);
+		}
+	}
+	else
+	{
+		// Fallback: snapshot the interface selection list
+		CLLNode<IDInfo>* pNode = gDLL->getInterfaceIFace()->headSelectionListNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = gDLL->getInterfaceIFace()->nextSelectionListNode(pNode);
+			if (pLoopUnit != NULL)
+				aUnits.push_back(pLoopUnit);
+		}
+	}
+
+	if (aUnits.empty())
+	{
+		return false;
+	}
+
+	int iNumTactics = 0;
+
+	// Iterate promotions and add a button for each tactic that at least one unit can use
+	for (int iPromo = 0; iPromo < GC.getNumPromotionInfos(); ++iPromo)
+	{
+		PromotionTypes ePromo = (PromotionTypes)iPromo;
+
+		const CvPromotionInfo& kPromo = GC.getPromotionInfo(ePromo);
+
+		if (!IsTacticPhaseOne(ePromo))
+			continue;
+
+		// Check snapshot for any unit that can use this tactic
+		bool bCanUseTactic = false;
+		for (size_t i = 0; i < aUnits.size(); ++i)
+		{
+			CvUnit* pLoopUnit = aUnits[i];
+			if (pLoopUnit != NULL && pLoopUnit->canDoCommand(COMMAND_SET_TACTIC, ePromo, -1))
+			{
+				bCanUseTactic = true;
+				break;
+			}
+		}
+
+		if (!bCanUseTactic)
+			continue;
+
+		// Safe art fallback
+		const char* pszArt = kPromo.getButton();
+		if (pszArt == NULL || strlen(pszArt) == 0)
+		{
+			pszArt = ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath();
+		}
+
+		gDLL->getInterfaceIFace()->popupAddGenericButton(
+			pPopup,
+			gDLL->getText(kPromo.getTextKeyWide()),
+			pszArt,
+			iPromo,
+			WIDGET_HELP_PROMOTION,
+			iPromo,
+			-1
+		);
+
+		PromotionTypes ePreviewPromo = GetSingleChildPromotionDirect(ePromo);
+		while (ePreviewPromo != NO_PROMOTION && GC.getPromotionInfo(ePreviewPromo).isTactic())
+		{
+			const CvPromotionInfo& kPreviewPromo = GC.getPromotionInfo(ePreviewPromo);
+			const char* pszPreviewArt = kPreviewPromo.getButton();
+			if (pszPreviewArt == NULL || strlen(pszPreviewArt) == 0)
+			{
+				pszPreviewArt = pszArt;
+			}
+
+			CvWString szPreviewText = L"   ";
+			szPreviewText += gDLL->getText(kPreviewPromo.getTextKeyWide());
+
+			gDLL->getInterfaceIFace()->popupAddGenericButton(
+				pPopup,
+				szPreviewText,
+				pszPreviewArt,
+				-1,
+				WIDGET_HELP_PROMOTION,
+				ePreviewPromo,
+				-1,
+				false
+			);
+
+			ePreviewPromo = GetSingleChildPromotionDirect(ePreviewPromo);
+		}
+
+		++iNumTactics;
+	}
+
+	if (iNumTactics == 0)
+	{
+		return false;
+	}
+
+	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
+	return true;
+}
+*/
+// Ramstormp - end
 bool CvDLLButtonPopup::launchConfirmMenu(CvPopup *pPopup, CvPopupInfo &info)
 {
 	if(info.getData1() == 2) //retire

@@ -212,6 +212,7 @@
 		<ButtonPopupType>BUTTONPOPUP_PURCHASE_AFRICA_UNIT</ButtonPopupType> <!-- TRIANGLETRADE 10/15/08 by DPII -->
 		<ButtonPopupType>BUTTONPOPUP_PURCHASE_PORT_ROYAL_UNIT</ButtonPopupType> <!-- R&R, ray, Port Royal -->
 		<ButtonPopupType>BUTTONPOPUP_SELECT_YIELD_TRADE_MAX_AMOUNT</ButtonPopupType>
+		<ButtonPopupType>BUTTONPOPUP_CHOOSE_TACTIC</ButtonPopupType>
 		<ButtonPopupType>BUTTONPOPUP_ACHIEVEMENTS</ButtonPopupType> <!-- PatchMod: Achievements -->
 		<ButtonPopupType>BUTTONPOPUP_GOTO_MENU</ButtonPopupType> <!-- TAC - Goto Menu - koma13 -->
 		<ButtonPopupType>BUTTONPOPUP_TEACHER_LIST</ButtonPopupType> <!-- Teacher List - Nightinggale -->

@@ -38,7 +38,7 @@ protected:
 	static void triggerWars();
 	// </kekm.26>
 	void triggerDefensivePacts(TeamTypes eTarget, bool bNewDiplo); // advc
-
+	std::vector<int> m_aiFatherRandomModifier; // Ramstormp, PTSD, Randomize father costs
 public:
 	void addTeam(TeamTypes eTeam);
 	void shareItems(TeamTypes eTeam);

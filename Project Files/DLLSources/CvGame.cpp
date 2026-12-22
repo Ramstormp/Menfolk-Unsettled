@@ -2137,7 +2137,16 @@ void CvGame::selectionListMove(CvPlot* pPlot, bool bAlt, bool bShift, bool bCtrl
 	{
 		return;
 	}
-
+	// Ramstorm, PTSD, Claude, Expeditions: explain why a move into unexplored territory is refused - start
+	if (pHeadSelectedUnit->isExpeditionBlocked(*pPlot))
+	{
+		gDLL->UI().addPlayerMessage(getActivePlayer(), true, GC.getEVENT_MESSAGE_TIME(),
+			gDLL->getText("TXT_KEY_EXPEDITION_BLOCKED",
+				pHeadSelectedUnit->getExpeditionCost(*pPlot),
+				GET_PLAYER(getActivePlayer()).getExpeditionPoints()),
+			"AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, NULL, COLOR_RED);
+	}
+	// Ramstormp - end
 	if (bAlt)
 	{
 		gDLL->getInterfaceIFace()->selectGroup(pHeadSelectedUnit, false, false, true);

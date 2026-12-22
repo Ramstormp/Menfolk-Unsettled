@@ -33,7 +33,7 @@ const TCHAR* CONST_ICON_PATHS[][2] = {
 	{ "BoolOff"      ,  "Art/Interface/Buttons/Units/Medallion_CantMove.dds" },
 	{ "Clone"        ,  "Art/Interface/MainScreen/CityScreen/hurry_commerce.dds" },
 	{ "DefaultButton",  "Art/Buttons/Tech_Categorys/NativeCat.dds" },
-	{ "DeleteElement", ",Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,4" },
+	{ "DeleteElement", ",Art/Interface/Buttons/Builds_LeaderHeads_Specialists_Atlas.dds,8,4" },
 	{ "DirClosed"    ,  "Art/Interface/Screens/City_Management/ArrowLEFT.dds" },
 	{ "DirOpen"      ,  "Art/Interface/Screens/City_Management/ArrowRIGHT.dds" },
 	{ "IntUpArrow"   ,  "Art/Interface/Buttons/up_arrow.dds" },

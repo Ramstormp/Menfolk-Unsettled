@@ -642,5 +642,39 @@
             <bVisible>1</bVisible>
             <Button>Art/Interface/Game Hud/Actions/MaxTradeAmount.dds</Button>
         </CommandInfo>
+		<CommandInfo>
+			<Type>COMMAND_CHOOSE_TACTIC</Type>
+			<Description>TXT_KEY_COMMAND_CHOOSE_TACTIC</Description>
+			<Help>TXT_KEY_COMMAND_CHOOSE_TACTIC_HELP</Help>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Game Hud/Actions/MaxTradeAmount.dds</Button>
+		</CommandInfo>
+		<CommandInfo>
+			<Type>COMMAND_SET_TACTIC</Type>
+			<Description>TXT_KEY_COMMAND_SET_TACTIC</Description>
+			<Help>TXT_KEY_COMMAND_SET_TACTIC_HELP</Help>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Game Hud/Actions/MaxTradeAmount.dds</Button>
+		</CommandInfo>
 	</CommandInfos>
 </Civ4CommandInfos>

@@ -144,7 +144,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROFESSION_BLACKSMITH</Tag>
 		<English>
-			<Text>Toolsmith:Toolsmiths</Text>
+			<Text>Blacksmith:Blacksmiths</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -193,7 +193,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROFESSION_BLADESMITH</Tag>
 		<English>
-			<Text>Bladesmith:Bladesmiths</Text>
+			<Text>Bloomer:Bloomers</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -208,12 +208,41 @@
 			<Plural>0:1</Plural>
 		</German>
 		<Italian>
-			<Text>Bladesmith:Bladesmiths</Text>
+			<Text>Bloomer:Bloomers</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</Italian>
 		<Spanish>
-			<Text>Bladesmith:Bladesmiths</Text>
+			<Text>Bloomer:Bloomers</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</Spanish>
+		<Russian>Кузнец (клинки):Кузнецы (клинки)</Russian>
+	</TEXT>
+		<TEXT>
+		<Tag>TXT_KEY_PROFESSION_SMELTER</Tag>
+		<English>
+			<Text>Smelter:Smelters</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</English>
+		<French>
+			<Text>Forgeron d'armes:Forgerons d'armes</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</French>
+		<German>
+			<Text>Klingenschmied:Klingenschmiede</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</German>
+		<Italian>
+			<Text>Bloomer:Bloomers</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Bloomer:Bloomers</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</Spanish>
@@ -221,7 +250,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROFESSION_BLADESMITH_HELP</Tag>
-		<English>????</English>
+		<English>???</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROFESSION_BLADESMITH_PEDIA</Tag>
@@ -233,7 +262,25 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROFESSION_BLADESMITH_STRATEGY</Tag>
-		<English>You can convert [LINK=YIELD_ORE]ore[\LINK] into [LINK=YIELD_BLADES]blades[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]bladesmith[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]blacksmith's house[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]master blacksmith[\LINK] to this profession, the output of blades is doubled as long as enough ore is available.[PARAGRAPH:2]For more information, see [LINK=CONCEPT_GUNS]Guns, Cannons and Blades[\LINK]</English>
+		<English>You can convert [LINK=YIELD_ORE]Ore[\LINK] into [LINK=YIELD_BLADES]Iron[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]iron bloomer[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]blacksmith's house[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]master blacksmith[\LINK] to this profession, the output of iron is doubled as long as enough ore and peat is available.</English>
+		<French>You can convert [LINK=YIELD_ORE]Ore[\LINK] into [LINK=YIELD_BLADES]Blades[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]Bladesmith[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]Blacksmith's House[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]Master Blacksmith[\LINK] to this profession, the output of Blades is even doubled, as long as enough Ore is available.</French>
+		<German>Man kann [LINK=YIELD_ORE]Eisenerz[\LINK] in [LINK=YIELD_BLADES]Klingenwaffen[\LINK] umwandeln, wenn man einem Siedler den Beruf des [LINK=PROFESSION_BLADESMITH]Klingenschmieds[\LINK] zuweist, welcher in der [LINK=BUILDING_BLACKSMITH_HOUSE]Dorfschmiede[\LINK] oder einer ihrer Ausbauten ausgeübt wird. Wird dieser Beruf einem [LINK=UNIT_BLACKSMITH]Meister-Schmied[\LINK] zugewiesen, so erhöht sich die Produktion der Klingen um das doppelte, so lange genug Eisenerz verfügbar ist.</German>
+	</TEXT>
+		<TEXT>
+		<Tag>TXT_KEY_PROFESSION_SMELTER_HELP</Tag>
+		<English>???</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROFESSION_SMELTER_PEDIA</Tag>
+		<English>The skilled blacksmith is as much a musician as a craftsman. Heating, hammering, and cooling the raw metal demands a rhythm that can only be learned through years of practice. Imagine a colonial army without swords, knives or pikes, and you begin to see why a skilled blacksmith is critical to the defence of a growing colony.</English>
+		<French>Le forgeron expérimenté est autant musicien qu'artisan. Chauffer, marteler et refroidir le métal brut se font selon un rythme qui ne peut être atteint qu'à travers des années de pratique. Imaginez-vous en train d'essayer de construire une maison sans clou, marteau ni scie, ou de défricher un champ sans hache, et vous comprendrez pourquoi les forgerons expérimentés sont essentiels au succès d'une colonie naissante.</French>
+		<German>Ein fähiger Schmied ist ebenso Musiker wie Handwerker. Das Erhitzen, Schlagen und Kühlen des rohen Metalls verlangt nach einem steten Rhythmus, der nur in den Jahren der Ausbildung erlernt werden kann. Wenn man sich vorstellt, wie ein Haus ohne Nägel, Hämmer und Sägen gebaut oder wie ein Wald ohne Axt gelichtet werden soll, begreift man schnell, warum ein Schmied für den Erfolg einer wachsenden Kolonie unerlässlich ist.</German>
+		<Italian>Un abile fabbro è tanto musicista quanto artigiano. Riscaldare, martellare e raffreddare il metallo grezzo richiede un ritmo che si può imparare solamente attraverso anni di pratica. Immagina di dover costruire una casa senza chiodi, martelli o seghe, o di dover abbattere un albero senza un'ascia, e comincerai a capire perché un abile fabbro è fondamentale per il successo di una colonia in crescita.</Italian>
+		<Spanish>El habilidoso Herrero tiene tanto de artesano como de músico. El calentamiento, martilleo y enfriamiento del metal necesita de un ritmo concreto que solo puede conseguirse con años de práctica. Solo hay que intentar imaginar cómo construir una casa sin clavos, martillos o sierras o cómo desbrozar un campo sin un hacha para empezar a darse cuenta de por qué un buen Herrero es indispensable para que una colonia prospere.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROFESSION_SMELTER_STRATEGY</Tag>
+		<English>You can convert [LINK=YIELD_ORE]ore[\LINK] into [LINK=YIELD_BLADES]iron[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]smelter[\LINK] profession after the 17th century in the [LINK=BUILDING_BLACKSMITH_HOUSE]blacksmith's house[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]master blacksmith[\LINK] to this profession, the output of iron is doubled as long as enough ore and charcoal is available.</English>
 		<French>You can convert [LINK=YIELD_ORE]Ore[\LINK] into [LINK=YIELD_BLADES]Blades[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]Bladesmith[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]Blacksmith's House[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]Master Blacksmith[\LINK] to this profession, the output of Blades is even doubled, as long as enough Ore is available.</French>
 		<German>Man kann [LINK=YIELD_ORE]Eisenerz[\LINK] in [LINK=YIELD_BLADES]Klingenwaffen[\LINK] umwandeln, wenn man einem Siedler den Beruf des [LINK=PROFESSION_BLADESMITH]Klingenschmieds[\LINK] zuweist, welcher in der [LINK=BUILDING_BLACKSMITH_HOUSE]Dorfschmiede[\LINK] oder einer ihrer Ausbauten ausgeübt wird. Wird dieser Beruf einem [LINK=UNIT_BLACKSMITH]Meister-Schmied[\LINK] zugewiesen, so erhöht sich die Produktion der Klingen um das doppelte, so lange genug Eisenerz verfügbar ist.</German>
 	</TEXT>

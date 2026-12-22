@@ -335,7 +335,7 @@ def applySecondCity2(argsList):
 	if not player.isHuman():
 		city = player.firstCity(True)[0]
 	Speed = gc.getGameSpeedInfo(CyGame().getGameSpeedType())
-	iYield1 = gc.getInfoTypeForString("YIELD_BLADES")
+	iYield1 = gc.getInfoTypeForString("YIELD_TOOLS")
 	city.changeYieldStored(iYield1, event.getGenericParameter(1)*Speed.getTrainPercent()/100)
 	iYield2 = gc.getInfoTypeForString("YIELD_BAKERY_GOODS")
 	city.changeYieldStored(iYield2, event.getGenericParameter(2)*Speed.getTrainPercent()/100)
@@ -349,7 +349,7 @@ def getHelpSecondCity2(argsList):
 	king = gc.getPlayer(eking)
 	city = player.getCity(kTriggeredData.iCityId)
 	Speed = gc.getGameSpeedInfo(CyGame().getGameSpeedType())
-	iYield1 = gc.getInfoTypeForString("YIELD_BLADES")
+	iYield1 = gc.getInfoTypeForString("YIELD_TOOLS")
 	iYield2 = gc.getInfoTypeForString("YIELD_BAKERY_GOODS")
 	szHelp = localText.getText("TXT_KEY_EVENT_SECONDCOLONY_2_HELP", (king.getCivilizationAdjectiveKey(), ))
 	if event.getGenericParameter(1) <> 0 :

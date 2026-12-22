@@ -51,6 +51,7 @@ private:
 	bool launchLoadUnitPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchLoadCargoPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchLeadUnitPopup(CvPopup* pPopup, CvPopupInfo &info);
+	//bool launchChooseTacticPopup(CvPopup* pPopup, CvPopupInfo& info); // Ramstormp, PTSD, Tactics
 	bool launchConfirmMenu(CvPopup *pPopup, CvPopupInfo &info);
 	bool launchPythonScreen(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchMovie(CvPopup* pPopup, CvPopupInfo &info);

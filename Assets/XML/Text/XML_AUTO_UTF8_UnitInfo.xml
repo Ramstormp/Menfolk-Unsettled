@@ -375,7 +375,7 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_UNIT_BLADES</Tag>
-        <English>Blades</English>
+        <English>Iron</English>
         <French>
             <Text>Sabres</Text>
             <Gender>Male</Gender>
@@ -6420,7 +6420,7 @@
     <TEXT>
         <Tag>TXT_KEY_UNIT_TOOLS</Tag>
         <English>
-            <Text>Tools</Text>
+            <Text>Hardware</Text>
             <Gender>Male</Gender>
             <Plural>1</Plural>
         </English>

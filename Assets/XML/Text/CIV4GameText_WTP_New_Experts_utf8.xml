@@ -1579,7 +1579,7 @@
 	<!-- POTTER -->
 	<TEXT>
 		<Tag>TXT_KEY_UNITCLASS_POTTER</Tag>
-		<English>Master Potter:Master Potters</English>
+		<English>Master Brickmaster:Master Brickmakers</English>
 		<French>
 			<Text>Maître potier:Maîtres potiers</Text>
 			<Gender>Male</Gender>
@@ -1604,7 +1604,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POTTER</Tag>
-		<English>Master Potter:Master Potters</English>
+		<English>Master Brickmaker:Master Brickmakers</English>
 		<French>
 			<Text>Maître potier:Maîtres potiers</Text>
 			<Gender>Male</Gender>

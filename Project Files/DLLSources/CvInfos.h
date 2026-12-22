@@ -226,6 +226,7 @@ public:
 	PromotionTypes getIndex() const { return m_eIndex; }
 	bool hideFromPedia() const;
 	bool isNotEarnedByXP() const; //WTP, ray, Promotions not earned by XP
+	//bool isTactic() const; // Ramstormp, PTSD, Tactics
 	int getPrereqPromotion() const;
 	void setPrereqPromotion(int i);
 	int getPrereqOrPromotion1() const;
@@ -330,6 +331,7 @@ protected:
 	int m_iExperiencePercent;
 	bool m_bHideFromPedia;
 	bool m_bNotEarnedByXP; //WTP, ray, Promotions not earned by XP
+	//bool m_bIsTactic; // Ramstormp, PTSD, Tactics
 	bool m_bLeader;
 	bool m_bNegativePromotion; //WTP, ray Negative Promotions - START
 	bool m_bBlitz;
@@ -412,6 +414,7 @@ public:
 	int getNumYieldsProduced() const;
 	int getYieldsConsumed(int i) const;
 	int getNumYieldsConsumed() const;
+	int getYieldsConsumedPercent() const; // Ramstormp, PTSD, Profession Yields Consumed Percent
 	// R&R, ray , MYCP partially based on code of Aymerick - END
 	int getGameYearAvailable() const; // Ramstormp, PTSD, Profession Year Availability
 	const InfoArray<YieldTypes, int>& getYieldDemands() const;
@@ -481,6 +484,8 @@ protected:
 	// R&R, ray , MYCP partially based on code of Aymerick - START
 	std::vector<int> m_aiYieldsProduced;
 	std::vector<int> m_aiYieldsConsumed;
+	int m_iYieldsConsumedPercent; // Ramstomp, PTSD, Profession Yields Consumed Percent
+	//InfoArray<ProfessionTypes, int> m_info_YieldsConsumedPercent; // Ramstomp, PTSD, Profession Yields Consumed Percent - perhaps use this instead
 	// R&R, ray , MYCP partially based on code of Aymerick - END
 	int m_iGameYearAvailable; 	// Ramstormp, PTSD, Profession Year Availability
 	bool m_bHideFromPedia; // Ramstormp, PTSD, Hide Native Professions
@@ -928,6 +933,7 @@ protected:
 	int m_iProductionWhenUsed; // WTP, ray, Construction Supplies - START
 	int m_iExpeditionSuppliesWhenUsed; // Ramstormp, PTSD, Expedition Supplies
 	int m_iEuropeCost;
+	int m_iYieldsConsumedPercent; // Ramstormp, PTSD, Profession Yields Consumed Percent
 	int m_iGameYearAvailable; // Ramstormp, PTSD, Unit Year Availability
 	int m_iEuropeCostIncrease;
 	/*** TRIANGLETRADE 10/24/08 by DPII ***/

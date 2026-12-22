@@ -53,6 +53,14 @@
     <Tag>TXT_KEY_GAMEOPTION_4_PLOT_BORDERS_HELP</Tag>
     <English>New cities begin with 5 rather than 9 plots (cross shaped borders); and borders grow less expansively</English>
   </TEXT>
+    <TEXT>
+    <Tag>TXT_KEY_GAMEOPTION_RANDOMIZE_FOUNDING_FATHER_POINTS</Tag>
+    <English>Randomize Founding Father Point Costs</English>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_GAMEOPTION_RANDOMIZE_FOUNDING_FATHER_POINTS_HELP</Tag>
+    <English>Founding Fathers Points Vary Within a +/- 50% Range of Regular Requirements</English>
+  </TEXT>
   <TEXT>
     <Tag>TXT_KEY_GOODY_EMPTY</Tag>
     <English>Empty</English>
@@ -229,6 +237,14 @@
         <English>Supplies were Added to the Next Expedition</English>
     </TEXT>
 	<TEXT>
+        <Tag>TXT_KEY_UNIT_EXPEDITION_SUPPLIES_PEDIA</Tag>
+        <English>A colonial charter was a formal legal instrument—often issued as letters patent by a monarch—that granted an individual, proprietary group, or joint-stock company the exclusive right to explore, claim, and govern a specified territory. Logistical implementation was dictated by the severe cargo constraints of wooden sailing vessels. Outfitting an expedition required calculating precise ratios of non-perishable rations, tools, and trade goods to sustain colonists for six to twelve months</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_UNIT_EXPEDITION_SUPPLIES_STRATEGY</Tag>
+        <English>Expedition Charter and Supplies may be purchased as a unit in the European market, and then be activated and in that way distributed as soon as the unit approaches the New World. The supplies will increase and speed up the amount of exploration that can be accomplished in the New World.</English>
+    </TEXT>
+	<TEXT>
         <Tag>TXT_KEY_PROMOTION_TERRAIN_MOVEMENT_COST_MODIFIER_TEXT</Tag>
         <English>Movement Cost Reduced in %s1</English>
     </TEXT>
@@ -254,7 +270,7 @@
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_PROFESSION_PEMMICAN_MAKER_PEDIA</Tag>
-       	<English>Trading people of mixed ancestry and becoming known as the Métis would go southwest onto the prairie in Red River carts, [NEWLINE]slaughter bison, convert it into pemmican, and carry it north to trade from settlements they would make adjacent to North West Company posts.</English>
+       	<English>Trading people of mixed ancestry becoming known as the Métis would go southwest onto the prairie in Red River carts, [NEWLINE]slaughter bison, convert it into pemmican, and carry it north to trade from settlements they would make adjacent to North West Company posts.</English>
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_PROFESSION_PEMMICAN_MAKER_STRATEGY</Tag>
@@ -458,7 +474,7 @@
 	</TEXT>
 	<TEXT>
         <Tag>TXT_KEY_BUILDING_FIKA_BREAK_PEDIA</Tag>
-        <English>Coffee consumption faced opposition in its early years. Critics such as Carl Linnaeus warned of its health effects,[NEWLINE] advocating for herbal alternatives, while economic concerns, including the negative balance of trade caused by the importing of exotic 'luxuries' including coffee,[NEWLINE] led to government bans. King Gustav III opposed coffee, commissioning an experiment on its effects.[NEWLINE] Between 1756 and 1823, coffee was prohibited on five occasions,[NEWLINE] but these bans were largely ineffective. Coffee consumption continued, with underground societies known as "coffee guilds" forming during prohibition periods.[NEWLINE] Restrictions ended in 1823.</English>
+        <English>Coffee consumption faced opposition in its early years. Critics such as Carl Linnaeus warned of its health effects,[NEWLINE] advocating for herbal alternatives, while economic concerns, including the negative balance of trade caused by the importing of exotic 'luxuries' including coffee,[NEWLINE] led to government bans. King Gustav III opposed coffee, commissioning an experiment on its effects.[NEWLINE] Between 1756 and 1823, coffee was prohibited on five occasions,[NEWLINE] but these bans were largely ineffective. Coffee consumption continued, with underground societies known as "coffee guilds" forming during prohibition periods.[NEWLINE] Restrictions ended in 1823. Fika was initially a code word - the Swedish word for coffee scrambled, to announce that an illegal coffee break was about to be had.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FIKA_BREAK_STRATEGY</Tag>
@@ -557,5 +573,309 @@
 	<TEXT>
 		<Tag>SELL_CAP_REACHED</Tag>
 		<English>The market capacity for %s2 has reached its maximum level.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITACTION_TACTIC_ATTACK</Tag>
+		<English>Attack Tactic</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_UNITACTION_TACTIC_DEFEND</Tag>
+		<English>Defend Tactic</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_UNITACTION_TACTIC_CARACOLE</Tag>
+		<English>Caracole</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_UNITACTION_TACTIC_AMBUSCADE</Tag>
+		<English>Ambuscade</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_UNITACTION_TACTIC_PIKESHOT</Tag>
+		<English>Pike and Shot</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_ATTACK</Tag>
+		<English>Attack Tactic</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_DEFEND</Tag>
+		<English>Defend Tactic</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_CARACOLE</Tag>
+		<English>Caracole</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_AMBUSCADE</Tag>
+		<English>Ambuscade</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_UNITACTION_TACTIC_PIKESHOT</Tag>
+		<English>Pike and Shot</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_ATTACK_PHASE_1</Tag>
+		<English>Attack Tactic</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_DEFEND_PHASE_1</Tag>
+		<English>Defend Tactic</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_CARACOLE_PHASE_1</Tag>
+		<English>Caracole</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_AMBUSCADE_PHASE_1</Tag>
+		<English>Ambuscade</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_UNITACTION_TACTIC_PIKESHOT_PHASE_1</Tag>
+		<English>Pike and Shot</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_ATTACK_PHASE_2</Tag>
+		<English>Attack Tactic</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_DEFEND_PHASE_2</Tag>
+		<English>Defend Tactic</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_CARACOLE_PHASE_2</Tag>
+		<English>Caracole</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_AMBUSCADE_PHASE_2</Tag>
+		<English>Ambuscade</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_UNITACTION_TACTIC_PIKESHOT_PHASE_2</Tag>
+		<English>Pike and Shot</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_ATTACK_PHASE_3</Tag>
+		<English>Attack Tactic</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_DEFEND_PHASE_3</Tag>
+		<English>Defend Tactic</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_CARACOLE_PHASE_3</Tag>
+		<English>Caracole</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TACTIC_AMBUSCADE_PHASE_3</Tag>
+		<English>Ambuscade</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_UNITACTION_TACTIC_PIKESHOT_PHASE_3</Tag>
+		<English>Pike and Shot</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTACK_PHASE_1</Tag>
+		<English>Attack Tactic I</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTACK_PHASE_2</Tag>
+		<English>Attack Tactic II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTACK_PHASE_3</Tag>
+		<English>Attack Tactic III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DEFEND_PHASE_1</Tag>
+		<English>Defend Tactic I</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DEFEND_PHASE_2</Tag>
+		<English>Defend Tactic II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DEFEND_PHASE_3</Tag>
+		<English>Defend Tactic III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CARACOLE_PHASE_1</Tag>
+		<English>Caracole I</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CARACOLE_PHASE_2</Tag>
+		<English>Caracole II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CARACOLE_PHASE_3</Tag>
+		<English>Caracole III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AMBUSCADE_PHASE_1</Tag>
+		<English>Ambuscade I</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AMBUSCADE_PHASE_2</Tag>
+		<English>Ambuscade II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AMBUSCADE_PHASE_3</Tag>
+		<English>Ambuscade III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PIKESHOT_PHASE_1</Tag>
+		<English>Pike and Shot I</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PIKESHOT_PHASE_2</Tag>
+		<English>Pike and Shot II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PIKESHOT_PHASE_3</Tag>
+		<English>Pike and Shot III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_CHOOSE_TACTIC</Tag>
+		<English>Choose Tactic</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_CHOOSE_TACTIC_HELP</Tag>
+		<English>Choose a Tactic (usually lasts 3 turns)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_SET_TACTIC</Tag>
+		<English>Set Tactic</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_SET_TACTIC_HELP</Tag>
+		<English>Apply the selected tactic.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_CHOOSE_TACTIC</Tag>
+		<English>Choose Tactic</English>
+	</TEXT>
+		<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_ADVANCED_FARM</Tag>
+		<English>Advanced Farm</English>
+		<French>
+			<Text>Grande ferme</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Große Farm</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Large Farm</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Large Farm</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+		<Russian>Большая ферма</Russian>
+	</TEXT>
+		<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_ADVANCED_FRUIT_PLANTATION</Tag>
+		<English>Advanced Fruit Plantation</English>
+		<French>
+			<Text>Grande plantation de fruits</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Große Obstplantage</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Grande piantagione di frutos</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Gran plantación de frutos</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+		<Russian>Большая фруктовая плантация</Russian>
+	</TEXT>
+			<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_ADVANCED_PLANTATION</Tag>
+		<English>Advanced Plantation</English>
+		<French>
+			<Text>Grande plantation</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Große Plantage</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Grande piantagione</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Gran plantación</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+		<Russian>Большая фруктовая плантация</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_ADVANCED_VINEYARD</Tag>
+		<English>Advanced Vineyard</English>
+		<French>
+			<Text>Advanced Vigne</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Advanced Weinberg</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Advanced Vineyard:Advanced Vineyards</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Advanced Vineyard:Advanced Vineyards</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</Spanish>
+		<Russian>Advanced Виноградник</Russian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EXPEDITION_BLOCKED</Tag>
+		<English>You cannot move into that plot until the next Expedition is chartered and supplied.</English>
 	</TEXT>
 </Civ4GameText>

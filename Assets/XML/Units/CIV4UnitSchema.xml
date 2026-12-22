@@ -846,6 +846,7 @@
 	<ElementType name="YieldsConsumed" content="eltOnly">
 		<element type="YieldType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="iYieldsConsumedPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="ProfessionInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -881,6 +882,7 @@
 		<element type="FreePromotions"/>
 		<element type="YieldsProduced"/>
 		<element type="YieldsConsumed"/>
+		<element type="iYieldsConsumedPercent" minOccurs="0"/>
 		<element type="Button" maxOccurs="*"/>
 		<element type="bUseLbD"/>
 		<element type="ExpertUnit"/>

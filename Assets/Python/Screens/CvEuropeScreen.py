@@ -112,7 +112,7 @@ class CvEuropeScreen:
 		if (self.iEmbargoDenominator == 0):
 			self.iEmbargoDenominator = 1
 		self.iVideo = 1					# show sea gulls every x turns
-		self.iPlotDebug = 0     	    # show plot coordinates in transport tool tips
+		self.iPlotDebug = 0				# show plot coordinates in transport tool tips
 
 		## Europe Screen Configuration END
 
@@ -183,7 +183,7 @@ class CvEuropeScreen:
 		self.SKY_H = self.YResolution * 23 / 100
 
 		self.NUM_YIELDS = len(self.YieldList)
-		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary START
+		## R&R, Robert Surcouf,	 Multiple rows of Yields if necessary START
 		#self.NUM_YIELDS_IN_A_ROW = 26 -> Two rows if num > 26
 		self.NUM_YIELDS_IN_A_ROW = 33
 
@@ -203,7 +203,7 @@ class CvEuropeScreen:
 		#self.BOX_X = (self.XResolution - self.BOX_W * self.NUM_YIELDS) / 2
 		self.BOX_Y = self.YResolution -3* self.BOX_H  -self.STANDARD_MARGIN + 25
 		#self.BOX_Y = self.YResolution - self.BOX_H - self.STANDARD_MARGIN
-		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary END
+		## R&R, Robert Surcouf,	 Multiple rows of Yields if necessary END
 		self.INBOUND_SHIP_W = self.YResolution / 20
 		self.INBOUND_SHIP_H = self.INBOUND_SHIP_W * 7 / 4
 		self.INBOUND_X = 0
@@ -215,11 +215,11 @@ class CvEuropeScreen:
 		self.OUTBOUND_SHIP_H = self.OUTBOUND_SHIP_W * 7 / 4
 		self.OUTBOUND_X = 0
 		self.OUTBOUND_Y = self.INBOUND_Y + self.INBOUND_H / 2
-		self.OUTBOUND_W = self.XResolution  * 2 / 3
+		self.OUTBOUND_W = self.XResolution	* 2 / 3
 		self.OUTBOUND_H = self.OUTBOUND_SHIP_H * 7 / 4
 
 		self.CARGO_ICON_SIZE = self.XResolution / 26
-		self.CARGO_SPACING  = self.CARGO_ICON_SIZE + 2
+		self.CARGO_SPACING	= self.CARGO_ICON_SIZE + 2
 
 		self.INPORT_SHIP_W = self.YResolution / 3
 		self.INPORT_SHIP_H = self.INPORT_SHIP_W * 7 / 4
@@ -294,14 +294,20 @@ class CvEuropeScreen:
 
 		# show background
 		if not self.iThisWinter:
+
 			if self.iVideo > 0 and iCurrentTurn % self.iVideo == 0 and not CyUserProfile().getGraphicOption(GraphicOptionTypes.GRAPHICOPTION_NO_MOVIES):
 				screen.playMovie("Art/Interface/Screens/Europe/intro.bik", 0, 0, self.XResolution, self.YResolution * 23 / 100, 0)
 				screen.addDDSGFC("EuropeScreenBackground", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_BACKGROUND").getPath(), 0, 0, self.XResolution, self.YResolution, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+				screen.addDDSGFC("DockOverlay", "Art/Interface/Screens/Europe/DockOverlay.dds", 0, 0, self.XResolution, self.YResolution, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setHitTest("DockOverlay", HitTestTypes.HITTEST_NOHIT)
 			else:
 				screen.addDDSGFC("EuropeScreenBackground", "Art/Interface/Screens/Europe/FullBackground.dds", 0, 0, self.XResolution, self.YResolution, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-
+				screen.addDDSGFC("DockOverlay", "Art/Interface/Screens/Europe/DockOverlay.dds", 0, 0, self.XResolution, self.YResolution, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setHitTest("DockOverlay", HitTestTypes.HITTEST_NOHIT)
 		else:
-			screen.addDDSGFC("EuropeScreenBackground", "Art/Interface/Screens/Europe/BackgroundWinter.dds", 0, 0, self.XResolution, self.YResolution, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.addDDSGFC("EuropeScreenBackground", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_BACKGROUND_WINTER").getPath(), 0, 0, self.XResolution, self.YResolution, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.addDDSGFC("DockOverlayWinter", "Art/Interface/Screens/Europe/DockOverlayWinter.dds", 0, 0, self.XResolution, self.YResolution, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setHitTest("DockOverlayWinter", HitTestTypes.HITTEST_NOHIT)
 
 		# InBound
 		screen.addScrollPanel("InBoundList", u"", self.INBOUND_X, self.INBOUND_Y, self.INBOUND_W, self.INBOUND_H, PanelStyles.PANEL_STYLE_MAIN, False, WidgetTypes.WIDGET_GENERAL, -1, -1 )
@@ -340,8 +346,8 @@ class CvEuropeScreen:
 		# Purchase
 		if (gc.getPlayer(gc.getGame().getActivePlayer()).canTradeWithEurope()):
 			# screen.addUnitGraphicGFC("PurchaseButton", gc.getInfoTypeForString("UNIT_GREAT_GENERAL"), -1, self.XResolution - self.RECRUIT_W - self.STANDARD_MARGIN, self.RECRUIT_Y, self.RECRUIT_W, self.RECRUIT_H, WidgetTypes.WIDGET_GENERAL, self.BUY_UNIT_BUTTON_ID, -1, 0, 0, 1.0, False)
-			#screen.setImageButton("PurchaseButton",  "Art/Interface/Screens/Europe/Great_General_Dollar.dds",  self.XResolution - self.RECRUIT_W - self.STANDARD_MARGIN,  self.RECRUIT_Y, self.RECRUIT_W,self.RECRUIT_H,  WidgetTypes.WIDGET_GENERAL, self.BUY_UNIT_BUTTON_ID, -1)
-			screen.setImageButton("PurchaseButton",  "Art/Interface/Screens/Europe/Great_General_Dollar.dds",  self.XResolution - self.RECRUIT_W*19/4 - self.STANDARD_MARGIN,  self.DOCK_Y* 3/4, self.RECRUIT_W * 2/3,self.RECRUIT_H * 2/3,  WidgetTypes.WIDGET_GENERAL, self.BUY_UNIT_BUTTON_ID, -1)
+			#screen.setImageButton("PurchaseButton",  "Art/Interface/Screens/Europe/Great_General_Dollar.dds",	self.XResolution - self.RECRUIT_W - self.STANDARD_MARGIN,  self.RECRUIT_Y, self.RECRUIT_W,self.RECRUIT_H,  WidgetTypes.WIDGET_GENERAL, self.BUY_UNIT_BUTTON_ID, -1)
+			screen.setImageButton("PurchaseButton",	 "Art/Interface/Screens/Europe/Great_General_Dollar.dds",  self.XResolution - self.RECRUIT_W*19/4 - self.STANDARD_MARGIN,  self.DOCK_Y* 3/4, self.RECRUIT_W * 2/3,self.RECRUIT_H * 2/3,	 WidgetTypes.WIDGET_GENERAL, self.BUY_UNIT_BUTTON_ID, -1)
 
 		# draw the contents
 		self.drawContents()
@@ -468,9 +474,9 @@ class CvEuropeScreen:
 					screen.addDragableButtonAt("LoadingList", self.getNextWidgetName(), loopUnit.getButton(), "", iX_Cargo , self.INPORT_SHIP_H * 7 / 12, self.CARGO_ICON_SIZE, self.CARGO_ICON_SIZE, WidgetTypes.WIDGET_SHIP_CARGO, loopUnit.getID(), transportUnit.getID(), ButtonStyles.BUTTON_STYLE_LABEL)
 					iX_Cargo += self.CARGO_SPACING + iX_TreasureSpace
 					if (gc.getUnitInfo(loopUnit.getUnitType()).isTreasure()):
-						screen.addDragableButtonAt("LoadingList", self.getNextWidgetName(),  ArtFileMgr.getInterfaceArtInfo("SCREEN_GOLD_PILE").getPath(), "", iX_Cargo , self.INPORT_SHIP_H * 7 / 12, self.CARGO_ICON_SIZE*7/9, self.CARGO_ICON_SIZE*7/9, WidgetTypes.WIDGET_SHIP_CARGO, loopUnit.getID(), transportUnit.getID(), ButtonStyles.BUTTON_STYLE_LABEL)
+						screen.addDragableButtonAt("LoadingList", self.getNextWidgetName(),	 ArtFileMgr.getInterfaceArtInfo("SCREEN_GOLD_PILE").getPath(), "", iX_Cargo , self.INPORT_SHIP_H * 7 / 12, self.CARGO_ICON_SIZE*7/9, self.CARGO_ICON_SIZE*7/9, WidgetTypes.WIDGET_SHIP_CARGO, loopUnit.getID(), transportUnit.getID(), ButtonStyles.BUTTON_STYLE_LABEL)
 						iX_Cargo += self.CARGO_SPACING + iX_TreasureSpace
-						screen.addDragableButtonAt("LoadingList", self.getNextWidgetName(),  ArtFileMgr.getInterfaceArtInfo("SCREEN_GOLD_PILE").getPath(), "", iX_Cargo , self.INPORT_SHIP_H * 7 / 12, self.CARGO_ICON_SIZE*8/9, self.CARGO_ICON_SIZE*8/9, WidgetTypes.WIDGET_SHIP_CARGO, loopUnit.getID(), transportUnit.getID(), ButtonStyles.BUTTON_STYLE_LABEL)
+						screen.addDragableButtonAt("LoadingList", self.getNextWidgetName(),	 ArtFileMgr.getInterfaceArtInfo("SCREEN_GOLD_PILE").getPath(), "", iX_Cargo , self.INPORT_SHIP_H * 7 / 12, self.CARGO_ICON_SIZE*8/9, self.CARGO_ICON_SIZE*8/9, WidgetTypes.WIDGET_SHIP_CARGO, loopUnit.getID(), transportUnit.getID(), ButtonStyles.BUTTON_STYLE_LABEL)
 						iX_Cargo += self.CARGO_SPACING + iX_TreasureSpace
 					iCargoCount += 1
 # Ramstormp - END
@@ -588,8 +594,6 @@ class CvEuropeScreen:
 			screen.addDragableButtonAt("DockList", self.getNextWidgetName(), UnitInfo.getUnitArtStylesArtInfo(0, iProfession, iUnitArtStyle).getFullLengthIcon(), "", iX, iY, iW, self.DOCK_UNIT_H, WidgetTypes.WIDGET_DOCK, loopUnit.getID(), -1, ButtonStyles.BUTTON_STYLE_LABEL )
 			iX += self.DOCK_UNIT_W * 6 / iNumDocks
 
-		screen.addDDSGFC("DockOverlay", "Art/Interface/Screens/Europe/DockOverlay.dds", 0, 0, self.XResolution, self.YResolution, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.setHitTest("DockOverlay", HitTestTypes.HITTEST_NOHIT)
 
 		# Units to Recruit
 		#iX = self.RECRUIT_X -20
@@ -603,11 +607,11 @@ class CvEuropeScreen:
 		for i in range (player.getNumUnitsOnDock()):
 			if player.getDocksNextUnit(i) != UnitTypes.NO_UNIT:
 				UnitInfo = gc.getUnitInfo(player.getDocksNextUnit(i))
-				## R&R, Robert Surcouf,  Multiple rows of Yields if necessary START
+				## R&R, Robert Surcouf,	 Multiple rows of Yields if necessary START
 				#screen.addUnitGraphicGFC("Recruits" + str(i), player.getDocksNextUnit(i), UnitInfo.getDefaultProfession(), iX, self.RECRUIT_Y, self.RECRUIT_W, self.RECRUIT_H, WidgetTypes.WIDGET_PLAYER_HURRY, gc.getInfoTypeForString("HURRY_IMMIGRANT"), i, 0, 0, 1.0, False)
 				# Sometimes immigrants appear on water !!!!!
 				screen.addUnitGraphicGFC("Recruits" + str(i), player.getDocksNextUnit(i), UnitInfo.getDefaultProfession(), iX, self.RECRUIT_Y, self.RECRUIT_W, self.RECRUIT_H, WidgetTypes.WIDGET_PLAYER_HURRY, HurryTypes.HURRY_IMMIGRANT, i, 0, 0, 1.0, False)
-				## R&R, Robert Surcouf,  Multiple rows of Yields if necessary END
+				## R&R, Robert Surcouf,	 Multiple rows of Yields if necessary END
 				iX += RecruitSpacing*4/6
 				iY += RecruitSpacing*1/4
 		#Trade messages
@@ -659,13 +663,14 @@ class CvEuropeScreen:
 
 		# Yield Rates
 		iX = self.BOX_X
-		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary START
+		## R&R, Robert Surcouf,	 Multiple rows of Yields if necessary START
 		iY = self.BOX_Y -10
 		for iYield in self.YieldList:
 			kYield = gc.getYieldInfo(iYield)
 			iStock = self.playerEurope.getEuropeWarehouseStock(iYield) #PTSD
 			iSellPrice = self.playerEurope.getYieldSellPrice(iYield)
 			iAfricaBuyPrice = self.playerEurope.getYieldAfricaBuyPrice(iYield)
+			iPortRoyalBuyPrice = self.playerEurope.getYieldPortRoyalBuyPrice(iYield)
 			iBuyPrice = self.playerEurope.getYieldBuyPrice(iYield)
 			#player.setYieldEuropeTradable(iYield, False)
 			#screen.addDDSGFC(self.getNextWidgetName(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SHADOW_BOX").getPath(), iX, self.BOX_Y, self.BOX_W, self.BOX_H, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1)
@@ -687,6 +692,8 @@ class CvEuropeScreen:
 			elif not player.isYieldEuropeSellable(iYield) and self.iEmbargoDenominator > 0:
 				if (iSellPrice < iAfricaBuyPrice):
 					szPrices = u"<color=195,185,20>" + szPrices + u"</color>"
+				elif ((iSellPrice + 3) < iPortRoyalBuyPrice):
+					szPrices = u"<color=125,85,180>" + szPrices + u"</color>"
 #				szPrices = u"<color=190,70,50>" + szPrices + u"</color>"
 				screen.addDragableButton(szIcons, gc.getYieldInfo(iYield).getIcon(), "", iX + self.BOX_W / 5, iY + self.BOX_H / 4, self.BOX_W * 5/6, self.BOX_W * 5/6, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1, ButtonStyles.BUTTON_STYLE_IMAGE )
 				screen.setImageButton(szLocks, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_EMBARGO").getPath(), iX , iY + self.BOX_H * 1/999, self.BOX_W*3/5, self.BOX_W*3/5, WidgetTypes.WIDGET_GENERAL, self.EMBARGO, iYield)
@@ -707,9 +714,9 @@ class CvEuropeScreen:
 			iX += self.BOX_W
 			#iY += (iX / (self.XResolution -5) ) * self.BOX_H
 			iY += (iX / (self.BOX_X + self.NUM_YIELDS_IN_A_ROW * self.BOX_W -1) ) * self.BOX_H
-			#iX =  max( iX  % (self.XResolution -5) , (self.XResolution - self.BOX_W * self.NUM_YIELDS_IN_A_ROW) / 2)
+			#iX =  max( iX	% (self.XResolution -5) , (self.XResolution - self.BOX_W * self.NUM_YIELDS_IN_A_ROW) / 2)
 			iX =  max( iX  % (self.BOX_X + self.NUM_YIELDS_IN_A_ROW * self.BOX_W -1) , (self.XResolution - (self.XResolution / self.NUM_YIELDS_IN_A_ROW) * self.NUM_YIELDS_IN_A_ROW) / 2)
-		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary END
+		## R&R, Robert Surcouf,	 Multiple rows of Yields if necessary END
 
 		#Immigration Bar
 		szWidget = self.getNextWidgetName()
@@ -1101,7 +1108,7 @@ class CvEuropeScreen:
 		screen.enableSort("DialogTable")
 		screen.setTableColumnHeader("DialogTable", 0, u"id", 0)
 		screen.setTableColumnHeader("DialogTable", 1, localText.getText("TXT_KEY_TRADE_ROUTES_EXPORT_TABLE_2", ()), self.DIALOG_TABLE_W - 64)
-		screen.setTableColumnHeader("DialogTable", 2, u"    <img=%s size=16></img>" % "Art/Interface/Screens/TradeRoutes/ExportImport.dds", 64)
+		screen.setTableColumnHeader("DialogTable", 2, u"	<img=%s size=16></img>" % "Art/Interface/Screens/TradeRoutes/ExportImport.dds", 64)
 
 		iI = 0
 		for item in self.CityPlotList:
@@ -1249,9 +1256,9 @@ class CvEuropeScreen:
 		index = self.getCityByTableRow(iRow)
 		pCity = self.CityPlotList[index][0]
 		iX = self.BOX_X
-		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary START
+		## R&R, Robert Surcouf,	 Multiple rows of Yields if necessary START
 		iY = self.BOX_Y
-		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary END
+		## R&R, Robert Surcouf,	 Multiple rows of Yields if necessary END
 
 		#get yield stored in city warehouse
 		for iYield in self.YieldList :
@@ -1260,7 +1267,7 @@ class CvEuropeScreen:
 
 			if (pCity.getYieldStored(iYield) > 0):
 				szNumStorage = u"%d" % (pCity.getYieldStored(iYield))
-			## R&R, Robert Surcouf,  Multiple rows of Yields if necessary START
+			## R&R, Robert Surcouf,	 Multiple rows of Yields if necessary START
 
 			#screen.setLabel("DialogStorage" + str(iYield), "Background", u"<font=3><color=255,255,255>" + szNumStorage + u"</color></font>", CvUtil.FONT_CENTER_JUSTIFY, iX + self.BOX_W / 2, self.BOX_Y + self.BOX_H / 12, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 			screen.setLabel("DialogStorage" + str(iYield), "Background", u"<font=2><color=255,255,255>" + szNumStorage + u"</color></font>", CvUtil.FONT_CENTER_JUSTIFY, iX + self.BOX_W / 2, iY + self.BOX_H / 12, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
@@ -1268,9 +1275,9 @@ class CvEuropeScreen:
 
 			#iY += (iX / (self.XResolution -5) ) * self.BOX_H
 			iY += (iX / (self.BOX_X + self.NUM_YIELDS_IN_A_ROW * self.BOX_W -1) ) * self.BOX_H
-			#iX =  max( iX  % (self.XResolution -5) , (self.XResolution - self.BOX_W * self.NUM_YIELDS_IN_A_ROW) / 2)
+			#iX =  max( iX	% (self.XResolution -5) , (self.XResolution - self.BOX_W * self.NUM_YIELDS_IN_A_ROW) / 2)
 			iX =  max( iX  % (self.BOX_X + self.NUM_YIELDS_IN_A_ROW * self.BOX_W -1) , (self.XResolution - (self.XResolution / self.NUM_YIELDS_IN_A_ROW) * self.NUM_YIELDS_IN_A_ROW) / 2)
-			## R&R, Robert Surcouf,  Multiple rows of Yields if necessary END
+			## R&R, Robert Surcouf,	 Multiple rows of Yields if necessary END
 		screen.setLabelAt("DialogWarehouse", "DialogBackground", u"<font=4>" + localText.getText("TXT_KEY_EU_WAREHOUSE_INFO", (pCity.getName(), pCity.getMaxYieldCapacity())) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.BOX_X, self.BOX_Y - self.STANDARD_MARGIN, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		#city preview

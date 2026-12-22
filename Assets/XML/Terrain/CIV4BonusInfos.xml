@@ -16,7 +16,7 @@
 			<YieldChanges>
 				<YieldIntegerPair>
 					<YieldType>YIELD_LUMBER</YieldType>
-					<iValue>3</iValue>
+					<iValue>4</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>

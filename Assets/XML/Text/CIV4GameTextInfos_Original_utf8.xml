@@ -914,7 +914,7 @@
         <Spanish>[ICON_BULLET]Empieza con[SPACE]</Spanish>
         <Russian>[ICON_BULLET]Начинает с[SPACE]</Russian>
     </TEXT>
-<!-- ZorG. colopedia. which building is required to build a unit. START --> 
+<!-- ZorG. colopedia. which building is required to build a unit. START -->
     <TEXT>
         <Tag>TXT_KEY_UNIT_REQUIRES_STRING</Tag>
         <English>[ICON_BULLET][COLOR_WARNING_TEXT]Requires %s1_Text[COLOR_REVERT]</English>
@@ -924,7 +924,7 @@
         <Spanish>[ICON_BULLET][COLOR_WARNING_TEXT]Requiere %s1_Text[COLOR_REVERT]</Spanish>
         <Russian>[ICON_BULLET][COLOR_WARNING_TEXT]Требует наличия : %s1_Text[COLOR_REVERT]</Russian>
     </TEXT>
-<!-- ZorG. colopedia. which building is required to build a unit. END --> 
+<!-- ZorG. colopedia. which building is required to build a unit. END -->
     <TEXT>
         <Tag>TXT_KEY_UNIT_TURNS</Tag>
         <English>[COLOR_HIGHLIGHT_TEXT]%d1_Num [NUM1:turn:turns][COLOR_REVERT]</English>
@@ -11428,7 +11428,7 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_MISC_YOU_UNIT_WITHDRAW</Tag>
-        <English>[COLOR_WARNING_TEXT]Bad news, Milord! [COLOR_REVERT]Your [COLOR_UNIT_TEXT]%s1_UnitName[COLOR_REVERT] has withdrawn from combat with an enemy [COLOR_WARNING_TEXT]%s2_EnUName[COLOR_REVERT] to be on the safe side.</English>
+        <English>Your [COLOR_UNIT_TEXT]%s1_UnitName[COLOR_REVERT] has withdrawn from combat with an enemy [COLOR_WARNING_TEXT]%s2_EnUName[COLOR_REVERT].</English>
         <French>Votre %s1_UnitName a battu en retraite face à [NUM2:un:une:des:des] %s2_EnUName !</French>
         <German>[COLOR_WARNING_TEXT]Schlechte Nachrichten, Milord! [COLOR_REVERT]Eure Einheit [COLOR_UNIT_TEXT]%s1_UnitName[COLOR_REVERT] hat im Kampf gegen eine feindliche Einheit [COLOR_WARNING_TEXT]%s2_EnUName[COLOR_REVERT] sicherheitshalber den Rückzug angetreten.</German>
         <Italian>La tua unità %s1_UnitName si è ritirata dal combattimento contro l'unità nemica %s2_EnUName!</Italian>
@@ -11437,7 +11437,7 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW</Tag>
-        <English>[COLOR_POSITIVE_TEXT]Good news, Milord! [COLOR_REVERT]An enemy [COLOR_WARNING_TEXT]%s1_EnUName[COLOR_REVERT] has withdrawn from combat with your [COLOR_UNIT_TEXT]%s2_UnitName[COLOR_REVERT]. They ran like rabbits!</English>
+        <English>An enemy [COLOR_WARNING_TEXT]%s1_EnUName[COLOR_REVERT] has withdrawn from combat with your [COLOR_UNIT_TEXT]%s2_UnitName[COLOR_REVERT].</English>
         <French>L'unité de combat ennemie (%s1_EnUName) a fui le combat face à votre %s2_UnitName !</French>
         <German>[COLOR_POSITIVE_TEXT]Frohe Kunde, Milord! [COLOR_REVERT]Eine feindliche Einheit [COLOR_WARNING_TEXT]%s1_EnUName[COLOR_REVERT] hat im Kampf gegen Eure Einheit [COLOR_UNIT_TEXT]%s2_UnitName[COLOR_REVERT] den Rückzug angetreten. Welch feige Hasenfüße!</German>
         <Italian>L'unità nemica %s1_EnUName si è ritirata dal combattimento contro l'unità nemica %s2_UnitName!</Italian>

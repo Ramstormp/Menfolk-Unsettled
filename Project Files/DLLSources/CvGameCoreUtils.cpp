@@ -1149,7 +1149,7 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 		!USE_CLASSIC_MOVEMENT_SYSTEM &&
 		!pSelectionGroup->AI_isControlled())
 	{
-		// UI case (finder!=0): use finder’s dest.
+		// UI case (finder!=0): use finderâ€™s dest.
 		// K-Mod case (finder==0): rely on hint passed in data arg 
 		const bool isFirstEdge = (parent->m_pParent == NULL);
 		const bool isGoalEdge = (finder != 0
@@ -2254,7 +2254,6 @@ void getMissionTypeString(CvWString& szString, MissionTypes eMissionType)
 	case MISSION_JOIN_CITY: szString = L"MISSION_JOIN_CITY"; break;
 	case MISSION_BUILD: szString = L"MISSION_BUILD"; break;
 	case MISSION_LEAD: szString = L"MISSION_LEAD"; break;
-
 	case MISSION_BEGIN_COMBAT: szString = L"MISSION_BEGIN_COMBAT"; break;
 	case MISSION_END_COMBAT: szString = L"MISSION_END_COMBAT"; break;
 	case MISSION_SURRENDER: szString = L"MISSION_SURRENDER"; break;

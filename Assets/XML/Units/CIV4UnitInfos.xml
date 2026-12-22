@@ -1889,10 +1889,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -5654,10 +5650,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -6449,10 +6441,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -7337,10 +7325,6 @@
                     <iChange>-2</iChange>
                 </YieldChange>
                 <YieldChange>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iChange>-2</iChange>
-                </YieldChange>
-                <YieldChange>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iChange>-2</iChange>
                 </YieldChange>
@@ -7892,10 +7876,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -8506,10 +8486,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -9098,10 +9074,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -9701,10 +9673,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -10323,10 +10291,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -10907,10 +10871,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -11513,10 +11473,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -12108,10 +12064,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -12686,10 +12638,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -13278,10 +13226,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -13865,10 +13809,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -14449,10 +14389,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -15041,10 +14977,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -15630,10 +15562,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -16211,10 +16139,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -16811,10 +16735,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -17397,10 +17317,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -17989,10 +17905,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -18570,10 +18482,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -19157,10 +19065,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -19738,10 +19642,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -20909,10 +20809,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -21490,10 +21386,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -22656,10 +22548,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -23843,10 +23731,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -25007,10 +24891,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -25586,10 +25466,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -26171,10 +26047,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -26750,10 +26622,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -27335,10 +27203,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -27914,10 +27778,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -28499,10 +28359,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -29059,10 +28915,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -29629,10 +29481,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -30238,10 +30086,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -30842,10 +30686,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -31459,10 +31299,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -32066,10 +31902,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -32683,10 +32515,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -33293,10 +33121,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -33897,10 +33721,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -34514,10 +34334,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -35121,10 +34937,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -35734,10 +35546,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -36340,10 +36148,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -36936,10 +36740,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -38185,10 +37985,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -38784,10 +38580,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -39397,10 +39189,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -40001,10 +39789,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -40611,10 +40395,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -41834,10 +41614,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -42441,10 +42217,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -43058,10 +42830,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -43616,10 +43384,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -44221,10 +43985,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -44815,10 +44575,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -45417,10 +45173,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -46026,10 +45778,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -46639,10 +46387,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -47249,10 +46993,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -47855,10 +47595,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -48454,10 +48190,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -49059,10 +48791,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -49661,10 +49389,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -50260,10 +49984,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -50892,10 +50612,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -51474,10 +51190,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -52045,10 +51757,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -52683,10 +52391,6 @@
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
                     <YieldType>YIELD_FURNITURE</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
@@ -53282,10 +52986,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -66098,10 +65798,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>
@@ -99912,10 +99608,6 @@
                 </YieldDemand>
                 <YieldDemand>
                     <YieldType>YIELD_WHALE_OIL</YieldType>
-                    <iYieldDemand>10</iYieldDemand>
-                </YieldDemand>
-                <YieldDemand>
-                    <YieldType>YIELD_POTTERY</YieldType>
                     <iYieldDemand>10</iYieldDemand>
                 </YieldDemand>
                 <YieldDemand>

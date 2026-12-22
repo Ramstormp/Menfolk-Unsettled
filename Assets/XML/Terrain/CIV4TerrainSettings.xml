@@ -18,7 +18,7 @@
 			<iPlotVertsHigh>17</iPlotVertsHigh>
 			<fZScale>1.0</fZScale>
 			<fPeakScale>0.40</fPeakScale>
-			<fHillScale>0.16</fHillScale>
+			<fHillScale>0.26</fHillScale>
 		</LandscapeInfo>
 	</LandscapeInfos>
 </Civ4TerrainSettings>

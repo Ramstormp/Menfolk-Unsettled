@@ -1103,7 +1103,7 @@
 	</Define>
 	<Define>
 		<DefineName>LOWEST_CITY_HEALTH</DefineName>
-		<iDefineIntVal>-25</iDefineIntVal>
+		<iDefineIntVal>-15</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>SWEET_WATER_CITY_LOCATION_HEALTH_BONUS</DefineName>
@@ -1187,7 +1187,7 @@
 	</Define>
 	<Define>
 		<DefineName>MAX_TREASURE_AMOUNT</DefineName>
-		<iDefineIntVal>3000</iDefineIntVal>
+		<iDefineIntVal>4000</iDefineIntVal>
 	</Define>
 	<!-- Native Trade Post - begin -->
 	<Define>
@@ -1601,7 +1601,7 @@
 	</Define>
 	<Define>
 		<DefineName>FOUNDER_CITY_ART</DefineName>
-		<iDefineIntVal>0</iDefineIntVal>
+		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<!-- Ethnically Correct Growth -->
 	<Define>
@@ -1844,7 +1844,7 @@
 	</Define>
 	<Define>
 		<DefineName>IDW_FORTIFY_INFLUENCE_ENABLED</DefineName>
-		<!-- Enable/Disable influence from fortifying; works only if IDW_ENABLED = 1 -->
+		<!-- Enable/Disable influence from fortifying on enemy plot; works only if IDW_ENABLED = 1 -->
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<Define>
@@ -1858,7 +1858,7 @@
 	</Define>
 	<Define>
 		<DefineName>HEAL_GOLD_COST_PER_TURN</DefineName>
-		<iDefineIntVal>5</iDefineIntVal>
+		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
  	<Define>
 		<!--
@@ -1876,4 +1876,5 @@
 		<DefineName>TRADE_DECAY_PRICE_CHANGE</DefineName>
 		<iDefineIntVal>128</iDefineIntVal>
 	</Define>
+
 </Civ4Defines>

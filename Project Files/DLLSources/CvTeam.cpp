@@ -57,6 +57,19 @@ void CvTeam::init(TeamTypes eID)
 	//--------------------------------
 	// Init other game data
 	AI_init();
+	// Ramstormp, PTSD, Randomize father costs - start
+	if (GC.getGameINLINE().isOption(GAMEOPTION_RANDOMIZE_FOUNDING_FATHER_POINTS))
+	{
+		m_aiFatherRandomModifier.resize(GC.getNumFatherInfos());
+
+		for (int i = 0; i < GC.getNumFatherInfos(); ++i)
+		{
+			// ±50% variation
+			int variation = GC.getGameINLINE().getSorenRandNum(100, "Father Random") - 50;
+			m_aiFatherRandomModifier[i] = variation;
+		}
+	}
+	// Ramstormp - end
 }
 
 
@@ -3022,13 +3035,14 @@ int CvTeam::getRebelPercent() const
 
 bool CvTeam::canDoRevolution() const
 {
-	if (GC.getGameINLINE().getGameState() != GAMESTATE_ON)
-	{
-		return false;
-	}
+	// Ramstormp, PTSD, Revolution at all times - start
+	//if (GC.getGameINLINE().getGameState() != GAMESTATE_ON)
+	//{
+	//	return false;
+	//}
 
-	bool bRevolution = false;
-	for (int iVictory = 0; iVictory < GC.getNumVictoryInfos() && !bRevolution; ++iVictory)
+	bool bRevolution = true; // Ramstormp, PTSD, Revolution at all times 
+	/*for (int iVictory = 0; iVictory < GC.getNumVictoryInfos() && !bRevolution; ++iVictory)
 	{
 		if (GC.getGameINLINE().isVictoryValid((VictoryTypes) iVictory))
 		{
@@ -3039,7 +3053,7 @@ bool CvTeam::canDoRevolution() const
 			}
 		}
 	}
-
+	*/ // Ramstormp - end
 	if (!bRevolution)
 	{
 		return false;

@@ -327,7 +327,7 @@
                     <iCost>20</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>20</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -335,7 +335,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>5</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -436,7 +436,7 @@
                     <iCost>40</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>40</iCost>
                 </YieldCost>
                 <YieldCost>
@@ -448,7 +448,7 @@
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iProfessionOutput>6</iProfessionOutput>
-			<iMaxWorkers>6</iMaxWorkers>
+			<iMaxWorkers>5</iMaxWorkers>
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
@@ -466,7 +466,7 @@
 			<iPower>0</iPower>
 			<iYieldStorage>200</iYieldStorage>
             <iFoodStorage>25</iFoodStorage>
-			<iGameYearAvailable>1700</iGameYearAvailable>
+			<iGameYearAvailable>1650</iGameYearAvailable>
 			<iStorageLossSellPercentage>0</iStorageLossSellPercentage>
 			<fVisibilityPriority>1.0</fVisibilityPriority>
 			<LandPlotYieldChanges/>
@@ -558,7 +558,7 @@
                     <iCost>100</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>100</iCost>
                 </YieldCost>
                 <YieldCost>
@@ -921,7 +921,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -1016,7 +1016,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -1116,7 +1116,7 @@
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>50</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -1209,7 +1209,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -1308,7 +1308,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -1316,7 +1316,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -1411,7 +1411,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -1419,7 +1419,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -1436,7 +1436,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -1520,7 +1520,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -1608,7 +1608,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -1616,7 +1616,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -1713,7 +1713,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -1721,7 +1721,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -1826,7 +1826,7 @@
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>50</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -2012,7 +2012,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -2115,7 +2115,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -2219,7 +2219,7 @@
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>50</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -2227,7 +2227,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>7</iProfessionOutput>
-            <iMaxWorkers>6</iMaxWorkers>
+            <iMaxWorkers>5</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -2652,7 +2652,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -2752,7 +2752,7 @@
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>50</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -2777,7 +2777,7 @@
             <iAsset>150</iAsset>
             <iPower>200</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iMaxBarracksSpaceProvided>8</iMaxBarracksSpaceProvided>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>100.0</fVisibilityPriority>
@@ -3223,7 +3223,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>10</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -3335,7 +3335,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -3343,7 +3343,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>10</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -3461,7 +3461,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -3469,7 +3469,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>5</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>10</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -3486,7 +3486,7 @@
             <iAsset>150</iAsset>
             <iPower>150</iPower>
             <iYieldStorage>150</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iMaxHarbourSpaceProvided>20</iMaxHarbourSpaceProvided>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>100.0</fVisibilityPriority>
@@ -3587,7 +3587,7 @@
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>50</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -3595,7 +3595,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>6</iMaxWorkers>
+            <iMaxWorkers>5</iMaxWorkers>
             <iMinAreaSize>10</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -3726,7 +3726,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -3817,7 +3817,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -3825,7 +3825,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -3920,7 +3920,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -3928,7 +3928,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -3945,7 +3945,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -4029,7 +4029,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -4123,7 +4123,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -4131,7 +4131,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -4226,7 +4226,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -4234,7 +4234,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -4251,7 +4251,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -4335,7 +4335,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -4442,7 +4442,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -4450,7 +4450,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -4553,7 +4553,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -4561,7 +4561,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -4578,7 +4578,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -4670,7 +4670,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -4769,7 +4769,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -4777,7 +4777,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -4880,7 +4880,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -4888,7 +4888,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -4905,7 +4905,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -4997,7 +4997,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -5091,7 +5091,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -5099,7 +5099,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -5194,7 +5194,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -5202,7 +5202,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -5219,7 +5219,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -5299,7 +5299,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -5394,7 +5394,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -5402,7 +5402,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -5497,7 +5497,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -5505,7 +5505,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -5522,7 +5522,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -5606,7 +5606,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -5703,7 +5703,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -5711,7 +5711,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -5806,7 +5806,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -5814,7 +5814,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -5831,7 +5831,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -5911,7 +5911,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -6005,7 +6005,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -6013,7 +6013,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -6108,7 +6108,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -6116,7 +6116,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -6133,7 +6133,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -6221,7 +6221,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -6313,7 +6313,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -6321,7 +6321,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>5</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -6418,7 +6418,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -6518,7 +6518,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -6526,7 +6526,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -6617,7 +6617,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -6625,7 +6625,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -6642,7 +6642,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -6817,7 +6817,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -6920,7 +6920,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -6945,7 +6945,7 @@
             <iAsset>200</iAsset>
             <iPower>100</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -7033,7 +7033,7 @@
                     <iCost>35</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>35</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -7041,7 +7041,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>7</iProfessionOutput>
-            <iMaxWorkers>5</iMaxWorkers>
+            <iMaxWorkers>4</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -7145,7 +7145,7 @@
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>50</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -7153,7 +7153,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>8</iProfessionOutput>
-            <iMaxWorkers>6</iMaxWorkers>
+            <iMaxWorkers>5</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -7350,7 +7350,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -7449,7 +7449,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -7457,7 +7457,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>5</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -7557,7 +7557,7 @@
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>50</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -7565,7 +7565,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>7</iProfessionOutput>
-            <iMaxWorkers>6</iMaxWorkers>
+            <iMaxWorkers>5</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -7758,7 +7758,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -7861,7 +7861,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -7886,7 +7886,7 @@
             <iAsset>250</iAsset>
             <iPower>200</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -8063,7 +8063,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -8179,7 +8179,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -8187,7 +8187,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -8307,7 +8307,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -8315,7 +8315,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -8332,7 +8332,7 @@
             <iAsset>100</iAsset>
             <iPower>100</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -8527,7 +8527,7 @@
                     <iCost>20</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>20</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -8630,7 +8630,7 @@
                     <iCost>10</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>10</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -8738,7 +8738,7 @@
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>50</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -8746,7 +8746,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>6</iMaxWorkers>
+            <iMaxWorkers>5</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -8763,7 +8763,7 @@
             <iAsset>100</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -8847,7 +8847,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -8947,7 +8947,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -8955,7 +8955,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -9059,7 +9059,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -9067,7 +9067,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -9084,7 +9084,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -9193,7 +9193,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -9201,7 +9201,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>3</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -9310,7 +9310,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -9318,7 +9318,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -9431,7 +9431,7 @@
                     <iCost>25</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>25</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -9752,7 +9752,7 @@
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>20</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -9868,7 +9868,7 @@
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
@@ -9897,7 +9897,7 @@
             <iAsset>100</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -9994,7 +9994,7 @@
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
@@ -10006,7 +10006,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>8</iProfessionOutput>
-            <iMaxWorkers>6</iMaxWorkers>
+            <iMaxWorkers>5</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -10115,7 +10115,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>3</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -10207,7 +10207,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -10215,7 +10215,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>5</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -10316,7 +10316,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -10324,7 +10324,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -10341,7 +10341,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1700</iGameYearAvailable>
+			<iGameYearAvailable>1650</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -10425,7 +10425,7 @@
                     <iCost>50</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>50</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -10433,7 +10433,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>8</iProfessionOutput>
-            <iMaxWorkers>6</iMaxWorkers>
+            <iMaxWorkers>5</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -10639,7 +10639,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>5</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -10745,7 +10745,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -11231,7 +11231,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -11339,7 +11339,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -11347,7 +11347,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>5</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -11448,7 +11448,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>3</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -11544,7 +11544,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -11552,7 +11552,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -11652,7 +11652,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -11660,7 +11660,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>5</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -11765,7 +11765,7 @@
                     <iCost>40</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>40</iCost>
                 </YieldCost>
                 <YieldCost>
@@ -11777,7 +11777,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>7</iProfessionOutput>
-            <iMaxWorkers>6</iMaxWorkers>
+            <iMaxWorkers>5</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -12157,7 +12157,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -12261,7 +12261,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -12269,7 +12269,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -12372,7 +12372,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -12380,7 +12380,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -12397,7 +12397,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -12489,7 +12489,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -12589,7 +12589,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -12597,7 +12597,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -12696,7 +12696,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -12704,7 +12704,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -12721,7 +12721,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -12809,7 +12809,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -12908,7 +12908,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -12916,7 +12916,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -13015,7 +13015,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -13023,7 +13023,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -13040,7 +13040,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -13128,7 +13128,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -13232,7 +13232,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -13240,7 +13240,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -13343,7 +13343,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -13351,7 +13351,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -13368,7 +13368,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -13464,7 +13464,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -13559,7 +13559,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -13567,7 +13567,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -13662,7 +13662,7 @@
                     <iCost>20</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>40</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -13670,7 +13670,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -13687,7 +13687,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -13767,7 +13767,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -13867,7 +13867,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -13875,7 +13875,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -13974,7 +13974,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -13982,7 +13982,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -13999,7 +13999,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -14087,7 +14087,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>2</iProfessionOutput>
-            <iMaxWorkers>2</iMaxWorkers>
+            <iMaxWorkers>1</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -14187,7 +14187,7 @@
                     <iCost>15</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -14195,7 +14195,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
              <iProfessionOutput>4</iProfessionOutput>
-            <iMaxWorkers>3</iMaxWorkers>
+            <iMaxWorkers>2</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -14298,7 +14298,7 @@
                     <iCost>30</iCost>
                 </YieldCost>
                 <YieldCost>
-                    <YieldType>YIELD_CLAY</YieldType>
+                    <YieldType>YIELD_POTTERY</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -14306,7 +14306,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
               <iProfessionOutput>6</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -14323,7 +14323,7 @@
             <iAsset>200</iAsset>
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
-			<iGameYearAvailable>1648</iGameYearAvailable>
+			<iGameYearAvailable>1600</iGameYearAvailable>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -20929,7 +20929,7 @@
             <iAdvancedStartCost>-1</iAdvancedStartCost>
             <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
             <iProfessionOutput>1</iProfessionOutput>
-            <iMaxWorkers>4</iMaxWorkers>
+            <iMaxWorkers>3</iMaxWorkers>
             <iMinAreaSize>-1</iMinAreaSize>
             <iConquestProb>100</iConquestProb>
             <iCitiesPrereq>0</iCitiesPrereq>
@@ -21003,20 +21003,24 @@
                     <YieldType>YIELD_COFFEE</YieldType>
                     <iCost>100</iCost>
                 </YieldCost>
-			          <YieldCost>
+			    <YieldCost>
                     <YieldType>YIELD_LUXURY_GOODS</YieldType>
                     <iCost>20</iCost>
                 </YieldCost>
-			          <YieldCost>
-                    <YieldType>YIELD_FOOD</YieldType>
+			    <YieldCost>
+                    <YieldType>YIELD_BAKERY_GOODS</YieldType>
                     <iCost>50</iCost>
                 </YieldCost>
-			          <YieldCost>
+			    <YieldCost>
                     <YieldType>YIELD_CLOTH</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
-			          <YieldCost>
-                    <YieldType>YIELD_CATTLE</YieldType>
+				<YieldCost>
+                    <YieldType>YIELD_MILK</YieldType>
+                    <iCost>20</iCost>
+                </YieldCost>
+			    <YieldCost>
+                    <YieldType>YIELD_SUGAR</YieldType>
                     <iCost>20</iCost>
                 </YieldCost>
             </YieldCosts>
@@ -21234,6 +21238,10 @@
 			          <YieldCost>
                     <YieldType>YIELD_WOOL_CLOTH</YieldType>
                     <iCost>50</iCost>
+                </YieldCost>
+				<YieldCost>
+                    <YieldType>YIELD_CHAR_COAL</YieldType>
+                    <iCost>20</iCost>
                 </YieldCost>
             </YieldCosts>
             <iHurryCostModifier>0</iHurryCostModifier>
@@ -21668,11 +21676,11 @@
             <iAIWeight>0</iAIWeight>
             <YieldCosts>
                 <YieldCost>
-                    <YieldType>YIELD_COFFEE</YieldType>
+                    <YieldType>YIELD_CHICKEN</YieldType>
                     <iCost>100</iCost>
                 </YieldCost>
 			          <YieldCost>
-                    <YieldType>YIELD_LUXURY_GOODS</YieldType>
+                    <YieldType>YIELD_PIGS</YieldType>
                     <iCost>20</iCost>
                 </YieldCost>
 			          <YieldCost>
@@ -21680,11 +21688,11 @@
                     <iCost>50</iCost>
                 </YieldCost>
 			          <YieldCost>
-                    <YieldType>YIELD_CLOTH</YieldType>
+                    <YieldType>YIELD_RAPE_OIL</YieldType>
                     <iCost>30</iCost>
                 </YieldCost>
 			          <YieldCost>
-                    <YieldType>YIELD_CATTLE</YieldType>
+                    <YieldType>YIELD_RICE</YieldType>
                     <iCost>20</iCost>
                 </YieldCost>
 				 <YieldCost>
@@ -22132,8 +22140,8 @@
                     <iCost>100</iCost>
                 </YieldCost>
 			          <YieldCost>
-                    <YieldType>YIELD_GOLD</YieldType>
-                    <iCost>2</iCost>
+                    <YieldType>YIELD_SILVER</YieldType>
+                    <iCost>7</iCost>
                 </YieldCost>
 			          <YieldCost>
                     <YieldType>YIELD_TOOLS</YieldType>
@@ -22145,6 +22153,10 @@
                 </YieldCost>
       			<YieldCost>
                     <YieldType>YIELD_COAL</YieldType>
+                    <iCost>15</iCost>
+                </YieldCost>
+				<YieldCost>
+                    <YieldType>YIELD_WHALE_OIL</YieldType>
                     <iCost>15</iCost>
                 </YieldCost>
 				<YieldCost>

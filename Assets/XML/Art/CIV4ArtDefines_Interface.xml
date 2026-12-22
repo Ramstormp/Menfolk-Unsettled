@@ -543,6 +543,10 @@
 			<Path>Art/Interface/Screens/Europe/background.dds</Path>
 		</InterfaceArtInfo>
 		<InterfaceArtInfo>
+			<Type>INTERFACE_EUROPE_BACKGROUND_WINTER</Type>
+			<Path>Art/Interface/Screens/Europe/backgroundWinter.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
 			<Type>INTERFACE_EUROPE_SHADOW_BOX</Type>
 			<Path>Art/Interface/Screens/Europe/box_black_shaded.dds</Path>
 		</InterfaceArtInfo>
@@ -552,7 +556,7 @@
 		</InterfaceArtInfo>
 		<InterfaceArtInfo>
 			<Type>INTERFACE_AFRICA_BACKGROUND</Type>
-			<Path>Art/Interface/Screens/Africa/background.dds</Path>
+			<Path>Art/Interface/Screens/Africa/Background.dds</Path>
 		</InterfaceArtInfo>
 		<InterfaceArtInfo>
 			<Type>INTERFACE_PORT_ROYAL_BACKGROUND</Type>

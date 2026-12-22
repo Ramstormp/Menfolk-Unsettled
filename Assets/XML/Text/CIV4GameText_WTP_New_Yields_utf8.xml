@@ -2294,7 +2294,7 @@
 	<!-- POTTERY -->
 	<TEXT>
 		<Tag>TXT_KEY_YIELD_POTTERY</Tag>
-		<English>Pottery</English>
+		<English>Bricks</English>
 		<French>Poteries</French>
 		<German>
 			<Text>Töpferwaren</Text>
@@ -2307,7 +2307,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNITCLASS_POTTERY</Tag>
-		<English>Pottery</English>
+		<English>Bricks</English>
 		<French>Poteries</French>
 		<German>
 			<Text>Töpferwaren</Text>
@@ -2320,7 +2320,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POTTERY</Tag>
-		<English>Pottery</English>
+		<English>Bricks</English>
 		<French>Poteries</French>
 		<German>
 			<Text>Töpferwaren</Text>
