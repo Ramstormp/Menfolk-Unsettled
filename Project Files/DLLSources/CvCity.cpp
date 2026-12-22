@@ -1810,15 +1810,12 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 	if (!isHuman())
 	{
 		//WTP, Nightinggale - Terrain locator - start
-		if (!pPlot->hasNearbyPlotWith(kBuilding.getAIRequiredCatchmentAreaTerrains(), CITY_PLOTS_RADIUS))
-		{
-			return false;
-		}
-		if (!pPlot->hasNearbyPlotWith(kBuilding.getAIRequiredCatchmentAreaFeatures(), CITY_PLOTS_RADIUS))
-		{
-			return false;
-		}
-		if (!pPlot->hasNearbyPlotWith(kBuilding.AI_getRequiredCatchmentAreaPlotTypes(), CITY_PLOTS_RADIUS))
+		// Menfolk: the XML terrain rules only guess where the raw material grows. A colony that really
+		// produces it (e.g. fruits from a bonus resource without any savannah) may always process it
+		if ((!pPlot->hasNearbyPlotWith(kBuilding.getAIRequiredCatchmentAreaTerrains(), CITY_PLOTS_RADIUS)
+			|| !pPlot->hasNearbyPlotWith(kBuilding.getAIRequiredCatchmentAreaFeatures(), CITY_PLOTS_RADIUS)
+			|| !pPlot->hasNearbyPlotWith(kBuilding.AI_getRequiredCatchmentAreaPlotTypes(), CITY_PLOTS_RADIUS))
+			&& (kBuilding.isWater() || getLocalRawMaterialForBuilding(eBuilding) <= 0))
 		{
 			return false;
 		}
@@ -4615,6 +4612,33 @@ void CvCity::changeRiverPlotYield(YieldTypes eIndex, int iChange)
 		m_em_iRiverPlotYield.set(eIndex, std::max(m_em_iRiverPlotYield.get(eIndex), 0));
 		updateYield();
 	}
+}
+
+// Menfolk: the largest amount of a raw material produced here that a profession of this building processes.
+// Several professions can share a building (sugar and fruits in the distillery), so all of them are checked
+int CvCity::getLocalRawMaterialForBuilding(BuildingTypes eBuilding) const
+{
+	const int iSpecialBuilding = GC.getBuildingInfo(eBuilding).getSpecialBuildingType();
+	if (iSpecialBuilding == NO_SPECIALBUILDING)
+	{
+		return 0;
+	}
+
+	int iBest = 0;
+	for (int iI = 0; iI < GC.getNumProfessionInfos(); ++iI)
+	{
+		const ProfessionTypes eProfession = (ProfessionTypes)iI;
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+		if (kProfession.getSpecialBuilding() == iSpecialBuilding && GC.getCivilizationInfo(getCivilizationType()).isValidProfession(eProfession))
+		{
+			const YieldTypes eConsumed = (YieldTypes)kProfession.getYieldsConsumed(0);
+			if (eConsumed != NO_YIELD && (YieldTypes)kProfession.getYieldsProduced(0) != YIELD_HAMMERS)
+			{
+				iBest = std::max(iBest, getRawYieldProduced(eConsumed));
+			}
+		}
+	}
+	return iBest;
 }
 
 int CvCity::getRawYieldProduced(YieldTypes eYieldType) const

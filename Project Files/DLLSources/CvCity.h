@@ -753,6 +753,7 @@ public:
 	virtual bool AI_isPort() const = 0;
 	virtual void AI_setPort(bool iNewValue) = 0;
 	virtual int AI_getRequiredYieldLevel(YieldTypes eYield) = 0;
+	int getLocalRawMaterialForBuilding(BuildingTypes eBuilding) const; // Menfolk: raw material this colony produces for the building
 	virtual void AI_educateStudent(int iUnitId) = 0;
 	virtual bool AI_isWorkforceHack() const = 0;
 	virtual void AI_setWorkforceHack(bool bNewValue) = 0;

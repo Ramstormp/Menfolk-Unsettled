@@ -1437,6 +1437,12 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags) const
 					int iHighestOutput = kOwner.AI_highestProfessionOutput(eLoopProfession, this);
 					int iOutput = kBuildingInfo.getProfessionOutput();
 
+					// Menfolk: a colony with enough raw material of its own does not need to beat the other colonies' buildings
+					if (bLocalRawMaterial && getRawYieldProduced(eYieldConsumed) >= iOutput)
+					{
+						iHighestOutput = 0;
+					}
+
 					int iModifiedOutput = iOutput;
 					if(eYieldProduced != NO_YIELD)
 					{
@@ -1846,14 +1852,16 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags) const
 		iValue += kBuildingInfo.getAIWeight();
 
 		// WTP: as for the chosen production colony, in every colony with the raw material
-		if (!bProductionBuilding && eYieldConsumed != NO_YIELD && eYieldProduced != YIELD_HAMMERS && getRawYieldProduced(eYieldConsumed) > 0)
+		// Menfolk: checks all professions of the building, not only the last one
+		const int iLocalRawMaterial = getLocalRawMaterialForBuilding(eBuilding);
+		if (!bProductionBuilding && iLocalRawMaterial > 0)
 		{
-			iValue += 100 + 10 * getRawYieldProduced(eYieldConsumed);
+			iValue += 100 + 10 * iLocalRawMaterial;
 		}
 
 		if (bProductionBuilding)
 		{
-			iValue += 100 + 10 * getRawYieldProduced(eYieldConsumed);
+			iValue += 100 + 10 * iLocalRawMaterial;
 
 			// WTP, ray, also check for available AI experts for Building Construction - START
 			// first we get the Array containing UnitClasses and Weight
