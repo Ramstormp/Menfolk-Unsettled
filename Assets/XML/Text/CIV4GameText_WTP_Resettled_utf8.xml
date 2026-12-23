@@ -1115,17 +1115,6 @@
 		<Hungarian>Price</Hungarian>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_GOODS_SORT_NAME</Tag>
-		<English>Name</English>
-		<Portuguese>Name</Portuguese>
-		<French>Nom</French>
-		<German>Name</German>
-		<Italian>Name</Italian>
-		<Spanish>Name</Spanish>
-		<Russian>Name</Russian>
-		<Hungarian>Name</Hungarian>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_GOODS_SORT_CHANGE</Tag>
 		<English>Change</English>
 		<Portuguese>Change</Portuguese>

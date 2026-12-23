@@ -264,7 +264,7 @@ class CvMainInterface:
 	iMarkedCity = -1
 	bPlaced = False # Menfolk: this colonist has got a place already and can still be moved
 	iShownShip = -1 # Menfolk: the ship on the transport button
-	dTownStep = {} # Menfolk: building slot -> the width it has for itself
+	iRedrawIn = 0 # Menfolk: frames until the city is drawn again after loading a ship
 	dTownGoods = {} # Menfolk: building slot -> goods made there
 	dTown = {} # Menfolk: building slot -> building of the city
 	tMapDrawn = None # Menfolk: position of the colony map when its buttons were placed, and in the last frame
@@ -562,7 +562,7 @@ class CvMainInterface:
 		# the large area: the buildings on the scroll (its edges are torn, so the buildings keep a distance), or orders
 		CITY["OrdersBox"] = (iGap, iMainY, iMainWidth, iMainHeight)
 		CITY["Scroll"] = (iGap + 3, iMainY + 3, iMainWidth - 6, iMainHeight - 6)
-		CITY["Town"] = (iGap + iMainWidth * 6 / 100, iMainY + iMainHeight * 5 / 100, iMainWidth * 87 / 100, iMainHeight * 89 / 100)
+		CITY["Town"] = (iGap + iMainWidth * 25 / 1000, iMainY + iMainHeight * 25 / 1000, iMainWidth * 95 / 100, iMainHeight * 95 / 100)
 
 		# the land: the plots of the city in the middle, the land beside them is shaded
 		CITY["Map"] = (iGap, iMainY, iMainWidth, iMainHeight)
@@ -707,7 +707,7 @@ class CvMainInterface:
 			self.addCityBox(screen, "CityFrame" + szBox, CITY[szBox])
 		for szBand in ("GoodsHead", "BigGoodsHead", "ListHead", "WorkHead", "QueueHead", "Picture"):
 			self.addCityBackground(screen, "CityBand" + szBand, "Art/Interface/Screens/City_Management/Menfolk_shade.dds", CITY[szBand])
-		self.addCityBackground(screen, "CityScroll", ArtFileMgr.getInterfaceArtInfo("INTERFACE_SCROLL_BG").getPath(), CITY["Scroll"])
+		self.addCityBackground(screen, "CityScroll", "Art/Interface/Screens/City_Management/Menfolk_scroll.dds", CITY["Scroll"]) # (the scroll of the mod without its empty margins)
 
 	# CITY FRAMING PANELS
 		screen.addPanel("CityTitlePanel", u"", u"", True, False, 0, 0, xResolution, CITY_TITLE_BAR_HEIGHT, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_GENERAL, -1, -1 )
@@ -2303,7 +2303,7 @@ class CvMainInterface:
 												iSecondYield = gc.getProfessionInfo(iArrayProfession).getYieldsProduced(0) #MultipleYieldsProduced Start
 
 							if (CityBuilding != -1 and iProfession != -1):
-								ButtonSize = min(LARGE_BUTTON_SIZE * 5 / 2, BUILDING_GRID[iSpecialBuildingType][3] * 85 / 100)
+								ButtonSize = BUILDING_GRID[iSpecialBuildingType][3] * 80 / 100
 
 
 								bHasYield = (pHeadSelectedCity.getBaseRawYieldProduced(iYield) != 0 or pHeadSelectedCity.getRawYieldConsumed(iYield) != 0)
@@ -3340,34 +3340,49 @@ class CvMainInterface:
 				else:
 					aiOther.append(iSpecial)
 
-		self.dTownStep = {}
 		iAreaX, iAreaY, iAreaWidth, iAreaHeight = CITY["Town"]
 		if len(aiOther) > 0:
 			iStep = iAreaWidth / len(aiOther)
-			iSize = min(iStep, yResolution * 7 / 100)
+			iSize = min(iStep, yResolution * 6 / 100)
 			for i in range(len(aiOther)):
-				self.dTownStep[aiOther[i]] = iStep
 				self.placeTownBuilding(aiOther[i], iAreaX + i * iStep + (iStep - iSize) / 2, iAreaY, iSize)
-			iAreaY += iSize
-			iAreaHeight -= iSize
+			iAreaY += iSize * 8 / 10
+			iAreaHeight -= iSize * 8 / 10
 
-		# below the picture of a building there is room for two rows with the goods made there
-		iBelow = STACK_BAR_HEIGHT * 2 + 4
+		# first the buildings with a bar below them (bells, hammers ...), then those with a column of goods on their right side:
+		# as many of them in a row as make the pictures largest
+		aiBar = []
+		aiGoods = []
+		for iSpecial in aiWork:
+			if len(self.getGoodsMade(pCity, iSpecial)) > 0:
+				aiGoods.append(iSpecial)
+			else:
+				aiBar.append(iSpecial)
+		iBar = STACK_BAR_HEIGHT * 3 / 4 + 2
+		iSide = self.getGoodsColumn()
 		iBest = 0
-		iColumns = 1
-		for iRows in range(1, 8):
-			iTry = (len(aiWork) + iRows - 1) / iRows
-			if iTry > 0:
-				iSize = min(iAreaWidth / iTry - 4, (iAreaHeight / iRows - iBelow) * 10 / 8)
+		for iBarRows in range(1, 4):
+			for iGoodsRows in range(1, 9):
+				iBarColumns = max(1, (len(aiBar) + iBarRows - 1) / iBarRows)
+				iGoodsColumns = max(1, (len(aiGoods) + iGoodsRows - 1) / iGoodsRows)
+				iPitch = (iAreaHeight - iBarRows * iBar) / (iBarRows + iGoodsRows)
+				iSize = min(iAreaWidth / iBarColumns - 2, iAreaWidth / iGoodsColumns - iSide - 4, iPitch * 100 / 72)
 				if iSize > iBest:
 					iBest = iSize
-					iColumns = iTry
+					tBest = (iBarRows, iBarColumns, iGoodsColumns, iPitch)
 		if iBest > 0:
-			iStepX = iAreaWidth / iColumns
-			iStepY = iAreaHeight / ((len(aiWork) + iColumns - 1) / iColumns)
-			for i in range(len(aiWork)):
-				self.dTownStep[aiWork[i]] = iStepX
-				self.placeTownBuilding(aiWork[i], iAreaX + (i % iColumns) * iStepX + (iStepX - iBest) / 2, iAreaY + (i / iColumns) * iStepY, iBest)
+			iBarRows, iBarColumns, iGoodsColumns, iPitch = tBest
+			for i in range(len(aiBar)):
+				iStep = iAreaWidth / iBarColumns
+				self.placeTownBuilding(aiBar[i], iAreaX + (i % iBarColumns) * iStep + (iStep - iBest) / 2, iAreaY + (i / iBarColumns) * (iPitch + iBar) + iPitch - iBest * 72 / 100, iBest)
+			iAreaY += iBarRows * (iPitch + iBar)
+			for i in range(len(aiGoods)):
+				iStep = iAreaWidth / iGoodsColumns
+				self.placeTownBuilding(aiGoods[i], iAreaX + (i % iGoodsColumns) * iStep + (iStep - iBest - iSide) / 2, iAreaY + (i / iGoodsColumns) * iPitch + iPitch - iBest * 72 / 100, iBest)
+
+	# Menfolk: width of the column with the goods beside a building
+	def getGoodsColumn( self ):
+		return STACK_BAR_HEIGHT * 2
 
 	# Menfolk: the goods made in the buildings of a slot
 	def getGoodsMade( self, pCity, iSpecial ):
@@ -3385,30 +3400,22 @@ class CvMainInterface:
 	# Menfolk: a small framed box for every good a building makes: icon (to drag), stock and production (orange: less than the
 	# colonists could make, because something is missing)
 	def drawBuildingGoods( self, screen, pCity, iSpecial, aiGoods, HideList ):
-		iAreaX = BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT
-		iAreaY = BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][2]
-		iAreaWidth = BUILDING_GRID[iSpecial][3]
-		# never more than two rows, so that the boxes stay below the building; many goods use the free space beside it too
-		iColumns = max(1, (len(aiGoods) + 1) / 2)
-		iWidth = iAreaWidth
-		if iColumns > 1:
-			iWidth = max(iAreaWidth, min(self.dTownStep.get(iSpecial, iAreaWidth) - 2, iColumns * STACK_BAR_HEIGHT * 11 / 4)) / iColumns
-			iAreaX -= (iWidth * iColumns - iAreaWidth) / 2
-		iHeight = STACK_BAR_HEIGHT
-		if len(aiGoods) == 1:
-			iHeight = STACK_BAR_HEIGHT * 4 / 3
+		# a column on the right side of the building, ending at its lower edge
+		iWidth = self.getGoodsColumn()
+		iX = BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT + BUILDING_GRID[iSpecial][3] + 1
+		iAreaHeight = BUILDING_GRID[iSpecial][3] * 72 / 100
+		bTwoLines = (len(aiGoods) * STACK_BAR_HEIGHT * 3 / 2 <= iAreaHeight) # the production below the stock
+		iHeight = STACK_BAR_HEIGHT * 3 / 2
+		if not bTwoLines:
+			iHeight = min(STACK_BAR_HEIGHT, iAreaHeight / len(aiGoods))
+		iAreaY = BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][2] - iHeight * len(aiGoods)
 		iIcon = min(iHeight - 3, iWidth * 42 / 100)
-		if iColumns > 2:
-			iIcon = min(iIcon, iWidth * 36 / 100)
 		iFigures = (iWidth - iIcon - 4) * 100 / (STACK_BAR_HEIGHT * 27) # how many fit beside the icon
-		iFont = 0
-		if iWidth < STACK_BAR_HEIGHT * 5:
-			iFont = -1
+		iLine = STACK_BAR_HEIGHT * 3 / 4
 		for i in range(len(aiGoods)):
 			iGood = aiGoods[i]
 			szGood = str(iSpecial) + "-" + str(iGood)
-			iX = iAreaX + (i % iColumns) * iWidth
-			iY = iAreaY + (i / iColumns) * iHeight
+			iY = iAreaY + i * iHeight
 			screen.addDDSGFC("BuildingGoodBox" + szGood, ArtFileMgr.getInterfaceArtInfo("INTERFACE_WIDE_BOX").getPath(), iX, iY, iWidth - 1, iHeight - 1, WidgetTypes.WIDGET_HELP_YIELD, iGood, -1)
 			screen.addDragableButton("BuildingGood" + szGood, gc.getYieldInfo(iGood).getIcon(), "", iX + 2, iY + (iHeight - 1 - iIcon) / 2, iIcon, iIcon, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iGood, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 			iStored = pCity.getYieldStored(iGood)
@@ -3418,19 +3425,25 @@ class CvMainInterface:
 			szStored = str(iStored)
 			if iStored >= 1000 and len(szStored) > iFigures:
 				szStored = str(iStored / 1000) + "k"
-			if len(szStored) > iFigures:
-				szStored = "" # (the help text of the box has it)
 			szText = u"<color=%s>%s</color>" % (szColor, szStored)
 			iProduced = pCity.calculateActualYieldProduced(iGood)
 			szColor = "150,205,130"
 			if pCity.getBaseRawYieldProduced(iGood) > iProduced:
 				szColor = "240,150,90" # something is missing, more could be made here
-			szProduced = u" +%d" % iProduced
-			iRoom = (iWidth - iIcon - 4) * 10 / (STACK_BAR_HEIGHT * 5) # number of characters
-			if (iProduced > 0 or szColor[0] == "2") and len(szStored + szProduced) <= iRoom:
-				szText += u"<color=" + szColor + u">" + szProduced + u"</color>"
-			screen.setLabel("BuildingGoodText" + szGood, "Background", self.setFontSize(szText, iFont), CvUtil.FONT_LEFT_JUSTIFY, iX + iIcon + 4, iY + (iHeight - STACK_BAR_HEIGHT * 3 / 4) / 2, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_YIELD, iGood, -1)
+			szProduced = u""
+			if bTwoLines and (iProduced > 0 or szColor[0] == "2"):
+				szProduced = u"<color=" + szColor + u">+%d</color>" % iProduced
+			iTextX = iX + iIcon + 3 + (iWidth - iIcon - 4) / 2
+			iTextY = iY + (iHeight - iLine) / 2
+			if szProduced != u"":
+				iTextY = iY + iHeight / 2 - iLine
+			screen.setLabel("BuildingGoodText" + szGood, "Background", self.setFontSize(szText, -1), CvUtil.FONT_CENTER_JUSTIFY, iTextX, iTextY, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_YIELD, iGood, -1)
 			screen.show("BuildingGoodText" + szGood)
+			if szProduced != u"":
+				screen.setLabel("BuildingGoodMade" + szGood, "Background", self.setFontSize(szProduced, -1), CvUtil.FONT_CENTER_JUSTIFY, iTextX, iTextY + iLine, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_YIELD, iGood, -1)
+				screen.show("BuildingGoodMade" + szGood)
+				self.dBarSpecial["BuildingGoodMade" + szGood] = iSpecial
+				HideList.append("BuildingGoodMade" + szGood)
 			for szName in ("BuildingGoodBox", "BuildingGood", "BuildingGoodText"):
 				self.dBarSpecial[szName + szGood] = iSpecial # a click opens the panel to upgrade the building
 				HideList.append(szName + szGood)
@@ -3650,7 +3663,7 @@ class CvMainInterface:
 
 	# Menfolk: x, y without the title bar, distance of the production bar including the title bar, size (the other functions count this way)
 	def placeTownBuilding( self, iSpecial, iX, iY, iSize ):
-		BUILDING_GRID[iSpecial] = [iX - STACK_BAR_HEIGHT, iY - CITY_TITLE_BAR_HEIGHT, CITY_TITLE_BAR_HEIGHT + iSize * 8 / 10, iSize]
+		BUILDING_GRID[iSpecial] = [iX - STACK_BAR_HEIGHT, iY - CITY_TITLE_BAR_HEIGHT, CITY_TITLE_BAR_HEIGHT + iSize * 72 / 100, iSize]
 
 	# Will update the info pane strings
 	def updateInfoPaneStrings( self ):
@@ -4683,14 +4696,21 @@ class CvMainInterface:
 				self.iMarkedCity = pCity.getID()
 			self.iHeldUnit = -1
 			self.bPlaced = False
-			if iView < 0:
-				self.redrawCityView() # dropped on a place, not on the button of a view
+			if iView < 0 or iView == VIEW_SHIPS:
+				# dropped on a place, not on the button of a view; and loading a ship does not change the view, only a click on it does
+				self.redrawCityView()
+				if iView == VIEW_SHIPS:
+					self.iRedrawIn = 10 # once more when the goods are on board
 			else:
 				if iUnitId >= 0 and iView in (VIEW_BUILDINGS, VIEW_LAND):
 					self.iHeldUnit = iUnitId
 					self.iHeldCity = pCity.getID()
 					self.placeAutomatically(pCity, iView)
 				self.setCityView(iView)
+		elif self.iRedrawIn > 0:
+			self.iRedrawIn -= 1
+			if self.iRedrawIn == 0:
+				self.redrawCityView()
 		elif self.iMarkedUnit >= 0 and self.iMarkedCity != pCity.getID():
 			self.iMarkedUnit = -1
 		elif self.iHeldUnit >= 0 and self.getHeldUnit() is None:
@@ -4793,7 +4813,7 @@ class CvMainInterface:
 				continue
 			iHeight = iSize
 			if self.iCityView == VIEW_BUILDINGS:
-				iHeight = iSize * 8 / 10 # (the goods below stay free)
+				iHeight = iSize * 72 / 100 # (the goods below stay free)
 			szName = "CityPlaceLit" + szPlace
 			if bHere: # (does not take the mouse, so that the colonist can be dragged from here)
 				screen.addDDSGFC(szName + "Here", "Art/Interface/Screens/City_Management/Menfolk_place_lit.dds", iX, iY, iSize, iHeight, WidgetTypes.WIDGET_GENERAL, -1, -1)

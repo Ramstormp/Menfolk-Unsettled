@@ -9,9 +9,8 @@ localText = CyTranslator()
 SORT_TYPE = 0
 SORT_AMOUNT = 1
 SORT_PRICE = 2
-SORT_NAME = 3
-SORT_CHANGE = 4 # only in the settlement
-SORT_TEXTS = ("TXT_KEY_GOODS_SORT_TYPE", "TXT_KEY_GOODS_SORT_AMOUNT", "TXT_KEY_GOODS_SORT_PRICE", "TXT_KEY_GOODS_SORT_NAME", "TXT_KEY_GOODS_SORT_CHANGE")
+SORT_CHANGE = 3 # only in the settlement
+SORT_TEXTS = ("TXT_KEY_GOODS_SORT_TYPE", "TXT_KEY_GOODS_SORT_AMOUNT", "TXT_KEY_GOODS_SORT_PRICE", "TXT_KEY_GOODS_SORT_CHANGE")
 SORT_BUTTON = "GoodsSortButton"
 SORT_WIDGET_ID = 9100 # data 1 of the buttons (WIDGET_GENERAL): this + the order
 
@@ -61,8 +60,6 @@ def sortGoods(aiYields, getAmount, getPrice, getChange=None):
 			key = -getAmount(iYield)
 		elif iOrder == SORT_PRICE:
 			key = -getPrice(iYield)
-		elif iOrder == SORT_NAME:
-			key = gc.getYieldInfo(iYield).getDescription().lower()
 		elif iOrder == SORT_CHANGE:
 			key = -getChange(iYield)
 		else:

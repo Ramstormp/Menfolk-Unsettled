@@ -974,7 +974,7 @@ bool CvDLLWidgetData::executeDropOn(const CvWidgetDataStruct& destinationWidgetD
 
 	// Menfolk: city screen: a drop on the small map or the small town opens that view, and the colonist gets the most suitable place there
 	// (see CvMainInterface.cityViewDrop). A drop on the transport button goes on board of the ship shown there (or the first one that has
-	// room for it) and opens the view of the ships and goods
+	// room for it); the view stays as it is
 	if (destinationWidgetData.m_eWidgetType == WIDGET_CITY_VIEW)
 	{
 		const bool bColonist = (sourceWidgetData.m_eWidgetType == WIDGET_CITIZEN || sourceWidgetData.m_eWidgetType == WIDGET_EJECT_CITIZEN);
