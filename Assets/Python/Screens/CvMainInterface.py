@@ -197,6 +197,43 @@ SHOW_ALL_YIELDS = False # Menfolk: the goods in stock or changing; the button ne
 VIEW_BUILDINGS = 0
 VIEW_LAND = 1
 VIEW_SHIPS = 2
+# the ground in the pictures of the buildings (percent of the height, from the top): the feet of the people stand there
+TOWN_FEET = {
+	"city_buildings_rar1.dds,1,1": 96, "city_buildings_rar1.dds,1,2": 95, "city_buildings_rar1.dds,1,3": 85, "city_buildings_rar1.dds,1,4": 83,
+	"city_buildings_rar1.dds,1,5": 89, "city_buildings_rar1.dds,1,8": 89, "city_buildings_rar1.dds,2,1": 75, "city_buildings_rar1.dds,2,2": 98,
+	"city_buildings_rar1.dds,2,3": 98, "city_buildings_rar1.dds,2,4": 96, "city_buildings_rar1.dds,2,5": 98, "city_buildings_rar1.dds,2,8": 98,
+	"city_buildings_rar1.dds,3,1": 82, "city_buildings_rar1.dds,3,2": 78, "city_buildings_rar1.dds,3,3": 94, "city_buildings_rar1.dds,3,4": 98,
+	"city_buildings_rar1.dds,3,5": 89, "city_buildings_rar1.dds,3,6": 98, "city_buildings_rar1.dds,3,7": 94, "city_buildings_rar1.dds,3,8": 86,
+	"city_buildings_rar1.dds,4,1": 91, "city_buildings_rar1.dds,4,2": 84, "city_buildings_rar1.dds,4,3": 96, "city_buildings_rar1.dds,4,4": 75,
+	"city_buildings_rar1.dds,4,5": 92, "city_buildings_rar1.dds,4,8": 94, "city_buildings_rar1.dds,5,1": 77, "city_buildings_rar1.dds,5,2": 97,
+	"city_buildings_rar1.dds,5,3": 83, "city_buildings_rar1.dds,5,4": 82, "city_buildings_rar1.dds,5,5": 98, "city_buildings_rar1.dds,5,8": 88,
+	"city_buildings_rar1.dds,6,1": 88, "city_buildings_rar1.dds,6,2": 90, "city_buildings_rar1.dds,6,3": 89, "city_buildings_rar1.dds,6,4": 96,
+	"city_buildings_rar1.dds,6,5": 89, "city_buildings_rar1.dds,6,6": 98, "city_buildings_rar1.dds,6,7": 95, "city_buildings_rar1.dds,6,8": 92,
+	"city_buildings_rar1.dds,7,1": 91, "city_buildings_rar1.dds,7,2": 90, "city_buildings_rar1.dds,7,3": 94, "city_buildings_rar1.dds,7,4": 92,
+	"city_buildings_rar1.dds,7,5": 88, "city_buildings_rar1.dds,7,6": 75, "city_buildings_rar1.dds,7,7": 95, "city_buildings_rar1.dds,7,8": 96,
+	"city_buildings_rar1.dds,8,1": 82, "city_buildings_rar1.dds,8,2": 98, "city_buildings_rar1.dds,8,3": 94, "city_buildings_rar1.dds,8,4": 98,
+	"city_buildings_rar1.dds,8,5": 86, "city_buildings_rar1.dds,8,6": 98, "city_buildings_rar1.dds,8,7": 96, "city_buildings_rar1.dds,8,8": 93,
+	"city_buildings_rar2.dds,1,1": 86, "city_buildings_rar2.dds,1,2": 97, "city_buildings_rar2.dds,1,3": 85, "city_buildings_rar2.dds,1,4": 91,
+	"city_buildings_rar2.dds,1,6": 85, "city_buildings_rar2.dds,1,7": 73, "city_buildings_rar2.dds,1,8": 88, "city_buildings_rar2.dds,2,1": 95,
+	"city_buildings_rar2.dds,2,2": 95, "city_buildings_rar2.dds,2,3": 90, "city_buildings_rar2.dds,2,4": 83, "city_buildings_rar2.dds,2,5": 82,
+	"city_buildings_rar2.dds,2,6": 96, "city_buildings_rar2.dds,2,7": 82, "city_buildings_rar2.dds,2,8": 89, "city_buildings_rar2.dds,3,1": 91,
+	"city_buildings_rar2.dds,3,2": 86, "city_buildings_rar2.dds,3,3": 96, "city_buildings_rar2.dds,3,4": 85, "city_buildings_rar2.dds,3,5": 76,
+	"city_buildings_rar2.dds,3,6": 89, "city_buildings_rar2.dds,3,7": 81, "city_buildings_rar2.dds,3,8": 82, "city_buildings_rar2.dds,4,1": 93,
+	"city_buildings_rar2.dds,4,2": 94, "city_buildings_rar2.dds,4,3": 85, "city_buildings_rar2.dds,4,4": 82, "city_buildings_rar2.dds,4,5": 83,
+	"city_buildings_rar2.dds,4,6": 97, "city_buildings_rar2.dds,4,7": 88, "city_buildings_rar2.dds,4,8": 80, "city_buildings_rar2.dds,5,1": 89,
+	"city_buildings_rar2.dds,5,2": 94, "city_buildings_rar2.dds,5,3": 92, "city_buildings_rar2.dds,5,4": 92, "city_buildings_rar2.dds,5,5": 84,
+	"city_buildings_rar2.dds,5,6": 96, "city_buildings_rar2.dds,5,7": 85, "city_buildings_rar2.dds,5,8": 80, "city_buildings_rar2.dds,6,1": 91,
+	"city_buildings_rar2.dds,6,2": 86, "city_buildings_rar2.dds,6,3": 91, "city_buildings_rar2.dds,6,4": 95, "city_buildings_rar2.dds,6,5": 91,
+	"city_buildings_rar2.dds,6,6": 92, "city_buildings_rar2.dds,6,7": 94, "city_buildings_rar2.dds,6,8": 93, "city_buildings_rar2.dds,7,1": 94,
+	"city_buildings_rar2.dds,7,2": 90, "city_buildings_rar2.dds,7,3": 75, "city_buildings_rar2.dds,7,4": 85, "city_buildings_rar2.dds,7,5": 84,
+	"city_buildings_rar2.dds,7,6": 84, "city_buildings_rar2.dds,7,7": 85, "city_buildings_rar2.dds,7,8": 90, "city_buildings_rar2.dds,8,1": 93,
+	"city_buildings_rar2.dds,8,2": 95, "city_buildings_rar2.dds,8,3": 88, "city_buildings_rar2.dds,8,4": 82, "city_buildings_rar2.dds,8,5": 93,
+	"city_buildings_rar2.dds,8,6": 92, "city_buildings_rar2.dds,8,7": 82, "city_buildings_rar2.dds,8,8": 82, "city_courthouse.dds": 78,
+	"jail.dds": 81, "oil_factory_city.dds": 96, "oil_trader_house_city.dds": 88, "oil_trader_shop_city.dds": 97,
+	"potters_house.dds": 94, "potters_shop.dds": 95, "pottery.dds": 97, "roaster_factory.dds": 89,
+	"roaster_house.dds": 82, "roaster_shop.dds": 96, "supreme_court.dds": 75, "tailor_house.dds": 98,
+	"tailor_shop.dds": 98, "tailory.dds": 98, "town_courthouse.dds": 78, "village_courthouse.dds": 82,
+}
 # the orders on the cards of the ships and wagons: number of the order (CvUnit::CityOrderTypes), its button
 SHIP_ORDER_FIRST = 10
 SHIP_ORDERS_LEFT = ((0, "unload_all_high_res.dds"), (1, "go_to_city_high_res.dds"), (2, "automate_transport_high_res.dds"))
@@ -268,6 +305,7 @@ class CvMainInterface:
 	iMarkedCity = -1
 	bPlaced = False # Menfolk: this colonist has got a place already and can still be moved
 	iShownShip = -1 # Menfolk: the ship on the transport button
+	dTownAbove = {}
 	aszShipParts = [] # Menfolk: what is drawn for the ships in the transport view
 	iRedrawIn = 0 # Menfolk: frames until the city is drawn again after loading a ship
 	dTownGoods = {} # Menfolk: building slot -> goods made there
@@ -491,7 +529,7 @@ class CvMainInterface:
 		global BUILDING_GRID
 		BUILDING_GRID = []
 		for iSpecial in range(gc.getNumSpecialBuildingInfos()):
-			BUILDING_GRID.append([0, 0, 0, 1])
+			BUILDING_GRID.append([0, 0, 0, 1, 0])
 
 		self.setCityLayout()
 
@@ -2327,6 +2365,7 @@ class CvMainInterface:
 
 							if (CityBuilding != -1 and iProfession != -1):
 								ButtonSize = BUILDING_GRID[iSpecialBuildingType][3] * 80 / 100
+								iFeet = self.getTownFeet(iSpecialBuildingType, CityBuilding) + ButtonSize * 4 / 100 # (the pictures end a little below the feet)
 
 
 								bHasYield = (pHeadSelectedCity.getBaseRawYieldProduced(iYield) != 0 or pHeadSelectedCity.getRawYieldConsumed(iYield) != 0)
@@ -2349,12 +2388,12 @@ class CvMainInterface:
 										screen.hide("WtpBarClick" + str(iSpecialBuildingType))
 										self.drawBuildingGoods(screen, pHeadSelectedCity, iSpecialBuildingType, self.getGoodsAtBuilding(pHeadSelectedCity, iSpecialBuildingType), CitizenHideList)
 									elif (iSecondYield < 0 or iSecondYield >= YieldTypes.NUM_YIELD_TYPES or iSecondYield == iYield):
-										screen.addDDSGFC(szName, gc.getYieldInfo(iYield).getIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (STACK_BAR_HEIGHT * 3 / 8), STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_YIELD, iYield, -1)
+										screen.addDDSGFC(szName, gc.getYieldInfo(iYield).getIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][4] - (STACK_BAR_HEIGHT * 3 / 8), STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_YIELD, iYield, -1)
 									else:
 										# R&R, we do not show the first icon any more, if we have MultipleProfessionsPerBuilding
 										# screen.addDDSGFC(szName, gc.getYieldInfo(iYield).getIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (BUILDING_GRID[iSpecialBuildingType][2] / 6) + STACK_BAR_HEIGHT, STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_TWO_YIELDS, iYield, iSecondYield)
 										szSecondName = "SecondYieldOutPutIcon" + str(iSecondYield) #the second icon must not use "szName", or it replaces the former icon
-										screen.addDDSGFC(szSecondName, gc.getYieldInfo(iSecondYield).getCombiIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (STACK_BAR_HEIGHT * 3 / 8), STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_TWO_YIELDS, iYield, iSecondYield)
+										screen.addDDSGFC(szSecondName, gc.getYieldInfo(iSecondYield).getCombiIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][4] - (STACK_BAR_HEIGHT * 3 / 8), STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_TWO_YIELDS, iYield, iSecondYield)
 										self.dBarSpecial[szSecondName] = iSpecialBuildingType
 										CitizenHideList.append(szSecondName)
 									CitizenHideList.append(szName)
@@ -2370,20 +2409,20 @@ class CvMainInterface:
 									if (pCitizen.isColonistLocked()):
 										szName = "CitizenButtonLock" + str(pCitizen.getID())
 										#screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_CITIZEN_LOCK").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * GroupIndex) + (CitizenSpacing / 2) - (STACK_BAR_HEIGHT / 3), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (ButtonSize) - (STACK_BAR_HEIGHT * 2 / 3), STACK_BAR_HEIGHT * 4 / 3, STACK_BAR_HEIGHT * 4 / 3, WidgetTypes.WIDGET_GENERAL, -1, -1)
-										screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_CITIZEN_LOCK_GLOW").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * GroupIndex) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - STACK_BAR_HEIGHT, ButtonSize/2, ButtonSize/4, WidgetTypes.WIDGET_GENERAL, -1, -1)
+										screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_CITIZEN_LOCK_GLOW").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * GroupIndex) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, iFeet - ButtonSize / 4, ButtonSize/2, ButtonSize/4, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 
 										CitizenHideList.append(szName)
 
 									szName = "CitizenButton" + str(iProfession) + "-" + str(GroupIndex)
-									screen.addDragableButton(szName, pCitizen.getFullLengthIcon(), "", BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * GroupIndex) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (ButtonSize), ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_CITIZEN, pCitizen.getID(), -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+									screen.addDragableButton(szName, pCitizen.getFullLengthIcon(), "", BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * GroupIndex) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, iFeet - ButtonSize, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_CITIZEN, pCitizen.getID(), -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 									CitizenHideList.append(szName)
 									if self.isMarkedUnit(pCitizen):
-										self.drawMark(screen, "", BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * GroupIndex) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - ButtonSize, ButtonSize / 2, ButtonSize, CitizenHideList)
+										self.drawMark(screen, "", BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * GroupIndex) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, iFeet - ButtonSize, ButtonSize / 2, ButtonSize, CitizenHideList)
 
 								for iSlot in range (gc.getBuildingInfo(CityBuilding).getMaxWorkers() - ProfessionCount):
 									szName = "CitizenSlot" + str(iProfession) + "-" + str(iSlot)
-									screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITIZEN_SLOT").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * (iSlot + ProfessionCount)) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - ButtonSize, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecialBuildingType, CityBuilding) # (with the kind of building, so that the free place shows the help of the building)
+									screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITIZEN_SLOT").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * (iSlot + ProfessionCount)) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, iFeet - ButtonSize, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecialBuildingType, CityBuilding) # (with the kind of building, so that the free place shows the help of the building)
 									CitizenHideList.append(szName)
 
 								if len(aiGoodsMade) > 0:
@@ -3276,24 +3315,24 @@ class CvMainInterface:
 		if self.iCityView == VIEW_SHIPS:
 			iAreaX, iAreaY, iAreaWidth, iAreaHeight = CITY["BigGoods"]
 			iMostRows = 6
-			iLargest = yResolution * 60 / 1000
+			iLargest = yResolution * 45 / 1000
 		else:
 			iAreaX, iAreaY, iAreaWidth, iAreaHeight = CITY["Goods"]
 			iMostRows = 4
-			iLargest = yResolution * 52 / 1000
+			iLargest = yResolution * 42 / 1000
 		iFont = 0
 		iIcon = 0
 		for iTry in range(2, iMostRows + 1):
 			iTryColumns = max(8, (iCount + iTry - 1) / iTry)
 			iTryWidth = min(iAreaWidth / iTryColumns, yResolution * 14 / 100)
 			iSize = max(8, min(iTryWidth * 52 / 100, max(iTryWidth * 40 / 100, iTryWidth - STACK_BAR_HEIGHT * 17 / 10), iAreaHeight / iTry - 4, iLargest))
-			if iSize > iIcon:
+			if iSize > iIcon or (iSize == iIcon and self.iCityView == VIEW_SHIPS and iAreaHeight / iTry >= iLargest * 3 / 2): # (fills the large box evenly)
 				iIcon = iSize
 				iRows = iTry
 				iColumns = iTryColumns
 				iCellWidth = iTryWidth
 		# many goods: larger icons, and the numbers lie on their right edge
-		bOver = (iIcon < yResolution * 40 / 1000)
+		bOver = (iIcon < yResolution * 36 / 1000)
 		if bOver:
 			iIcon = 0
 			for iTry in range(2, iMostRows + 1):
@@ -3476,7 +3515,7 @@ class CvMainInterface:
 				continue
 			iX = BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT
 			iSize = BUILDING_GRID[iSpecial][3]
-			iBarY = BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][2]
+			iBarY = BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][4]
 			iBarWidth = (iSize + STACK_BAR_HEIGHT) * 3 / 4
 			screen.setImageButton("CityBuildingGraphic" + szSpecial, gc.getBuildingInfo(dBuildings[iSpecial]).getArtInfo().getCityTexture(), iX, BUILDING_GRID[iSpecial][1] + CITY_TITLE_BAR_HEIGHT, iSize, iSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecial, self.aiTownTarget[iSpecial])
 			screen.show("CityBuildingGraphic" + szSpecial)
@@ -3527,7 +3566,8 @@ class CvMainInterface:
 				aiGoods.append(iSpecial)
 			else:
 				aiBar.append(iSpecial)
-		iBar = STACK_BAR_HEIGHT * 3 / 4 + 2
+		self.dTownAbove = {} # (goods building -> the one behind it)
+		iBar = STACK_BAR_HEIGHT * 5 / 4 + 2 # (the bar lies in front of the buildings)
 		iSide = self.getGoodsColumn()
 		iBest = 0
 		for iBarRows in range(1, 4):
@@ -3535,8 +3575,8 @@ class CvMainInterface:
 				iBarColumns = max(1, (len(aiBar) + iBarRows - 1) / iBarRows)
 				iGoodsColumns = max(1, (len(aiGoods) + iGoodsRows - 1) / iGoodsRows)
 				# the rows at the back are smaller (90 %), as if they were farther away
-				iPitch = (iAreaHeight - iBarRows * iBar) * 100 / (iBarRows * 90 + iGoodsRows * 100)
-				iSize = min((iAreaWidth / iBarColumns - 2) * 100 / 90, iAreaWidth / iGoodsColumns - iSide - 4, iPitch * 100 / 72)
+				iPitch = (iAreaHeight - iBarRows * iBar) * 100 / (iBarRows * 90 + iGoodsRows * 100 + 33) # (33: the feet of the last row)
+				iSize = min((iAreaWidth / iBarColumns - 2) * 100 / 90, iAreaWidth / iGoodsColumns - iSide - 4, iPitch * 100 / 67)
 				if iSize > iBest:
 					iBest = iSize
 					tBest = (iBarRows, iBarColumns, iGoodsColumns, iPitch)
@@ -3552,6 +3592,8 @@ class CvMainInterface:
 			for i in range(len(aiGoods)):
 				iStep = iAreaWidth / iGoodsColumns
 				self.placeTownBuilding(aiGoods[i], iAreaX + (i % iGoodsColumns) * iStep + (iStep - iBest - iSide) / 2, iAreaY + (i / iGoodsColumns) * iPitch + iPitch - iBest * 72 / 100, iBest)
+				if i >= iGoodsColumns:
+					self.dTownAbove[aiGoods[i]] = aiGoods[i - iGoodsColumns]
 
 	# Menfolk: width of the column with the goods beside a building
 	def getGoodsColumn( self ):
@@ -3586,15 +3628,19 @@ class CvMainInterface:
 	def drawBuildingGoods( self, screen, pCity, iSpecial, aiGoods, HideList ):
 		if len(aiGoods) == 0:
 			return
-		# a column on the right side of the building, ending at its lower edge
+		# a column on the right side of the building, standing on the ground like the people
 		iWidth = self.getGoodsColumn()
 		iX = BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT + BUILDING_GRID[iSpecial][3] + 1
+		iBottom = self.getGoodsBase(iSpecial)
 		iAreaHeight = BUILDING_GRID[iSpecial][3] * 72 / 100
+		iAbove = self.dTownAbove.get(iSpecial, -1)
+		if iAbove in self.dTown:
+			iAreaHeight = min(iAreaHeight, iBottom - self.getGoodsBase(iAbove) - 1) # (not into the goods of the building behind it)
 		bTwoLines = (len(aiGoods) * STACK_BAR_HEIGHT * 3 / 2 <= iAreaHeight) # the production below the stock
 		iHeight = STACK_BAR_HEIGHT * 3 / 2
 		if not bTwoLines:
 			iHeight = min(STACK_BAR_HEIGHT, iAreaHeight / len(aiGoods))
-		iAreaY = BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][2] - iHeight * len(aiGoods)
+		iAreaY = iBottom - iHeight * len(aiGoods)
 		iIcon = min(iHeight - 3, iWidth * 42 / 100)
 		iFigures = (iWidth - iIcon - 4) * 100 / (STACK_BAR_HEIGHT * 27) # how many fit beside the icon
 		iLine = STACK_BAR_HEIGHT * 3 / 4
@@ -3850,9 +3896,21 @@ class CvMainInterface:
 			screen.show("CityTransportMore")
 			HideList.append("CityTransportMore")
 
-	# Menfolk: x, y without the title bar, distance of the production bar including the title bar, size (the other functions count this way)
+	# Menfolk: x, y without the title bar, distance of the lower edge of the goods including the title bar, size, distance of the production bar
+	# including the title bar (the other functions count this way)
 	def placeTownBuilding( self, iSpecial, iX, iY, iSize ):
-		BUILDING_GRID[iSpecial] = [iX - STACK_BAR_HEIGHT, iY - CITY_TITLE_BAR_HEIGHT, CITY_TITLE_BAR_HEIGHT + iSize * 72 / 100, iSize]
+		BUILDING_GRID[iSpecial] = [iX - STACK_BAR_HEIGHT, iY - CITY_TITLE_BAR_HEIGHT, CITY_TITLE_BAR_HEIGHT + iSize * 72 / 100, iSize, CITY_TITLE_BAR_HEIGHT + iSize * 87 / 100]
+
+	# Menfolk: the lower end of the goods beside a building: the ground, but not much higher than in the other pictures of the row
+	def getGoodsBase( self, iSpecial ):
+		return max(self.getTownFeet(iSpecial, self.dTown[iSpecial]), BUILDING_GRID[iSpecial][1] + CITY_TITLE_BAR_HEIGHT + BUILDING_GRID[iSpecial][3] * 85 / 100)
+
+	# Menfolk: where the ground is in the picture of a building
+	def getTownFeet( self, iSpecial, iBuilding ):
+		szArt = gc.getBuildingInfo(iBuilding).getArtInfo().getCityTexture()
+		szArt = szArt.replace("\\", "/").lower()
+		iFeet = TOWN_FEET.get(szArt[szArt.rfind("/") + 1:], 92)
+		return BUILDING_GRID[iSpecial][1] + CITY_TITLE_BAR_HEIGHT + BUILDING_GRID[iSpecial][3] * iFeet / 100
 
 	# Will update the info pane strings
 	def updateInfoPaneStrings( self ):
