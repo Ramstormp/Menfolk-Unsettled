@@ -198,6 +198,9 @@ VIEW_BUILDINGS = 0
 VIEW_LAND = 1
 VIEW_SHIPS = 2
 # the ground in the pictures of the buildings (percent of the height, from the top): the feet of the people stand there
+TOWN_PROJECT_PARTS = ["TownProject", "TownProjectBar", "TownProjectText1", "TownProjectText-1", "TownProjectText0"]
+# Menfolk: the pictures of buildings that have a faint copy in City_Management/Faint (for the building under construction)
+TOWN_FAINT = ('city_buildings_rar1.dds', 'city_buildings_rar2.dds', 'city_courthouse.dds', 'jail.dds', 'oil_factory_city.dds', 'oil_trader_house_city.dds', 'oil_trader_shop_city.dds', 'potters_house.dds', 'potters_shop.dds', 'pottery.dds', 'roaster_factory.dds', 'roaster_house.dds', 'roaster_shop.dds', 'supreme_court.dds', 'tailor_house.dds', 'tailor_shop.dds', 'tailory.dds', 'town_courthouse.dds', 'village_courthouse.dds')
 TOWN_FEET = {
 	"city_buildings_rar1.dds,1,1": 96, "city_buildings_rar1.dds,1,2": 95, "city_buildings_rar1.dds,1,3": 85, "city_buildings_rar1.dds,1,4": 83,
 	"city_buildings_rar1.dds,1,5": 89, "city_buildings_rar1.dds,1,8": 89, "city_buildings_rar1.dds,2,1": 75, "city_buildings_rar1.dds,2,2": 98,
@@ -2510,6 +2513,8 @@ class CvMainInterface:
 
 			self.drawTiles(screen, pHeadSelectedCity, CitizenHideList)
 			self.drawPlaces(screen, pHeadSelectedCity, aiPlotPlaces, CitizenHideList)
+			self.drawProject(screen, pHeadSelectedCity)
+			CitizenHideList.extend(TOWN_PROJECT_PARTS)
 			screen.registerHideList(CitizenHideList, len(CitizenHideList), CITIZEN_HIDE)
 			self.updateGarrisonAndTransports()
 			self.updateResourceTable()
@@ -3001,6 +3006,7 @@ class CvMainInterface:
 #<--- TAC
 			# 3 D BUILDINGS
 				self.drawTown(pHeadSelectedCity)
+				self.drawProject(screen, pHeadSelectedCity)
 				# More or less: 1024 -> 5% 1280 -> 4% / 1600 -> 2% / 1980 -> 0%
 				iXmodifier = max(xResolution * 5 / 100 - (xResolution - 1000)/200 , 0)
 
@@ -3575,6 +3581,45 @@ class CvMainInterface:
 			screen.hide("WtpBarClick" + szSpecial)
 		# the colonists follow their buildings
 		CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
+
+	# Menfolk: the building under construction stands faintly in its future place, with the turns it still takes below it. If a building
+	# is there that will be replaced, that one stays as it is and only the turns are added
+	def drawProject( self, screen, pCity ):
+		for szName in TOWN_PROJECT_PARTS:
+			screen.hide(szName)
+		if self.iCityView != VIEW_BUILDINGS or not pCity.isProductionBuilding():
+			return
+		iBuilding = pCity.getProductionBuilding()
+		if iBuilding < 0:
+			return
+		iSpecial = gc.getBuildingInfo(iBuilding).getSpecialBuildingType()
+		if iSpecial < 0 or iSpecial not in self.dTownPeople:
+			return
+		iX = BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT
+		iY = BUILDING_GRID[iSpecial][1] + CITY_TITLE_BAR_HEIGHT
+		iSize = BUILDING_GRID[iSpecial][3]
+		iTextY = BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][4]
+		if iSpecial in self.dTown:
+			if self.abTownWork[iSpecial]:
+				iTextY += STACK_BAR_HEIGHT * 3 / 4 # (below its bar)
+		else:
+			szArt = gc.getBuildingInfo(iBuilding).getArtInfo().getCityTexture().replace("\\", "/")
+			iName = szArt.rfind("/") + 1
+			if szArt[iName:].split(",")[0].lower() in TOWN_FAINT:
+				szArt = szArt[:iName] + "Faint/" + szArt[iName:]
+			screen.addDDSGFC("TownProject", szArt, iX, iY, iSize, iSize, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1)
+			screen.show("TownProject")
+			if self.abTownWork[iSpecial]:
+				screen.addDDSGFC("TownProjectBar", ArtFileMgr.getInterfaceArtInfo("INTERFACE_PRODUCTION_BOX").getPath(), iX, iTextY, iSize, STACK_BAR_HEIGHT * 3 / 4, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1)
+				screen.show("TownProjectBar")
+		szTurns = self.getTurnsText(pCity.getProductionTurnsLeft())
+		if szTurns == u"":
+			return
+		for iShift, szColor in ((1, "8,8,8"), (-1, "8,8,8"), (0, "255,225,140")):
+			szName = "TownProjectText" + str(iShift)
+			screen.setLabel(szName, "Background", self.setFontSize(u"<color=" + szColor + u">" + szTurns + u"</color>", -1), CvUtil.FONT_CENTER_JUSTIFY, iX + iSize / 2 + iShift, iTextY + iShift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
+			screen.show(szName)
 
 	# Menfolk: every kind of building this nation can have has its own fixed place, the same in every city and always of the same size.
 	# In the top row the buildings nobody works in, below them the others
