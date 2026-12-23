@@ -26,3 +26,10 @@ void Python::XML::openXMLEditor()
 	IF().callFunction(PYScreensModule, "showXmlEditor");
 }
 
+void Python::cityViewDrop(int iView, int iUnitId)
+{
+	CyArgsList argsList;
+	argsList.add(iView);
+	argsList.add(iUnitId);
+	IF().callFunction(PYScreensModule, "cityViewDrop", argsList.makeFunctionArgs());
+}

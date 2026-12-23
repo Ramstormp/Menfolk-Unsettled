@@ -337,6 +337,15 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, const CvWidgetDataStr
 		break;
 	// Teacher List - end - Nightinggale
 	// R&R, Robert Surcouf, Custom House Popup-Screen START
+	case WIDGET_CITY_VIEW: // Menfolk
+		switch (widgetDataStruct.m_iData1)
+		{
+		case 0: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_BUILDINGS_HELP")); break;
+		case 1: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_LAND_HELP")); break;
+		case 2: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_SHIPS_HELP")); break;
+		default: break;
+		}
+		break;
 	case WIDGET_CUSTOM_HOUSE:
 		szBuffer.append(gDLL->getText("TXT_KEY_EDIT_CUSTOM_HOUSE"));
 		break;
@@ -961,6 +970,27 @@ bool CvDLLWidgetData::executeDropOn(const CvWidgetDataStruct& destinationWidgetD
 		bool result = data->onDragAndDropOn(destinationWidgetData);
 		SAFE_DELETE(data);
 		return result;
+	}
+
+	// Menfolk: city screen: a drop on the button of a view opens the view. A colonist (at work, in the garrison or on board)
+	// stays selected there, the player then chooses his place; for anything else only the view is opened
+	if (destinationWidgetData.m_eWidgetType == WIDGET_CITY_VIEW)
+	{
+		int iUnitId = -1;
+		if (sourceWidgetData.m_eWidgetType == WIDGET_CITIZEN || sourceWidgetData.m_eWidgetType == WIDGET_EJECT_CITIZEN)
+		{
+			iUnitId = sourceWidgetData.m_iData1;
+		}
+		else if (sourceWidgetData.m_eWidgetType == WIDGET_MOVE_CARGO_TO_CITY)
+		{
+			const CvUnit* pCargo = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getUnit(sourceWidgetData.m_iData2);
+			if (pCargo != NULL && !pCargo->isGoods())
+			{
+				iUnitId = sourceWidgetData.m_iData2;
+			}
+		}
+		Python::cityViewDrop(destinationWidgetData.m_iData1, iUnitId);
+		return true;
 	}
 
 	bool bHandled = true;

@@ -168,6 +168,7 @@ public:
 	void setBombarded(int iNewValue);
 	void setAllCitizensAutomated(bool bAutomated);
 	bool isProductionAutomated();
+	int getPlacementOutput(int iUnitId, int iPlotIndex, int iSpecialBuilding); // Menfolk
 	bool isAutoAssignTarget(); // WTP
 	void setAutoAssignTarget(bool bNewValue); // WTP
 	void setProductionAutomated(bool bNewValue);

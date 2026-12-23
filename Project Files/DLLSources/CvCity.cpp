@@ -16024,3 +16024,86 @@ void CvCity::setImportFeeder(YieldTypes eYield, int iMaintainLevel, int iImportL
 	buffer.iMaintainLevel = (unsigned short)iMaintainLevel;
 	doTask(TASK_YIELD_TRADEROUTE, eYield, buffer.iNetwork, true, isExport(eYield), true, isAutoExport(eYield));
 }
+
+// Menfolk: city screen: what a colonist (of the city, or a unit on its plot) would produce on a plot of the city or, if iPlotIndex
+// is negative, in a building of the slot. Returns amount * 1000 + yield, or -1 if he can not work there. The rules are those of
+// alterUnitWorkingPlot and alterUnitWorkingBuilding; whether another colonist works on the plot is not looked at.
+int CvCity::getPlacementOutput(int iUnitId, int iPlotIndex, SpecialBuildingTypes eSpecialBuilding) const
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	const CvUnit* pUnit = getPopulationUnitById(iUnitId);
+	if (pUnit == NULL)
+	{
+		pUnit = kOwner.getUnit(iUnitId);
+		if (pUnit == NULL || !pUnit->canJoinCity(plot()))
+		{
+			return -1;
+		}
+	}
+
+	const CvPlot* pWorkPlot = NULL;
+	if (iPlotIndex >= 0)
+	{
+		if (iPlotIndex >= NUM_CITY_PLOTS || iPlotIndex == CITY_HOME_PLOT)
+		{
+			return -1;
+		}
+		CvPlot* pPlot = getCityIndexPlot((CityPlotTypes)iPlotIndex);
+		if (pPlot == NULL)
+		{
+			return -1;
+		}
+		if (!canWork(pPlot) && (pPlot->getOwnerINLINE() != getOwnerINLINE() || pPlot->getWorkingCityOverride() == this))
+		{
+			return -1;
+		}
+		pWorkPlot = pPlot;
+	}
+	else
+	{
+		bool bFree = false;
+		for (BuildingTypes eBuilding = FIRST_BUILDING; eBuilding < NUM_BUILDING_TYPES && !bFree; ++eBuilding)
+		{
+			bFree = (GC.getBuildingInfo(eBuilding).getSpecialBuildingType() == eSpecialBuilding && isHasBuilding(eBuilding) && isAvailableBuildingSlot(eBuilding, pUnit));
+		}
+		if (!bFree)
+		{
+			return -1;
+		}
+	}
+
+	int iBest = -1;
+	YieldTypes eBestYield = NO_YIELD;
+	for (ProfessionTypes eProfession = FIRST_PROFESSION; eProfession < NUM_PROFESSION_TYPES; ++eProfession)
+	{
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+		if (!kProfession.isCitizen() || kProfession.isWorkPlot() != (pWorkPlot != NULL))
+		{
+			continue;
+		}
+		if (pWorkPlot == NULL && kProfession.getSpecialBuilding() != eSpecialBuilding)
+		{
+			continue;
+		}
+		if (pWorkPlot != NULL && kProfession.isWater() != pWorkPlot->isWater())
+		{
+			continue;
+		}
+		const YieldTypes eYield = (YieldTypes)kProfession.getYieldsProduced(0);
+		if (eYield == NO_YIELD || !kOwner.isProfessionValid(eProfession, pUnit->getUnitType()) || !pUnit->canHaveProfession(eProfession, true, plot()))
+		{
+			continue;
+		}
+		const int iOutput = (pWorkPlot != NULL) ? pWorkPlot->calculatePotentialYield(eYield, pUnit, false) : getProfessionOutput(eProfession, pUnit);
+		if (iOutput > iBest)
+		{
+			iBest = iOutput;
+			eBestYield = eYield;
+		}
+	}
+	if (iBest < 0 || (pWorkPlot != NULL && iBest == 0))
+	{
+		return -1;
+	}
+	return iBest * 1000 + eBestYield;
+}

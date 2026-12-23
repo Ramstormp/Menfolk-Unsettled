@@ -219,6 +219,10 @@ def editorScreenDragOn(argsList):
 	xmlEditor.handleDrag(argsList[0], argsList[1], argsList[2], argsList[3])
 ### XML editor - end - Nightinggale
 
+# Menfolk: city screen: something was dropped on the button of a view (called by the DLL)
+def cityViewDrop(argsList):
+	mainInterface.cityViewDrop(argsList[0], argsList[1])
+
 #################################################
 ## Civilopedia
 #################################################

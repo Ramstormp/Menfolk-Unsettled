@@ -678,6 +678,11 @@ void CyCity::setAllCitizensAutomated(bool bAutomated)
 		pointer(CREATE_ASSERT_DATA)->setAllCitizensAutomated(bAutomated);
 }
 
+int CyCity::getPlacementOutput(int iUnitId, int iPlotIndex, int iSpecialBuilding)
+{
+	return m_pCity ? m_pCity->getPlacementOutput(iUnitId, iPlotIndex, (SpecialBuildingTypes)iSpecialBuilding) : -1;
+}
+
 bool CyCity::isAutoAssignTarget()
 {
 	return m_pCity ? m_pCity->isAutoAssignTarget() : false;

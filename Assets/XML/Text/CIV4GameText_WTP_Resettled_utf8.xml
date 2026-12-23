@@ -971,4 +971,92 @@
 		<German>[COLOR_SELECTED_TEXT]%s2_city[COLOR_REVERT][NEWLINE][NEWLINE]%s1_building ausbauen zu:</German>
 		<Russian>[COLOR_SELECTED_TEXT]%s2_city[COLOR_REVERT][NEWLINE][NEWLINE]Улучшить %s1_building до:</Russian>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_VIEW_BUILDINGS</Tag>
+		<English>Buildings</English>
+		<Portuguese>Buildings</Portuguese>
+		<French>Bâtiments</French>
+		<German>Gebäude</German>
+		<Italian>Buildings</Italian>
+		<Spanish>Buildings</Spanish>
+		<Russian>Buildings</Russian>
+		<Hungarian>Buildings</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_VIEW_LAND</Tag>
+		<English>Land</English>
+		<Portuguese>Land</Portuguese>
+		<French>Terres</French>
+		<German>Land</German>
+		<Italian>Land</Italian>
+		<Spanish>Land</Spanish>
+		<Russian>Land</Russian>
+		<Hungarian>Land</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_VIEW_SHIPS</Tag>
+		<English>Ships</English>
+		<Portuguese>Ships</Portuguese>
+		<French>Navires</French>
+		<German>Schiffe</German>
+		<Italian>Ships</Italian>
+		<Spanish>Ships</Spanish>
+		<Russian>Ships</Russian>
+		<Hungarian>Ships</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_VIEW_WAITING</Tag>
+		<English>Garrison and waiting colonists</English>
+		<Portuguese>Garrison and waiting colonists</Portuguese>
+		<French>Garnison et colons en attente</French>
+		<German>Garnison und wartende Kolonisten</German>
+		<Italian>Garrison and waiting colonists</Italian>
+		<Spanish>Garrison and waiting colonists</Spanish>
+		<Russian>Garrison and waiting colonists</Russian>
+		<Hungarian>Garrison and waiting colonists</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_VIEW_BUILDINGS_HELP</Tag>
+		<English>Click: show the buildings. Drop a colonist here to choose a building for them.</English>
+		<Portuguese>Click: show the buildings. Drop a colonist here to choose a building for them.</Portuguese>
+		<French>Cliquer : montrer les bâtiments. Déposez ici un colon pour lui choisir un bâtiment.</French>
+		<German>Anklicken: Gebäude zeigen. Einen Kolonisten hier ablegen, um ein Gebäude für ihn zu wählen.</German>
+		<Italian>Click: show the buildings. Drop a colonist here to choose a building for them.</Italian>
+		<Spanish>Click: show the buildings. Drop a colonist here to choose a building for them.</Spanish>
+		<Russian>Click: show the buildings. Drop a colonist here to choose a building for them.</Russian>
+		<Hungarian>Click: show the buildings. Drop a colonist here to choose a building for them.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_VIEW_LAND_HELP</Tag>
+		<English>Click: show the land around the colony. Drop a colonist here to choose a plot for them.</English>
+		<Portuguese>Click: show the land around the colony. Drop a colonist here to choose a plot for them.</Portuguese>
+		<French>Cliquer : montrer les terres de la colonie. Déposez ici un colon pour lui choisir une case.</French>
+		<German>Anklicken: das Land um die Kolonie zeigen. Einen Kolonisten hier ablegen, um ein Feld für ihn zu wählen.</German>
+		<Italian>Click: show the land around the colony. Drop a colonist here to choose a plot for them.</Italian>
+		<Spanish>Click: show the land around the colony. Drop a colonist here to choose a plot for them.</Spanish>
+		<Russian>Click: show the land around the colony. Drop a colonist here to choose a plot for them.</Russian>
+		<Hungarian>Click: show the land around the colony. Drop a colonist here to choose a plot for them.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_VIEW_SHIPS_HELP</Tag>
+		<English>Click: show ships and wagons, with large goods next to them for loading.</English>
+		<Portuguese>Click: show ships and wagons, with large goods next to them for loading.</Portuguese>
+		<French>Cliquer : montrer les navires et chariots, avec les marchandises en grand pour le chargement.</French>
+		<German>Anklicken: Schiffe und Wagen zeigen, mit großen Waren daneben zum Beladen.</German>
+		<Italian>Click: show ships and wagons, with large goods next to them for loading.</Italian>
+		<Spanish>Click: show ships and wagons, with large goods next to them for loading.</Spanish>
+		<Russian>Click: show ships and wagons, with large goods next to them for loading.</Russian>
+		<Hungarian>Click: show ships and wagons, with large goods next to them for loading.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_VIEW_PLACING</Tag>
+		<English>Placing %s1: click a lit place. (Click here to stop.)</English>
+		<Portuguese>Placing %s1: click a lit place. (Click here to stop.)</Portuguese>
+		<French>Placer %s1 : cliquez sur un lieu éclairé. (Cliquer ici pour arrêter.)</French>
+		<German>%s1 einsetzen: einen hellen Platz anklicken. (Hier klicken zum Abbrechen.)</German>
+		<Italian>Placing %s1: click a lit place. (Click here to stop.)</Italian>
+		<Spanish>Placing %s1: click a lit place. (Click here to stop.)</Spanish>
+		<Russian>Placing %s1: click a lit place. (Click here to stop.)</Russian>
+		<Hungarian>Placing %s1: click a lit place. (Click here to stop.)</Hungarian>
+	</TEXT>
 </Civ4GameText>

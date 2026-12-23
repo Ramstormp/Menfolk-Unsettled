@@ -273,6 +273,8 @@
 		<WidgetType>WIDGET_XML_ZERO</WidgetType>
 		<WidgetType>WIDGET_XML_UP</WidgetType>
 		<!-- xml editor end -->
+		<!-- Menfolk: city screen: a view (data1: 0 buildings, 1 land, 2 ships, 9 stop placing); a colonist can be dropped on it -->
+		<WidgetType>WIDGET_CITY_VIEW</WidgetType>
 
 	</WidgetTypes>
 	<FontSymbols>
