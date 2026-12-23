@@ -3863,7 +3863,7 @@ class CvMainInterface:
 			self.tShownCenter = None
 		else:
 			self.drawLandTile(screen, pCity, iX, iY, iWidth, iHeight, HideList)
-		if self.iCityView in (VIEW_LAND, VIEW_SHIPS):
+		if self.iCityView == VIEW_SHIPS: # (the large map has the tab at its right edge for this)
 			iX, iY, iWidth, iHeight = CITY["TileL"]
 			self.drawTownTile(screen, iX, iY, iWidth, iHeight, HideList)
 		if self.iCityView in (VIEW_BUILDINGS, VIEW_LAND):
@@ -5442,7 +5442,7 @@ class CvMainInterface:
 				screen.hide("CityLandBox" + str(i))
 		for szName, bVisible in (("CityViewBackground", not bLand and not bMap), ("CityFrameTileR", not bMap), ("CityLandTop", bLand), ("CityLandLeft", bLand), ("CityLandRight", bLand), 
 				("CityLandEdge0", bLand), ("CityLandEdge1", bLand), ("CityLandEdge2", bLand), ("CityLandEdge3", bLand),
-				("CityFrameTileL", iView in (VIEW_LAND, VIEW_SHIPS)), ("CityFrameGoodsBox", iView != VIEW_SHIPS), ("CityFrameBigGoodsBox", iView == VIEW_SHIPS), ("CityFrameTransport", iView != VIEW_SHIPS), ("CityFrameBigTransport", iView == VIEW_SHIPS), ("CityBandGoodsHead", iView != VIEW_SHIPS), ("CityBandBigGoodsHead", iView == VIEW_SHIPS),
+				("CityFrameTileL", iView == VIEW_SHIPS), ("CityFrameGoodsBox", iView != VIEW_SHIPS), ("CityFrameBigGoodsBox", iView == VIEW_SHIPS), ("CityFrameTransport", iView != VIEW_SHIPS), ("CityFrameBigTransport", iView == VIEW_SHIPS), ("CityBandGoodsHead", iView != VIEW_SHIPS), ("CityBandBigGoodsHead", iView == VIEW_SHIPS),
 				("CityFrameShipsBox", iView == VIEW_SHIPS), ("CityFrameOrdersBox", iView == VIEW_BUILDINGS), ("CityScroll", iView == VIEW_BUILDINGS),
 				("CityFrameListBox", iView == VIEW_ORDERS and not AUTOMATION_MANAGMENT_PANEL_UP), ("CityFrameWorkBox", iView == VIEW_ORDERS and not AUTOMATION_MANAGMENT_PANEL_UP),
 				("CityFrameEmphasizeBox", iView == VIEW_ORDERS and AUTOMATION_MANAGMENT_PANEL_UP), ("CityFrameTradeBox", iView == VIEW_ORDERS and AUTOMATION_MANAGMENT_PANEL_UP),
