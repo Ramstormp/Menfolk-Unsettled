@@ -2382,10 +2382,46 @@ class CvMainInterface:
 									# Menfolk: a building that makes goods shows them with their stock; they can be dragged onto a ship or the transport button
 									aiGoodsMade = self.dTownGoods.get(iSpecialBuildingType, [])
 									if len(aiGoodsMade) > 0:
-										# (its bar is empty: the ground it stands on)
+										# its bar has the icon and, if one good is made, the production; that of several goods stands beside each of them
+										aiMadeNow = []
+										for iGood in aiGoodsMade:
+											if pHeadSelectedCity.getBaseRawYieldProduced(iGood) > 0:
+												aiMadeNow.append(iGood)
+										iBarX = BUILDING_GRID[iSpecialBuildingType][0] + STACK_BAR_HEIGHT
+										iBarY = BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][4]
+										iIconSize = STACK_BAR_HEIGHT * 5 / 4
+										szArt = gc.getYieldInfo(aiGoodsMade[0]).getIcon()
+										iIconGood = aiGoodsMade[0]
+										if len(aiMadeNow) == 1:
+											iIconGood = aiMadeNow[0]
+											szArt = gc.getYieldInfo(iIconGood).getIcon()
+										elif len(aiGoodsMade) > 1 and iSecondYield in aiGoodsMade and gc.getYieldInfo(iSecondYield).getCombiIcon():
+											szArt = gc.getYieldInfo(iSecondYield).getCombiIcon()
+										szName = "BuildingBarIcon" + str(iSpecialBuildingType)
+										self.dBarSpecial[szName] = iSpecialBuildingType
+										screen.addDDSGFC(szName, szArt, iBarX - STACK_BAR_HEIGHT / 4, iBarY + STACK_BAR_HEIGHT * 3 / 8 - iIconSize / 2, iIconSize, iIconSize, WidgetTypes.WIDGET_HELP_YIELD, iIconGood, -1)
+										bBeside = self.drawBuildingGoods(screen, pHeadSelectedCity, iSpecialBuildingType, self.getGoodsAtBuilding(pHeadSelectedCity, iSpecialBuildingType), len(aiMadeNow) > 1, CitizenHideList)
+										if len(aiMadeNow) > 0 and not bBeside:
+											SzText = u""
+											for iGood in aiMadeNow:
+												iProduced = pHeadSelectedCity.calculateActualYieldProduced(iGood)
+												iMissing = pHeadSelectedCity.getBaseRawYieldProduced(iGood) - iProduced
+												if len(aiMadeNow) == 1:
+													SzText = u"<color=0,255,0>+%d</color>" % (iProduced + iMissing)
+													if iMissing > 0:
+														SzText += u"<color=255,0,0> -%d</color>" % iMissing
+												else:
+													# no room beside the goods: what is really made of each, in the order of the goods
+													if SzText != u"":
+														SzText += u"<color=255,255,255>/</color>"
+													SzText += u"<color=0,255,0>%d</color>" % iProduced
+											szAmount = "BuildingBarText" + str(iSpecialBuildingType)
+											self.dBarSpecial[szAmount] = iSpecialBuildingType
+											screen.setLabelAt(szAmount, "ProductionBox" + str(iSpecialBuildingType), self.setFontSize(SzText, 0), CvUtil.FONT_RIGHT_JUSTIFY, BUILDING_GRID[iSpecialBuildingType][3] - STACK_BAR_HEIGHT / 2, STACK_BAR_HEIGHT * 2 / 5, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_YIELD, iIconGood, -1)
+											screen.show(szAmount)
+											CitizenHideList.append(szAmount)
 										CitizenHideList.append("ProductionBox" + str(iSpecialBuildingType))
 										CitizenHideList.append("WtpBarClick" + str(iSpecialBuildingType))
-										self.drawBuildingGoods(screen, pHeadSelectedCity, iSpecialBuildingType, self.getGoodsAtBuilding(pHeadSelectedCity, iSpecialBuildingType), CitizenHideList)
 									elif (iSecondYield < 0 or iSecondYield >= YieldTypes.NUM_YIELD_TYPES or iSecondYield == iYield):
 										screen.addDDSGFC(szName, gc.getYieldInfo(iYield).getIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][4] - (STACK_BAR_HEIGHT * 3 / 8), STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_YIELD, iYield, -1)
 									else:
@@ -2614,7 +2650,7 @@ class CvMainInterface:
 					szStatus = localText.getText("TXT_KEY_MENFOLK_SHIP_LEAVING", ())
 					if tOrder[0] == 2:
 						szStatus = localText.getText("TXT_KEY_MENFOLK_SHIP_AUTOMATED", ())
-				elif iState == 3:
+				elif iState == 3 and tOrder[0] != 0: # (an empty hold needs no shade on "unload all")
 					self.addShipPicture(screen, szName + "Off", szArt + "shade.dds", iButtonX + iButton / 8, iButtonY + iButton / 8, iButton * 3 / 4, iButton * 3 / 4, None, -1)
 			if szStatus != u"":
 				self.addShipLabel(screen, "ShipStatus" + str(i), u"<color=255,215,90>" + szStatus + u"</color>", -1, CvUtil.FONT_CENTER_JUSTIFY, iHoldX + iHold / 2, iInnerY - iGap / 2)
@@ -3637,9 +3673,9 @@ class CvMainInterface:
 
 	# Menfolk: a small framed box for every good a building makes: icon (to drag), stock and production (orange: less than the
 	# colonists could make, because something is missing)
-	def drawBuildingGoods( self, screen, pCity, iSpecial, aiGoods, HideList ):
+	def drawBuildingGoods( self, screen, pCity, iSpecial, aiGoods, bAmounts, HideList ):
 		if len(aiGoods) == 0:
-			return
+			return False
 		# a column on the right side of the building, standing on the ground like the people
 		iWidth = self.getGoodsColumn()
 		iX = BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT + BUILDING_GRID[iSpecial][3] + 1
@@ -3648,7 +3684,7 @@ class CvMainInterface:
 		iAbove = self.dTownAbove.get(iSpecial, -1)
 		if iAbove in self.dTown:
 			iAreaHeight = min(iAreaHeight, iBottom - self.getGoodsBase(iAbove) - 1) # (not into the goods of the building behind it)
-		bTwoLines = (len(aiGoods) * STACK_BAR_HEIGHT * 3 / 2 <= iAreaHeight) # the production below the stock
+		bTwoLines = (bAmounts and len(aiGoods) * STACK_BAR_HEIGHT * 3 / 2 <= iAreaHeight) # the production below the stock
 		iHeight = STACK_BAR_HEIGHT * 3 / 2
 		if not bTwoLines:
 			iHeight = min(STACK_BAR_HEIGHT, iAreaHeight / len(aiGoods))
@@ -3691,6 +3727,7 @@ class CvMainInterface:
 			for szName in ("BuildingGoodBox", "BuildingGood", "BuildingGoodText"):
 				self.dBarSpecial[szName + szGood] = iSpecial # a click opens the panel to upgrade the building
 				HideList.append(szName + szGood)
+		return bTwoLines # (the production stands beside the goods)
 
 	# Menfolk: the land, the small town that opens the buildings, and the transport button with the first ship that has room
 	def drawTiles( self, screen, pCity, HideList ):
@@ -3965,7 +4002,7 @@ class CvMainInterface:
 				screen.addDDSGFC(szName + "On", "Art/Interface/Screens/City_Management/Menfolk_place_lit.dds", iButtonX, iButtonY, iButton, iButton, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				screen.setHitTest(szName + "On", HitTestTypes.HITTEST_NOHIT)
 				HideList.append(szName + "On")
-			elif iState == 3:
+			elif iState == 3 and iOrder != 0: # (an empty hold needs no shade on "unload all")
 				screen.addDDSGFC(szName + "Off", "Art/Interface/Screens/City_Management/Menfolk_shade.dds", iButtonX + iButton / 8, iButtonY + iButton / 8, iButton * 3 / 4, iButton * 3 / 4, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				screen.setHitTest(szName + "Off", HitTestTypes.HITTEST_NOHIT)
 				HideList.append(szName + "Off")
