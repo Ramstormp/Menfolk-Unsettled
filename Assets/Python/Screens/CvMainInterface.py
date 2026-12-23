@@ -236,6 +236,8 @@ TOWN_FEET = {
 }
 # the orders on the cards of the ships and wagons: number of the order (CvUnit::CityOrderTypes), its button
 SHIP_ORDER_FIRST = 10
+SHIP_ORDER_MARGIN = 15 # (percent: the round buttons have an empty margin, which may lie over the next one)
+SHIP_NEXT = 40120 # (the arrow on the transport button)
 SHIP_ORDERS_LEFT = ((0, "unload_all_high_res.dds"), (1, "go_to_city_high_res.dds"), (2, "automate_transport_high_res.dds"))
 SHIP_ORDERS_RIGHT = ((3, "sail_to_mother_high_res.dds"), (4, "sail_to_africa_high_res.dds"), (5, "sail_to_portroyal_high_res.dds"))
 VIEW_ORDERS = 3 # construction list, governor, city list
@@ -306,6 +308,7 @@ class CvMainInterface:
 	bPlaced = False # Menfolk: this colonist has got a place already and can still be moved
 	iShownShip = -1 # Menfolk: the ship on the transport button
 	dTownAbove = {}
+	iNextShip = -1
 	aszShipParts = [] # Menfolk: what is drawn for the ships in the transport view
 	iRedrawIn = 0 # Menfolk: frames until the city is drawn again after loading a ship
 	dTownGoods = {} # Menfolk: building slot -> goods made there
@@ -2488,6 +2491,13 @@ class CvMainInterface:
 		iMostCargo = 2
 		for pShip in apShips:
 			iMostCargo = max(iMostCargo, pShip.cargoSpace())
+		iMostOrders = len(SHIP_ORDERS_LEFT)
+		for pShip in apShips:
+			iOrders = len(SHIP_ORDERS_LEFT)
+			for tOrder in SHIP_ORDERS_RIGHT:
+				if pShip.getCityOrderState(tOrder[0]) != 0:
+					iOrders += 1
+			iMostOrders = max(iMostOrders, iOrders)
 		tBest = None
 		for iColumns in range(1, min(5, len(apShips)) + 1):
 			iRows = (len(apShips) + iColumns - 1) / iColumns
@@ -2503,7 +2513,7 @@ class CvMainInterface:
 				else:
 					iWidth = min(iWidth, iHeight * 5 / 4)
 					iHold = iWidth - iGap * 2
-				iButton = min(yResolution * 48 / 1000, iHold * 10 / 66)
+				iButton = min(yResolution * 58 / 1000, iHold * 10 / (iMostOrders * 10 + 3), iInner * 30 / 100)
 				iCell = min(iHold / iMostInRow - 2, yResolution * 75 / 1000, (iInner - iButton - iGap - iHead * bWide) / iCellRows - 2)
 				if not bWide:
 					iPicture = min(iWidth - iGap * 2, iInner - iCellRows * (iCell + 2) - iButton - iGap)
@@ -2585,29 +2595,30 @@ class CvMainInterface:
 			# the orders: in the harbour on the left; those that send the ship overseas apart from them on the right
 			aOrders = []
 			for k in range(len(SHIP_ORDERS_LEFT)):
-				aOrders.append((SHIP_ORDERS_LEFT[k], iHoldX + k * (iButton + 2)))
+				aOrders.append((SHIP_ORDERS_LEFT[k], iHoldX + k * iButton))
 			aRight = []
 			for tOrder in SHIP_ORDERS_RIGHT:
 				if pShip.getCityOrderState(tOrder[0]) != 0:
 					aRight.append(tOrder)
 			for k in range(len(aRight)):
-				aOrders.append((aRight[k], iHoldX + iHold - (len(aRight) - k) * (iButton + 2)))
+				aOrders.append((aRight[k], iHoldX + iHold - (len(aRight) - k) * iButton))
 			szStatus = u""
 			for tOrder, iButtonX in aOrders:
 				iState = pShip.getCityOrderState(tOrder[0])
 				if iState == 0:
 					continue
 				szName = "ShipOrder" + str(i) + "-" + str(tOrder[0])
-				screen.setImageButtonAt(szName, szPanel, "Art/Interface/Game Hud/Actions/" + tOrder[1], iButtonX, iButtonY, iButton, iButton, WidgetTypes.WIDGET_CITY_VIEW, SHIP_ORDER_FIRST + tOrder[0], iShip)
+				iMargin = iButton * SHIP_ORDER_MARGIN / 100
+				screen.setImageButtonAt(szName, szPanel, "Art/Interface/Game Hud/Actions/" + tOrder[1], iButtonX - iMargin, iButtonY - iMargin, iButton + iMargin * 2, iButton + iMargin * 2, WidgetTypes.WIDGET_CITY_VIEW, SHIP_ORDER_FIRST + tOrder[0], iShip)
 				screen.show(szName)
 				self.aszShipParts.append(szName)
 				if iState == 2:
-					self.addShipPicture(screen, szName + "On", szArt + "place_lit.dds", iButtonX - 2, iButtonY - 2, iButton + 4, iButton + 4, None, -1)
+					self.addShipPicture(screen, szName + "On", szArt + "place_lit.dds", iButtonX, iButtonY, iButton, iButton, None, -1)
 					szStatus = localText.getText("TXT_KEY_MENFOLK_SHIP_LEAVING", ())
 					if tOrder[0] == 2:
 						szStatus = localText.getText("TXT_KEY_MENFOLK_SHIP_AUTOMATED", ())
 				elif iState == 3:
-					self.addShipPicture(screen, szName + "Off", szArt + "shade.dds", iButtonX, iButtonY, iButton, iButton, None, -1)
+					self.addShipPicture(screen, szName + "Off", szArt + "shade.dds", iButtonX + iButton / 8, iButtonY + iButton / 8, iButton * 3 / 4, iButton * 3 / 4, None, -1)
 			if szStatus != u"":
 				self.addShipLabel(screen, "ShipStatus" + str(i), u"<color=255,215,90>" + szStatus + u"</color>", -1, CvUtil.FONT_CENTER_JUSTIFY, iHoldX + iHold / 2, iInnerY - iGap / 2)
 
@@ -3570,24 +3581,33 @@ class CvMainInterface:
 		iBar = STACK_BAR_HEIGHT * 5 / 4 + 2 # (the bar lies in front of the buildings)
 		iSide = self.getGoodsColumn()
 		iBest = 0
-		for iBarRows in range(1, 4):
-			for iGoodsRows in range(1, 9):
-				iBarColumns = max(1, (len(aiBar) + iBarRows - 1) / iBarRows)
-				iGoodsColumns = max(1, (len(aiGoods) + iGoodsRows - 1) / iGoodsRows)
-				# the rows at the back are smaller (90 %), as if they were farther away
-				iPitch = (iAreaHeight - iBarRows * iBar) * 100 / (iBarRows * 90 + iGoodsRows * 100 + 33) # (33: the feet of the last row)
-				iSize = min((iAreaWidth / iBarColumns - 2) * 100 / 90, iAreaWidth / iGoodsColumns - iSide - 4, iPitch * 100 / 67)
-				if iSize > iBest:
-					iBest = iSize
-					tBest = (iBarRows, iBarColumns, iGoodsColumns, iPitch)
+		for iMoved in range(min(4, len(aiGoods) + 1)): # so many buildings with goods stand at the end of the row at the back, if that saves a row
+			for iBarRows in range(1, 4):
+				if iMoved > 0 and iBarRows > 1:
+					continue
+				for iGoodsRows in range(1, 9):
+					iBarColumns = max(1, (len(aiBar) + iMoved + iBarRows - 1) / iBarRows)
+					iGoodsColumns = max(1, (len(aiGoods) - iMoved + iGoodsRows - 1) / iGoodsRows)
+					# the rows at the back are smaller (90 %), as if they were farther away
+					iPitch = (iAreaHeight - iBarRows * iBar) * 100 / (iBarRows * 90 + iGoodsRows * 100 + 33) # (33: the feet of the last row)
+					# (82: the pictures have empty edges, so the buildings of two rows hardly touch)
+					iSize = min(((iAreaWidth - iMoved * (iSide + 4)) / iBarColumns - 2) * 100 / 90, iAreaWidth / iGoodsColumns - iSide - 4, iPitch * 100 / 82)
+					if iSize > iBest:
+						iBest = iSize
+						tBest = (iMoved, iBarRows, iBarColumns, iGoodsColumns, iPitch)
 		if iBest > 0:
-			iBarRows, iBarColumns, iGoodsColumns, iPitch = tBest
-			iBest = iBest * 97 / 100 # a little air between the rows
-			iBack = iBest * 90 / 100
+			iMoved, iBarRows, iBarColumns, iGoodsColumns, iPitch = tBest
+			iBack = iBest * 87 / 100
+			iBest = iBest * 90 / 100 # air between the rows
 			iBackPitch = iPitch * 90 / 100
-			for i in range(len(aiBar)):
-				iStep = iAreaWidth / iBarColumns
-				self.placeTownBuilding(aiBar[i], iAreaX + (i % iBarColumns) * iStep + (iStep - iBack) / 2, iAreaY + (i / iBarColumns) * (iBackPitch + iBar) + iBackPitch - iBack * 72 / 100, iBack)
+			iStep = (iAreaWidth - iMoved * (iSide + 4)) / iBarColumns
+			aiBack = aiBar + aiGoods[:iMoved]
+			aiGoods = aiGoods[iMoved:]
+			for i in range(len(aiBack)):
+				iX = iAreaX + (i % iBarColumns) * iStep + (iStep - iBack) / 2
+				if i > len(aiBar):
+					iX += (i - len(aiBar)) * (iSide + 4)
+				self.placeTownBuilding(aiBack[i], iX, iAreaY + (i / iBarColumns) * (iBackPitch + iBar) + iBackPitch - iBack * 72 / 100, iBack)
 			iAreaY += iBarRows * (iBackPitch + iBar)
 			for i in range(len(aiGoods)):
 				iStep = iAreaWidth / iGoodsColumns
@@ -3632,7 +3652,7 @@ class CvMainInterface:
 		iWidth = self.getGoodsColumn()
 		iX = BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT + BUILDING_GRID[iSpecial][3] + 1
 		iBottom = self.getGoodsBase(iSpecial)
-		iAreaHeight = BUILDING_GRID[iSpecial][3] * 72 / 100
+		iAreaHeight = BUILDING_GRID[iSpecial][3] * 79 / 100
 		iAbove = self.dTownAbove.get(iSpecial, -1)
 		if iAbove in self.dTown:
 			iAreaHeight = min(iAreaHeight, iBottom - self.getGoodsBase(iAbove) - 1) # (not into the goods of the building behind it)
@@ -3835,14 +3855,27 @@ class CvMainInterface:
 
 	def drawTransportTile( self, screen, pCity, HideList ):
 		pShown = None
-		iShips = 0
+		apShips = []
 		CyInterface().cacheInterfacePlotUnits(pCity.plot())
 		for i in range(CyInterface().getNumCachedInterfacePlotUnits()):
 			pUnit = CyInterface().getCachedInterfacePlotUnit(i)
 			if pUnit and pUnit.getOwner() == pCity.getOwner() and pUnit.cargoSpace() > 0 and not pUnit.isCargo():
-				iShips += 1
-				if pShown is None or (pShown.isFull() and not pUnit.isFull()):
-					pShown = pUnit
+				apShips.append(pUnit)
+		iShips = len(apShips)
+		# it stays with its ship, so that the orders below always go to the one the player has seen there (the arrow shows the next one)
+		iPosition = 0
+		for i in range(iShips):
+			if apShips[i].getID() == self.iShownShip:
+				pShown = apShips[i]
+				iPosition = i
+		if pShown is None:
+			for i in range(iShips):
+				if pShown is None or (pShown.isFull() and not apShips[i].isFull()):
+					pShown = apShips[i]
+					iPosition = i
+		self.iNextShip = -1
+		if iShips > 1:
+			self.iNextShip = apShips[(iPosition + 1) % iShips].getID()
 		self.iShownShip = -1
 		if pShown is not None:
 			self.iShownShip = pShown.getID()
@@ -3853,7 +3886,26 @@ class CvMainInterface:
 		iX, iY, iWidth, iHeight = self.addTile(screen, VIEW_SHIPS, "TXT_KEY_CITY_VIEW_SHIPS", iX, iY, iWidth, iHeight, HideList)
 		if pShown is None:
 			return
+		screen.setText("CityViewText" + str(VIEW_SHIPS), "Background", self.setFontSize(u"<color=235,222,190>" + pShown.getName() + u"</color>", 0), CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth / 2, CITY[szTile][1] + 4, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
 		iText = STACK_BAR_HEIGHT
+
+		# the orders at the bottom: the small button has room for three, the way to Europe first
+		aOrders = []
+		for iOrder in (3, 1, 2, 0, 4, 5):
+			if pShown.getCityOrderState(iOrder) != 0:
+				aOrders.append(iOrder)
+		if szTile == "Transport":
+			aOrders = aOrders[:3]
+		iButton = min(iWidth / max(3, len(aOrders)), yResolution * 58 / 1000, iHeight * 38 / 100)
+		iHeight -= iButton
+		dArt = {}
+		for tOrder in SHIP_ORDERS_LEFT + SHIP_ORDERS_RIGHT:
+			dArt[tOrder[0]] = tOrder[1]
+		iMargin = iButton * SHIP_ORDER_MARGIN / 100
+		aOrderButtons = []
+		for i in range(len(aOrders)):
+			iButtonX = iX + (iWidth - len(aOrders) * iButton) / 2 + i * iButton
+			aOrderButtons.append((aOrders[i], "CityTransportOrder" + str(i), "Art/Interface/Game Hud/Actions/" + dArt[aOrders[i]], iButtonX, iY + iHeight))
 		iIcon = min(iHeight, iWidth * 45 / 100, yResolution * 8 / 100)
 
 		# the hold of the ship
@@ -3892,9 +3944,24 @@ class CvMainInterface:
 			screen.setImageButton(szName, szArt, iPictureX, iPictureY, iSize, iSize, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
 			HideList.append(szName)
 		if iShips > 1:
-			screen.setText("CityTransportMore", "Background", self.setFontSize(u"<color=235,222,190>1 / %d</color>" % iShips, -1), CvUtil.FONT_CENTER_JUSTIFY, iHoldX + iHoldWidth / 2, iY + iHeight - iText, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
+			iTextY = iY + iHeight - iText
+			screen.setText("CityTransportMore", "Background", self.setFontSize(u"<color=235,222,190>%d / %d</color>" % (iPosition + 1, iShips), -1), CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth / 2 - iText / 2, iTextY, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, SHIP_NEXT, -1)
 			screen.show("CityTransportMore")
 			HideList.append("CityTransportMore")
+			screen.setImageButton("CityTransportNext", "Art/Interface/Screens/City_Management/ArrowRIGHT.dds", iX + iWidth / 2 + iText, iTextY - 2, iText + 2, iText + 2, WidgetTypes.WIDGET_GENERAL, SHIP_NEXT, -1)
+			HideList.append("CityTransportNext")
+		for iOrder, szName, szArt, iButtonX, iButtonY in aOrderButtons:
+			screen.setImageButton(szName, szArt, iButtonX - iMargin, iButtonY - iMargin, iButton + iMargin * 2, iButton + iMargin * 2, WidgetTypes.WIDGET_CITY_VIEW, SHIP_ORDER_FIRST + iOrder, self.iShownShip)
+			HideList.append(szName)
+			iState = pShown.getCityOrderState(iOrder)
+			if iState == 2:
+				screen.addDDSGFC(szName + "On", "Art/Interface/Screens/City_Management/Menfolk_place_lit.dds", iButtonX, iButtonY, iButton, iButton, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setHitTest(szName + "On", HitTestTypes.HITTEST_NOHIT)
+				HideList.append(szName + "On")
+			elif iState == 3:
+				screen.addDDSGFC(szName + "Off", "Art/Interface/Screens/City_Management/Menfolk_shade.dds", iButtonX + iButton / 8, iButtonY + iButton / 8, iButton * 3 / 4, iButton * 3 / 4, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setHitTest(szName + "Off", HitTestTypes.HITTEST_NOHIT)
+				HideList.append(szName + "Off")
 
 	# Menfolk: x, y without the title bar, distance of the lower edge of the goods including the title bar, size, distance of the production bar
 	# including the title bar (the other functions count this way)
@@ -4536,6 +4603,10 @@ class CvMainInterface:
 				else:
 					self.setCityView(inputClass.getData1())
 
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == SHIP_NEXT):
+				self.iShownShip = self.iNextShip
+				self.updateCitizenButtons()
+
 			elif (inputClass.getFunctionName().startswith("CityPlaceLit")):
 				if inputClass.getButtonType() == WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_PLOT:
 					self.placeHeldUnit(inputClass.getData1(), -1)
@@ -5151,6 +5222,8 @@ class CvMainInterface:
 		if eWidgetType == WidgetTypes.WIDGET_GENERAL:
 			if iData1 == BUILDING_MANAGMENT_TOGGLE:
 				return localText.getText("TXT_KEY_INTERFACE_BUILD_TOGGLE", ());
+			elif iData1 == SHIP_NEXT:
+				return localText.getText("TXT_KEY_REPLAY_SCREEN_NEXT", ())
 			elif iData1 == MAP_MANAGMENT_TOGGLE:
 				return localText.getText("TXT_KEY_INTERFACE_MAP_TOGGLE", ());
 			elif iData1 == AUTOMATION_MANAGMENT_TOGGLE:
