@@ -2690,55 +2690,62 @@ class CvMainInterface:
 			if (pLoopUnit and pLoopUnit.getOwner() == pHeadSelectedCity.getOwner() and pLoopUnit.cargoSpace() == 0 and pLoopUnit.getYield() == YieldTypes.NO_YIELD and pLoopUnit.getTransportUnit().isNone()):
 				aiGarrison.append(i)
 
+		# they stand side by side like the people at the dock in Europe: whole figures, closer together the more there are. A large
+		# garrison stands in two rows, the one behind is a little higher
 		iWidth = CITY["Garrison"][2] - 4
-		iHeight = CITY["Garrison"][3]
+		iHeight = CITY["Garrison"][3] - 6
 		iAll = len(apWaiting) + len(aiGarrison)
-		iStepY = self.PLOT_LIST_HEALTH_BAR_SHORTENING_CORRECTION
-		GarrisonButtonSize = LARGE_BUTTON_SIZE
-		bFits = False
-		for iTry in range(3, 16):
-			iSize = iWidth / iTry
-			if iSize > yResolution * 8 / 100:
-				continue
-			if iSize < LARGE_BUTTON_SIZE * 3 / 4:
-				break
-			if ((iAll + iTry - 1) / iTry) * (iSize + iStepY) + 4 <= iHeight:
-				GarrisonButtonSize = iSize
-				bFits = True
-				break
-		if not bFits:
-			iWidth -= SMALL_BUTTON_SIZE # (the scroll bar)
-		iColumns = max(1, iWidth / GarrisonButtonSize)
-		iGarrisonX = 2 + (iWidth - iColumns * GarrisonButtonSize) / 2 # the rows stand in the middle, as in PTSD
+		iRows = 1
+		iSizeY = iHeight
+		if iAll > 1 and (iWidth - iSizeY / 2) / (iAll - 1) < iSizeY / 7:
+			iRows = 2
+			iSizeY = iHeight * 72 / 100
+		iSizeX = min(iSizeY / 2, iWidth / 2)
+		iSizeY = iSizeX * 2
+		iInRow = (iAll + iRows - 1) / iRows
 
 		for iPosition in range(iAll):
-			cityGarrisonX = (iPosition % iColumns) * GarrisonButtonSize + iGarrisonX
-			cityGarrisonY = 2 + (iPosition / iColumns) * (GarrisonButtonSize + iStepY)
+			iRow = iPosition / iInRow
+			iCount = min(iInRow, iAll - iRow * iInRow)
+			iPlace = iPosition - iRow * iInRow
+			iRoom = min(iWidth - iSizeX, (iCount - 1) * iSizeX) # (few of them stand in the middle)
+			cityGarrisonX = 2 + (iWidth - iSizeX - iRoom) / 2 + iRoom * iPlace / max(1, iCount - 1)
+			cityGarrisonY = 1 + iHeight - iSizeY
+			if iRow < iRows - 1:
+				cityGarrisonY = 1
 			if iPosition < len(apWaiting):
 				pCitizen = apWaiting[iPosition]
-				screen.addDragableButtonAt(szPanel, "WaitingCitizen" + str(iPosition), pCitizen.getButton(), "", cityGarrisonX, cityGarrisonY, GarrisonButtonSize, GarrisonButtonSize, WidgetTypes.WIDGET_CITIZEN, pCitizen.getID(), -1, ButtonStyles.BUTTON_STYLE_LABEL)
+				screen.addDragableButtonAt(szPanel, "WaitingCitizen" + str(iPosition), pCitizen.getFullLengthIcon(), "", cityGarrisonX, cityGarrisonY, iSizeX, iSizeY, WidgetTypes.WIDGET_CITIZEN, pCitizen.getID(), -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 				if self.isMarkedUnit(pCitizen):
-					self.drawMark(screen, szPanel, cityGarrisonX, cityGarrisonY, GarrisonButtonSize, GarrisonButtonSize, None)
+					self.drawMark(screen, szPanel, cityGarrisonX, cityGarrisonY, iSizeX, iSizeY, None)
 				continue
 
 			i = aiGarrison[iPosition - len(apWaiting)]
 			pLoopUnit = CyInterface().getCachedInterfacePlotUnit(i)
-			screen.addDragableButtonAt(szPanel, "GarrisonUnit" + str(i), pLoopUnit.getButton(), "", cityGarrisonX, cityGarrisonY, GarrisonButtonSize, GarrisonButtonSize, WidgetTypes.WIDGET_EJECT_CITIZEN, pLoopUnit.getID(), -1, ButtonStyles.BUTTON_STYLE_LABEL)
+			szArt = pLoopUnit.getFullLengthIcon()
+			iArtY = iSizeY
+			if not szArt:
+				szArt = pLoopUnit.getButton() # (square)
+				iArtY = iSizeX
+			screen.addDragableButtonAt(szPanel, "GarrisonUnit" + str(i), szArt, "", cityGarrisonX, cityGarrisonY + iSizeY - iArtY, iSizeX, iArtY, WidgetTypes.WIDGET_EJECT_CITIZEN, pLoopUnit.getID(), -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 			if self.isMarkedUnit(pLoopUnit):
-				self.drawMark(screen, szPanel, cityGarrisonX, cityGarrisonY, GarrisonButtonSize, GarrisonButtonSize, None)
+				self.drawMark(screen, szPanel, cityGarrisonX, cityGarrisonY, iSizeX, iSizeY, None)
 
-		# HEALTH BAR
-			HealthBar = "GarrisonHealth" + str(i)
-			screen.addStackedBarGFCAt( HealthBar, szPanel, cityGarrisonX, cityGarrisonY + GarrisonButtonSize - (self.PLOT_LIST_HEALTH_BAR_HEIGHT / 2), GarrisonButtonSize, self.PLOT_LIST_HEALTH_BAR_HEIGHT, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_EJECT_CITIZEN, pLoopUnit.getID(), -1 )
-			screen.setBarPercentage( HealthBar, InfoBarTypes.INFOBAR_STORED, float( pLoopUnit.currHitPoints() ) / float( pLoopUnit.maxHitPoints() ) )
-			if (pLoopUnit.getDamage() >= ((pLoopUnit.maxHitPoints() * 2) / 3)):
-				screen.setStackedBarColors(HealthBar, InfoBarTypes.INFOBAR_STORED, ColorTypes.COLOR_RED)
-			elif (pLoopUnit.getDamage() >= (pLoopUnit.maxHitPoints() / 3)):
-				screen.setStackedBarColors(HealthBar, InfoBarTypes.INFOBAR_STORED, ColorTypes.COLOR_YELLOW)
-			else:
-				screen.setStackedBarColors(HealthBar, InfoBarTypes.INFOBAR_STORED, ColorTypes.COLOR_GREEN)
+		# HEALTH BAR (only of wounded units)
+			if pLoopUnit.getDamage() > 0:
+				HealthBar = "GarrisonHealth" + str(i)
+				screen.addStackedBarGFCAt( HealthBar, szPanel, cityGarrisonX, cityGarrisonY + iSizeY - self.PLOT_LIST_HEALTH_BAR_HEIGHT, iSizeX, self.PLOT_LIST_HEALTH_BAR_HEIGHT, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_EJECT_CITIZEN, pLoopUnit.getID(), -1 )
+				screen.setBarPercentage( HealthBar, InfoBarTypes.INFOBAR_STORED, float( pLoopUnit.currHitPoints() ) / float( pLoopUnit.maxHitPoints() ) )
+				if (pLoopUnit.getDamage() >= ((pLoopUnit.maxHitPoints() * 2) / 3)):
+					screen.setStackedBarColors(HealthBar, InfoBarTypes.INFOBAR_STORED, ColorTypes.COLOR_RED)
+				elif (pLoopUnit.getDamage() >= (pLoopUnit.maxHitPoints() / 3)):
+					screen.setStackedBarColors(HealthBar, InfoBarTypes.INFOBAR_STORED, ColorTypes.COLOR_YELLOW)
+				else:
+					screen.setStackedBarColors(HealthBar, InfoBarTypes.INFOBAR_STORED, ColorTypes.COLOR_GREEN)
 
-		# MOVE ICON
+		# MOVE ICON (not where they stand so close that the icons would cover each other)
+			if iCount > 1 and iRoom / (iCount - 1) < self.PLOT_LIST_ICON_SIZE * 3 / 4:
+				continue
 			if pLoopUnit.isWaiting():
 				szFileName = ArtFileMgr.getInterfaceArtInfo("OVERLAY_FORTIFY").getPath()
 			elif (pLoopUnit.canMove()):
