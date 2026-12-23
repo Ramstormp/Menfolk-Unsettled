@@ -913,9 +913,10 @@ class CvMainInterface:
 				iIconY = iY + (iHeight - iIcon) / 2
 			else:
 				szArt = ""
-				iShip = gc.getInfoTypeForString("UNIT_CARAVEL")
-				if iShip >= 0:
-					szArt = gc.getUnitInfo(iShip).getButton()
+				for iUnit in range(gc.getNumUnitInfos()):
+					if gc.getUnitInfo(iUnit).getType() == "UNIT_CARAVEL":
+						szArt = gc.getUnitInfo(iUnit).getButton()
+						break
 				iIconX = iX + (iWidth - iIcon) / 2
 				iIconY = iY + iHeight / 10
 			screen.setImageButton(szIcon, szArt, iIconX, iIconY, iIcon, iIcon, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
@@ -1084,10 +1085,12 @@ class CvMainInterface:
 			if iSpecial >= 0 and gc.getProfessionInfo(iProfession).isCitizen() and not gc.getProfessionInfo(iProfession).isWorkPlot():
 				self.abTownWork[iSpecial] = True
 		self.aiTownOrder = []
+		dSpecial = {}
+		for iSpecial in range(gc.getNumSpecialBuildingInfos()):
+			dSpecial[gc.getSpecialBuildingInfo(iSpecial).getType()] = iSpecial
 		for szSpecial in TOWN_ORDER:
-			iSpecial = gc.getInfoTypeForString("SPECIALBUILDING_" + szSpecial)
-			if iSpecial >= 0:
-				self.aiTownOrder.append(iSpecial)
+			if ("SPECIALBUILDING_" + szSpecial) in dSpecial:
+				self.aiTownOrder.append(dSpecial["SPECIALBUILDING_" + szSpecial])
 		for iSpecial in range(gc.getNumSpecialBuildingInfos()):
 			if iSpecial not in self.aiTownOrder:
 				self.aiTownOrder.append(iSpecial)
