@@ -1182,14 +1182,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_PTSD24_CONTENT</Tag>
-		<English>Fewer Goods (PTSD 2.4)</English>
-		<Portuguese>Fewer Goods (PTSD 2.4)</Portuguese>
-		<French>Fewer Goods (PTSD 2.4)</French>
-		<German>Fewer Goods (PTSD 2.4)</German>
-		<Italian>Fewer Goods (PTSD 2.4)</Italian>
-		<Spanish>Fewer Goods (PTSD 2.4)</Spanish>
-		<Russian>Fewer Goods (PTSD 2.4)</Russian>
-		<Hungarian>Fewer Goods (PTSD 2.4)</Hungarian>
+		<English>Fewer Goods (56)</English>
+		<Portuguese>Fewer Goods (56)</Portuguese>
+		<French>Fewer Goods (56)</French>
+		<German>Fewer Goods (56)</German>
+		<Italian>Fewer Goods (56)</Italian>
+		<Spanish>Fewer Goods (56)</Spanish>
+		<Russian>Fewer Goods (56)</Russian>
+		<Hungarian>Fewer Goods (56)</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_PTSD24_CONTENT_HELP</Tag>
@@ -1223,6 +1223,127 @@
 		<Spanish>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Spanish>
 		<Russian>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Russian>
 		<Hungarian>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_SPOILAGE</Tag>
+		<English>Goods Spoil at Sea</English>
+		<Portuguese>Goods Spoil at Sea</Portuguese>
+		<French>Goods Spoil at Sea</French>
+		<German>Goods Spoil at Sea</German>
+		<Italian>Goods Spoil at Sea</Italian>
+		<Spanish>Goods Spoil at Sea</Spanish>
+		<Russian>Goods Spoil at Sea</Russian>
+		<Hungarian>Goods Spoil at Sea</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_SPOILAGE_HELP</Tag>
+		<English>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</English>
+		<Portuguese>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</Portuguese>
+		<French>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</French>
+		<German>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</German>
+		<Italian>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</Italian>
+		<Spanish>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</Spanish>
+		<Russian>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</Russian>
+		<Hungarian>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SPOILED</Tag>
+		<English>Lost at sea on your %s1:%s2</English>
+		<Portuguese>Lost at sea on your %s1:%s2</Portuguese>
+		<French>Lost at sea on your %s1:%s2</French>
+		<German>Lost at sea on your %s1:%s2</German>
+		<Italian>Lost at sea on your %s1:%s2</Italian>
+		<Spanish>Lost at sea on your %s1:%s2</Spanish>
+		<Russian>Lost at sea on your %s1:%s2</Russian>
+		<Hungarian>Lost at sea on your %s1:%s2</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SPOIL_ALL_HELP</Tag>
+		<English>Does not survive an ocean crossing</English>
+		<Portuguese>Does not survive an ocean crossing</Portuguese>
+		<French>Does not survive an ocean crossing</French>
+		<German>Does not survive an ocean crossing</German>
+		<Italian>Does not survive an ocean crossing</Italian>
+		<Spanish>Does not survive an ocean crossing</Spanish>
+		<Russian>Does not survive an ocean crossing</Russian>
+		<Hungarian>Does not survive an ocean crossing</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SPOIL_YIELD_HELP</Tag>
+		<English>An ocean crossing costs %d1%% of it</English>
+		<Portuguese>An ocean crossing costs %d1%% of it</Portuguese>
+		<French>An ocean crossing costs %d1%% of it</French>
+		<German>An ocean crossing costs %d1%% of it</German>
+		<Italian>An ocean crossing costs %d1%% of it</Italian>
+		<Spanish>An ocean crossing costs %d1%% of it</Spanish>
+		<Russian>An ocean crossing costs %d1%% of it</Russian>
+		<Hungarian>An ocean crossing costs %d1%% of it</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SPOIL_CARGO_HELP</Tag>
+		<English>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</English>
+		<Portuguese>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</Portuguese>
+		<French>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</French>
+		<German>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</German>
+		<Italian>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</Italian>
+		<Spanish>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</Spanish>
+		<Russian>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</Russian>
+		<Hungarian>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SPOIL_SHIP_HELP</Tag>
+		<English>Left after an ocean crossing:%s1</English>
+		<Portuguese>Left after an ocean crossing:%s1</Portuguese>
+		<French>Left after an ocean crossing:%s1</French>
+		<German>Left after an ocean crossing:%s1</German>
+		<Italian>Left after an ocean crossing:%s1</Italian>
+		<Spanish>Left after an ocean crossing:%s1</Spanish>
+		<Russian>Left after an ocean crossing:%s1</Russian>
+		<Hungarian>Left after an ocean crossing:%s1</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SPOIL_LESS_HELP</Tag>
+		<English>[ICON_BULLET]Goods spoil %d1%% less at sea</English>
+		<Portuguese>[ICON_BULLET]Goods spoil %d1%% less at sea</Portuguese>
+		<French>[ICON_BULLET]Goods spoil %d1%% less at sea</French>
+		<German>[ICON_BULLET]Goods spoil %d1%% less at sea</German>
+		<Italian>[ICON_BULLET]Goods spoil %d1%% less at sea</Italian>
+		<Spanish>[ICON_BULLET]Goods spoil %d1%% less at sea</Spanish>
+		<Russian>[ICON_BULLET]Goods spoil %d1%% less at sea</Russian>
+		<Hungarian>[ICON_BULLET]Goods spoil %d1%% less at sea</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SPOIL_MORE_HELP</Tag>
+		<English>[ICON_BULLET]Goods spoil %d1%% more at sea</English>
+		<Portuguese>[ICON_BULLET]Goods spoil %d1%% more at sea</Portuguese>
+		<French>[ICON_BULLET]Goods spoil %d1%% more at sea</French>
+		<German>[ICON_BULLET]Goods spoil %d1%% more at sea</German>
+		<Italian>[ICON_BULLET]Goods spoil %d1%% more at sea</Italian>
+		<Spanish>[ICON_BULLET]Goods spoil %d1%% more at sea</Spanish>
+		<Russian>[ICON_BULLET]Goods spoil %d1%% more at sea</Russian>
+		<Hungarian>[ICON_BULLET]Goods spoil %d1%% more at sea</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_ABUNDANT_RESOURCES</Tag>
+		<English>Abundant Resources</English>
+		<Portuguese>Abundant Resources</Portuguese>
+		<French>Abundant Resources</French>
+		<German>Abundant Resources</German>
+		<Italian>Abundant Resources</Italian>
+		<Spanish>Abundant Resources</Spanish>
+		<Russian>Abundant Resources</Russian>
+		<Hungarian>Abundant Resources</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_ABUNDANT_RESOURCES_HELP</Tag>
+		<English>Every plot gives 1 more of each good it produces, for all players</English>
+		<Portuguese>Every plot gives 1 more of each good it produces, for all players</Portuguese>
+		<French>Every plot gives 1 more of each good it produces, for all players</French>
+		<German>Every plot gives 1 more of each good it produces, for all players</German>
+		<Italian>Every plot gives 1 more of each good it produces, for all players</Italian>
+		<Spanish>Every plot gives 1 more of each good it produces, for all players</Spanish>
+		<Russian>Every plot gives 1 more of each good it produces, for all players</Russian>
+		<Hungarian>Every plot gives 1 more of each good it produces, for all players</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_TITLE</Tag>

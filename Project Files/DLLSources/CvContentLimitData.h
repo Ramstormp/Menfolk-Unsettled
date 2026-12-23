@@ -71,6 +71,7 @@ static const char* const PTSD24_YIELDS[] = {
 };
 
 static const char* const PTSD24_BUILDINGS[] = {
+	"BUILDING_CAMP", // Menfolk: for the pemmican maker
 	"BUILDING_ARMORY",
 	"BUILDING_ARSENAL",
 	"BUILDING_AZTEC_SACRIFICIAL_ALTAR",
@@ -553,6 +554,7 @@ static const char* const PTSD24_UNITS[] = {
 };
 
 static const char* const PTSD24_PROFESSIONS[] = {
+	"PROFESSION_PEMMICAN_MAKER", // Menfolk: not in PTSD 2.4
 	"PROFESSION_ARMED_BRAVE",
 	"PROFESSION_ARMED_MOUNTED_BRAVE",
 	"PROFESSION_BARLEY_FARMER",
@@ -1341,6 +1343,7 @@ static const ContentCost PTSD24_UNIT_COSTS[] = {
 struct ContentRecipe { const char* szProfession; YieldTypes aeConsumed[4]; YieldTypes aeProduced[4]; }; // up to the first NO_YIELD
 
 static const ContentRecipe PTSD24_RECIPES[] = {
+	{"PROFESSION_PEMMICAN_MAKER", {YIELD_FUR, NO_YIELD, NO_YIELD, NO_YIELD}, {YIELD_FOOD, NO_YIELD, NO_YIELD, NO_YIELD}}, // Menfolk: provisions do not exist
 	{"PROFESSION_BARLEY_FARMER", {NO_YIELD, NO_YIELD, NO_YIELD, NO_YIELD}, {YIELD_BARLEY, NO_YIELD, NO_YIELD, NO_YIELD}},
 	{"PROFESSION_BIRD_HUNTER", {NO_YIELD, NO_YIELD, NO_YIELD, NO_YIELD}, {YIELD_PREMIUM_FUR, YIELD_FOOD, NO_YIELD, NO_YIELD}},
 	{"PROFESSION_BLACKSMITH", {YIELD_ORE, NO_YIELD, NO_YIELD, NO_YIELD}, {YIELD_TOOLS, NO_YIELD, NO_YIELD, NO_YIELD}},

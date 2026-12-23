@@ -33,6 +33,7 @@
 #include "CvDLLPythonIFaceBase.h"
 #include "DesyncMonitor.h"
 #include "CvSeaworthy.h" // Menfolk
+#include "CvSpoilage.h" // Menfolk
 
 int shortenID(int iId)
 {
@@ -480,6 +481,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			szString.append(szTempBuffer);
 		}
 		// R&R, ray, Port Royal - END
+		CvSpoilage::appendCargoHelp(szString, *pUnit); // Menfolk
 	}
 
 	eBuild = pUnit->getBuildType();
@@ -714,6 +716,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 				szTempBuffer = NEWLINE + gDLL->getText("TXT_KEY_UNIT_CARGO_SPACE", pUnit->cargoSpace());
 			}
 			szString.append(szTempBuffer);
+			CvSpoilage::appendShipHelp(szString, *pUnit); // Menfolk
 
 			//TAC Whaling, ray
 			if (pUnit->specialCargo() != NO_SPECIALUNIT && !pUnit->getUnitInfo().isGatherBoat())
@@ -5550,6 +5553,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CARGO_SPACE", kUnitInfo.getCargoSpace()));
+		CvSpoilage::appendShipTypeHelp(szBuffer, kUnitInfo); // Menfolk
 		//TAC Whaling, ray
 		// WTP, ray Slave Ship
 		// WTP, ray Treasure Ship
@@ -8617,6 +8621,7 @@ void CvGameTextMgr::setYieldPriceHelp(CvWStringBuffer &szBuffer, PlayerTypes ePl
 		szBuffer.append(gDLL->getText("TXT_KEY_BUY_AND_SELL_YIELD_PORT_ROYAL", kParent.getYieldPortRoyalBuyPrice(eYield), kParent.getYieldPortRoyalSellPrice(eYield)));
 	}
 	// R&R, ray, Port Royal - END
+	CvSpoilage::appendYieldHelp(szBuffer, eYield); // Menfolk
 	szBuffer.append(ENDCOLR);
 }
 
@@ -10035,9 +10040,12 @@ void CvGameTextMgr::setCitizenHelp(CvWStringBuffer &szString, const CvCity& kCit
 	{
 		UnitClassTypes expert = (UnitClassTypes)GC.getProfessionInfo(lastProfession).LbD_getExpert();
 		UnitTypes expertUnitType = GC.getCivilizationInfo(GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCivilizationType()).getCivilizationUnits(expert);
-		szString.append(NEWLINE);
-		szString.append(gDLL->getText("TXT_KEY_MISC_HELP_LBD_BECOME_EXPPERT_TURNS_WORKED", iLbDRoundsWorked, GC.getUnitInfo(expertUnitType).getDescription()));
-		szString.append(SEPARATOR);
+		if (expertUnitType != NO_UNIT) // Menfolk
+		{
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_MISC_HELP_LBD_BECOME_EXPPERT_TURNS_WORKED", iLbDRoundsWorked, GC.getUnitInfo(expertUnitType).getDescription()));
+			szString.append(SEPARATOR);
+		}
 	}
 
 	// WTP, ray, saving 1 more Profession for Fisher Issue - START
@@ -10049,9 +10057,12 @@ void CvGameTextMgr::setCitizenHelp(CvWStringBuffer &szString, const CvCity& kCit
 	{
 		UnitClassTypes expertBefore = (UnitClassTypes)GC.getProfessionInfo(lastProfessionBefore).LbD_getExpert();
 		UnitTypes expertUnitTypeBefore = GC.getCivilizationInfo(GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCivilizationType()).getCivilizationUnits(expertBefore);
-		szString.append(NEWLINE);
-		szString.append(gDLL->getText("TXT_KEY_MISC_HELP_LBD_BECOME_EXPPERT_TURNS_WORKED", iLbDRoundsWorkedBefore, GC.getUnitInfo(expertUnitTypeBefore).getDescription()));
-		szString.append(SEPARATOR);
+		if (expertUnitTypeBefore != NO_UNIT) // Menfolk
+		{
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_MISC_HELP_LBD_BECOME_EXPPERT_TURNS_WORKED", iLbDRoundsWorkedBefore, GC.getUnitInfo(expertUnitTypeBefore).getDescription()));
+			szString.append(SEPARATOR);
+		}
 	}
 
 

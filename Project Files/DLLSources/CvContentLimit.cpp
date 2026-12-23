@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvContentLimit.h"
+#include "CvCrashLog.h"
 #include "CvInitCore.h"
 #include "CvContentLimitData.h"
 
@@ -87,6 +88,8 @@ bool CvContentLimit::isEventTriggerAllowed(EventTriggerTypes eTrigger)
 
 void CvContentLimit::update()
 {
+	CvCrashLog::install();
+
 	const bool bLimit = GC.getInitCore().getOption(GAMEOPTION_PTSD24_CONTENT);
 	if (bLimit == ms_bActive)
 	{
@@ -270,6 +273,15 @@ void CvContentLimit::apply()
 					{
 						kProfession.m_aiYieldsProduced.push_back(kRecipe.aeProduced[k]);
 					}
+				}
+				// "none" is an entry of its own in the XML lists too, they are never empty
+				if (kProfession.m_aiYieldsConsumed.empty())
+				{
+					kProfession.m_aiYieldsConsumed.push_back(NO_YIELD);
+				}
+				if (kProfession.m_aiYieldsProduced.empty())
+				{
+					kProfession.m_aiYieldsProduced.push_back(NO_YIELD);
 				}
 			}
 		}

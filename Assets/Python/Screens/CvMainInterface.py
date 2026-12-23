@@ -3523,14 +3523,21 @@ class CvMainInterface:
 				iColumns = iTryColumns
 				iCellWidth = iTryWidth
 		# many goods: larger icons, and the numbers lie on their right edge
-		bOver = (iIcon < yResolution * 36 / 1000)
+		bOver = (iIcon < yResolution * 36 / 1000) or (SHOW_ALL_YIELDS and iCount > 40)
 		if bOver:
+			if SHOW_ALL_YIELDS:
+				iLargest = yResolution * 56 / 1000 # (all goods: the icons fill the box; with fewer goods in the game they are larger)
 			iIcon = 0
+			iBestValue = 0
 			for iTry in range(2, iMostRows + 1):
 				iTryColumns = max(8, (iCount + iTry - 1) / iTry)
 				iTryWidth = min(iAreaWidth / iTryColumns, yResolution * 14 / 100)
 				iSize = max(8, min(iTryWidth - 1, iAreaHeight / iTry - 1, iLargest))
-				if iSize > iIcon:
+				iValue = iSize * 100
+				if iCount % iTry == 0:
+					iValue = iSize * 110 # rows of the same length look better
+				if iValue > iBestValue:
+					iBestValue = iValue
 					iIcon = iSize
 					iRows = iTry
 					iColumns = iTryColumns

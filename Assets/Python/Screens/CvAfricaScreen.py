@@ -184,6 +184,10 @@ class CvAfricaScreen:
 		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary START
 		#self.NUM_YIELDS_IN_A_ROW = 26 -> Two rows if num > 26
 		self.NUM_YIELDS_IN_A_ROW = 33
+		# Menfolk: with fewer goods in the game two rows of the same length
+		bTwoRows = (self.NUM_YIELDS <= 66)
+		if bTwoRows:
+			self.NUM_YIELDS_IN_A_ROW = max(20, (self.NUM_YIELDS + 1) / 2)
 		
 		# Window reduction for small resolutions
 		# Sometimes yield boxes are too large ...
@@ -199,7 +203,17 @@ class CvAfricaScreen:
 		self.BOX_H = self.BOX_W * 6 / 5 - ((self.XResolution * 9) / (self.YResolution * 16) )* self.BOX_W / 10 
 		##self.BOX_X = (self.XResolution - self.BOX_W * self.NUM_YIELDS_IN_A_ROW ) / 2  
 		#self.BOX_X = (self.XResolution - self.BOX_W * self.NUM_YIELDS) / 2
+		self.ICON_W = self.BOX_W * 4 / 6
+		if bTwoRows:
+			# they fill the space of the three rows, so that all above stays in its place
+			iOldW = self.XResolution / 33
+			iOldH = iOldW * 6 / 5 - ((self.XResolution * 9) / (self.YResolution * 16) )* iOldW / 10
+			self.BOX_H = iOldH * 3 / 2
+			self.ICON_W = min(self.BOX_W * 9 / 10, self.BOX_H * 2 / 3)
+		self.ICON_X = (self.BOX_W - self.ICON_W) / 2
 		self.BOX_Y = self.YResolution -3* self.BOX_H  -self.STANDARD_MARGIN + 25
+		if bTwoRows:
+			self.BOX_Y = self.YResolution - 2 * self.BOX_H - self.STANDARD_MARGIN + 25
 		#self.BOX_Y = self.YResolution - self.BOX_H - self.STANDARD_MARGIN
 		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary END 
 		self.INBOUND_SHIP_W = self.YResolution / 20
@@ -653,10 +667,10 @@ class CvAfricaScreen:
 			szIcons = self.getNextWidgetName()
 			if not player.isYieldAfricaTradable(iYield) and self.iBoycott > 0:
 				szPrices = u"<color=255,0,0>" + szPrices + u"</color>"
-				screen.setImageButton(szIcons, gc.getYieldInfo(iYield).getIcon(), iX + self.BOX_W / 6, iY + self.BOX_H / 4, self.BOX_W * 4 / 6, self.BOX_W * 4 / 6, WidgetTypes.WIDGET_GENERAL, self.BOYCOTT, iYield)
+				screen.setImageButton(szIcons, gc.getYieldInfo(iYield).getIcon(), iX + self.ICON_X, iY + self.BOX_H / 4, self.ICON_W, self.ICON_W, WidgetTypes.WIDGET_GENERAL, self.BOYCOTT, iYield)
 				#screen.setImageButton(szIcons, gc.getYieldInfo(iYield).getIcon(), iX + self.BOX_W / 6, self.BOX_Y + self.BOX_H / 4, self.BOX_W * 4 / 6, self.BOX_W * 4 / 6, WidgetTypes.WIDGET_GENERAL, self.BOYCOTT, iYield)
 			else:
-				screen.addDragableButton(szIcons, gc.getYieldInfo(iYield).getIcon(), "", iX + self.BOX_W / 6, iY + self.BOX_H / 4, self.BOX_W * 4 / 6, self.BOX_W * 4 / 6, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT_AFRICA, iYield, -1, ButtonStyles.BUTTON_STYLE_IMAGE )
+				screen.addDragableButton(szIcons, gc.getYieldInfo(iYield).getIcon(), "", iX + self.ICON_X, iY + self.BOX_H / 4, self.ICON_W, self.ICON_W, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT_AFRICA, iYield, -1, ButtonStyles.BUTTON_STYLE_IMAGE )
 				#screen.addDragableButton(szIcons, gc.getYieldInfo(iYield).getIcon(), "", iX + self.BOX_W / 12, self.BOX_Y + self.BOX_H / 3, self.BOX_W * 5 / 6, self.BOX_W * 5 / 6, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1, ButtonStyles.BUTTON_STYLE_IMAGE )
 			#screen.setLabel("EuropePrices" + str(iYield), "Background", szPrices, CvUtil.FONT_CENTER_JUSTIFY, iX + self.BOX_W / 2, self.BOX_Y + self.BOX_H / 12, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1)
 			screen.setLabel("AfricaPrices" + str(iYield), "Background", szPrices, CvUtil.FONT_CENTER_JUSTIFY, iX + self.BOX_W / 2, iY + self.BOX_H / 56, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT_AFRICA, iYield, -1)

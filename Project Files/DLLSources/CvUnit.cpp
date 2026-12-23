@@ -34,6 +34,7 @@
 
 #include "TBB.h"
 #include "CvSeaworthy.h" // Menfolk
+#include "CvSpoilage.h" // Menfolk
 /* // Ramstormp, PTSD, Tactics
 // --- single-child promotion cache (local to this .cpp) ---
 static std::vector<PromotionTypes> s_singleChildPromotionMap;
@@ -1190,6 +1191,12 @@ void CvUnit::doTurn()
 			}
 			// Ramstormp - end
 		}
+	}
+
+	// Menfolk: goods spoil on a ship that is at sea at the end of the turn
+	if (getDomainType() == DOMAIN_SEA && isOnMap_() && hasCargo() && plot()->isWater() && !plot()->isCity())
+	{
+		CvSpoilage::doVoyage(*this, CvSpoilage::VOYAGE_TURN);
 	}
 
 	changeImmobileTimer(-1);
@@ -16807,6 +16814,23 @@ void CvUnit::doUnitTravelTimer()
 
 		if (getUnitTravelTimer() == 0)
 		{
+			// Menfolk: goods spoil on the way
+			switch (getUnitTravelState())
+			{
+			case UNIT_TRAVEL_STATE_FROM_EUROPE:
+			case UNIT_TRAVEL_STATE_TO_EUROPE:
+			case UNIT_TRAVEL_STATE_FROM_AFRICA:
+			case UNIT_TRAVEL_STATE_TO_AFRICA:
+				CvSpoilage::doVoyage(*this, CvSpoilage::VOYAGE_CROSSING);
+				break;
+			case UNIT_TRAVEL_STATE_FROM_PORT_ROYAL:
+			case UNIT_TRAVEL_STATE_TO_PORT_ROYAL:
+				CvSpoilage::doVoyage(*this, CvSpoilage::VOYAGE_PORT_ROYAL);
+				break;
+			default:
+				break;
+			}
+
 			switch (getUnitTravelState())
 			{
 			case UNIT_TRAVEL_STATE_FROM_EUROPE:

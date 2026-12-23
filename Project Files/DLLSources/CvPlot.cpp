@@ -7020,6 +7020,12 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 		}
 	}
 
+	// Menfolk: every good the plot has is there in abundance
+	if (iYield > 0 && GC.getGameINLINE().isOption(GAMEOPTION_ABUNDANT_RESOURCES) && GC.getYieldInfo(eYield).isCargo())
+	{
+		++iYield;
+	}
+
 	return std::max(0, iYield);
 }
 
@@ -7209,7 +7215,13 @@ int CvPlot::calculatePotentialYield(YieldTypes eYield, PlayerTypes ePlayer, Impr
 
 	if (eImprovement != NO_IMPROVEMENT)
 	{
+		const bool bNatural = iYield > 0;
 		iYield += calculateImprovementYieldChange(eImprovement, eYield, ePlayer);
+		// Menfolk: goods which only the improvement gives have not got it in calculateNatureYield
+		if (!bNatural && iYield > 0 && GC.getGameINLINE().isOption(GAMEOPTION_ABUNDANT_RESOURCES) && GC.getYieldInfo(eYield).isCargo())
+		{
+			++iYield;
+		}
 	}
 
 	if (eRoute != NO_ROUTE)

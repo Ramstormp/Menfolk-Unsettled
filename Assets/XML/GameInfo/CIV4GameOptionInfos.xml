@@ -246,5 +246,19 @@
 			<bDefault>0</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_SPOILAGE</Type>
+			<Description>TXT_KEY_GAMEOPTION_SPOILAGE</Description>
+			<Help>TXT_KEY_GAMEOPTION_SPOILAGE_HELP</Help>
+			<bDefault>1</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_ABUNDANT_RESOURCES</Type>
+			<Description>TXT_KEY_GAMEOPTION_ABUNDANT_RESOURCES</Description>
+			<Help>TXT_KEY_GAMEOPTION_ABUNDANT_RESOURCES_HELP</Help>
+			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
 </GameOptionInfos>
 </Civ4GameOptionInfos>

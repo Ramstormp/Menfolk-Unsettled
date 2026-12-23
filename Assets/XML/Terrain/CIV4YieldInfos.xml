@@ -11,6 +11,7 @@
 			<Description>TXT_KEY_YIELD_FOOD</Description>
 			<Civilopedia>TXT_KEY_YIELD_FOOD_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>15</iSpoilAtSea>
 			<bIgnoredForStorageCapacity>1</bIgnoredForStorageCapacity>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
@@ -82,6 +83,7 @@
 			<Description>TXT_KEY_YIELD_RICE</Description>
 			<Civilopedia>TXT_KEY_YIELD_RICE_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -152,6 +154,7 @@
 			<Description>TXT_KEY_YIELD_CASSAVA</Description>
 			<Civilopedia>TXT_KEY_YIELD_CASSAVA_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>15</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -1208,6 +1211,7 @@
 			<Description>TXT_KEY_YIELD_CHICKEN</Description>
 			<Civilopedia>TXT_KEY_YIELD_CHICKEN_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>10</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<bLivestock>1</bLivestock>
 			<Prices>
@@ -1279,6 +1283,7 @@
 			<Description>TXT_KEY_YIELD_GEESE</Description>
 			<Civilopedia>TXT_KEY_YIELD_GEESE_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>10</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<bLivestock>1</bLivestock>
 			<Prices>
@@ -1350,6 +1355,7 @@
 			<Description>TXT_KEY_YIELD_SHEEP</Description>
 			<Civilopedia>TXT_KEY_YIELD_SHEEP_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>8</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<bLivestock>1</bLivestock>
 			<Prices>
@@ -1421,6 +1427,7 @@
 			<Description>TXT_KEY_YIELD_GOATS</Description>
 			<Civilopedia>TXT_KEY_YIELD_GOATS_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<bLivestock>1</bLivestock>
 			<Prices>
@@ -1492,6 +1499,7 @@
 			<Description>TXT_KEY_YIELD_PIGS</Description>
 			<Civilopedia>TXT_KEY_YIELD_PIGS_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>8</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<bLivestock>1</bLivestock>
 			<Prices>
@@ -1563,6 +1571,7 @@
 			<Description>TXT_KEY_YIELD_CATTLE</Description>
 			<Civilopedia>TXT_KEY_YIELD_CATTLE_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>10</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<bLivestock>1</bLivestock>
 			<Prices>
@@ -1634,6 +1643,7 @@
 			<Description>TXT_KEY_YIELD_HORSES</Description>
 			<Civilopedia>TXT_KEY_YIELD_HORSES_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>10</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<bLivestock>1</bLivestock>
 			<Prices>
@@ -1705,6 +1715,7 @@
 			<Description>TXT_KEY_YIELD_BAKERY_GOODS</Description>
 			<Civilopedia>TXT_KEY_YIELD_BAKERY_GOODS_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>30</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -2201,6 +2212,7 @@
 			<Description>TXT_KEY_YIELD_BLACK_POWDER</Description>
 			<Civilopedia>TXT_KEY_YIELD_BLACK_POWDER_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -2342,6 +2354,7 @@
 			<Description>TXT_KEY_YIELD_COCOA_FRUITS</Description>
 			<Civilopedia>TXT_KEY_YIELD_COCOA_FRUITS_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>15</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -2412,6 +2425,7 @@
 			<Description>TXT_KEY_YIELD_COFFEE_BERRIES</Description>
 			<Civilopedia>TXT_KEY_YIELD_COFFEE_BERRIES_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>15</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -2482,6 +2496,7 @@
 			<Description>TXT_KEY_YIELD_PEANUTS</Description>
 			<Civilopedia>TXT_KEY_YIELD_PEANUTS_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -2552,6 +2567,7 @@
 			<Description>TXT_KEY_YIELD_MILK</Description>
 			<Civilopedia>TXT_KEY_YIELD_MILK_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>100</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -2623,6 +2639,7 @@
 			<Description>TXT_KEY_YIELD_TOBACCO</Description>
 			<Civilopedia>TXT_KEY_YIELD_TOBACCO_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -2694,6 +2711,7 @@
 			<Description>TXT_KEY_YIELD_YERBA_LEAVES</Description>
 			<Civilopedia>TXT_KEY_YIELD_YERBA_LEAVES_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -3116,6 +3134,7 @@
 			<Description>TXT_KEY_YIELD_GOAT_HIDES</Description>
 			<Civilopedia>TXT_KEY_YIELD_GOAT_HIDES_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -3187,6 +3206,7 @@
 			<Description>TXT_KEY_YIELD_PIG_SKIN</Description>
 			<Civilopedia>TXT_KEY_YIELD_PIG_SKIN_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -3258,6 +3278,7 @@
 			<Description>TXT_KEY_YIELD_HIDES</Description>
 			<Civilopedia>TXT_KEY_YIELD_HIDES_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -3540,6 +3561,7 @@
 			<Description>TXT_KEY_YIELD_RAW_SALT</Description>
 			<Civilopedia>TXT_KEY_YIELD_RAW_SALT_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIgnoredForStorageCapacity>1</bIgnoredForStorageCapacity>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
@@ -3611,6 +3633,7 @@
 			<Description>TXT_KEY_YIELD_RED_PEPPER</Description>
 			<Civilopedia>TXT_KEY_YIELD_RED_PEPPER_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>10</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -3681,6 +3704,7 @@
 			<Description>TXT_KEY_YIELD_VANILLA_PODS</Description>
 			<Civilopedia>TXT_KEY_YIELD_VANILLA_PODS_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>10</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -3751,6 +3775,7 @@
 			<Description>TXT_KEY_YIELD_BARLEY</Description>
 			<Civilopedia>TXT_KEY_YIELD_BARLEY_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -3821,6 +3846,7 @@
 			<Description>TXT_KEY_YIELD_SUGAR</Description>
 			<Civilopedia>TXT_KEY_YIELD_SUGAR_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>10</iSpoilAtSea>
 			<bIgnoredForStorageCapacity>1</bIgnoredForStorageCapacity>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
@@ -3892,6 +3918,7 @@
 			<Description>TXT_KEY_YIELD_FRUITS</Description>
 			<Civilopedia>TXT_KEY_YIELD_FRUITS_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>40</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -3962,6 +3989,7 @@
 			<Description>TXT_KEY_YIELD_GRAPES</Description>
 			<Civilopedia>TXT_KEY_YIELD_GRAPES_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>50</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -4032,6 +4060,7 @@
 			<Description>TXT_KEY_YIELD_OLIVES</Description>
 			<Civilopedia>TXT_KEY_YIELD_OLIVES_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>15</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -4172,6 +4201,7 @@
 			<Description>TXT_KEY_YIELD_WHALE_BLUBBER</Description>
 			<Civilopedia>TXT_KEY_YIELD_WHALE_BLUBBER_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>25</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -4312,6 +4342,7 @@
 			<Description>TXT_KEY_YIELD_COCA_LEAVES</Description>
 			<Civilopedia>TXT_KEY_YIELD_COCA_LEAVES_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -5098,6 +5129,7 @@
 			<Description>TXT_KEY_YIELD_CHOCOLATE</Description>
 			<Civilopedia>TXT_KEY_YIELD_CHOCOLATE_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -5890,6 +5922,7 @@
 			<Description>TXT_KEY_YIELD_SALT</Description>
 			<Civilopedia>TXT_KEY_YIELD_SALT_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>
@@ -6106,6 +6139,7 @@
 			<Description>TXT_KEY_YIELD_BEER</Description>
 			<Civilopedia>TXT_KEY_YIELD_BEER_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>10</iSpoilAtSea>
 			<bIsExportYield>1</bIsExportYield>
 			<Prices>
 				<iDomesticPriceBonus>2</iDomesticPriceBonus>

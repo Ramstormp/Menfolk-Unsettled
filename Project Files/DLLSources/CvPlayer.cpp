@@ -23180,7 +23180,10 @@ bool CvPlayer::LbD_try_become_expert(CvUnit* convUnit, int base, int increase, i
 	UnitClassTypes expert = (UnitClassTypes)GC.getProfessionInfo(convUnit->getProfession()).LbD_getExpert();
 
 	UnitTypes expertUnitType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(expert);
-	FAssert(expertUnitType != NO_UNIT);
+	if (expertUnitType == NO_UNIT) // Menfolk
+	{
+		return false;
+	}
 	// R&R, ray, small fix
 	//CvUnit* expertUnit = initUnit(expertUnitType, convUnit->getProfession(), convUnit->getX_INLINE(), convUnit->getY_INLINE(), convUnit->AI_getUnitAIType());
 	OOS_LOG("LbD", getTypeStr(expertUnitType));
@@ -23393,7 +23396,8 @@ void CvPlayer::doLbD()
 
 				if(pLoopUnit->getUnitInfo().LbD_canBecomeExpert())
 				{
-					if(iExperience >= iExperienceVeteran)
+					// Menfolk: only if there is such an expert
+					if (iExperience >= iExperienceVeteran && GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits((UnitClassTypes)GC.getProfessionInfo(pLoopUnit->getProfession()).LbD_getExpert()) != NO_UNIT)
 					{
 						// convert Unit to Veteran Unit of the Profession
 						UnitClassTypes expert = (UnitClassTypes)GC.getProfessionInfo(pLoopUnit->getProfession()).LbD_getExpert();

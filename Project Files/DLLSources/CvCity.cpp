@@ -14394,6 +14394,10 @@ bool CvCity::LbD_try_become_expert(CvUnit* convUnit, int base, int increase, int
 	const UnitClassTypes expert = (UnitClassTypes)GC.getProfessionInfo(currentProfession).LbD_getExpert();
 	UnitTypes expertUnitType = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(expert);
 	bool bValidTeacherFound = false;
+	if (expertUnitType == NO_UNIT) // Menfolk
+	{
+		return false;
+	}
 
 	// now we check if the esxpert is in the City as teacher
 	for (uint i = 0; i < m_aPopulationUnits.size(); ++i)

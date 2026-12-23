@@ -1777,7 +1777,7 @@ bool CvProfessionInfo::isFreePromotion(int i) const
 // R&R, ray , MYCP partially based on code of Aymerick - START
 int CvProfessionInfo::getYieldsProduced(int i) const
 {
-	return m_aiYieldsProduced[i];
+	return (i >= 0 && i < (int)m_aiYieldsProduced.size()) ? m_aiYieldsProduced[i] : NO_YIELD;
 }
 
 int CvProfessionInfo::getNumYieldsProduced() const
@@ -1786,7 +1786,7 @@ int CvProfessionInfo::getNumYieldsProduced() const
 }
 int CvProfessionInfo::getYieldsConsumed(int i) const
 {
-	return m_aiYieldsConsumed[i];
+	return (i >= 0 && i < (int)m_aiYieldsConsumed.size()) ? m_aiYieldsConsumed[i] : NO_YIELD;
 }
 
 int CvProfessionInfo::getNumYieldsConsumed() const
@@ -2865,6 +2865,7 @@ int CvUnitInfo::NBMOD_GetTeachLevel() const
 CvUnitInfo::CvUnitInfo() :
 
 m_iBerthSize(1), // PatchMod: Berth size START
+m_iSpoilModifier(0), // Menfolk
 m_iHarbourSpaceNeeded(0), // WTP, ray, new Harbour System - START
 m_iBarracksSpaceNeeded(0), // WTP, ray, new Barracks System - START
 
@@ -3899,6 +3900,7 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iCargoSpace);
 	stream->Read(&m_iRequiredTransportSize);
 	stream->Read(&m_iBerthSize); // PatchMod: Berth size START
+	stream->Read(&m_iSpoilModifier); // Menfolk
 	stream->Read(&m_iHarbourSpaceNeeded); // WTP, ray, new Harbour System - START
 	stream->Read(&m_iBarracksSpaceNeeded); // WTP, ray, new Barracks System - START
 	stream->Read(&m_iAssetValue);
@@ -4131,6 +4133,7 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iCargoSpace);
 	stream->Write(m_iRequiredTransportSize);
 	stream->Write(m_iBerthSize); // PatchMod: Berth size START
+	stream->Write(m_iSpoilModifier); // Menfolk
 	stream->Write(m_iHarbourSpaceNeeded); // WTP, ray, new Harbour System - START
 	stream->Write(m_iBarracksSpaceNeeded); // WTP, ray, new Barracks System - START
 	stream->Write(m_iAssetValue);
@@ -4434,6 +4437,7 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iCargoSpace, "iCargo");
 	pXML->GetChildXmlValByName(&m_iRequiredTransportSize, "iRequiredTransportSize");
 	pXML->GetChildXmlValByName(&m_iBerthSize, "iBerthSize"); // PatchMod: Berth size START
+	pXML->GetChildXmlValByName(&m_iSpoilModifier, "iSpoilModifier"); // Menfolk
 	pXML->GetChildXmlValByName(&m_iHarbourSpaceNeeded, "iHarbourSpaceNeeded"); // WTP, ray, new Harbour System - START
 	pXML->GetChildXmlValByName(&m_iBarracksSpaceNeeded, "iBarracksSpaceNeeded"); // WTP, ray, new Barracks System - START
 	pXML->GetChildXmlValByName(&m_iAssetValue, "iAsset");
@@ -10075,6 +10079,7 @@ m_iPortRoyalStockCap(500),
 // Ramstormp - END
 m_bEmbargo(false), // Ramstormp, PTSD, Sell Embargos
 m_bCargo(false),
+m_iSpoilAtSea(0), // Menfolk
 m_bIgnoredForStorageCapacity(false), // ray, making special storage capacity rules for Yields XML configurable
 m_bIsExportYield(false), // auto traderoute - Nightinggale
 // R&R, Androrc,  Livestock Breeding
@@ -10390,6 +10395,7 @@ bool CvYieldInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iPowerValue, "iPower");
 	pXML->GetChildXmlValByName(&m_iAssetValue, "iAsset");
 	pXML->GetChildXmlValByName(&m_bCargo, "bCargo");
+	pXML->GetChildXmlValByName(&m_iSpoilAtSea, "iSpoilAtSea"); // Menfolk
 	pXML->GetChildXmlValByName(&m_bIgnoredForStorageCapacity, "bIgnoredForStorageCapacity"); // ray, making special storage capacity rules for Yields XML configurable
 
 	pXML->GetChildXmlValByName(&m_bIsExportYield, "bIsExportYield"); // auto traderoute - Nightinggale

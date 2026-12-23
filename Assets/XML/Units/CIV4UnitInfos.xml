@@ -78233,6 +78233,7 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>2</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iSpoilModifier>25</iSpoilModifier>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>1</iHarbourSpaceNeeded>
             <iAsset>30</iAsset>
@@ -78421,6 +78422,7 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>3</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iSpoilModifier>25</iSpoilModifier>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>2</iHarbourSpaceNeeded>
             <iAsset>50</iAsset>
@@ -78635,6 +78637,7 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>2</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
+            <iSpoilModifier>10</iSpoilModifier>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>2</iHarbourSpaceNeeded>
             <iAsset>1000</iAsset>
@@ -78842,6 +78845,7 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>3</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
+            <iSpoilModifier>-10</iSpoilModifier>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>3</iHarbourSpaceNeeded>
             <iAsset>1500</iAsset>
@@ -79051,6 +79055,7 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>4</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
+            <iSpoilModifier>25</iSpoilModifier>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>3</iHarbourSpaceNeeded>
             <iAsset>3000</iAsset>
@@ -79465,6 +79470,7 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>4</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
+            <iSpoilModifier>-20</iSpoilModifier>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>4</iHarbourSpaceNeeded>
             <iAsset>2000</iAsset>
@@ -80140,6 +80146,7 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>6</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
+            <iSpoilModifier>-10</iSpoilModifier>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>6</iHarbourSpaceNeeded>
             <iAsset>5000</iAsset>
@@ -80516,6 +80523,7 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>5</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
+            <iSpoilModifier>-40</iSpoilModifier>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>5</iHarbourSpaceNeeded>
             <iAsset>6000</iAsset>
@@ -80691,6 +80699,7 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>1</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iSpoilModifier>-30</iSpoilModifier>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>1</iHarbourSpaceNeeded>
             <iAsset>2500</iAsset>
@@ -80872,6 +80881,7 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>2</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iSpoilModifier>-30</iSpoilModifier>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>2</iHarbourSpaceNeeded>
             <iAsset>2700</iAsset>
@@ -81640,6 +81650,7 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>2</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iSpoilModifier>-20</iSpoilModifier>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>2</iHarbourSpaceNeeded>
             <iAsset>1500</iAsset>

@@ -33,6 +33,7 @@
 #include "TBB.h"
 
 #include "DeferredPopEject.h"
+#include "CvSpoilage.h" // Menfolk
 
 DeferredPopEjectQueue* g_pDeferredPopEjectQ = NULL;
 
@@ -10223,7 +10224,7 @@ bool CvPlayerAI::isYieldValidForNativeTrade(YieldTypes yield, const CvCity& city
 
 bool CvPlayerAI::AI_isYieldForSale(YieldTypes eYield) const
 {
-	if (!GC.getYieldInfo(eYield).isCargo())
+	if (!GC.getYieldInfo(eYield).isCargo() || CvSpoilage::isSpoilingQuickly(eYield)) // Menfolk: spoilage
 	{
 		return false;
 	}
