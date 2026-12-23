@@ -1039,14 +1039,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_SHIPS_HELP</Tag>
-		<English>Click: show ships and wagons, with large goods next to them for loading.</English>
-		<Portuguese>Click: show ships and wagons, with large goods next to them for loading.</Portuguese>
-		<French>Cliquer : montrer les navires et chariots, avec les marchandises en grand pour le chargement.</French>
-		<German>Anklicken: Schiffe und Wagen zeigen, mit großen Waren daneben zum Beladen.</German>
-		<Italian>Click: show ships and wagons, with large goods next to them for loading.</Italian>
-		<Spanish>Click: show ships and wagons, with large goods next to them for loading.</Spanish>
-		<Russian>Click: show ships and wagons, with large goods next to them for loading.</Russian>
-		<Hungarian>Click: show ships and wagons, with large goods next to them for loading.</Hungarian>
+		<English>Click: show ships and wagons, with large goods next to them for loading. Drop goods here to load them; if several ships have room, you choose the ship.</English>
+		<Portuguese>Click: show ships and wagons, with large goods next to them for loading. Drop goods here to load them; if several ships have room, you choose the ship.</Portuguese>
+		<French>Cliquer : montrer les navires et chariots, avec les marchandises en grand pour le chargement. Déposez ici des marchandises pour les charger ; si plusieurs navires ont de la place, vous choisissez.</French>
+		<German>Anklicken: Schiffe und Wagen zeigen, mit großen Waren daneben zum Beladen. Waren hier ablegen, um sie zu verladen; haben mehrere Schiffe Platz, wählst du das Schiff.</German>
+		<Italian>Click: show ships and wagons, with large goods next to them for loading. Drop goods here to load them; if several ships have room, you choose the ship.</Italian>
+		<Spanish>Click: show ships and wagons, with large goods next to them for loading. Drop goods here to load them; if several ships have room, you choose the ship.</Spanish>
+		<Russian>Click: show ships and wagons, with large goods next to them for loading. Drop goods here to load them; if several ships have room, you choose the ship.</Russian>
+		<Hungarian>Click: show ships and wagons, with large goods next to them for loading. Drop goods here to load them; if several ships have room, you choose the ship.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_PLACING</Tag>

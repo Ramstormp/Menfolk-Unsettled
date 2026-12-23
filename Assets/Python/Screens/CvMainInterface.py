@@ -2195,7 +2195,28 @@ class CvMainInterface:
 									screen.show("WtpBarClick" + str(iSpecialBuildingType)) # WTP: the click button of the bar
 									szName = "YieldOutPutIcon" + str(iYield)
 									self.dBarSpecial[szName] = iSpecialBuildingType # WTP: a click on the bar opens the upgrade panel of the building
-									if (iSecondYield < 0 or iSecondYield >= YieldTypes.NUM_YIELD_TYPES or iSecondYield == iYield):
+									# Menfolk: the goods made here can be dragged from the icons onto a ship, a wagon or the button of the ships
+									aiGoodsMade = []
+									for iMade in range(gc.getNumProfessionInfos()):
+										kMade = gc.getProfessionInfo(iMade)
+										if kMade.getSpecialBuilding() == iSpecialBuildingType and not kMade.isWorkPlot() and kMade.isCitizen():
+											if gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).isValidProfession(iMade):
+												for iIndex in range(kMade.getNumYieldsProduced()):
+													iGood = kMade.getYieldsProduced(iIndex)
+													if iGood >= 0 and gc.getYieldInfo(iGood).isCargo() and iGood not in aiGoodsMade:
+														aiGoodsMade.append(iGood)
+									if len(aiGoodsMade) > 0:
+										iIconSize = STACK_BAR_HEIGHT * 3 / 2
+										if len(aiGoodsMade) == 1:
+											iIconSize = STACK_BAR_HEIGHT * 2
+										iIconStep = min(iIconSize, BUILDING_GRID[iSpecialBuildingType][3] / len(aiGoodsMade))
+										for iIndex in range(len(aiGoodsMade)):
+											iGood = aiGoodsMade[iIndex]
+											szGood = "BuildingGood" + str(iSpecialBuildingType) + "-" + str(iGood)
+											screen.addDragableButton(szGood, gc.getYieldInfo(iGood).getIcon(), "", BUILDING_GRID[iSpecialBuildingType][0] + STACK_BAR_HEIGHT - iIconSize / 2, BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] + STACK_BAR_HEIGHT * 9 / 8 - iIconSize - iIndex * iIconStep, iIconSize, iIconSize, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iGood, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+											self.dBarSpecial[szGood] = iSpecialBuildingType
+											CitizenHideList.append(szGood)
+									elif (iSecondYield < 0 or iSecondYield >= YieldTypes.NUM_YIELD_TYPES or iSecondYield == iYield):
 										screen.addDDSGFC(szName, gc.getYieldInfo(iYield).getIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (STACK_BAR_HEIGHT * 3 / 8), STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_YIELD, iYield, -1)
 									else:
 										# R&R, we do not show the first icon any more, if we have MultipleProfessionsPerBuilding

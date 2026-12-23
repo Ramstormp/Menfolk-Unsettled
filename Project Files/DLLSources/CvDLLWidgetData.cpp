@@ -989,6 +989,35 @@ bool CvDLLWidgetData::executeDropOn(const CvWidgetDataStruct& destinationWidgetD
 				iUnitId = sourceWidgetData.m_iData2;
 			}
 		}
+		else if (sourceWidgetData.m_eWidgetType == WIDGET_MOVE_CARGO_TO_TRANSPORT && destinationWidgetData.m_iData1 == 2)
+		{
+			// a good dropped on the button of the ships: if only one ship or wagon can take it, it is loaded there (with shift the amount is
+			// asked, as for a drop on the ship); if there are several, the view opens and the player chooses
+			const CvCity* pCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
+			if (pCity != NULL && pCity->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
+			{
+				int iShips = 0;
+				CvWidgetDataStruct kShip = destinationWidgetData;
+				kShip.m_eWidgetType = WIDGET_RECEIVE_MOVE_CARGO_TO_TRANSPORT;
+				CLLNode<IDInfo>* pNode = pCity->plot()->headUnitNode();
+				while (pNode != NULL)
+				{
+					const CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+					pNode = pCity->plot()->nextUnitNode(pNode);
+					if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == pCity->getOwnerINLINE() && !pLoopUnit->isCargo() && pLoopUnit->cargoSpace() > 0
+						&& pLoopUnit->canLoadYield(pCity->plot(), (YieldTypes)sourceWidgetData.m_iData1, false))
+					{
+						kShip.m_iData1 = pLoopUnit->getID();
+						++iShips;
+					}
+				}
+				if (iShips == 1)
+				{
+					doMoveCargoToTransport(kShip, sourceWidgetData);
+					return true;
+				}
+			}
+		}
 		Python::cityViewDrop(destinationWidgetData.m_iData1, iUnitId);
 		return true;
 	}
