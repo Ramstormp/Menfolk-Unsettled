@@ -248,7 +248,7 @@ VIEW_STOP_PLACING = 9
 LAND_MAP_TOGGLE = 9050 # data 1 of the button (WIDGET_GENERAL): the plots beside the views on the real map or on pictures
 
 # Menfolk: what is only shown in the view of the construction list, the governor and the city list
-CITY_HEADINGS = ("CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue") # Menfolk
+CITY_HEADINGS = ("CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "CityLandHeadList", "CityLandHeadNeeds", "CityLandHeadTurns") # Menfolk
 CITY_ORDER_WIDGETS = ("CityBuildList", "CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "AutomateProduction", "HurryGold", "EmphasizeTable", "CityBuildQueue", "InterfaceUnitModel", "CityList", "TradeRouteText", "ImportTradeRouteText", "ExportTradeRouteText", "ImportButton", "ExportButton", "ImportLabel", "ExportLabel", "TeacherListButton", "CustomHouseButton", "DomesticMarketButton", "MapHighlightButton", "BuildHighlightButton", "GovernorHighlightButton", "_FXS_Screen_Bogus_Minimap_Name")
 
 # Menfolk: layout of the city screen: name -> (x, y, width, height), see setCityLayout
@@ -640,6 +640,7 @@ class CvMainInterface:
 		iCell = min(iColumn - 10, iLand - iHead - 8) / gc.getCityDiameter()
 		CITY["LandMap"] = (iColumnX, iMainY + iHead, iColumn, iLand - iHead)
 		CITY["LandMapSize"] = iCell * gc.getCityDiameter()
+		CITY["LandList"] = (iColumnX + iGap, iMainY + STACK_BAR_HEIGHT * 5 / 4 + 4, iColumn - iGap * 2, iLand - STACK_BAR_HEIGHT * 5 / 4 - 4 - iGap)
 		iY = iMainY + iLand + iGap
 		iHeight = iBandY - iGap - iY
 		# below the land the garrison and, right of it, the transports; the goods have the whole width at the bottom, in every view
@@ -812,10 +813,14 @@ class CvMainInterface:
 
 	# CITY BUILDING LIST
 		# Menfolk: a list with names, filled by updateBuildList
-		self.tBuildList = None
+		self.dBuildList = {}
 		iX, iY, iWidth, iHeight = CITY["List"]
 		screen.addTableControlGFC("CityBuildList", 3, iX, iY, iWidth, iHeight, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
 		self.appendtoHideState(screen, "CityBuildList", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
+		# the same list in the box beside the large map
+		iX, iY, iWidth, iHeight = CITY["LandList"]
+		screen.addTableControlGFC("CityLandBuildList", 3, iX, iY, iWidth, iHeight, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
+		self.appendtoHideState(screen, "CityLandBuildList", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 		screen.addDDSGFC("MapCityLeftPanelShadow", "Art/Interface/Game Hud/shadow_box_2.dds", 0, DOMESTIC_ADVISOR_HEIGHT, MINIMAP_WIDTH, DOMESTIC_ADVISOR_SPACE - LOWER_SADDLE_HEIGHT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		screen.hide("MapCityLeftPanelShadow")
@@ -1812,7 +1817,7 @@ class CvMainInterface:
 
 	# Menfolk: what can be built, as a list: picture and name, the goods needed, the turns. First what can be started now, then in grey what
 	# lacks something (the help text tells what). The table is only made anew if something has changed, so it keeps its scroll position
-	def updateBuildList( self, pCity ):
+	def updateBuildList( self, pCity, szTable = "CityBuildList", szArea = "List" ):
 		kCivilization = gc.getCivilizationInfo(pCity.getCivilizationType())
 		pPlayer = gc.getPlayer(pCity.getOwner())
 		aiQueued = [[], [], []]
@@ -1853,25 +1858,25 @@ class CvMainInterface:
 		aSections.append(("TXT_KEY_CONCEPT_FATHERS", aRows))
 
 		tKey = (pCity.getID(), repr(aSections))
-		if tKey == self.tBuildList:
+		if tKey == self.dBuildList.get(szTable):
 			return
-		self.tBuildList = tKey
+		self.dBuildList[szTable] = tKey
 
 		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
-		iX, iY, iWidth, iHeight = CITY["List"]
+		iX, iY, iWidth, iHeight = CITY[szArea]
 		iIcon = max(SMALL_BUTTON_SIZE, yResolution * 34 / 1000)
-		screen.addTableControlGFC("CityBuildList", 3, iX, iY, iWidth, iHeight, False, False, iIcon, iIcon, TableStyles.TABLE_STYLE_STANDARD)
-		screen.setStyle("CityBuildList", "Table_EmptyScroll_Style")
-		iTurns, iCost = self.getBuildColumns()
-		screen.setTableColumnHeader("CityBuildList", 0, u"", iWidth - iTurns - iCost - SMALL_BUTTON_SIZE)
-		screen.setTableColumnHeader("CityBuildList", 1, u"", iCost)
-		screen.setTableColumnHeader("CityBuildList", 2, u"", iTurns)
+		screen.addTableControlGFC(szTable, 3, iX, iY, iWidth, iHeight, False, False, iIcon, iIcon, TableStyles.TABLE_STYLE_STANDARD)
+		screen.setStyle(szTable, "Table_EmptyScroll_Style")
+		iTurns, iCost = self.getBuildColumns(szArea)
+		screen.setTableColumnHeader(szTable, 0, u"", iWidth - iTurns - iCost - SMALL_BUTTON_SIZE)
+		screen.setTableColumnHeader(szTable, 1, u"", iCost)
+		screen.setTableColumnHeader(szTable, 2, u"", iTurns)
 		for szKey, aRows in aSections:
 			if len(aRows) == 0:
 				continue
-			iRow = screen.appendTableRow("CityBuildList")
-			screen.setTableRowHeight("CityBuildList", iRow, iIcon + 2)
-			screen.setTableText("CityBuildList", 0, iRow, self.setFontSize(u"<color=215,180,110>" + localText.getText(szKey, ()) + u"</color>", 1), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+			iRow = screen.appendTableRow(szTable)
+			screen.setTableRowHeight(szTable, iRow, iIcon + 2)
+			screen.setTableText(szTable, 0, iRow, self.setFontSize(u"<color=215,180,110>" + localText.getText(szKey, ()) + u"</color>", 1), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 			for bLater in (False, True):
 				for bLacks, szName, szButton, eWidget, iData, szCost, iLeft, bBegun, bQueued in aRows:
 					if (bLacks and True or False) != bLater:
@@ -1886,11 +1891,11 @@ class CvMainInterface:
 					szTurns = u""
 					if iLeft >= 0 and iLeft < 1000 and not bLacks:
 						szTurns = unicode(iLeft)
-					iRow = screen.appendTableRow("CityBuildList")
-					screen.setTableRowHeight("CityBuildList", iRow, iIcon + 2) # (else a row is only as high as its text and the icons overlap)
-					screen.setTableText("CityBuildList", 0, iRow, self.setFontSize(u" <color=" + szColor + u">" + szName + u"</color>", 0), szButton, eWidget, iData, -1, CvUtil.FONT_LEFT_JUSTIFY)
-					screen.setTableText("CityBuildList", 1, iRow, self.setFontSize(szCost, 0), "", eWidget, iData, -1, CvUtil.FONT_RIGHT_JUSTIFY)
-					screen.setTableText("CityBuildList", 2, iRow, self.setFontSize(u"<color=" + szColor + u">" + szTurns + u"</color>", 0), "", eWidget, iData, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+					iRow = screen.appendTableRow(szTable)
+					screen.setTableRowHeight(szTable, iRow, iIcon + 2) # (else a row is only as high as its text and the icons overlap)
+					screen.setTableText(szTable, 0, iRow, self.setFontSize(u" <color=" + szColor + u">" + szName + u"</color>", 0), szButton, eWidget, iData, -1, CvUtil.FONT_LEFT_JUSTIFY)
+					screen.setTableText(szTable, 1, iRow, self.setFontSize(szCost, 0), "", eWidget, iData, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+					screen.setTableText(szTable, 2, iRow, self.setFontSize(u"<color=" + szColor + u">" + szTurns + u"</color>", 0), "", eWidget, iData, -1, CvUtil.FONT_RIGHT_JUSTIFY)
 
 	# Menfolk: the headings of the boxes with the construction list and the current project (or the settlements and the map)
 	def drawOrderHeadings( self, screen, pCity ):
@@ -1900,7 +1905,7 @@ class CvMainInterface:
 		iPad = STACK_BAR_HEIGHT / 2
 		if BUILDING_MANAGMENT_PANEL_UP:
 			iX, iY, iWidth, iHeight = CITY["List"]
-			iTurns, iCost = self.getBuildColumns()
+			iTurns, iCost = self.getBuildColumns("List")
 			iRight = iX + iWidth - SMALL_BUTTON_SIZE
 			aTexts.append(("CityHeadList", localText.getText("TXT_KEY_CITY_BUILD_TITLE", ()), CvUtil.FONT_LEFT_JUSTIFY, iListX + iPad, iListY))
 			aTexts.append(("CityHeadNeeds", localText.getText("TXT_KEY_CITY_BUILD_NEEDS", ()), CvUtil.FONT_RIGHT_JUSTIFY, iRight - iTurns, iListY))
@@ -1919,10 +1924,26 @@ class CvMainInterface:
 			aTexts.append(("CityHeadWork", pCity.getName(), CvUtil.FONT_LEFT_JUSTIFY, iWorkX + iPad, iWorkY))
 		for szName in CITY_HEADINGS:
 			screen.hide(szName)
+		self.drawHeadings(screen, aTexts)
+
+	def drawHeadings( self, screen, aTexts ):
 		for szName, szText, iJustify, iX, iY in aTexts:
 			screen.setLabel(szName, "Background", self.setFontSize(u"<color=215,180,110>" + szText + u"</color>", 0), iJustify, iX, iY + STACK_BAR_HEIGHT / 4, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 			screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
 			screen.show(szName)
+
+	# Menfolk: the large map shows the plots, so the box beside it has room for what can be built
+	def drawLandBuildList( self, screen, pCity ):
+		iX, iY, iWidth, iHeight = CITY["LandList"]
+		iHeadY = CITY["TileR"][1] + 2
+		iTurns, iCost = self.getBuildColumns("LandList")
+		iRight = iX + iWidth - SMALL_BUTTON_SIZE
+		self.updateBuildList(pCity, "CityLandBuildList", "LandList")
+		screen.show("CityLandBuildList")
+		self.drawHeadings(screen, (
+			("CityLandHeadList", localText.getText("TXT_KEY_CITY_BUILD_TITLE", ()), CvUtil.FONT_LEFT_JUSTIFY, iX + 4, iHeadY),
+			("CityLandHeadNeeds", localText.getText("TXT_KEY_CITY_BUILD_NEEDS", ()), CvUtil.FONT_RIGHT_JUSTIFY, iRight - iTurns, iHeadY),
+			("CityLandHeadTurns", localText.getText("TXT_KEY_CITY_BUILD_TURNS", ()), CvUtil.FONT_RIGHT_JUSTIFY, iRight, iHeadY)))
 
 	# Menfolk: "2 turns"; nothing if it would never be ready
 	def getTurnsText( self, iTurns ):
@@ -1931,8 +1952,8 @@ class CvMainInterface:
 		return localText.getText("TXT_KEY_INFO_NUM_TURNS", (iTurns, ))
 
 	# Menfolk: width of the columns with the turns and the goods of the construction list
-	def getBuildColumns( self ):
-		return (CITY["List"][2] * 11 / 100, CITY["List"][2] * 34 / 100)
+	def getBuildColumns( self, szArea ):
+		return (CITY[szArea][2] * 11 / 100, CITY[szArea][2] * 34 / 100)
 
 	# Menfolk: the goods needed besides hammers, red if the city has not enough
 	def getBuildCost( self, pCity, aiCost ):
@@ -1976,6 +1997,8 @@ class CvMainInterface:
 		screen.hide("ExportLabel")
 		screen.hide("CityBuildQueue")
 		screen.hide("EmphasizeTable")
+		if self.iCityView != VIEW_LAND or not CyInterface().isCityScreenUp():
+			screen.hide("CityLandBuildList")
 		for szName in CITY_HEADINGS: # (also when the city is left from the construction list)
 			screen.hide(szName)
 
@@ -2008,6 +2031,8 @@ class CvMainInterface:
 
 			if self.iCityView == VIEW_ORDERS:
 				self.drawOrderHeadings(screen, pHeadSelectedCity)
+			elif self.iCityView == VIEW_LAND:
+				self.drawLandBuildList(screen, pHeadSelectedCity)
 
 		# GOVENOR MANAGMENT PANEL
 			if AUTOMATION_MANAGMENT_PANEL_UP:
@@ -3831,7 +3856,10 @@ class CvMainInterface:
 	# Menfolk: the land, the small town that opens the buildings, and the transport button with the first ship that has room
 	def drawTiles( self, screen, pCity, HideList ):
 		iX, iY, iWidth, iHeight = CITY["TileR"]
-		self.drawLandTile(screen, pCity, iX, iY, iWidth, iHeight, HideList)
+		if self.iCityView == VIEW_LAND: # (the large map shows the plots; see drawLandBuildList)
+			self.tShownCenter = None
+		else:
+			self.drawLandTile(screen, pCity, iX, iY, iWidth, iHeight, HideList)
 		if self.iCityView in (VIEW_LAND, VIEW_SHIPS):
 			iX, iY, iWidth, iHeight = CITY["TileL"]
 			self.drawTownTile(screen, iX, iY, iWidth, iHeight, HideList)
@@ -5135,7 +5163,7 @@ class CvMainInterface:
 	abTownWork = ()
 	aiTownOrder = ()
 	aiTownTarget = ()
-	tBuildList = None
+	dBuildList = {}
 
 	# Updates the Screen
 	def update( self, fDelta ):
@@ -5409,6 +5437,11 @@ class CvMainInterface:
 		else:
 			for iSpecial in self.dTown.keys():
 				screen.show("CityBuildingGraphic" + str(iSpecial))
+
+		if iView != VIEW_LAND:
+			screen.hide("CityLandBuildList")
+			for szName in ("CityLandHeadList", "CityLandHeadNeeds", "CityLandHeadTurns"):
+				screen.hide(szName)
 
 		if iView != VIEW_ORDERS:
 			for szName in CITY_ORDER_WIDGETS:
