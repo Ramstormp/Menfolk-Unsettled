@@ -3923,12 +3923,13 @@ class CvMainInterface:
 		for iOrder in (3, 1, 2, 0, 4, 5):
 			if pShown.getCityOrderState(iOrder) != 0:
 				aOrders.append(iOrder)
-		# in a wide box the ship has the whole height on the left, in a narrow one the orders lie below it
+		# in a wide box the hold has the whole width, below it a small picture of the ship and the orders; in a narrow one ship and hold
+		# lie side by side above the orders
 		bWide = (iWidth > iHeight * 3 / 2)
 		iOrderX = iX
 		iOrderWidth = iWidth
 		if bWide:
-			iIcon = min(iHeight, iWidth * 37 / 100)
+			iIcon = min(yResolution * 58 / 1000, iHeight * 46 / 100)
 			iOrderX += iIcon + 8
 			iOrderWidth -= iIcon + 8
 		iButton = min(iOrderWidth / 3, yResolution * 58 / 1000, iHeight * 46 / 100)
@@ -3957,14 +3958,17 @@ class CvMainInterface:
 		iHoldWidth = iWidth - iIcon - 14
 		iHoldHeight = iHeight
 		if bWide:
-			iHoldX = iOrderX
-			iHoldWidth = iOrderWidth
+			iHoldX = iX
+			iHoldWidth = iWidth
 			iHoldHeight -= 4
 		if not bWide:
 			iIcon = min(iIcon, iHoldHeight)
+		iLargest = iIcon * 6 / 10
+		if bWide:
+			iLargest = iHoldHeight
 		iCell = 0
 		for iTry in range(1, 5):
-			iSize = min(iHoldWidth / ((iSpace + iTry - 1) / iTry), iHoldHeight / iTry, iIcon * 6 / 10)
+			iSize = min(iHoldWidth / ((iSpace + iTry - 1) / iTry), iHoldHeight / iTry, iLargest)
 			if iSize > iCell:
 				iCell = iSize
 				iColumns = (iSpace + iTry - 1) / iTry
@@ -3974,7 +3978,7 @@ class CvMainInterface:
 		iHoldX += iMove
 		iHoldWidth = iColumns * iCell
 		if bWide:
-			aPictures = [("CityTransportShip", pShown.getButton(), iX, iY + (iHeight + iButton - iIcon) / 2, iIcon)]
+			aPictures = [("CityTransportShip", pShown.getButton(), iX, iY + iHeight + (iButton - iIcon) / 2, iIcon)]
 		else:
 			aPictures = [("CityTransportShip", pShown.getButton(), iX + iMove, iY + (iHoldHeight - iIcon) / 2, iIcon)]
 		for i in range(iSpace):
