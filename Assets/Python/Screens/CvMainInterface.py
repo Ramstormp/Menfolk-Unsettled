@@ -274,6 +274,7 @@ class CvMainInterface:
 	tDropped = None # Menfolk: what was dropped on the button of a view: (view, unit or -1)
 	tTownKey = None # Menfolk: the buildings the town is laid out for
 	tGoodsKey = None # Menfolk: the goods the table is laid out for
+	dGoodsBack = {} # Menfolk: good -> size of the dark patch behind its numbers
 	# WTP: the elements of the production bar of a building (icon, text) and the building slot they belong to (the bar itself is named ProductionBox + slot)
 	dBarSpecial = {}
 	BUTTON_BUILDING_UPGRADE_CLOSE = 760 # WTP: building upgrade panel of the city screen: close
@@ -582,8 +583,11 @@ class CvMainInterface:
 		CITY["Garrison"] = (iColumnX + 4, iY + 4, iColumn - 8, iHeight - 8)
 
 		# goods and transport; in the view of the ships the goods reach higher
-		CITY["GoodsBox"] = (iGap, iBandY, iMainWidth, iBandHeight)
-		CITY["Transport"] = (iColumnX, iBandY, iColumn, iBandHeight)
+		# the goods get nearly the whole width, so that the icons are large; the button of the transports is small
+		iShip = yResolution * 17 / 100
+		CITY["Transport"] = (xResolution - iGap - iShip, iBandY, iShip, iBandHeight)
+		CITY["GoodsBox"] = (iGap, iBandY, xResolution - iGap * 3 - iShip, iBandHeight)
+		CITY["BigTransport"] = (iColumnX, iBandY, iColumn, iBandHeight)
 		iBig = yResolution * 33 / 100
 		iBigY = yResolution - iGap - iBig
 		CITY["BigGoodsBox"] = (iGap, iBigY, iMainWidth, iBig)
@@ -703,7 +707,7 @@ class CvMainInterface:
 		self.addCityBackground(screen, "CityLandEdge1", szEdge, (iX, iY + iHeight - 2, iWidth, 2))
 		self.addCityBackground(screen, "CityLandEdge2", szEdge, (iX, iY, 2, iHeight))
 		self.addCityBackground(screen, "CityLandEdge3", szEdge, (iRight - 2, iY, 2, iHeight))
-		for szBox in ("OrdersBox", "ListBox", "WorkBox", "EmphasizeBox", "TradeBox", "ShipsBox", "Strip", "TileR", "TileL", "GarrisonR", "GoodsBox", "BigGoodsBox", "Transport"):
+		for szBox in ("OrdersBox", "ListBox", "WorkBox", "EmphasizeBox", "TradeBox", "ShipsBox", "Strip", "TileR", "TileL", "GarrisonR", "GoodsBox", "BigGoodsBox", "Transport", "BigTransport"):
 			self.addCityBox(screen, "CityFrame" + szBox, CITY[szBox])
 		for szBand in ("GoodsHead", "BigGoodsHead", "ListHead", "WorkHead", "QueueHead", "Picture"):
 			self.addCityBackground(screen, "CityBand" + szBand, "Art/Interface/Screens/City_Management/Menfolk_shade.dds", CITY[szBand])
@@ -3164,7 +3168,7 @@ class CvMainInterface:
 		if self.iCityView == VIEW_SHIPS:
 			iAreaX, iAreaY, iAreaWidth, iAreaHeight = CITY["BigGoods"]
 			iMostRows = 6
-			iLargest = yResolution * 52 / 1000
+			iLargest = yResolution * 60 / 1000
 		else:
 			iAreaX, iAreaY, iAreaWidth, iAreaHeight = CITY["Goods"]
 			iMostRows = 4
@@ -3181,13 +3185,13 @@ class CvMainInterface:
 				iColumns = iTryColumns
 				iCellWidth = iTryWidth
 		# many goods: larger icons, and the numbers lie on their right edge
-		bOver = (self.iCityView != VIEW_SHIPS and iIcon < yResolution * 38 / 1000)
+		bOver = (iIcon < yResolution * 40 / 1000)
 		if bOver:
 			iIcon = 0
 			for iTry in range(2, iMostRows + 1):
 				iTryColumns = max(8, (iCount + iTry - 1) / iTry)
 				iTryWidth = min(iAreaWidth / iTryColumns, yResolution * 14 / 100)
-				iSize = max(8, min(iTryWidth * 70 / 100, iAreaHeight / iTry - 3, iLargest))
+				iSize = max(8, min(iTryWidth - 1, iAreaHeight / iTry - 1, iLargest))
 				if iSize > iIcon:
 					iIcon = iSize
 					iRows = iTry
@@ -3200,18 +3204,22 @@ class CvMainInterface:
 		iJustify = CvUtil.FONT_CENTER_JUSTIFY
 		eHitTest = HitTestTypes.HITTEST_DEFAULT
 		if bOver:
-			iTextX = min(iCellWidth - 6, iIcon + STACK_BAR_HEIGHT)
+			iTextX = min(iCellWidth - 3, iIcon + STACK_BAR_HEIGHT)
 			iJustify = CvUtil.FONT_RIGHT_JUSTIFY
 			eHitTest = HitTestTypes.HITTEST_NOHIT # the icon below the number can be dragged there too
 		aiTextX = (iTextX, iTextX)
 		aiTextY = (max(0, iCellHeight / 2 - iLine - 1), iCellHeight / 2 - 1)
+		if bOver:
+			aiTextY = (max(0, iCellHeight - iLine * 2 - 2), max(iLine, iCellHeight - iLine - 2))
 		iAreaX += max(0, (iAreaWidth - iColumns * iCellWidth) / 2)
 
 		tKey = (tuple(aiGoods), tuple(aiEmphasize), self.iCityView == VIEW_SHIPS, CvGoodsSort.getOrder(), SHOW_ALL_YIELDS)
 		bMoved = (tKey != self.tGoodsKey)
 		self.tGoodsKey = tKey
 		if bMoved:
+			self.dGoodsBack = {}
 			for iYield in self.TableYields:
+				screen.hide("GoodsBack" + str(iYield))
 				screen.hide("YieldIcon" + str(iYield))
 				screen.hide("BonusPanePos" + str(iYield))
 				screen.hide("BonusPaneNeg" + str(iYield))
@@ -3274,6 +3282,31 @@ class CvMainInterface:
 				szRate = u"<color=150,205,130>+%d</color>" %(iRate)
 			elif iRate < 0:
 				szRate = u"<color=235,185,95>%d</color>" %(iRate)
+			# the numbers lie on the picture: a dark patch behind them, else they cannot be read on bright goods
+			if bOver:
+				szBack = "GoodsBack" + str(iYield)
+				iDigits = 0
+				iLines = 0
+				iBackY = iY + aiTextY[0]
+				if iStored != 0:
+					iDigits = len(str(iStored))
+					iLines = 1
+				else:
+					iBackY = iY + aiTextY[1]
+				if iRate != 0:
+					iDigits = max(iDigits, len(str(abs(iRate))) + 1)
+					iLines += 1
+				if iLines > 0:
+					tBack = (iDigits, iLines, iBackY)
+					if self.dGoodsBack.get(iYield, None) != tBack:
+						iBackWidth = min(iIcon, iDigits * STACK_BAR_HEIGHT * 38 / 100 + 5)
+						screen.addDDSGFC(szBack, "Art/Interface/Screens/TradeRoutes/BlackPixel.dds", iX + iTextX + 2 - iBackWidth, iBackY, iBackWidth, iLines * iLine + 1, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+						screen.setHitTest(szBack, HitTestTypes.HITTEST_NOHIT)
+						self.dGoodsBack[iYield] = tBack
+					screen.show(szBack)
+					ResourceHideList.append(szBack)
+				else:
+					screen.hide(szBack)
 			for szLabel, szText, iTextLine in (("YieldStoredlabel" + str(iYield), szStored, 0), ("YieldNetlabel" + str(iYield), szRate, 1)):
 				screen.setLabel(szLabel, "", self.setFontSize(szText, iFont), iJustify, iX + aiTextX[iTextLine], iY + aiTextY[iTextLine], -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
 				screen.setHitTest(szLabel, eHitTest)
@@ -3284,6 +3317,7 @@ class CvMainInterface:
 			if iYield not in aiGoods:
 				screen.hide("YieldStoredlabel" + str(iYield))
 				screen.hide("YieldNetlabel" + str(iYield))
+				screen.hide("GoodsBack" + str(iYield))
 		screen.registerHideList(ResourceHideList, len(ResourceHideList), RESOURCE_TABLE_HIDE)
 
 	# Menfolk: the size of a plot of the colony map on the screen, measured between the plots east and west of the city
@@ -3665,7 +3699,10 @@ class CvMainInterface:
 		self.iShownShip = -1
 		if pShown is not None:
 			self.iShownShip = pShown.getID()
-		iX, iY, iWidth, iHeight = CITY["Transport"]
+		szTile = "Transport"
+		if self.iCityView == VIEW_SHIPS:
+			szTile = "BigTransport"
+		iX, iY, iWidth, iHeight = CITY[szTile]
 		iX, iY, iWidth, iHeight = self.addTile(screen, VIEW_SHIPS, "TXT_KEY_CITY_VIEW_SHIPS", iX, iY, iWidth, iHeight, HideList)
 		if pShown is None:
 			return
@@ -4818,7 +4855,7 @@ class CvMainInterface:
 		bLand = iView == VIEW_LAND
 		for szName, bVisible in (("CityViewBackground", not bLand), ("CityLandTop", bLand), ("CityLandLeft", bLand), ("CityLandRight", bLand), ("CityLandShadeL", bLand), ("CityLandShadeR", bLand),
 				("CityLandEdge0", bLand), ("CityLandEdge1", bLand), ("CityLandEdge2", bLand), ("CityLandEdge3", bLand),
-				("CityFrameTileL", iView in (VIEW_LAND, VIEW_SHIPS)), ("CityFrameGoodsBox", iView != VIEW_SHIPS), ("CityFrameBigGoodsBox", iView == VIEW_SHIPS), ("CityBandGoodsHead", iView != VIEW_SHIPS), ("CityBandBigGoodsHead", iView == VIEW_SHIPS),
+				("CityFrameTileL", iView in (VIEW_LAND, VIEW_SHIPS)), ("CityFrameGoodsBox", iView != VIEW_SHIPS), ("CityFrameBigGoodsBox", iView == VIEW_SHIPS), ("CityFrameTransport", iView != VIEW_SHIPS), ("CityFrameBigTransport", iView == VIEW_SHIPS), ("CityBandGoodsHead", iView != VIEW_SHIPS), ("CityBandBigGoodsHead", iView == VIEW_SHIPS),
 				("CityFrameShipsBox", iView == VIEW_SHIPS), ("CityFrameOrdersBox", iView == VIEW_BUILDINGS), ("CityScroll", iView == VIEW_BUILDINGS),
 				("CityFrameListBox", iView == VIEW_ORDERS and not AUTOMATION_MANAGMENT_PANEL_UP), ("CityFrameWorkBox", iView == VIEW_ORDERS and not AUTOMATION_MANAGMENT_PANEL_UP),
 				("CityFrameEmphasizeBox", iView == VIEW_ORDERS and AUTOMATION_MANAGMENT_PANEL_UP), ("CityFrameTradeBox", iView == VIEW_ORDERS and AUTOMATION_MANAGMENT_PANEL_UP),
