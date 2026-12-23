@@ -251,6 +251,10 @@ PLOT_ICONS_TOGGLE = 9050 # data 1 of the button (WIDGET_GENERAL): the harvest be
 CITY_HEADINGS = ("CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "CityLandHeadList", "CityLandHeadNeeds", "CityLandHeadTurns", "CityLandHeadWork") # Menfolk
 CITY_ORDER_WIDGETS = ("CityBuildList", "CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "AutomateProduction", "HurryGold", "EmphasizeTable", "CityBuildQueue", "InterfaceUnitModel", "CityList", "TradeRouteText", "ImportTradeRouteText", "ExportTradeRouteText", "ImportButton", "ExportButton", "ImportLabel", "ExportLabel", "TeacherListButton", "CustomHouseButton", "DomesticMarketButton", "MapHighlightButton", "BuildHighlightButton", "GovernorHighlightButton", "_FXS_Screen_Bogus_Minimap_Name")
 
+# Menfolk: these tables are made anew when their contents change. The hide lists of the game keep the widget and not its name,
+# so they must not be in one (hiding the deleted table is a C++ exception); updateMiscButtons hides them by name
+CITY_REMADE_TABLES = ("CityBuildList", "CityLandBuildList", "CityLandQueue")
+
 # Menfolk: layout of the city screen: name -> (x, y, width, height), see setCityLayout
 CITY = {}
 
@@ -824,15 +828,15 @@ class CvMainInterface:
 		self.dBuildList = {}
 		iX, iY, iWidth, iHeight = CITY["List"]
 		screen.addTableControlGFC("CityBuildList", 3, iX, iY, iWidth, iHeight, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
-		self.appendtoHideState(screen, "CityBuildList", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
+		screen.hide("CityBuildList")
 		# the same list in the box beside the large map
 		iX, iY, iWidth, iHeight = CITY["LandList"]
 		screen.addTableControlGFC("CityLandBuildList", 3, iX, iY, iWidth, iHeight, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
-		self.appendtoHideState(screen, "CityLandBuildList", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
+		screen.hide("CityLandBuildList")
 		CITY["LandBox"] = CITY["LandList"]
 		# above it what is being built and what comes next, see drawLandBuildList
 		screen.addTableControlGFC("CityLandQueue", 2, iX, iY, iWidth, MEDIUM_BUTTON_SIZE, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
-		self.appendtoHideState(screen, "CityLandQueue", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
+		screen.hide("CityLandQueue")
 
 		screen.addDDSGFC("MapCityLeftPanelShadow", "Art/Interface/Game Hud/shadow_box_2.dds", 0, DOMESTIC_ADVISOR_HEIGHT, MINIMAP_WIDTH, DOMESTIC_ADVISOR_SPACE - LOWER_SADDLE_HEIGHT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		screen.hide("MapCityLeftPanelShadow")
@@ -1482,6 +1486,9 @@ class CvMainInterface:
 		elif (CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_MINIMAP_ONLY):
 			iLevel = 1
 
+		if not CyInterface().isCityScreenUp() or iLevel < HIDE_LEVEL_HIDE:
+			for szName in CITY_REMADE_TABLES:
+				screen.hide(szName)
 		if (CyInterface().isCityScreenUp()):
 			self.SetHideState(screen, HIDE_TYPE_CITY, iLevel)
 			self.applyCityView()
