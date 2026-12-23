@@ -24,6 +24,7 @@
 
 #include "CvSavegame.h"
 #include "BetterBTSAI.h"
+#include "CvSeaworthy.h" // Menfolk
 
 #define FOUND_RANGE				(10)
 
@@ -8337,6 +8338,20 @@ bool CvUnitAI::AI_sailToPortRoyal(bool bMove)
 /// <param name="bIgnoreDanger">Optional, defaults to true. Pass MOVE_IGNORE_DANGER to the underlying pathfinder</param>
 bool CvUnitAI::AI_sailTo(const SailToHelper& sth, bool bMove, bool bIgnoreDanger)
 {
+	// Menfolk: a badly damaged ship is repaired first, in the nearest settlement; then it sails
+	if (!isSeaworthy(*this, sth.unitTravelState))
+	{
+		if (!bMove)
+		{
+			return false;
+		}
+		if (!AI_retreatToCity())
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+		}
+		return true;
+	}
+
 	// Immediate crossing if we can already cross from our current plot.
 	if (canCrossOcean(plot(), sth.unitTravelState))
 	{

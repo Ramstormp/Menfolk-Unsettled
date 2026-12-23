@@ -718,6 +718,7 @@ enum TaskTypes
 	TASK_AUTO_TRADEROUTE, // auto traderoute - Nightinggale
 	TASK_TRADEROUTE_PRESET, // WTP: trade route presets of the city screen
 	TASK_CHOOSE_CITY_PLOT_YIELD,
+	TASK_DOMESTIC_MARKET_KEEP, // Menfolk: a good is not sold on the domestic market
 	// WTP, Slave Emancipation
 	TASK_GRANT_FREEDOM,
 

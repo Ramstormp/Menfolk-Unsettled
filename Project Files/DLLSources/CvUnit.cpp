@@ -33,6 +33,7 @@
 #include "BetterBTSAI.h"
 
 #include "TBB.h"
+#include "CvSeaworthy.h" // Menfolk
 /* // Ramstormp, PTSD, Tactics
 // --- single-child promotion cache (local to this .cpp) ---
 static std::vector<PromotionTypes> s_singleChildPromotionMap;
@@ -5924,6 +5925,11 @@ bool CvUnit::canAutoCrossOcean(const CvPlot* pPlot) const
 
 bool CvUnit::canCrossOcean(const CvPlot* pPlot, UnitTravelStates eNewState) const
 {
+	if (!isSeaworthy(*this, eNewState)) // Menfolk
+	{
+		return false;
+	}
+
 	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
 	if (kOwner.getParent() == NO_PLAYER && !kOwner.isEurope())
 	{
@@ -6027,6 +6033,11 @@ void CvUnit::crossOcean(UnitTravelStates eNewState)
 /*** TRIANGLETRADE 10/28/08 by DPII ***/
 bool CvUnit::canSailToAfrica(const CvPlot* pPlot, UnitTravelStates eNewState) const
 {
+	if (!isSeaworthy(*this, UNIT_TRAVEL_STATE_TO_AFRICA)) // Menfolk
+	{
+		return false;
+	}
+
 	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
 	if (kOwner.getParent() == NO_PLAYER && !kOwner.isEurope())
 	{

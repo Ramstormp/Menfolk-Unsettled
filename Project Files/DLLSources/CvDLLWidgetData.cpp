@@ -21,6 +21,7 @@
 
 #include "CvPythonCaller.h"
 #include "DesyncMonitor.h"
+#include "CvSeaworthy.h" // Menfolk
 
 
 class WidgetData
@@ -371,6 +372,11 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, const CvWidgetDataStr
 					else
 					{
 						szBuffer.append(gDLL->getText(iOrder == CvUnit::CITY_ORDER_AUTOMATE ? "TXT_KEY_MENFOLK_SHIP_AUTOMATE_HELP" : "TXT_KEY_MENFOLK_SHIP_SAIL_HELP"));
+						if ((iOrder == CvUnit::CITY_ORDER_EUROPE || iOrder == CvUnit::CITY_ORDER_AFRICA) && !isSeaworthy(*pUnit))
+						{
+							szBuffer.append(NEWLINE);
+							szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_SHIP_DAMAGED_HELP", getOceanMinHealth()));
+						}
 					}
 				}
 			}

@@ -239,5 +239,12 @@
 			<bDefault>0</bDefault>
 			<bVisible>0</bVisible>
 		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_PTSD24_CONTENT</Type>
+			<Description>TXT_KEY_GAMEOPTION_PTSD24_CONTENT</Description>
+			<Help>TXT_KEY_GAMEOPTION_PTSD24_CONTENT_HELP</Help>
+			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
 </GameOptionInfos>
 </Civ4GameOptionInfos>

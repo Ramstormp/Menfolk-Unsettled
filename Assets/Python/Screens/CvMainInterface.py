@@ -719,6 +719,13 @@ class CvMainInterface:
 		self.addCityBackground(screen, szName, "Art/Interface/Screens/City_Management/Menfolk_edge.dds", tArea)
 		self.addCityBackground(screen, szName + "Inside", "Art/Interface/Screens/City_Management/Menfolk_panel.dds", (iX + 2, iY + 2, iWidth - 4, iHeight - 4))
 
+	# Menfolk: the goods of this game (the option with fewer goods is only known once a game has started)
+	def updateTableYields( self ):
+		self.TableYields = []
+		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+			if gc.getYieldInfo(iYield).isCargo():
+				self.TableYields.append(iYield)
+
 	# Will Initialize the majority of Background panels and Widgets
 	def interfaceScreen ( self ):
 		if (CyGame().isPitbossHost()):
@@ -735,10 +742,7 @@ class CvMainInterface:
 		self.tGoodsKey = None
 		self.aszGoodsHead = []
 
-		self.TableYields = []
-		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
-			if gc.getYieldInfo(iYield).isCargo():
-				self.TableYields.append(iYield)
+		self.updateTableYields()
 	# GLOBAL NUM VARIABLES SET
 		global g_NumEmphasizeInfos
 		global g_NumHurryInfos
@@ -3485,6 +3489,7 @@ class CvMainInterface:
 	# Menfolk: the goods of the city: those in stock or changing (or all of them), the fewer the larger. The icons are only moved
 	# when other goods are shown, else a good could get lost while it is dragged.
 	def drawGoods( self, screen, pCity ):
+		self.updateTableYields()
 		aiGoods = []
 		aiEmphasize = []
 		aiAtBuildings = [] # these are shown at the buildings that make them

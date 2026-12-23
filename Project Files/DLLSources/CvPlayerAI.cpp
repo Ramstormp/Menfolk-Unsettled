@@ -1,6 +1,7 @@
 // playerAI.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvContentLimit.h" // Menfolk
 #include "CvPlayerAI.h"
 #include "CvRandom.h"
 #include "CvGlobals.h"
@@ -10213,6 +10214,7 @@ bool CvPlayerAI::isYieldValidForNativeTrade(YieldTypes yield, const CvCity& city
 	return yield >= FIRST_YIELD
 		&& yield < NUM_CARGO_YIELD_TYPES
 		&& (YIELD_HORSES != yield)
+		&& CvContentLimit::isYieldAllowed(yield) // Menfolk
 		&& city.canProduceYield(yield)
 		&& GC.getYieldInfo(yield).getNativeSellPrice() > 0;
 }

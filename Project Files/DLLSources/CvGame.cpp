@@ -1,6 +1,7 @@
 // game.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvContentLimit.h" // Menfolk
 #include "CvGameCoreUtils.h"
 #include "CvGameCoreUtils.h"
 #include <time.h>
@@ -65,6 +66,8 @@ void CvGame::init(HandicapTypes eHandicap)
 	int iStartTurn;
 	int iEstimateEndTurn;
 	int iI;
+
+	CvContentLimit::update(); // Menfolk: before anything of the new game asks for goods, units or buildings
 
 	//--------------------------------
 	// Init saved data

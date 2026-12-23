@@ -1,4 +1,5 @@
 #include "CvGameCoreDLL.h"
+#include "CvContentLimit.h" // Menfolk
 #include "CvInitCore.h"
 #include "CvDLLInterfaceIFaceBase.h"
 
@@ -265,6 +266,8 @@ void CvGame::resetSavedData(HandicapTypes eHandicap, bool bConstructorCall)
 
 void CvGame::read(CvSavegameReader reader)
 {
+	CvContentLimit::update(); // Menfolk: the options are read already, the players and cities are not
+
 	reader.AssignClassType(SAVEGAME_CLASS_GAME);
 
 	// Init data before load

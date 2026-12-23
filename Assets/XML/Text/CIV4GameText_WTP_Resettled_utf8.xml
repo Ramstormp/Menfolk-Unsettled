@@ -1181,6 +1181,50 @@
 		<Hungarian>Being built</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_PTSD24_CONTENT</Tag>
+		<English>Fewer Goods (PTSD 2.4)</English>
+		<Portuguese>Fewer Goods (PTSD 2.4)</Portuguese>
+		<French>Fewer Goods (PTSD 2.4)</French>
+		<German>Fewer Goods (PTSD 2.4)</German>
+		<Italian>Fewer Goods (PTSD 2.4)</Italian>
+		<Spanish>Fewer Goods (PTSD 2.4)</Spanish>
+		<Russian>Fewer Goods (PTSD 2.4)</Russian>
+		<Hungarian>Fewer Goods (PTSD 2.4)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_PTSD24_CONTENT_HELP</Tag>
+		<English>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</English>
+		<Portuguese>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</Portuguese>
+		<French>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</French>
+		<German>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</German>
+		<Italian>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</Italian>
+		<Spanish>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</Spanish>
+		<Russian>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</Russian>
+		<Hungarian>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DOMESTIC_KEEP</Tag>
+		<English>Keep</English>
+		<Portuguese>Keep</Portuguese>
+		<French>Keep</French>
+		<German>Keep</German>
+		<Italian>Keep</Italian>
+		<Spanish>Keep</Spanish>
+		<Russian>Keep</Russian>
+		<Hungarian>Keep</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_DAMAGED_HELP</Tag>
+		<English>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</English>
+		<Portuguese>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Portuguese>
+		<French>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</French>
+		<German>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</German>
+		<Italian>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Italian>
+		<Spanish>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Spanish>
+		<Russian>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Russian>
+		<Hungarian>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_TITLE</Tag>
 		<English>Can be built</English>
 		<Portuguese>Can be built</Portuguese>

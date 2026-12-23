@@ -1,6 +1,7 @@
 // cityAI.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvContentLimit.h" // Menfolk
 #include "WtpTiming.h"
 #include "CvGlobals.h"
 #include "CvGameCoreUtils.h"
@@ -5838,7 +5839,7 @@ void CvCityAI::AI_assignDesiredYield()
 		{
 			const CvYieldInfo& kInfo = GC.getYieldInfo(eYield);
 			int iValue = kInfo.getNativeBuyPrice();
-			if (iValue > 0)
+			if (iValue > 0 && CvContentLimit::isYieldAllowed(eYield)) // Menfolk
 			{
 				if ((getYieldStored(eYield) == 0) && !canProduceYield(eYield) && eYield != YIELD_MUSKETS && eYield != YIELD_BLACK_POWDER) // Ramstormp, PTSD, No Guns
 				{

@@ -32,6 +32,7 @@
 #include "CyArgsList.h"
 #include "CvDLLPythonIFaceBase.h"
 #include "DesyncMonitor.h"
+#include "CvSeaworthy.h" // Menfolk
 
 int shortenID(int iId)
 {
@@ -687,6 +688,11 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 	// Menfolk: what healing costs the player
 	if (!bOneLine && pUnit->isHurt() && pUnit->getHealCost() > 0 && pUnit->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer() && pUnit->plot() != NULL)
 	{
+		if (!isSeaworthy(*pUnit)) // Menfolk
+		{
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_MENFOLK_SHIP_DAMAGED_HELP", getOceanMinHealth()));
+		}
 		const int iHealGold = pUnit->getHealGoldTotal(pUnit->plot());
 		if (iHealGold > 0)
 		{

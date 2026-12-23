@@ -370,6 +370,7 @@ protected:
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 class CvProfessionInfo :	public CvInfoBase
 {
+	friend class CvContentLimit; // Menfolk
 	//---------------------------------------PUBLIC INTERFACE---------------------------------
 public:
 	DllExport CvProfessionInfo();
@@ -719,6 +720,7 @@ private:
 class CvArtInfoUnit;
 class CvUnitInfo : public CvHotkeyInfo
 {
+	friend class CvContentLimit; // Menfolk
 //---------------------------------------PUBLIC INTERFACE---------------------------------
 public:
 	DllExport CvUnitInfo();
@@ -1355,6 +1357,7 @@ class CvArtInfoBuilding;
 class CvArtInfoMovie;
 class CvBuildingInfo : public CvHotkeyInfo
 {
+	friend class CvContentLimit; // Menfolk
 	//---------------------------------------PUBLIC INTERFACE---------------------------------
 public:
 
@@ -1702,6 +1705,7 @@ class CvArtInfoCivilization;
 class CvCivilizationInfo :
 	public CvInfoBase
 {
+	friend class CvContentLimit; // Menfolk
 	//---------------------------------------PUBLIC INTERFACE---------------------------------
 public:
 	//
@@ -2461,6 +2465,7 @@ class CvArtInfoImprovement;
 class CvImprovementInfo :
 	public CvInfoBase
 {
+	friend class CvContentLimit; // Menfolk
 	//---------------------------------------PUBLIC INTERFACE---------------------------------
 public:
 	DllExport CvImprovementInfo();
@@ -2849,6 +2854,7 @@ private:
 class CvYieldInfo :
 	public CvInfoBase
 {
+	friend class CvContentLimit; // Menfolk
 	//---------------------------------------PUBLIC INTERFACE---------------------------------
 public:
 	struct YieldPriceTable

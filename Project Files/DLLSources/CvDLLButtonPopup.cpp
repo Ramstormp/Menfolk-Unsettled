@@ -1424,6 +1424,21 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 
 	case BUTTONPOPUP_DOMESTIC_MARKET:
 		{
+			// Menfolk: goods kept from the domestic market
+			const CvCity* pCity = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCity(info.getData1());
+			if (pCity != NULL)
+			{
+				const InfoArray<YieldTypes>& kYieldArray = GC.getDomesticDemandYieldTypes();
+				for (int i = 0; i < kYieldArray.getLength(); ++i)
+				{
+					const YieldTypes eYield = kYieldArray.get(i);
+					const bool bKeep = (pPopupReturn->getCheckboxBitfield(eYield) & 0x01);
+					if (bKeep != pCity->isDomesticMarketKept(eYield))
+					{
+						gDLL->sendDoTask(info.getData1(), TASK_DOMESTIC_MARKET_KEEP, eYield, -1, bKeep, false, false, false);
+					}
+				}
+			}
 		}
 		break;
 	// R&R, Robert Surcouf, Custom House Popup-Screen END
@@ -4213,6 +4228,7 @@ bool CvDLLButtonPopup::launchDomesticMarketPopup(CvPopup* pPopup, CvPopupInfo &i
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_STORED"));
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_DOMESTIC_PRICE"));
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_DOMESTIC_DEMAND"));
+	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_DOMESTIC_KEEP"));
 	gDLL->getInterfaceIFace()->popupEndLayout(pPopup);
 
 	// R&R, ray, adjustment to displayed yield list of Domestic Market Screen
@@ -4230,6 +4246,10 @@ bool CvDLLButtonPopup::launchDomesticMarketPopup(CvPopup* pPopup, CvPopupInfo &i
 		gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_NUMBER", pCity->getYieldStored(eYield)));
 		gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_NUMBER", pCity->getYieldBuyPrice(eYield)));
 		gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_NUMBER", aYields.get(eYield)));
+		// Menfolk: not sold on the domestic market
+		gDLL->getInterfaceIFace()->popupCreateCheckBoxes(pPopup, 1, eYield, WIDGET_GENERAL, POPUP_LAYOUT_TOP);
+		gDLL->getInterfaceIFace()->popupSetCheckBoxText(pPopup, 0, gDLL->getText("TXT_KEY_DOMESTIC_KEEP"), eYield);
+		gDLL->getInterfaceIFace()->popupSetCheckBoxState(pPopup, 0, pCity->isDomesticMarketKept(eYield), eYield);
 		gDLL->getInterfaceIFace()->popupEndLayout(pPopup);
 	}
 

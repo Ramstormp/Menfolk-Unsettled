@@ -1856,6 +1856,10 @@
 		<DefineName>EUROPE_SALE_EMBARGO_PERCENT</DefineName>
 		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
+	<Define> <!-- Menfolk: a ship with less health (percent) does not cross the ocean; 0: no limit -->
+		<DefineName>OCEAN_MIN_HEALTH_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>HEAL_GOLD_COST_PER_TURN</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>

@@ -1,6 +1,7 @@
 // player.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvContentLimit.h" // Menfolk
 #include "CvGlobals.h"
 #include "CvArea.h"
 #include "CvGameAI.h"
@@ -7382,6 +7383,11 @@ bool CvPlayer::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestEra, b
 
 	// CivEffect check
 	// Should be first because of lazy checking optimization. It's just a BoolArray lookup, hence very fast
+	if (!CvContentLimit::isImprovementAllowed((ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement())) // Menfolk
+	{
+		return false;
+	}
+
 	if (!CivEffect().canUseBuild(eBuild))
 	{
 		return false;
@@ -16933,6 +16939,11 @@ int CvPlayer::getEventTriggerWeight(EventTriggerTypes eTrigger) const
 {
 	CvEventTriggerInfo& kTrigger = GC.getEventTriggerInfo(eTrigger);
 
+	if (!CvContentLimit::isEventTriggerAllowed(eTrigger)) // Menfolk
+	{
+		return 0;
+	}
+
 	// bail out if the player can't trigger due to civ category
 	// do this first as the check is virtually instant meaning there is no point in checking anything else if this fails
 	// particularly natives will reject events with this check, making natives checking event triggers more performant
@@ -17366,7 +17377,10 @@ void CvPlayer::setYieldBuyPrice(YieldTypes eYield, int iPrice, bool bMessage)
 	FAssert(eYield < NUM_YIELD_TYPES);
 	FAssert(is(CIV_CATEGORY_KING));
 
+	bMessage = bMessage && CvContentLimit::isYieldAllowed(eYield); // Menfolk
+
 	const YieldTypes eOriginalYield = eYield;
+	const int iOriginalPrice = iPrice; // Menfolk
 
 	// TAC - Price Limits - Ray - START
 //	iPrice = std::max(iPrice, 1);
@@ -17711,6 +17725,13 @@ void CvPlayer::setYieldBuyPrice(YieldTypes eYield, int iPrice, bool bMessage)
 			default:
 				break;
 		}
+	}
+
+	// Menfolk: a raw material which does not exist in this game does not hold up the price
+	if (!CvContentLimit::isYieldAllowed(eYield))
+	{
+		eYield = eOriginalYield;
+		iPrice = iOriginalPrice;
 	}
 
 	//Never let price end up outside of range set in xml
@@ -18244,7 +18265,10 @@ void CvPlayer::setYieldAfricaBuyPrice(YieldTypes eYield, int iPrice, bool bMessa
 	FAssert(eYield < NUM_YIELD_TYPES);
 	FAssert(is(CIV_CATEGORY_KING));
 
+	bMessage = bMessage && CvContentLimit::isYieldAllowed(eYield); // Menfolk
+
 	const YieldTypes eOriginalYield = eYield;
+	const int iOriginalPrice = iPrice; // Menfolk
 
 	// TAC - Price Limits - Ray - START
 	//	iPrice = std::max(iPrice, 1);
@@ -18591,6 +18615,13 @@ void CvPlayer::setYieldAfricaBuyPrice(YieldTypes eYield, int iPrice, bool bMessa
 		}
 	}
 
+	// Menfolk: a raw material which does not exist in this game does not hold up the price
+	if (!CvContentLimit::isYieldAllowed(eYield))
+	{
+		eYield = eOriginalYield;
+		iPrice = iOriginalPrice;
+	}
+
 	//Never let price fall below Minimum
 	iPrice = std::max(iPrice, GC.getYieldInfo(eYield).price(TRADE_LOCATION_AFRICA).buyLow);
 
@@ -18831,7 +18862,10 @@ void CvPlayer::setYieldPortRoyalBuyPrice(YieldTypes eYield, int iPrice, bool bMe
 	FAssert(eYield < NUM_YIELD_TYPES);
 	FAssert(is(CIV_CATEGORY_KING));
 
+	bMessage = bMessage && CvContentLimit::isYieldAllowed(eYield); // Menfolk
+
 	const YieldTypes eOriginalYield = eYield;
+	const int iOriginalPrice = iPrice; // Menfolk
 
 	// TAC - Price Limits - Ray - START
 	//	iPrice = std::max(iPrice, 1);
@@ -19176,6 +19210,13 @@ void CvPlayer::setYieldPortRoyalBuyPrice(YieldTypes eYield, int iPrice, bool bMe
 			default:
 				break;
 		}
+	}
+
+	// Menfolk: a raw material which does not exist in this game does not hold up the price
+	if (!CvContentLimit::isYieldAllowed(eYield))
+	{
+		eYield = eOriginalYield;
+		iPrice = iOriginalPrice;
 	}
 
 	//Never let price fall below Minimum

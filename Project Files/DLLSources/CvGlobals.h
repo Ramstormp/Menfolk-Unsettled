@@ -1421,6 +1421,7 @@ protected:
 	// WTP, ray, Health Overhaul - END
 
 	InfoArray<YieldTypes> m_iaDomesticDemandYieldTypes;
+	friend class CvContentLimit; // Menfolk
 
 	// WTP, ray, Happiness - START
 	int m_MIN_POP_NEG_HAPPINESS;

@@ -1,6 +1,7 @@
 // plot.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvContentLimit.h" // Menfolk
 #include "CvPlot.h"
 #include "CvCity.h"
 #include "CvUnit.h"
@@ -1979,6 +1980,11 @@ void CvPlot::updateSeeFromSight(bool bIncrement)
 
 bool CvPlot::canHaveBonus(BonusTypes eBonus, bool bIgnoreLatitude) const
 {
+	if (!CvContentLimit::isBonusAllowed(eBonus)) // Menfolk
+	{
+		return false;
+	}
+
 	FAssertMsg(getTerrainType() != NO_TERRAIN, CvString::format("Plot(%d,%d) TerrainType is not assigned a valid value", getX_INLINE(), getY_INLINE()));
 
 	if (eBonus == NO_BONUS)
@@ -6416,6 +6422,11 @@ BonusTypes CvPlot::getVariable(BonusTypes) const
 
 void CvPlot::setBonusType(BonusTypes eNewValue)
 {
+	if (!CvContentLimit::isBonusAllowed(eNewValue)) // Menfolk
+	{
+		eNewValue = NO_BONUS;
+	}
+
 	if (getBonusType() != eNewValue)
 	{
 		if (getBonusType() != NO_BONUS)
@@ -6939,6 +6950,11 @@ void CvPlot::setDangerMap(PlayerTypes eIndex, int iNewValue)
 
 int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnoreFeature) const
 {
+	if (!CvContentLimit::isYieldAllowed(eYield)) // Menfolk
+	{
+		return 0;
+	}
+
 	int iYield = 0;
 
 	if (isImpassable())
@@ -7029,6 +7045,11 @@ int CvPlot::calculateTotalBestNatureYield(TeamTypes eTeam) const
 int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bOptimal) const
 {
 	PROFILE_FUNC();
+
+	if (!CvContentLimit::isYieldAllowed(eYield)) // Menfolk
+	{
+		return 0;
+	}
 
 	BonusTypes eBonus;
 	int iBestYield;
@@ -7166,6 +7187,11 @@ int CvPlot::calculatePotentialYield(YieldTypes eYield, const CvUnit* pUnit, bool
 
 int CvPlot::calculatePotentialYield(YieldTypes eYield, PlayerTypes ePlayer, ImprovementTypes eImprovement, bool bIgnoreFeature, RouteTypes eRoute, UnitTypes eUnit, bool bDisplay) const
 {
+	if (!CvContentLimit::isYieldAllowed(eYield)) // Menfolk
+	{
+		return 0;
+	}
+
 	TeamTypes eTeam = ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).getTeam() : NO_TEAM);
 
 	if (getTerrainType() == NO_TERRAIN)

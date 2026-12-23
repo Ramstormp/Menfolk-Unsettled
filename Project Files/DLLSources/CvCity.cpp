@@ -1,6 +1,7 @@
 // city.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvContentLimit.h" // Menfolk
 #include "CvGlobals.h"
 #include "CvCity.h"
 #include "CvArea.h"
@@ -1157,6 +1158,10 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 		setOrderedStudents((UnitTypes)iData1, iData2, bOption, bAlt, bShift);
 		break;
 	// Teacher List - end - Nightinggale
+
+	case TASK_DOMESTIC_MARKET_KEEP: // Menfolk
+		m_em_bDomesticMarketKeep.set((YieldTypes)iData1, bOption);
+		break;
 
 	case TASK_CHOOSE_CITY_PLOT_YIELD:
 		setPreferredYieldAtCityPlot(static_cast<YieldTypes>(iData1));
@@ -5168,6 +5173,11 @@ void CvCity::setYieldStored(YieldTypes eYield, int iValue)
 	FAssert(validEnumRange(eYield));
 	FAssert(iValue >= 0 || eYield == YIELD_FOOD);
 
+	if (!CvContentLimit::isYieldAllowed(eYield)) // Menfolk
+	{
+		iValue = 0;
+	}
+
 	if (iValue < 0 && eYield != YIELD_FOOD)
 	{
 		// this is such a critical bug that we want people to be alert to it even without having asserts enabled
@@ -8099,7 +8109,7 @@ void CvCity::doYields()
 			FAssert(validEnumRange(eYield));
 			int iAmount = aYields.get(eYield);
 			int iRate = getYieldRate(eYield);
-			if (iAmount > 0 && (getYieldStored(eYield) + aiYields[eYield]) > 0) // R&R, ray, improvment from vetiarvind
+			if (iAmount > 0 && !isDomesticMarketKept(eYield) && (getYieldStored(eYield) + aiYields[eYield]) > 0) // R&R, ray, improvment from vetiarvind
 			{
 				const int iAmountForSale = getYieldStored(eYield) + aiYields[eYield];
 				if (iAmount > iAmountForSale)
@@ -11927,7 +11937,7 @@ int CvCity::getHappinessFromDomesticDemandsFulfilled() const
 		//		iHapDomesticDemand++;
 		//	}
 			// Ramstormp, PTSD, Extra happiness for completely fulfilling demands -start
-			if (getYieldDemand(eYield) > 0 && getYieldDemand(eYield) <= getYieldStored(eYield))
+			if (!isDomesticMarketKept(eYield) && getYieldDemand(eYield) > 0 && getYieldDemand(eYield) <= getYieldStored(eYield)) // Menfolk: a good kept back pleases nobody
 			{
 				iHapDomesticDemand++;
 			}
@@ -16019,6 +16029,11 @@ void CvCity::applyTradeRoutePreset(int iPreset)
 // export and auto export settings of the yield stay as they are
 void CvCity::setImportFeeder(YieldTypes eYield, int iMaintainLevel, int iImportLimit)
 {
+	if (!CvContentLimit::isYieldAllowed(eYield)) // Menfolk
+	{
+		return;
+	}
+
 	NetworkDataTradeRouteInts buffer;
 	buffer.iImportLimitLevel = (unsigned short)iImportLimit;
 	buffer.iMaintainLevel = (unsigned short)iMaintainLevel;
