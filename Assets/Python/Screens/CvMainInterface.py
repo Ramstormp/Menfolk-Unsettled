@@ -3801,6 +3801,18 @@ class CvMainInterface:
 		self.drawTransportTile(screen, pCity, HideList)
 
 	# Menfolk: the button of a tile with its name; returns the area below the name
+	# Menfolk: a name for a place of this width: in smaller letters if it is too long, and shortened if that is not enough
+	def fitText( self, szName, iWidth ):
+		for iSize in (0, -1):
+			szText = self.setFontSize(u"<color=235,222,190>" + szName + u"</color>", iSize)
+			if CyInterface().determineWidth(szText) <= iWidth:
+				return szText
+		iLength = len(szName)
+		while iLength > 3 and CyInterface().determineWidth(szText) > iWidth:
+			iLength -= 1
+			szText = self.setFontSize(u"<color=235,222,190>" + szName[:iLength].rstrip() + u"...</color>", -1)
+		return szText
+
 	def addTile( self, screen, iView, szKey, iX, iY, iWidth, iHeight, HideList ):
 		szName = "CityViewTile" + str(iView)
 		screen.setImageButton(szName, "", iX, iY, iWidth, iHeight, WidgetTypes.WIDGET_CITY_VIEW, iView, self.iShownShip)
@@ -3987,8 +3999,16 @@ class CvMainInterface:
 		iX, iY, iWidth, iHeight = self.addTile(screen, VIEW_SHIPS, "TXT_KEY_CITY_VIEW_SHIPS", iX, iY, iWidth, iHeight, HideList)
 		if pShown is None:
 			return
-		screen.setText("CityViewText" + str(VIEW_SHIPS), "Background", self.setFontSize(u"<color=235,222,190>" + pShown.getName() + u"</color>", 0), CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth / 2, CITY[szTile][1] + 4, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
 		iText = STACK_BAR_HEIGHT
+		szCount = u"<color=235,222,190>%d / %d</color>" % (iPosition + 1, iShips)
+		iNameX = iX + iWidth / 2
+		iNameWidth = iWidth
+		iJustify = CvUtil.FONT_CENTER_JUSTIFY
+		if iShips > 1: # the name on the left, up to the number of the ship and the arrow
+			iNameX = iX
+			iNameWidth = iWidth - iText * 12 / 10 - CyInterface().determineWidth(self.setFontSize(szCount, -1)) - 8
+			iJustify = CvUtil.FONT_LEFT_JUSTIFY
+		screen.setText("CityViewText" + str(VIEW_SHIPS), "Background", self.fitText(pShown.getName(), iNameWidth), iJustify, iNameX, CITY[szTile][1] + 4, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
 
 		# the orders at the bottom, as many as there is room for, the way to Europe first
 		aOrders = []
@@ -4083,7 +4103,7 @@ class CvMainInterface:
 		if iShips > 1:
 			iTextY = CITY[szTile][1] + 4 # beside the name
 			iTextX = iX + iWidth - iText * 2
-			screen.setText("CityTransportMore", "Background", self.setFontSize(u"<color=235,222,190>%d / %d</color>" % (iPosition + 1, iShips), -1), CvUtil.FONT_RIGHT_JUSTIFY, iTextX + iText * 8 / 10, iTextY, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, SHIP_NEXT, -1)
+			screen.setText("CityTransportMore", "Background", self.setFontSize(szCount, -1), CvUtil.FONT_RIGHT_JUSTIFY, iTextX + iText * 8 / 10, iTextY, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, SHIP_NEXT, -1)
 			screen.show("CityTransportMore")
 			HideList.append("CityTransportMore")
 			screen.setImageButton("CityTransportNext", "Art/Interface/Screens/City_Management/ArrowRIGHT.dds", iTextX + iText, iTextY - 2, iText, iText, WidgetTypes.WIDGET_GENERAL, SHIP_NEXT, -1)
