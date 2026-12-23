@@ -1082,6 +1082,17 @@
 		<Hungarian>Sort by:</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_GOODS_SORT_DEFAULT</Tag>
+		<English>Default</English>
+		<Portuguese>Default</Portuguese>
+		<French>Par défaut</French>
+		<German>Standard</German>
+		<Italian>Default</Italian>
+		<Spanish>Default</Spanish>
+		<Russian>Default</Russian>
+		<Hungarian>Default</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_GOODS_SORT_TYPE</Tag>
 		<English>Type</English>
 		<Portuguese>Type</Portuguese>

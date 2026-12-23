@@ -10,35 +10,45 @@ SORT_TYPE = 0
 SORT_AMOUNT = 1
 SORT_PRICE = 2
 SORT_CHANGE = 3 # only in the settlement
-SORT_TEXTS = ("TXT_KEY_GOODS_SORT_TYPE", "TXT_KEY_GOODS_SORT_AMOUNT", "TXT_KEY_GOODS_SORT_PRICE", "TXT_KEY_GOODS_SORT_CHANGE")
+SORT_DEFAULT = 4 # the order of the game itself (of the XML)
+SORT_SHOWN = (SORT_DEFAULT, SORT_TYPE, SORT_AMOUNT, SORT_PRICE, SORT_CHANGE) # the buttons from left to right
+SORT_TEXTS = ("TXT_KEY_GOODS_SORT_TYPE", "TXT_KEY_GOODS_SORT_AMOUNT", "TXT_KEY_GOODS_SORT_PRICE", "TXT_KEY_GOODS_SORT_CHANGE", "TXT_KEY_GOODS_SORT_DEFAULT")
 SORT_BUTTON = "GoodsSortButton"
 SORT_WIDGET_ID = 9100 # data 1 of the buttons (WIDGET_GENERAL): this + the order
 
-CHOICE = [SORT_TYPE]
+CHOICE = [SORT_DEFAULT]
 
-# the kinds of goods, by the first good of each (the goods stand together by kind in the XML): the good, the place of its kind
-KINDS = []
+# the goods by kind, and every raw material before what is made from it: good -> place
+PLACES = {}
 
-def getKinds():
-	if len(KINDS) == 0:
-		KINDS.extend([
-			(YieldTypes.YIELD_FOOD, 0), # food
-			(YieldTypes.YIELD_LUMBER, 3), # building materials and mining
-			(YieldTypes.YIELD_SILVER, 6), # treasure
-			(YieldTypes.YIELD_CHICKEN, 1), # animals
-			(YieldTypes.YIELD_BAKERY_GOODS, 0),
-			(YieldTypes.YIELD_ROPE, 4), # tools, arms, supplies
-			(YieldTypes.YIELD_COCOA_FRUITS, 2), # raw materials
-			(YieldTypes.YIELD_EVERYDAY_CLOTHES, 5), # manufactured goods
-		])
-	return KINDS
-
-def getKind(iYield):
-	iKind = 0
-	for iFirst, iPlace in getKinds():
-		if iYield >= iFirst:
-			iKind = iPlace
-	return iKind
+def getPlace(iYield):
+	if len(PLACES) == 0:
+		for iType in (
+			# food
+			YieldTypes.YIELD_FOOD, YieldTypes.YIELD_RICE, YieldTypes.YIELD_CASSAVA, YieldTypes.YIELD_BAKERY_GOODS, YieldTypes.YIELD_MILK, YieldTypes.YIELD_CHEESE, YieldTypes.YIELD_RAW_SALT, YieldTypes.YIELD_SALT, YieldTypes.YIELD_RED_PEPPER, YieldTypes.YIELD_SPICES,
+			# animals
+			YieldTypes.YIELD_CHICKEN, YieldTypes.YIELD_GEESE, YieldTypes.YIELD_SHEEP, YieldTypes.YIELD_GOATS, YieldTypes.YIELD_PIGS, YieldTypes.YIELD_CATTLE, YieldTypes.YIELD_HORSES,
+			# building materials (pottery is called bricks)
+			YieldTypes.YIELD_LUMBER, YieldTypes.YIELD_HARDWOOD, YieldTypes.YIELD_VALUABLE_WOOD, YieldTypes.YIELD_STONE, YieldTypes.YIELD_CLAY, YieldTypes.YIELD_POTTERY,
+			# metal, fuel, tools and arms
+			YieldTypes.YIELD_ORE, YieldTypes.YIELD_COAL, YieldTypes.YIELD_CHAR_COAL, YieldTypes.YIELD_PEAT, YieldTypes.YIELD_BLADES, YieldTypes.YIELD_TOOLS, YieldTypes.YIELD_FIELD_WORKER_TOOLS, YieldTypes.YIELD_MUSKETS, YieldTypes.YIELD_BLACK_POWDER, YieldTypes.YIELD_CANNONS,
+			# ship supplies
+			YieldTypes.YIELD_HEMP, YieldTypes.YIELD_ROPE, YieldTypes.YIELD_FLAX, YieldTypes.YIELD_SAILCLOTH,
+			# textiles
+			YieldTypes.YIELD_COTTON, YieldTypes.YIELD_CLOTH, YieldTypes.YIELD_LOGWOOD, YieldTypes.YIELD_INDIGO, YieldTypes.YIELD_COCHINEAL, YieldTypes.YIELD_COLOURED_CLOTH, YieldTypes.YIELD_WOOL, YieldTypes.YIELD_WOOL_CLOTH, YieldTypes.YIELD_COLOURED_WOOL_CLOTH, YieldTypes.YIELD_EVERYDAY_CLOTHES, YieldTypes.YIELD_FESTIVE_CLOTHES,
+			# hides and furs
+			YieldTypes.YIELD_GOAT_HIDES, YieldTypes.YIELD_GOAT_HIDE_BOOTS, YieldTypes.YIELD_PIG_SKIN, YieldTypes.YIELD_PIG_LEATHER, YieldTypes.YIELD_HIDES, YieldTypes.YIELD_LEATHER, YieldTypes.YIELD_DOWNS, YieldTypes.YIELD_PADDED_LEATHER_COATS, YieldTypes.YIELD_FUR, YieldTypes.YIELD_COATS, YieldTypes.YIELD_PREMIUM_FUR, YieldTypes.YIELD_PREMIUM_COATS, YieldTypes.YIELD_WILD_FEATHERS,
+			# sweets, tobacco and tea
+			YieldTypes.YIELD_COCOA_FRUITS, YieldTypes.YIELD_COCOA, YieldTypes.YIELD_CHOCOLATE, YieldTypes.YIELD_COFFEE_BERRIES, YieldTypes.YIELD_COFFEE, YieldTypes.YIELD_PEANUTS, YieldTypes.YIELD_ROASTED_PEANUTS, YieldTypes.YIELD_VANILLA_PODS, YieldTypes.YIELD_VANILLA, YieldTypes.YIELD_MAPLE_SIRUP, YieldTypes.YIELD_TOBACCO, YieldTypes.YIELD_CIGARS, YieldTypes.YIELD_YERBA_LEAVES, YieldTypes.YIELD_YERBA_TEA, YieldTypes.YIELD_COCA_LEAVES,
+			# drinks and oils
+			YieldTypes.YIELD_BARLEY, YieldTypes.YIELD_BEER, YieldTypes.YIELD_SUGAR, YieldTypes.YIELD_RUM, YieldTypes.YIELD_FRUITS, YieldTypes.YIELD_HOOCH, YieldTypes.YIELD_GRAPES, YieldTypes.YIELD_WINE, YieldTypes.YIELD_OLIVES, YieldTypes.YIELD_OLIVE_OIL, YieldTypes.YIELD_RAPE, YieldTypes.YIELD_RAPE_OIL, YieldTypes.YIELD_WHALE_BLUBBER, YieldTypes.YIELD_WHALE_OIL,
+			# household and trade goods
+			YieldTypes.YIELD_FURNITURE, YieldTypes.YIELD_PADDED_FURNITURE, YieldTypes.YIELD_HOUSEHOLD_GOODS, YieldTypes.YIELD_LUXURY_GOODS, YieldTypes.YIELD_TRADE_GOODS, YieldTypes.YIELD_KAUTSCHUK,
+			# treasure
+			YieldTypes.YIELD_SILVER, YieldTypes.YIELD_GOLD, YieldTypes.YIELD_GEMS,
+		):
+			PLACES[int(iType)] = len(PLACES)
+	return PLACES.get(int(iYield), len(PLACES) + iYield) # (a new good comes last)
 
 def getOrder():
 	return CHOICE[0]
@@ -53,7 +63,7 @@ def clickSortButton(inputClass):
 def sortGoods(aiYields, getAmount, getPrice, getChange=None):
 	iOrder = CHOICE[0]
 	if iOrder == SORT_CHANGE and getChange is None:
-		iOrder = SORT_TYPE
+		iOrder = SORT_DEFAULT
 	aSorted = []
 	for iYield in aiYields:
 		if iOrder == SORT_AMOUNT:
@@ -62,8 +72,10 @@ def sortGoods(aiYields, getAmount, getPrice, getChange=None):
 			key = -getPrice(iYield)
 		elif iOrder == SORT_CHANGE:
 			key = -getChange(iYield)
+		elif iOrder == SORT_TYPE:
+			key = getPlace(iYield)
 		else:
-			key = getKind(iYield)
+			key = 0 # (then by the number of the good)
 		aSorted.append((key, iYield))
 	aSorted.sort()
 	return [iYield for key, iYield in aSorted]
@@ -96,8 +108,8 @@ def drawSortButtons(screen, iX, iY, iHeight, bChange):
 	iX += CyInterface().determineWidth(szText) + 8
 	iChosen = CHOICE[0]
 	if iChosen == SORT_CHANGE and not bChange:
-		iChosen = SORT_TYPE
-	for iOrder in range(len(SORT_TEXTS)):
+		iChosen = SORT_DEFAULT
+	for iOrder in SORT_SHOWN:
 		if iOrder == SORT_CHANGE and not bChange:
 			continue
 		aszNew, iX = drawWordButton(screen, SORT_BUTTON + str(iOrder), localText.getText(SORT_TEXTS[iOrder], ()), iOrder == iChosen, iX, iY, iHeight, WidgetTypes.WIDGET_GENERAL, SORT_WIDGET_ID + iOrder)
@@ -107,7 +119,9 @@ def drawSortButtons(screen, iX, iY, iHeight, bChange):
 # the same on a dark band, for the screens of the ports
 def drawSortBand(screen, iX, iY, iHeight):
 	iWidth = CyInterface().determineWidth(u"<font=2>" + localText.getText("TXT_KEY_GOODS_SORT", ()) + u"</font>") + 18
-	for iOrder in range(SORT_CHANGE):
+	for iOrder in SORT_SHOWN:
+		if iOrder == SORT_CHANGE:
+			continue
 		iWidth += CyInterface().determineWidth(u"<font=2>" + localText.getText(SORT_TEXTS[iOrder], ()) + u"</font>") + iHeight
 	screen.addDDSGFC(SORT_BUTTON + "Band", "Art/Interface/Screens/City_Management/Menfolk_shade.dds", iX, iY, iWidth + 10, iHeight, WidgetTypes.WIDGET_GENERAL, -1, -1)
 	drawSortButtons(screen, iX + 6, iY + 2, iHeight - 4, False)
