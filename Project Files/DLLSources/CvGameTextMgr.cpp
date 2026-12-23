@@ -7367,6 +7367,11 @@ void CvGameTextMgr::setPromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes e
 
 void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTypes eImprovement, bool bCivilopediaText)
 {
+	setImprovementHelp(szBuffer, eImprovement, bCivilopediaText, NULL);
+}
+
+void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTypes eImprovement, bool bCivilopediaText, const CvPlot* pPlot)
+{
 	CxDesyncMonitor StartAsyncExecution;
 
 	CvWString szTempBuffer;
@@ -7563,6 +7568,15 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 	if (info.getImprovementUpgrade() != NO_IMPROVEMENT)
 	{
 		iTurns = GC.getGameINLINE().getImprovementUpgradeTime(eImprovement);
+		// Menfolk: the same number as in the help of the plot (CvPlot::getUpgradeTimeLeft); without a plot the whole time for this player
+		if (pPlot != NULL && pPlot->getImprovementType() == eImprovement && pPlot->getOwnerINLINE() != NO_PLAYER)
+		{
+			iTurns = pPlot->getUpgradeTimeLeft(eImprovement, pPlot->getOwnerINLINE());
+		}
+		else if (!bCivilopediaText && GC.getGameINLINE().getActivePlayer() != NO_PLAYER)
+		{
+			iTurns = iTurns * (100 + GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getImprovementUpgradeDurationModifier()) / 100;
+		}
 
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_EVOLVES", GC.getImprovementInfo((ImprovementTypes) info.getImprovementUpgrade()).getTextKeyWide(), iTurns));

@@ -3070,10 +3070,7 @@ void CvDLLWidgetData::parseCityPlotHelp(const CvWidgetDataStruct &widgetDataStru
 		const CvPlot* pHeadPlot = (pHeadCity != NULL ? pHeadCity->getCityIndexPlot(static_cast<CityPlotTypes>(widgetDataStruct.m_iData1)) : NULL);
 		if (pHeadPlot != NULL && pHeadPlot->getImprovementType() != NO_IMPROVEMENT)
 		{
-			CvWidgetDataStruct kImprovement = widgetDataStruct;
-			kImprovement.m_iData1 = pHeadPlot->getImprovementType();
-			kImprovement.m_iData2 = -1;
-			parseImprovementHelp(kImprovement, szBuffer);
+			GAMETEXT.setImprovementHelp(szBuffer, pHeadPlot->getImprovementType(), false, pHeadPlot);
 		}
 		return;
 	}
