@@ -2387,8 +2387,9 @@ class CvMainInterface:
 									# Menfolk: a building that makes goods shows them with their stock; they can be dragged onto a ship or the transport button
 									aiGoodsMade = self.dTownGoods.get(iSpecialBuildingType, [])
 									if len(aiGoodsMade) > 0:
-										screen.hide("ProductionBox" + str(iSpecialBuildingType))
-										screen.hide("WtpBarClick" + str(iSpecialBuildingType))
+										# (its bar is empty: the ground it stands on)
+										CitizenHideList.append("ProductionBox" + str(iSpecialBuildingType))
+										CitizenHideList.append("WtpBarClick" + str(iSpecialBuildingType))
 										self.drawBuildingGoods(screen, pHeadSelectedCity, iSpecialBuildingType, self.getGoodsAtBuilding(pHeadSelectedCity, iSpecialBuildingType), CitizenHideList)
 									elif (iSecondYield < 0 or iSecondYield >= YieldTypes.NUM_YIELD_TYPES or iSecondYield == iYield):
 										screen.addDDSGFC(szName, gc.getYieldInfo(iYield).getIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][4] - (STACK_BAR_HEIGHT * 3 / 8), STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_YIELD, iYield, -1)
@@ -3521,6 +3522,8 @@ class CvMainInterface:
 			iSize = BUILDING_GRID[iSpecial][3]
 			iBarY = BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][4]
 			iBarWidth = (iSize + STACK_BAR_HEIGHT) * 3 / 4
+			if len(self.dTownGoods.get(iSpecial, [])) > 0:
+				iBarWidth = iSize # (up to the goods beside it)
 			screen.setImageButton("CityBuildingGraphic" + szSpecial, gc.getBuildingInfo(dBuildings[iSpecial]).getArtInfo().getCityTexture(), iX, BUILDING_GRID[iSpecial][1] + CITY_TITLE_BAR_HEIGHT, iSize, iSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecial, self.aiTownTarget[iSpecial])
 			screen.show("CityBuildingGraphic" + szSpecial)
 			screen.addDDSGFC("ProductionBox" + szSpecial, ArtFileMgr.getInterfaceArtInfo("INTERFACE_PRODUCTION_BOX").getPath(), iX, iBarY, iBarWidth, STACK_BAR_HEIGHT * 3 / 4, WidgetTypes.WIDGET_GENERAL, -1, -1)
