@@ -2595,8 +2595,9 @@ class CvMainInterface:
 			if pShip.getDomainType() == DomainTypes.DOMAIN_SEA:
 				self.addShipPicture(screen, "ShipPicture" + str(i), pShip.getFullLengthIcon(), iPictureX, iWater - iPicture * 101 / 100, iPicture, iPicture * 7 / 4, None, -1)
 			else:
-				iSize = min(iPicture * 85 / 100, yResolution * 18 / 100)
-				self.addShipPicture(screen, "ShipPicture" + str(i), pShip.getButton(), iPictureX + (iPicture - iSize) / 2, iWater - iSize - (iPicture - iSize) / 4, iSize, iSize, None, -1)
+				# (a wagon: the picture is twice as high as wide, the hooves stand at 86 % of its height)
+				iSize = min(iPicture, yResolution * 17 / 100)
+				self.addShipPicture(screen, "ShipPicture" + str(i), pShip.getFullLengthIcon(), iPictureX + (iPicture - iSize / 2) / 2, iWater - iSize * 86 / 100 - (iPicture - iSize) / 4, iSize / 2, iSize, None, -1)
 
 			# the hold
 			iCells = pShip.cargoSpace()
