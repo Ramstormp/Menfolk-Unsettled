@@ -308,8 +308,11 @@ class CvMainInterface:
 	bPlaced = False # Menfolk: this colonist has got a place already and can still be moved
 	iShownShip = -1 # Menfolk: the ship on the transport button
 	dTownAbove = {}
+	dTownPeople = {} # Menfolk: height of the people in front of a building
 	iNextShip = -1
 	aszShipParts = [] # Menfolk: what is drawn for the ships in the transport view
+	iShownCargo = 0
+	tShownHold = () # Menfolk: what the transport square has drawn on board: (unit, amount)
 	iRedrawIn = 0 # Menfolk: frames until the city is drawn again after loading a ship
 	dTownGoods = {} # Menfolk: building slot -> goods made there
 	dTown = {} # Menfolk: building slot -> building of the city
@@ -2362,7 +2365,7 @@ class CvMainInterface:
 												iSecondYield = gc.getProfessionInfo(iArrayProfession).getYieldsProduced(0) #MultipleYieldsProduced Start
 
 							if (CityBuilding != -1 and iProfession != -1):
-								ButtonSize = BUILDING_GRID[iSpecialBuildingType][3] * 80 / 100
+								ButtonSize = self.dTownPeople.get(iSpecialBuildingType, BUILDING_GRID[iSpecialBuildingType][3] * 80 / 100)
 								iFeet = self.getTownFeet(iSpecialBuildingType, CityBuilding) + ButtonSize * 4 / 100 # (the pictures end a little below the feet)
 
 
@@ -3623,12 +3626,21 @@ class CvMainInterface:
 					iSize = min(((iAreaWidth - iMoved * (iSide + 4)) / iBarColumns - 2) * 100 / 90, iAreaWidth / iGoodsColumns - iSide - 4, iPitch * 100 / 82)
 					if iSize > iBest:
 						iBest = iSize
-						tBest = (iMoved, iBarRows, iBarColumns, iGoodsColumns, iPitch)
+						tBest = (iMoved, iBarRows, iBarColumns, iGoodsRows, iGoodsColumns, iPitch)
 		if iBest > 0:
-			iMoved, iBarRows, iBarColumns, iGoodsColumns, iPitch = tBest
+			iMoved, iBarRows, iBarColumns, iGoodsRows, iGoodsColumns, iPitch = tBest
 			iBack = iBest * 87 / 100
 			iBest = iBest * 955 / 1000 # air between the rows
 			iBackPitch = iPitch * 90 / 100
+			# the production bars of all rows at the same distance; the buildings small enough for some air between the rows, the people
+			# as large as they would be without that
+			iFirstBar = iAreaY + iBackPitch + iBack * 15 / 100 - yResolution * 11 / 1000 # (a little up, close to the top row)
+			iLastBar = iAreaY + iBarRows * (iBackPitch + iBar) + iGoodsRows * iPitch + iBest * 15 / 100
+			iPeopleBack = iBack * 80 / 100
+			iPeople = iBest * 80 / 100
+			iRowStep = (iLastBar - iFirstBar) / max(1, iBarRows + iGoodsRows - 1)
+			iBest = min(iBest, iRowStep * 94 / 100)
+			iBack = min(iBack, iBest * 94 / 100)
 			iStep = (iAreaWidth - iMoved * (iSide + 4)) / iBarColumns
 			aiBack = aiBar + aiGoods[:iMoved]
 			aiGoods = aiGoods[iMoved:]
@@ -3636,11 +3648,10 @@ class CvMainInterface:
 				iX = iAreaX + (i % iBarColumns) * iStep + (iStep - iBack) / 2
 				if i > len(aiBar):
 					iX += (i - len(aiBar)) * (iSide + 4)
-				self.placeTownBuilding(aiBack[i], iX, iAreaY + (i / iBarColumns) * (iBackPitch + iBar) + iBackPitch - iBack * 72 / 100 - yResolution * 11 / 1000, iBack) # (a little up, close to the top row)
-			iAreaY += iBarRows * (iBackPitch + iBar)
+				self.placeTownBuilding(aiBack[i], iX, iFirstBar + (i / iBarColumns) * iRowStep - iBack * 87 / 100, iBack, iPeopleBack)
 			for i in range(len(aiGoods)):
 				iStep = iAreaWidth / iGoodsColumns
-				self.placeTownBuilding(aiGoods[i], iAreaX + (i % iGoodsColumns) * iStep + (iStep - iBest - iSide) / 2, iAreaY + (i / iGoodsColumns) * iPitch + iPitch - iBest * 72 / 100, iBest)
+				self.placeTownBuilding(aiGoods[i], iAreaX + (i % iGoodsColumns) * iStep + (iStep - iBest - iSide) / 2, iFirstBar + (iBarRows + i / iGoodsColumns) * iRowStep - iBest * 87 / 100, iBest, iPeople)
 				if i >= iGoodsColumns:
 					self.dTownAbove[aiGoods[i]] = aiGoods[i - iGoodsColumns]
 
@@ -3907,8 +3918,10 @@ class CvMainInterface:
 		if iShips > 1:
 			self.iNextShip = apShips[(iPosition + 1) % iShips].getID()
 		self.iShownShip = -1
+		self.tShownHold = ()
 		if pShown is not None:
 			self.iShownShip = pShown.getID()
+			self.iShownCargo = pShown.getCargo()
 		szTile = "Transport"
 		if self.iCityView == VIEW_SHIPS:
 			szTile = "BigTransport"
@@ -3948,12 +3961,13 @@ class CvMainInterface:
 			iIcon = min(iHeight, iWidth * 45 / 100, yResolution * 8 / 100)
 
 		# the hold of the ship
-		aszCargo = []
+		apCargo = []
 		for i in range(CyInterface().getNumCachedInterfacePlotUnits()):
 			pUnit = CyInterface().getCachedInterfacePlotUnit(i)
 			pTransport = pUnit.getTransportUnit()
 			if not pTransport.isNone() and pTransport.getID() == self.iShownShip:
-				aszCargo.append(pUnit.getButton())
+				apCargo.append(pUnit)
+		self.tShownHold = tuple([(pUnit.getID(), pUnit.getYieldStored()) for pUnit in apCargo])
 		iSpace = max(1, pShown.cargoSpace())
 		iHoldX = iX + iIcon + 12
 		iHoldWidth = iWidth - iIcon - 14
@@ -3986,11 +4000,28 @@ class CvMainInterface:
 			iCellX = iHoldX + (i % iColumns) * iCell
 			iCellY = iHoldY + (i / iColumns) * iCell
 			aPictures.append(("CityTransportCell" + str(i), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_BOX_CARGO").getPath(), iCellX, iCellY, iCell - 1))
-			if i < len(aszCargo):
-				aPictures.append(("CityTransportCargo" + str(i), aszCargo[i], iCellX + 2, iCellY + 2, iCell - 5))
 		for szName, szArt, iPictureX, iPictureY, iSize in aPictures:
 			screen.setImageButton(szName, szArt, iPictureX, iPictureY, iSize, iSize, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
 			HideList.append(szName)
+		# what is on board can be dragged ashore, as on the cards of the transport view
+		iLine = STACK_BAR_HEIGHT * 3 / 4
+		for i in range(min(iSpace, len(apCargo))):
+			pCargo = apCargo[i]
+			iCellX = iHoldX + (i % iColumns) * iCell
+			iCellY = iHoldY + (i / iColumns) * iCell
+			szName = "CityTransportLoad" + str(i)
+			screen.addDragableButton(szName, pCargo.getButton(), "", iCellX + 2, iCellY + 2, iCell - 5, iCell - 5, WidgetTypes.WIDGET_MOVE_CARGO_TO_CITY, self.iShownShip, pCargo.getID(), ButtonStyles.BUTTON_STYLE_IMAGE)
+			screen.show(szName)
+			HideList.append(szName)
+			if self.isMarkedUnit(pCargo):
+				self.drawMark(screen, "", iCellX + 4, iCellY + 4, iCell - 9, iCell - 9, HideList, "Ship")
+			if pCargo.isGoods() and iCell >= iLine * 2:
+				for iShift, szColor in ((1, "8,8,8"), (-1, "8,8,8"), (0, "119,255,255")): # (a shadow on two sides, as in the goods bar)
+					szText = "CityTransportCount" + str(iShift) + "-" + str(i)
+					screen.setLabel(szText, "Background", self.setFontSize(u"<color=%s>%d</color>" % (szColor, pCargo.getYieldStored()), -1), CvUtil.FONT_CENTER_JUSTIFY, iCellX + iCell / 2 + iShift, iCellY + iCell - iLine - 3 + iShift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+					screen.setHitTest(szText, HitTestTypes.HITTEST_NOHIT)
+					screen.show(szText)
+					HideList.append(szText)
 		if iShips > 1:
 			iTextY = CITY[szTile][1] + 4 # beside the name
 			iTextX = iX + iWidth - iText * 2
@@ -4014,7 +4045,8 @@ class CvMainInterface:
 
 	# Menfolk: x, y without the title bar, distance of the lower edge of the goods including the title bar, size, distance of the production bar
 	# including the title bar (the other functions count this way)
-	def placeTownBuilding( self, iSpecial, iX, iY, iSize ):
+	def placeTownBuilding( self, iSpecial, iX, iY, iSize, iPeople = 0 ):
+		self.dTownPeople[iSpecial] = iPeople or iSize * 80 / 100
 		BUILDING_GRID[iSpecial] = [iX - STACK_BAR_HEIGHT, iY - CITY_TITLE_BAR_HEIGHT, CITY_TITLE_BAR_HEIGHT + iSize * 72 / 100, iSize, CITY_TITLE_BAR_HEIGHT + iSize * 87 / 100]
 
 	# Menfolk: the lower end of the goods beside a building: the ground, but not much higher than in the other pictures of the row
@@ -4995,6 +5027,25 @@ class CvMainInterface:
 		self.iHeldUnit = -1
 		return None
 
+	# Menfolk: has something been loaded or unloaded since the transport square was drawn? (the game itself only draws the goods again)
+	def isHoldChanged( self, pCity ):
+		if self.iShownShip < 0:
+			return False
+		pPlayer = gc.getPlayer(pCity.getOwner())
+		pShip = pPlayer.getUnit(self.iShownShip)
+		if not pShip or pShip.isNone():
+			self.iShownShip = -1
+			return True
+		bChanged = (pShip.getCargo() != self.iShownCargo)
+		for iUnit, iAmount in self.tShownHold:
+			if not bChanged:
+				pUnit = pPlayer.getUnit(iUnit)
+				bChanged = (not pUnit or pUnit.isNone() or pUnit.getYieldStored() != iAmount)
+		if bChanged: # (once for every change; the drawing sets them again)
+			self.iShownCargo = pShip.getCargo()
+			self.tShownHold = ()
+		return bChanged
+
 	# Menfolk: is this the colonist that was dropped last?
 	def isMarkedUnit( self, pUnit ):
 		return self.iMarkedUnit >= 0 and pUnit.getID() == self.iMarkedUnit
@@ -5100,6 +5151,8 @@ class CvMainInterface:
 		elif self.iMarkedUnit >= 0 and self.iMarkedCity != pCity.getID():
 			self.iMarkedUnit = -1
 		elif self.iHeldUnit >= 0 and self.getHeldUnit() is None:
+			self.redrawCityView()
+		elif self.isHoldChanged(pCity):
 			self.redrawCityView()
 		if self.iCityView == VIEW_LAND:
 			tNow = self.getMapPosition(pCity)
