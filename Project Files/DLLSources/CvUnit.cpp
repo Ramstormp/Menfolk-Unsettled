@@ -3321,6 +3321,12 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 
 	FAssert(getOwnerINLINE() != NO_PLAYER);
 
+	// Menfolk: the city screen shows the orders and the cargo of the ships
+	if (getOwnerINLINE() == GC.getGameINLINE().getActivePlayer() && gDLL->getInterfaceIFace()->isCityScreenUp())
+	{
+		gDLL->getInterfaceIFace()->setDirty(CitizenButtons_DIRTY_BIT, true);
+	}
+
 	if (canDoCommand(eCommand, iData1, iData2))
 	{
 		switch (eCommand)
@@ -8033,6 +8039,118 @@ int CvUnit::getHealGoldTotal(const CvPlot* pPlot) const
 {
 	const int iTurns = healTurns(pPlot);
 	return iTurns == MAX_INT ? -1 : iTurns * getHealCost();
+}
+
+// Menfolk: orders for the ships and wagons on the city screen: which of them the transport can get now, or has already
+CvUnit::CityOrderStates CvUnit::getCityOrderState(int iOrder) const
+{
+	const AutomateTypes eAutomate = getGroup()->getAutomateType();
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	switch (iOrder)
+	{
+	case CITY_ORDER_UNLOAD:
+		return canUnloadAll() ? CITY_ORDER_POSSIBLE : CITY_ORDER_DISABLED;
+
+	case CITY_ORDER_GOTO:
+		return CITY_ORDER_POSSIBLE;
+
+	case CITY_ORDER_AUTOMATE:
+		if (eAutomate != NO_AUTOMATE && eAutomate != AUTOMATE_SAIL_TO_EUROPE && eAutomate != AUTOMATE_SAIL_TO_AFRICA && eAutomate != AUTOMATE_SAIL_TO_PORT_ROYAL)
+		{
+			return CITY_ORDER_ACTIVE;
+		}
+		return canAutomate(AUTOMATE_TRANSPORT_FULL) ? CITY_ORDER_POSSIBLE : CITY_ORDER_HIDDEN;
+
+	case CITY_ORDER_EUROPE:
+		if (eAutomate == AUTOMATE_SAIL_TO_EUROPE)
+		{
+			return CITY_ORDER_ACTIVE;
+		}
+		return canCrossOcean(plot(), UNIT_TRAVEL_STATE_TO_EUROPE) || canAutomate(AUTOMATE_SAIL_TO_EUROPE) ? CITY_ORDER_POSSIBLE : CITY_ORDER_HIDDEN;
+
+	case CITY_ORDER_AFRICA:
+		if (eAutomate == AUTOMATE_SAIL_TO_AFRICA)
+		{
+			return CITY_ORDER_ACTIVE;
+		}
+		return kOwner.canTradeWithAfrica() && (canSailToAfrica(plot()) || canAutomate(AUTOMATE_SAIL_TO_AFRICA)) ? CITY_ORDER_POSSIBLE : CITY_ORDER_HIDDEN;
+
+	case CITY_ORDER_PORT_ROYAL:
+		if (eAutomate == AUTOMATE_SAIL_TO_PORT_ROYAL)
+		{
+			return CITY_ORDER_ACTIVE;
+		}
+		return canSailToPortRoyal(plot()) || canAutomate(AUTOMATE_SAIL_TO_PORT_ROYAL) ? CITY_ORDER_POSSIBLE : CITY_ORDER_HIDDEN;
+	}
+	return CITY_ORDER_HIDDEN;
+}
+
+// Menfolk: a click on such an order (network safe); a click on the order the transport has already takes it back
+void CvUnit::sendCityOrder(int iOrder) const
+{
+	const CityOrderStates eState = getCityOrderState(iOrder);
+	if (eState == CITY_ORDER_ACTIVE)
+	{
+		gDLL->sendDoCommand(getID(), COMMAND_STOP_AUTOMATION, -1, -1, false);
+		return;
+	}
+	if (eState != CITY_ORDER_POSSIBLE)
+	{
+		return;
+	}
+
+	switch (iOrder)
+	{
+	case CITY_ORDER_UNLOAD:
+		gDLL->sendDoCommand(getID(), COMMAND_UNLOAD_ALL, -1, -1, false);
+		break;
+
+	case CITY_ORDER_GOTO:
+		{
+			CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_GOTO_MENU);
+			pInfo->setData1(getID());
+			gDLL->getInterfaceIFace()->addPopup(pInfo, getOwnerINLINE(), true, true);
+		}
+		break;
+
+	case CITY_ORDER_AUTOMATE:
+		gDLL->sendDoCommand(getID(), COMMAND_AUTOMATE, AUTOMATE_TRANSPORT_FULL, -1, false);
+		break;
+
+	case CITY_ORDER_EUROPE:
+		if (canCrossOcean(plot(), UNIT_TRAVEL_STATE_TO_EUROPE))
+		{
+			gDLL->sendDoCommand(getID(), COMMAND_SAIL_TO_EUROPE, UNIT_TRAVEL_STATE_TO_EUROPE, -1, false);
+		}
+		else
+		{
+			gDLL->sendDoCommand(getID(), COMMAND_AUTOMATE, AUTOMATE_SAIL_TO_EUROPE, -1, false);
+		}
+		break;
+
+	case CITY_ORDER_AFRICA:
+		if (canSailToAfrica(plot()))
+		{
+			gDLL->sendDoCommand(getID(), COMMAND_SAIL_TO_AFRICA, UNIT_TRAVEL_STATE_TO_AFRICA, -1, false);
+		}
+		else
+		{
+			gDLL->sendDoCommand(getID(), COMMAND_AUTOMATE, AUTOMATE_SAIL_TO_AFRICA, -1, false);
+		}
+		break;
+
+	case CITY_ORDER_PORT_ROYAL:
+		if (canSailToPortRoyal(plot()))
+		{
+			gDLL->sendDoCommand(getID(), COMMAND_SAIL_TO_PORT_ROYAL, UNIT_TRAVEL_STATE_TO_PORT_ROYAL, -1, false);
+		}
+		else
+		{
+			gDLL->sendDoCommand(getID(), COMMAND_AUTOMATE, AUTOMATE_SAIL_TO_PORT_ROYAL, -1, false);
+		}
+		break;
+	}
 }
 
 // Menfolk: the gold promote() takes: the turns to heal what is left of the damage after the health of the promotion

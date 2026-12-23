@@ -343,7 +343,38 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, const CvWidgetDataStr
 		case 0: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_BUILDINGS_HELP")); break;
 		case 1: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_LAND_HELP")); break;
 		case 2: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_SHIPS_HELP")); break;
-		default: break;
+		default:
+			// the orders of the ships and wagons: 10 + order, unit
+			if (widgetDataStruct.m_iData1 >= 10)
+			{
+				static const char* const aszOrder[CvUnit::NUM_CITY_ORDERS] = { "TXT_KEY_COMMAND_UNLOAD_ALL", "TXT_KEY_MENFOLK_SHIP_GOTO", "TXT_KEY_ACTION_AUTOMATE_TRANSPORT_FULL",
+					"TXT_KEY_COMMAND_SAIL_TO_EUROPE", "TXT_KEY_COMMAND_SAIL_TO_AFRICA", "TXT_KEY_COMMAND_SAIL_TO_PORT_ROYAL" };
+				const int iOrder = widgetDataStruct.m_iData1 - 10;
+				const CvUnit* pUnit = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getUnit(widgetDataStruct.m_iData2);
+				if (iOrder < CvUnit::NUM_CITY_ORDERS && pUnit != NULL)
+				{
+					const CvUnit::CityOrderStates eState = pUnit->getCityOrderState(iOrder);
+					szBuffer.append(gDLL->getText(aszOrder[iOrder]));
+					szBuffer.append(NEWLINE);
+					if (eState == CvUnit::CITY_ORDER_ACTIVE)
+					{
+						szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_SHIP_ACTIVE_HELP"));
+					}
+					else if (iOrder == CvUnit::CITY_ORDER_UNLOAD)
+					{
+						szBuffer.append(gDLL->getText(eState == CvUnit::CITY_ORDER_DISABLED ? "TXT_KEY_MENFOLK_SHIP_EMPTY_HELP" : "TXT_KEY_MENFOLK_SHIP_UNLOAD_HELP"));
+					}
+					else if (iOrder == CvUnit::CITY_ORDER_GOTO)
+					{
+						szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_SHIP_GOTO_HELP"));
+					}
+					else
+					{
+						szBuffer.append(gDLL->getText(iOrder == CvUnit::CITY_ORDER_AUTOMATE ? "TXT_KEY_MENFOLK_SHIP_AUTOMATE_HELP" : "TXT_KEY_MENFOLK_SHIP_SAIL_HELP"));
+					}
+				}
+			}
+			break;
 		}
 		break;
 	case WIDGET_CUSTOM_HOUSE:
@@ -692,6 +723,17 @@ bool CvDLLWidgetData::executeAction(const CvWidgetDataStruct &widgetDataStruct)
 		doRenameUnit();
 		break;
 
+	case WIDGET_CITY_VIEW: // Menfolk: the orders of the ships and wagons (the views themselves are handled by Python)
+		if (widgetDataStruct.m_iData1 >= 10)
+		{
+			const CvUnit* pUnit = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getUnit(widgetDataStruct.m_iData2);
+			if (pUnit != NULL)
+			{
+				pUnit->sendCityOrder(widgetDataStruct.m_iData1 - 10);
+			}
+		}
+		break;
+
 	case WIDGET_CREATE_GROUP:
 		doCreateGroup();
 		break;
@@ -975,6 +1017,10 @@ bool CvDLLWidgetData::executeDropOn(const CvWidgetDataStruct& destinationWidgetD
 	// Menfolk: city screen: a drop on the small map or the small town opens that view, and the colonist gets the most suitable place there
 	// (see CvMainInterface.cityViewDrop). A drop on the transport button goes on board of the ship shown there (or the first one that has
 	// room for it); the view stays as it is
+	if (destinationWidgetData.m_eWidgetType == WIDGET_CITY_VIEW && destinationWidgetData.m_iData1 >= 10)
+	{
+		return true; // an order button of a ship: nothing can be dropped there
+	}
 	if (destinationWidgetData.m_eWidgetType == WIDGET_CITY_VIEW)
 	{
 		const bool bColonist = (sourceWidgetData.m_eWidgetType == WIDGET_CITIZEN || sourceWidgetData.m_eWidgetType == WIDGET_EJECT_CITIZEN);

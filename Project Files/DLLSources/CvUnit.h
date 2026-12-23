@@ -259,6 +259,11 @@ public:
 	// Menfolk: the gold for display, -1: the unit cannot heal there
 	int getHealGoldTotal(const CvPlot* pPlot) const;
 	int getPromotionGoldCost() const;
+	// Menfolk: orders for the ships and wagons on the city screen
+	enum CityOrderTypes { CITY_ORDER_UNLOAD, CITY_ORDER_GOTO, CITY_ORDER_AUTOMATE, CITY_ORDER_EUROPE, CITY_ORDER_AFRICA, CITY_ORDER_PORT_ROYAL, NUM_CITY_ORDERS };
+	enum CityOrderStates { CITY_ORDER_HIDDEN, CITY_ORDER_POSSIBLE, CITY_ORDER_ACTIVE, CITY_ORDER_DISABLED };
+	CityOrderStates getCityOrderState(int iOrder) const;
+	void sendCityOrder(int iOrder) const;
 	void doHeal();
 	int getHealCost() const; //Ramstormp, PTSD, healing cost
 	void setHealCost(int iCost); //Ramstormp, PTSD, healing cost

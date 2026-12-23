@@ -1246,4 +1246,114 @@
 		<Russian>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</Russian>
 		<Hungarian>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</Hungarian>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_GOTO</Tag>
+		<English>Go to...</English>
+		<Portuguese>Go to...</Portuguese>
+		<French>Aller à...</French>
+		<German>Gehe zu...</German>
+		<Italian>Go to...</Italian>
+		<Spanish>Go to...</Spanish>
+		<Russian>Go to...</Russian>
+		<Hungarian>Go to...</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_GOTO_HELP</Tag>
+		<English>Choose a destination from a list.</English>
+		<Portuguese>Choose a destination from a list.</Portuguese>
+		<French>Choisir une destination dans une liste.</French>
+		<German>Ein Ziel aus einer Liste wählen.</German>
+		<Italian>Choose a destination from a list.</Italian>
+		<Spanish>Choose a destination from a list.</Spanish>
+		<Russian>Choose a destination from a list.</Russian>
+		<Hungarian>Choose a destination from a list.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_UNLOAD_HELP</Tag>
+		<English>Unloads all goods and passengers here.</English>
+		<Portuguese>Unloads all goods and passengers here.</Portuguese>
+		<French>Décharge ici toutes les marchandises et tous les passagers.</French>
+		<German>Lädt hier alle Waren und Passagiere aus.</German>
+		<Italian>Unloads all goods and passengers here.</Italian>
+		<Spanish>Unloads all goods and passengers here.</Spanish>
+		<Russian>Unloads all goods and passengers here.</Russian>
+		<Hungarian>Unloads all goods and passengers here.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_EMPTY_HELP</Tag>
+		<English>There is nothing to unload.</English>
+		<Portuguese>There is nothing to unload.</Portuguese>
+		<French>Il n'y a rien à décharger.</French>
+		<German>Es gibt nichts auszuladen.</German>
+		<Italian>There is nothing to unload.</Italian>
+		<Spanish>There is nothing to unload.</Spanish>
+		<Russian>There is nothing to unload.</Russian>
+		<Hungarian>There is nothing to unload.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_AUTOMATE_HELP</Tag>
+		<English>Moves goods between your colonies by itself, along its transport routes if it has any. It sets off at once if it has moves left.</English>
+		<Portuguese>Moves goods between your colonies by itself, along its transport routes if it has any. It sets off at once if it has moves left.</Portuguese>
+		<French>Transporte seul les marchandises entre vos colonies, selon ses routes de transport s'il en a. Il part aussitôt s'il lui reste des mouvements.</French>
+		<German>Bringt selbstständig Waren zwischen den Kolonien, auf seinen Transportrouten, falls es welche hat. Es bricht sofort auf, wenn es noch Bewegungspunkte hat.</German>
+		<Italian>Moves goods between your colonies by itself, along its transport routes if it has any. It sets off at once if it has moves left.</Italian>
+		<Spanish>Moves goods between your colonies by itself, along its transport routes if it has any. It sets off at once if it has moves left.</Spanish>
+		<Russian>Moves goods between your colonies by itself, along its transport routes if it has any. It sets off at once if it has moves left.</Russian>
+		<Hungarian>Moves goods between your colonies by itself, along its transport routes if it has any. It sets off at once if it has moves left.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_SAIL_HELP</Tag>
+		<English>Sets sail at once if it has moves left, otherwise next turn.</English>
+		<Portuguese>Sets sail at once if it has moves left, otherwise next turn.</Portuguese>
+		<French>Prend la mer aussitôt s'il lui reste des mouvements, sinon au prochain tour.</French>
+		<German>Sticht sofort in See, wenn es noch Bewegungspunkte hat, sonst in der nächsten Runde.</German>
+		<Italian>Sets sail at once if it has moves left, otherwise next turn.</Italian>
+		<Spanish>Sets sail at once if it has moves left, otherwise next turn.</Spanish>
+		<Russian>Sets sail at once if it has moves left, otherwise next turn.</Russian>
+		<Hungarian>Sets sail at once if it has moves left, otherwise next turn.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_ACTIVE_HELP</Tag>
+		<English>[COLOR_YELLOW]This order is active.[COLOR_REVERT] Click again to cancel it.</English>
+		<Portuguese>[COLOR_YELLOW]This order is active.[COLOR_REVERT] Click again to cancel it.</Portuguese>
+		<French>[COLOR_YELLOW]Cet ordre est actif.[COLOR_REVERT] Cliquez encore pour l'annuler.</French>
+		<German>[COLOR_YELLOW]Dieser Befehl ist aktiv.[COLOR_REVERT] Nochmals klicken, um ihn aufzuheben.</German>
+		<Italian>[COLOR_YELLOW]This order is active.[COLOR_REVERT] Click again to cancel it.</Italian>
+		<Spanish>[COLOR_YELLOW]This order is active.[COLOR_REVERT] Click again to cancel it.</Spanish>
+		<Russian>[COLOR_YELLOW]This order is active.[COLOR_REVERT] Click again to cancel it.</Russian>
+		<Hungarian>[COLOR_YELLOW]This order is active.[COLOR_REVERT] Click again to cancel it.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_LEAVING</Tag>
+		<English>Leaving next turn</English>
+		<Portuguese>Leaving next turn</Portuguese>
+		<French>Départ au prochain tour</French>
+		<German>Abfahrt nächste Runde</German>
+		<Italian>Leaving next turn</Italian>
+		<Spanish>Leaving next turn</Spanish>
+		<Russian>Leaving next turn</Russian>
+		<Hungarian>Leaving next turn</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_AUTOMATED</Tag>
+		<English>Automated</English>
+		<Portuguese>Automated</Portuguese>
+		<French>Automatisé</French>
+		<German>Automatisiert</German>
+		<Italian>Automated</Italian>
+		<Spanish>Automated</Spanish>
+		<Russian>Automated</Russian>
+		<Hungarian>Automated</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_NONE</Tag>
+		<English>No ships or wagons are here.</English>
+		<Portuguese>No ships or wagons are here.</Portuguese>
+		<French>Aucun navire ni chariot ici.</French>
+		<German>Hier sind keine Schiffe oder Wagen.</German>
+		<Italian>No ships or wagons are here.</Italian>
+		<Spanish>No ships or wagons are here.</Spanish>
+		<Russian>No ships or wagons are here.</Russian>
+		<Hungarian>No ships or wagons are here.</Hungarian>
+	</TEXT>
 </Civ4GameText>

@@ -150,6 +150,11 @@ bool CyUnit::canFortify(CyPlot* pPlot)
 {
 	return m_pUnit ? m_pUnit->canFortify(pPlot->getPlot()) : false;
 }
+// Menfolk: orders on the city screen (0 unload, 1 go to, 2 automate, 3 Europe, 4 Africa, 5 Port Royal): 0 hidden, 1 possible, 2 active, 3 disabled
+int CyUnit::getCityOrderState(int iOrder)
+{
+	return m_pUnit && m_pUnit->getGroup() ? m_pUnit->getCityOrderState(iOrder) : 0;
+}
 // Menfolk: gold for healing or promoting the group of the unit, 0 if the action costs nothing
 int CyUnit::getActionGoldCost(int iAction)
 {
