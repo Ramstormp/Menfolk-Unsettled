@@ -1794,6 +1794,7 @@ class CvMainInterface:
 			if len(aRows) == 0:
 				continue
 			iRow = screen.appendTableRow("CityBuildList")
+			screen.setTableRowHeight("CityBuildList", iRow, iIcon + 2)
 			screen.setTableText("CityBuildList", 0, iRow, self.setFontSize(u"<color=215,180,110>" + localText.getText(szKey, ()) + u"</color>", 1), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 			for bLater in (False, True):
 				for bLacks, szName, szButton, eWidget, iData, szCost, iLeft, bBegun, bQueued in aRows:
@@ -1810,6 +1811,7 @@ class CvMainInterface:
 					if iLeft >= 0 and iLeft < 1000 and not bLacks:
 						szTurns = unicode(iLeft)
 					iRow = screen.appendTableRow("CityBuildList")
+					screen.setTableRowHeight("CityBuildList", iRow, iIcon + 2) # (else a row is only as high as its text and the icons overlap)
 					screen.setTableText("CityBuildList", 0, iRow, self.setFontSize(u" <color=" + szColor + u">" + szName + u"</color>", 0), szButton, eWidget, iData, -1, CvUtil.FONT_LEFT_JUSTIFY)
 					screen.setTableText("CityBuildList", 1, iRow, self.setFontSize(szCost, 0), "", eWidget, iData, -1, CvUtil.FONT_RIGHT_JUSTIFY)
 					screen.setTableText("CityBuildList", 2, iRow, self.setFontSize(u"<color=" + szColor + u">" + szTurns + u"</color>", 0), "", eWidget, iData, -1, CvUtil.FONT_RIGHT_JUSTIFY)
@@ -3166,10 +3168,29 @@ class CvMainInterface:
 				iRows = iTry
 				iColumns = iTryColumns
 				iCellWidth = iTryWidth
+		# many goods: larger icons, and the numbers lie on their right edge
+		bOver = (self.iCityView != VIEW_SHIPS and iIcon < yResolution * 38 / 1000)
+		if bOver:
+			iIcon = 0
+			for iTry in range(2, iMostRows + 1):
+				iTryColumns = max(8, (iCount + iTry - 1) / iTry)
+				iTryWidth = min(iAreaWidth / iTryColumns, yResolution * 14 / 100)
+				iSize = max(8, min(iTryWidth * 70 / 100, iAreaHeight / iTry - 3, iLargest))
+				if iSize > iIcon:
+					iIcon = iSize
+					iRows = iTry
+					iColumns = iTryColumns
+					iCellWidth = iTryWidth
 		iCellHeight = iAreaHeight / iRows
 		iIconX = 0
 		iIconY = (iCellHeight - iIcon) / 2
 		iTextX = iIcon + min(iCellWidth - iIcon, iIcon * 3 / 2) / 2
+		iJustify = CvUtil.FONT_CENTER_JUSTIFY
+		eHitTest = HitTestTypes.HITTEST_DEFAULT
+		if bOver:
+			iTextX = min(iCellWidth - 6, iIcon + STACK_BAR_HEIGHT)
+			iJustify = CvUtil.FONT_RIGHT_JUSTIFY
+			eHitTest = HitTestTypes.HITTEST_NOHIT # the icon below the number can be dragged there too
 		aiTextX = (iTextX, iTextX)
 		aiTextY = (max(0, iCellHeight / 2 - iLine - 1), iCellHeight / 2 - 1)
 		iAreaX += max(0, (iAreaWidth - iColumns * iCellWidth) / 2)
@@ -3242,7 +3263,8 @@ class CvMainInterface:
 			elif iRate < 0:
 				szRate = u"<color=235,185,95>%d</color>" %(iRate)
 			for szLabel, szText, iTextLine in (("YieldStoredlabel" + str(iYield), szStored, 0), ("YieldNetlabel" + str(iYield), szRate, 1)):
-				screen.setLabel(szLabel, "", self.setFontSize(szText, iFont), CvUtil.FONT_CENTER_JUSTIFY, iX + aiTextX[iTextLine], iY + aiTextY[iTextLine], -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+				screen.setLabel(szLabel, "", self.setFontSize(szText, iFont), iJustify, iX + aiTextX[iTextLine], iY + aiTextY[iTextLine], -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+				screen.setHitTest(szLabel, eHitTest)
 				ResourceHideList.append(szLabel)
 
 		# labels of goods that are no longer shown
