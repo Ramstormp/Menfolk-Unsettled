@@ -3803,7 +3803,7 @@ class CvMainInterface:
 
 			# (a click works as on the frames of the large map: the colonist being placed goes there)
 			szName = "CityPlaceLitSmall" + szPlot
-			screen.setImageButton(szName, szArt, iCellX, iCellY, iCell - 2, iCell - 2, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_PLOT, iPlotIndex, -1)
+			screen.setImageButton(szName, szArt, iCellX, iCellY, iCell - 2, iCell - 2, WidgetTypes.WIDGET_CITY_PLOT_INFO, iPlotIndex, -1) # (with the help of the plot, as on the large map)
 			HideList.append(szName)
 			pUnit = pCity.getUnitWorkingPlot(iPlotIndex)
 			if pUnit.isNone():
@@ -3836,30 +3836,40 @@ class CvMainInterface:
 				iIcon = min(iGoodWidth / 2, iIcon)
 			if len(aiGoods) > 1 or iCell < STACK_BAR_HEIGHT * 3:
 				iFont = -1
+			iBoxHeight = (iCell - 6) / 2 - 1
 			for i in range(len(aiGoods)):
 				szGood = szPlot + "-" + str(i)
-				szText = self.setFontSize(u"<color=245,235,205>%d</color>" % pPlot.getYield(YieldTypes(aiGoods[i])), iFont)
-				if len(aiGoods) == 1: # icon above, amount below
-					iBoxY = iCellY + 2
-					iBoxHeight = iCell - 6
+				iBoxY = iCellY + 2 + i * (iBoxHeight + 2)
+				iAmount = pPlot.getYield(YieldTypes(aiGoods[i]))
+				iLine = STACK_BAR_HEIGHT * 3 / 4
+				if len(aiGoods) == 1: # large in the upper corner, the amount on its lower edge
+					iIcon = min(iGoodWidth, iBoxHeight) - 2
 					iIconX = iGoodX + (iGoodWidth - iIcon) / 2
-					iIconY = iBoxY + 2
-					iTextX = iGoodX + iGoodWidth / 2
-					iTextY = iIconY + iIcon + (iBoxHeight - iIcon - STACK_BAR_HEIGHT * 3 / 4) / 2
+					iTextX = iGoodX + iGoodWidth * 3 / 4
+					iTextY = iBoxY + iBoxHeight - iLine - 1
 				else: # two rows, the amount beside the icon
-					iBoxHeight = (iCell - 6) / 2 - 1
-					iBoxY = iCellY + 2 + i * (iBoxHeight + 2)
 					iIconX = iGoodX
-					iIconY = iBoxY + (iBoxHeight - iIcon) / 2
 					iTextX = iGoodX + iIcon + (iGoodWidth - iIcon) / 2
-					iTextY = iBoxY + (iBoxHeight - STACK_BAR_HEIGHT * 3 / 4) / 2
+					iTextY = iBoxY + (iBoxHeight - iLine) / 2
 				self.addLandPicture(screen, "CityLandGoodBox" + szGood, szShade, iGoodX, iBoxY, iGoodWidth, iBoxHeight, HideList)
-				self.addLandPicture(screen, "CityLandGood" + szGood, gc.getYieldInfo(aiGoods[i]).getIcon(), iIconX, iIconY, iIcon, iIcon, HideList)
-				szName = "CityLandAmount" + szGood
-				screen.setLabel(szName, "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, iTextX, iTextY, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
-				screen.show(szName)
-				HideList.append(szName)
+				self.addLandPicture(screen, "CityLandGood" + szGood, gc.getYieldInfo(aiGoods[i]).getIcon(), iIconX, iBoxY + (iBoxHeight - iIcon) / 2, iIcon, iIcon, HideList)
+				for iShift, szColor in ((1, "8,8,8"), (-1, "8,8,8"), (0, "245,235,205")): # (a shadow on two sides, as in the goods bar)
+					szName = "CityLandAmount" + str(iShift) + "-" + szGood
+					screen.setLabel(szName, "Background", self.setFontSize(u"<color=%s>%d</color>" % (szColor, iAmount), iFont), CvUtil.FONT_CENTER_JUSTIFY, iTextX + iShift, iTextY + iShift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+					screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
+					screen.show(szName)
+					HideList.append(szName)
+
+			# the improvement in the lower corner, with its own help (-2: see CvDLLWidgetData::parseCityPlotHelp)
+			if len(aiGoods) < 2 and pPlot.getImprovementType() >= 0:
+				szArt = gc.getImprovementInfo(pPlot.getImprovementType()).getButton()
+				if szArt != "":
+					iBoxY = iCellY + 2 + iBoxHeight + 2
+					iIcon = min(iGoodWidth, iBoxHeight) - 2
+					self.addLandPicture(screen, "CityLandImprovementBox" + szPlot, szShade, iGoodX, iBoxY, iGoodWidth, iBoxHeight, HideList)
+					szName = "CityPlaceLitImprovement" + szPlot
+					screen.setImageButton(szName, szArt, iGoodX + (iGoodWidth - iIcon) / 2, iBoxY + (iBoxHeight - iIcon) / 2, iIcon, iIcon, WidgetTypes.WIDGET_CITY_PLOT_INFO, iPlotIndex, -2)
+					HideList.append(szName)
 
 	# Menfolk: a picture on a plot that lets the mouse through to the plot
 	def addLandPicture( self, screen, szName, szArt, iX, iY, iWidth, iHeight, HideList ):
@@ -4689,7 +4699,7 @@ class CvMainInterface:
 				self.updateCitizenButtons()
 
 			elif (inputClass.getFunctionName().startswith("CityPlaceLit")):
-				if inputClass.getButtonType() == WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_PLOT:
+				if inputClass.getButtonType() in (WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_PLOT, WidgetTypes.WIDGET_CITY_PLOT_INFO):
 					self.placeHeldUnit(inputClass.getData1(), -1)
 				elif inputClass.getButtonType() == WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING:
 					self.placeHeldUnit(-1, inputClass.getData1())

@@ -3063,6 +3063,21 @@ void CvDLLWidgetData::parseCitizenHelp(const CvWidgetDataStruct &widgetDataStruc
 // city plot mouse over help - inaiwae - START
 void CvDLLWidgetData::parseCityPlotHelp(const CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {
+	// Menfolk: the improvement in the corner of a plot button of the city screen (a colonist can be dropped there as on the plot)
+	if (widgetDataStruct.m_iData2 == -2)
+	{
+		const CvCity* pHeadCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
+		const CvPlot* pHeadPlot = (pHeadCity != NULL ? pHeadCity->getCityIndexPlot(static_cast<CityPlotTypes>(widgetDataStruct.m_iData1)) : NULL);
+		if (pHeadPlot != NULL && pHeadPlot->getImprovementType() != NO_IMPROVEMENT)
+		{
+			CvWidgetDataStruct kImprovement = widgetDataStruct;
+			kImprovement.m_iData1 = pHeadPlot->getImprovementType();
+			kImprovement.m_iData2 = -1;
+			parseImprovementHelp(kImprovement, szBuffer);
+		}
+		return;
+	}
+
     CvCity* pCity = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCity(widgetDataStruct.m_iData2);
     if (pCity == NULL)
     {
@@ -4612,6 +4627,7 @@ void CvDLLWidgetData::doMoveCargoToCity(const CvWidgetDataStruct& destinationWid
 	//Androrc End
 
 	case WIDGET_ASSIGN_CITIZEN_TO_PLOT:
+	case WIDGET_CITY_PLOT_INFO: // Menfolk: the plot buttons of the city screen
 		doAssignCitizenToPlot(gDLL->getInterfaceIFace()->getHeadSelectedCity(), destinationWidgetData.m_iData1, sourceWidgetData.m_iData2);
 		break;
 
