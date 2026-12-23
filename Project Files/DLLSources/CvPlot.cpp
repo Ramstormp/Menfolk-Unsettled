@@ -855,6 +855,9 @@ void CvPlot::updateSymbolDisplay()
 	// R&R, ray , MYCP partially based on code of Aymerick - END
 }
 
+// Menfolk: are the yields of the plots drawn on the map while the city screen is open? Only display, see CyCity::setYieldIconsShown
+bool g_bCityYieldIcons = true;
+
 void CvPlot::updateSymbolVisibility()
 {
 	if (!GC.IsGraphicsInitialized())
@@ -863,7 +866,7 @@ void CvPlot::updateSymbolVisibility()
 	}
 
 	if (isRevealed(GC.getGameINLINE().getActiveTeam(), true) &&
-			(isShowCitySymbols() ||
+			((isShowCitySymbols() && g_bCityYieldIcons) ||
 			(gDLL->getInterfaceIFace()->isShowYields() && !(gDLL->getInterfaceIFace()->isCityScreenUp()))))
 	{
 		gDLL->getEngineIFace()->setYieldSymbolVisible(this, true);

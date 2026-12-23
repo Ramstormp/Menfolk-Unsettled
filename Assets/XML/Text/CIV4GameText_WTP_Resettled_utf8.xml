@@ -1137,6 +1137,39 @@
 		<Hungarian>Show all</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CITY_PLOT_ICONS</Tag>
+		<English>Icons</English>
+		<Portuguese>Icons</Portuguese>
+		<French>Icônes</French>
+		<German>Symbole</German>
+		<Italian>Icons</Italian>
+		<Spanish>Icons</Spanish>
+		<Russian>Icons</Russian>
+		<Hungarian>Icons</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_PLOT_ICONS_HELP</Tag>
+		<English>Shows the harvest with the small icons on the map, or with one large icon per plot</English>
+		<Portuguese>Shows the harvest with the small icons on the map, or with one large icon per plot</Portuguese>
+		<French>Affiche la récolte avec les petites icônes de la carte, ou avec une grande icône par case</French>
+		<German>Zeigt die Ernte mit den kleinen Symbolen auf der Karte oder mit einem großen Symbol pro Feld</German>
+		<Italian>Shows the harvest with the small icons on the map, or with one large icon per plot</Italian>
+		<Spanish>Shows the harvest with the small icons on the map, or with one large icon per plot</Spanish>
+		<Russian>Shows the harvest with the small icons on the map, or with one large icon per plot</Russian>
+		<Hungarian>Shows the harvest with the small icons on the map, or with one large icon per plot</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BUILD_CURRENT</Tag>
+		<English>Being built</English>
+		<Portuguese>Being built</Portuguese>
+		<French>En cours</French>
+		<German>Im Bau</German>
+		<Italian>Being built</Italian>
+		<Spanish>Being built</Spanish>
+		<Russian>Being built</Russian>
+		<Hungarian>Being built</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_TITLE</Tag>
 		<English>Can be built</English>
 		<Portuguese>Can be built</Portuguese>

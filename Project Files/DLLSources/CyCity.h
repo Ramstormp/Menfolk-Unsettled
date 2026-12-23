@@ -171,6 +171,7 @@ public:
 	int getPlacementOutput(int iUnitId, int iPlotIndex, int iSpecialBuilding); // Menfolk
 	int getBestPlacement(int iUnitId, bool bLand); // Menfolk
 	bool isAutoAssignTarget(); // WTP
+	void setYieldIconsShown(bool bShown); // Menfolk
 	void setAutoAssignTarget(bool bNewValue); // WTP
 	void setProductionAutomated(bool bNewValue);
 	bool isWallOverride() const;

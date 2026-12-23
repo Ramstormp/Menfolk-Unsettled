@@ -688,6 +688,25 @@ int CyCity::getBestPlacement(int iUnitId, bool bLand)
 	return m_pCity ? m_pCity->getBestPlacement(iUnitId, bLand) : -1;
 }
 
+// Menfolk: the yields the game draws on the plots of the city (only display, nothing is saved or sent)
+extern bool g_bCityYieldIcons;
+void CyCity::setYieldIconsShown(bool bShown)
+{
+	if (m_pCity == NULL || g_bCityYieldIcons == bShown)
+	{
+		return;
+	}
+	g_bCityYieldIcons = bShown;
+	for (int i = 0; i < NUM_CITY_PLOTS; ++i)
+	{
+		CvPlot* pPlot = plotCity(m_pCity->getX_INLINE(), m_pCity->getY_INLINE(), i);
+		if (pPlot != NULL)
+		{
+			pPlot->updateSymbolVisibility();
+		}
+	}
+}
+
 bool CyCity::isAutoAssignTarget()
 {
 	return m_pCity ? m_pCity->isAutoAssignTarget() : false;
