@@ -320,7 +320,7 @@ class CvMainInterface:
 	tDropped = None # Menfolk: what was dropped on the button of a view: (view, unit or -1)
 	tTownKey = None # Menfolk: the buildings the town is laid out for
 	tGoodsKey = None # Menfolk: the goods the table is laid out for
-	dGoodsBack = {} # Menfolk: good -> size of the dark patch behind its numbers
+	dGoodsBack = {} # Menfolk: shadow of a number in the goods bar -> its text
 	# WTP: the elements of the production bar of a building (icon, text) and the building slot they belong to (the bar itself is named ProductionBox + slot)
 	dBarSpecial = {}
 	BUTTON_BUILDING_UPGRADE_CLOSE = 760 # WTP: building upgrade panel of the city screen: close
@@ -2425,7 +2425,7 @@ class CvMainInterface:
 
 								for iSlot in range (gc.getBuildingInfo(CityBuilding).getMaxWorkers() - ProfessionCount):
 									szName = "CitizenSlot" + str(iProfession) + "-" + str(iSlot)
-									screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITIZEN_SLOT").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * (iSlot + ProfessionCount)) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, iFeet - ButtonSize, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecialBuildingType, CityBuilding) # (with the kind of building, so that the free place shows the help of the building)
+									screen.addDDSGFC(szName, "Art/Interface/Screens/City_Management/Menfolk_citizen_slot.dds", BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * (iSlot + ProfessionCount)) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, iFeet - ButtonSize, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecialBuildingType, CityBuilding) # (with the kind of building, so that the free place shows the help of the building)
 									CitizenHideList.append(szName)
 
 								if len(aiGoodsMade) > 0:
@@ -2589,7 +2589,8 @@ class CvMainInterface:
 					self.drawMark(screen, szPanel, iCargoX, iCargoY, iCell, iCell, None)
 				if pCargo.isGoods():
 					iLine = STACK_BAR_HEIGHT * 3 / 4
-					self.addShipPicture(screen, "CargoBack" + str(j), "Art/Interface/Screens/TradeRoutes/BlackPixel.dds", iCargoX + 1, iCargoY + iCell - iLine - 2, iCell - 2, iLine + 1, None, -1)
+					for iShift in (1, -1): # (a shadow on two sides, as in the goods bar)
+						self.addShipLabel(screen, "CargoShadow" + str(iShift) + "-" + str(j), u"<color=8,8,8>%d</color>" % pCargo.getYieldStored(), -1, CvUtil.FONT_CENTER_JUSTIFY, iCargoX + iCell / 2 + iShift, iCargoY + iCell - iLine - 2 + iShift)
 					self.addShipLabel(screen, "CargoCount" + str(j), u"<color=119,255,255>%d</color>" % pCargo.getYieldStored(), -1, CvUtil.FONT_CENTER_JUSTIFY, iCargoX + iCell / 2, iCargoY + iCell - iLine - 2)
 
 			# the orders: in the harbour on the left; those that send the ship overseas apart from them on the right
@@ -3375,9 +3376,10 @@ class CvMainInterface:
 		bMoved = (tKey != self.tGoodsKey)
 		self.tGoodsKey = tKey
 		if bMoved:
+			for szBack in self.dGoodsBack.keys():
+				screen.hide(szBack)
 			self.dGoodsBack = {}
 			for iYield in self.TableYields:
-				screen.hide("GoodsBack" + str(iYield))
 				screen.hide("YieldIcon" + str(iYield))
 				screen.hide("BonusPanePos" + str(iYield))
 				screen.hide("BonusPaneNeg" + str(iYield))
@@ -3426,6 +3428,8 @@ class CvMainInterface:
 			szStored = u""
 			if iStored > pCity.getMaxYieldCapacity() and not gc.getYieldInfo(iYield).isIgnoredForStorageCapacity():
 				szStored = u"<color=240,110,90>%d</color>" %(iStored)
+				if bOver:
+					szStored = u"<color=255,150,130>%d</color>" %(iStored) # (brighter on the pictures)
 			elif iStored != 0:
 				szStored = u"<color=119,255,255>%d</color>" %(iStored) # the stock has the colour of the Europe screen
 			szRate = u""
@@ -3433,31 +3437,21 @@ class CvMainInterface:
 				szRate = u"<color=150,205,130>+%d</color>" %(iRate)
 			elif iRate < 0:
 				szRate = u"<color=235,185,95>%d</color>" %(iRate)
-			# the numbers lie on the picture: a dark patch behind them, else they cannot be read on bright goods
-			if bOver:
-				szBack = "GoodsBack" + str(iYield)
-				iDigits = 0
-				iLines = 0
-				iBackY = iY + aiTextY[0]
-				if iStored != 0:
-					iDigits = len(str(iStored))
-					iLines = 1
-				else:
-					iBackY = iY + aiTextY[1]
-				if iRate != 0:
-					iDigits = max(iDigits, len(str(abs(iRate))) + 1)
-					iLines += 1
-				if iLines > 0:
-					tBack = (iDigits, iLines, iBackY)
-					if self.dGoodsBack.get(iYield, None) != tBack:
-						iBackWidth = min(iIcon, iDigits * STACK_BAR_HEIGHT * 38 / 100 + 5)
-						screen.addDDSGFC(szBack, "Art/Interface/Screens/TradeRoutes/BlackPixel.dds", iX + iTextX + 2 - iBackWidth, iBackY, iBackWidth, iLines * iLine + 1, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			# a shadow behind the numbers, as in the Europe screen; on two sides where they lie on the picture
+			for szPart, szText, iTextLine in (("S", szStored, 0), ("R", szRate, 1)):
+				for iShift in (1, -1):
+					szBack = "GoodsShadow" + szPart + str(iShift) + "-" + str(iYield)
+					if szText == u"" or (iShift < 0 and not bOver):
+						if self.dGoodsBack.get(szBack, None) is not None:
+							screen.hide(szBack)
+						continue
+					szPlain = u"<color=8,8,8>" + szText[szText.find(u">") + 1:]
+					if self.dGoodsBack.get(szBack, None) != szPlain:
+						screen.setLabel(szBack, "", self.setFontSize(szPlain, iFont), iJustify, iX + aiTextX[iTextLine] + iShift, iY + aiTextY[iTextLine] + iShift, -0.2, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
 						screen.setHitTest(szBack, HitTestTypes.HITTEST_NOHIT)
-						self.dGoodsBack[iYield] = tBack
+						self.dGoodsBack[szBack] = szPlain
 					screen.show(szBack)
 					ResourceHideList.append(szBack)
-				else:
-					screen.hide(szBack)
 			for szLabel, szText, iTextLine in (("YieldStoredlabel" + str(iYield), szStored, 0), ("YieldNetlabel" + str(iYield), szRate, 1)):
 				screen.setLabel(szLabel, "", self.setFontSize(szText, iFont), iJustify, iX + aiTextX[iTextLine], iY + aiTextY[iTextLine], -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
 				screen.setHitTest(szLabel, eHitTest)
@@ -3468,7 +3462,6 @@ class CvMainInterface:
 			if iYield not in aiGoods:
 				screen.hide("YieldStoredlabel" + str(iYield))
 				screen.hide("YieldNetlabel" + str(iYield))
-				screen.hide("GoodsBack" + str(iYield))
 		screen.registerHideList(ResourceHideList, len(ResourceHideList), RESOURCE_TABLE_HIDE)
 
 	# Menfolk: the size of a plot of the colony map on the screen, measured between the plots east and west of the city
@@ -3598,7 +3591,7 @@ class CvMainInterface:
 		if iBest > 0:
 			iMoved, iBarRows, iBarColumns, iGoodsColumns, iPitch = tBest
 			iBack = iBest * 87 / 100
-			iBest = iBest * 90 / 100 # air between the rows
+			iBest = iBest * 955 / 1000 # air between the rows
 			iBackPitch = iPitch * 90 / 100
 			iStep = (iAreaWidth - iMoved * (iSide + 4)) / iBarColumns
 			aiBack = aiBar + aiGoods[:iMoved]
@@ -3607,7 +3600,7 @@ class CvMainInterface:
 				iX = iAreaX + (i % iBarColumns) * iStep + (iStep - iBack) / 2
 				if i > len(aiBar):
 					iX += (i - len(aiBar)) * (iSide + 4)
-				self.placeTownBuilding(aiBack[i], iX, iAreaY + (i / iBarColumns) * (iBackPitch + iBar) + iBackPitch - iBack * 72 / 100, iBack)
+				self.placeTownBuilding(aiBack[i], iX, iAreaY + (i / iBarColumns) * (iBackPitch + iBar) + iBackPitch - iBack * 72 / 100 - yResolution * 11 / 1000, iBack) # (a little up, close to the top row)
 			iAreaY += iBarRows * (iBackPitch + iBar)
 			for i in range(len(aiGoods)):
 				iStep = iAreaWidth / iGoodsColumns
