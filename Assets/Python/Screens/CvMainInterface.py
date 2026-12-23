@@ -1882,8 +1882,7 @@ class CvMainInterface:
 			if CyInterface().getNumOrdersQueued() > 0:
 				szProject = pCity.getProductionName()
 				iTurnsLeft = pCity.getProductionTurnsLeft()
-				if iTurnsLeft >= 0 and iTurnsLeft < 1000:
-					szTurns = unicode(iTurnsLeft)
+				szTurns = self.getTurnsText(iTurnsLeft)
 			aTexts.append(("CityHeadWork", szProject, CvUtil.FONT_LEFT_JUSTIFY, iWorkX + iPad, iWorkY))
 			aTexts.append(("CityHeadWorkTurns", szTurns, CvUtil.FONT_RIGHT_JUSTIFY, iWorkX + iWorkWidth - iPad, iWorkY))
 			aTexts.append(("CityHeadQueue", localText.getText("TXT_KEY_CITY_BUILD_NEXT", ()), CvUtil.FONT_LEFT_JUSTIFY, iWorkX + iPad, CITY["QueueHead"][1]))
@@ -1896,6 +1895,12 @@ class CvMainInterface:
 			screen.setLabel(szName, "Background", self.setFontSize(u"<color=215,180,110>" + szText + u"</color>", 0), iJustify, iX, iY + STACK_BAR_HEIGHT / 4, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 			screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
 			screen.show(szName)
+
+	# Menfolk: "2 turns"; nothing if it would never be ready
+	def getTurnsText( self, iTurns ):
+		if iTurns < 0 or iTurns >= 1000:
+			return u""
+		return localText.getText("TXT_KEY_INFO_NUM_TURNS", (iTurns, ))
 
 	# Menfolk: width of the columns with the turns and the goods of the construction list
 	def getBuildColumns( self ):
@@ -3845,17 +3850,15 @@ class CvMainInterface:
 				if len(aiGoods) == 1: # large in the upper corner, the amount on its lower edge
 					iIcon = min(iGoodWidth, iBoxHeight) - 2
 					iIconX = iGoodX + (iGoodWidth - iIcon) / 2
-					iTextX = iGoodX + iGoodWidth * 3 / 4
 					iTextY = iBoxY + iBoxHeight - iLine - 1
 				else: # two rows, the amount beside the icon
 					iIconX = iGoodX
-					iTextX = iGoodX + iIcon + (iGoodWidth - iIcon) / 2
 					iTextY = iBoxY + (iBoxHeight - iLine) / 2
 				self.addLandPicture(screen, "CityLandGoodBox" + szGood, szShade, iGoodX, iBoxY, iGoodWidth, iBoxHeight, HideList)
 				self.addLandPicture(screen, "CityLandGood" + szGood, gc.getYieldInfo(aiGoods[i]).getIcon(), iIconX, iBoxY + (iBoxHeight - iIcon) / 2, iIcon, iIcon, HideList)
-				for iShift, szColor in ((1, "8,8,8"), (-1, "8,8,8"), (0, "245,235,205")): # (a shadow on two sides, as in the goods bar)
+				for iShift, szColor in ((1, "8,8,8"), (-1, "8,8,8"), (0, "130,240,110")): # (green as all production, with a shadow on two sides)
 					szName = "CityLandAmount" + str(iShift) + "-" + szGood
-					screen.setLabel(szName, "Background", self.setFontSize(u"<color=%s>%d</color>" % (szColor, iAmount), iFont), CvUtil.FONT_CENTER_JUSTIFY, iTextX + iShift, iTextY + iShift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+					screen.setLabel(szName, "Background", self.setFontSize(u"<color=%s>+%d</color>" % (szColor, iAmount), iFont), CvUtil.FONT_RIGHT_JUSTIFY, iGoodX + iGoodWidth - 2 + iShift, iTextY + iShift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 					screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
 					screen.show(szName)
 					HideList.append(szName)
@@ -4165,14 +4168,14 @@ class CvMainInterface:
 
 					if ( CyInterface().getOrderNodeType(i) == OrderTypes.ORDER_TRAIN ):
 						szLeftBuffer = gc.getUnitInfo(CyInterface().getOrderNodeData1(i)).getDescription()
-						szRightBuffer = str(pHeadSelectedCity.getUnitProductionTurnsLeft(CyInterface().getOrderNodeData1(i), i))
+						szRightBuffer = self.getTurnsText(pHeadSelectedCity.getUnitProductionTurnsLeft(CyInterface().getOrderNodeData1(i), i))
 
 						if (CyInterface().getOrderNodeSave(i)):
 							szLeftBuffer = u"*" + szLeftBuffer
 
 					elif ( CyInterface().getOrderNodeType(i) == OrderTypes.ORDER_CONSTRUCT ):
 						szLeftBuffer = gc.getBuildingInfo(CyInterface().getOrderNodeData1(i)).getDescription()
-						szRightBuffer = str(pHeadSelectedCity.getBuildingProductionTurnsLeft(CyInterface().getOrderNodeData1(i), i))
+						szRightBuffer = self.getTurnsText(pHeadSelectedCity.getBuildingProductionTurnsLeft(CyInterface().getOrderNodeData1(i), i))
 
 					elif ( CyInterface().getOrderNodeType(i) == OrderTypes.ORDER_CONVINCE ):
 						szLeftBuffer = gc.getFatherPointInfo(CyInterface().getOrderNodeData1(i)).getDescription()
