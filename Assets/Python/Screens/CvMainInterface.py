@@ -315,6 +315,7 @@ class CvMainInterface:
 	iNextShip = -1
 	aszShipParts = [] # Menfolk: what is drawn for the ships in the transport view
 	iShownCargo = 0
+	tShownCenter = None # Menfolk: the harvest drawn on the plot of the city
 	tShownHold = () # Menfolk: what the transport square has drawn on board: (unit, amount)
 	iRedrawIn = 0 # Menfolk: frames until the city is drawn again after loading a ship
 	dTownGoods = {} # Menfolk: building slot -> goods made there
@@ -3858,9 +3859,15 @@ class CvMainInterface:
 
 			if iPlotIndex == gc.getCITY_HOME_PLOT():
 				screen.setImageButton("CityLandHome", szArt, iCellX, iCellY, iCell - 2, iCell - 2, WidgetTypes.WIDGET_CITY_VIEW, VIEW_LAND, -1)
-				screen.setImageButton("CityViewTile1", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_MAP_BUTTON").getPath(), iCellX + iCell / 8, iCellY + iCell / 8, iCell * 3 / 4, iCell * 3 / 4, WidgetTypes.WIDGET_CITY_VIEW, VIEW_LAND, -1)
+				# on the left the button of the large map, below it the choice of what the city harvests here; on the right what it harvests
+				iHalf = (iCell - 6) / 2 - 1
+				screen.setImageButton("CityViewTile1", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_MAP_BUTTON").getPath(), iCellX + 2, iCellY + 2, iHalf, iHalf, WidgetTypes.WIDGET_CITY_VIEW, VIEW_LAND, -1)
+				screen.setImageButton("CityLandChange", "Art/Interface/Game Hud/Actions/Change_profession.dds", iCellX + 2, iCellY + 4 + iHalf, iHalf, iHalf, WidgetTypes.WIDGET_CITY_CENTER_PLOT, -1, -1)
 				HideList.append("CityLandHome")
 				HideList.append("CityViewTile1")
+				HideList.append("CityLandChange")
+				self.tShownCenter = self.getCenterHarvest(pCity)
+				self.drawPlotGoods(screen, pPlot, szPlot, [iGood for iGood, iAmount in self.tShownCenter][:2], iCellX, iCellY, iCell, HideList)
 				continue
 
 			# (a click works as on the frames of the large map: the colonist being placed goes there)
@@ -3892,33 +3899,8 @@ class CvMainInterface:
 						aiGoods.append(iGood)
 			iGoodX = iCellX + iFigure + 2
 			iGoodWidth = iCell - iFigure - 5
-			iIcon = min(iGoodWidth, (iCell - 6) / 2 - 2)
-			iFont = 0
-			if len(aiGoods) > 1:
-				iIcon = min(iGoodWidth / 2, iIcon)
-			if len(aiGoods) > 1 or iCell < STACK_BAR_HEIGHT * 3:
-				iFont = -1
 			iBoxHeight = (iCell - 6) / 2 - 1
-			for i in range(len(aiGoods)):
-				szGood = szPlot + "-" + str(i)
-				iBoxY = iCellY + 2 + i * (iBoxHeight + 2)
-				iAmount = pPlot.getYield(YieldTypes(aiGoods[i]))
-				iLine = STACK_BAR_HEIGHT * 3 / 4
-				if len(aiGoods) == 1: # large in the upper corner, the amount on its lower edge
-					iIcon = min(iGoodWidth, iBoxHeight) - 2
-					iIconX = iGoodX + (iGoodWidth - iIcon) / 2
-					iTextY = iBoxY + iBoxHeight - iLine - 1
-				else: # two rows, the amount beside the icon
-					iIconX = iGoodX
-					iTextY = iBoxY + (iBoxHeight - iLine) / 2
-				self.addLandPicture(screen, "CityLandGoodBox" + szGood, szShade, iGoodX, iBoxY, iGoodWidth, iBoxHeight, HideList)
-				self.addLandPicture(screen, "CityLandGood" + szGood, gc.getYieldInfo(aiGoods[i]).getIcon(), iIconX, iBoxY + (iBoxHeight - iIcon) / 2, iIcon, iIcon, HideList)
-				for iShift, szColor in ((1, "8,8,8"), (-1, "8,8,8"), (0, "130,240,110")): # (green as all production, with a shadow on two sides)
-					szName = "CityLandAmount" + str(iShift) + "-" + szGood
-					screen.setLabel(szName, "Background", self.setFontSize(u"<color=%s>+%d</color>" % (szColor, iAmount), iFont), CvUtil.FONT_RIGHT_JUSTIFY, iGoodX + iGoodWidth - 2 + iShift, iTextY + iShift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-					screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
-					screen.show(szName)
-					HideList.append(szName)
+			self.drawPlotGoods(screen, pPlot, szPlot, aiGoods, iCellX, iCellY, iCell, HideList)
 
 			# the improvement in the lower corner, with its own help (-2: see CvDLLWidgetData::parseCityPlotHelp)
 			if len(aiGoods) < 2 and pPlot.getImprovementType() >= 0:
@@ -3930,6 +3912,49 @@ class CvMainInterface:
 					szName = "CityPlaceLitImprovement" + szPlot
 					screen.setImageButton(szName, szArt, iGoodX + (iGoodWidth - iIcon) / 2, iBoxY + (iBoxHeight - iIcon) / 2, iIcon, iIcon, WidgetTypes.WIDGET_CITY_PLOT_INFO, iPlotIndex, -2)
 					HideList.append(szName)
+
+	# Menfolk: the right half of a plot button: one good large in the upper corner, two goods below each other
+	def drawPlotGoods( self, screen, pPlot, szPlot, aiGoods, iCellX, iCellY, iCell, HideList ):
+		szShade = "Art/Interface/Screens/City_Management/Menfolk_shade.dds"
+		iFigure = iCell * 46 / 100
+		iGoodX = iCellX + iFigure + 2
+		iGoodWidth = iCell - iFigure - 5
+		iIcon = min(iGoodWidth, (iCell - 6) / 2 - 2)
+		iFont = 0
+		if len(aiGoods) > 1:
+			iIcon = min(iGoodWidth / 2, iIcon)
+		if len(aiGoods) > 1 or iCell < STACK_BAR_HEIGHT * 3:
+			iFont = -1
+		iBoxHeight = (iCell - 6) / 2 - 1
+		for i in range(len(aiGoods)):
+			szGood = szPlot + "-" + str(i)
+			iBoxY = iCellY + 2 + i * (iBoxHeight + 2)
+			iAmount = pPlot.getYield(YieldTypes(aiGoods[i]))
+			iLine = STACK_BAR_HEIGHT * 3 / 4
+			if len(aiGoods) == 1: # large in the upper corner, the amount on its lower edge
+				iIcon = min(iGoodWidth, iBoxHeight) - 2
+				iIconX = iGoodX + (iGoodWidth - iIcon) / 2
+				iTextY = iBoxY + iBoxHeight - iLine - 1
+			else: # two rows, the amount beside the icon
+				iIconX = iGoodX
+				iTextY = iBoxY + (iBoxHeight - iLine) / 2
+			self.addLandPicture(screen, "CityLandGoodBox" + szGood, szShade, iGoodX, iBoxY, iGoodWidth, iBoxHeight, HideList)
+			self.addLandPicture(screen, "CityLandGood" + szGood, gc.getYieldInfo(aiGoods[i]).getIcon(), iIconX, iBoxY + (iBoxHeight - iIcon) / 2, iIcon, iIcon, HideList)
+			for iShift, szColor in ((1, "8,8,8"), (-1, "8,8,8"), (0, "130,240,110")): # (green as all production, with a shadow on two sides)
+				szName = "CityLandAmount" + str(iShift) + "-" + szGood
+				screen.setLabel(szName, "Background", self.setFontSize(u"<color=%s>+%d</color>" % (szColor, iAmount), iFont), CvUtil.FONT_RIGHT_JUSTIFY, iGoodX + iGoodWidth - 2 + iShift, iTextY + iShift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
+				screen.show(szName)
+				HideList.append(szName)
+
+	# Menfolk: what the city harvests on its own plot: (good, amount)
+	def getCenterHarvest( self, pCity ):
+		aHarvest = []
+		for iGood in range(YieldTypes.NUM_YIELD_TYPES):
+			iAmount = pCity.plot().getYield(YieldTypes(iGood))
+			if iAmount > 0:
+				aHarvest.append((iGood, iAmount))
+		return tuple(aHarvest)
 
 	# Menfolk: a picture on a plot that lets the mouse through to the plot
 	def addLandPicture( self, screen, szName, szArt, iX, iY, iWidth, iHeight, HideList ):
@@ -5231,6 +5256,9 @@ class CvMainInterface:
 		elif self.iHeldUnit >= 0 and self.getHeldUnit() is None:
 			self.redrawCityView()
 		elif self.isHoldChanged(pCity):
+			self.redrawCityView()
+		elif self.tShownCenter is not None and self.tShownCenter != self.getCenterHarvest(pCity):
+			self.tShownCenter = None # (once; the drawing sets it again)
 			self.redrawCityView()
 		if self.iCityView == VIEW_LAND:
 			tNow = self.getMapPosition(pCity)
