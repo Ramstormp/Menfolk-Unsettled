@@ -245,7 +245,6 @@ SHIP_ORDERS_LEFT = ((0, "unload_all_high_res.dds"), (1, "go_to_city_high_res.dds
 SHIP_ORDERS_RIGHT = ((3, "sail_to_mother_high_res.dds"), (4, "sail_to_africa_high_res.dds"), (5, "sail_to_portroyal_high_res.dds"))
 VIEW_ORDERS = 3 # construction list, governor, city list
 VIEW_STOP_PLACING = 9
-LAND_MAP_TOGGLE = 9050 # data 1 of the button (WIDGET_GENERAL): the plots beside the views on the real map or on pictures
 
 # Menfolk: what is only shown in the view of the construction list, the governor and the city list
 CITY_HEADINGS = ("CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "CityLandHeadList", "CityLandHeadNeeds", "CityLandHeadTurns") # Menfolk
@@ -324,11 +323,14 @@ class CvMainInterface:
 	dTown = {} # Menfolk: building slot -> building of the city
 	tMapDrawn = None # Menfolk: position of the colony map when its buttons were placed, and in the last frame
 	tMapSeen = None
-	bLandMap = False # Menfolk: the plots beside the views lie on the real map (or on pictures of the terrain)
 	dZoomFactor = {} # Menfolk: size of the map -> correction of the camera distance, measured on the screen
 	iZoomSize = -1 # Menfolk: the size of the map the camera is set for, the plot size measured before that, and the frames since then
 	iZoomBefore = -1
 	iZoomWait = 0
+	bLookAgain = False # Menfolk: the camera has to be told to take the new distance
+	iLookWay = 0 # Menfolk: the way to tell it that worked (see lookAtCity), and the attempts since the size of the map changed
+	iLookTries = 0
+	iZoomTries = 0
 	iZoomMeasured = -1
 	tDropped = None # Menfolk: what was dropped on the button of a view: (view, unit or -1)
 	tTownKey = None # Menfolk: the buildings the town is laid out for
@@ -3906,14 +3908,13 @@ class CvMainInterface:
 		iCell = CITY["LandMapSize"] / iDiameter
 		iX += (iWidth - iCell * iDiameter) / 2
 		iY += iText + (iHeight - iText - iCell * iDiameter) / 2
-		# the button for the real map
-		aszParts, iNext = CvGoodsSort.drawWordButton(screen, "CityLandMapToggle", localText.getText("TXT_KEY_INTERFACE_MAP_TOGGLE", ()), self.bLandMap, iBoxX + 4, iBoxY + 3, iText - 4, WidgetTypes.WIDGET_GENERAL, LAND_MAP_TOGGLE)
-		HideList.extend(aszParts)
 		bMap = self.isLandMapFitting(pCity)
 		if self.isLandMap():
 			self.tMapDrawn = self.getMapPosition(pCity)
 			if bMap:
 				iCell = self.tMapDrawn[2]
+			elif self.iZoomWait > 0 or self.bLookAgain or self.iZoomMeasured != self.tMapDrawn:
+				return # (the camera still moves; if the map does not come to fit, pictures of the terrain take its place)
 		iMapWidth = CyMap().getGridWidth()
 		szShade = "Art/Interface/Screens/City_Management/Menfolk_shade.dds"
 		for iPlotIndex in range(gc.getNUM_CITY_PLOTS()):
@@ -4893,11 +4894,6 @@ class CvMainInterface:
 				else:
 					self.setCityView(inputClass.getData1())
 
-			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == LAND_MAP_TOGGLE):
-				self.bLandMap = not self.bLandMap
-				CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
-				self.redrawCityView()
-
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == SHIP_NEXT):
 				self.iShownShip = self.iNextShip
 				self.updateCitizenButtons()
@@ -5212,8 +5208,7 @@ class CvMainInterface:
 	def setCityView( self, iView ):
 		self.hideBuildingUpgradePanel()
 		self.iCityView = iView
-		if self.bLandMap: # the camera moves between the large map and the box
-			CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
+		CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True) # (the camera moves between the large map and the box)
 		self.redrawCityView()
 
 	def redrawCityView( self ):
@@ -5373,34 +5368,65 @@ class CvMainInterface:
 		elif self.tShownCenter is not None and self.tShownCenter != self.getCenterHarvest(pCity):
 			self.tShownCenter = None # (once; the drawing sets it again)
 			self.redrawCityView()
-		if self.iCityView == VIEW_LAND or self.bLandMap:
-			tNow = self.getMapPosition(pCity)
-			if tNow == self.tMapSeen:
-				if tNow != self.tMapDrawn:
-					self.tMapDrawn = tNow
-					CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
-				self.checkCityZoom(tNow[2])
-			self.tMapSeen = tNow
+		tNow = self.getMapPosition(pCity)
+		if tNow == self.tMapSeen:
+			if tNow != self.tMapDrawn:
+				self.tMapDrawn = tNow
+				CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
+			self.checkCityZoom(pCity, tNow)
+		self.tMapSeen = tNow
+		if self.bLookAgain:
+			self.bLookAgain = False
+			self.lookAtCity(pCity)
 
 	# Menfolk: if the plots of the city are larger or smaller than the space for them, the camera distance is corrected. Once for every size
 	# measured: if the game takes the new distance only when a city is opened, the next one is right
-	def checkCityZoom( self, iPlotSize ):
+	def checkCityZoom( self, pCity, tNow ):
 		if self.iZoomWait > 0:
 			self.iZoomWait -= 1
 			return
-		if iPlotSize == self.iZoomMeasured or iPlotSize == self.iZoomBefore:
-			return # (the second: the game has not taken the new distance, so there is nothing to learn from this size)
-		self.iZoomMeasured = iPlotSize
+		iPlotSize = tNow[2]
+		if tNow == self.iZoomMeasured:
+			return
+		self.iZoomMeasured = tNow
 		iMapSize = self.getMapSize()
+		iX, iY, iWidth, iHeight = self.getMapArea()
+		iOffX = tNow[0] - iX - iWidth / 2
+		iOffY = tNow[1] - iY - iHeight / 2
 		fRatio = float(iPlotSize * gc.getCityDiameter()) / iMapSize
-		if fRatio > 1.03 or fRatio < 0.9:
+		print "Menfolk city map: way %d try %d, plots %d of %d, off the middle %d %d, distance %d" % (self.iLookWay, self.iLookTries, iPlotSize * gc.getCityDiameter(), iMapSize, iOffX, iOffY, int(gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE")))
+
+		if (iPlotSize == self.iZoomBefore and (fRatio > 1.08 or fRatio < 0.85)) or abs(iOffX) > iMapSize / 6 or abs(iOffY) > iMapSize / 6:
+			# the game has not taken the new distance or place: the next way to tell it
+			if self.iLookTries < 3:
+				self.iLookTries += 1
+				self.iLookWay = (self.iLookWay + 1) % 3
+				self.lookAtCity(pCity)
+			else:
+				CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
+			return
+		CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
+		if (fRatio > 1.03 or fRatio < 0.9) and self.iZoomTries < 4:
+			self.iZoomTries += 1
 			self.dZoomFactor[iMapSize] = min(3.0, max(0.4, self.dZoomFactor.get(iMapSize, 1.0) * fRatio * 1.01))
 			self.setCityZoom()
 			CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
+			self.bLookAgain = True
+
+	# Menfolk: the camera goes to the city once more, with the present distance (the game reads it only then)
+	def lookAtCity( self, pCity ):
+		self.iZoomWait = 40
+		self.iZoomMeasured = -1
+		if self.iLookWay == 0:
+			CyCamera().LookAt(pCity.plot().getPoint(), CameraLookAtTypes.CAMERALOOKAT_CITY_ZOOM_IN, NiPoint3(0.0, 1.0, 0.0))
+		elif self.iLookWay == 1:
+			CyInterface().selectCity(pCity, False)
+		else:
+			CyInterface().lookAtCityOffset(pCity.getID())
 
 	# Menfolk: is the real map behind the plots beside the views? (the large map needs it for itself)
 	def isLandMap( self ):
-		return self.bLandMap and self.iCityView != VIEW_LAND
+		return self.iCityView != VIEW_LAND
 
 	# Menfolk: the place of the real map on the screen, and the size of all plots of the city on it
 	def getMapArea( self ):
@@ -5420,7 +5446,7 @@ class CvMainInterface:
 		iCityX, iCityY, iSize = self.getMapPosition(pCity)
 		iX, iY, iWidth, iHeight = CITY["LandMap"]
 		iAll = iSize * gc.getCityDiameter()
-		return iAll * 100 >= CITY["LandMapSize"] * 70 and abs(iCityX - iX - iWidth / 2) + iAll / 2 <= iWidth / 2 + 8 and abs(iCityY - iY - iHeight / 2) + iAll / 2 <= iHeight / 2 + 8
+		return iAll * 100 >= CITY["LandMapSize"] * 60 and abs(iCityX - iX - iWidth / 2) + iAll / 2 <= iWidth / 2 + 20 and abs(iCityY - iY - iHeight / 2) + iAll / 2 <= iHeight / 2 + 20
 
 	# Menfolk: where the city plot is on the screen, and the size of a plot
 	def getMapPosition( self, pCity ):
@@ -5555,8 +5581,11 @@ class CvMainInterface:
 	def setCityZoom( self ):
 		if self.iZoomSize != self.getMapSize():
 			# the camera has to move: measure again when it has had time for it
+			self.bLookAgain = self.iZoomSize != -1
 			self.iZoomSize = self.getMapSize()
 			self.iZoomWait = 40
+			self.iLookTries = 0
+			self.iZoomTries = 0
 			self.iZoomMeasured = -1
 			self.iZoomBefore = -1
 			pCity = CyInterface().getHeadSelectedCity()
