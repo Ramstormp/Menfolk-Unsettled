@@ -248,6 +248,7 @@ VIEW_STOP_PLACING = 9
 LAND_MAP_TOGGLE = 9050 # data 1 of the button (WIDGET_GENERAL): the plots beside the views on the real map or on pictures
 
 # Menfolk: what is only shown in the view of the construction list, the governor and the city list
+CITY_HEADINGS = ("CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue") # Menfolk
 CITY_ORDER_WIDGETS = ("CityBuildList", "CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "AutomateProduction", "HurryGold", "EmphasizeTable", "CityBuildQueue", "InterfaceUnitModel", "CityList", "TradeRouteText", "ImportTradeRouteText", "ExportTradeRouteText", "ImportButton", "ExportButton", "ImportLabel", "ExportLabel", "TeacherListButton", "CustomHouseButton", "DomesticMarketButton", "MapHighlightButton", "BuildHighlightButton", "GovernorHighlightButton", "_FXS_Screen_Bogus_Minimap_Name")
 
 # Menfolk: layout of the city screen: name -> (x, y, width, height), see setCityLayout
@@ -1916,7 +1917,7 @@ class CvMainInterface:
 		elif MAP_MANAGMENT_PANEL_UP:
 			aTexts.append(("CityHeadList", localText.getText("TXT_KEY_CONCEPT_SETTLEMENTS", ()), CvUtil.FONT_LEFT_JUSTIFY, iListX + iPad, iListY))
 			aTexts.append(("CityHeadWork", pCity.getName(), CvUtil.FONT_LEFT_JUSTIFY, iWorkX + iPad, iWorkY))
-		for szName in ("CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue"):
+		for szName in CITY_HEADINGS:
 			screen.hide(szName)
 		for szName, szText, iJustify, iX, iY in aTexts:
 			screen.setLabel(szName, "Background", self.setFontSize(u"<color=215,180,110>" + szText + u"</color>", 0), iJustify, iX, iY + STACK_BAR_HEIGHT / 4, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
@@ -1975,6 +1976,8 @@ class CvMainInterface:
 		screen.hide("ExportLabel")
 		screen.hide("CityBuildQueue")
 		screen.hide("EmphasizeTable")
+		for szName in CITY_HEADINGS: # (also when the city is left from the construction list)
+			screen.hide(szName)
 
 		self.setMinimapButtonVisibility(False)
 		screen.hideList(ACTION_BUTTON_HIDE)
