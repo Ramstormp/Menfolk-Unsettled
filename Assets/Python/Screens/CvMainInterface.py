@@ -578,8 +578,8 @@ class CvMainInterface:
 		return "<font=" + str(size) + ">" + Text + "</font>"
 
 	# Menfolk: the areas of the city screen. All boxes stand on one grid with the same small gap between them. Below the title a strip with
-	# the bars and buttons, at the bottom the goods and the transport button. Between them the large area (the buildings on the scroll, or
-	# the map, or ships, or orders), and on the right a column that is the same in every view: the land around the city and the garrison
+	# the bars and buttons, at the bottom the goods. Between them the large area (the buildings on the scroll, or
+	# the map, or ships, or orders), and on the right a column that is the same in every view: the land around the city, the garrison and the transports
 	def setCityLayout( self ):
 		iGap = max(4, xResolution / 266)
 		iTop = CITY_TITLE_BAR_HEIGHT + 2
@@ -625,19 +625,16 @@ class CvMainInterface:
 		CITY["TileR"] = (iColumnX, iMainY, iColumn, iLand)
 		iY = iMainY + iLand + iGap
 		iHeight = iBandY - iGap - iY
-		CITY["GarrisonR"] = (iColumnX, iY, iColumn, iHeight)
-		CITY["Garrison"] = (iColumnX + 4, iY + 4, iColumn - 8, iHeight - 8)
-
-		# goods and transport; in the view of the ships the goods reach higher
-		# the goods get nearly the whole width, so that the icons are large; the button of the transports is small
-		iShip = yResolution * 17 / 100
-		CITY["Transport"] = (xResolution - iGap - iShip, iBandY, iShip, iBandHeight)
-		CITY["GoodsBox"] = (iGap, iBandY, xResolution - iGap * 3 - iShip, iBandHeight)
-		CITY["BigTransport"] = (iColumnX, iBandY, iColumn, iBandHeight)
-		iBig = yResolution * 33 / 100
-		iBigY = yResolution - iGap - iBig
-		CITY["BigGoodsBox"] = (iGap, iBigY, iMainWidth, iBig)
-		CITY["ShipsBox"] = (iGap, iMainY, iMainWidth, iBigY - iGap - iMainY)
+		# below the land the garrison and, right of it, the transports; the goods have the whole width at the bottom, in every view
+		iShip = iColumn * 57 / 100
+		CITY["GarrisonR"] = (iColumnX, iY, iColumn - iShip - iGap, iHeight)
+		iText = STACK_BAR_HEIGHT * 9 / 10 + 2 # the heading
+		CITY["Garrison"] = (iColumnX + 4, iY + iText, iColumn - iShip - iGap - 8, iHeight - iText - 4)
+		CITY["Transport"] = (iColumnX + iColumn - iShip, iY, iShip, iHeight)
+		CITY["BigTransport"] = CITY["Transport"]
+		CITY["GoodsBox"] = (iGap, iBandY, xResolution - iGap * 2, iBandHeight)
+		CITY["BigGoodsBox"] = CITY["GoodsBox"]
+		CITY["ShipsBox"] = (iGap, iMainY, iMainWidth, iMainHeight)
 		for szKey in ("Goods", "BigGoods", "Ships"):
 			iX, iY, iWidth, iHeight = CITY[szKey + "Box"]
 			CITY[szKey] = (iX + iGap, iY + iGap, iWidth - iGap * 2, iHeight - iGap * 2)
@@ -744,10 +741,6 @@ class CvMainInterface:
 		self.addCityBackground(screen, "CityLandLeft", szPlanks, (0, iY, iX, iLowY - iY))
 		self.addCityBackground(screen, "CityLandRight", szPlanks, (iRight, iY, xResolution - iRight, iLowY - iY))
 		self.addCityBackground(screen, "CityLowBackground", szPlanks, CITY["Low"])
-		if CITY["Shade"] > 20:
-			szShade = "Art/Interface/Screens/City_Management/Menfolk_shade.dds"
-			self.addCityBackground(screen, "CityLandShadeL", szShade, (iX, iY, CITY["Shade"], iHeight))
-			self.addCityBackground(screen, "CityLandShadeR", szShade, (iRight - CITY["Shade"], iY, CITY["Shade"], iHeight))
 		szEdge = "Art/Interface/Screens/City_Management/Menfolk_edge.dds"
 		self.addCityBackground(screen, "CityLandEdge0", szEdge, (iX, iY, iWidth, 2))
 		self.addCityBackground(screen, "CityLandEdge1", szEdge, (iX, iY + iHeight - 2, iWidth, 2))
@@ -1222,6 +1215,8 @@ class CvMainInterface:
 		iX, iY, iWidth, iHeight = CITY["Garrison"]
 		screen.addScrollPanel("CityGarrisonPanel", u"", iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_EMPTY, False, WidgetTypes.WIDGET_EJECT_CITIZEN, -1, -1 )
 		self.appendtoHideState(screen, "CityGarrisonPanel", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
+		screen.setLabel("CityGarrisonTitle", "Background", self.setFontSize(u"<color=235,222,190>" + localText.getText("TXT_KEY_GARRISON_PANEL", ()) + u"</color>", 0), CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth / 2, CITY["GarrisonR"][1] + 4, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_EJECT_CITIZEN, -1, -1)
+		self.appendtoHideState(screen, "CityGarrisonTitle", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 		iX, iY, iWidth, iHeight = CITY["Ships"]
 		screen.addScrollPanel("CityTransportPanel", u"", iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_EMPTY, False, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
@@ -2695,11 +2690,12 @@ class CvMainInterface:
 			if (pLoopUnit and pLoopUnit.getOwner() == pHeadSelectedCity.getOwner() and pLoopUnit.cargoSpace() == 0 and pLoopUnit.getYield() == YieldTypes.NO_YIELD and pLoopUnit.getTransportUnit().isNone()):
 				aiGarrison.append(i)
 
-		iWidth = CITY["Garrison"][2] - SMALL_BUTTON_SIZE
+		iWidth = CITY["Garrison"][2] - 4
 		iHeight = CITY["Garrison"][3]
 		iAll = len(apWaiting) + len(aiGarrison)
 		iStepY = self.PLOT_LIST_HEALTH_BAR_SHORTENING_CORRECTION
 		GarrisonButtonSize = LARGE_BUTTON_SIZE
+		bFits = False
 		for iTry in range(3, 16):
 			iSize = iWidth / iTry
 			if iSize > yResolution * 8 / 100:
@@ -2708,17 +2704,15 @@ class CvMainInterface:
 				break
 			if ((iAll + iTry - 1) / iTry) * (iSize + iStepY) + 4 <= iHeight:
 				GarrisonButtonSize = iSize
+				bFits = True
 				break
+		if not bFits:
+			iWidth -= SMALL_BUTTON_SIZE # (the scroll bar)
 		iColumns = max(1, iWidth / GarrisonButtonSize)
-
-		if iAll == 0:
-			screen.setLabelAt("CityGarrisonLabel", szPanel, self.setFontSize(localText.getText("TXT_KEY_CITY_VIEW_WAITING", ()), -1), CvUtil.FONT_CENTER_JUSTIFY, CITY["Garrison"][2] / 2, iHeight / 3, -1.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_EJECT_CITIZEN, -1, -1 )
-			screen.show("CityGarrisonLabel")
-		else:
-			screen.hide("CityGarrisonLabel")
+		iGarrisonX = 2 + (iWidth - iColumns * GarrisonButtonSize) / 2 # the rows stand in the middle, as in PTSD
 
 		for iPosition in range(iAll):
-			cityGarrisonX = (iPosition % iColumns) * GarrisonButtonSize + SMALL_BUTTON_SIZE / 4
+			cityGarrisonX = (iPosition % iColumns) * GarrisonButtonSize + iGarrisonX
 			cityGarrisonY = 2 + (iPosition / iColumns) * (GarrisonButtonSize + iStepY)
 			if iPosition < len(apWaiting):
 				pCitizen = apWaiting[iPosition]
@@ -3325,21 +3319,16 @@ class CvMainInterface:
 		iCount = max(1, len(aiGoods))
 		iLine = STACK_BAR_HEIGHT * 3 / 4
 		# the numbers on the right of the icon; as many rows as give the largest icons
-		if self.iCityView == VIEW_SHIPS:
-			iAreaX, iAreaY, iAreaWidth, iAreaHeight = CITY["BigGoods"]
-			iMostRows = 6
-			iLargest = yResolution * 45 / 1000
-		else:
-			iAreaX, iAreaY, iAreaWidth, iAreaHeight = CITY["Goods"]
-			iMostRows = 4
-			iLargest = yResolution * 42 / 1000
+		iAreaX, iAreaY, iAreaWidth, iAreaHeight = CITY["Goods"]
+		iMostRows = 4
+		iLargest = yResolution * 42 / 1000
 		iFont = 0
 		iIcon = 0
 		for iTry in range(2, iMostRows + 1):
 			iTryColumns = max(8, (iCount + iTry - 1) / iTry)
 			iTryWidth = min(iAreaWidth / iTryColumns, yResolution * 14 / 100)
 			iSize = max(8, min(iTryWidth * 52 / 100, max(iTryWidth * 40 / 100, iTryWidth - STACK_BAR_HEIGHT * 17 / 10), iAreaHeight / iTry - 4, iLargest))
-			if iSize > iIcon or (iSize == iIcon and self.iCityView == VIEW_SHIPS and iAreaHeight / iTry >= iLargest * 3 / 2): # (fills the large box evenly)
+			if iSize > iIcon:
 				iIcon = iSize
 				iRows = iTry
 				iColumns = iTryColumns
@@ -3885,14 +3874,21 @@ class CvMainInterface:
 		screen.setText("CityViewText" + str(VIEW_SHIPS), "Background", self.setFontSize(u"<color=235,222,190>" + pShown.getName() + u"</color>", 0), CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth / 2, CITY[szTile][1] + 4, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
 		iText = STACK_BAR_HEIGHT
 
-		# the orders at the bottom: the small button has room for three, the way to Europe first
+		# the orders at the bottom, as many as there is room for, the way to Europe first
 		aOrders = []
 		for iOrder in (3, 1, 2, 0, 4, 5):
 			if pShown.getCityOrderState(iOrder) != 0:
 				aOrders.append(iOrder)
-		if szTile == "Transport":
-			aOrders = aOrders[:3]
-		iButton = min(iWidth / max(3, len(aOrders)), yResolution * 58 / 1000, iHeight * 38 / 100)
+		# in a wide box the ship has the whole height on the left, in a narrow one the orders lie below it
+		bWide = (iWidth > iHeight * 3 / 2)
+		iOrderX = iX
+		iOrderWidth = iWidth
+		if bWide:
+			iIcon = min(iHeight, iWidth * 37 / 100)
+			iOrderX += iIcon + 8
+			iOrderWidth -= iIcon + 8
+		iButton = min(iOrderWidth / 3, yResolution * 58 / 1000, iHeight * 46 / 100)
+		aOrders = aOrders[:max(3, iOrderWidth / iButton)]
 		iHeight -= iButton
 		dArt = {}
 		for tOrder in SHIP_ORDERS_LEFT + SHIP_ORDERS_RIGHT:
@@ -3900,9 +3896,10 @@ class CvMainInterface:
 		iMargin = iButton * SHIP_ORDER_MARGIN / 100
 		aOrderButtons = []
 		for i in range(len(aOrders)):
-			iButtonX = iX + (iWidth - len(aOrders) * iButton) / 2 + i * iButton
+			iButtonX = iOrderX + (iOrderWidth - len(aOrders) * iButton) / 2 + i * iButton
 			aOrderButtons.append((aOrders[i], "CityTransportOrder" + str(i), "Art/Interface/Game Hud/Actions/" + dArt[aOrders[i]], iButtonX, iY + iHeight))
-		iIcon = min(iHeight, iWidth * 45 / 100, yResolution * 8 / 100)
+		if not bWide:
+			iIcon = min(iHeight, iWidth * 45 / 100, yResolution * 8 / 100)
 
 		# the hold of the ship
 		aszCargo = []
@@ -3915,9 +3912,12 @@ class CvMainInterface:
 		iHoldX = iX + iIcon + 12
 		iHoldWidth = iWidth - iIcon - 14
 		iHoldHeight = iHeight
-		if iShips > 1:
-			iHoldHeight -= iText
-		iIcon = min(iIcon, iHoldHeight)
+		if bWide:
+			iHoldX = iOrderX
+			iHoldWidth = iOrderWidth
+			iHoldHeight -= 4
+		if not bWide:
+			iIcon = min(iIcon, iHoldHeight)
 		iCell = 0
 		for iTry in range(1, 5):
 			iSize = min(iHoldWidth / ((iSpace + iTry - 1) / iTry), iHoldHeight / iTry, iIcon * 6 / 10)
@@ -3929,7 +3929,10 @@ class CvMainInterface:
 		iMove = (iHoldWidth - iColumns * iCell) / 2 # ship and hold in the middle of the box
 		iHoldX += iMove
 		iHoldWidth = iColumns * iCell
-		aPictures = [("CityTransportShip", pShown.getButton(), iX + iMove, iY + (iHoldHeight - iIcon) / 2, iIcon)]
+		if bWide:
+			aPictures = [("CityTransportShip", pShown.getButton(), iX, iY + (iHeight + iButton - iIcon) / 2, iIcon)]
+		else:
+			aPictures = [("CityTransportShip", pShown.getButton(), iX + iMove, iY + (iHoldHeight - iIcon) / 2, iIcon)]
 		for i in range(iSpace):
 			iCellX = iHoldX + (i % iColumns) * iCell
 			iCellY = iHoldY + (i / iColumns) * iCell
@@ -3940,11 +3943,12 @@ class CvMainInterface:
 			screen.setImageButton(szName, szArt, iPictureX, iPictureY, iSize, iSize, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
 			HideList.append(szName)
 		if iShips > 1:
-			iTextY = iY + iHeight - iText
-			screen.setText("CityTransportMore", "Background", self.setFontSize(u"<color=235,222,190>%d / %d</color>" % (iPosition + 1, iShips), -1), CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth / 2 - iText / 2, iTextY, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, SHIP_NEXT, -1)
+			iTextY = CITY[szTile][1] + 4 # beside the name
+			iTextX = iX + iWidth - iText * 2
+			screen.setText("CityTransportMore", "Background", self.setFontSize(u"<color=235,222,190>%d / %d</color>" % (iPosition + 1, iShips), -1), CvUtil.FONT_RIGHT_JUSTIFY, iTextX + iText * 8 / 10, iTextY, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, SHIP_NEXT, -1)
 			screen.show("CityTransportMore")
 			HideList.append("CityTransportMore")
-			screen.setImageButton("CityTransportNext", "Art/Interface/Screens/City_Management/ArrowRIGHT.dds", iX + iWidth / 2 + iText, iTextY - 2, iText + 2, iText + 2, WidgetTypes.WIDGET_GENERAL, SHIP_NEXT, -1)
+			screen.setImageButton("CityTransportNext", "Art/Interface/Screens/City_Management/ArrowRIGHT.dds", iTextX + iText, iTextY - 2, iText, iText, WidgetTypes.WIDGET_GENERAL, SHIP_NEXT, -1)
 			HideList.append("CityTransportNext")
 		for iOrder, szName, szArt, iButtonX, iButtonY in aOrderButtons:
 			screen.setImageButton(szName, szArt, iButtonX - iMargin, iButtonY - iMargin, iButton + iMargin * 2, iButton + iMargin * 2, WidgetTypes.WIDGET_CITY_VIEW, SHIP_ORDER_FIRST + iOrder, self.iShownShip)
@@ -5081,7 +5085,7 @@ class CvMainInterface:
 			return
 		iView = self.iCityView
 		bLand = iView == VIEW_LAND
-		for szName, bVisible in (("CityViewBackground", not bLand), ("CityLandTop", bLand), ("CityLandLeft", bLand), ("CityLandRight", bLand), ("CityLandShadeL", bLand), ("CityLandShadeR", bLand),
+		for szName, bVisible in (("CityViewBackground", not bLand), ("CityLandTop", bLand), ("CityLandLeft", bLand), ("CityLandRight", bLand), 
 				("CityLandEdge0", bLand), ("CityLandEdge1", bLand), ("CityLandEdge2", bLand), ("CityLandEdge3", bLand),
 				("CityFrameTileL", iView in (VIEW_LAND, VIEW_SHIPS)), ("CityFrameGoodsBox", iView != VIEW_SHIPS), ("CityFrameBigGoodsBox", iView == VIEW_SHIPS), ("CityFrameTransport", iView != VIEW_SHIPS), ("CityFrameBigTransport", iView == VIEW_SHIPS), ("CityBandGoodsHead", iView != VIEW_SHIPS), ("CityBandBigGoodsHead", iView == VIEW_SHIPS),
 				("CityFrameShipsBox", iView == VIEW_SHIPS), ("CityFrameOrdersBox", iView == VIEW_BUILDINGS), ("CityScroll", iView == VIEW_BUILDINGS),

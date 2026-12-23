@@ -1599,12 +1599,7 @@ void CvGame::updateColoredPlots()
 						gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), color, PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_BASE);
 					}
 
-					if (pLoopPlot->getWorkingCity() != pHeadSelectedCity)
-					{
-						NiColorA color(GC.getColorInfo(COLOR_WARNING_TEXT).getColor());
-						color.a = 0.7f;
-						gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), color, PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_BASE);
-					}
+					// Menfolk: no red circles on the plots this city cannot use, the map is calmer without them
 				}
 			}
 		}
