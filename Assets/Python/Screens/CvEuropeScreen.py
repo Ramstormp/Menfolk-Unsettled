@@ -13,6 +13,7 @@ import CvUtil
 import ScreenInput
 import CvScreenEnums
 import sdToolKit
+import CvGoodsSort
 import random # R&R, vetiarvind, Navigation sectors
 
 # globals
@@ -321,6 +322,16 @@ class CvEuropeScreen:
 
 		# Dock
 		screen.addScrollPanel("DockList", u"", self.DOCK_X, self.DOCK_Y, self.DOCK_W, self.DOCK_H, PanelStyles.PANEL_STYLE_MAIN, False, WidgetTypes.WIDGET_DOCK, -1, -1 )
+		# Menfolk: the front posts of the dock once more, over the units that stand on it. They are cut out of the background picture
+		# (1026 x 1020), which is stretched over the screen
+		szPost = "Art/Interface/Screens/Europe/dock_post"
+		if self.iThisWinter:
+			szPost += "_winter"
+		for iPost, iPostX in ((0, 640), (1, 861)):
+			iX = self.XResolution * iPostX / 1026
+			iY = self.YResolution * 340 / 1020
+			screen.addDDSGFC("DockPost" + str(iPost), szPost + str(iPost) + ".dds", iX, iY, self.XResolution * (iPostX + 32) / 1026 - iX, self.YResolution * 468 / 1020 - iY, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.setHitTest("DockPost" + str(iPost), HitTestTypes.HITTEST_NOHIT)
 
 		# Messages
 		self.iCounter = self.TRADE_X
@@ -665,6 +676,9 @@ class CvEuropeScreen:
 		iX = self.BOX_X
 		## R&R, Robert Surcouf,	 Multiple rows of Yields if necessary START
 		iY = self.BOX_Y -10
+		# Menfolk: the goods in the chosen order, and the buttons for it above them
+		self.YieldList = CvGoodsSort.sortGoods(self.YieldList, self.playerEurope.getEuropeWarehouseStock, self.playerEurope.getYieldBuyPrice)
+		CvGoodsSort.drawSortBand(screen, iX, self.BOX_Y - 34, 22)
 		for iYield in self.YieldList:
 			kYield = gc.getYieldInfo(iYield)
 			iStock = self.playerEurope.getEuropeWarehouseStock(iYield) #PTSD
@@ -779,6 +793,11 @@ class CvEuropeScreen:
 		constStrWest = "DialogMap" + "West"
 		## R&R, vetiarvind, Navigation sectors - END
 		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED):
+			if CvGoodsSort.isSortButton(inputClass):
+				CvGoodsSort.clickSortButton(inputClass)
+				self.drawContents()
+				return 0
+
 			if (inputClass.getButtonType() == WidgetTypes.WIDGET_PLAYER_HURRY):
 				self.setSound(UNIT_SOUND_SELECT)
 

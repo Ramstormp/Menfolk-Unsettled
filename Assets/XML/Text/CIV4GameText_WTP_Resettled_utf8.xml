@@ -1070,4 +1070,136 @@
 		<Russian>Placing %s1: click a lit place. (Click here to stop.)</Russian>
 		<Hungarian>Placing %s1: click a lit place. (Click here to stop.)</Hungarian>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GOODS_SORT</Tag>
+		<English>Sort by:</English>
+		<Portuguese>Sort by:</Portuguese>
+		<French>Trier par :</French>
+		<German>Sortieren:</German>
+		<Italian>Sort by:</Italian>
+		<Spanish>Sort by:</Spanish>
+		<Russian>Sort by:</Russian>
+		<Hungarian>Sort by:</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GOODS_SORT_TYPE</Tag>
+		<English>Type</English>
+		<Portuguese>Type</Portuguese>
+		<French>Type</French>
+		<German>Art</German>
+		<Italian>Type</Italian>
+		<Spanish>Type</Spanish>
+		<Russian>Type</Russian>
+		<Hungarian>Type</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GOODS_SORT_AMOUNT</Tag>
+		<English>Amount</English>
+		<Portuguese>Amount</Portuguese>
+		<French>Quantité</French>
+		<German>Menge</German>
+		<Italian>Amount</Italian>
+		<Spanish>Amount</Spanish>
+		<Russian>Amount</Russian>
+		<Hungarian>Amount</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GOODS_SORT_PRICE</Tag>
+		<English>Price</English>
+		<Portuguese>Price</Portuguese>
+		<French>Prix</French>
+		<German>Preis</German>
+		<Italian>Price</Italian>
+		<Spanish>Price</Spanish>
+		<Russian>Price</Russian>
+		<Hungarian>Price</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GOODS_SORT_NAME</Tag>
+		<English>Name</English>
+		<Portuguese>Name</Portuguese>
+		<French>Nom</French>
+		<German>Name</German>
+		<Italian>Name</Italian>
+		<Spanish>Name</Spanish>
+		<Russian>Name</Russian>
+		<Hungarian>Name</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GOODS_SORT_CHANGE</Tag>
+		<English>Change</English>
+		<Portuguese>Change</Portuguese>
+		<French>Variation</French>
+		<German>Änderung</German>
+		<Italian>Change</Italian>
+		<Spanish>Change</Spanish>
+		<Russian>Change</Russian>
+		<Hungarian>Change</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GOODS_SORT_ALL</Tag>
+		<English>Show all</English>
+		<Portuguese>Show all</Portuguese>
+		<French>Tout afficher</French>
+		<German>Alle zeigen</German>
+		<Italian>Show all</Italian>
+		<Spanish>Show all</Spanish>
+		<Russian>Show all</Russian>
+		<Hungarian>Show all</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BUILD_TITLE</Tag>
+		<English>Can be built</English>
+		<Portuguese>Can be built</Portuguese>
+		<French>Constructions possibles</French>
+		<German>Kann gebaut werden</German>
+		<Italian>Can be built</Italian>
+		<Spanish>Can be built</Spanish>
+		<Russian>Can be built</Russian>
+		<Hungarian>Can be built</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BUILD_NEEDS</Tag>
+		<English>Materials</English>
+		<Portuguese>Materials</Portuguese>
+		<French>Matériaux</French>
+		<German>Material</German>
+		<Italian>Materials</Italian>
+		<Spanish>Materials</Spanish>
+		<Russian>Materials</Russian>
+		<Hungarian>Materials</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BUILD_TURNS</Tag>
+		<English>Turns</English>
+		<Portuguese>Turns</Portuguese>
+		<French>Tours</French>
+		<German>Runden</German>
+		<Italian>Turns</Italian>
+		<Spanish>Turns</Spanish>
+		<Russian>Turns</Russian>
+		<Hungarian>Turns</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BUILD_NEXT</Tag>
+		<English>Next in line</English>
+		<Portuguese>Next in line</Portuguese>
+		<French>Ensuite</French>
+		<German>Als Nächstes</German>
+		<Italian>Next in line</Italian>
+		<Spanish>Next in line</Spanish>
+		<Russian>Next in line</Russian>
+		<Hungarian>Next in line</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BUILD_NOTHING</Tag>
+		<English>Nothing is being built</English>
+		<Portuguese>Nothing is being built</Portuguese>
+		<French>Aucune construction en cours</French>
+		<German>Es wird nichts gebaut</German>
+		<Italian>Nothing is being built</Italian>
+		<Spanish>Nothing is being built</Spanish>
+		<Russian>Nothing is being built</Russian>
+		<Hungarian>Nothing is being built</Hungarian>
+	</TEXT>
 </Civ4GameText>

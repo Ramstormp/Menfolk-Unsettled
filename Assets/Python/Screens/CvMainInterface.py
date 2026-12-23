@@ -11,6 +11,7 @@ from CvPythonExtensions import *
 import CvUtil
 import ScreenInput
 import CvScreenEnums
+import CvGoodsSort
 # Achievements START
 import CvScreensInterface
 # Achievements END
@@ -200,7 +201,7 @@ VIEW_ORDERS = 3 # construction list, governor, city list
 VIEW_STOP_PLACING = 9
 
 # Menfolk: what is only shown in the view of the construction list, the governor and the city list
-CITY_ORDER_WIDGETS = ("CityBuildingSelectionMultiList", "AutomateProduction", "HurryGold", "EmphasizeTable", "CityBuildQueue", "InterfaceUnitModel", "CityList", "TradeRouteText", "ImportTradeRouteText", "ExportTradeRouteText", "ImportButton", "ExportButton", "ImportLabel", "ExportLabel", "TeacherListButton", "CustomHouseButton", "DomesticMarketButton", "MapHighlightButton", "BuildHighlightButton", "GovernorHighlightButton", "_FXS_Screen_Bogus_Minimap_Name")
+CITY_ORDER_WIDGETS = ("CityBuildList", "CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "AutomateProduction", "HurryGold", "EmphasizeTable", "CityBuildQueue", "InterfaceUnitModel", "CityList", "TradeRouteText", "ImportTradeRouteText", "ExportTradeRouteText", "ImportButton", "ExportButton", "ImportLabel", "ExportLabel", "TeacherListButton", "CustomHouseButton", "DomesticMarketButton", "MapHighlightButton", "BuildHighlightButton", "GovernorHighlightButton", "_FXS_Screen_Bogus_Minimap_Name")
 
 # Menfolk: layout of the city screen: name -> (x, y, width, height), see setCityLayout
 CITY = {}
@@ -536,7 +537,7 @@ class CvMainInterface:
 		iTop = CITY_TITLE_BAR_HEIGHT + 2
 		iStripHeight = STACK_BAR_HEIGHT * 3 / 2 + 4
 		iMainY = iTop + iStripHeight + iGap
-		iBandHeight = yResolution * 16 / 100
+		iBandHeight = yResolution * 18 / 100
 		iBandY = yResolution - iGap - iBandHeight
 		iMainHeight = iBandY - iGap - iMainY
 		iColumn = min(xResolution * 31 / 100, iMainHeight * 75 / 100)
@@ -550,7 +551,7 @@ class CvMainInterface:
 		# the strip: production | rebels | buttons
 		iButton = iStripHeight - 10
 		iStep = iButton * 5 / 4
-		iX = xResolution - iGap * 2 - iStep * 7
+		iX = xResolution - iGap * 2 - iStep * 6
 		CITY["Buttons"] = (iX, iTop + 5, iButton, iStep) # one row, the last value is the distance of the buttons
 		iBars = iX - iGap * 6
 		iY = iTop + (iStripHeight - STACK_BAR_HEIGHT) / 2
@@ -589,18 +590,38 @@ class CvMainInterface:
 		for szKey in ("Goods", "BigGoods", "Ships"):
 			iX, iY, iWidth, iHeight = CITY[szKey + "Box"]
 			CITY[szKey] = (iX + iGap, iY + iGap, iWidth - iGap * 2, iHeight - iGap * 2)
+			if szKey != "Ships":
+				# the band with the ways to sort the goods
+				iHead = STACK_BAR_HEIGHT + 6
+				CITY[szKey + "Head"] = (iX + 4, iY + 4, iWidth - 8, iHead)
+				CITY[szKey] = (iX + iGap, iY + iHead + 6, iWidth - iGap * 2, iHeight - iHead - 10)
 		iX, iY, iWidth, iHeight = CITY["Ships"]
 		CITY["Ships"] = (iX + iTown + iGap, iY, iWidth - iTown - iGap, iHeight)
 
 		# construction list, governor, city list
-		iY = iMainY + iGap * 2
-		iHeight = iMainHeight - iGap * 4
-		iList = iMainWidth * 50 / 100
-		CITY["List"] = (iGap * 3, iY, iList, iHeight)
-		CITY["Work"] = (iGap * 5 + iList, iY, iMainWidth - iList - iGap * 6, iHeight)
+		iList = iMainWidth * 60 / 100
+		# two boxes side by side, each with a dark band for its heading at the top
+		iHead = STACK_BAR_HEIGHT * 5 / 4
+		CITY["ListBox"] = (iGap, iMainY, iList, iMainHeight)
+		CITY["WorkBox"] = (iGap * 2 + iList, iMainY, iMainWidth - iList - iGap, iMainHeight)
+		for szKey in ("List", "Work"):
+			iX, iY, iWidth, iHeight = CITY[szKey + "Box"]
+			CITY[szKey + "Head"] = (iX + 4, iY + 4, iWidth - 8, iHead)
+			CITY[szKey] = (iX + iGap, iY + iHead + 4 + iGap, iWidth - iGap * 2, iHeight - iHead - 4 - iGap * 2)
+		# in the right box: the picture of the project with the two buttons left of it, below it what comes next
+		iX, iY, iWidth, iHeight = CITY["Work"]
+		iPicture = iHeight * 52 / 100
+		CITY["Picture"] = (iX + iButton + iGap * 2, iY, iWidth - iButton - iGap * 2, iPicture)
+		CITY["WorkButtons"] = (iX + iGap / 2, iY + iGap / 2, iButton)
+		CITY["QueueHead"] = (CITY["WorkHead"][0], iY + iPicture + iGap, CITY["WorkHead"][2], iHead)
+		iTop = iPicture + iHead + iGap * 2
+		CITY["Queue"] = (iX, iY + iTop, iWidth, iHeight - iTop)
 		iTable = iMainWidth * 28 / 100
-		CITY["Emphasize"] = (iGap * 3, iY, iTable, iHeight)
-		CITY["Trade"] = (iGap * 5 + iTable, iY, iMainWidth - iTable - iGap * 6, iHeight)
+		CITY["EmphasizeBox"] = (iGap, iMainY, iTable, iMainHeight)
+		CITY["TradeBox"] = (iGap * 2 + iTable, iMainY, iMainWidth - iTable - iGap, iMainHeight)
+		for szKey in ("Emphasize", "Trade"):
+			iX, iY, iWidth, iHeight = CITY[szKey + "Box"]
+			CITY[szKey] = (iX + iGap, iY + iGap, iWidth - iGap * 2, iHeight - iGap * 2)
 
 	# Menfolk: position of the buttons in the strip
 	def getCityButton( self, iGroup, iIndex ):
@@ -634,6 +655,7 @@ class CvMainInterface:
 		self.iUpgradeCity = -1
 		self.tTownKey = None
 		self.tGoodsKey = None
+		self.aszGoodsHead = []
 
 		self.TableYields = []
 		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
@@ -680,8 +702,10 @@ class CvMainInterface:
 		self.addCityBackground(screen, "CityLandEdge1", szEdge, (iX, iY + iHeight - 2, iWidth, 2))
 		self.addCityBackground(screen, "CityLandEdge2", szEdge, (iX, iY, 2, iHeight))
 		self.addCityBackground(screen, "CityLandEdge3", szEdge, (iRight - 2, iY, 2, iHeight))
-		for szBox in ("OrdersBox", "ShipsBox", "Strip", "TileR", "TileL", "GarrisonR", "GoodsBox", "BigGoodsBox", "Transport"):
+		for szBox in ("OrdersBox", "ListBox", "WorkBox", "EmphasizeBox", "TradeBox", "ShipsBox", "Strip", "TileR", "TileL", "GarrisonR", "GoodsBox", "BigGoodsBox", "Transport"):
 			self.addCityBox(screen, "CityFrame" + szBox, CITY[szBox])
+		for szBand in ("GoodsHead", "BigGoodsHead", "ListHead", "WorkHead", "QueueHead", "Picture"):
+			self.addCityBackground(screen, "CityBand" + szBand, "Art/Interface/Screens/City_Management/Menfolk_shade.dds", CITY[szBand])
 		self.addCityBackground(screen, "CityScroll", ArtFileMgr.getInterfaceArtInfo("INTERFACE_SCROLL_BG").getPath(), CITY["Scroll"])
 
 	# CITY FRAMING PANELS
@@ -711,12 +735,12 @@ class CvMainInterface:
 			self.appendtoHideState(screen, szTab + "HighlightButton", HIDE_TYPE_CITY, HIDE_LEVEL_ALL)
 			iRow += 1
 
-	# CITY BUILDING MULTILIST
-		self.BOTTOM_BUTTON_ROWS = 3
-
+	# CITY BUILDING LIST
+		# Menfolk: a list with names, filled by updateBuildList
+		self.tBuildList = None
 		iX, iY, iWidth, iHeight = CITY["List"]
-		screen.addMultiListControlGFC("CityBuildingSelectionMultiList", u"", iX, iY, iWidth, iHeight, self.BOTTOM_BUTTON_ROWS, BOTTOM_BUTTON_SIZE, BOTTOM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD )
-		self.appendtoHideState(screen, "CityBuildingSelectionMultiList", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
+		screen.addTableControlGFC("CityBuildList", 3, iX, iY, iWidth, iHeight, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
+		self.appendtoHideState(screen, "CityBuildList", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 		screen.addDDSGFC("MapCityLeftPanelShadow", "Art/Interface/Game Hud/shadow_box_2.dds", 0, DOMESTIC_ADVISOR_HEIGHT, MINIMAP_WIDTH, DOMESTIC_ADVISOR_SPACE - LOWER_SADDLE_HEIGHT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		screen.hide("MapCityLeftPanelShadow")
@@ -924,9 +948,8 @@ class CvMainInterface:
 			screen.setImageButton("DesyncButton", "pink", 100, 100, 100, 100, WidgetTypes.WIDGET_NETWORK_DESYNC, -1, -1)
 
 	# AUTOMATE PRODUCTION & CITIZEN BUTTON
-		iX, iY, iWidth, iHeight = CITY["Work"]
-		iSize = CITY["Buttons"][2]
-		screen.addCheckBoxGFC("AutomateProduction", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_AUTOMATE_PRODUCTION").getPath(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath(), iX + iSize * 5 / 4, iY, iSize, iSize, WidgetTypes.WIDGET_AUTOMATE_PRODUCTION, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL )
+		iX, iY, iSize = CITY["WorkButtons"]
+		screen.addCheckBoxGFC("AutomateProduction", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_AUTOMATE_PRODUCTION").getPath(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath(), iX, iY + iSize * 5 / 4, iSize, iSize, WidgetTypes.WIDGET_AUTOMATE_PRODUCTION, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL )
 		self.appendtoHideState(screen, "AutomateProduction", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 		iX, iY, iSize = self.getCityButton(0, 0)
@@ -1115,8 +1138,7 @@ class CvMainInterface:
 				self.aiTownOrder.append(iSpecial)
 
 	# BUTTONS
-		iX, iY, iWidth, iHeight = CITY["Work"]
-		iSize = CITY["Buttons"][2]
+		iX, iY, iSize = CITY["WorkButtons"]
 		screen.setImageButton("HurryGold", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_PURCHASE_UNIT").getPath(), iX, iY, iSize, iSize, WidgetTypes.WIDGET_HURRY, HurryTypes.HURRY_GOLD, -1)
 		self.appendtoHideState(screen, "HurryGold", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
@@ -1140,12 +1162,6 @@ class CvMainInterface:
 	# EXIT BUTTON
 		screen.setText("CityExitText", "", u"<font=4>" + localText.getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + u"</font>", CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 10, CITY_TITLE_BAR_HEIGHT / 12, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 		self.appendtoHideState(screen, "CityExitText", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
-
-	#Erik Resource table toggle Yields
-		iX, iY, iSize = self.getCityButton(1, 3)
-		screen.setImageButton("ShowOrHideYields", ArtFileMgr.getInterfaceArtInfo("INTERFACE_SHOW_OR_HIDE_YIELDS").getPath(), iX, iY, iSize, iSize, WidgetTypes.WIDGET_HELP_SHOW_OR_HIDE_YIELDS, -1, -1)
-		self.drawShowAllYields()
-		self.appendtoHideState(screen, "ShowOrHideYields", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 	# GROWTH EMPHASIZE/DEMPHASIZE
 		#screen.setImageButton("AvoidGrowth", ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath(), 0, CITY_TITLE_BAR_HEIGHT / 10, ScrollButtonSize, ScrollButtonSize, WidgetTypes.WIDGET_EMPHASIZE, -1, AVOID_GROWTH)
@@ -1717,6 +1733,134 @@ class CvMainInterface:
 
 		return 0
 
+	# Menfolk: what can be built, as a list: picture and name, the goods needed, the turns. First what can be started now, then in grey what
+	# lacks something (the help text tells what). The table is only made anew if something has changed, so it keeps its scroll position
+	def updateBuildList( self, pCity ):
+		kCivilization = gc.getCivilizationInfo(pCity.getCivilizationType())
+		pPlayer = gc.getPlayer(pCity.getOwner())
+		aiQueued = [[], [], []]
+		for i in range(CyInterface().getNumOrdersQueued()):
+			iType = CyInterface().getOrderNodeType(i)
+			for iKind, eOrder in ((0, OrderTypes.ORDER_CONSTRUCT), (1, OrderTypes.ORDER_TRAIN), (2, OrderTypes.ORDER_CONVINCE)):
+				if iType == eOrder:
+					aiQueued[iKind].append(CyInterface().getOrderNodeData1(i))
+
+		aSections = []
+		aRows = []
+		for i in range(gc.getNumBuildingClassInfos()):
+			iBuilding = kCivilization.getCivilizationBuildings(i)
+			if iBuilding != BuildingTypes.NO_BUILDING and pCity.canConstruct(iBuilding, False, True, False):
+				kBuilding = gc.getBuildingInfo(iBuilding)
+				bCan = pCity.canConstruct(iBuilding, False, False, False)
+				aiCost = []
+				for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+					aiCost.append(pCity.getBuildingYieldProductionNeeded(iBuilding, iYield))
+				aRows.append((not bCan, kBuilding.getDescription(), kBuilding.getButton(), WidgetTypes.WIDGET_CONSTRUCT, i, self.getBuildCost(pCity, aiCost), pCity.getBuildingProductionTurnsLeft(iBuilding, 0), pCity.getBuildingProduction(iBuilding) > 0, iBuilding in aiQueued[0]))
+		aSections.append(("TXT_KEY_PEDIA_CATEGORY_BUILDING", aRows))
+
+		aRows = []
+		for i in range(gc.getNumUnitClassInfos()):
+			iUnit = kCivilization.getCivilizationUnits(i)
+			if iUnit != UnitTypes.NO_UNIT and pCity.canTrain(iUnit, False, True):
+				bCan = pCity.canTrain(iUnit, False, False)
+				aiCost = []
+				for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+					aiCost.append(pPlayer.getUnitYieldProductionNeeded(iUnit, iYield))
+				aRows.append((not bCan, gc.getUnitInfo(iUnit).getDescription(), pPlayer.getUnitButton(iUnit), WidgetTypes.WIDGET_TRAIN, i, self.getBuildCost(pCity, aiCost), pCity.getUnitProductionTurnsLeft(iUnit, 0), pCity.getUnitProduction(iUnit) > 0, iUnit in aiQueued[1]))
+		aSections.append(("TXT_KEY_PEDIA_CATEGORY_UNIT", aRows))
+
+		aRows = []
+		for i in range(gc.getNumFatherPointInfos()):
+			if pCity.canConvince(i, False, True):
+				aRows.append((not pCity.canConvince(i, False, False), gc.getFatherPointInfo(i).getDescription(), gc.getFatherPointInfo(i).getButton(), WidgetTypes.WIDGET_CONVINCE, i, u"", -1, False, i in aiQueued[2]))
+		aSections.append(("TXT_KEY_CONCEPT_FATHERS", aRows))
+
+		tKey = (pCity.getID(), repr(aSections))
+		if tKey == self.tBuildList:
+			return
+		self.tBuildList = tKey
+
+		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
+		iX, iY, iWidth, iHeight = CITY["List"]
+		iIcon = max(SMALL_BUTTON_SIZE, yResolution * 34 / 1000)
+		screen.addTableControlGFC("CityBuildList", 3, iX, iY, iWidth, iHeight, False, False, iIcon, iIcon, TableStyles.TABLE_STYLE_STANDARD)
+		screen.setStyle("CityBuildList", "Table_EmptyScroll_Style")
+		iTurns, iCost = self.getBuildColumns()
+		screen.setTableColumnHeader("CityBuildList", 0, u"", iWidth - iTurns - iCost - SMALL_BUTTON_SIZE)
+		screen.setTableColumnHeader("CityBuildList", 1, u"", iCost)
+		screen.setTableColumnHeader("CityBuildList", 2, u"", iTurns)
+		for szKey, aRows in aSections:
+			if len(aRows) == 0:
+				continue
+			iRow = screen.appendTableRow("CityBuildList")
+			screen.setTableText("CityBuildList", 0, iRow, self.setFontSize(u"<color=215,180,110>" + localText.getText(szKey, ()) + u"</color>", 1), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+			for bLater in (False, True):
+				for bLacks, szName, szButton, eWidget, iData, szCost, iLeft, bBegun, bQueued in aRows:
+					if (bLacks and True or False) != bLater:
+						continue
+					szColor = "235,222,190"
+					if bLacks:
+						szColor = "140,132,118"
+					elif bQueued:
+						szColor = "150,205,130" # in the queue
+					elif bBegun:
+						szColor = "240,205,110" # begun earlier
+					szTurns = u""
+					if iLeft >= 0 and iLeft < 1000 and not bLacks:
+						szTurns = unicode(iLeft)
+					iRow = screen.appendTableRow("CityBuildList")
+					screen.setTableText("CityBuildList", 0, iRow, self.setFontSize(u" <color=" + szColor + u">" + szName + u"</color>", 0), szButton, eWidget, iData, -1, CvUtil.FONT_LEFT_JUSTIFY)
+					screen.setTableText("CityBuildList", 1, iRow, self.setFontSize(szCost, 0), "", eWidget, iData, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+					screen.setTableText("CityBuildList", 2, iRow, self.setFontSize(u"<color=" + szColor + u">" + szTurns + u"</color>", 0), "", eWidget, iData, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+
+	# Menfolk: the headings of the boxes with the construction list and the current project (or the settlements and the map)
+	def drawOrderHeadings( self, screen, pCity ):
+		aTexts = []
+		iListX, iListY, iListWidth, iHead = CITY["ListHead"]
+		iWorkX, iWorkY, iWorkWidth, iHead = CITY["WorkHead"]
+		iPad = STACK_BAR_HEIGHT / 2
+		if BUILDING_MANAGMENT_PANEL_UP:
+			iX, iY, iWidth, iHeight = CITY["List"]
+			iTurns, iCost = self.getBuildColumns()
+			iRight = iX + iWidth - SMALL_BUTTON_SIZE
+			aTexts.append(("CityHeadList", localText.getText("TXT_KEY_CITY_BUILD_TITLE", ()), CvUtil.FONT_LEFT_JUSTIFY, iListX + iPad, iListY))
+			aTexts.append(("CityHeadNeeds", localText.getText("TXT_KEY_CITY_BUILD_NEEDS", ()), CvUtil.FONT_RIGHT_JUSTIFY, iRight - iTurns, iListY))
+			aTexts.append(("CityHeadTurns", localText.getText("TXT_KEY_CITY_BUILD_TURNS", ()), CvUtil.FONT_RIGHT_JUSTIFY, iRight, iListY))
+			szProject = localText.getText("TXT_KEY_CITY_BUILD_NOTHING", ())
+			szTurns = u""
+			if CyInterface().getNumOrdersQueued() > 0:
+				szProject = pCity.getProductionName()
+				iTurnsLeft = pCity.getProductionTurnsLeft()
+				if iTurnsLeft >= 0 and iTurnsLeft < 1000:
+					szTurns = unicode(iTurnsLeft)
+			aTexts.append(("CityHeadWork", szProject, CvUtil.FONT_LEFT_JUSTIFY, iWorkX + iPad, iWorkY))
+			aTexts.append(("CityHeadWorkTurns", szTurns, CvUtil.FONT_RIGHT_JUSTIFY, iWorkX + iWorkWidth - iPad, iWorkY))
+			aTexts.append(("CityHeadQueue", localText.getText("TXT_KEY_CITY_BUILD_NEXT", ()), CvUtil.FONT_LEFT_JUSTIFY, iWorkX + iPad, CITY["QueueHead"][1]))
+		elif MAP_MANAGMENT_PANEL_UP:
+			aTexts.append(("CityHeadList", localText.getText("TXT_KEY_CONCEPT_SETTLEMENTS", ()), CvUtil.FONT_LEFT_JUSTIFY, iListX + iPad, iListY))
+			aTexts.append(("CityHeadWork", pCity.getName(), CvUtil.FONT_LEFT_JUSTIFY, iWorkX + iPad, iWorkY))
+		for szName in ("CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue"):
+			screen.hide(szName)
+		for szName, szText, iJustify, iX, iY in aTexts:
+			screen.setLabel(szName, "Background", self.setFontSize(u"<color=215,180,110>" + szText + u"</color>", 0), iJustify, iX, iY + STACK_BAR_HEIGHT / 4, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
+			screen.show(szName)
+
+	# Menfolk: width of the columns with the turns and the goods of the construction list
+	def getBuildColumns( self ):
+		return (CITY["List"][2] * 11 / 100, CITY["List"][2] * 34 / 100)
+
+	# Menfolk: the goods needed besides hammers, red if the city has not enough
+	def getBuildCost( self, pCity, aiCost ):
+		szCost = u""
+		for iYield in range(len(aiCost)):
+			if aiCost[iYield] > 0 and iYield != YieldTypes.YIELD_HAMMERS:
+				szColor = "200,190,165"
+				if gc.getYieldInfo(iYield).isCargo() and pCity.getYieldStored(iYield) < aiCost[iYield]:
+					szColor = "240,110,90"
+				szCost += u" <color=%s>%d</color>%c" % (szColor, aiCost[iYield], gc.getYieldInfo(iYield).getChar())
+		return szCost
+
 	# Will hide and show the selection buttons and their associated buttons
 	def updateSelectionButtons( self ):
 		global g_pSelectedUnit
@@ -1729,7 +1873,6 @@ class CvMainInterface:
 		yResolution = screen.getYResolution()
 
 		# All of the hides...
-		screen.clearMultiList("CityBuildingSelectionMultiList")
 		screen.hide("AutomateProduction")
 		#screen.hide("CityTransportPanel")
 		#screen.hide("CityGarrisonPanel")
@@ -1775,66 +1918,17 @@ class CvMainInterface:
 			screen.enable("HurryGold", pHeadSelectedCity.canHurry(0, False))
 
 			pPlayer = gc.getPlayer(gc.getGame().getActivePlayer())
-			iProductionBarSize = BOTTOM_BUTTON_SIZE + 3
-			iProductionBarMargin = 0
+			# (the buildings and units that can be made: see updateBuildList)
 
-		# BUILDING SELECTION BUTTONS
-			iCount = 0
-			iRow = 0
-			bFound = False
-			for i in range (gc.getNumUnitClassInfos()):
-				eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
-				if (eLoopUnit != UnitTypes.NO_UNIT):
-					if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
-						szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
-						screen.appendMultiListButton("CityBuildingSelectionMultiList", szButton, iRow, WidgetTypes.WIDGET_TRAIN, i, -1, False)
-						if ( not pHeadSelectedCity.canTrain(eLoopUnit, False, False) ):
-							screen.disableMultiListButton("CityBuildingSelectionMultiList", iRow, iCount, szButton)
-						elif pHeadSelectedCity.getUnitProduction(eLoopUnit) > 0:
-							bUnitTypeInQueue = False
-							for i in range(CyInterface().getNumOrdersQueued()):
-								if (CyInterface().getOrderNodeType(i)  == OrderTypes.ORDER_TRAIN):
-									if CyInterface().getOrderNodeData1(i) == eLoopUnit:
-										bUnitTypeInQueue = True
-										break
-							if not bUnitTypeInQueue:
-								screen.enableMultiListPulse("CityBuildingSelectionMultiList", True, iRow, iCount)
-						iCount += 1
-						bFound = True
-
-			iCount = 0
-			iRow += 1
-			bFound = False
-			for i in range (gc.getNumBuildingClassInfos()):
-				eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
-				if (eLoopBuilding != BuildingTypes.NO_BUILDING):
-					if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
-						screen.appendMultiListButton("CityBuildingSelectionMultiList", gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
-						if (not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False)):
-							screen.disableMultiListButton("CityBuildingSelectionMultiList", iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton())
-						elif pHeadSelectedCity.getBuildingProduction(eLoopBuilding) > 0:
-							screen.enableMultiListPulse("CityBuildingSelectionMultiList", True, iRow, iCount)
-
-						iCount += 1
-						bFound = True
-
-			iCount = 0
-			iRow += 1
-			bFound = False
-			for i in range (gc.getNumFatherPointInfos()):
-				if (pHeadSelectedCity.canConvince(i, False, True)):
-					screen.appendMultiListButton("CityBuildingSelectionMultiList", gc.getFatherPointInfo(i).getButton(), iRow, WidgetTypes.WIDGET_CONVINCE, i, -1, False )
-					if (not pHeadSelectedCity.canConvince(i, False, False)):
-						screen.disableMultiListButton("CityBuildingSelectionMultiList", iRow, iCount, gc.getFatherPointInfo(i).getButton())
-					iCount += 1
-					bFound = True
+			if self.iCityView == VIEW_ORDERS:
+				self.drawOrderHeadings(screen, pHeadSelectedCity)
 
 		# GOVENOR MANAGMENT PANEL
 			if AUTOMATION_MANAGMENT_PANEL_UP:
 				screen.hide("InterfaceUnitModel")
 				screen.hide("_FXS_Screen_Bogus_Minimap_Name")
 				screen.hide("CityList")
-				screen.hide("CityBuildingSelectionMultiList")
+				screen.hide("CityBuildList")
 #TAC --->
 				screen.hide("HurryGold")
 #<--- TAC
@@ -1936,7 +2030,9 @@ class CvMainInterface:
 				screen.show("BuildHighlightButton")
 
 				screen.show("AutomateProduction")
-				screen.show("CityBuildingSelectionMultiList")
+				if self.iCityView == VIEW_ORDERS:
+					self.updateBuildList(pHeadSelectedCity)
+					screen.show("CityBuildList")
 #TAC --->
 				screen.show("CityProductionBar")
 				screen.show("CityProductionBarFrame")
@@ -1950,9 +2046,9 @@ class CvMainInterface:
 						if (iOrders > 0):
 							eOrderNodeType = CyInterface().getOrderNodeType(0)
 							if (eOrderNodeType  == OrderTypes.ORDER_TRAIN):
-								screen.addUnitGraphicGFC("InterfaceUnitModel", CyInterface().getOrderNodeData1(0), -1, CITY["Work"][0] + CITY["Work"][2] * 6 / 10, CITY["Work"][1], CITY["Work"][2] * 4 / 10, CITY["Work"][3], WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, -100, 0, 1, False )
+								screen.addUnitGraphicGFC("InterfaceUnitModel", CyInterface().getOrderNodeData1(0), -1, CITY["Picture"][0], CITY["Picture"][1], CITY["Picture"][2], CITY["Picture"][3], WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, -100, 0, 1, False )
 							elif (eOrderNodeType == OrderTypes.ORDER_CONSTRUCT):
-								screen.addBuildingGraphicGFC("InterfaceUnitModel", CyInterface().getOrderNodeData1(0), CITY["Work"][0] + CITY["Work"][2] * 6 / 10, CITY["Work"][1], CITY["Work"][2] * 4 / 10, CITY["Work"][3], WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, -20, 30, 0.9, False )
+								screen.addBuildingGraphicGFC("InterfaceUnitModel", CyInterface().getOrderNodeData1(0), CITY["Picture"][0], CITY["Picture"][1], CITY["Picture"][2], CITY["Picture"][3], WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, -20, 30, 0.9, False )
 							screen.moveToFront("AutomateProduction")
 						else:
 							screen.hide("ProductionText")
@@ -1962,7 +2058,7 @@ class CvMainInterface:
 		# MAP MANAGMENT PANEL
 			elif MAP_MANAGMENT_PANEL_UP:
 				screen.hide("InterfaceUnitModel")
-				screen.hide("CityBuildingSelectionMultiList")
+				screen.hide("CityBuildList")
 				screen.hide("EmphasizeTable")
 #TAC --->
 				screen.hide("HurryGold")
@@ -2062,7 +2158,7 @@ class CvMainInterface:
 					screen.registerHideList(ActionButtonList, len(ActionButtonList), ACTION_BUTTON_HIDE)
 
 		elif (CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_MINIMAP_ONLY):
-			screen.hide("CityBuildingSelectionMultiList")
+			screen.hide("CityBuildList")
 			screen.hide("EmphasizeTable")
 			self.setMinimapButtonVisibility(True)
 
@@ -2425,11 +2521,11 @@ class CvMainInterface:
 		iAll = len(apWaiting) + len(aiGarrison)
 		iStepY = self.PLOT_LIST_HEALTH_BAR_SHORTENING_CORRECTION
 		GarrisonButtonSize = LARGE_BUTTON_SIZE
-		for iTry in range(3, 12):
+		for iTry in range(3, 16):
 			iSize = iWidth / iTry
 			if iSize > yResolution * 8 / 100:
 				continue
-			if iSize < LARGE_BUTTON_SIZE:
+			if iSize < LARGE_BUTTON_SIZE * 3 / 4:
 				break
 			if ((iAll + iTry - 1) / iTry) * (iSize + iStepY) + 4 <= iHeight:
 				GarrisonButtonSize = iSize
@@ -3022,6 +3118,13 @@ class CvMainInterface:
 			#screen.overlayButtonGFC("AvoidGrowth", None)
 			self.applyCityView()
 
+	# Menfolk: what Europe pays for a good
+	def getGoodsPrice( self, iYield ):
+		iParent = gc.getPlayer(gc.getGame().getActivePlayer()).getParent()
+		if iParent == PlayerTypes.NO_PLAYER:
+			return 0
+		return gc.getPlayer(iParent).getYieldBuyPrice(iYield)
+
 	# Menfolk: the goods of the city: those in stock or changing (or all of them), the fewer the larger. The icons are only moved
 	# when other goods are shown, else a good could get lost while it is dragged.
 	def drawGoods( self, screen, pCity ):
@@ -3036,7 +3139,9 @@ class CvMainInterface:
 				continue
 			if SHOW_ALL_YIELDS or pCity.getYieldStored(iYield) != 0 or pCity.calculateNetYield(iYield) != 0:
 				aiGoods.append(iYield)
-				aiEmphasize.append(pCity.AI_getEmphasizeYieldCount(iYield))
+		aiGoods = CvGoodsSort.sortGoods(aiGoods, pCity.getYieldStored, self.getGoodsPrice, pCity.calculateNetYield)
+		for iYield in aiGoods:
+			aiEmphasize.append(pCity.AI_getEmphasizeYieldCount(iYield))
 
 		iCount = max(1, len(aiGoods))
 		iLine = STACK_BAR_HEIGHT * 3 / 4
@@ -3068,7 +3173,7 @@ class CvMainInterface:
 		aiTextY = (max(0, iCellHeight / 2 - iLine - 1), iCellHeight / 2 - 1)
 		iAreaX += max(0, (iAreaWidth - iColumns * iCellWidth) / 2)
 
-		tKey = (tuple(aiGoods), tuple(aiEmphasize), self.iCityView == VIEW_SHIPS)
+		tKey = (tuple(aiGoods), tuple(aiEmphasize), self.iCityView == VIEW_SHIPS, CvGoodsSort.getOrder(), SHOW_ALL_YIELDS)
 		bMoved = (tKey != self.tGoodsKey)
 		self.tGoodsKey = tKey
 		if bMoved:
@@ -3077,9 +3182,30 @@ class CvMainInterface:
 				screen.hide("BonusPanePos" + str(iYield))
 				screen.hide("BonusPaneNeg" + str(iYield))
 
+			for i in range(len(self.TableYields)):
+				screen.hide("GoodsKindLine" + str(i))
+			szHead = "GoodsHead"
+			if self.iCityView == VIEW_SHIPS:
+				szHead = "BigGoodsHead"
+			iX, iY, iWidth, iHeight = CITY[szHead]
+			self.aszGoodsHead, iEnd = CvGoodsSort.drawSortButtons(screen, iX + STACK_BAR_HEIGHT / 2, iY + 2, iHeight - 4, True)
+			szText = localText.getText("TXT_KEY_GOODS_SORT_ALL", ())
+			aszNew, iEnd = CvGoodsSort.drawWordButton(screen, "ShowOrHideYields", szText, SHOW_ALL_YIELDS, iEnd + STACK_BAR_HEIGHT, iY + 2, iHeight - 4, WidgetTypes.WIDGET_HELP_SHOW_OR_HIDE_YIELDS, -1)
+			self.aszGoodsHead.extend(aszNew)
+
 		ResourceHideList = []
+		for szName in self.aszGoodsHead:
+			screen.show(szName)
+			ResourceHideList.append(szName)
 		for i in range(len(aiGoods)):
 			iYield = aiGoods[i]
+			# a line between the kinds of goods
+			if CvGoodsSort.getOrder() == CvGoodsSort.SORT_TYPE and i % iColumns != 0 and CvGoodsSort.getKind(iYield) != CvGoodsSort.getKind(aiGoods[i - 1]):
+				szLine = "GoodsKindLine" + str(i)
+				if bMoved:
+					screen.addDDSGFC(szLine, "Art/Interface/Screens/City_Management/Menfolk_edge.dds", iAreaX + (i % iColumns) * iCellWidth - 4, iAreaY + (i / iColumns) * iCellHeight + 3, 1, iCellHeight - 6, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.show(szLine)
+				ResourceHideList.append(szLine)
 			iX = iAreaX + (i % iColumns) * iCellWidth
 			iY = iAreaY + (i / iColumns) * iCellHeight
 
@@ -3124,13 +3250,6 @@ class CvMainInterface:
 				screen.hide("YieldStoredlabel" + str(iYield))
 				screen.hide("YieldNetlabel" + str(iYield))
 		screen.registerHideList(ResourceHideList, len(ResourceHideList), RESOURCE_TABLE_HIDE)
-
-	def drawShowAllYields( self ):
-		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
-		if SHOW_ALL_YIELDS:
-			screen.overlayButtonGFC("ShowOrHideYields", ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath())
-		else:
-			screen.overlayButtonGFC("ShowOrHideYields", None)
 
 	# Menfolk: the size of a plot of the colony map on the screen, measured between the plots east and west of the city
 	def getCityPlotSize( self, pCity ):
@@ -3564,9 +3683,8 @@ class CvMainInterface:
 		screen.hide("SelectedUnitText")
 		screen.hide("SelectedUnitLabel")
 
-		iQueueTop = CITY["Buttons"][2] + MAP_EDGE_MARGIN_WIDTH / 2
-		QueueWidth = CITY["Work"][2] * 6 / 10
-		screen.addTableControlGFC("CityBuildQueue", 2, CITY["Work"][0], CITY["Work"][1] + iQueueTop, QueueWidth, CITY["Work"][3] - iQueueTop, False, False, self.SELECTION_PANEL_ROW_HEIGHT, self.SELECTION_PANEL_ROW_HEIGHT, TableStyles.TABLE_STYLE_STANDARD)
+		QueueWidth = CITY["Queue"][2]
+		screen.addTableControlGFC("CityBuildQueue", 2, CITY["Queue"][0], CITY["Queue"][1], QueueWidth, CITY["Queue"][3], False, False, self.SELECTION_PANEL_ROW_HEIGHT, self.SELECTION_PANEL_ROW_HEIGHT, TableStyles.TABLE_STYLE_STANDARD)
 		screen.setStyle("CityBuildQueue", "Table_EmptyScroll_Style")
 		screen.hide("CityBuildQueue")
 
@@ -4176,9 +4294,12 @@ class CvMainInterface:
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_CLOSE_SCREEN):
 				CyInterface().clearSelectedCities()
 
+			elif CvGoodsSort.isSortButton(inputClass):
+				CvGoodsSort.clickSortButton(inputClass)
+				self.updateResourceTable()
+
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_HELP_SHOW_OR_HIDE_YIELDS):
 				SHOW_ALL_YIELDS = not SHOW_ALL_YIELDS
-				self.drawShowAllYields()
 				self.updateResourceTable()
 
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == ACHIEVE_ADVISOR_SCREEN_MI):
@@ -4596,8 +4717,12 @@ class CvMainInterface:
 		bLand = iView == VIEW_LAND
 		for szName, bVisible in (("CityViewBackground", not bLand), ("CityLandTop", bLand), ("CityLandLeft", bLand), ("CityLandRight", bLand), ("CityLandShadeL", bLand), ("CityLandShadeR", bLand),
 				("CityLandEdge0", bLand), ("CityLandEdge1", bLand), ("CityLandEdge2", bLand), ("CityLandEdge3", bLand),
-				("CityFrameTileL", iView in (VIEW_LAND, VIEW_SHIPS)), ("CityFrameGoodsBox", iView != VIEW_SHIPS), ("CityFrameBigGoodsBox", iView == VIEW_SHIPS),
-				("CityFrameShipsBox", iView == VIEW_SHIPS), ("CityFrameOrdersBox", iView in (VIEW_ORDERS, VIEW_BUILDINGS)), ("CityScroll", iView == VIEW_BUILDINGS),
+				("CityFrameTileL", iView in (VIEW_LAND, VIEW_SHIPS)), ("CityFrameGoodsBox", iView != VIEW_SHIPS), ("CityFrameBigGoodsBox", iView == VIEW_SHIPS), ("CityBandGoodsHead", iView != VIEW_SHIPS), ("CityBandBigGoodsHead", iView == VIEW_SHIPS),
+				("CityFrameShipsBox", iView == VIEW_SHIPS), ("CityFrameOrdersBox", iView == VIEW_BUILDINGS), ("CityScroll", iView == VIEW_BUILDINGS),
+				("CityFrameListBox", iView == VIEW_ORDERS and not AUTOMATION_MANAGMENT_PANEL_UP), ("CityFrameWorkBox", iView == VIEW_ORDERS and not AUTOMATION_MANAGMENT_PANEL_UP),
+				("CityFrameEmphasizeBox", iView == VIEW_ORDERS and AUTOMATION_MANAGMENT_PANEL_UP), ("CityFrameTradeBox", iView == VIEW_ORDERS and AUTOMATION_MANAGMENT_PANEL_UP),
+				("CityBandListHead", iView == VIEW_ORDERS and not AUTOMATION_MANAGMENT_PANEL_UP), ("CityBandWorkHead", iView == VIEW_ORDERS and not AUTOMATION_MANAGMENT_PANEL_UP),
+				("CityBandQueueHead", iView == VIEW_ORDERS and BUILDING_MANAGMENT_PANEL_UP), ("CityBandPicture", iView == VIEW_ORDERS and BUILDING_MANAGMENT_PANEL_UP),
 				("CityTransportPanel", iView == VIEW_SHIPS), ("CityReciveCargoBig", iView == VIEW_SHIPS), ("CityReciveCargo", iView != VIEW_SHIPS)):
 			aszNames = [szName]
 			if szName.startswith("CityFrame"):

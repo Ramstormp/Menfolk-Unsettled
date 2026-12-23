@@ -13,6 +13,7 @@ import CvUtil
 import ScreenInput
 import CvScreenEnums
 import sdToolKit
+import CvGoodsSort
 import random # R&R, vetiarvind, Navigation sectors
 
 # globals
@@ -618,6 +619,9 @@ class CvPortRoyalScreen:
 		iX = self.BOX_X
 		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary START
 		iY = self.BOX_Y -10
+		# Menfolk: the goods in the chosen order, and the buttons for it above them
+		self.YieldList = CvGoodsSort.sortGoods(self.YieldList, self.playerEurope.getPortRoyalWarehouseStock, self.playerEurope.getYieldPortRoyalBuyPrice)
+		CvGoodsSort.drawSortBand(screen, iX, self.BOX_Y - 34, 22)
 		for iYield in self.YieldList:
 			kYield = gc.getYieldInfo(iYield)
 			iStock = self.playerEurope.getPortRoyalWarehouseStock(iYield) 
@@ -708,6 +712,11 @@ class CvPortRoyalScreen:
 		## R&R, vetiarvind, Navigation sectors - END
 		
 		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED):
+			if CvGoodsSort.isSortButton(inputClass):
+				CvGoodsSort.clickSortButton(inputClass)
+				self.drawContents()
+				return 0
+
 			if (inputClass.getButtonType() == WidgetTypes.WIDGET_PLAYER_HURRY):
 				self.setSound(UNIT_SOUND_SELECT)
 
