@@ -3419,6 +3419,8 @@ class CvMainInterface:
 			if kProfession.getSpecialBuilding() == iSpecial and kProfession.isCitizen() and not kProfession.isWorkPlot() and kCivilization.isValidProfession(iProfession):
 				for iIndex in range(kProfession.getNumYieldsProduced()):
 					iGood = kProfession.getYieldsProduced(iIndex)
+					if iGood == YieldTypes.YIELD_FOOD:
+						continue # most of it comes from the land and the number is that of the whole city: it stays in the goods bar
 					if iGood >= 0 and gc.getYieldInfo(iGood).isCargo() and iGood not in aiGoods:
 						aiGoods.append(iGood)
 		return aiGoods
