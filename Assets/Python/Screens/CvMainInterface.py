@@ -3276,7 +3276,7 @@ class CvMainInterface:
 			if iStored > pCity.getMaxYieldCapacity() and not gc.getYieldInfo(iYield).isIgnoredForStorageCapacity():
 				szStored = u"<color=240,110,90>%d</color>" %(iStored)
 			elif iStored != 0:
-				szStored = u"<color=235,222,190>%d</color>" %(iStored)
+				szStored = u"<color=119,255,255>%d</color>" %(iStored) # the stock has the colour of the Europe screen
 			szRate = u""
 			if iRate > 0:
 				szRate = u"<color=150,205,130>+%d</color>" %(iRate)
@@ -3504,7 +3504,7 @@ class CvMainInterface:
 			screen.addDDSGFC("BuildingGoodBox" + szGood, ArtFileMgr.getInterfaceArtInfo("INTERFACE_WIDE_BOX").getPath(), iX, iY, iWidth - 1, iHeight - 1, WidgetTypes.WIDGET_HELP_YIELD, iGood, -1)
 			screen.addDragableButton("BuildingGood" + szGood, gc.getYieldInfo(iGood).getIcon(), "", iX + 2, iY + (iHeight - 1 - iIcon) / 2, iIcon, iIcon, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iGood, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 			iStored = pCity.getYieldStored(iGood)
-			szColor = "235,222,190"
+			szColor = "119,255,255"
 			if iStored > pCity.getMaxYieldCapacity() and not gc.getYieldInfo(iGood).isIgnoredForStorageCapacity():
 				szColor = "240,110,90"
 			szStored = str(iStored)
