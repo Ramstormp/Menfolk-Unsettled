@@ -628,6 +628,9 @@ class CvMainInterface:
 		CITY["Map"] = (iGap, iMainY, iMainWidth, iMainHeight)
 		CITY["MapSize"] = min(iMainWidth, iMainHeight) - iGap * 2 # the plots of the city, a square
 		CITY["Shade"] = (iMainWidth - CITY["MapSize"]) / 2 - iGap
+		# the tab at the right edge that changes between the buildings and the map (narrow: beside the goods of the last buildings)
+		iTab = iMainWidth * 32 / 1000
+		CITY["Switch"] = (iGap + iMainWidth - iTab - 4, iMainY + (iMainHeight - iTab * 7 / 2) / 2, iTab, iTab * 7 / 2)
 
 		# the small town that opens the buildings, at the top left of the other views
 		iTown = max(min(CITY["Shade"] - iGap, iMainHeight * 36 / 100), iMainWidth * 14 / 100)
@@ -3863,6 +3866,8 @@ class CvMainInterface:
 		if self.iCityView in (VIEW_LAND, VIEW_SHIPS):
 			iX, iY, iWidth, iHeight = CITY["TileL"]
 			self.drawTownTile(screen, iX, iY, iWidth, iHeight, HideList)
+		if self.iCityView in (VIEW_BUILDINGS, VIEW_LAND):
+			self.drawViewSwitch(screen, HideList)
 		self.drawTransportTile(screen, pCity, HideList)
 
 	# Menfolk: the button of a tile with its name; returns the area below the name
@@ -4038,6 +4043,30 @@ class CvMainInterface:
 		screen.addDDSGFC(szName, szArt, iX, iY, iWidth, iHeight, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
 		HideList.append(szName)
+
+	# Menfolk: the tab at the right edge, on the scroll and on the large map in the same place: it opens the other one. A colonist can be
+	# dropped on it as on the other buttons of the views
+	def drawViewSwitch( self, screen, HideList ):
+		iX, iY, iWidth, iHeight = CITY["Switch"]
+		iView = VIEW_LAND
+		szArt = ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_MAP_BUTTON").getPath()
+		szArrow = "INTERFACE_CITY_RIGHT_ARROW"
+		if self.iCityView == VIEW_LAND:
+			iView = VIEW_BUILDINGS
+			szArrow = "INTERFACE_CITY_LEFT_ARROW"
+			for iSpecial in self.aiTownOrder:
+				if iSpecial in self.dTown and self.abTownWork[iSpecial]:
+					szArt = gc.getBuildingInfo(self.dTown[iSpecial]).getArtInfo().getCityTexture()
+					break
+		screen.addDDSGFC("CitySwitchEdge", "Art/Interface/Screens/City_Management/Menfolk_edge.dds", iX, iY, iWidth, iHeight, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setImageButton("CitySwitch", "Art/Interface/Screens/City_Management/Menfolk_panel.dds", iX + 1, iY + 1, iWidth - 2, iHeight - 2, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
+		iIcon = iWidth - 4
+		iStep = (iHeight - iIcon * 2) / 3
+		screen.setImageButton("CitySwitchIcon", szArt, iX + 2, iY + iStep, iIcon, iIcon, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
+		screen.setImageButton("CitySwitchArrow", ArtFileMgr.getInterfaceArtInfo(szArrow).getPath(), iX + 2, iY + iStep * 2 + iIcon, iIcon, iIcon, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
+		for szName in ("CitySwitchEdge", "CitySwitch", "CitySwitchIcon", "CitySwitchArrow"):
+			screen.show(szName)
+			HideList.append(szName)
 
 	def drawTownTile( self, screen, iX, iY, iWidth, iHeight, HideList ):
 		iX, iY, iWidth, iHeight = self.addTile(screen, VIEW_BUILDINGS, "TXT_KEY_CITY_VIEW_BUILDINGS", iX, iY, iWidth, iHeight, HideList)
