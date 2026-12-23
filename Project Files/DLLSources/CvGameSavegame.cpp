@@ -45,6 +45,7 @@ const int defaultCultureVictoryCultureLevel = NO_CULTURELEVEL;
 
 const unsigned int defaultWorldBuilderUseCount = 0;
 const int defaultLogGameStart = 0;
+const int defaultContentSwaps = 0;
 
 // 
 enum SavegameVariableTypes
@@ -114,6 +115,7 @@ enum SavegameVariableTypes
 	GameSave_WorldBuilderUseCount,
 	GameSave_AsyncRand,
 	GameSave_LogGameStart,
+	GameSave_ContentSwaps,
 
 	NUM_SAVE_ENUM_VALUES,
 };
@@ -186,6 +188,7 @@ const char* getSavedEnumNameGame(SavegameVariableTypes eType)
 	case GameSave_WorldBuilderUseCount: return "GameSave_WorldBuilderUseCount";
 	case GameSave_AsyncRand: return "GameSave_AsyncRand";
 	case GameSave_LogGameStart: return "GameSave_LogGameStart";
+	case GameSave_ContentSwaps: return "GameSave_ContentSwaps";
 	}
 	FAssertMsg(0, "Missing case");
 	return "";
@@ -262,12 +265,11 @@ void CvGame::resetSavedData(HandicapTypes eHandicap, bool bConstructorCall)
 
 	m_uiWorldBuilderUseCount = defaultWorldBuilderUseCount;
 	m_iLogGameStart = defaultLogGameStart;
+	m_iContentSwaps = defaultContentSwaps;
 }
 
 void CvGame::read(CvSavegameReader reader)
 {
-	CvContentLimit::update(); // Menfolk: the options are read already, the players and cities are not
-
 	reader.AssignClassType(SAVEGAME_CLASS_GAME);
 
 	// Init data before load
@@ -349,9 +351,12 @@ void CvGame::read(CvSavegameReader reader)
 		case GameSave_WorldBuilderUseCount: reader.Read(m_uiWorldBuilderUseCount); break;
 		case GameSave_AsyncRand: reader.Read(m_em_AsyncRand); break;
 		case GameSave_LogGameStart: reader.Read(m_iLogGameStart); break;
+		case GameSave_ContentSwaps: reader.Read(m_iContentSwaps); break;
 		}
 
 	}
+	CvContentLimit::update(m_iContentSwaps); // Menfolk: the options are read already, the players and cities are not
+
 	// WTP: a game saved before the log folders were introduced gets its log folder now
 	if (m_iLogGameStart == 0)
 	{
@@ -468,6 +473,7 @@ void CvGame::write(CvSavegameWriter writer)
 	writer.Write(GameSave_WorldBuilderUseCount, m_uiWorldBuilderUseCount, defaultWorldBuilderUseCount);
 	writer.Write(GameSave_AsyncRand, m_em_AsyncRand);
 	writer.Write(GameSave_LogGameStart, m_iLogGameStart, defaultLogGameStart);
+	writer.Write(GameSave_ContentSwaps, m_iContentSwaps, defaultContentSwaps);
 
 	writer.Write(GameSave_END);
 }

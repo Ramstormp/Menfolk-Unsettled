@@ -455,6 +455,7 @@ protected:
 
 	unsigned int m_uiInitialTime;
 	unsigned int m_uiWorldBuilderUseCount;
+	int m_iContentSwaps; // Menfolk: the goods which are exchanged in this game (CvContentLimit)
 	int m_iLogGameStart; // WTP: time the game was started (time_t): names its log folder
 public:
 	int getLogGameStart() const { return m_iLogGameStart; }

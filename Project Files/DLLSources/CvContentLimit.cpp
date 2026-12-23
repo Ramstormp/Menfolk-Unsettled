@@ -3,14 +3,17 @@
 #include "CvCrashLog.h"
 #include "CvInitCore.h"
 #include "CvContentLimitData.h"
+#include "CvContentSwapData.h"
 
 bool CvContentLimit::ms_bActive = false;
+int CvContentLimit::ms_iSwaps = 0;
 bool CvContentLimit::ms_abYield[NUM_YIELD_TYPES];
 
 namespace
 {
 	// the infos as they are in the XML
 	bool s_bSaved = false;
+	std::vector<bool> s_abUnit;
 	std::vector<bool> s_abBonus;
 	std::vector<bool> s_abImprovement;
 	std::vector<bool> s_abEventTrigger;
@@ -44,6 +47,77 @@ namespace
 		return false;
 	}
 
+	bool isInSwap(const char* const* pszNames, const char* szType)
+	{
+		for (; *pszNames != NULL; ++pszNames)
+		{
+			if (strcmp(*pszNames, szType) == 0)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	// a quest about bringing one of the goods of an exchange
+	bool isQuestInSwap(const char* const* pszNames, const char* szTrigger)
+	{
+		const char* szQuest = strstr(szTrigger, "_TRADE_QUEST_");
+		if (szQuest == NULL)
+		{
+			return false;
+		}
+		for (; *pszNames != NULL; ++pszNames)
+		{
+			if (strncmp(*pszNames, "YIELD_", 6) == 0)
+			{
+				const CvString szName = CvString("_TRADE_QUEST_") + (*pszNames + 6);
+				if (strcmp(szQuest, (szName + "_START").c_str()) == 0 || strcmp(szQuest, (szName + "_DONE").c_str()) == 0)
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	// bListed: whether it exists without exchanges
+	bool isExisting(const char* szType, bool bListed, int iSwaps)
+	{
+		if (szType == NULL)
+		{
+			return bListed;
+		}
+		bool bExisting = bListed;
+		for (int i = 0; i < NUM_CONTENT_SWAPS; ++i)
+		{
+			if (iSwaps & (1 << i))
+			{
+				if (isInSwap(CONTENT_SWAPS[i].aszIn, szType) || isQuestInSwap(CONTENT_SWAPS[i].aszIn, szType))
+				{
+					return true; // (the oil trader comes with two of them)
+				}
+				if (isInSwap(CONTENT_SWAPS[i].aszOut, szType) || isQuestInSwap(CONTENT_SWAPS[i].aszOut, szType))
+				{
+					bExisting = false;
+				}
+			}
+		}
+		return bExisting;
+	}
+
+	const char* getCostType(const char* szBuilding)
+	{
+		for (int i = 0; i < sizeof(CONTENT_SWAP_COSTS) / sizeof(CONTENT_SWAP_COSTS[0]); ++i)
+		{
+			if (strcmp(CONTENT_SWAP_COSTS[i][0], szBuilding) == 0)
+			{
+				return CONTENT_SWAP_COSTS[i][1];
+			}
+		}
+		return szBuilding;
+	}
+
 	std::vector<int> getDemand(const InfoArray<YieldTypes, int>& kDemand)
 	{
 		EnumMap<YieldTypes, int> em;
@@ -71,6 +145,11 @@ namespace
 	}
 }
 
+bool CvContentLimit::isUnitAllowed(UnitTypes eUnit)
+{
+	return !ms_bActive || eUnit < 0 || eUnit >= (int)s_abUnit.size() || s_abUnit[eUnit];
+}
+
 bool CvContentLimit::isBonusAllowed(BonusTypes eBonus)
 {
 	return !ms_bActive || eBonus < 0 || eBonus >= (int)s_abBonus.size() || s_abBonus[eBonus];
@@ -86,25 +165,59 @@ bool CvContentLimit::isEventTriggerAllowed(EventTriggerTypes eTrigger)
 	return !ms_bActive || eTrigger < 0 || eTrigger >= (int)s_abEventTrigger.size() || s_abEventTrigger[eTrigger];
 }
 
-void CvContentLimit::update()
+int CvContentLimit::chooseSwaps(unsigned int uiSeed)
+{
+	if (!GC.getInitCore().getOption(GAMEOPTION_PTSD24_CONTENT) || !GC.getInitCore().getOption(GAMEOPTION_RANDOM_GOODS))
+	{
+		return 0;
+	}
+	CvRandom kRandom;
+	kRandom.init(uiSeed);
+
+	std::vector<int> aiGroups;
+	for (int i = 0; i < NUM_CONTENT_SWAP_GROUPS; ++i)
+	{
+		aiGroups.push_back(i);
+	}
+	int iSwaps = 0;
+	for (int iLeft = 2 + kRandom.get(4); iLeft > 0; --iLeft) // 2 to 5
+	{
+		const int iPlace = kRandom.get((unsigned short)aiGroups.size());
+		std::vector<int> aiSwaps;
+		for (int i = 0; i < NUM_CONTENT_SWAPS; ++i)
+		{
+			if (CONTENT_SWAPS[i].iGroup == aiGroups[iPlace])
+			{
+				aiSwaps.push_back(i);
+			}
+		}
+		iSwaps |= 1 << aiSwaps[kRandom.get((unsigned short)aiSwaps.size())];
+		aiGroups.erase(aiGroups.begin() + iPlace);
+	}
+	return iSwaps;
+}
+
+void CvContentLimit::update(int iSwaps)
 {
 	CvCrashLog::install();
 
 	const bool bLimit = GC.getInitCore().getOption(GAMEOPTION_PTSD24_CONTENT);
-	if (bLimit == ms_bActive)
+	if (bLimit == ms_bActive && (!bLimit || iSwaps == ms_iSwaps))
 	{
 		return;
+	}
+	if (ms_bActive)
+	{
+		ms_bActive = false;
+		restore();
 	}
 	if (bLimit)
 	{
 		save();
+		ms_iSwaps = iSwaps;
+		updateLists();
 		ms_bActive = true;
 		apply();
-	}
-	else
-	{
-		ms_bActive = false;
-		restore();
 	}
 	updateDomesticDemand();
 }
@@ -120,21 +233,10 @@ void CvContentLimit::save()
 	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
 	{
 		s_abCargo.push_back(GC.getYieldInfo(eYield).m_bCargo);
-		ms_abYield[eYield] = isListed(PTSD24_YIELDS, GC.getYieldInfo(eYield).getType());
-	}
-	for (int i = 0; i < GC.getNumBonusInfos(); ++i)
-	{
-		s_abBonus.push_back(isListed(PTSD24_BONUSES, GC.getBonusInfo((BonusTypes)i).getType()));
 	}
 	for (int i = 0; i < GC.getNumImprovementInfos(); ++i)
 	{
-		const CvImprovementInfo& kImprovement = GC.getImprovementInfo((ImprovementTypes)i);
-		s_abImprovement.push_back(isListed(PTSD24_IMPROVEMENTS, kImprovement.getType()));
-		s_aiUpgrade.push_back(kImprovement.m_iImprovementUpgrade);
-	}
-	for (int i = 0; i < GC.getNumEventTriggerInfos(); ++i)
-	{
-		s_abEventTrigger.push_back(!isListed(OFF_EVENT_TRIGGERS, GC.getEventTriggerInfo((EventTriggerTypes)i).getType()));
+		s_aiUpgrade.push_back(GC.getImprovementInfo((ImprovementTypes)i).m_iImprovementUpgrade);
 	}
 	for (int i = 0; i < GC.getNumBuildingInfos(); ++i)
 	{
@@ -196,6 +298,53 @@ void CvContentLimit::save()
 	}
 }
 
+// what exists in this game
+void CvContentLimit::updateLists()
+{
+	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
+	{
+		const char* szType = GC.getYieldInfo(eYield).getType();
+		ms_abYield[eYield] = isExisting(szType, isListed(PTSD24_YIELDS, szType), ms_iSwaps);
+	}
+	s_abUnit.clear();
+	for (int i = 0; i < GC.getNumUnitInfos(); ++i)
+	{
+		const char* szType = GC.getUnitInfo((UnitTypes)i).getType();
+		s_abUnit.push_back(isExisting(szType, isListed(PTSD24_UNITS, szType), ms_iSwaps));
+	}
+	// the goods themselves on board of a ship
+	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
+	{
+		const int iUnitClass = GC.getYieldInfo(eYield).getUnitClass();
+		if (ms_abYield[eYield] && iUnitClass >= 0)
+		{
+			const int iUnit = GC.getUnitClassInfo((UnitClassTypes)iUnitClass).getDefaultUnitIndex();
+			if (iUnit >= 0)
+			{
+				s_abUnit[iUnit] = true;
+			}
+		}
+	}
+	s_abBonus.clear();
+	for (int i = 0; i < GC.getNumBonusInfos(); ++i)
+	{
+		const char* szType = GC.getBonusInfo((BonusTypes)i).getType();
+		s_abBonus.push_back(isExisting(szType, isListed(PTSD24_BONUSES, szType), ms_iSwaps));
+	}
+	s_abImprovement.clear();
+	for (int i = 0; i < GC.getNumImprovementInfos(); ++i)
+	{
+		const char* szType = GC.getImprovementInfo((ImprovementTypes)i).getType();
+		s_abImprovement.push_back(isExisting(szType, isListed(PTSD24_IMPROVEMENTS, szType), ms_iSwaps));
+	}
+	s_abEventTrigger.clear();
+	for (int i = 0; i < GC.getNumEventTriggerInfos(); ++i)
+	{
+		const char* szType = GC.getEventTriggerInfo((EventTriggerTypes)i).getType();
+		s_abEventTrigger.push_back(isExisting(szType, !isListed(OFF_EVENT_TRIGGERS, szType), ms_iSwaps));
+	}
+}
+
 void CvContentLimit::apply()
 {
 	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
@@ -218,13 +367,13 @@ void CvContentLimit::apply()
 	for (int i = 0; i < GC.getNumBuildingInfos(); ++i)
 	{
 		CvBuildingInfo& kBuilding = GC.getBuildingInfo((BuildingTypes)i);
-		abBuilding.push_back(isListed(PTSD24_BUILDINGS, kBuilding.getType()));
+		abBuilding.push_back(isExisting(kBuilding.getType(), isListed(PTSD24_BUILDINGS, kBuilding.getType()), ms_iSwaps));
 		setDemand(kBuilding.m_info_YieldDemands, s_aBuildingDemand[i]);
 		if (abBuilding[i] && kBuilding.m_aiYieldCost != NULL)
 		{
 			for (int j = 0; j < sizeof(PTSD24_BUILDING_COSTS) / sizeof(PTSD24_BUILDING_COSTS[0]); ++j)
 			{
-				if (strcmp(PTSD24_BUILDING_COSTS[j].szType, kBuilding.getType()) == 0)
+				if (strcmp(PTSD24_BUILDING_COSTS[j].szType, getCostType(kBuilding.getType())) == 0)
 				{
 					kBuilding.m_aiYieldCost[PTSD24_BUILDING_COSTS[j].eYield] = PTSD24_BUILDING_COSTS[j].iCost;
 				}
@@ -232,11 +381,10 @@ void CvContentLimit::apply()
 		}
 	}
 
-	std::vector<bool> abUnit;
+	const std::vector<bool>& abUnit = s_abUnit;
 	for (int i = 0; i < GC.getNumUnitInfos(); ++i)
 	{
 		CvUnitInfo& kUnit = GC.getUnitInfo((UnitTypes)i);
-		abUnit.push_back(isListed(PTSD24_UNITS, kUnit.getType()));
 		setDemand(kUnit.m_info_YieldDemands, s_aUnitDemand[i]);
 		if (abUnit[i] && kUnit.m_aiYieldCost != NULL)
 		{
@@ -254,13 +402,17 @@ void CvContentLimit::apply()
 	for (int i = 0; i < GC.getNumProfessionInfos(); ++i)
 	{
 		CvProfessionInfo& kProfession = GC.getProfessionInfo((ProfessionTypes)i);
-		abProfession.push_back(isListed(PTSD24_PROFESSIONS, kProfession.getType()));
+		abProfession.push_back(isExisting(kProfession.getType(), isListed(PTSD24_PROFESSIONS, kProfession.getType()), ms_iSwaps));
 		setDemand(kProfession.m_info_YieldDemands, s_aProfessionDemand[i]);
 		for (int j = 0; j < sizeof(PTSD24_RECIPES) / sizeof(PTSD24_RECIPES[0]); ++j)
 		{
 			const ContentRecipe& kRecipe = PTSD24_RECIPES[j];
 			if (strcmp(kRecipe.szProfession, kProfession.getType()) == 0)
 			{
+				if (strcmp(kProfession.getType(), "PROFESSION_PEMMICAN_MAKER") == 0 && ms_abYield[YIELD_BAKERY_GOODS])
+				{
+					continue; // provisions exist: his own recipe
+				}
 				kProfession.m_aiYieldsConsumed.clear();
 				kProfession.m_aiYieldsProduced.clear();
 				for (int k = 0; k < 4; ++k)

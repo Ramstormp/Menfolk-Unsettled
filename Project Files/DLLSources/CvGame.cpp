@@ -67,11 +67,13 @@ void CvGame::init(HandicapTypes eHandicap)
 	int iEstimateEndTurn;
 	int iI;
 
-	CvContentLimit::update(); // Menfolk: before anything of the new game asks for goods, units or buildings
+	const int iContentSwaps = CvContentLimit::chooseSwaps(GC.getInitCore().getSyncRandSeed());
+	CvContentLimit::update(iContentSwaps); // Menfolk: before anything of the new game asks for goods, units or buildings
 
 	//--------------------------------
 	// Init saved data
 	reset(eHandicap);
+	m_iContentSwaps = iContentSwaps;
 	// WTP: a new game: its AI logs go to a folder of their own (named by this time, see logWTP)
 	m_iLogGameStart = (int)time(NULL);
 

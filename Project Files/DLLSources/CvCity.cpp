@@ -12910,7 +12910,7 @@ UnitClassTypes CvCity::bestTeachUnitClass()
 		const int iBaseWeight = nativeTeachBaseWeight(eUnitClass);
 		const bool bFishermanOnWater = isUnitClassType(eUnitClass, "UNITCLASS_FISHERMAN") && bFishermanWaterVillage;
 		const UnitTypes eLoopUnit = (UnitTypes)GC.getUnitClassInfo(eUnitClass).getDefaultUnitIndex();
-		if (eLoopUnit == NO_UNIT)
+		if (eLoopUnit == NO_UNIT || !CvContentLimit::isUnitAllowed(eLoopUnit)) // Menfolk
 		{
 			continue;
 		}

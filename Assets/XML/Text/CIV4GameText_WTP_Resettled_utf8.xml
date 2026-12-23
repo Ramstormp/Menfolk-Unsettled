@@ -1346,6 +1346,28 @@
 		<Hungarian>Every plot gives 1 more of each good it produces, for all players</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_RANDOM_GOODS</Tag>
+		<English>Random Goods (with Fewer Goods)</English>
+		<Portuguese>Random Goods (with Fewer Goods)</Portuguese>
+		<French>Random Goods (with Fewer Goods)</French>
+		<German>Random Goods (with Fewer Goods)</German>
+		<Italian>Random Goods (with Fewer Goods)</Italian>
+		<Spanish>Random Goods (with Fewer Goods)</Spanish>
+		<Russian>Random Goods (with Fewer Goods)</Russian>
+		<Hungarian>Random Goods (with Fewer Goods)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_RANDOM_GOODS_HELP</Tag>
+		<English>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</English>
+		<Portuguese>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</Portuguese>
+		<French>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</French>
+		<German>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</German>
+		<Italian>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</Italian>
+		<Spanish>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</Spanish>
+		<Russian>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</Russian>
+		<Hungarian>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_TITLE</Tag>
 		<English>Can be built</English>
 		<Portuguese>Can be built</Portuguese>
