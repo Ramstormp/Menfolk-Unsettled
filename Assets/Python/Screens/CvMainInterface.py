@@ -3387,16 +3387,17 @@ class CvMainInterface:
 			for iGoodsRows in range(1, 9):
 				iBarColumns = max(1, (len(aiBar) + iBarRows - 1) / iBarRows)
 				iGoodsColumns = max(1, (len(aiGoods) + iGoodsRows - 1) / iGoodsRows)
-				# the rows at the back are smaller (78 %), as if they were farther away
-				iPitch = (iAreaHeight - iBarRows * iBar) * 100 / (iBarRows * 78 + iGoodsRows * 100)
-				iSize = min((iAreaWidth / iBarColumns - 2) * 100 / 78, iAreaWidth / iGoodsColumns - iSide - 4, iPitch * 100 / 72)
+				# the rows at the back are smaller (90 %), as if they were farther away
+				iPitch = (iAreaHeight - iBarRows * iBar) * 100 / (iBarRows * 90 + iGoodsRows * 100)
+				iSize = min((iAreaWidth / iBarColumns - 2) * 100 / 90, iAreaWidth / iGoodsColumns - iSide - 4, iPitch * 100 / 72)
 				if iSize > iBest:
 					iBest = iSize
 					tBest = (iBarRows, iBarColumns, iGoodsColumns, iPitch)
 		if iBest > 0:
 			iBarRows, iBarColumns, iGoodsColumns, iPitch = tBest
-			iBack = iBest * 78 / 100
-			iBackPitch = iPitch * 78 / 100
+			iBest = iBest * 97 / 100 # a little air between the rows
+			iBack = iBest * 90 / 100
+			iBackPitch = iPitch * 90 / 100
 			for i in range(len(aiBar)):
 				iStep = iAreaWidth / iBarColumns
 				self.placeTownBuilding(aiBar[i], iAreaX + (i % iBarColumns) * iStep + (iStep - iBack) / 2, iAreaY + (i / iBarColumns) * (iBackPitch + iBar) + iBackPitch - iBack * 72 / 100, iBack)
