@@ -3365,7 +3365,7 @@ class CvMainInterface:
 		iAreaX, iAreaY, iAreaWidth, iAreaHeight = CITY["Town"]
 		if len(aiOther) > 0:
 			iStep = iAreaWidth / len(aiOther)
-			iSize = min(iStep, yResolution * 6 / 100)
+			iSize = min(iStep, yResolution * 52 / 1000)
 			for i in range(len(aiOther)):
 				self.placeTownBuilding(aiOther[i], iAreaX + i * iStep + (iStep - iSize) / 2, iAreaY, iSize)
 			iAreaY += iSize * 8 / 10
@@ -3387,17 +3387,20 @@ class CvMainInterface:
 			for iGoodsRows in range(1, 9):
 				iBarColumns = max(1, (len(aiBar) + iBarRows - 1) / iBarRows)
 				iGoodsColumns = max(1, (len(aiGoods) + iGoodsRows - 1) / iGoodsRows)
-				iPitch = (iAreaHeight - iBarRows * iBar) / (iBarRows + iGoodsRows)
-				iSize = min(iAreaWidth / iBarColumns - 2, iAreaWidth / iGoodsColumns - iSide - 4, iPitch * 100 / 72)
+				# the rows at the back are smaller (78 %), as if they were farther away
+				iPitch = (iAreaHeight - iBarRows * iBar) * 100 / (iBarRows * 78 + iGoodsRows * 100)
+				iSize = min((iAreaWidth / iBarColumns - 2) * 100 / 78, iAreaWidth / iGoodsColumns - iSide - 4, iPitch * 100 / 72)
 				if iSize > iBest:
 					iBest = iSize
 					tBest = (iBarRows, iBarColumns, iGoodsColumns, iPitch)
 		if iBest > 0:
 			iBarRows, iBarColumns, iGoodsColumns, iPitch = tBest
+			iBack = iBest * 78 / 100
+			iBackPitch = iPitch * 78 / 100
 			for i in range(len(aiBar)):
 				iStep = iAreaWidth / iBarColumns
-				self.placeTownBuilding(aiBar[i], iAreaX + (i % iBarColumns) * iStep + (iStep - iBest) / 2, iAreaY + (i / iBarColumns) * (iPitch + iBar) + iPitch - iBest * 72 / 100, iBest)
-			iAreaY += iBarRows * (iPitch + iBar)
+				self.placeTownBuilding(aiBar[i], iAreaX + (i % iBarColumns) * iStep + (iStep - iBack) / 2, iAreaY + (i / iBarColumns) * (iBackPitch + iBar) + iBackPitch - iBack * 72 / 100, iBack)
+			iAreaY += iBarRows * (iBackPitch + iBar)
 			for i in range(len(aiGoods)):
 				iStep = iAreaWidth / iGoodsColumns
 				self.placeTownBuilding(aiGoods[i], iAreaX + (i % iGoodsColumns) * iStep + (iStep - iBest - iSide) / 2, iAreaY + (i / iGoodsColumns) * iPitch + iPitch - iBest * 72 / 100, iBest)
