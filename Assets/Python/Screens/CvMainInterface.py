@@ -327,6 +327,7 @@ class CvMainInterface:
 	iZoomSize = -1 # Menfolk: the size of the map the camera is set for, the plot size measured before that, and the frames since then
 	iZoomBefore = -1
 	iZoomWait = 0
+	bCameraFixed = False # Menfolk: the game does not move the camera while a city is open: then it stays at the large map, and the box has pictures
 	bLookAgain = False # Menfolk: the camera has to be told to take the new distance
 	iLookWay = 0 # Menfolk: the way to tell it that worked (see lookAtCity), and the attempts since the size of the map changed
 	iLookTries = 0
@@ -2320,8 +2321,13 @@ class CvMainInterface:
 				return # TAC abandon city- Required to correct graphical bugginess when viewing a pop 0 city
 
 			aiPlotPlaces = []
+			bPlots = False
 			if (self.iCityView == VIEW_LAND and pHeadSelectedCity and CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW):
 				self.tMapDrawn = self.getMapPosition(pHeadSelectedCity)
+				# (not while the camera is still on its way from the box: the colonists would stand on the construction list)
+				iX, iY, iWidth, iHeight = CITY["Map"]
+				bPlots = abs(self.tMapDrawn[0] - iX - iWidth / 2) < iWidth / 6 and abs(self.tMapDrawn[1] - iY - iHeight / 2) < iHeight / 6
+			if bPlots:
 				for iPlotIndex in range(gc.getNUM_CITY_PLOTS()):
 					# removed an if statement. Added a bogus one to avoid touching all lines due to indenting
 					if 1:
@@ -5402,8 +5408,11 @@ class CvMainInterface:
 				self.iLookTries += 1
 				self.iLookWay = (self.iLookWay + 1) % 3
 				self.lookAtCity(pCity)
-			else:
-				CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
+			elif not self.bCameraFixed:
+				print "Menfolk city map: the camera does not move while a city is open"
+				self.bCameraFixed = True
+				CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
+				self.redrawCityView()
 			return
 		CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
 		if (fRatio > 1.03 or fRatio < 0.9) and self.iZoomTries < 4:
@@ -5426,7 +5435,7 @@ class CvMainInterface:
 
 	# Menfolk: is the real map behind the plots beside the views? (the large map needs it for itself)
 	def isLandMap( self ):
-		return self.iCityView != VIEW_LAND
+		return self.iCityView != VIEW_LAND and not self.bCameraFixed
 
 	# Menfolk: the place of the real map on the screen, and the size of all plots of the city on it
 	def getMapArea( self ):
