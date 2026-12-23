@@ -4602,6 +4602,22 @@ class CvMainInterface:
 							1.0
 						)
 
+	# Menfolk: values that interfaceScreen() sets. update() and the mouse can come before it (first turn, after loading), so the class
+	# has them too (as in Resettled 0.4.2)
+	bTerritorialInfluenceMode = False
+	bTerritorialInfluenceLeftMouseDown = False
+	bTerritorialInfluenceRightMouseDown = False
+	bTerritorialInfluenceOldNoUnitCycling = False
+	m_pCurrentTerritorialInfluencePlot = None
+	aszUpgradeWidgets = ()
+	iUpgradeCity = -1
+	TableYields = ()
+	aszGoodsHead = ()
+	abTownWork = ()
+	aiTownOrder = ()
+	aiTownTarget = ()
+	tBuildList = None
+
 	# Updates the Screen
 	def update( self, fDelta ):
 		self.updateTerritorialInfluenceEditor()
