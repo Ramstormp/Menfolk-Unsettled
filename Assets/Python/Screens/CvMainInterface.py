@@ -245,6 +245,7 @@ SHIP_ORDERS_LEFT = ((0, "unload_all_high_res.dds"), (1, "go_to_city_high_res.dds
 SHIP_ORDERS_RIGHT = ((3, "sail_to_mother_high_res.dds"), (4, "sail_to_africa_high_res.dds"), (5, "sail_to_portroyal_high_res.dds"))
 VIEW_ORDERS = 3 # construction list, governor, city list
 VIEW_STOP_PLACING = 9
+LAND_MAP_TOGGLE = 9050 # data 1 of the button (WIDGET_GENERAL): the plots beside the views on the real map or on pictures
 
 # Menfolk: what is only shown in the view of the construction list, the governor and the city list
 CITY_ORDER_WIDGETS = ("CityBuildList", "CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "AutomateProduction", "HurryGold", "EmphasizeTable", "CityBuildQueue", "InterfaceUnitModel", "CityList", "TradeRouteText", "ImportTradeRouteText", "ExportTradeRouteText", "ImportButton", "ExportButton", "ImportLabel", "ExportLabel", "TeacherListButton", "CustomHouseButton", "DomesticMarketButton", "MapHighlightButton", "BuildHighlightButton", "GovernorHighlightButton", "_FXS_Screen_Bogus_Minimap_Name")
@@ -322,7 +323,11 @@ class CvMainInterface:
 	dTown = {} # Menfolk: building slot -> building of the city
 	tMapDrawn = None # Menfolk: position of the colony map when its buttons were placed, and in the last frame
 	tMapSeen = None
-	fZoomFactor = 1.0 # Menfolk: correction of the camera distance, measured on the screen
+	bLandMap = False # Menfolk: the plots beside the views lie on the real map (or on pictures of the terrain)
+	dZoomFactor = {} # Menfolk: size of the map -> correction of the camera distance, measured on the screen
+	iZoomSize = -1 # Menfolk: the size of the map the camera is set for, the plot size measured before that, and the frames since then
+	iZoomBefore = -1
+	iZoomWait = 0
 	iZoomMeasured = -1
 	tDropped = None # Menfolk: what was dropped on the button of a view: (view, unit or -1)
 	tTownKey = None # Menfolk: the buildings the town is laid out for
@@ -630,6 +635,10 @@ class CvMainInterface:
 		# the column: the land (square, with its name above) and the garrison
 		iLand = iColumn + STACK_BAR_HEIGHT * 9 / 10
 		CITY["TileR"] = (iColumnX, iMainY, iColumn, iLand)
+		iHead = STACK_BAR_HEIGHT * 9 / 10
+		iCell = min(iColumn - 10, iLand - iHead - 8) / gc.getCityDiameter()
+		CITY["LandMap"] = (iColumnX, iMainY + iHead, iColumn, iLand - iHead)
+		CITY["LandMapSize"] = iCell * gc.getCityDiameter()
 		iY = iMainY + iLand + iGap
 		iHeight = iBandY - iGap - iY
 		# below the land the garrison and, right of it, the transports; the goods have the whole width at the bottom, in every view
@@ -741,6 +750,20 @@ class CvMainInterface:
 		szPlanks = "Art/Interface/Screens/City_Management/Menfolk_planks.dds" # (INTERFACE_CITY_BG_LEFT without its light scratches)
 		iX, iY, iWidth, iHeight = CITY["View"]
 		self.addCityBackground(screen, "CityViewBackground", szPlanks, CITY["View"])
+		# the same with a gap for the real map behind the plots beside the views, a heading and a thin border
+		iBoxX, iBoxY, iBoxWidth, iBoxHeight = CITY["LandMap"]
+		iBottom = iBoxY + iBoxHeight
+		self.addCityBackground(screen, "CityLandBox0", szPlanks, (0, iY, iBoxX, iHeight))
+		self.addCityBackground(screen, "CityLandBox1", szPlanks, (iBoxX, iY, iWidth - iBoxX, iBoxY - iY))
+		self.addCityBackground(screen, "CityLandBox2", szPlanks, (iBoxX, iBottom, iWidth - iBoxX, iY + iHeight - iBottom))
+		self.addCityBackground(screen, "CityLandBox3", szPlanks, (iBoxX + iBoxWidth, iBoxY, iWidth - iBoxX - iBoxWidth, iBoxHeight))
+		szEdge = "Art/Interface/Screens/City_Management/Menfolk_edge.dds"
+		iTopY = CITY["TileR"][1]
+		self.addCityBackground(screen, "CityLandBox4", szEdge, (iBoxX, iTopY, iBoxWidth, iBoxY - iTopY))
+		self.addCityBackground(screen, "CityLandBox5", "Art/Interface/Screens/City_Management/Menfolk_panel.dds", (iBoxX + 2, iTopY + 2, iBoxWidth - 4, iBoxY - iTopY - 4))
+		self.addCityBackground(screen, "CityLandBox6", szEdge, (iBoxX, iBottom - 2, iBoxWidth, 2))
+		self.addCityBackground(screen, "CityLandBox7", szEdge, (iBoxX, iBoxY, 2, iBoxHeight))
+		self.addCityBackground(screen, "CityLandBox8", szEdge, (iBoxX + iBoxWidth - 2, iBoxY, 2, iBoxHeight))
 		self.addCityBackground(screen, "CityLandTop", szPlanks, (0, iY, iWidth, CITY["Map"][1] - iY))
 		iX, iY, iWidth, iHeight = CITY["Map"]
 		iRight = iX + iWidth
@@ -2858,9 +2881,11 @@ class CvMainInterface:
 
 	# INITILIZE CITY VIEW CAMERA
 		# Menfolk: the middle of the colony map (y from the bottom, a little above the middle as before)
-		iX, iY, iWidth, iHeight = CITY["Map"]
+		iX, iY, iWidth, iHeight = self.getMapArea()
 		x = (iX + iWidth / 2.0) / xResolution
-		y = 1.0 - (iY + iHeight / 2.0) / yResolution + 0.015
+		y = 1.0 - (iY + iHeight / 2.0) / yResolution
+		if not self.isLandMap():
+			y += 0.015
 		self.setCityZoom()
 		CyCamera().SetCityViewPortCenter(x, y)
 
@@ -3515,7 +3540,7 @@ class CvMainInterface:
 
 	# Menfolk: the size of a plot of the colony map on the screen, measured between the plots east and west of the city
 	def getCityPlotSize( self, pCity ):
-		iDefault = CITY["MapSize"] / gc.getCityDiameter()
+		iDefault = self.getMapSize() / gc.getCityDiameter()
 		pEast = plotDirection(pCity.getX(), pCity.getY(), DirectionTypes.DIRECTION_EAST)
 		pWest = plotDirection(pCity.getX(), pCity.getY(), DirectionTypes.DIRECTION_WEST)
 		if pEast.isNone() or pWest.isNone():
@@ -3833,9 +3858,18 @@ class CvMainInterface:
 		HideList.append("CityViewText1")
 		iText = STACK_BAR_HEIGHT * 9 / 10
 		iDiameter = gc.getCityDiameter()
-		iCell = min(iWidth - 10, iHeight - iText - 8) / iDiameter
+		iBoxX, iBoxY = iX, iY
+		iCell = CITY["LandMapSize"] / iDiameter
 		iX += (iWidth - iCell * iDiameter) / 2
 		iY += iText + (iHeight - iText - iCell * iDiameter) / 2
+		# the button for the real map
+		aszParts, iNext = CvGoodsSort.drawWordButton(screen, "CityLandMapToggle", localText.getText("TXT_KEY_INTERFACE_MAP_TOGGLE", ()), self.bLandMap, iBoxX + 4, iBoxY + 3, iText - 4, WidgetTypes.WIDGET_GENERAL, LAND_MAP_TOGGLE)
+		HideList.extend(aszParts)
+		bMap = self.isLandMapFitting(pCity)
+		if self.isLandMap():
+			self.tMapDrawn = self.getMapPosition(pCity)
+			if bMap:
+				iCell = self.tMapDrawn[2]
 		iMapWidth = CyMap().getGridWidth()
 		szShade = "Art/Interface/Screens/City_Management/Menfolk_shade.dds"
 		for iPlotIndex in range(gc.getNUM_CITY_PLOTS()):
@@ -3852,9 +3886,13 @@ class CvMainInterface:
 			szPlot = str(iPlotIndex)
 
 			szArt = ""
-			if pPlot.getFeatureType() >= 0:
+			if bMap: # the button lies unseen on the plot of the map
+				pPoint = CyEngine().worldPointToScreenPoint(pPlot.getPoint())
+				iCellX = int(pPoint.x) - iCell / 2
+				iCellY = int(pPoint.y) - iCell / 2
+			elif pPlot.getFeatureType() >= 0:
 				szArt = gc.getFeatureInfo(pPlot.getFeatureType()).getButton()
-			if szArt == "":
+			if szArt == "" and not bMap:
 				szArt = gc.getTerrainInfo(pPlot.getTerrainType()).getButton()
 
 			if iPlotIndex == gc.getCITY_HOME_PLOT():
@@ -4787,6 +4825,11 @@ class CvMainInterface:
 				else:
 					self.setCityView(inputClass.getData1())
 
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == LAND_MAP_TOGGLE):
+				self.bLandMap = not self.bLandMap
+				CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
+				self.redrawCityView()
+
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == SHIP_NEXT):
 				self.iShownShip = self.iNextShip
 				self.updateCitizenButtons()
@@ -5101,6 +5144,8 @@ class CvMainInterface:
 	def setCityView( self, iView ):
 		self.hideBuildingUpgradePanel()
 		self.iCityView = iView
+		if self.bLandMap: # the camera moves between the large map and the box
+			CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
 		self.redrawCityView()
 
 	def redrawCityView( self ):
@@ -5260,7 +5305,7 @@ class CvMainInterface:
 		elif self.tShownCenter is not None and self.tShownCenter != self.getCenterHarvest(pCity):
 			self.tShownCenter = None # (once; the drawing sets it again)
 			self.redrawCityView()
-		if self.iCityView == VIEW_LAND:
+		if self.iCityView == VIEW_LAND or self.bLandMap:
 			tNow = self.getMapPosition(pCity)
 			if tNow == self.tMapSeen:
 				if tNow != self.tMapDrawn:
@@ -5272,14 +5317,42 @@ class CvMainInterface:
 	# Menfolk: if the plots of the city are larger or smaller than the space for them, the camera distance is corrected. Once for every size
 	# measured: if the game takes the new distance only when a city is opened, the next one is right
 	def checkCityZoom( self, iPlotSize ):
-		if iPlotSize == self.iZoomMeasured:
+		if self.iZoomWait > 0:
+			self.iZoomWait -= 1
 			return
+		if iPlotSize == self.iZoomMeasured or iPlotSize == self.iZoomBefore:
+			return # (the second: the game has not taken the new distance, so there is nothing to learn from this size)
 		self.iZoomMeasured = iPlotSize
-		fRatio = float(iPlotSize * gc.getCityDiameter()) / CITY["MapSize"]
+		iMapSize = self.getMapSize()
+		fRatio = float(iPlotSize * gc.getCityDiameter()) / iMapSize
 		if fRatio > 1.03 or fRatio < 0.9:
-			self.fZoomFactor = min(3.0, max(0.4, self.fZoomFactor * fRatio * 1.01))
+			self.dZoomFactor[iMapSize] = min(3.0, max(0.4, self.dZoomFactor.get(iMapSize, 1.0) * fRatio * 1.01))
 			self.setCityZoom()
 			CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
+
+	# Menfolk: is the real map behind the plots beside the views? (the large map needs it for itself)
+	def isLandMap( self ):
+		return self.bLandMap and self.iCityView != VIEW_LAND
+
+	# Menfolk: the place of the real map on the screen, and the size of all plots of the city on it
+	def getMapArea( self ):
+		if self.isLandMap():
+			return CITY["LandMap"]
+		return CITY["Map"]
+
+	def getMapSize( self ):
+		if self.isLandMap():
+			return CITY["LandMapSize"]
+		return CITY["MapSize"]
+
+	# Menfolk: do the plots of the real map lie in the box now? (not while the camera moves, or if the game keeps the old distance)
+	def isLandMapFitting( self, pCity ):
+		if not self.isLandMap():
+			return False
+		iCityX, iCityY, iSize = self.getMapPosition(pCity)
+		iX, iY, iWidth, iHeight = CITY["LandMap"]
+		iAll = iSize * gc.getCityDiameter()
+		return iAll * 100 >= CITY["LandMapSize"] * 70 and abs(iCityX - iX - iWidth / 2) + iAll / 2 <= iWidth / 2 + 8 and abs(iCityY - iY - iHeight / 2) + iAll / 2 <= iHeight / 2 + 8
 
 	# Menfolk: where the city plot is on the screen, and the size of a plot
 	def getMapPosition( self, pCity ):
@@ -5293,7 +5366,13 @@ class CvMainInterface:
 			return
 		iView = self.iCityView
 		bLand = iView == VIEW_LAND
-		for szName, bVisible in (("CityViewBackground", not bLand), ("CityLandTop", bLand), ("CityLandLeft", bLand), ("CityLandRight", bLand), 
+		bMap = self.isLandMap()
+		for i in range(9):
+			if bMap:
+				screen.show("CityLandBox" + str(i))
+			else:
+				screen.hide("CityLandBox" + str(i))
+		for szName, bVisible in (("CityViewBackground", not bLand and not bMap), ("CityFrameTileR", not bMap), ("CityLandTop", bLand), ("CityLandLeft", bLand), ("CityLandRight", bLand), 
 				("CityLandEdge0", bLand), ("CityLandEdge1", bLand), ("CityLandEdge2", bLand), ("CityLandEdge3", bLand),
 				("CityFrameTileL", iView in (VIEW_LAND, VIEW_SHIPS)), ("CityFrameGoodsBox", iView != VIEW_SHIPS), ("CityFrameBigGoodsBox", iView == VIEW_SHIPS), ("CityFrameTransport", iView != VIEW_SHIPS), ("CityFrameBigTransport", iView == VIEW_SHIPS), ("CityBandGoodsHead", iView != VIEW_SHIPS), ("CityBandBigGoodsHead", iView == VIEW_SHIPS),
 				("CityFrameShipsBox", iView == VIEW_SHIPS), ("CityFrameOrdersBox", iView == VIEW_BUILDINGS), ("CityScroll", iView == VIEW_BUILDINGS),
@@ -5401,10 +5480,19 @@ class CvMainInterface:
 	# Menfolk: the camera distance of the city screen, so that the plots of the city fill the colony map (the DLL sets the value for
 	# the old, smaller map when a game starts)
 	def setCityZoom( self ):
+		if self.iZoomSize != self.getMapSize():
+			# the camera has to move: measure again when it has had time for it
+			self.iZoomSize = self.getMapSize()
+			self.iZoomWait = 40
+			self.iZoomMeasured = -1
+			self.iZoomBefore = -1
+			pCity = CyInterface().getHeadSelectedCity()
+			if pCity and self.tMapSeen is not None:
+				self.iZoomBefore = self.tMapSeen[2]
 		szName = "CAMERA_CITY_ZOOM_IN_DISTANCE_ONE_PLOT"
 		if gc.getCityDiameter() == 5:
 			szName = "CAMERA_CITY_ZOOM_IN_DISTANCE_TWO_PLOT"
-		fDistance = gc.getDefineFLOAT(szName) * CITY_VIEW_BOX_HEIGHT_AND_WIDTH / CITY["MapSize"] * self.fZoomFactor
+		fDistance = gc.getDefineFLOAT(szName) * CITY_VIEW_BOX_HEIGHT_AND_WIDTH / self.getMapSize() * self.dZoomFactor.get(self.getMapSize(), 1.0)
 		if abs(gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE") - fDistance) > 1.0:
 			gc.setDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE", fDistance)
 
