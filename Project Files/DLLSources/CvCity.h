@@ -804,6 +804,7 @@ public:
 	void setImportsLimit(YieldTypes eYield, int iValue);
 	// WTP: the colony takes colonists of the job automation (switch of the city screen, off by default)
 	int getPlacementOutput(int iUnitId, int iPlotIndex, SpecialBuildingTypes eSpecialBuilding) const; // Menfolk
+	int getBestPlacement(int iUnitId, bool bLand) const; // Menfolk
 	bool isAutoAssignTarget() const { return m_bAutoAssignTarget; }
 	void setAutoAssignTarget(bool bNewValue) { m_bAutoAssignTarget = bNewValue; }
 	// WTP: trade route presets of the city screen

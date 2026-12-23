@@ -995,10 +995,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_SHIPS</Tag>
-		<English>Ships</English>
+		<English>Transport</English>
 		<Portuguese>Ships</Portuguese>
-		<French>Navires</French>
-		<German>Schiffe</German>
+		<French>Transport</French>
+		<German>Transport</German>
 		<Italian>Ships</Italian>
 		<Spanish>Ships</Spanish>
 		<Russian>Ships</Russian>
@@ -1017,10 +1017,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_BUILDINGS_HELP</Tag>
-		<English>Click: show the buildings. Drop a colonist here to choose a building for them.</English>
+		<English>Click: show the buildings. Drop a colonist here: they get the most suitable work in a building, and the buildings open so that you can still change it.</English>
 		<Portuguese>Click: show the buildings. Drop a colonist here to choose a building for them.</Portuguese>
-		<French>Cliquer : montrer les bâtiments. Déposez ici un colon pour lui choisir un bâtiment.</French>
-		<German>Anklicken: Gebäude zeigen. Einen Kolonisten hier ablegen, um ein Gebäude für ihn zu wählen.</German>
+		<French>Cliquer : montrer les bâtiments. Déposez ici un colon : il reçoit le travail le plus adapté dans un bâtiment, et la vue s'ouvre pour que vous puissiez encore changer.</French>
+		<German>Anklicken: Gebäude zeigen. Einen Kolonisten hier ablegen: Er bekommt die passendste Arbeit in einem Gebäude, und die Gebäude werden gezeigt, damit du es noch ändern kannst.</German>
 		<Italian>Click: show the buildings. Drop a colonist here to choose a building for them.</Italian>
 		<Spanish>Click: show the buildings. Drop a colonist here to choose a building for them.</Spanish>
 		<Russian>Click: show the buildings. Drop a colonist here to choose a building for them.</Russian>
@@ -1028,10 +1028,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_LAND_HELP</Tag>
-		<English>Click: show the land around the colony. Drop a colonist here to choose a plot for them.</English>
+		<English>Click: show the land around the colony. Drop a colonist here: they get the most suitable plot, and the map opens so that you can still change it.</English>
 		<Portuguese>Click: show the land around the colony. Drop a colonist here to choose a plot for them.</Portuguese>
-		<French>Cliquer : montrer les terres de la colonie. Déposez ici un colon pour lui choisir une case.</French>
-		<German>Anklicken: das Land um die Kolonie zeigen. Einen Kolonisten hier ablegen, um ein Feld für ihn zu wählen.</German>
+		<French>Cliquer : montrer les terres de la colonie. Déposez ici un colon : il reçoit la case la plus adaptée, et la carte s'ouvre pour que vous puissiez encore changer.</French>
+		<German>Anklicken: das Land um die Kolonie zeigen. Einen Kolonisten hier ablegen: Er bekommt das passendste Feld, und die Karte wird gezeigt, damit du es noch ändern kannst.</German>
 		<Italian>Click: show the land around the colony. Drop a colonist here to choose a plot for them.</Italian>
 		<Spanish>Click: show the land around the colony. Drop a colonist here to choose a plot for them.</Spanish>
 		<Russian>Click: show the land around the colony. Drop a colonist here to choose a plot for them.</Russian>
@@ -1039,10 +1039,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_SHIPS_HELP</Tag>
-		<English>Click: show ships and wagons, with large goods next to them for loading. Drop goods here to load them; if several ships have room, you choose the ship.</English>
+		<English>Click: show ships, wagons and all goods. Drop goods or a colonist here: they go on board of the transport shown (or the next one with room).</English>
 		<Portuguese>Click: show ships and wagons, with large goods next to them for loading. Drop goods here to load them; if several ships have room, you choose the ship.</Portuguese>
-		<French>Cliquer : montrer les navires et chariots, avec les marchandises en grand pour le chargement. Déposez ici des marchandises pour les charger ; si plusieurs navires ont de la place, vous choisissez.</French>
-		<German>Anklicken: Schiffe und Wagen zeigen, mit großen Waren daneben zum Beladen. Waren hier ablegen, um sie zu verladen; haben mehrere Schiffe Platz, wählst du das Schiff.</German>
+		<French>Cliquer : montrer les navires, les chariots et toutes les marchandises. Déposez ici des marchandises ou un colon : ils embarquent sur le transport affiché (ou le suivant qui a de la place).</French>
+		<German>Anklicken: Schiffe, Wagen und alle Waren zeigen. Waren oder einen Kolonisten hier ablegen: Sie kommen an Bord des gezeigten Transports (oder des nächsten mit freiem Platz).</German>
 		<Italian>Click: show ships and wagons, with large goods next to them for loading. Drop goods here to load them; if several ships have room, you choose the ship.</Italian>
 		<Spanish>Click: show ships and wagons, with large goods next to them for loading. Drop goods here to load them; if several ships have room, you choose the ship.</Spanish>
 		<Russian>Click: show ships and wagons, with large goods next to them for loading. Drop goods here to load them; if several ships have room, you choose the ship.</Russian>
@@ -1050,10 +1050,21 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_PLACING</Tag>
-		<English>Placing %s1: click a lit place. (Click here to stop.)</English>
+		<English>Placing %s1: click a marked place. (Click here to stop.)</English>
 		<Portuguese>Placing %s1: click a lit place. (Click here to stop.)</Portuguese>
 		<French>Placer %s1 : cliquez sur un lieu éclairé. (Cliquer ici pour arrêter.)</French>
 		<German>%s1 einsetzen: einen hellen Platz anklicken. (Hier klicken zum Abbrechen.)</German>
+		<Italian>Placing %s1: click a lit place. (Click here to stop.)</Italian>
+		<Spanish>Placing %s1: click a lit place. (Click here to stop.)</Spanish>
+		<Russian>Placing %s1: click a lit place. (Click here to stop.)</Russian>
+		<Hungarian>Placing %s1: click a lit place. (Click here to stop.)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_VIEW_PLACED</Tag>
+		<English>%s1 has been placed. Click a marked place to move them, or here when done.</English>
+		<Portuguese>Placing %s1: click a lit place. (Click here to stop.)</Portuguese>
+		<French>%s1 est en place. Cliquez sur un lieu marqué pour changer, ou ici pour terminer.</French>
+		<German>%s1 ist eingesetzt. Zum Ändern einen markierten Platz anklicken, sonst hier.</German>
 		<Italian>Placing %s1: click a lit place. (Click here to stop.)</Italian>
 		<Spanish>Placing %s1: click a lit place. (Click here to stop.)</Spanish>
 		<Russian>Placing %s1: click a lit place. (Click here to stop.)</Russian>

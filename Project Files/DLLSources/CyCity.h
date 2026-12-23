@@ -169,6 +169,7 @@ public:
 	void setAllCitizensAutomated(bool bAutomated);
 	bool isProductionAutomated();
 	int getPlacementOutput(int iUnitId, int iPlotIndex, int iSpecialBuilding); // Menfolk
+	int getBestPlacement(int iUnitId, bool bLand); // Menfolk
 	bool isAutoAssignTarget(); // WTP
 	void setAutoAssignTarget(bool bNewValue); // WTP
 	void setProductionAutomated(bool bNewValue);

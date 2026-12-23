@@ -29,6 +29,7 @@ void CyCityPythonInterface3(python::class_<CyCity>& x)
 		.def("setAllCitizensAutomated", &CyCity::setAllCitizensAutomated, "void (bool bAutomated)")
 		.def("isProductionAutomated", &CyCity::isProductionAutomated, "bool () - is production under automation?")
 		.def("getPlacementOutput", &CyCity::getPlacementOutput, "int (int iUnitId, int iPlotIndex, int iSpecialBuilding) - amount * 1000 + yield, -1: not possible") // Menfolk
+		.def("getBestPlacement", &CyCity::getBestPlacement, "int (int iUnitId, bool bLand) - plot index or special building * 1000 + profession, -1: none") // Menfolk
 		.def("isAutoAssignTarget", &CyCity::isAutoAssignTarget, "bool ()") // WTP
 		.def("setAutoAssignTarget", &CyCity::setAutoAssignTarget, "void (bool bNewValue)") // WTP
 		.def("setProductionAutomated", &CyCity::setProductionAutomated, "void (bool bNewValue) - set city production automation to bNewValue")

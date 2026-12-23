@@ -683,6 +683,11 @@ int CyCity::getPlacementOutput(int iUnitId, int iPlotIndex, int iSpecialBuilding
 	return m_pCity ? m_pCity->getPlacementOutput(iUnitId, iPlotIndex, (SpecialBuildingTypes)iSpecialBuilding) : -1;
 }
 
+int CyCity::getBestPlacement(int iUnitId, bool bLand)
+{
+	return m_pCity ? m_pCity->getBestPlacement(iUnitId, bLand) : -1;
+}
+
 bool CyCity::isAutoAssignTarget()
 {
 	return m_pCity ? m_pCity->isAutoAssignTarget() : false;

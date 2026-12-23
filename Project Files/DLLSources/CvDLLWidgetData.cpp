@@ -972,12 +972,49 @@ bool CvDLLWidgetData::executeDropOn(const CvWidgetDataStruct& destinationWidgetD
 		return result;
 	}
 
-	// Menfolk: city screen: a drop on the button of a view opens the view. A colonist (at work, in the garrison or on board)
-	// stays selected there, the player then chooses his place; for anything else only the view is opened
+	// Menfolk: city screen: a drop on the small map or the small town opens that view, and the colonist gets the most suitable place there
+	// (see CvMainInterface.cityViewDrop). A drop on the transport button goes on board of the ship shown there (or the first one that has
+	// room for it) and opens the view of the ships and goods
 	if (destinationWidgetData.m_eWidgetType == WIDGET_CITY_VIEW)
 	{
+		const bool bColonist = (sourceWidgetData.m_eWidgetType == WIDGET_CITIZEN || sourceWidgetData.m_eWidgetType == WIDGET_EJECT_CITIZEN);
 		int iUnitId = -1;
-		if (sourceWidgetData.m_eWidgetType == WIDGET_CITIZEN || sourceWidgetData.m_eWidgetType == WIDGET_EJECT_CITIZEN)
+		if (destinationWidgetData.m_iData1 == 2)
+		{
+			const CvCity* pCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
+			const bool bGoods = (sourceWidgetData.m_eWidgetType == WIDGET_MOVE_CARGO_TO_TRANSPORT);
+			if ((bGoods || bColonist) && pCity != NULL && pCity->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
+			{
+				int iShip = -1;
+				CLLNode<IDInfo>* pNode = pCity->plot()->headUnitNode();
+				while (pNode != NULL)
+				{
+					const CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+					pNode = pCity->plot()->nextUnitNode(pNode);
+					if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == pCity->getOwnerINLINE() && !pLoopUnit->isCargo() && pLoopUnit->cargoSpace() > 0
+						&& (bGoods ? pLoopUnit->canLoadYield(pCity->plot(), (YieldTypes)sourceWidgetData.m_iData1, false) : !pLoopUnit->isFull()))
+					{
+						if (iShip == -1 || pLoopUnit->getID() == destinationWidgetData.m_iData2)
+						{
+							iShip = pLoopUnit->getID();
+						}
+					}
+				}
+				if (iShip != -1)
+				{
+					CvWidgetDataStruct kShip = destinationWidgetData;
+					kShip.m_eWidgetType = WIDGET_RECEIVE_MOVE_CARGO_TO_TRANSPORT;
+					kShip.m_iData1 = iShip;
+					kShip.m_iData2 = -1;
+					executeDropOn(kShip, sourceWidgetData);
+					if (bColonist)
+					{
+						iUnitId = sourceWidgetData.m_iData1; // (only highlighted on board)
+					}
+				}
+			}
+		}
+		else if (bColonist)
 		{
 			iUnitId = sourceWidgetData.m_iData1;
 		}
@@ -989,37 +1026,25 @@ bool CvDLLWidgetData::executeDropOn(const CvWidgetDataStruct& destinationWidgetD
 				iUnitId = sourceWidgetData.m_iData2;
 			}
 		}
-		else if (sourceWidgetData.m_eWidgetType == WIDGET_MOVE_CARGO_TO_TRANSPORT && destinationWidgetData.m_iData1 == 2)
-		{
-			// a good dropped on the button of the ships: if only one ship or wagon can take it, it is loaded there (with shift the amount is
-			// asked, as for a drop on the ship); if there are several, the view opens and the player chooses
-			const CvCity* pCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
-			if (pCity != NULL && pCity->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
-			{
-				int iShips = 0;
-				CvWidgetDataStruct kShip = destinationWidgetData;
-				kShip.m_eWidgetType = WIDGET_RECEIVE_MOVE_CARGO_TO_TRANSPORT;
-				CLLNode<IDInfo>* pNode = pCity->plot()->headUnitNode();
-				while (pNode != NULL)
-				{
-					const CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
-					pNode = pCity->plot()->nextUnitNode(pNode);
-					if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == pCity->getOwnerINLINE() && !pLoopUnit->isCargo() && pLoopUnit->cargoSpace() > 0
-						&& pLoopUnit->canLoadYield(pCity->plot(), (YieldTypes)sourceWidgetData.m_iData1, false))
-					{
-						kShip.m_iData1 = pLoopUnit->getID();
-						++iShips;
-					}
-				}
-				if (iShips == 1)
-				{
-					doMoveCargoToTransport(kShip, sourceWidgetData);
-					return true;
-				}
-			}
-		}
 		Python::cityViewDrop(destinationWidgetData.m_iData1, iUnitId);
 		return true;
+	}
+
+	// Menfolk: city screen: the colonist that was dropped stays highlighted
+	if (gDLL->getInterfaceIFace()->isCityScreenUp())
+	{
+		if (sourceWidgetData.m_eWidgetType == WIDGET_CITIZEN || sourceWidgetData.m_eWidgetType == WIDGET_EJECT_CITIZEN)
+		{
+			Python::cityViewDrop(-1, sourceWidgetData.m_iData1);
+		}
+		else if (sourceWidgetData.m_eWidgetType == WIDGET_MOVE_CARGO_TO_CITY)
+		{
+			const CvUnit* pCargo = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getUnit(sourceWidgetData.m_iData2);
+			if (pCargo != NULL && !pCargo->isGoods())
+			{
+				Python::cityViewDrop(-1, pCargo->getID());
+			}
+		}
 	}
 
 	bool bHandled = true;

@@ -16107,3 +16107,81 @@ int CvCity::getPlacementOutput(int iUnitId, int iPlotIndex, SpecialBuildingTypes
 	}
 	return iBest * 1000 + eBestYield;
 }
+
+// Menfolk: the most suitable place for a colonist (of the city, or a unit in it that can join) on the land or in the buildings, by
+// the valuation the colony uses for automated citizens. Only free places, or the one the colonist has already.
+// Returns plot index or special building * 1000 + profession, -1 if there is none
+int CvCity::getBestPlacement(int iUnitId, bool bLand) const
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	const CvUnit* pUnit = getPopulationUnitById(iUnitId);
+	if (pUnit == NULL)
+	{
+		pUnit = kOwner.getUnit(iUnitId);
+		if (pUnit == NULL || !pUnit->canJoinCity(plot()))
+		{
+			return -1;
+		}
+	}
+
+	int iBestValue = -1;
+	int iBestOutput = -1;
+	int iBest = -1;
+	const int iNumPlaces = bLand ? NUM_CITY_PLOTS : GC.getNumSpecialBuildingInfos();
+	for (int iPlace = 0; iPlace < iNumPlaces; ++iPlace)
+	{
+		const CvPlot* pWorkPlot = NULL;
+		if (bLand)
+		{
+			if (iPlace == CITY_HOME_PLOT)
+			{
+				continue;
+			}
+			pWorkPlot = getCityIndexPlot((CityPlotTypes)iPlace);
+			if (pWorkPlot == NULL || !canWork(pWorkPlot))
+			{
+				continue;
+			}
+			const CvUnit* pWorker = getUnitWorkingPlot((CityPlotTypes)iPlace);
+			if (pWorker != NULL && pWorker != pUnit)
+			{
+				continue;
+			}
+		}
+		if (getPlacementOutput(iUnitId, bLand ? iPlace : -1, bLand ? NO_SPECIALBUILDING : (SpecialBuildingTypes)iPlace) < 0)
+		{
+			continue;
+		}
+
+		for (ProfessionTypes eProfession = FIRST_PROFESSION; eProfession < NUM_PROFESSION_TYPES; ++eProfession)
+		{
+			const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+			if (!kProfession.isCitizen() || kProfession.isWorkPlot() != bLand)
+			{
+				continue;
+			}
+			if (bLand ? (kProfession.isWater() != pWorkPlot->isWater()) : (kProfession.getSpecialBuilding() != iPlace))
+			{
+				continue;
+			}
+			const YieldTypes eYield = (YieldTypes)kProfession.getYieldsProduced(0);
+			if (eYield == NO_YIELD || !kOwner.isProfessionValid(eProfession, pUnit->getUnitType()) || !pUnit->canHaveProfession(eProfession, true, plot()))
+			{
+				continue;
+			}
+			const int iOutput = bLand ? pWorkPlot->calculatePotentialYield(eYield, pUnit, false) : getProfessionOutput(eProfession, pUnit);
+			if (iOutput <= 0)
+			{
+				continue;
+			}
+			const int iValue = std::max(0, AI_professionValue(eProfession, pUnit, pWorkPlot, NULL));
+			if (iValue > iBestValue || (iValue == iBestValue && iOutput > iBestOutput))
+			{
+				iBestValue = iValue;
+				iBestOutput = iOutput;
+				iBest = iPlace * 1000 + eProfession;
+			}
+		}
+	}
+	return iBest;
+}
