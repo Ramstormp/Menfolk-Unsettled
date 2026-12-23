@@ -779,6 +779,8 @@ public:
 	// Ramstormp, PTSD, Goods and slaves go to the hold - START
 	void setCabinPassengers(int iPassengers);
 	int getCabinPassengers() const;
+	int getLoadedThisTurn(bool bBulk) const; // Menfolk: see CvShipLoad.h (places without a dock only)
+	void changeLoadedThisTurn(int iWeight, int iBulk);
 	// Ramstormp - END
 
 	bool isYield() const;
@@ -986,6 +988,9 @@ protected:
 	int m_iLevel;
 	int m_iCargo;
 	int m_iCargoCapacity;
+	int m_iLoadedTurn; // Menfolk: the turn of the next two
+	int m_iLoadedWeight; // Menfolk
+	int m_iLoadedBulk; // Menfolk
 	int m_iAttackPlotX;
 	int m_iAttackPlotY;
 	int m_iCombatTimer;

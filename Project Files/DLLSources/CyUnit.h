@@ -154,6 +154,7 @@ public:
 	int /*DomainTypes*/ domainCargo();
 	int cargoSpace();
 	bool isFull();
+	int getLoadPercent(bool bBulk); // Menfolk
 	int cargoSpaceAvailable(int /*SpecialUnitTypes*/ eSpecialCargo, int /*DomainTypes*/ eDomainCargo);
 	bool hasCargo();
 	bool canCargoAllMove();

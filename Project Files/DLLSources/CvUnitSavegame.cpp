@@ -152,6 +152,9 @@ enum SavegameVariableTypes
 
 	// WTP, Attached Land Leader - Ready Turn
 	UnitSave_LeaderReadyTurn,
+	UnitSave_LoadedTurn, // Menfolk
+	UnitSave_LoadedWeight, // Menfolk
+	UnitSave_LoadedBulk, // Menfolk
 
 	NUM_SAVE_ENUM_VALUES,
 };
@@ -185,6 +188,9 @@ const char* getSavedEnumNameUnit(SavegameVariableTypes eType)
 
 	case UnitSave_ImmobileTimer: return "UnitSave_ImmobileTimer";
 	case UnitSave_YieldStored: return "UnitSave_YieldStored";
+	case UnitSave_LoadedTurn: return "UnitSave_LoadedTurn"; // Menfolk
+	case UnitSave_LoadedWeight: return "UnitSave_LoadedWeight"; // Menfolk
+	case UnitSave_LoadedBulk: return "UnitSave_LoadedBulk"; // Menfolk
 	case UnitSave_CabinPassengers: return "UnitSave_CabinPassengers"; // Ramstormp, PTSD, Slaves & Goods go to the Hold
 	case UnitSave_UnitTravelTimer: return "UnitSave_UnitTravelTimer";
 	case UnitSave_PostCombatPlotIndex: return "UnitSave_PostCombatPlotIndex";
@@ -275,6 +281,9 @@ void CvUnit::resetSavedData(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool b
 	m_iImmobileTimer = defaultImmobileTimer;
 	m_iYieldStored = defaultYieldStored;
 	m_iExtraWorkRate = defaultExtraWorkRate;
+	m_iLoadedTurn = -1; // Menfolk
+	m_iLoadedWeight = 0; // Menfolk
+	m_iLoadedBulk = 0; // Menfolk
 	m_iCabinPassengers = defaultCabinPassengers; // Ramstormp, PTSD, Goods and slaves go to the hold
 	m_iUnitTravelTimer = defaultUnitTravelTimer;
 	m_iBadCityDefenderCount = defaultBadCityDefenderCount;
@@ -380,6 +389,9 @@ void CvUnit::read(CvSavegameReader reader)
 		}
 		case UnitSave_ImmobileTimer: reader.Read(m_iImmobileTimer); break;
 		case UnitSave_YieldStored: reader.Read(m_iYieldStored); break;
+		case UnitSave_LoadedTurn: reader.Read(m_iLoadedTurn); break; // Menfolk
+		case UnitSave_LoadedWeight: reader.Read(m_iLoadedWeight); break; // Menfolk
+		case UnitSave_LoadedBulk: reader.Read(m_iLoadedBulk); break; // Menfolk
 		case UnitSave_CabinPassengers: reader.Read(m_iCabinPassengers); break;	// Ramstormp, PTSD, Goods and slaves go to the hold
 		case UnitSave_UnitTravelTimer: reader.Read(m_iUnitTravelTimer); break;
 		case UnitSave_PostCombatPlotIndex: reader.Read(m_iPostCombatPlotIndex); break;
@@ -491,6 +503,9 @@ void CvUnit::write(CvSavegameWriter writer)
 
 	writer.Write(UnitSave_ImmobileTimer, m_iImmobileTimer, defaultImmobileTimer);
 	writer.Write(UnitSave_YieldStored, m_iYieldStored, defaultYieldStored);
+	writer.Write(UnitSave_LoadedTurn, m_iLoadedTurn, -1); // Menfolk
+	writer.Write(UnitSave_LoadedWeight, m_iLoadedWeight, 0); // Menfolk
+	writer.Write(UnitSave_LoadedBulk, m_iLoadedBulk, 0); // Menfolk
 	writer.Write(UnitSave_CabinPassengers, m_iCabinPassengers, defaultCabinPassengers); // Ramstormp, PTSD, Goods and slaves go to the hold
 	writer.Write(UnitSave_UnitTravelTimer, m_iUnitTravelTimer, defaultUnitTravelTimer);
 	writer.Write(UnitSave_PostCombatPlotIndex, m_iPostCombatPlotIndex, defaultPostCombatPlotIndex);

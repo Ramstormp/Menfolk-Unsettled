@@ -37,6 +37,7 @@
 
 #include "CvSavegame.h"
 #include "BetterBTSAI.h"
+#include "CvShipLoad.h" // Menfolk
 
 #include <algorithm>
 #include <numeric>
@@ -18116,6 +18117,7 @@ CvUnit* CvPlayer::buyYieldUnit(YieldTypes eYield, int iAmount, CvUnit* pTranspor
 		GET_PLAYER(getParent()).doPortRoyalPrices();
 		break;
 	}
+	CvShipLoad::onLoaded(*pTransport, eYield, iAmount); // Menfolk
 
 	return pUnit;
 }

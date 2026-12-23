@@ -2866,6 +2866,8 @@ CvUnitInfo::CvUnitInfo() :
 
 m_iBerthSize(1), // PatchMod: Berth size START
 m_iSpoilModifier(0), // Menfolk
+m_iWeightPerSlot(0), // Menfolk
+m_iBulkPerSlot(0), // Menfolk
 m_iHarbourSpaceNeeded(0), // WTP, ray, new Harbour System - START
 m_iBarracksSpaceNeeded(0), // WTP, ray, new Barracks System - START
 
@@ -3901,6 +3903,8 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iRequiredTransportSize);
 	stream->Read(&m_iBerthSize); // PatchMod: Berth size START
 	stream->Read(&m_iSpoilModifier); // Menfolk
+	stream->Read(&m_iWeightPerSlot); // Menfolk
+	stream->Read(&m_iBulkPerSlot); // Menfolk
 	stream->Read(&m_iHarbourSpaceNeeded); // WTP, ray, new Harbour System - START
 	stream->Read(&m_iBarracksSpaceNeeded); // WTP, ray, new Barracks System - START
 	stream->Read(&m_iAssetValue);
@@ -4134,6 +4138,8 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iRequiredTransportSize);
 	stream->Write(m_iBerthSize); // PatchMod: Berth size START
 	stream->Write(m_iSpoilModifier); // Menfolk
+	stream->Write(m_iWeightPerSlot); // Menfolk
+	stream->Write(m_iBulkPerSlot); // Menfolk
 	stream->Write(m_iHarbourSpaceNeeded); // WTP, ray, new Harbour System - START
 	stream->Write(m_iBarracksSpaceNeeded); // WTP, ray, new Barracks System - START
 	stream->Write(m_iAssetValue);
@@ -4438,6 +4444,8 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iRequiredTransportSize, "iRequiredTransportSize");
 	pXML->GetChildXmlValByName(&m_iBerthSize, "iBerthSize"); // PatchMod: Berth size START
 	pXML->GetChildXmlValByName(&m_iSpoilModifier, "iSpoilModifier"); // Menfolk
+	pXML->GetChildXmlValByName(&m_iWeightPerSlot, "iWeightPerSlot"); // Menfolk
+	pXML->GetChildXmlValByName(&m_iBulkPerSlot, "iBulkPerSlot"); // Menfolk
 	pXML->GetChildXmlValByName(&m_iHarbourSpaceNeeded, "iHarbourSpaceNeeded"); // WTP, ray, new Harbour System - START
 	pXML->GetChildXmlValByName(&m_iBarracksSpaceNeeded, "iBarracksSpaceNeeded"); // WTP, ray, new Barracks System - START
 	pXML->GetChildXmlValByName(&m_iAssetValue, "iAsset");
@@ -10080,6 +10088,8 @@ m_iPortRoyalStockCap(500),
 m_bEmbargo(false), // Ramstormp, PTSD, Sell Embargos
 m_bCargo(false),
 m_iSpoilAtSea(0), // Menfolk
+m_iWeight(100), // Menfolk
+m_iBulk(100), // Menfolk
 m_bIgnoredForStorageCapacity(false), // ray, making special storage capacity rules for Yields XML configurable
 m_bIsExportYield(false), // auto traderoute - Nightinggale
 // R&R, Androrc,  Livestock Breeding
@@ -10396,6 +10406,8 @@ bool CvYieldInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iAssetValue, "iAsset");
 	pXML->GetChildXmlValByName(&m_bCargo, "bCargo");
 	pXML->GetChildXmlValByName(&m_iSpoilAtSea, "iSpoilAtSea"); // Menfolk
+	pXML->GetChildXmlValByName(&m_iWeight, "iWeight", 100); // Menfolk
+	pXML->GetChildXmlValByName(&m_iBulk, "iBulk", 100); // Menfolk
 	pXML->GetChildXmlValByName(&m_bIgnoredForStorageCapacity, "bIgnoredForStorageCapacity"); // ray, making special storage capacity rules for Yields XML configurable
 
 	pXML->GetChildXmlValByName(&m_bIsExportYield, "bIsExportYield"); // auto traderoute - Nightinggale

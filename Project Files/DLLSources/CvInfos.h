@@ -825,6 +825,8 @@ public:
 	bool isHiddenNationality() const;
 	bool canSailToEurope() const; // WTP, Schmiddie, Unit Travel Restrictions
 	bool canSailToAfrica() const; // WTP, Schmiddie, Unit Travel Restrictions
+	int getWeightPerSlot() const { return m_iWeightPerSlot; } // Menfolk: see CvShipLoad.h
+	int getBulkPerSlot() const { return m_iBulkPerSlot; } // Menfolk
 	int getSpoilModifier() const { return m_iSpoilModifier; } // Menfolk: see CvSpoilage.h
 	bool isSlaveShip() const; // WTP, ray Slave Ship
 	bool isTreasureShip() const;// WTP, ray Treasure Ship
@@ -965,6 +967,8 @@ protected:
 
 	int m_iBerthSize; // PatchMod: Berth size START
 	int m_iSpoilModifier; // Menfolk
+	int m_iWeightPerSlot; // Menfolk
+	int m_iBulkPerSlot; // Menfolk
 	int m_iHarbourSpaceNeeded; // WTP, ray, new Harbour System - START
 	int m_iBarracksSpaceNeeded; // WTP, ray, new Barracks System - START
 
@@ -2930,6 +2934,8 @@ public:
 	int getAssetValue() const;
 
 	bool isCargo() const;
+	int getWeight() const { return m_iWeight; } // Menfolk: see CvShipLoad.h
+	int getBulk() const { return m_iBulk; } // Menfolk
 	int getSpoilAtSea() const { return m_iSpoilAtSea; } // Menfolk: see CvSpoilage.h
 	bool isIgnoredForStorageCapacity() const; // ray, making special storage capacity rules for Yields XML configurable
 
@@ -2994,6 +3000,8 @@ protected:
 
 	bool m_bCargo;
 	int m_iSpoilAtSea; // Menfolk
+	int m_iWeight; // Menfolk
+	int m_iBulk; // Menfolk
 	bool m_bIgnoredForStorageCapacity; // ray, making special storage capacity rules for Yields XML configurable
 	bool m_bIsExportYield; // auto traderoute - Nightinggale
 

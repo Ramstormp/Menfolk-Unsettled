@@ -2767,6 +2767,16 @@ class CvMainInterface:
 						self.addShipLabel(screen, "CargoShadow" + str(iShift) + "-" + str(j), u"<color=8,8,8>%d</color>" % pCargo.getYieldStored(), -1, CvUtil.FONT_CENTER_JUSTIFY, iCargoX + iCell / 2 + iShift, iCargoY + iCell - iLine - 2 + iShift)
 					self.addShipLabel(screen, "CargoCount" + str(j), u"<color=119,255,255>%d</color>" % pCargo.getYieldStored(), -1, CvUtil.FONT_CENTER_JUSTIFY, iCargoX + iCell / 2, iCargoY + iCell - iLine - 2)
 
+			# weight and bulk of the goods, if they are limited: below the hold, or at the top if there is no room
+			iWeight = pShip.getLoadPercent(False)
+			if iWeight >= 0:
+				iBulk = pShip.getLoadPercent(True)
+				iLine = STACK_BAR_HEIGHT * 3 / 4
+				iLoadY = iCellY + iCellRows * (iCell + 2) + 3
+				if iLoadY + iLine > iButtonY:
+					iLoadY = iInnerY - iGap / 2 + iLine
+				self.addShipLabel(screen, "ShipLoad" + str(i), self.getLoadColor(max(iWeight, iBulk)) + localText.getText("TXT_KEY_MENFOLK_LOAD_BOX", (iWeight, iBulk)) + u"</color>", -1, CvUtil.FONT_CENTER_JUSTIFY, iHoldX + iHold / 2, iLoadY)
+
 			# the orders: in the harbour on the left; those that send the ship overseas apart from them on the right
 			aOrders = []
 			for k in range(len(SHIP_ORDERS_LEFT)):
@@ -2806,6 +2816,14 @@ class CvMainInterface:
 			screen.addDDSGFCAt(szName, "CityTransportPanel", szArt, iX, iY, iWidth, iHeight, eWidget, iShip, -1, False)
 		screen.show(szName)
 		self.aszShipParts.append(szName)
+
+	# Menfolk: the color of a limit of a ship: nearly full, full
+	def getLoadColor( self, iPercent ):
+		if iPercent >= 98:
+			return u"<color=255,110,90>"
+		if iPercent >= 80:
+			return u"<color=255,215,90>"
+		return u"<color=235,222,190>"
 
 	def addShipLabel( self, screen, szName, szText, iSize, iJustify, iX, iY ):
 		screen.setLabelAt(szName, "CityTransportPanel", self.setFontSize(szText, iSize), iJustify, iX, iY, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
@@ -4265,6 +4283,13 @@ class CvMainInterface:
 		iHoldX = iX + iIcon + 12
 		iHoldWidth = iWidth - iIcon - 14
 		iHoldHeight = iHeight
+		iWeight = pShown.getLoadPercent(False) # (-1: no limits)
+		if iWeight >= 0 and not bWide:
+			iHoldHeight -= STACK_BAR_HEIGHT
+			szLoad = localText.getText("TXT_KEY_MENFOLK_LOAD_BOX", (iWeight, pShown.getLoadPercent(True)))
+			screen.setText("CityTransportWeight", "Background", self.fitText(szLoad, iWidth), CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth / 2, iY + iHoldHeight, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
+			screen.show("CityTransportWeight")
+			HideList.append("CityTransportWeight")
 		if bWide:
 			iHoldX = iX
 			iHoldWidth = iWidth
@@ -4289,6 +4314,15 @@ class CvMainInterface:
 			aPictures = [("CityTransportShip", pShown.getButton(), iX, iY + iHeight + (iButton - iIcon) / 2, iIcon)]
 		else:
 			aPictures = [("CityTransportShip", pShown.getButton(), iX + iMove, iY + (iHoldHeight - iIcon) / 2, iIcon)]
+		if bWide and iWeight >= 0: # in the place of the small picture, so that the hold stays large
+			aPictures = []
+			iLine = iIcon * 4 / 10
+			for i, szKey, iPercent in ((0, "TXT_KEY_MENFOLK_LOAD_WEIGHT", iWeight), (1, "TXT_KEY_MENFOLK_LOAD_BULK", pShown.getLoadPercent(True))):
+				szName = "CityTransportLimit" + str(i)
+				szLoad = self.setFontSize(self.getLoadColor(iPercent) + localText.getText(szKey, (iPercent, )) + u"</color>", -1)
+				screen.setText(szName, "Background", szLoad, CvUtil.FONT_LEFT_JUSTIFY, iX, iY + iHeight + iButton / 2 - iLine + i * iLine, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
+				screen.show(szName)
+				HideList.append(szName)
 		for i in range(iSpace):
 			iCellX = iHoldX + (i % iColumns) * iCell
 			iCellY = iHoldY + (i / iColumns) * iCell

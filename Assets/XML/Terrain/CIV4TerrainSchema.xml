@@ -71,6 +71,8 @@
 	</ElementType>
 	<ElementType name="Description" content="textOnly"/>
 	<ElementType name="bCargo" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iWeight" content="textOnly" dt:type="int"/>
+	<ElementType name="iBulk" content="textOnly" dt:type="int"/>
 	<ElementType name="iSpoilAtSea" content="textOnly" dt:type="int"/>
 	<ElementType name="bIgnoredForStorageCapacity" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bIsExportYield" content="textOnly" dt:type="boolean"/>
@@ -148,6 +150,8 @@
 		<element type="Civilopedia"/>
 		<element type="bCargo"/>
 		<element type="iSpoilAtSea" minOccurs="0"/>
+		<element type="iWeight" minOccurs="0"/>
+		<element type="iBulk" minOccurs="0"/>
 		<element type="bIgnoredForStorageCapacity" minOccurs="0"/>
 		<element type="bIsExportYield" minOccurs="0"/>
 		<element type="bLivestock" minOccurs="0"/>

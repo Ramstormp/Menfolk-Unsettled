@@ -35,6 +35,7 @@
 #include "TBB.h"
 #include "CvSeaworthy.h" // Menfolk
 #include "CvSpoilage.h" // Menfolk
+#include "CvShipLoad.h" // Menfolk
 /* // Ramstormp, PTSD, Tactics
 // --- single-child promotion cache (local to this .cpp) ---
 static std::vector<PromotionTypes> s_singleChildPromotionMap;
@@ -5276,6 +5277,12 @@ bool CvUnit::canLoadUnit(const CvUnit* pTransport, const CvPlot* pPlot, bool bCh
 	}
 
 	// Ramstormp - END
+	// Menfolk: goods from another ship
+	if (getYield() != NO_YIELD && CvShipLoad::isLimited(*pTransport) && CvShipLoad::getRoom(*pTransport, getYield()) < getYieldStored())
+	{
+		return false;
+	}
+
 	// PatchMod: Berth size START
 	if (pTransport->cargoSpaceAvailable(getSpecialUnitType(), getDomainType()) < getUnitInfo().getBerthSize())
 	{
@@ -5497,7 +5504,7 @@ int CvUnit::getLoadYieldAmount(YieldTypes eYield) const
 
 	if (!bFull)
 	{
-		return GC.getGameINLINE().getCargoYieldCapacity();
+		return CvShipLoad::getAmount(*this, eYield, GC.getGameINLINE().getCargoYieldCapacity()); // Menfolk: weight and bulk
 	}
 
 	//check if room in other cargo
@@ -5514,7 +5521,7 @@ int CvUnit::getLoadYieldAmount(YieldTypes eYield) const
 					//check if space available
 					if(iSpaceAvailable > 0)
 					{
-						return iSpaceAvailable;
+						return CvShipLoad::getAmount(*this, eYield, iSpaceAvailable); // Menfolk: weight and bulk
 					}
 				}
 			}
@@ -5649,6 +5656,7 @@ int CvUnit::loadYieldAmount(YieldTypes eYield, int iAmount, bool bTrade)
 	}
 
 	groupTransportedYieldUnits(pUnit);
+	CvShipLoad::onLoaded(*this, eYield, iAmount); // Menfolk
 
 	return iAmount; //R&R mod, vetiarvind, max yield import limit
 }
@@ -11721,6 +11729,22 @@ void CvUnit::setCabinPassengers(int iPassengers)
 		m_iCabinPassengers = iPassengers;
 	}
 }
+int CvUnit::getLoadedThisTurn(bool bBulk) const
+{
+	if (m_iLoadedTurn != GC.getGameINLINE().getGameTurn())
+	{
+		return 0;
+	}
+	return bBulk ? m_iLoadedBulk : m_iLoadedWeight;
+}
+
+void CvUnit::changeLoadedThisTurn(int iWeight, int iBulk)
+{
+	m_iLoadedWeight = getLoadedThisTurn(false) + iWeight;
+	m_iLoadedBulk = getLoadedThisTurn(true) + iBulk;
+	m_iLoadedTurn = GC.getGameINLINE().getGameTurn();
+}
+
 int CvUnit::getCabinPassengers() const
 {
 	return m_iCabinPassengers;

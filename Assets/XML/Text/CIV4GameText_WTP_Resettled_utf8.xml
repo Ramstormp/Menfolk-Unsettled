@@ -1368,6 +1368,105 @@
 		<Hungarian>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_WEIGHT_AND_BULK</Tag>
+		<English>Weight and Bulk of Goods</English>
+		<Portuguese>Weight and Bulk of Goods</Portuguese>
+		<French>Weight and Bulk of Goods</French>
+		<German>Weight and Bulk of Goods</German>
+		<Italian>Weight and Bulk of Goods</Italian>
+		<Spanish>Weight and Bulk of Goods</Spanish>
+		<Russian>Weight and Bulk of Goods</Russian>
+		<Hungarian>Weight and Bulk of Goods</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_WEIGHT_AND_BULK_HELP</Tag>
+		<English>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</English>
+		<Portuguese>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</Portuguese>
+		<French>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</French>
+		<German>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</German>
+		<Italian>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</Italian>
+		<Spanish>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</Spanish>
+		<Russian>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</Russian>
+		<Hungarian>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LOAD_YIELD_HELP</Tag>
+		<English>Weight %d1, bulk %d2 (per 100)</English>
+		<Portuguese>Weight %d1, bulk %d2 (per 100)</Portuguese>
+		<French>Weight %d1, bulk %d2 (per 100)</French>
+		<German>Weight %d1, bulk %d2 (per 100)</German>
+		<Italian>Weight %d1, bulk %d2 (per 100)</Italian>
+		<Spanish>Weight %d1, bulk %d2 (per 100)</Spanish>
+		<Russian>Weight %d1, bulk %d2 (per 100)</Russian>
+		<Hungarian>Weight %d1, bulk %d2 (per 100)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LOAD_SHIP_HELP</Tag>
+		<English>Weight %d1 of %d2, bulk %d3 of %d4</English>
+		<Portuguese>Weight %d1 of %d2, bulk %d3 of %d4</Portuguese>
+		<French>Weight %d1 of %d2, bulk %d3 of %d4</French>
+		<German>Weight %d1 of %d2, bulk %d3 of %d4</German>
+		<Italian>Weight %d1 of %d2, bulk %d3 of %d4</Italian>
+		<Spanish>Weight %d1 of %d2, bulk %d3 of %d4</Spanish>
+		<Russian>Weight %d1 of %d2, bulk %d3 of %d4</Russian>
+		<Hungarian>Weight %d1 of %d2, bulk %d3 of %d4</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LOAD_PLACE_HELP</Tag>
+		<English>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</English>
+		<Portuguese>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</Portuguese>
+		<French>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</French>
+		<German>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</German>
+		<Italian>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</Italian>
+		<Spanish>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</Spanish>
+		<Russian>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</Russian>
+		<Hungarian>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LOAD_TYPE_HELP</Tag>
+		<English>[ICON_BULLET]Goods up to weight %d1 and bulk %d2</English>
+		<Portuguese>[ICON_BULLET]Goods up to weight %d1 and bulk %d2</Portuguese>
+		<French>[ICON_BULLET]Goods up to weight %d1 and bulk %d2</French>
+		<German>[ICON_BULLET]Goods up to weight %d1 and bulk %d2</German>
+		<Italian>[ICON_BULLET]Goods up to weight %d1 and bulk %d2</Italian>
+		<Spanish>[ICON_BULLET]Goods up to weight %d1 and bulk %d2</Spanish>
+		<Russian>[ICON_BULLET]Goods up to weight %d1 and bulk %d2</Russian>
+		<Hungarian>[ICON_BULLET]Goods up to weight %d1 and bulk %d2</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LOAD_BOX</Tag>
+		<English>Weight %d1%%   Bulk %d2%%</English>
+		<Portuguese>Weight %d1%%   Bulk %d2%%</Portuguese>
+		<French>Weight %d1%%   Bulk %d2%%</French>
+		<German>Weight %d1%%   Bulk %d2%%</German>
+		<Italian>Weight %d1%%   Bulk %d2%%</Italian>
+		<Spanish>Weight %d1%%   Bulk %d2%%</Spanish>
+		<Russian>Weight %d1%%   Bulk %d2%%</Russian>
+		<Hungarian>Weight %d1%%   Bulk %d2%%</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LOAD_WEIGHT</Tag>
+		<English>W %d1%%</English>
+		<Portuguese>W %d1%%</Portuguese>
+		<French>W %d1%%</French>
+		<German>W %d1%%</German>
+		<Italian>W %d1%%</Italian>
+		<Spanish>W %d1%%</Spanish>
+		<Russian>W %d1%%</Russian>
+		<Hungarian>W %d1%%</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LOAD_BULK</Tag>
+		<English>B %d1%%</English>
+		<Portuguese>B %d1%%</Portuguese>
+		<French>B %d1%%</French>
+		<German>B %d1%%</German>
+		<Italian>B %d1%%</Italian>
+		<Spanish>B %d1%%</Spanish>
+		<Russian>B %d1%%</Russian>
+		<Hungarian>B %d1%%</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_TITLE</Tag>
 		<English>Can be built</English>
 		<Portuguese>Can be built</Portuguese>

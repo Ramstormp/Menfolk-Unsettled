@@ -34,6 +34,7 @@
 #include "DesyncMonitor.h"
 #include "CvSeaworthy.h" // Menfolk
 #include "CvSpoilage.h" // Menfolk
+#include "CvShipLoad.h" // Menfolk
 
 int shortenID(int iId)
 {
@@ -716,6 +717,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 				szTempBuffer = NEWLINE + gDLL->getText("TXT_KEY_UNIT_CARGO_SPACE", pUnit->cargoSpace());
 			}
 			szString.append(szTempBuffer);
+			CvShipLoad::appendShipHelp(szString, *pUnit); // Menfolk
 			CvSpoilage::appendShipHelp(szString, *pUnit); // Menfolk
 
 			//TAC Whaling, ray
@@ -5553,6 +5555,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CARGO_SPACE", kUnitInfo.getCargoSpace()));
+		CvShipLoad::appendShipTypeHelp(szBuffer, kUnitInfo); // Menfolk
 		CvSpoilage::appendShipTypeHelp(szBuffer, kUnitInfo); // Menfolk
 		//TAC Whaling, ray
 		// WTP, ray Slave Ship
@@ -8621,6 +8624,7 @@ void CvGameTextMgr::setYieldPriceHelp(CvWStringBuffer &szBuffer, PlayerTypes ePl
 		szBuffer.append(gDLL->getText("TXT_KEY_BUY_AND_SELL_YIELD_PORT_ROYAL", kParent.getYieldPortRoyalBuyPrice(eYield), kParent.getYieldPortRoyalSellPrice(eYield)));
 	}
 	// R&R, ray, Port Royal - END
+	CvShipLoad::appendYieldHelp(szBuffer, eYield); // Menfolk
 	CvSpoilage::appendYieldHelp(szBuffer, eYield); // Menfolk
 	szBuffer.append(ENDCOLR);
 }

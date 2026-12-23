@@ -4611,7 +4611,8 @@ void CvGame::initPassthroughYieldCache()
 			for (int iPOut = 0; iPOut < iNumProduced; ++iPOut)
 			{
 				YieldTypes eOutput = (YieldTypes)kProf.getYieldsProduced(iPOut);
-				if (eOutput == NO_YIELD || eOutput == eConsumed)
+				// Menfolk: food never depends on animals, most of it comes from the plots
+				if (eOutput == NO_YIELD || eOutput == eConsumed || eOutput == YIELD_FOOD)
 				{
 					continue;
 				}

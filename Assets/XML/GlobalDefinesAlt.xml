@@ -1856,6 +1856,14 @@
 		<DefineName>EUROPE_SALE_EMBARGO_PERCENT</DefineName>
 		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
+	<Define> <!-- Menfolk: option weight and bulk: what a ship can load in one turn in a native village, percent of its limits -->
+		<DefineName>NATIVE_LOADING_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define> <!-- Menfolk: option weight and bulk: what a ship can load in one turn in Africa, percent of its limits -->
+		<DefineName>AFRICA_LOADING_PERCENT</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
 	<Define> <!-- Menfolk: a ship with less health (percent) does not cross the ocean; 0: no limit -->
 		<DefineName>OCEAN_MIN_HEALTH_PERCENT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>

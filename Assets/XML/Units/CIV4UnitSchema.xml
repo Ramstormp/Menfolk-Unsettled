@@ -378,6 +378,8 @@
 	<ElementType name="iCargo" content="textOnly" dt:type="int"/>
 	<ElementType name="iRequiredTransportSize" content="textOnly" dt:type="int"/>
 	<ElementType name="iBerthSize" content="textOnly" dt:type="int"/>
+	<ElementType name="iWeightPerSlot" content="textOnly" dt:type="int"/>
+	<ElementType name="iBulkPerSlot" content="textOnly" dt:type="int"/>
 	<ElementType name="iSpoilModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iHarbourSpaceNeeded" content="textOnly" dt:type="int"/>
 	<ElementType name="iBarracksSpaceNeeded" content="textOnly" dt:type="int"/>
@@ -557,6 +559,8 @@
 		<element type="iCargo"/>
 		<element type="iRequiredTransportSize"/>
 		<element type="iSpoilModifier" minOccurs="0"/>
+		<element type="iWeightPerSlot" minOccurs="0"/>
+		<element type="iBulkPerSlot" minOccurs="0"/>
 		<element type="iBerthSize" minOccurs="0"/>
 		<element type="iHarbourSpaceNeeded" minOccurs="0"/>
 		<element type="iBarracksSpaceNeeded" minOccurs="0"/>

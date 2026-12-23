@@ -78234,6 +78234,8 @@
             <iCargo>2</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
                 <iSpoilModifier>25</iSpoilModifier>
+                <iWeightPerSlot>120</iWeightPerSlot>
+                <iBulkPerSlot>100</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>1</iHarbourSpaceNeeded>
             <iAsset>30</iAsset>
@@ -78423,6 +78425,8 @@
             <iCargo>3</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
                 <iSpoilModifier>25</iSpoilModifier>
+                <iWeightPerSlot>120</iWeightPerSlot>
+                <iBulkPerSlot>100</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>2</iHarbourSpaceNeeded>
             <iAsset>50</iAsset>
@@ -78638,6 +78642,8 @@
             <iCargo>2</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
             <iSpoilModifier>10</iSpoilModifier>
+            <iWeightPerSlot>100</iWeightPerSlot>
+            <iBulkPerSlot>120</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>2</iHarbourSpaceNeeded>
             <iAsset>1000</iAsset>
@@ -78846,6 +78852,8 @@
             <iCargo>3</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
             <iSpoilModifier>-10</iSpoilModifier>
+            <iWeightPerSlot>120</iWeightPerSlot>
+            <iBulkPerSlot>160</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>3</iHarbourSpaceNeeded>
             <iAsset>1500</iAsset>
@@ -79056,6 +79064,8 @@
             <iCargo>4</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
             <iSpoilModifier>25</iSpoilModifier>
+            <iWeightPerSlot>140</iWeightPerSlot>
+            <iBulkPerSlot>140</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>3</iHarbourSpaceNeeded>
             <iAsset>3000</iAsset>
@@ -79263,6 +79273,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>3</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
+            <iWeightPerSlot>100</iWeightPerSlot>
+            <iBulkPerSlot>120</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>3</iHarbourSpaceNeeded>
             <iAsset>1000</iAsset>
@@ -79471,6 +79483,8 @@
             <iCargo>4</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
             <iSpoilModifier>-20</iSpoilModifier>
+            <iWeightPerSlot>140</iWeightPerSlot>
+            <iBulkPerSlot>140</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>4</iHarbourSpaceNeeded>
             <iAsset>2000</iAsset>
@@ -79699,6 +79713,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>4</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
+            <iWeightPerSlot>120</iWeightPerSlot>
+            <iBulkPerSlot>120</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>4</iHarbourSpaceNeeded>
             <iAsset>3000</iAsset>
@@ -79930,6 +79946,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>5</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
+            <iWeightPerSlot>120</iWeightPerSlot>
+            <iBulkPerSlot>120</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>5</iHarbourSpaceNeeded>
             <iAsset>3000</iAsset>
@@ -80147,6 +80165,8 @@
             <iCargo>6</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
             <iSpoilModifier>-10</iSpoilModifier>
+            <iWeightPerSlot>160</iWeightPerSlot>
+            <iBulkPerSlot>140</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>6</iHarbourSpaceNeeded>
             <iAsset>5000</iAsset>
@@ -80308,6 +80328,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>6</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
+            <iWeightPerSlot>160</iWeightPerSlot>
+            <iBulkPerSlot>140</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>6</iHarbourSpaceNeeded>
             <iAsset>6500</iAsset>
@@ -80524,6 +80546,8 @@
             <iCargo>5</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
             <iSpoilModifier>-40</iSpoilModifier>
+            <iWeightPerSlot>140</iWeightPerSlot>
+            <iBulkPerSlot>160</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>5</iHarbourSpaceNeeded>
             <iAsset>6000</iAsset>
@@ -80700,6 +80724,8 @@
             <iCargo>1</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
                 <iSpoilModifier>-30</iSpoilModifier>
+                <iWeightPerSlot>100</iWeightPerSlot>
+                <iBulkPerSlot>100</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>1</iHarbourSpaceNeeded>
             <iAsset>2500</iAsset>
@@ -80882,6 +80908,8 @@
             <iCargo>2</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
                 <iSpoilModifier>-30</iSpoilModifier>
+                <iWeightPerSlot>100</iWeightPerSlot>
+                <iBulkPerSlot>120</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>2</iHarbourSpaceNeeded>
             <iAsset>2700</iAsset>
@@ -81147,6 +81175,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>2</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iWeightPerSlot>140</iWeightPerSlot>
+                <iBulkPerSlot>80</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>2</iHarbourSpaceNeeded>
             <iAsset>3500</iAsset>
@@ -81333,6 +81363,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>1</iCargo>
             <iRequiredTransportSize>7</iRequiredTransportSize>
+            <iWeightPerSlot>140</iWeightPerSlot>
+            <iBulkPerSlot>80</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>2</iHarbourSpaceNeeded>
             <iAsset>4000</iAsset>
@@ -81478,6 +81510,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>1</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iWeightPerSlot>140</iWeightPerSlot>
+                <iBulkPerSlot>80</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>1</iHarbourSpaceNeeded>
             <iAsset>4000</iAsset>
@@ -81651,6 +81685,8 @@
             <iCargo>2</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
                 <iSpoilModifier>-20</iSpoilModifier>
+                <iWeightPerSlot>100</iWeightPerSlot>
+                <iBulkPerSlot>100</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>2</iHarbourSpaceNeeded>
             <iAsset>1500</iAsset>
@@ -81854,6 +81890,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>1</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iWeightPerSlot>140</iWeightPerSlot>
+                <iBulkPerSlot>80</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>2</iHarbourSpaceNeeded>
             <iAsset>4000</iAsset>
@@ -82053,6 +82091,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>2</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iWeightPerSlot>140</iWeightPerSlot>
+                <iBulkPerSlot>80</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>2</iHarbourSpaceNeeded>
             <iAsset>4400</iAsset>
@@ -82251,6 +82291,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>2</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iWeightPerSlot>140</iWeightPerSlot>
+                <iBulkPerSlot>80</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>3</iHarbourSpaceNeeded>
             <iAsset>7000</iAsset>
@@ -82412,6 +82454,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>2</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iWeightPerSlot>140</iWeightPerSlot>
+                <iBulkPerSlot>80</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>3</iHarbourSpaceNeeded>
             <iAsset>7000</iAsset>
@@ -82610,6 +82654,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>3</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iWeightPerSlot>140</iWeightPerSlot>
+                <iBulkPerSlot>80</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>5</iHarbourSpaceNeeded>
             <iAsset>8000</iAsset>
@@ -82771,6 +82817,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>3</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iWeightPerSlot>140</iWeightPerSlot>
+                <iBulkPerSlot>80</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>5</iHarbourSpaceNeeded>
             <iAsset>8000</iAsset>
@@ -82969,6 +83017,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>4</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iWeightPerSlot>140</iWeightPerSlot>
+                <iBulkPerSlot>80</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>6</iHarbourSpaceNeeded>
             <iAsset>10000</iAsset>
@@ -83130,6 +83180,8 @@
             <DomainCargo>DOMAIN_LAND</DomainCargo>
             <iCargo>4</iCargo>
                 <iRequiredTransportSize>7</iRequiredTransportSize>
+                <iWeightPerSlot>140</iWeightPerSlot>
+                <iBulkPerSlot>80</iBulkPerSlot>
             <iBerthSize>1</iBerthSize>
             <iHarbourSpaceNeeded>6</iHarbourSpaceNeeded>
             <iAsset>10000</iAsset>

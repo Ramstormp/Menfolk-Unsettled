@@ -267,5 +267,12 @@
 			<bDefault>0</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_WEIGHT_AND_BULK</Type>
+			<Description>TXT_KEY_GAMEOPTION_WEIGHT_AND_BULK</Description>
+			<Help>TXT_KEY_GAMEOPTION_WEIGHT_AND_BULK_HELP</Help>
+			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
 </GameOptionInfos>
 </Civ4GameOptionInfos>
