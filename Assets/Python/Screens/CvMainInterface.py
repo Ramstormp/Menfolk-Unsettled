@@ -3507,7 +3507,7 @@ class CvMainInterface:
 				kProfession = gc.getProfessionInfo(pUnit.getProfession())
 				for iIndex in range(kProfession.getNumYieldsProduced()):
 					iGood = kProfession.getYieldsProduced(iIndex)
-					if iGood >= 0 and iGood not in aiGoods and len(aiGoods) < 2 and (iIndex == 0 or pPlot.getYield(iGood) > 0):
+					if iGood >= 0 and iGood not in aiGoods and len(aiGoods) < 2 and (iIndex == 0 or pPlot.getYield(YieldTypes(iGood)) > 0):
 						aiGoods.append(iGood)
 			iGoodX = iCellX + iFigure + 2
 			iGoodWidth = iCell - iFigure - 5
@@ -3519,7 +3519,7 @@ class CvMainInterface:
 				iFont = -1
 			for i in range(len(aiGoods)):
 				szGood = szPlot + "-" + str(i)
-				szText = self.setFontSize(u"<color=245,235,205>%d</color>" % pPlot.getYield(aiGoods[i]), iFont)
+				szText = self.setFontSize(u"<color=245,235,205>%d</color>" % pPlot.getYield(YieldTypes(aiGoods[i])), iFont)
 				if len(aiGoods) == 1: # icon above, amount below
 					iBoxY = iCellY + 2
 					iBoxHeight = iCell - 6
