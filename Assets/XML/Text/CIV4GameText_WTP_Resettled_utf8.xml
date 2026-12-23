@@ -1191,4 +1191,59 @@
 		<Russian>Nothing is being built</Russian>
 		<Hungarian>Nothing is being built</Hungarian>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HEAL_GOLD</Tag>
+		<English>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</English>
+		<Portuguese>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</Portuguese>
+		<French>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</French>
+		<German>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</German>
+		<Italian>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</Italian>
+		<Spanish>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</Spanish>
+		<Russian>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</Russian>
+		<Hungarian>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PROMOTION_GOLD</Tag>
+		<English>Promoting while hurt costs %d1[ICON_GOLD]</English>
+		<Portuguese>Promoting while hurt costs %d1[ICON_GOLD]</Portuguese>
+		<French>Promoting while hurt costs %d1[ICON_GOLD]</French>
+		<German>Promoting while hurt costs %d1[ICON_GOLD]</German>
+		<Italian>Promoting while hurt costs %d1[ICON_GOLD]</Italian>
+		<Spanish>Promoting while hurt costs %d1[ICON_GOLD]</Spanish>
+		<Russian>Promoting while hurt costs %d1[ICON_GOLD]</Russian>
+		<Hungarian>Promoting while hurt costs %d1[ICON_GOLD]</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_NOT_ENOUGH_GOLD</Tag>
+		<English>Not enough gold</English>
+		<Portuguese>Not enough gold</Portuguese>
+		<French>Not enough gold</French>
+		<German>Not enough gold</German>
+		<Italian>Not enough gold</Italian>
+		<Spanish>Not enough gold</Spanish>
+		<Russian>Not enough gold</Russian>
+		<Hungarian>Not enough gold</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PROMOTION_CANNOT_HEAL</Tag>
+		<English>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</English>
+		<Portuguese>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</Portuguese>
+		<French>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</Spanish>
+		<Russian>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</Russian>
+		<Hungarian>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_UNIT_HEAL_GOLD</Tag>
+		<English>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</English>
+		<Portuguese>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</Portuguese>
+		<French>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</French>
+		<German>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</German>
+		<Italian>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</Italian>
+		<Spanish>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</Spanish>
+		<Russian>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</Russian>
+		<Hungarian>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</Hungarian>
+	</TEXT>
 </Civ4GameText>

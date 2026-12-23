@@ -2799,7 +2799,8 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 	switch (eCommand)
 	{
 	case COMMAND_PROMOTION:
-		if (canPromote((PromotionTypes)iData1, iData2))
+		// Menfolk: a promotion that only lacks the gold is shown as a disabled button with its price
+		if (canPromote((PromotionTypes)iData1, iData2, !bTestVisible))
 		{
 			return true;
 		}
@@ -7817,7 +7818,7 @@ bool CvUnit::canFortify(const CvPlot* pPlot) const
 }
 
 
-bool CvUnit::canHeal(const CvPlot* pPlot) const
+bool CvUnit::canHeal(const CvPlot* pPlot, bool bTestGold) const
 {
 	//WTP, ray Negative Promotions - START
 	//we allow to heal also if Health is perfect if a negative Promotion exists
@@ -7838,7 +7839,7 @@ bool CvUnit::canHeal(const CvPlot* pPlot) const
 		return false;
 	}
 	// Ramstormp, PTSD, Healing Cost - start
-	if (std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()) < (getHealCost() * healTurns(pPlot)))
+	if (bTestGold && std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()) < (getHealCost() * healTurns(pPlot)))
 	{
 		return false;
 	}
@@ -7973,7 +7974,12 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 
 int CvUnit::healTurns(const CvPlot* pPlot) const
 {
-	if (!isHurt())
+	return healTurns(pPlot, getDamage());
+}
+
+int CvUnit::healTurns(const CvPlot* pPlot, int iDamage) const
+{
+	if (iDamage <= 0)
 		return 0;
 
 	int iHeal = healRate(pPlot);
@@ -8004,7 +8010,7 @@ int CvUnit::healTurns(const CvPlot* pPlot) const
 		}
 
 		return iTurns; */
-		return (getDamage() + iHeal - 1) / iHeal; // K-Mod (same, but faster)
+		return (iDamage + iHeal - 1) / iHeal; // K-Mod (same, but faster)
 	}
 	else
 	{
@@ -8022,6 +8028,25 @@ void CvUnit::doHeal()
 	}
 	// Ramstormp - end
 }
+// Menfolk: the gold it takes until the unit is healed on this plot (doHeal takes the gold of one turn)
+int CvUnit::getHealGoldTotal(const CvPlot* pPlot) const
+{
+	const int iTurns = healTurns(pPlot);
+	return iTurns == MAX_INT ? -1 : iTurns * getHealCost();
+}
+
+// Menfolk: the gold promote() takes: the turns to heal what is left of the damage after the health of the promotion
+int CvUnit::getPromotionGoldCost() const
+{
+	const int iDivisor = GC.getDefineINT("PROMOTION_HEALTH_BOOST_DIVISOR");
+	if (iDivisor == 0)
+	{
+		return 0;
+	}
+	const int iTurns = healTurns(plot(), getDamage() - getDamage() / iDivisor);
+	return iTurns == MAX_INT ? -1 : iTurns * getHealCost();
+}
+
 // Ramstormp, PTSD, Healing Cost - start
 int CvUnit::getHealCost() const
 {
@@ -9049,14 +9074,14 @@ bool CvUnit::build(BuildTypes eBuild)
 }
 
 
-bool CvUnit::canPromote(PromotionTypes ePromotion, int iLeaderUnitId) const
+bool CvUnit::canPromote(PromotionTypes ePromotion, int iLeaderUnitId, bool bTestGold) const
 {
 	if (ePromotion == NO_PROMOTION)
 	{
 		return false;
 	}
 	// Ramstormp, PTSD, Healing Cost - start
-	if (std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()) < (getHealCost() * healTurns(plot())))
+	if (bTestGold && std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()) < (getHealCost() * healTurns(plot())))
 	{
 		return false;
 	}

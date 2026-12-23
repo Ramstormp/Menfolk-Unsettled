@@ -150,6 +150,12 @@ bool CyUnit::canFortify(CyPlot* pPlot)
 {
 	return m_pUnit ? m_pUnit->canFortify(pPlot->getPlot()) : false;
 }
+// Menfolk: gold for healing or promoting the group of the unit, 0 if the action costs nothing
+int CyUnit::getActionGoldCost(int iAction)
+{
+	bool bCannotHeal = false;
+	return m_pUnit && m_pUnit->getGroup() ? m_pUnit->getGroup()->getActionGoldCost(iAction, bCannotHeal) : 0;
+}
 bool CyUnit::canHeal(CyPlot* pPlot)
 {
 	return m_pUnit ? m_pUnit->canHeal(pPlot->getPlot()) : false;

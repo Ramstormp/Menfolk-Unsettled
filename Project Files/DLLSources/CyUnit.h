@@ -50,6 +50,7 @@ public:
 	bool canSleep(CyPlot* pPlot);
 	bool canFortify(CyPlot* pPlot);
 	bool canHeal(CyPlot* pPlot);
+	int getActionGoldCost(int iAction); // Menfolk
 	bool canSentry(CyPlot* pPlot);
 	CyCity* bombardTarget(CyPlot* pPlot);
 	bool canBombard(CyPlot* pPlot);

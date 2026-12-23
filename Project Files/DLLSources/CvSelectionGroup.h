@@ -56,6 +56,7 @@ public:
 	bool canDoInterfaceMode(InterfaceModeTypes eInterfaceMode) const;
 	bool canDoInterfaceModeAt(InterfaceModeTypes eInterfaceMode, CvPlot* pPlot) const;
 
+	int getActionGoldCost(int iAction, bool& bCannotHeal) const; // Menfolk: gold for healing or for a promotion
 	bool canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bTestVisible = false, bool bUseCache = false) const;
 	bool canEverDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bTestVisible, bool bUseCache) const;
 	void setupActionCache();

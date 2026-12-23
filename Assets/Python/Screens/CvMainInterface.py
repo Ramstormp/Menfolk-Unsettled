@@ -2136,6 +2136,18 @@ class CvMainInterface:
 								screen.overlayButtonGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath())
 							ActionButtonList.append(szName)
 
+							# Menfolk: the gold that healing or a promotion costs, on the lower part of the button; red without enough gold
+							iGold = pHeadSelectedUnit.getActionGoldCost(i)
+							if iGold > 0:
+								szGold = str(iGold)
+								if not CyInterface().canHandleAction(i, False):
+									szGold = localText.changeTextColor(szGold, ColorTypes.COLOR_RED)
+								szGold = u"<font=3>" + szGold + (u"%c" % CyGame().getSymbolID(FontSymbols.GOLD_CHAR)) + u"</font>"
+								szName = "ActionGold" + str(iCount)
+								screen.setLabel(szName, "Background", szGold, CvUtil.FONT_CENTER_JUSTIFY, int(Xcord), int(Ycord) + LARGE_BUTTON_SIZE / 6, -0.5, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+								screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
+								ActionButtonList.append(szName)
+
 							iCount += 1
 
 					if (CyInterface().canCreateGroup()):

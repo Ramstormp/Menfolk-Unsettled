@@ -684,6 +684,17 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		}
     }
 
+	// Menfolk: what healing costs the player
+	if (!bOneLine && pUnit->isHurt() && pUnit->getHealCost() > 0 && pUnit->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer() && pUnit->plot() != NULL)
+	{
+		const int iHealGold = pUnit->getHealGoldTotal(pUnit->plot());
+		if (iHealGold > 0)
+		{
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_MENFOLK_UNIT_HEAL_GOLD", iHealGold, pUnit->getHealCost(), pUnit->healTurns(pUnit->plot())));
+		}
+	}
+
 	if (!bOneLine)
 	{
 		if (pUnit->cargoSpace() > 0)

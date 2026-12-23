@@ -759,7 +759,7 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
 			break;
 
 		case MISSION_HEAL:
-			if (pLoopUnit->canHeal(pPlot)
+			if (pLoopUnit->canHeal(pPlot, !bTestVisible)
 				// fix: can't heal unless heal rate at the plot is positive (read: not in storms) - Nightinggale
 				&& pLoopUnit->healTurns(pLoopUnit->plot()) != MAX_INT)
 			{
@@ -1476,6 +1476,44 @@ void CvSelectionGroup::continueMission(int iSteps)
 	}
 }
 
+
+// Menfolk: the gold that healing (all turns together) or a promotion costs the units of the group; 0 for all other actions.
+// bCannotHeal: a unit cannot heal here (it cannot be promoted here either)
+int CvSelectionGroup::getActionGoldCost(int iAction, bool& bCannotHeal) const
+{
+	bCannotHeal = false;
+	if (iAction < 0 || iAction >= GC.getNumActionInfos() || plot() == NULL)
+	{
+		return 0;
+	}
+	const bool bHeal = GC.getActionInfo(iAction).getMissionType() == MISSION_HEAL;
+	const bool bPromotion = GC.getActionInfo(iAction).getCommandType() == COMMAND_PROMOTION;
+	if (!bHeal && !bPromotion)
+	{
+		return 0;
+	}
+
+	int iGold = 0;
+	CLLNode<IDInfo>* pUnitNode = headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		const CvUnit* const pLoopUnit = getUnitNodeLoop(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->isHurt()
+			&& (bHeal || pLoopUnit->canPromote((PromotionTypes)GC.getActionInfo(iAction).getCommandData(), -1, false)))
+		{
+			const int iUnitGold = bHeal ? pLoopUnit->getHealGoldTotal(plot()) : pLoopUnit->getPromotionGoldCost();
+			if (iUnitGold < 0)
+			{
+				bCannotHeal = true;
+			}
+			else
+			{
+				iGold += iUnitGold;
+			}
+		}
+	}
+	return iGold;
+}
 
 bool CvSelectionGroup::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bTestVisible, bool bUseCache) const
 {

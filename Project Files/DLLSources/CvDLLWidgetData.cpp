@@ -2099,6 +2099,44 @@ void CvDLLWidgetData::parsePlayerHurryHelp(const CvWidgetDataStruct &widgetDataS
 }
 
 
+// Menfolk: the gold for healing or a promotion, red if the button is disabled for lack of it
+static void appendActionGoldCost(const CvUnit& kUnit, int iAction, CvWStringBuffer& szBuffer)
+{
+	const CvSelectionGroup* const pGroup = kUnit.getGroup();
+	if (pGroup == NULL)
+	{
+		return;
+	}
+	bool bCannotHeal = false;
+	const int iGold = pGroup->getActionGoldCost(iAction, bCannotHeal);
+	const bool bPromotion = GC.getActionInfo(iAction).getCommandType() == COMMAND_PROMOTION;
+	if (iGold > 0)
+	{
+		const bool bEnough = GET_PLAYER(kUnit.getOwnerINLINE()).getGold() >= iGold && GC.getGameINLINE().canHandleAction(iAction);
+		szBuffer.append(NEWLINE);
+		szBuffer.append(CvWString::format(SETCOLR, TEXT_COLOR(bEnough ? "COLOR_YELLOW" : "COLOR_WARNING_TEXT")));
+		if (bPromotion)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_PROMOTION_GOLD", iGold));
+		}
+		else
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HEAL_GOLD", iGold, kUnit.getHealCost()));
+		}
+		if (!bEnough)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_NOT_ENOUGH_GOLD"));
+		}
+		szBuffer.append(ENDCOLR);
+	}
+	if (bCannotHeal && bPromotion)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_PROMOTION_CANNOT_HEAL"));
+	}
+}
+
 void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {
 	CLLNode<IDInfo>* pSelectedUnitNode;
@@ -2174,6 +2212,7 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_MISC_TURN_OR_TURNS", iTurns));
+				appendActionGoldCost(*pHeadSelectedUnit, widgetDataStruct.m_iData1, szBuffer); // Menfolk
 			}
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_PILLAGE)
 			{
@@ -2756,6 +2795,7 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 			if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_PROMOTION)
 			{
 				GAMETEXT.parsePromotionHelp(szBuffer, ((PromotionTypes)(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandData())));
+				appendActionGoldCost(*pHeadSelectedUnit, widgetDataStruct.m_iData1, szBuffer); // Menfolk
 			}
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_UPGRADE)
 			{

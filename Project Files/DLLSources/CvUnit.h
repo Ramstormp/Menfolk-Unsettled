@@ -250,11 +250,15 @@ public:
 	DllExport bool canSleep(const CvPlot* pPlot) const;
 	DllExport bool canFortify(const CvPlot* pPlot) const;
 
-	bool canHeal(const CvPlot* pPlot) const;
+	bool canHeal(const CvPlot* pPlot, bool bTestGold = true) const;
 	bool canSentry(const CvPlot* pPlot) const;
 
 	int healRate(const CvPlot* pPlot) const;
 	int healTurns(const CvPlot* pPlot) const;
+	int healTurns(const CvPlot* pPlot, int iDamage) const;
+	// Menfolk: the gold for display, -1: the unit cannot heal there
+	int getHealGoldTotal(const CvPlot* pPlot) const;
+	int getPromotionGoldCost() const;
 	void doHeal();
 	int getHealCost() const; //Ramstormp, PTSD, healing cost
 	void setHealCost(int iCost); //Ramstormp, PTSD, healing cost
@@ -284,7 +288,7 @@ public:
 	bool joinCity();
 	bool canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible = false) const;
 	bool build(BuildTypes eBuild);
-	bool canPromote(PromotionTypes ePromotion, int iLeaderUnitId) const;
+	bool canPromote(PromotionTypes ePromotion, int iLeaderUnitId, bool bTestGold = true) const;
 	void promote(PromotionTypes ePromotion, int iLeaderUnitId);
 
 	int canLead(const CvPlot* pPlot, int iUnitId) const;
