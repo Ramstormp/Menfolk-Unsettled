@@ -1116,14 +1116,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GOODS_SORT_CHANGE</Tag>
-		<English>Change</English>
-		<Portuguese>Change</Portuguese>
+		<English>Rate</English>
+		<Portuguese>Rate</Portuguese>
 		<French>Variation</French>
-		<German>Änderung</German>
-		<Italian>Change</Italian>
-		<Spanish>Change</Spanish>
-		<Russian>Change</Russian>
-		<Hungarian>Change</Hungarian>
+		<German>Rate</German>
+		<Italian>Rate</Italian>
+		<Spanish>Rate</Spanish>
+		<Russian>Rate</Russian>
+		<Hungarian>Rate</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GOODS_SORT_ALL</Tag>

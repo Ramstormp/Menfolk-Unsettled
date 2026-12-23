@@ -2957,6 +2957,20 @@ void CvDLLWidgetData::parseCitizenHelp(const CvWidgetDataStruct &widgetDataStruc
 		}
 
 		GAMETEXT.setCitizenHelp(szBuffer, *pCity, *pUnit);
+
+		// Menfolk: city screen: a colonist stands in front of the building he works in, so the help of the building follows below
+		const ProfessionTypes eProfession = pUnit->getProfession();
+		if (eProfession != NO_PROFESSION && gDLL->getInterfaceIFace()->isCityScreenUp())
+		{
+			CvWidgetDataStruct kBuilding = widgetDataStruct;
+			kBuilding.m_iData1 = GC.getProfessionInfo(eProfession).getSpecialBuilding();
+			if (kBuilding.m_iData1 >= 0 && !GC.getProfessionInfo(eProfession).isWorkPlot())
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(NEWLINE);
+				parseSpecialBuildingHelp(kBuilding, szBuffer);
+			}
+		}
 	}
 }
 

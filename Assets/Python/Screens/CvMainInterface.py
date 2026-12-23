@@ -2326,7 +2326,7 @@ class CvMainInterface:
 									if len(aiGoodsMade) > 0:
 										screen.hide("ProductionBox" + str(iSpecialBuildingType))
 										screen.hide("WtpBarClick" + str(iSpecialBuildingType))
-										self.drawBuildingGoods(screen, pHeadSelectedCity, iSpecialBuildingType, aiGoodsMade, CitizenHideList)
+										self.drawBuildingGoods(screen, pHeadSelectedCity, iSpecialBuildingType, self.getGoodsAtBuilding(pHeadSelectedCity, iSpecialBuildingType), CitizenHideList)
 									elif (iSecondYield < 0 or iSecondYield >= YieldTypes.NUM_YIELD_TYPES or iSecondYield == iYield):
 										screen.addDDSGFC(szName, gc.getYieldInfo(iYield).getIcon(), BUILDING_GRID[iSpecialBuildingType][0] + (STACK_BAR_HEIGHT / 2), BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - (STACK_BAR_HEIGHT * 3 / 8), STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_HELP_YIELD, iYield, -1)
 									else:
@@ -2362,7 +2362,7 @@ class CvMainInterface:
 
 								for iSlot in range (gc.getBuildingInfo(CityBuilding).getMaxWorkers() - ProfessionCount):
 									szName = "CitizenSlot" + str(iProfession) + "-" + str(iSlot)
-									screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITIZEN_SLOT").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * (iSlot + ProfessionCount)) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - ButtonSize, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, -1, CityBuilding)
+									screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITIZEN_SLOT").getPath(), BUILDING_GRID[iSpecialBuildingType][0] + (CitizenSpacing * (iSlot + ProfessionCount)) + (CitizenSpacing / 2) + STACK_BAR_HEIGHT - ButtonSize / 4, BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][2] - ButtonSize, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_BUILDING, iSpecialBuildingType, CityBuilding) # (with the kind of building, so that the free place shows the help of the building)
 									CitizenHideList.append(szName)
 
 								if len(aiGoodsMade) > 0:
@@ -3135,8 +3135,8 @@ class CvMainInterface:
 		aiEmphasize = []
 		aiAtBuildings = [] # these are shown at the buildings that make them
 		if self.iCityView == VIEW_BUILDINGS and not SHOW_ALL_YIELDS:
-			for aiGoodsMade in self.dTownGoods.values():
-				aiAtBuildings.extend(aiGoodsMade)
+			for iSpecial in self.dTownGoods.keys():
+				aiAtBuildings.extend(self.getGoodsAtBuilding(pCity, iSpecial))
 		for iYield in self.TableYields:
 			if iYield in aiAtBuildings:
 				continue
@@ -3425,9 +3425,20 @@ class CvMainInterface:
 						aiGoods.append(iGood)
 		return aiGoods
 
+	# Menfolk: the goods shown at a building: those being produced now, or with "Show all" everything it can make. The others are in
+	# the goods bar if there is a stock
+	def getGoodsAtBuilding( self, pCity, iSpecial ):
+		aiGoods = []
+		for iGood in self.dTownGoods.get(iSpecial, []):
+			if SHOW_ALL_YIELDS or pCity.getBaseRawYieldProduced(iGood) > 0 or pCity.calculateActualYieldProduced(iGood) > 0:
+				aiGoods.append(iGood)
+		return aiGoods
+
 	# Menfolk: a small framed box for every good a building makes: icon (to drag), stock and production (orange: less than the
 	# colonists could make, because something is missing)
 	def drawBuildingGoods( self, screen, pCity, iSpecial, aiGoods, HideList ):
+		if len(aiGoods) == 0:
+			return
 		# a column on the right side of the building, ending at its lower edge
 		iWidth = self.getGoodsColumn()
 		iX = BUILDING_GRID[iSpecial][0] + STACK_BAR_HEIGHT + BUILDING_GRID[iSpecial][3] + 1
@@ -4355,6 +4366,7 @@ class CvMainInterface:
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_HELP_SHOW_OR_HIDE_YIELDS):
 				SHOW_ALL_YIELDS = not SHOW_ALL_YIELDS
 				self.updateResourceTable()
+				self.updateCitizenButtons() # (the goods at the buildings)
 
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == ACHIEVE_ADVISOR_SCREEN_MI):
 				CvScreensInterface.showAchieveAdvisorScreen()
