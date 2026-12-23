@@ -198,7 +198,7 @@ VIEW_BUILDINGS = 0
 VIEW_LAND = 1
 VIEW_SHIPS = 2
 # the ground in the pictures of the buildings (percent of the height, from the top): the feet of the people stand there
-TOWN_PROJECT_PARTS = ["TownProject", "TownProjectBar", "TownProjectText1", "TownProjectText-1", "TownProjectText0"]
+TOWN_PROJECT_PARTS = ["TownProject", "TownProjectBar", "TownProjectText1", "TownProjectText-1", "TownProjectText0", "TownProjectUp"]
 # Menfolk: the pictures of buildings that have a faint copy in City_Management/Faint (for the building under construction)
 TOWN_FAINT = ('city_buildings_rar1.dds', 'city_buildings_rar2.dds', 'city_courthouse.dds', 'jail.dds', 'oil_factory_city.dds', 'oil_trader_house_city.dds', 'oil_trader_shop_city.dds', 'potters_house.dds', 'potters_shop.dds', 'pottery.dds', 'roaster_factory.dds', 'roaster_house.dds', 'roaster_shop.dds', 'supreme_court.dds', 'tailor_house.dds', 'tailor_shop.dds', 'tailory.dds', 'town_courthouse.dds', 'village_courthouse.dds')
 TOWN_FEET = {
@@ -3627,7 +3627,7 @@ class CvMainInterface:
 		iTextY = BUILDING_GRID[iSpecial][1] + BUILDING_GRID[iSpecial][4]
 		if iSpecial in self.dTown:
 			if self.abTownWork[iSpecial]:
-				iTextY += STACK_BAR_HEIGHT * 3 / 4 # (below its bar)
+				iTextY -= STACK_BAR_HEIGHT * 3 / 4 # (on the building, just above its bar: below the bar it seems to belong to the next building)
 		else:
 			szArt = gc.getBuildingInfo(iBuilding).getArtInfo().getCityTexture().replace("\\", "/")
 			iName = szArt.rfind("/") + 1
@@ -3641,9 +3641,17 @@ class CvMainInterface:
 		szTurns = self.getTurnsText(pCity.getProductionTurnsLeft())
 		if szTurns == u"":
 			return
+		iTextX = iX + iSize / 2
+		if iSpecial in self.dTown: # an upgrade: an arrow after the turns
+			iArrow = STACK_BAR_HEIGHT * 3 / 4
+			iTextWidth = CyInterface().determineWidth(self.setFontSize(szTurns, -1))
+			iTextX -= iArrow / 2
+			screen.addDDSGFC("TownProjectUp", "Art/Interface/Screens/City_Management/Menfolk_upgrade.dds", iTextX + iTextWidth / 2 + 2, iTextY, iArrow, iArrow, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.setHitTest("TownProjectUp", HitTestTypes.HITTEST_NOHIT)
+			screen.show("TownProjectUp")
 		for iShift, szColor in ((1, "8,8,8"), (-1, "8,8,8"), (0, "255,225,140")):
 			szName = "TownProjectText" + str(iShift)
-			screen.setLabel(szName, "Background", self.setFontSize(u"<color=" + szColor + u">" + szTurns + u"</color>", -1), CvUtil.FONT_CENTER_JUSTIFY, iX + iSize / 2 + iShift, iTextY + iShift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.setLabel(szName, "Background", self.setFontSize(u"<color=" + szColor + u">" + szTurns + u"</color>", -1), CvUtil.FONT_CENTER_JUSTIFY, iTextX + iShift, iTextY + iShift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 			screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
 			screen.show(szName)
 
