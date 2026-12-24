@@ -663,6 +663,10 @@ void CvCity::read(CvSavegameReader reader)
 	UpdateBuildingAffectedCache(); // building affected cache - Nightinggale
 	this->setAutoThresholdCache(); // transport feeder - Nightinggale
 	cache_storageLossTradeValues_usingRawData(); //caching storage loss trade values
+	if (m_aiHeritageState.size() != CvHeritage::NUM_STATES)
+	{
+		m_aiHeritageState.clear(); // (from the first trial with fewer groups)
+	}
 	m_iHeritageMajority = CvHeritage::MAJORITY_UNKNOWN; // Menfolk: the whole player may not have been read yet when it was counted
 
 }

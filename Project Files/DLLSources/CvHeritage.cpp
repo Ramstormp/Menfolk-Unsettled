@@ -7,6 +7,7 @@
 #include "CvGameAI.h"
 #include "CvPlot.h"
 #include "CvPopupInfo.h"
+#include "CvInitCore.h"
 #include "CvDLLInterfaceIFaceBase.h"
 #include <algorithm>
 #include <cstring>
@@ -22,9 +23,10 @@ struct HeritageYield
 
 struct HeritageInfo
 {
-	const char* szName; // TXT_KEY_MENFOLK_HERITAGE_..., _BONUS and _ONE; the year of the first arrivals is MENFOLK_HERITAGE_YEAR_...
+	const char* szName; // TXT_KEY_MENFOLK_HERITAGE_..., _ONE; the year of the first arrivals is MENFOLK_HERITAGE_YEAR_...
 	const char* szCivilization;
 	int iWeight; // among those who arrive
+	int iTrade; // percent, domestic market
 	HeritageYield aYields[MAX_YIELDS];
 	const char* aszWishes[MAX_WISHES]; // building classes
 };
@@ -32,23 +34,46 @@ struct HeritageInfo
 // (all looked up by name, what does not exist is left out)
 static const HeritageInfo aHeritages[CvHeritage::NUM_HERITAGES] =
 {
-	{ "SWEDE", "CIVILIZATION_SWEDEN", 40,
-		{ { "YIELD_ORE", 10 }, { "YIELD_TOOLS", 10 } },
-		{ "CHURCH", "TOWNHALL", "SCHOOLHOUSE", "BLACKSMITH_SHOP", "COLONIAL_CUISINE", "AMERICAN_LITERATURE", "CATHEDRAL" } },
-	{ "FINN", "CIVILIZATION_SWEDEN", 35,
-		{ { "YIELD_LUMBER", 15 }, { "YIELD_FUR", 15 }, { "YIELD_PREMIUM_FUR", 15 } },
+	// around Stockholm and Uppsala: crown, church and learning
+	{ "SVEALANNING", "CIVILIZATION_SWEDEN", 20, 0,
+		{ { "YIELD_BELLS", 15 }, { "YIELD_EDUCATION", 10 } },
+		{ "TOWNHALL", "SCHOOLHOUSE", "CHURCH", "AMERICAN_LITERATURE", "CATHEDRAL", "COLLEGE" } },
+	// Finland was a part of the kingdom until 1809; many lived by slash and burn
+	{ "FINN", "CIVILIZATION_SWEDEN", 20, 0,
+		{ { "YIELD_LUMBER", 15 }, { "YIELD_HARDWOOD", 15 }, { "YIELD_FUR", 10 }, { "YIELD_PREMIUM_FUR", 10 } },
 		{ "NEW_WORLD_RECREATION", "CROSS_CULTURAL_FELLOWSHIP", "LUMBER_MILL", "FUR_TRADING_POST", "VILLAGE_WELL", "CHAPEL" } },
-	{ "SCANIAN", "CIVILIZATION_SWEDEN", 20,
+	// Danish until 1658
+	{ "SCANIAN", "CIVILIZATION_SWEDEN", 17, 0,
 		{ { "YIELD_FOOD", 5 }, { "YIELD_BARLEY", 15 }, { "YIELD_CATTLE", 15 }, { "YIELD_PIGS", 15 } },
 		{ "TAVERN", "SALOON", "BREWERS_HOUSE", "BREWERY", "WINDMILL", "BUTCHERS_HOUSE", "STABLE" } },
-	{ "POMERANIAN", "CIVILIZATION_SWEDEN", 20,
-		{ { NULL, 0 } },
-		{ "MARKET", "DOCK", "TOWN_MARKET", "DRYDOCK", "CATHEDRAL", "WAREHOUSE_EXPANSION", "CUSTOM_HOUSE" } },
+	// merchants and craftsmen, many more with Pomerania in 1648
+	{ "GERMAN", "CIVILIZATION_SWEDEN", 6, 0,
+		{ { "YIELD_BEER", 15 }, { "YIELD_FURNITURE", 15 }, { "YIELD_POTTERY", 10 } },
+		{ "BREWERS_HOUSE", "BREWERY", "FURNITURE_MAKERS_HOUSE", "CATHEDRAL", "DRYDOCK", "THEATRE" } },
+	// Ostergotland and Vastergotland: grain, weavers and peddlers
+	{ "GOTALANNING", "CIVILIZATION_SWEDEN", 24, 10,
+		{ { "YIELD_FOOD", 5 }, { "YIELD_BARLEY", 10 }, { "YIELD_CLOTH", 10 }, { "YIELD_WOOL_CLOTH", 10 } },
+		{ "MARKET", "WINDMILL", "WEAVERS_HOUSE", "DOCK", "TOWN_MARKET", "CHURCH", "TEXTILE_MILL" } },
+	// the mines of Falun and the ironworks around, Varmland too
+	{ "DALECARLIAN", "CIVILIZATION_SWEDEN", 18, 0,
+		{ { "YIELD_ORE", 15 }, { "YIELD_SILVER", 10 }, { "YIELD_CHAR_COAL", 15 } },
+		{ "VILLAGEHALL", "BLACKSMITH_HOUSE", "CHURCH", "TAVERN", "SCHOOLHOUSE", "BLACKSMITH_SHOP" } },
+	// the forests, the coast and the mountain farms of the north, Jamtland too
+	{ "NORRLANNING", "CIVILIZATION_SWEDEN", 14, 0,
+		{ { "YIELD_FUR", 15 }, { "YIELD_PREMIUM_FUR", 15 }, { "YIELD_GOATS", 10 }, { "YIELD_CHEESE", 10 } },
+		{ "FUR_TRADERS_HOUSE", "FUR_TRADING_POST", "DOCK", "STABLE", "CHAPEL", "NEW_WORLD_RECREATION" } },
+	// smiths brought in from about 1620
+	{ "WALLOON", "CIVILIZATION_SWEDEN", 9, 0,
+		{ { "YIELD_TOOLS", 15 }, { "YIELD_BLADES", 15 }, { "YIELD_MUSKETS", 15 }, { "YIELD_CANNONS", 15 } },
+		{ "BLACKSMITH_SHOP", "IRONWORKS", "ARMORY", "MAGAZINE", "CHAPEL" } },
 };
 
-static const int MIN_MAJORITY = 4; // people
+static const int MIN_MAJORITY = 3; // people, and a third of the colony
+static const int WAVE_PERCENT = 50; // so many of those who arrive are of the region that people leave at the time
+static const int WAVE_TURNS = 20;
+static const int GERMANS_POMERANIA = 9; // more of them from then on
+static const int MIN_TO_LEAVE = 5; // nobody leaves a smaller colony
 static const int MIN_GROUP = 2; // people who can want something
-static const int TRADE_BONUS = 10;
 static const int MIXED_CULTURE_BONUS = 10;
 static const int FOREST_WORK_BONUS = 25;
 // moods: what a group makes of its own is changed by so many percent
@@ -129,6 +154,57 @@ CvWString CvHeritage::getMajorityName(const CvCity& kCity)
 	return getName(kCity.getHeritageMajority());
 }
 
+// who may arrive now, returns the sum
+static int getArrivals(PlayerTypes ePlayer, int aiWeights[CvHeritage::NUM_HERITAGES])
+{
+	const CivilizationTypes eCivilization = GET_PLAYER(ePlayer).getCivilizationType();
+	const int iYear = GC.getGameINLINE().getGameTurnYear();
+	int iTotal = 0;
+	for (int i = 0; i < CvHeritage::NUM_HERITAGES; ++i)
+	{
+		aiWeights[i] = 0;
+		if (isOfNation(i, eCivilization) && iYear >= GC.getDefineINT(CvString::format("MENFOLK_HERITAGE_YEAR_%s", aHeritages[i].szName).c_str()))
+		{
+			aiWeights[i] = aHeritages[i].iWeight;
+			if (i == CvHeritage::HERITAGE_GERMAN && iYear >= GC.getDefineINT("MENFOLK_HERITAGE_YEAR_POMERANIA"))
+			{
+				aiWeights[i] += GERMANS_POMERANIA;
+			}
+			iTotal += aiWeights[i];
+		}
+	}
+	return iTotal;
+}
+
+static int pick(const int aiWeights[CvHeritage::NUM_HERITAGES], int iRand)
+{
+	for (int i = 0; i < CvHeritage::NUM_HERITAGES; ++i)
+	{
+		iRand -= aiWeights[i];
+		if (iRand < 0)
+		{
+			return i;
+		}
+	}
+	return CvHeritage::NO_HERITAGE;
+}
+
+// the region that people leave these years: follows from the game and the turn, so nothing has to be saved
+static int getWave(PlayerTypes ePlayer)
+{
+	int aiWeights[CvHeritage::NUM_HERITAGES];
+	const int iTotal = getArrivals(ePlayer, aiWeights);
+	if (iTotal <= 0)
+	{
+		return CvHeritage::NO_HERITAGE;
+	}
+	unsigned int uiHash = GC.getInitCore().getSyncRandSeed() + 7919u * (GC.getGameINLINE().getGameTurn() / WAVE_TURNS) + 104729u * ePlayer;
+	uiHash = (uiHash ^ (uiHash >> 16)) * 0x45d9f3bu;
+	uiHash = (uiHash ^ (uiHash >> 16)) * 0x45d9f3bu;
+	uiHash ^= uiHash >> 16;
+	return pick(aiWeights, uiHash % iTotal);
+}
+
 // (a new unit is not on the map yet)
 void CvHeritage::assign(CvUnit& kUnit, const CvPlot* pPlot)
 {
@@ -164,30 +240,16 @@ void CvHeritage::assign(CvUnit& kUnit, const CvPlot* pPlot)
 	}
 	if (iTotal == 0) // from across the sea
 	{
-		const CivilizationTypes eCivilization = GET_PLAYER(kUnit.getOwnerINLINE()).getCivilizationType();
-		const int iYear = GC.getGameINLINE().getGameTurnYear();
-		for (int i = 0; i < NUM_HERITAGES; ++i)
+		if (GC.getGameINLINE().getSorenRandNum(100, "Menfolk heritage wave") < WAVE_PERCENT)
 		{
-			if (isOfNation(i, eCivilization) && iYear >= GC.getDefineINT(CvString::format("MENFOLK_HERITAGE_YEAR_%s", aHeritages[i].szName).c_str()))
-			{
-				aiWeights[i] = aHeritages[i].iWeight;
-				iTotal += aiWeights[i];
-			}
-		}
-	}
-	if (iTotal == 0)
-	{
-		return;
-	}
-	int iRand = GC.getGameINLINE().getSorenRandNum(iTotal, "Menfolk heritage");
-	for (int i = 0; i < NUM_HERITAGES; ++i)
-	{
-		iRand -= aiWeights[i];
-		if (iRand < 0)
-		{
-			kUnit.setHeritage(i);
+			kUnit.setHeritage(getWave(kUnit.getOwnerINLINE()));
 			return;
 		}
+		iTotal = getArrivals(kUnit.getOwnerINLINE(), aiWeights);
+	}
+	if (iTotal > 0)
+	{
+		kUnit.setHeritage(pick(aiWeights, GC.getGameINLINE().getSorenRandNum(iTotal, "Menfolk heritage")));
 	}
 }
 
@@ -247,16 +309,23 @@ int CvHeritage::countMajority(const CvCity& kCity)
 	int aiCount[NUM_HERITAGES];
 	countPeople(kCity, aiCount);
 	int iGroups = 0;
+	int iBest = 0;
+	bool bEqual = false;
 	for (int i = 0; i < NUM_HERITAGES; ++i)
 	{
-		if (aiCount[i] >= MIN_MAJORITY && aiCount[i] * 2 > kCity.getPopulation())
+		if (i > 0 && aiCount[i] >= aiCount[iBest])
 		{
-			return i;
+			bEqual = aiCount[i] == aiCount[iBest];
+			iBest = bEqual ? iBest : i;
 		}
 		if (aiCount[i] >= MIN_GROUP)
 		{
 			++iGroups;
 		}
+	}
+	if (!bEqual && aiCount[iBest] >= MIN_MAJORITY && aiCount[iBest] * 3 >= kCity.getPopulation())
+	{
+		return iBest;
 	}
 	return iGroups >= 2 ? MAJORITY_MIXED : NO_HERITAGE;
 }
@@ -406,7 +475,8 @@ int CvHeritage::getYieldModifier(const CvCity& kCity, YieldTypes eYield)
 
 int CvHeritage::getTradeModifier(const CvCity& kCity)
 {
-	return kCity.getHeritageMajority() == HERITAGE_POMERANIAN ? TRADE_BONUS : 0;
+	const int iMajority = kCity.getHeritageMajority();
+	return iMajority >= 0 ? aHeritages[iMajority].iTrade : 0;
 }
 
 int CvHeritage::getWorkModifier(const CvUnit& kUnit)
@@ -425,7 +495,7 @@ int CvHeritage::getWorkModifier(const CvUnit& kUnit)
 
 int CvHeritage::getPayDiscount(const CvUnit& kUnit)
 {
-	return kUnit.getHeritage() == HERITAGE_POMERANIAN ? 1 : 0;
+	return kUnit.getHeritage() == HERITAGE_GERMAN ? 1 : 0;
 }
 
 static void sendMessage(const CvCity& kCity, const CvWString& szText, bool bGood)
@@ -543,7 +613,7 @@ static bool createDemand(CvCity& kCity)
 // somebody of the group whose promise was broken moves to another colony, best to one with many of the same people
 static void leave(CvCity& kCity, int iHeritage)
 {
-	if (kCity.getPopulation() <= MIN_MAJORITY)
+	if (kCity.getPopulation() < MIN_TO_LEAVE)
 	{
 		return;
 	}
@@ -642,6 +712,14 @@ void CvHeritage::doPlayerTurn(PlayerTypes ePlayer)
 	if (!hasHeritages(ePlayer))
 	{
 		return;
+	}
+	if (GET_PLAYER(ePlayer).isHuman() && GC.getGameINLINE().getGameTurn() % WAVE_TURNS == 0)
+	{
+		const CvWString szName = getName(getWave(ePlayer));
+		if (!szName.empty())
+		{
+			gDLL->UI().addPlayerMessage(ePlayer, true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_WAVE", szName.GetCString()), NULL, MESSAGE_TYPE_MINOR_EVENT);
+		}
 	}
 	// those of games that began without it
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
@@ -822,12 +900,26 @@ bool CvHeritage::launchPopup(CvPopup* pPopup, const CvCity* pCity)
 	return true;
 }
 
+CvWString CvHeritage::getEthnicityHelp(const CvUnit& kUnit)
+{
+	if (kUnit.getHeritage() < 0 || kUnit.getHeritage() >= NUM_HERITAGES)
+	{
+		return CvWString();
+	}
+	return gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_ETHNICITY", getHeritageText(kUnit.getHeritage(), "_ONE").GetCString());
+}
+
 void CvHeritage::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
 {
-	if (kUnit.getHeritage() >= 0 && kUnit.getHeritage() < NUM_HERITAGES)
+	if (kUnit.getHeritage() == HERITAGE_FINN)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(getHeritageText(kUnit.getHeritage(), "_ONE", kUnit.getHeritage() == HERITAGE_FINN ? FOREST_WORK_BONUS : getPayDiscount(kUnit)));
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_FORESTS", FOREST_WORK_BONUS));
+	}
+	else if (getPayDiscount(kUnit) > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_CHEAP", getPayDiscount(kUnit)));
 	}
 	if (kUnit.getCharacter() > CHARACTER_NONE && kUnit.getCharacter() < NUM_CHARACTERS)
 	{
@@ -870,9 +962,21 @@ void CvHeritage::appendCityHelp(CvWStringBuffer& szBuffer, const CvCity& kCity)
 	szBuffer.append(NEWLINE);
 	if (iMajority >= 0)
 	{
-		szBuffer.append(iMajority == HERITAGE_POMERANIAN ? getHeritageText(iMajority, "_BONUS", TRADE_BONUS)
-			: iMajority == HERITAGE_SCANIAN ? getHeritageText(iMajority, "_BONUS", aHeritages[iMajority].aYields[1].iPercent, aHeritages[iMajority].aYields[0].iPercent)
-			: getHeritageText(iMajority, "_BONUS", aHeritages[iMajority].aYields[0].iPercent));
+		CvWString szBonus;
+		for (int i = 0; i < MAX_YIELDS; ++i)
+		{
+			const int iYield = aHeritages[iMajority].aYields[i].szYield != NULL ? GC.getInfoTypeForString(aHeritages[iMajority].aYields[i].szYield, true) : -1;
+			if (iYield >= 0)
+			{
+				const CvYieldInfo& kYield = GC.getYieldInfo((YieldTypes)iYield);
+				szBonus += CvWString::format(L"%s+%d%%%c %s", szBonus.empty() ? L"" : L", ", aHeritages[iMajority].aYields[i].iPercent, kYield.getChar(), kYield.getDescription());
+			}
+		}
+		if (aHeritages[iMajority].iTrade > 0)
+		{
+			szBonus += (szBonus.empty() ? L"" : L", ") + gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_TRADE", aHeritages[iMajority].iTrade);
+		}
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_LEADING", getName(iMajority).GetCString(), szBonus.GetCString()));
 	}
 	else if (iMajority == MAJORITY_MIXED)
 	{

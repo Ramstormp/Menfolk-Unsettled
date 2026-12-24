@@ -856,8 +856,9 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			EthnicityTypes eEthnicity = pUnit->getEthnicity(); // Menfolk
 			if (eEthnicity == ETHNICITY_EUROPEAN)
 			{
+				const CvWString szHeritage = CvHeritage::getEthnicityHelp(*pUnit); // Menfolk
 				szString.append(NEWLINE);
-				szString.append(gDLL->getText("TXT_KEY_ETHNICITY_EUROPEAN"));
+				szString.append(!szHeritage.empty() ? szHeritage : gDLL->getText("TXT_KEY_ETHNICITY_EUROPEAN"));
 			}
 			if (eEthnicity == ETHNICITY_INDIO)
 			{

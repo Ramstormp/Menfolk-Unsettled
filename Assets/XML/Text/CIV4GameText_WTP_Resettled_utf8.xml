@@ -2626,54 +2626,6 @@
 		<English>[COLOR_WARNING_TEXT]Does not heal until paid[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_SWEDE</Tag>
-		<English>Swedes</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_FINN</Tag>
-		<English>Finns</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_SCANIAN</Tag>
-		<English>Scanians</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_POMERANIAN</Tag>
-		<English>Pomeranians</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_SWEDE_ONE</Tag>
-		<English>Swede</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_FINN_ONE</Tag>
-		<English>Finn (works %d1%% faster in forests)</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_SCANIAN_ONE</Tag>
-		<English>Scanian</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_POMERANIAN_ONE</Tag>
-		<English>Pomeranian (as a soldier %d1[ICON_GOLD] less pay)</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_SWEDE_BONUS</Tag>
-		<English>A Swedish colony: +%d1%% ore and tools</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_FINN_BONUS</Tag>
-		<English>A Finnish colony: +%d1%% lumber and fur</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_SCANIAN_BONUS</Tag>
-		<English>A Scanian colony: +%d1%% barley, cattle and pigs, +%d2%% food</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_POMERANIAN_BONUS</Tag>
-		<English>A Pomeranian colony: +%d1%% gold from the domestic market</English>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_HEADER</Tag>
 		<English>[COLOR_HIGHLIGHT_TEXT]Heritage[COLOR_REVERT]</English>
 	</TEXT>
@@ -2695,11 +2647,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_MIXED</Tag>
-		<English>A mixed colony: +%d1%% culture</English>
+		<English>A mixed colony without a leading group: +%d1%% culture</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_NO_MAJORITY</Tag>
-		<English>No bonus: a group needs more than half of the colony, and at least %d1 people</English>
+		<English>No bonus: a group needs %d1 people, a third of the colony, and to be the largest</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_PROMISED</Tag>
@@ -2751,7 +2703,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_LOYALIST</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Loyalist[COLOR_REVERT] (for church and king): likes a colony of %d1 or more with a church, where their own people are the majority</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Loyalist[COLOR_REVERT] (for church and king): likes a colony of %d1 or more with a church, where their own people are the leading group</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_PATRIOT</Tag>
@@ -2759,7 +2711,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_NONCONFORMIST</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Nonconformist[COLOR_REVERT] (against the church, for the king): likes a colony where their own people are not the majority</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Nonconformist[COLOR_REVERT] (against the church, for the king): likes a colony where another group leads, or none does</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_SEPARATIST</Tag>
@@ -2792,5 +2744,93 @@
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_OUTGROWN</Tag>
 		<English>%s1 has grown too large for its Separatists (%d2). They would like a new, small colony.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SVEALANNING</Tag>
+		<English>Svealänningar</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SVEALANNING_ONE</Tag>
+		<English>Svealänning</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_FINN</Tag>
+		<English>Finns</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_FINN_ONE</Tag>
+		<English>Finn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SCANIAN</Tag>
+		<English>Scanians</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SCANIAN_ONE</Tag>
+		<English>Scanian</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_GERMAN</Tag>
+		<English>Germans</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_GERMAN_ONE</Tag>
+		<English>German</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_GOTALANNING</Tag>
+		<English>Götalänningar</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_GOTALANNING_ONE</Tag>
+		<English>Götalänning</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_DALECARLIAN</Tag>
+		<English>Dalecarlians</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_DALECARLIAN_ONE</Tag>
+		<English>Dalecarlian</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_NORRLANNING</Tag>
+		<English>Norrlänningar</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_NORRLANNING_ONE</Tag>
+		<English>Norrlänning</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_WALLOON</Tag>
+		<English>Walloons</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_WALLOON_ONE</Tag>
+		<English>Walloon</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_ETHNICITY</Tag>
+		<English>[ICON_BULLET]Ethnicity : [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_FORESTS</Tag>
+		<English>[ICON_BULLET]Works %d1%% faster in forests</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_CHEAP</Tag>
+		<English>[ICON_BULLET]As a soldier %d1[ICON_GOLD] less pay</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_TRADE</Tag>
+		<English>+%d1%% gold from the domestic market</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_LEADING</Tag>
+		<English>The %s1 are the leading group: %s2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_WAVE</Tag>
+		<English>These years most of those who leave for the colonies are %s1.</English>
 	</TEXT>
 </Civ4GameText>

@@ -4,7 +4,7 @@ class CvPopup;
 
 // Menfolk: where in the mother country the colonists come from (a trial: Sweden only, see aHeritages in the .cpp for the list).
 // Every European colonist has a heritage for life (CvUnit::getHeritage), a child takes after the people of the colony it is born in.
-// A group that is more than half of a colony gives it a bonus, and now and then the two largest groups each want a building:
+// The largest group of a colony, if it is a third of it or more, gives it a bonus, and now and then the two largest groups each want a building:
 // the player promises one of them, or refuses both. A pleased group makes more of what it works on, a refused one less, and after a broken promise somebody leaves.
 // The numbers and years are in GlobalDefinesAlt.xml (MENFOLK_HERITAGE_...).
 class CvHeritage
@@ -13,10 +13,14 @@ public:
 	enum HeritageTypes
 	{
 		NO_HERITAGE = -1,
-		HERITAGE_SWEDE,
+		HERITAGE_SVEALANNING, // (saved: new ones at the end)
 		HERITAGE_FINN,
 		HERITAGE_SCANIAN,
-		HERITAGE_POMERANIAN,
+		HERITAGE_GERMAN,
+		HERITAGE_GOTALANNING,
+		HERITAGE_DALECARLIAN,
+		HERITAGE_NORRLANNING,
+		HERITAGE_WALLOON,
 		NUM_HERITAGES,
 	};
 
@@ -70,6 +74,7 @@ public:
 	static void answer(CvCity& kCity, int iChoice); // 0 or 1: a promise to that group, 2: no to both
 	static bool launchPopup(CvPopup* pPopup, const CvCity* pCity);
 
+	static CvWString getEthnicityHelp(const CvUnit& kUnit); // the ethnicity in the tooltip, empty: no heritage
 	static void appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit);
 	static void appendCityHelp(CvWStringBuffer& szBuffer, const CvCity& kCity);
 };
