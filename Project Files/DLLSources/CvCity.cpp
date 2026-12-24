@@ -4184,6 +4184,10 @@ int CvCity::getTurnsUntilRuins() const
 bool CvCity::doAbandonedTurn()
 {
 	setAbandonedTurns(getAbandonedTurns() + 1);
+	if (getOccupationTimer() > 0)
+	{
+		changeOccupationTimer(-1); // (the other things of a turn are left out, and nobody can move in during unrest)
+	}
 	const int iLeft = getTurnsUntilRuins();
 	if (iLeft <= 0)
 	{
@@ -4196,6 +4200,12 @@ bool CvCity::doAbandonedTurn()
 		gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, this, "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), COLOR_RED, true, true);
 	}
 	return true;
+}
+
+// Menfolk: enemies who cannot hold colonies (natives) do not enter an empty one, as that would destroy it
+bool CvCity::isEmptyAndClosedTo(PlayerTypes ePlayer) const
+{
+	return getPopulation() == 0 && !GET_PLAYER(ePlayer).canConquerCity(GET_PLAYER(getOwnerINLINE()).getCivCategoryTypes());
 }
 
 int CvCity::getForeignBuildingBurnTimer() const

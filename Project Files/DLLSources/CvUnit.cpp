@@ -4469,6 +4469,14 @@ bool CvUnit::canMoveInto(CvPlot const& kPlot, bool bAttack, bool bDeclareWar, bo
 		{
 			return false;
 		}
+
+		// Menfolk: an empty colony is not destroyed by those who cannot hold it
+		const CvCity* pEmptyCity = kPlot.getPlotCity();
+		if (pEmptyCity != NULL && pEmptyCity->getPopulation() == 0 && (bDeclareWar || isEnemy(pEmptyCity->getTeam()))
+			&& pEmptyCity->getTeam() != getTeam() && pEmptyCity->isEmptyAndClosedTo(getOwnerINLINE()))
+		{
+			return false;
+		}
 	}
 
 	if (bAttack)
@@ -12403,7 +12411,8 @@ void CvUnit::jumpTo(Coordinates toCoord, bool bGroup, bool bUpdate, bool bShow, 
 
 		if (pNewCity != NULL)
 		{
-			if (isEnemy(pNewCity->getTeam()) && !canCoexistWithEnemyUnit(pNewCity->getTeam()) && canFight())
+			if (isEnemy(pNewCity->getTeam()) && !canCoexistWithEnemyUnit(pNewCity->getTeam()) && canFight()
+				&& !pNewCity->isEmptyAndClosedTo(getOwnerINLINE())) // Menfolk
 			{
 				GET_TEAM(getTeam()).AI_changeWarSuccess(pNewCity->getTeam(), GLOBAL_DEFINE_WAR_SUCCESS_CITY_CAPTURING);
 				PlayerTypes eNewOwner = GET_PLAYER(getOwnerINLINE()).pickConqueredCityOwner(*pNewCity);
@@ -15680,6 +15689,13 @@ bool CvUnit::canAdvance(const CvPlot* pPlot, int iThreshold) const
 	}
 
 	if (isNoCityCapture() && pPlot->isEnemyCity(*this))
+	{
+		return false;
+	}
+
+	// Menfolk: see canMoveInto
+	const CvCity* pCity = pPlot->getPlotCity();
+	if (pCity != NULL && isEnemy(pCity->getTeam()) && pCity->isEmptyAndClosedTo(getOwnerINLINE()))
 	{
 		return false;
 	}

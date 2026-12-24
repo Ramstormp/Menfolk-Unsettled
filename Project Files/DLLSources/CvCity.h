@@ -328,6 +328,7 @@ public:
 	void setAbandonedTurns(int iNewValue);
 	int getTurnsUntilRuins() const;
 	bool doAbandonedTurn();
+	bool isEmptyAndClosedTo(PlayerTypes ePlayer) const;
 	void changeSlaveEmancipationPendingUnrest(int iChange); // WTP, Slave Emancipation
 	int getForeignBuildingBurnTimer() const;
 	void setForeignBuildingBurnTimer(int iNewValue);

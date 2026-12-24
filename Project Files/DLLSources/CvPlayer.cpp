@@ -1113,6 +1113,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 	szName = pOldCity->getNameKey();
 	iDamage = pOldCity->getDefenseDamage();
 	int iOldCityId = pOldCity->getID();
+	const int iAbandonedTurns = pOldCity->getAbandonedTurns(); // Menfolk
 	UnitClassTypes eTeachUnitClass = pOldCity->getTeachUnitClass();
 	int iEducationThresholdMultiplier = pOldCity->getEducationThresholdMultiplier();
 
@@ -1222,6 +1223,13 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 		pNewCity->addPopulationUnit(aNewPopulationUnits[i], NO_PROFESSION);
 	}
 
+	// Menfolk: an empty colony changes hands and goes on standing empty until somebody moves in or it falls to ruins
+	const bool bEmptyColony = iPopulation == 0 && (bConquest || bTrade);
+	if (bEmptyColony)
+	{
+		pNewCity->setAbandonedTurns(std::max(1, iAbandonedTurns));
+	}
+
 	pNewCity->setHighestPopulation(iHighestPopulation);
 	pNewCity->setName(szName);
 	pNewCity->setNeverLost(false);
@@ -1326,7 +1334,13 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 		}
 	}
 
-	if (bConquest)
+	if (bEmptyColony)
+	{
+		pNewCity->setOccupationTimer(0); // (there is nobody to revolt)
+		szBuffer = gDLL->getText("TXT_KEY_MENFOLK_COLONY_EMPTY", pNewCity->getNameKey(), pNewCity->getTurnsUntilRuins());
+		gDLL->UI().addPlayerMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, pNewCity, "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), COLOR_RED, true, true);
+	}
+	else if (bConquest)
 	{
 		CyCity* pyCity = new CyCity(pNewCity);
 		CyArgsList argsList;
@@ -2312,7 +2326,22 @@ void CvPlayer::doTurn()
 	// R&R Abandon City, ray START
 	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
-		if (pLoopCity->getPopulation() == 0 && isHuman() && pLoopCity->doAbandonedTurn())
+		// Menfolk: an AI that took over an empty colony lets one of its people there move in
+		if (pLoopCity->getPopulation() == 0 && !isHuman() && pLoopCity->getAbandonedTurns() > 0)
+		{
+			CLLNode<IDInfo>* pNode = pLoopCity->plot()->headUnitNode();
+			while (pNode != NULL)
+			{
+				CvUnit* pSettler = ::getUnit(pNode->m_data);
+				pNode = pLoopCity->plot()->nextUnitNode(pNode);
+				if (pSettler != NULL && pSettler->getOwnerINLINE() == getID() && !pSettler->isCargo() && pSettler->joinCity())
+				{
+					break;
+				}
+			}
+		}
+
+		if (pLoopCity->getPopulation() == 0 && (isHuman() || pLoopCity->getAbandonedTurns() > 0) && pLoopCity->doAbandonedTurn())
 		{
 			// Menfolk (from PTSD 1.4.2): an abandoned colony stands empty for some turns and can be settled again
 		}
