@@ -663,7 +663,12 @@ void CvCity::read(CvSavegameReader reader)
 	UpdateBuildingAffectedCache(); // building affected cache - Nightinggale
 	this->setAutoThresholdCache(); // transport feeder - Nightinggale
 	cache_storageLossTradeValues_usingRawData(); //caching storage loss trade values
-	if (m_aiHeritageState.size() != CvHeritage::NUM_STATES)
+	if (m_aiHeritageState.size() == CvHeritage::NUM_STATES_OLD) // Menfolk: a place for the mood of the last heritage
+	{
+		m_aiHeritageState.insert(m_aiHeritageState.begin() + CvHeritage::STATE_MOOD_TURNS - 1, 0);
+		m_aiHeritageState.insert(m_aiHeritageState.begin() + CvHeritage::STATE_DEMAND_HERITAGE - 1, 0);
+	}
+	else if (m_aiHeritageState.size() != CvHeritage::NUM_STATES)
 	{
 		m_aiHeritageState.clear(); // (from the first trial with fewer groups)
 	}

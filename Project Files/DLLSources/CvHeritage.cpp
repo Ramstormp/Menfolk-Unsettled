@@ -29,6 +29,7 @@ struct HeritageInfo
 	int iTrade; // percent, domestic market
 	HeritageYield aYields[MAX_YIELDS];
 	const char* aszWishes[MAX_WISHES]; // building classes
+	int iMore; // added to the weight from MENFOLK_HERITAGE_YEAR_..._MORE on
 };
 
 // (all looked up by name, what does not exist is left out)
@@ -46,13 +47,13 @@ static const HeritageInfo aHeritages[CvHeritage::NUM_HERITAGES] =
 	{ "SCANIAN", "CIVILIZATION_SWEDEN", 17, 0,
 		{ { "YIELD_FOOD", 5 }, { "YIELD_BARLEY", 15 }, { "YIELD_CATTLE", 15 }, { "YIELD_PIGS", 15 } },
 		{ "TAVERN", "SALOON", "BREWERS_HOUSE", "BREWERY", "WINDMILL", "BUTCHERS_HOUSE", "STABLE" } },
-	// merchants and craftsmen, many more with Pomerania in 1648
-	{ "GERMAN", "CIVILIZATION_SWEDEN", 6, 0,
+	// Swedish from 1630, by treaty from 1648: the brewers and craftsmen of Stralsund, and many soldiers
+	{ "POMERANIAN", "CIVILIZATION_SWEDEN", 6, 0,
 		{ { "YIELD_BEER", 15 }, { "YIELD_FURNITURE", 15 }, { "YIELD_POTTERY", 10 } },
-		{ "BREWERS_HOUSE", "BREWERY", "FURNITURE_MAKERS_HOUSE", "CATHEDRAL", "DRYDOCK", "THEATRE" } },
-	// Ostergotland and Vastergotland: grain, weavers and peddlers
-	{ "GOTALANNING", "CIVILIZATION_SWEDEN", 24, 10,
-		{ { "YIELD_FOOD", 5 }, { "YIELD_BARLEY", 10 }, { "YIELD_CLOTH", 10 }, { "YIELD_WOOL_CLOTH", 10 } },
+		{ "BREWERS_HOUSE", "BREWERY", "FURNITURE_MAKERS_HOUSE", "CATHEDRAL", "DRYDOCK", "THEATRE" }, 9 },
+	// Vastergotland: weavers and peddlers
+	{ "VASTGOTE", "CIVILIZATION_SWEDEN", 19, 10,
+		{ { "YIELD_CLOTH", 15 }, { "YIELD_WOOL_CLOTH", 15 } },
 		{ "MARKET", "WINDMILL", "WEAVERS_HOUSE", "DOCK", "TOWN_MARKET", "CHURCH", "TEXTILE_MILL" } },
 	// the mines of Falun and the ironworks around, Varmland too
 	{ "DALECARLIAN", "CIVILIZATION_SWEDEN", 18, 0,
@@ -66,12 +67,15 @@ static const HeritageInfo aHeritages[CvHeritage::NUM_HERITAGES] =
 	{ "WALLOON", "CIVILIZATION_SWEDEN", 9, 0,
 		{ { "YIELD_TOOLS", 15 }, { "YIELD_BLADES", 15 }, { "YIELD_MUSKETS", 15 }, { "YIELD_CANNONS", 15 } },
 		{ "BLACKSMITH_SHOP", "IRONWORKS", "ARMORY", "MAGAZINE", "CHAPEL" } },
+	// Smaland: oxen and timber from poor and stony forest farms, few at first
+	{ "SMALANNING", "CIVILIZATION_SWEDEN", 5, 0,
+		{ { "YIELD_CATTLE", 15 }, { "YIELD_LUMBER", 10 }, { "YIELD_HARDWOOD", 10 } },
+		{ "STABLE", "LUMBER_MILL", "BUTCHERS_HOUSE", "CHURCH", "MARKET", "SCHOOLHOUSE", "CHAPEL" }, 15 },
 };
 
 static const int MIN_MAJORITY = 3; // people, and a third of the colony
 static const int WAVE_PERCENT = 50; // so many of those who arrive are of the region that people leave at the time
 static const int WAVE_TURNS = 20;
-static const int GERMANS_POMERANIA = 9; // more of them from then on
 static const int MIN_TO_LEAVE = 5; // nobody leaves a smaller colony
 static const int MIN_GROUP = 2; // people who can want something
 static const int MIXED_CULTURE_BONUS = 10;
@@ -166,9 +170,9 @@ static int getArrivals(PlayerTypes ePlayer, int aiWeights[CvHeritage::NUM_HERITA
 		if (isOfNation(i, eCivilization) && iYear >= GC.getDefineINT(CvString::format("MENFOLK_HERITAGE_YEAR_%s", aHeritages[i].szName).c_str()))
 		{
 			aiWeights[i] = aHeritages[i].iWeight;
-			if (i == CvHeritage::HERITAGE_GERMAN && iYear >= GC.getDefineINT("MENFOLK_HERITAGE_YEAR_POMERANIA"))
+			if (aHeritages[i].iMore > 0 && iYear >= GC.getDefineINT(CvString::format("MENFOLK_HERITAGE_YEAR_%s_MORE", aHeritages[i].szName).c_str()))
 			{
-				aiWeights[i] += GERMANS_POMERANIA;
+				aiWeights[i] += aHeritages[i].iMore;
 			}
 			iTotal += aiWeights[i];
 		}
@@ -495,7 +499,7 @@ int CvHeritage::getWorkModifier(const CvUnit& kUnit)
 
 int CvHeritage::getPayDiscount(const CvUnit& kUnit)
 {
-	return kUnit.getHeritage() == HERITAGE_GERMAN ? 1 : 0;
+	return kUnit.getHeritage() == HERITAGE_POMERANIAN ? 1 : 0;
 }
 
 static void sendMessage(const CvCity& kCity, const CvWString& szText, bool bGood)

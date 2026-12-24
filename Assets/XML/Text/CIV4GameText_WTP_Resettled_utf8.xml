@@ -2770,20 +2770,28 @@
 		<English>Scanian</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_GERMAN</Tag>
-		<English>Germans</English>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_POMERANIAN</Tag>
+		<English>Pomeranians</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_GERMAN_ONE</Tag>
-		<English>German</English>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_POMERANIAN_ONE</Tag>
+		<English>Pomeranian</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_GOTALANNING</Tag>
-		<English>Götalänningar</English>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_VASTGOTE</Tag>
+		<English>Västgötar</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HERITAGE_GOTALANNING_ONE</Tag>
-		<English>Götalänning</English>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_VASTGOTE_ONE</Tag>
+		<English>Västgöte</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SMALANNING</Tag>
+		<English>Smålänningar</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SMALANNING_ONE</Tag>
+		<English>Smålänning</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_DALECARLIAN</Tag>

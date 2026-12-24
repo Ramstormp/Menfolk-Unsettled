@@ -16,11 +16,12 @@ public:
 		HERITAGE_SVEALANNING, // (saved: new ones at the end)
 		HERITAGE_FINN,
 		HERITAGE_SCANIAN,
-		HERITAGE_GERMAN,
-		HERITAGE_GOTALANNING,
+		HERITAGE_POMERANIAN,
+		HERITAGE_VASTGOTE,
 		HERITAGE_DALECARLIAN,
 		HERITAGE_NORRLANNING,
 		HERITAGE_WALLOON,
+		HERITAGE_SMALANNING,
 		NUM_HERITAGES,
 	};
 
@@ -56,6 +57,7 @@ public:
 		STATE_STARTED,
 		STATE_OUTGROWN, // the player was told that it is too large for its Separatists
 		NUM_STATES,
+		NUM_STATES_OLD = NUM_STATES - 2, // before the last heritage was added
 	};
 
 	static void assign(CvUnit& kUnit, const CvPlot* pPlot); // gives it a heritage if it should have one

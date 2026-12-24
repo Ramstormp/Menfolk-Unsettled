@@ -2099,11 +2099,11 @@
 		<iDefineIntVal>1658</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_GERMAN</DefineName>
-		<iDefineIntVal>0</iDefineIntVal>
+		<DefineName>MENFOLK_HERITAGE_YEAR_POMERANIAN</DefineName>
+		<iDefineIntVal>1630</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_GOTALANNING</DefineName>
+		<DefineName>MENFOLK_HERITAGE_YEAR_VASTGOTE</DefineName>
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
@@ -2119,8 +2119,16 @@
 		<iDefineIntVal>1620</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_POMERANIA</DefineName>
+		<DefineName>MENFOLK_HERITAGE_YEAR_SMALANNING</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_HERITAGE_YEAR_POMERANIAN_MORE</DefineName>
 		<iDefineIntVal>1648</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_HERITAGE_YEAR_SMALANNING_MORE</DefineName>
+		<iDefineIntVal>1700</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_HERITAGE_MIN_POPULATION</DefineName>
