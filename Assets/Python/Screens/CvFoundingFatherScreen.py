@@ -508,7 +508,7 @@ class CvFoundingFatherScreen:
 
 		iTopBarPointType, iBottomBarPointType = self.FatherBars[self.TypeSelection]
 		aFathers = self.Fathers[self.TypeSelection]
-		iSize = self.BarAreaHeight / 5
+		iSize = max(14, self.BarAreaHeight / 10)
 		iMiddle = self.FATHERLIST_HEIGHT / 2
 		if iTopBarPointType != -1:
 			aBars = ((iTopBarPointType, iMiddle - self.BarAreaHeight / 2 - iSize), (iBottomBarPointType, iMiddle + self.BarAreaHeight / 2 - iSize))
@@ -525,6 +525,8 @@ class CvFoundingFatherScreen:
 				player = gc.getPlayer(iPlayer)
 				if not player.isAlive() or player.isNative() or player.isEurope() or player.getTeam() in aiTeams:
 					continue
+				if not gc.getCivilizationInfo(player.getCivilizationType()).isPlayable(): # (the wild animals and the church)
+					continue
 				if not gc.getTeam(iActiveTeam).isHasMet(player.getTeam()):
 					continue
 				aiTeams.append(player.getTeam())
@@ -533,7 +535,7 @@ class CvFoundingFatherScreen:
 			iFree = 0
 			for iX, iPlayer in aFlags:
 				iX = max(iX, iFree) # (side by side if they are equally far)
-				iFree = iX + iSize * 3 / 4
+				iFree = iX + iSize + 1
 				szName = "FatherRival" + str(iPointType) + "-" + str(iPlayer)
 				szButton = ArtFileMgr.getCivilizationArtInfo(gc.getCivilizationInfo(gc.getPlayer(iPlayer).getCivilizationType()).getArtDefineTag()).getButton()
 				screen.setImageButtonAt(szName, "FoundingFatherList" + str(self.TypeSelection), szButton, iX, iY, iSize, iSize, WidgetTypes.WIDGET_GENERAL, 1113 + iPointType, iPlayer)
