@@ -7745,7 +7745,12 @@ void CvCity::doGrowth()
 	int iGrowthRate = getPopulation() * GLOBAL_DEFINE_CITY_GROWTH_RATE_POPULATION_PERCENT / 100;//getRawYieldConsumed(YIELD_FOOD);
 
 	changeHearts(iHeartsDiff);
-	changeFood(iFoodDiff);
+	// Menfolk: doYields already put this turn's food in the store, so adding it here counted it twice.
+	// Native villages grow from stored food and are balanced around the double surplus, so they keep it.
+	if (isNative() && iFoodDiff > 0)
+	{
+		changeFood(iFoodDiff);
+	}
 
 	//changeFoodKept(iDiff);
 	//changeHeartsKept(iHeartsDiff);
