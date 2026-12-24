@@ -506,6 +506,7 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 	setTactic(pUnit->getTactic(), pUnit->getTacticPhase()); // Menfolk
 	setBackPay(pUnit->getBackPay(), pUnit->getUnpaidTurns()); // Menfolk
 	setHeritage(pUnit->getHeritage()); // Menfolk
+	setCharacter(pUnit->getCharacter()); // Menfolk
 	// Menfolk: No Losing Your Roots: who learns a trade stays who he is. It was written into the unit info, that is to everybody of that trade
 	if (getUnitInfo().getEthnicity() == ETHNICITY_EUROPEAN && pUnit->getEthnicity() != NO_ETHNICITY)
 	{

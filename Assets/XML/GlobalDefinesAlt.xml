@@ -2114,6 +2114,11 @@
 		<DefineName>MENFOLK_HERITAGE_PROMISE</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
+	<!-- Menfolk: how many of a hundred have a character (church and king, see CvHeritage) -->
+	<Define>
+		<DefineName>MENFOLK_CHARACTER_PERCENT</DefineName>
+		<iDefineIntVal>33</iDefineIntVal>
+	</Define>
 	<!-- Menfolk: the pay of professional soldiers in gold per turn (0: none), what of it the AI pays (percent), and the turns without pay until they no longer heal and until they fight worse -->
 	<Define>
 		<DefineName>MENFOLK_PAY_FOOT</DefineName>

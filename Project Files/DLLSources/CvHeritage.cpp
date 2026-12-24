@@ -58,6 +58,9 @@ static const int MOOD_BROKEN = -20;
 static const int MOOD_BROKEN_TURNS = 20;
 static const int MOOD_REFUSED = -10;
 static const int MOOD_REFUSED_TURNS = 10;
+static const int LOYALIST_MIN_POPULATION = 10;
+static const int SEPARATIST_MAX_POPULATION = 5;
+static const char* const aszCharacters[CvHeritage::NUM_CHARACTERS] = { "", "LOYALIST", "PATRIOT", "NONCONFORMIST", "SEPARATIST" };
 static const int MAX_BUILD_TURNS = 40; // nobody asks for what takes longer
 
 static bool isActive()
@@ -129,7 +132,21 @@ CvWString CvHeritage::getMajorityName(const CvCity& kCity)
 // (a new unit is not on the map yet)
 void CvHeritage::assign(CvUnit& kUnit, const CvPlot* pPlot)
 {
-	if (kUnit.getHeritage() != NO_HERITAGE || kUnit.getEthnicity() != ETHNICITY_EUROPEAN || !hasHeritages(kUnit.getOwnerINLINE()))
+	if (kUnit.getEthnicity() != ETHNICITY_EUROPEAN || !hasHeritages(kUnit.getOwnerINLINE()))
+	{
+		return;
+	}
+	if (kUnit.getCharacter() == CHARACTER_UNKNOWN)
+	{
+		int iRand = GC.getGameINLINE().getSorenRandNum(100, "Menfolk character") - GC.getDefineINT("MENFOLK_CHARACTER_PERCENT");
+		kUnit.setCharacter(CHARACTER_NONE);
+		if (iRand < 0)
+		{
+			iRand = GC.getGameINLINE().getSorenRandNum(100, "Menfolk character");
+			kUnit.setCharacter(iRand < 35 ? CHARACTER_LOYALIST : iRand < 55 ? CHARACTER_PATRIOT : iRand < 75 ? CHARACTER_NONCONFORMIST : CHARACTER_SEPARATIST);
+		}
+	}
+	if (kUnit.getHeritage() != NO_HERITAGE)
 	{
 		return;
 	}
@@ -171,6 +188,53 @@ void CvHeritage::assign(CvUnit& kUnit, const CvPlot* pPlot)
 			kUnit.setHeritage(i);
 			return;
 		}
+	}
+}
+
+// has it one of these buildings (types)
+static bool hasOneOf(const CvCity& kCity, const char* const* aszBuildings, int* aiBuildings, int iNum)
+{
+	bool bFound = false;
+	for (int i = 0; i < iNum; ++i)
+	{
+		if (aiBuildings[i] == -2)
+		{
+			aiBuildings[i] = GC.getInfoTypeForString(aszBuildings[i], true);
+		}
+		bFound = bFound || (aiBuildings[i] >= 0 && kCity.isHasBuilding((BuildingTypes)aiBuildings[i]));
+	}
+	return bFound;
+}
+
+static bool hasChurch(const CvCity& kCity)
+{
+	static const char* const aszBuildings[] = { "BUILDING_CHURCH", "BUILDING_CATHEDRAL", "BUILDING_GREAT_CATHEDRAL" };
+	static int aiBuildings[] = { -2, -2, -2 };
+	return hasOneOf(kCity, aszBuildings, aiBuildings, 3);
+}
+
+static bool hasTownHall(const CvCity& kCity)
+{
+	static const char* const aszBuildings[] = { "BUILDING_TOWNHALL", "BUILDING_CITYHALL", "BUILDING_PALACE", "BUILDING_COLONIAL_CONGRESS" };
+	static int aiBuildings[] = { -2, -2, -2, -2 };
+	return hasOneOf(kCity, aszBuildings, aiBuildings, 4);
+}
+
+bool CvHeritage::isContent(const CvCity& kCity, const CvUnit& kUnit)
+{
+	const int iMajority = kCity.getHeritageMajority();
+	switch (kUnit.getCharacter())
+	{
+	case CHARACTER_LOYALIST:
+		return kCity.getPopulation() >= LOYALIST_MIN_POPULATION && iMajority >= 0 && iMajority == kUnit.getHeritage() && hasChurch(kCity);
+	case CHARACTER_PATRIOT:
+		return hasTownHall(kCity);
+	case CHARACTER_NONCONFORMIST:
+		return iMajority == MAJORITY_MIXED || (iMajority >= 0 && iMajority != kUnit.getHeritage());
+	case CHARACTER_SEPARATIST:
+		return kCity.getPopulation() <= SEPARATIST_MAX_POPULATION && !hasChurch(kCity);
+	default:
+		return false;
 	}
 }
 
@@ -231,26 +295,42 @@ static int getMoodModifier(const CvCity& kCity, YieldTypes eYield)
 		aiMoods[i] = kCity.getHeritageState(CvHeritage::STATE_MOOD + i);
 		bAny = bAny || aiMoods[i] != 0;
 	}
-	if (!bAny)
-	{
-		return 0;
-	}
 	int iSum = 0;
+	int iContent = 0;
 	for (int i = 0; i < kCity.getPopulation(); ++i)
 	{
 		const CvUnit* pUnit = kCity.getPopulationUnitByIndex(i);
-		if (pUnit != NULL && pUnit->getHeritage() >= 0 && pUnit->getHeritage() < CvHeritage::NUM_HERITAGES && aiMoods[pUnit->getHeritage()] != 0)
+		if (pUnit == NULL || pUnit->getHeritage() < 0 || pUnit->getHeritage() >= CvHeritage::NUM_HERITAGES)
 		{
-			iSum += aiMoods[pUnit->getHeritage()] * getOutput(kCity, *pUnit, eYield);
+			continue;
+		}
+		int iMood = bAny ? aiMoods[pUnit->getHeritage()] : 0;
+		if (iMood == MOOD_REFUSED && pUnit->getCharacter() == CvHeritage::CHARACTER_NONCONFORMIST)
+		{
+			iMood = 0; // does not care what the others wanted
+		}
+		// (the main good of the job, looked at first because it is fast)
+		const bool bMain = pUnit->getCharacter() > CvHeritage::CHARACTER_NONE && pUnit->getProfession() != NO_PROFESSION
+			&& GC.getProfessionInfo(pUnit->getProfession()).getNumYieldsProduced() > 0
+			&& GC.getProfessionInfo(pUnit->getProfession()).getYieldsProduced(0) == eYield && CvHeritage::isContent(kCity, *pUnit);
+		if (iMood != 0 || bMain)
+		{
+			const int iOutput = getOutput(kCity, *pUnit, eYield);
+			iSum += iMood * iOutput;
+			if (bMain && iOutput > 0)
+			{
+				++iContent;
+			}
 		}
 	}
-	const int iTotal = iSum != 0 ? kCity.yields().getBaseRawYieldProduced(eYield) : 0;
+	const int iTotal = iSum != 0 || iContent > 0 ? kCity.yields().getBaseRawYieldProduced(eYield) : 0;
 	if (iTotal <= 0)
 	{
 		return 0;
 	}
 	// (all is rounded down: without this a few pleased people would make nothing more)
-	return iSum > 0 ? std::max(iSum / iTotal, (100 + iTotal - 1) / iTotal) : iSum / iTotal;
+	const int iMoods = iSum > 0 ? std::max(iSum / iTotal, (100 + iTotal - 1) / iTotal) : iSum / iTotal;
+	return iMoods + (100 * iContent + iTotal - 1) / iTotal; // one more for each who is content
 }
 
 // the two goods most of a group work on: lumber and fur
@@ -489,10 +569,24 @@ static void leave(CvCity& kCity, int iHeritage)
 		return;
 	}
 	const ProfessionTypes eProfession = (ProfessionTypes)GC.getCivilizationInfo(kOwner.getCivilizationType()).getDefaultProfession();
+	// Separatists leave first, Loyalists last
+	CvUnit* pUnit = NULL;
+	int iBestRank = -1;
 	for (int i = kCity.getPopulation() - 1; i >= 0; --i)
 	{
-		CvUnit* pUnit = kCity.getPopulationUnitByIndex(i);
-		if (pUnit != NULL && pUnit->getHeritage() == iHeritage && pUnit->canHaveProfession(eProfession, false))
+		CvUnit* pLoopUnit = kCity.getPopulationUnitByIndex(i);
+		if (pLoopUnit != NULL && pLoopUnit->getHeritage() == iHeritage && pLoopUnit->canHaveProfession(eProfession, false))
+		{
+			const int iRank = pLoopUnit->getCharacter() == CvHeritage::CHARACTER_SEPARATIST ? 2 : pLoopUnit->getCharacter() == CvHeritage::CHARACTER_LOYALIST ? 0 : 1;
+			if (iRank > iBestRank)
+			{
+				iBestRank = iRank;
+				pUnit = pLoopUnit;
+			}
+		}
+	}
+	if (pUnit != NULL)
+	{
 		{
 			if (kCity.removePopulationUnit(CREATE_ASSERT_DATA, pUnit, false, eProfession))
 			{
@@ -577,6 +671,28 @@ void CvHeritage::doTurn(CvCity& kCity)
 	{
 		kCity.setHeritageState(STATE_STARTED, 1);
 		kCity.setHeritageState(STATE_PAUSE, 5 + GC.getGameINLINE().getSorenRandNum(15, "Menfolk heritage pause"));
+	}
+
+	if (kCity.getPopulation() <= SEPARATIST_MAX_POPULATION)
+	{
+		kCity.setHeritageState(STATE_OUTGROWN, 0);
+	}
+	else if (kCity.getHeritageState(STATE_OUTGROWN) == 0)
+	{
+		kCity.setHeritageState(STATE_OUTGROWN, 1);
+		int iSeparatists = 0;
+		for (int i = 0; i < kCity.getPopulation(); ++i)
+		{
+			const CvUnit* pUnit = kCity.getPopulationUnitByIndex(i);
+			if (pUnit != NULL && pUnit->getCharacter() == CHARACTER_SEPARATIST)
+			{
+				++iSeparatists;
+			}
+		}
+		if (iSeparatists > 0 && kCity.isHuman())
+		{
+			sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_CHARACTER_OUTGROWN", kCity.getNameKey(), iSeparatists), true);
+		}
 	}
 
 	for (int i = 0; i < NUM_HERITAGES; ++i)
@@ -713,6 +829,16 @@ void CvHeritage::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
 		szBuffer.append(NEWLINE);
 		szBuffer.append(getHeritageText(kUnit.getHeritage(), "_ONE", kUnit.getHeritage() == HERITAGE_FINN ? FOREST_WORK_BONUS : getPayDiscount(kUnit)));
 	}
+	if (kUnit.getCharacter() > CHARACTER_NONE && kUnit.getCharacter() < NUM_CHARACTERS)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText(CvString::format("TXT_KEY_MENFOLK_CHARACTER_%s", aszCharacters[kUnit.getCharacter()]).c_str(), kUnit.getCharacter() == CHARACTER_LOYALIST ? LOYALIST_MIN_POPULATION : SEPARATIST_MAX_POPULATION));
+		const CvCity* pCity = GET_PLAYER(kUnit.getOwnerINLINE()).getPopulationUnitCity(kUnit.getID());
+		if (pCity != NULL && isContent(*pCity, kUnit))
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_CHARACTER_CONTENT"));
+		}
+	}
 }
 
 void CvHeritage::appendCityHelp(CvWStringBuffer& szBuffer, const CvCity& kCity)
@@ -755,6 +881,25 @@ void CvHeritage::appendCityHelp(CvWStringBuffer& szBuffer, const CvCity& kCity)
 	else
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_NO_MAJORITY", MIN_MAJORITY));
+	}
+	for (int i = CHARACTER_NONE + 1; i < NUM_CHARACTERS; ++i)
+	{
+		int iNum = 0;
+		int iContent = 0;
+		for (int j = 0; j < kCity.getPopulation(); ++j)
+		{
+			const CvUnit* pUnit = kCity.getPopulationUnitByIndex(j);
+			if (pUnit != NULL && pUnit->getCharacter() == i)
+			{
+				++iNum;
+				iContent += isContent(kCity, *pUnit) ? 1 : 0;
+			}
+		}
+		if (iNum > 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_CHARACTER_COUNT", gDLL->getText(CvString::format("TXT_KEY_MENFOLK_CHARACTER_%sS", aszCharacters[i]).c_str()).GetCString(), iNum, iContent));
+		}
 	}
 	const int iPromised = kCity.getHeritageState(STATE_PROMISE_HERITAGE) - 1;
 	const BuildingTypes ePromised = getStateBuilding(kCity, STATE_PROMISE_BUILDING);

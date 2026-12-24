@@ -2743,10 +2743,54 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_YIELD</Tag>
-		<English>[ICON_BULLET]%D1%%%F2 from the heritage of the people</English>
+		<English>[ICON_BULLET]%D1%%%F2 from the heritage and character of the people</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_NO_WORK</Tag>
 		<English>nothing</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_LOYALIST</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Loyalist[COLOR_REVERT] (for church and king): likes a colony of %d1 or more with a church, where their own people are the majority</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_PATRIOT</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Patriot[COLOR_REVERT] (for the church, against the king): likes a colony with a town hall</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_NONCONFORMIST</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Nonconformist[COLOR_REVERT] (against the church, for the king): likes a colony where their own people are not the majority</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_SEPARATIST</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Separatist[COLOR_REVERT] (against church and king): likes a colony of %d1 or fewer without a church</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_LOYALISTS</Tag>
+		<English>Loyalists</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_PATRIOTS</Tag>
+		<English>Patriots</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_NONCONFORMISTS</Tag>
+		<English>Nonconformists</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_SEPARATISTS</Tag>
+		<English>Separatists</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_CONTENT</Tag>
+		<English> [COLOR_POSITIVE_TEXT](content here: makes 1 more)[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_COUNT</Tag>
+		<English>%s1: %d2, content: %d3</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_OUTGROWN</Tag>
+		<English>%s1 has grown too large for its Separatists (%d2). They would like a new, small colony.</English>
 	</TEXT>
 </Civ4GameText>

@@ -20,6 +20,19 @@ public:
 		NUM_HERITAGES,
 	};
 
+	// what somebody thinks of the church and the king; about one in three thinks of it at all.
+	// Who lives in a colony that suits him makes one more of what he works on, elsewhere nothing happens.
+	enum CharacterTypes
+	{
+		CHARACTER_UNKNOWN = -1,
+		CHARACTER_NONE,
+		CHARACTER_LOYALIST, // for both: a large colony of his own people with a church
+		CHARACTER_PATRIOT, // for the church, against the king: a colony with a town hall
+		CHARACTER_NONCONFORMIST, // against the church, for the king: among other people
+		CHARACTER_SEPARATIST, // against both: a small colony without a church
+		NUM_CHARACTERS,
+	};
+
 	enum MajorityTypes // (other values of CvCity::getHeritageMajority)
 	{
 		MAJORITY_MIXED = -2,
@@ -37,6 +50,7 @@ public:
 		STATE_PROMISE_TURNS,
 		STATE_PAUSE, // turns until somebody may want something again
 		STATE_STARTED,
+		STATE_OUTGROWN, // the player was told that it is too large for its Separatists
 		NUM_STATES,
 	};
 
@@ -44,6 +58,7 @@ public:
 	static CvWString getName(int iHeritage); // the people: Finns
 	static CvWString getMajorityName(const CvCity& kCity); // empty: no majority
 
+	static bool isContent(const CvCity& kCity, const CvUnit& kUnit);
 	static int countMajority(const CvCity& kCity); // (slow, use CvCity::getHeritageMajority)
 	static int getYieldModifier(const CvCity& kCity, YieldTypes eYield); // percent
 	static int getTradeModifier(const CvCity& kCity); // percent, domestic market
