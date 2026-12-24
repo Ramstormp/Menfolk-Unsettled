@@ -344,6 +344,8 @@ enum SavegameVariableTypes
 	// WTP, Schmiddie, Trade Post Mestizo - START
 	PlayerSave_TradePostMestizoPoints,
 	PlayerSave_TradePostMestizoThresholdMultiplier,
+	PlayerSave_CrownDebt, // Menfolk
+	PlayerSave_CrownDebtTurns, // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 
 	NUM_SAVE_ENUM_VALUES,
@@ -566,6 +568,8 @@ const char* getSavedEnumNamePlayer(SavegameVariableTypes eType)
 	// WTP, Schmiddie, Trade Post Mestizo - START
 	case PlayerSave_TradePostMestizoPoints: return "PlayerSave_TradePostMestizoPoints";
 	case PlayerSave_TradePostMestizoThresholdMultiplier: return "PlayerSave_TradePostMestizoThresholdMultiplier";
+	case PlayerSave_CrownDebt: return "PlayerSave_CrownDebt"; // Menfolk
+	case PlayerSave_CrownDebtTurns: return "PlayerSave_CrownDebtTurns"; // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 	}
 	FAssertMsg(0, "Missing case");
@@ -728,6 +732,8 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 	// WTP, Schmiddie, Trade Post Mestizo - START
 	m_em_iTradePostMestizoPoints.reset();
 	m_em_iTradePostMestizoThresholdMultiplier.reset();
+	m_iCrownDebt = 0; // Menfolk
+	m_iCrownDebtTurns = 0;
 	// WTP, Schmiddie, Trade Post Mestizo - END
 	m_em_iProfessionEquipmentModifier.reset();
 	m_em_iTraitCount.reset();
@@ -1001,6 +1007,8 @@ void CvPlayer::read(CvSavegameReader reader)
 		// WTP, Schmiddie, Trade Post Mestizo - START
 		case PlayerSave_TradePostMestizoPoints: reader.Read(m_em_iTradePostMestizoPoints); break;
 		case PlayerSave_TradePostMestizoThresholdMultiplier: reader.Read(m_em_iTradePostMestizoThresholdMultiplier); break;
+		case PlayerSave_CrownDebt: reader.Read(m_iCrownDebt); break; // Menfolk
+		case PlayerSave_CrownDebtTurns: reader.Read(m_iCrownDebtTurns); break; // Menfolk
 		// WTP, Schmiddie, Trade Post Mestizo - END
 		case PlayerSave_ProfessionEquipmentModifier: reader.Read(m_em_iProfessionEquipmentModifier); break;
 		case PlayerSave_TraitCount: reader.Read(m_em_iTraitCount); break;
@@ -1295,6 +1303,8 @@ void CvPlayer::write(CvSavegameWriter writer)
 	// WTP, Schmiddie, Trade Post Mestizo - START
 	writer.Write(PlayerSave_TradePostMestizoPoints, m_em_iTradePostMestizoPoints);
 	writer.Write(PlayerSave_TradePostMestizoThresholdMultiplier, m_em_iTradePostMestizoThresholdMultiplier);
+	writer.Write(PlayerSave_CrownDebt, m_iCrownDebt, 0); // Menfolk
+	writer.Write(PlayerSave_CrownDebtTurns, m_iCrownDebtTurns, 0); // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 	writer.Write(PlayerSave_ProfessionEquipmentModifier, m_em_iProfessionEquipmentModifier);
 	writer.Write(PlayerSave_TraitCount, m_em_iTraitCount);

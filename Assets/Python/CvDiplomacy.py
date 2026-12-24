@@ -169,6 +169,11 @@ class CvDiplomacy:
 
 			# We can accept their demands
 			self.addUserComment("USER_DIPLOCOMMENT_KING_GIVE_GOLD", -1, -1)
+			# Menfolk: or pay later
+			iGold = iData1
+			if iGold <= 0:
+				iGold = self.diploScreen.getData()
+			self.addUserComment("USER_DIPLOCOMMENT_KING_DELAY_GOLD", -1, -1, self.getDelayedGold(iGold), gc.getActivePlayer().getCrownDebtInfo(3))
 			# Or reject them...
 			self.addUserComment("USER_DIPLOCOMMENT_KING_REFUSE_GOLD", -1, -1)
 		# Ramstormp, PTSD, King Demand based on pop x tax rate - START
@@ -178,6 +183,10 @@ class CvDiplomacy:
 
 			# We can accept their demands
 			self.addUserComment("USER_DIPLOCOMMENT_KING_ACCEPTED_GOLD", -1, -1)
+
+		# Menfolk
+		elif (self.isComment(eComment, "AI_DIPLOCOMMENT_KING_DELAY_GOLD")):
+			self.addUserComment("USER_DIPLOCOMMENT_KING_DELAYED_GOLD", -1, -1)
 
 		elif (self.isComment(eComment, "AI_DIPLOCOMMENT_KING_REFUSE_GOLD")):
 
@@ -714,6 +723,10 @@ class CvDiplomacy:
 			self.addUserComment("USER_DIPLOCOMMENT_EXIT", -1, -1)
 			self.diploScreen.endTrade();
 
+	# Menfolk: what the king wants if it is paid later (as CvPlayer::startCrownDebt)
+	def getDelayedGold(self, iGold):
+		return iGold * (100 + gc.getActivePlayer().getCrownDebtInfo(2)) / 100
+
 	def addUserComment(self, eComment, iData1, iData2, *args):
 		" Helper for adding User Comments "
 		iComment = self.getCommentID( eComment )
@@ -787,6 +800,7 @@ class CvDiplomacy:
 		       eComment == self.getCommentID("AI_DIPLOCOMMENT_KING_REVIVE")):
 			self.diploScreen.performHeadAction( LeaderheadAction.LEADERANIM_OFFER_PINKY )
 		elif ( eComment == self.getCommentID("AI_DIPLOCOMMENT_ACCEPT_PINKY") or 
+		       eComment == self.getCommentID("AI_DIPLOCOMMENT_KING_DELAY_GOLD") or # Menfolk
 		       eComment == self.getCommentID("AI_DIPLOCOMMENT_KING_ACCEPT_GOLD")):
 			self.diploScreen.performHeadAction( LeaderheadAction.LEADERANIM_PINKY_ACCEPT )
 			CyInterface().playGeneralSound("AS2D_KISS_MY_RING")
@@ -1209,6 +1223,14 @@ class CvDiplomacy:
 
 		elif (self.isComment(eComment, "USER_DIPLOCOMMENT_KING_ACCEPTED_GOLD")):
 			diploScreen.diploEvent(DiploEventTypes.DIPLOEVENT_ACCEPT_KING_GOLD, diploScreen.getData(), -1)
+			diploScreen.closeScreen()
+
+		# Menfolk
+		elif (self.isComment(eComment, "USER_DIPLOCOMMENT_KING_DELAY_GOLD")):
+			self.setAIComment(self.getCommentID("AI_DIPLOCOMMENT_KING_DELAY_GOLD"), self.getDelayedGold(diploScreen.getData()), gc.getActivePlayer().getCrownDebtInfo(3))
+
+		elif (self.isComment(eComment, "USER_DIPLOCOMMENT_KING_DELAYED_GOLD")):
+			diploScreen.diploEvent(DiploEventTypes.DIPLOEVENT_DELAY_KING_GOLD, diploScreen.getData(), -1)
 			diploScreen.closeScreen()
 
 		elif (self.isComment(eComment, "USER_DIPLOCOMMENT_KING_REFUSE_GOLD")):

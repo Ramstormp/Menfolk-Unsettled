@@ -206,6 +206,11 @@ public:
     int CvPlayer::NBMOD_GetColonialMilitaryValue() const;
 
 	//ray10
+	void startCrownDebt(int iGold); // Menfolk: see CvCrownDebt.cpp
+	void payCrownDebt(bool bByOrder);
+	void doCrownDebt();
+	int getCrownDebt() const { return m_iCrownDebt; }
+	int getCrownDebtInfo(int iInfo) const; // for Python
 	void NBMOD_IncreaseMaxTaxRate(); // Steuergrenze anheben
     void NBMOD_DecreaseMaxTaxRate(); // Steuergrenze senken
 	//Ende ray10
@@ -1074,6 +1079,9 @@ protected:
 
 /** NBMOD TAX **/
 	int m_iMaxTaxRate;
+	int m_iCrownDebt; // Menfolk: promised to the king, see CvCrownDebt.cpp
+	int m_iCrownDebtTurns;
+	void endCrownDebt();
 
 	int NBMOD_GetNewTaxRate(int iWantedTax) const;
 

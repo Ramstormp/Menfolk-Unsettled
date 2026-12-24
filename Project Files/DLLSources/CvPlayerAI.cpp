@@ -9161,6 +9161,11 @@ bool CvPlayerAI::AI_doDiploKissPinky(PlayerTypes ePlayer)
 		return false;
 	}
 
+	if (kPlayer.getCrownDebt() > 0) // Menfolk: one at a time
+	{
+		return false;
+	}
+
 	if (GET_TEAM(getTeam()).getLeaderID() != getID())
 	{
 		return false;

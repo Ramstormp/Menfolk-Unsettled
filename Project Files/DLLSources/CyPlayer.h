@@ -124,6 +124,7 @@ public:
 	int getTotalLandScored();
 	int getGold();
 	int getSoldierPayInfo(int iInfo); // Menfolk
+	int getCrownDebtInfo(int iInfo); // Menfolk
 	void setGold(int iNewValue);
 	void changeGold(int iChange);
 	int getAdvancedStartPoints();

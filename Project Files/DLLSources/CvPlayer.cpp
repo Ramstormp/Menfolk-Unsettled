@@ -2218,6 +2218,7 @@ void CvPlayer::doTurn()
 
 	CvTactics::announce(getID()); // Menfolk
 	CvSoldierPay::doTurn(getID()); // Menfolk
+	doCrownDebt(); // Menfolk
 	CvHeritage::doPlayerTurn(getID()); // Menfolk
 
 	EXTRA_POWER_CHECK
@@ -3461,6 +3462,10 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 		GET_PLAYER(ePlayer).NBMOD_DecreaseMaxTaxRate();
 
 		/** NBMOD TAX **/
+		break;
+
+	case DIPLOEVENT_DELAY_KING_GOLD: // Menfolk
+		GET_PLAYER(ePlayer).startCrownDebt(iData1);
 		break;
 
 	case DIPLOEVENT_REFUSE_KING_GOLD:
@@ -20320,6 +20325,9 @@ void CvPlayer::doAction(PlayerActionTypes eAction, int iData1, int iData2, int i
 		break;
 	case PLAYER_ACTION_PAY_SOLDIERS: // Menfolk
 		CvSoldierPay::payByOrder(getID());
+		break;
+	case PLAYER_ACTION_PAY_CROWN: // Menfolk
+		payCrownDebt(true);
 		break;
 	case PLAYER_ACTION_HERITAGE_ANSWER: // Menfolk
 		{

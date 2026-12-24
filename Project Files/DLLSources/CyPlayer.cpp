@@ -379,6 +379,10 @@ int CyPlayer::getSoldierPayInfo(int iInfo)
 {
 	return m_pPlayer ? CvSoldierPay::getInfo(m_pPlayer->getID(), iInfo) : 0;
 }
+int CyPlayer::getCrownDebtInfo(int iInfo)
+{
+	return m_pPlayer ? m_pPlayer->getCrownDebtInfo(iInfo) : 0;
+}
 int CyPlayer::getGold()
 {
 	return m_pPlayer ? m_pPlayer->getGold() : -1;

@@ -241,6 +241,7 @@ TOWN_FEET = {
 SHIP_ORDER_FIRST = 10
 SHIP_ORDER_MARGIN = 15 # (percent: the round buttons have an empty margin, which may lie over the next one)
 SOLDIER_PAY = 40121 # Menfolk: data 1 of the text that pays the soldiers
+CROWN_DEBT = 40122 # Menfolk: and of the one that pays the king
 SHIP_NEXT = 40120 # (the arrow on the transport button)
 SHIP_ORDERS_LEFT = ((0, "unload_all_high_res.dds"), (1, "go_to_city_high_res.dds"), (2, "automate_transport_high_res.dds"))
 SHIP_ORDERS_RIGHT = ((3, "sail_to_mother_high_res.dds"), (4, "sail_to_africa_high_res.dds"), (5, "sail_to_portroyal_high_res.dds"), (6, "Menfolk_overhaul.dds"))
@@ -3012,6 +3013,24 @@ class CvMainInterface:
 		iOwed = 0
 		if CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp() and not CyEngine().isGlobeviewUp() and gc.getGame().getActivePlayer() >= 0:
 			iOwed = pPlayer.getSoldierPayInfo(0)
+		# what was promised to the king, below that
+		iCrown = 0
+		if CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp() and not CyEngine().isGlobeviewUp() and gc.getGame().getActivePlayer() >= 0:
+			iCrown = pPlayer.getCrownDebtInfo(0)
+		if iCrown > 0:
+			iTurns = pPlayer.getCrownDebtInfo(1)
+			szText = localText.getText("TXT_KEY_MENFOLK_CROWN_BUTTON", (iCrown, iTurns))
+			if iTurns <= 3 and pPlayer.getGold() < iCrown:
+				szText = u"<color=255,110,90>" + szText + u"</color>"
+			elif iTurns <= 3:
+				szText = u"<color=255,220,90>" + szText + u"</color>"
+			iY = 42
+			if iOwed > 0:
+				iY = 67
+			screen.setText("CrownDebtText", "Background", self.setFontSize(szText, 1), CvUtil.FONT_LEFT_JUSTIFY, 17, iY, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, CROWN_DEBT, -1)
+			screen.show("CrownDebtText")
+		else:
+			screen.hide("CrownDebtText")
 		if iOwed <= 0:
 			screen.hide("SoldierPayText")
 			return
@@ -5135,6 +5154,9 @@ class CvMainInterface:
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == SOLDIER_PAY):
 				CyMessageControl().sendPlayerAction(gc.getGame().getActivePlayer(), PlayerActionTypes.PLAYER_ACTION_PAY_SOLDIERS, -1, -1, -1)
 
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == CROWN_DEBT):
+				CyMessageControl().sendPlayerAction(gc.getGame().getActivePlayer(), PlayerActionTypes.PLAYER_ACTION_PAY_CROWN, -1, -1, -1)
+
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == PLOT_ICONS_TOGGLE):
 				self.bPlotIcons = not self.bPlotIcons
 				self.updateCitizenButtons()
@@ -5919,6 +5941,9 @@ class CvMainInterface:
 			elif iData1 == SOLDIER_PAY:
 				pPlayer = gc.getActivePlayer()
 				return localText.getText("TXT_KEY_MENFOLK_PAY_HELP", (pPlayer.getSoldierPayInfo(2), pPlayer.getSoldierPayInfo(1), pPlayer.getSoldierPayInfo(3), pPlayer.getSoldierPayInfo(4), pPlayer.getSoldierPayInfo(5)))
+			elif iData1 == CROWN_DEBT:
+				pPlayer = gc.getActivePlayer()
+				return localText.getText("TXT_KEY_MENFOLK_CROWN_HELP", (pPlayer.getCrownDebtInfo(0), pPlayer.getCrownDebtInfo(1), pPlayer.getCrownDebtInfo(4)))
 			elif iData1 == PLOT_ICONS_TOGGLE:
 				return localText.getText("TXT_KEY_CITY_PLOT_ICONS_HELP", ())
 			elif iData1 == SHIP_NEXT:

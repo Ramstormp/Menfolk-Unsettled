@@ -2841,4 +2841,44 @@
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_WAVE</Tag>
 		<English>These years most of those who leave for the colonies are %s1.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>USER_DIPLO_KING_DELAY_GOLD_1</Tag>
+		<English>Gladly, Your Majesty, but grant me time to gather it. (Pay %d1[ICON_GOLD] within %d2 turns)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_KING_DELAY_GOLD_1</Tag>
+		<English>Time? The Crown is patient, but its patience has a price. We shall expect %d1[ICON_GOLD] within %d2 turns. Do not break your word to Us.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>USER_DIPLO_KING_DELAYED_GOLD_1</Tag>
+		<English>You have my word, Your Majesty.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CROWN_BUTTON</Tag>
+		<English>Owed to the Crown: %d1[ICON_GOLD], %d2 [NUM2:turn:turns]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CROWN_HELP</Tag>
+		<English>Click to send the King the %d1[ICON_GOLD] you promised.[NEWLINE]After %d2 more [NUM2:turn:turns] he takes it himself, and that counts as paying: your maximum tax rate decreases.[NEWLINE]If you do not have enough then, he takes all the gold you have, your maximum tax rate rises by %d3, and he is angrier than if you had refused.[NEWLINE]He asks for no more gold until this is settled.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CROWN_PAID</Tag>
+		<English>You sent the King the %d1[ICON_GOLD] you promised. Your maximum tax rate decreases.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CROWN_TAKEN</Tag>
+		<English>The King collected the %d1[ICON_GOLD] you promised. Your maximum tax rate decreases.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CROWN_NO_GOLD</Tag>
+		<English>You need %d1[ICON_GOLD] more to pay the King. You have %d2 [NUM2:turn:turns] left.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CROWN_WARNING</Tag>
+		<English>The King expects the %d1[ICON_GOLD] you promised in %d2 turns.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CROWN_BROKEN</Tag>
+		<English>You promised the King %d1[ICON_GOLD] and did not have it. He took the %d2[ICON_GOLD] you had, your maximum tax rate rises by %d3, and he is furious.</English>
+	</TEXT>
 </Civ4GameText>
