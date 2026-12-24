@@ -1300,8 +1300,8 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 		int iMaxHP = maxHitPoints();
 		int iRemainingHP = iMaxHP - iNewAttackerDamage;
 
-		// Menfolk: tactics: riding away when it goes wrong (tried once)
-		if (!bEscapeTested && iRemainingHP <= iMaxHP / 4 && CvTactics::getEscapeChance(*this) > 0)
+		// Menfolk: tactics: riding away instead of falling (tried once)
+		if (!bEscapeTested && iRemainingHP <= 0 && CvTactics::getEscapeChance(*this) > 0)
 		{
 			bEscapeTested = true;
 			if (GC.getGameINLINE().getSorenRandNum(100, "Caracole") < CvTactics::getEscapeChance(*this))
