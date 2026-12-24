@@ -1,6 +1,7 @@
 #include "CvGameCoreDLL.h"
 #include "CombatOdds.h"
 #include "CvUnit.h"
+#include "CvTactics.h" // Menfolk
 #include "CvPlot.h"
 #include "ScaledNum.h"
 
@@ -86,8 +87,17 @@ namespace
 		if (pAttacker == NULL || pDefender == NULL || pPlot == NULL)
 			return false;
 
-		const int iAttackerStrength = pAttacker->currCombatStr(NULL, NULL, NULL);
-		const int iAttackerFirepower = pAttacker->currFirepower(NULL, NULL);
+		int iAttackerStrength = pAttacker->currCombatStr(NULL, NULL, NULL);
+		int iAttackerFirepower = pAttacker->currFirepower(NULL, NULL);
+
+		// Menfolk: tactics: a volley weakens the attacker before the fight
+		const int iVolleyDamage = CvTactics::getVolleyDamage(*pDefender, *pAttacker);
+		if (iVolleyDamage > 0)
+		{
+			const int iLoss = iAttackerStrength * iVolleyDamage / std::max(1, pAttacker->currHitPoints());
+			iAttackerStrength = std::max(1, iAttackerStrength - iLoss);
+			iAttackerFirepower = std::max(1, iAttackerFirepower - iLoss / 2);
+		}
 
 		int iDefenderStrength = 0; // Filled by getDefenderCombatValues; not needed here.
 		int iAttackerDamage = 0;
@@ -114,7 +124,7 @@ namespace
 		kParams.iDefenderOdds = iDefenderOdds;
 		kParams.iCombatDieSides = iCombatDieSides;
 
-		kParams.iAttackerCurrHitPoints = pAttacker->currHitPoints();
+		kParams.iAttackerCurrHitPoints = pAttacker->currHitPoints() - iVolleyDamage;
 		kParams.iDefenderCurrHitPoints = pDefender->currHitPoints();
 
 		kParams.iDamageToAttacker = iAttackerDamage;

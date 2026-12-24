@@ -1986,4 +1986,9 @@
 		<DefineName>MENFOLK_ROADS_CAN_BE_REMOVED</DefineName>
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
+	<!-- Menfolk: tactics of land units at war (0: none) -->
+	<Define>
+		<DefineName>MENFOLK_TACTICS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 </Civ4Defines>

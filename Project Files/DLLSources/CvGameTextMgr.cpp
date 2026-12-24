@@ -36,6 +36,7 @@
 #include "CvSpoilage.h" // Menfolk
 #include "CvShipLoad.h" // Menfolk
 #include "CvHardship.h" // Menfolk
+#include "CvTactics.h" // Menfolk
 
 int shortenID(int iId)
 {
@@ -689,6 +690,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
     }
 
 	CvHardship::appendUnitHelp(szString, *pUnit); // Menfolk
+	CvTactics::appendUnitHelp(szString, *pUnit); // Menfolk
 
 	// Menfolk: what healing costs the player
 	if (!bOneLine && pUnit->isHurt() && pUnit->getHealCost() > 0 && pUnit->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer() && pUnit->plot() != NULL)
@@ -2401,6 +2403,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				szString.append(NEWLINE);
 				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_FORTIFY_MOD", iModifier));
 			}
+			CvTactics::appendCombatHelp(szString, *pAttacker, *pDefender); // Menfolk
 
 			if (pPlot->isCity(true, pDefender->getTeam()))
 			{

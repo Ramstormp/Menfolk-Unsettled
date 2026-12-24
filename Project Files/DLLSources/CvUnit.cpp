@@ -37,6 +37,7 @@
 #include "CvSpoilage.h" // Menfolk
 #include "CvShipLoad.h" // Menfolk
 #include "CvHardship.h" // Menfolk
+#include "CvTactics.h" // Menfolk
 /* // Ramstormp, PTSD, Tactics
 // --- single-child promotion cache (local to this .cpp) ---
 static std::vector<PromotionTypes> s_singleChildPromotionMap;
@@ -492,6 +493,7 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 
 	setGameTurnCreated(pUnit->getGameTurnCreated());
 	setDisease(pUnit->getDisease(), pUnit->getDiseaseTurns()); // Menfolk
+	setTactic(pUnit->getTactic(), pUnit->getTacticPhase()); // Menfolk
 	setDamage(pUnit->getDamage());
 	setMoves(pUnit->getMoves());
 	setYieldStored(pUnit->getYieldStored());
@@ -1196,6 +1198,8 @@ void CvUnit::doTurn()
 		}
 	}
 
+	CvTactics::doTurn(*this); // Menfolk
+
 	// Menfolk: goods spoil on a ship that is at sea at the end of the turn
 	if (getDomainType() == DOMAIN_SEA && isOnMap_() && hasCargo() && plot()->isWater() && !plot()->isCity())
 	{
@@ -1257,6 +1261,14 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 	CombatDetails cdAttackerDetails;
 	CombatDetails cdDefenderDetails;
 
+	// Menfolk: tactics: the volley before the fight
+	const int iVolleyDamage = CvTactics::getVolleyDamage(*pDefender, *this);
+	if (iVolleyDamage > 0)
+	{
+		changeDamage(iVolleyDamage, pDefender);
+	}
+	bool bEscapeTested = false;
+
 	int iAttackerStrength = currCombatStr(NULL, NULL, &cdAttackerDetails);
 	int iAttackerFirepower = currFirepower(NULL, NULL);
 	int iDefenderStrength;
@@ -1287,6 +1299,18 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 		int iNewAttackerDamage = getDamage() + iAttackerDamage;
 		int iMaxHP = maxHitPoints();
 		int iRemainingHP = iMaxHP - iNewAttackerDamage;
+
+		// Menfolk: tactics: riding away when it goes wrong (tried once)
+		if (!bEscapeTested && iRemainingHP <= iMaxHP / 4 && CvTactics::getEscapeChance(*this) > 0)
+		{
+			bEscapeTested = true;
+			if (GC.getGameINLINE().getSorenRandNum(100, "Caracole") < CvTactics::getEscapeChance(*this))
+			{
+				changeExperience(GLOBAL_DEFINE_EXPERIENCE_FROM_WITHDRAWL, pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), true);
+				bCombatEndedUnresolved = false;
+				break;
+			}
+		}
 
 		// --- 1. DEATH CHECK FIRST ---
 		if (iNewAttackerDamage >= iMaxHP)
@@ -1419,6 +1443,8 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 		//WTP, ray Negative Promotions - END
 	}
 	// R&R, ray, adapted change from C.B., with minor modifications - END
+
+	CvTactics::afterCombat(*this, *pDefender); // Menfolk
 }
 
 
@@ -3256,6 +3282,15 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 		}
 		break;
 
+	// Menfolk
+	case COMMAND_TACTIC_DIG_IN:
+	case COMMAND_TACTIC_SQUARE:
+	case COMMAND_TACTIC_VOLLEY:
+	case COMMAND_TACTIC_AMBUSH:
+	case COMMAND_TACTIC_CARACOLE:
+	case COMMAND_TACTIC_END:
+		return CvTactics::canChoose(*this, CvTactics::getCommandTactic(eCommand));
+
 	case COMMAND_ALLOW_DIRECT_PATH:
 		if (!USE_CLASSIC_MOVEMENT_SYSTEM && isGroupHead() && !isAllowDirectPath())
 		{
@@ -3826,6 +3861,16 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 			{
 				setAllowDangerousPath(false, /*bRefreshUi*/true);
 			}
+			break;
+
+		// Menfolk
+		case COMMAND_TACTIC_DIG_IN:
+		case COMMAND_TACTIC_SQUARE:
+		case COMMAND_TACTIC_VOLLEY:
+		case COMMAND_TACTIC_AMBUSH:
+		case COMMAND_TACTIC_CARACOLE:
+		case COMMAND_TACTIC_END:
+			CvTactics::choose(*this, CvTactics::getCommandTactic(eCommand));
 			break;
 
 		case COMMAND_ALLOW_DIRECT_PATH:
@@ -10975,6 +11020,8 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 				}
 			}
 
+			iTempModifier += CvTactics::getDefenseModifier(*this, *pAttacker); // Menfolk
+
 			iExtraModifier = domainModifier(pAttacker->getDomainType());
 			iTempModifier += iExtraModifier;
 			if (pCombatDetails != NULL)
@@ -12640,6 +12687,11 @@ void CvUnit::jumpTo(Coordinates toCoord, bool bGroup, bool bUpdate, bool bShow, 
 	//update glow
 	gDLL->getEntityIFace()->updateEnemyGlow(getUnitEntity());
 
+	if (pOldPlot != NULL && pNewPlot != NULL)
+	{
+		CvTactics::onMoved(*this); // Menfolk
+	}
+
 	// report event to Python, along with some other key state
 	gDLL->getEventReporterIFace()->unitSetXY(pNewPlot, this);
 
@@ -13073,6 +13125,22 @@ void CvUnit::setCombatDamage(int iNewValue)
 {
 	m_iCombatDamage = iNewValue;
 	FAssert(getCombatDamage() >= 0);
+}
+
+
+void CvUnit::setTactic(int iTactic, int iPhase) // Menfolk
+{
+	if (iTactic != m_iTactic || iPhase != m_iTacticPhase)
+	{
+		m_iTactic = iTactic;
+		m_iTacticPhase = iPhase;
+		setInfoBarDirty(true);
+		if (IsSelected())
+		{
+			gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
+			gDLL->getInterfaceIFace()->setDirty(InfoPane_DIRTY_BIT, true);
+		}
+	}
 }
 
 

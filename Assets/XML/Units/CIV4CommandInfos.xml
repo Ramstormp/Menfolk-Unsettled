@@ -764,5 +764,108 @@
 			<bVisible>0</bVisible>
 			<Button>Art/Interface/Game Hud/Actions/assign_job_high_res.dds</Button>
 		</CommandInfo>
+		<!-- Menfolk: tactics, see CvTactics.h (this order) -->
+		<CommandInfo>
+			<Type>COMMAND_TACTIC_DIG_IN</Type>
+			<Description>TXT_KEY_MENFOLK_TACTIC_DIG_IN</Description>
+			<Help></Help>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Game Hud/Actions/Menfolk_tactic_dig_in.dds</Button>
+		</CommandInfo>
+		<CommandInfo>
+			<Type>COMMAND_TACTIC_SQUARE</Type>
+			<Description>TXT_KEY_MENFOLK_TACTIC_SQUARE</Description>
+			<Help></Help>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Game Hud/Actions/Menfolk_tactic_square.dds</Button>
+		</CommandInfo>
+		<CommandInfo>
+			<Type>COMMAND_TACTIC_VOLLEY</Type>
+			<Description>TXT_KEY_MENFOLK_TACTIC_VOLLEY</Description>
+			<Help></Help>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Game Hud/Actions/Menfolk_tactic_volley.dds</Button>
+		</CommandInfo>
+		<CommandInfo>
+			<Type>COMMAND_TACTIC_AMBUSH</Type>
+			<Description>TXT_KEY_MENFOLK_TACTIC_AMBUSH</Description>
+			<Help></Help>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Game Hud/Actions/Menfolk_tactic_ambush.dds</Button>
+		</CommandInfo>
+		<CommandInfo>
+			<Type>COMMAND_TACTIC_CARACOLE</Type>
+			<Description>TXT_KEY_MENFOLK_TACTIC_CARACOLE</Description>
+			<Help></Help>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Game Hud/Actions/Menfolk_tactic_caracole.dds</Button>
+		</CommandInfo>
+		<CommandInfo>
+			<Type>COMMAND_TACTIC_END</Type>
+			<Description>TXT_KEY_MENFOLK_TACTIC_END</Description>
+			<Help></Help>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Game Hud/Actions/cancel_high_res.dds</Button>
+		</CommandInfo>
 	</CommandInfos>
 </Civ4CommandInfos>

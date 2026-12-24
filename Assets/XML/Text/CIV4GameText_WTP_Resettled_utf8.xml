@@ -1736,6 +1736,237 @@
 		<Hungarian>[COLOR_WARNING_TEXT]Elhagyott[COLOR_REVERT], körök a romlásig: %d1</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_DIG_IN</Tag>
+		<English>Dig in</English>
+		<Portuguese>Entrincheirar</Portuguese>
+		<French>Se retrancher</French>
+		<German>Eingraben</German>
+		<Italian>Trincerarsi</Italian>
+		<Spanish>Atrincherarse</Spanish>
+		<Russian>Окопаться</Russian>
+		<Hungarian>Beásás</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_SQUARE</Tag>
+		<English>Square</English>
+		<Portuguese>Quadrado</Portuguese>
+		<French>Carré</French>
+		<German>Karree</German>
+		<Italian>Quadrato</Italian>
+		<Spanish>Cuadro</Spanish>
+		<Russian>Каре</Russian>
+		<Hungarian>Négyszög</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_VOLLEY</Tag>
+		<English>Volley</English>
+		<Portuguese>Salva</Portuguese>
+		<French>Salve</French>
+		<German>Salve</German>
+		<Italian>Salva</Italian>
+		<Spanish>Descarga</Spanish>
+		<Russian>Залп</Russian>
+		<Hungarian>Sortűz</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_AMBUSH</Tag>
+		<English>Ambush</English>
+		<Portuguese>Emboscada</Portuguese>
+		<French>Embuscade</French>
+		<German>Hinterhalt</German>
+		<Italian>Imboscata</Italian>
+		<Spanish>Emboscada</Spanish>
+		<Russian>Засада</Russian>
+		<Hungarian>Rajtaütés</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_CARACOLE</Tag>
+		<English>Caracole</English>
+		<Portuguese>Caracole</Portuguese>
+		<French>Caracole</French>
+		<German>Caracole</German>
+		<Italian>Caracollo</Italian>
+		<Spanish>Caracola</Spanish>
+		<Russian>Караколь</Russian>
+		<Hungarian>Karakol</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_END</Tag>
+		<English>End the tactic</English>
+		<Portuguese>Encerrar a tática</Portuguese>
+		<French>Mettre fin à la tactique</French>
+		<German>Taktik beenden</German>
+		<Italian>Termina la tattica</Italian>
+		<Spanish>Terminar la táctica</Spanish>
+		<Russian>Отменить тактику</Russian>
+		<Hungarian>Taktika befejezése</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_PHASE</Tag>
+		<English>[COLOR_POSITIVE_TEXT]%s1[COLOR_REVERT]: phase %d2 of %d3</English>
+		<Portuguese>[COLOR_POSITIVE_TEXT]%s1[COLOR_REVERT]: fase %d2 de %d3</Portuguese>
+		<French>[COLOR_POSITIVE_TEXT]%s1[COLOR_REVERT] : phase %d2 sur %d3</French>
+		<German>[COLOR_POSITIVE_TEXT]%s1[COLOR_REVERT]: Phase %d2 von %d3</German>
+		<Italian>[COLOR_POSITIVE_TEXT]%s1[COLOR_REVERT]: fase %d2 di %d3</Italian>
+		<Spanish>[COLOR_POSITIVE_TEXT]%s1[COLOR_REVERT]: fase %d2 de %d3</Spanish>
+		<Russian>[COLOR_POSITIVE_TEXT]%s1[COLOR_REVERT]: фаза %d2 из %d3</Russian>
+		<Hungarian>[COLOR_POSITIVE_TEXT]%s1[COLOR_REVERT]: %d2. fázis, összesen %d3</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_PEACE</Tag>
+		<English>%s1: starts again in the next war</English>
+		<Portuguese>%s1: recomeça na próxima guerra</Portuguese>
+		<French>%s1 : reprend à la prochaine guerre</French>
+		<German>%s1: beginnt im nächsten Krieg wieder</German>
+		<Italian>%s1: riprende alla prossima guerra</Italian>
+		<Spanish>%s1: vuelve a empezar en la próxima guerra</Spanish>
+		<Russian>%s1: возобновится в следующей войне</Russian>
+		<Hungarian>%s1: a következő háborúban újraindul</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_COMBAT</Tag>
+		<English>%D1%% defender: tactics</English>
+		<Portuguese>%D1%% defensor: táticas</Portuguese>
+		<French>%D1%% défenseur : tactiques</French>
+		<German>%D1%% Verteidiger: Taktik</German>
+		<Italian>%D1%% difensore: tattiche</Italian>
+		<Spanish>%D1%% defensor: tácticas</Spanish>
+		<Russian>%D1%% защитник: тактика</Russian>
+		<Hungarian>%D1%% védő: taktika</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_COMBAT_VOLLEY</Tag>
+		<English>Volley before the fight: attacker loses %d1%% health</English>
+		<Portuguese>Salva antes da luta: o atacante perde %d1%% de saúde</Portuguese>
+		<French>Salve avant le combat : l'attaquant perd %d1%% de santé</French>
+		<German>Salve vor dem Kampf: Angreifer verliert %d1%% Gesundheit</German>
+		<Italian>Salva prima dello scontro: l'attaccante perde %d1%% di salute</Italian>
+		<Spanish>Descarga antes del combate: el atacante pierde %d1%% de salud</Spanish>
+		<Russian>Залп перед боем: атакующий теряет %d1%% здоровья</Russian>
+		<Hungarian>Sortűz a harc előtt: a támadó %d1%% életerőt veszít</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_COMBAT_CARACOLE</Tag>
+		<English>Caracole: %d1%% chance to ride away if it goes wrong</English>
+		<Portuguese>Caracole: %d1%% de chance de escapar se der errado</Portuguese>
+		<French>Caracole : %d1%% de chances de s'échapper si cela tourne mal</French>
+		<German>Caracole: %d1%% Chance, davonzureiten, wenn es schiefgeht</German>
+		<Italian>Caracollo: %d1%% di probabilità di fuggire se va male</Italian>
+		<Spanish>Caracola: %d1%% de probabilidad de escapar si sale mal</Spanish>
+		<Russian>Караколь: шанс %d1%% ускакать при неудаче</Russian>
+		<Hungarian>Karakol: %d1%% esély az elvágtatásra, ha rosszul alakul</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_AMBUSH_OURS</Tag>
+		<English>Your %s1_Unit ambushed a %s2_Unit: it lost %d3%% health</English>
+		<Portuguese>Seu %s1_Unit emboscou um %s2_Unit: perdeu %d3%% de saúde</Portuguese>
+		<French>Votre %s1_Unit a tendu une embuscade à un %s2_Unit : il a perdu %d3%% de santé</French>
+		<German>Euer %s1_Unit hat einen %s2_Unit überfallen: Verlust %d3%% Gesundheit</German>
+		<Italian>Il vostro %s1_Unit ha teso un'imboscata a un %s2_Unit: ha perso %d3%% di salute</Italian>
+		<Spanish>Tu %s1_Unit emboscó a un %s2_Unit: perdió %d3%% de salud</Spanish>
+		<Russian>Ваш %s1_Unit напал из засады на %s2_Unit: потеряно %d3%% здоровья</Russian>
+		<Hungarian>%s1_Unit egységed rajtaütött: %s2_Unit, %d3%% életerőt vesztett</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_AMBUSH_THEIRS</Tag>
+		<English>Your %s1_Unit walked into an ambush and lost %d2%% health</English>
+		<Portuguese>Seu %s1_Unit caiu numa emboscada e perdeu %d2%% de saúde</Portuguese>
+		<French>Votre %s1_Unit est tombé dans une embuscade et a perdu %d2%% de santé</French>
+		<German>Euer %s1_Unit geriet in einen Hinterhalt und verlor %d2%% Gesundheit</German>
+		<Italian>Il vostro %s1_Unit è caduto in un'imboscata e ha perso %d2%% di salute</Italian>
+		<Spanish>Tu %s1_Unit cayó en una emboscada y perdió %d2%% de salud</Spanish>
+		<Russian>Ваш %s1_Unit попал в засаду и потерял %d2%% здоровья</Russian>
+		<Hungarian>%s1_Unit egységed rajtaütésbe került, és %d2%% életerőt vesztett</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_DIG_IN_HELP</Tag>
+		<English>[ICON_BULLET]Protects everybody on the plot against artillery: %D1%% defense per phase</English>
+		<Portuguese>[ICON_BULLET]Protege todos no terreno contra artilharia: %D1%% de defesa por fase</Portuguese>
+		<French>[ICON_BULLET]Protège toute la case contre l'artillerie : %D1%% de défense par phase</French>
+		<German>[ICON_BULLET]Schützt alle auf dem Feld gegen Artillerie: %D1%% Verteidigung pro Phase</German>
+		<Italian>[ICON_BULLET]Protegge tutti nella casella dall'artiglieria: %D1%% di difesa per fase</Italian>
+		<Spanish>[ICON_BULLET]Protege a todos en la casilla contra la artillería: %D1%% de defensa por fase</Spanish>
+		<Russian>[ICON_BULLET]Защищает всех на клетке от артиллерии: %D1%% защиты за фазу</Russian>
+		<Hungarian>[ICON_BULLET]Mindenkit véd a mezőn a tüzérség ellen: %D1%% védelem fázisonként</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_SQUARE_HELP</Tag>
+		<English>[ICON_BULLET]Stops cavalry: %D1%% defense against it per phase[NEWLINE][ICON_BULLET]Weaker against guns (%D2%%) and artillery (%D3%%)</English>
+		<Portuguese>[ICON_BULLET]Detém a cavalaria: %D1%% de defesa por fase[NEWLINE][ICON_BULLET]Mais fraco contra armas de fogo (%D2%%) e artilharia (%D3%%)</Portuguese>
+		<French>[ICON_BULLET]Arrête la cavalerie : %D1%% de défense par phase[NEWLINE][ICON_BULLET]Plus faible contre les fusils (%D2%%) et l'artillerie (%D3%%)</French>
+		<German>[ICON_BULLET]Hält Kavallerie auf: %D1%% Verteidigung pro Phase[NEWLINE][ICON_BULLET]Schwächer gegen Schützen (%D2%%) und Artillerie (%D3%%)</German>
+		<Italian>[ICON_BULLET]Ferma la cavalleria: %D1%% di difesa per fase[NEWLINE][ICON_BULLET]Più debole contro fucili (%D2%%) e artiglieria (%D3%%)</Italian>
+		<Spanish>[ICON_BULLET]Detiene a la caballería: %D1%% de defensa por fase[NEWLINE][ICON_BULLET]Más débil contra fusiles (%D2%%) y artillería (%D3%%)</Spanish>
+		<Russian>[ICON_BULLET]Останавливает кавалерию: %D1%% защиты за фазу[NEWLINE][ICON_BULLET]Слабее против стрелков (%D2%%) и артиллерии (%D3%%)</Russian>
+		<Hungarian>[ICON_BULLET]Megállítja a lovasságot: %D1%% védelem fázisonként[NEWLINE][ICON_BULLET]Gyengébb a lövészek (%D2%%) és a tüzérség (%D3%%) ellen</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_VOLLEY_HELP</Tag>
+		<English>[ICON_BULLET]Attackers lose %d1%% health per phase before the fight; cavalry half of that[NEWLINE][ICON_BULLET]Each volley costs a phase: reloading</English>
+		<Portuguese>[ICON_BULLET]Os atacantes perdem %d1%% de saúde por fase antes da luta; a cavalaria, metade[NEWLINE][ICON_BULLET]Cada salva custa uma fase: recarregar</Portuguese>
+		<French>[ICON_BULLET]Les attaquants perdent %d1%% de santé par phase avant le combat ; la cavalerie, la moitié[NEWLINE][ICON_BULLET]Chaque salve coûte une phase : recharger</French>
+		<German>[ICON_BULLET]Angreifer verlieren vor dem Kampf %d1%% Gesundheit pro Phase; Kavallerie die Hälfte[NEWLINE][ICON_BULLET]Jede Salve kostet eine Phase: Nachladen</German>
+		<Italian>[ICON_BULLET]Gli attaccanti perdono %d1%% di salute per fase prima dello scontro; la cavalleria la metà[NEWLINE][ICON_BULLET]Ogni salva costa una fase: ricarica</Italian>
+		<Spanish>[ICON_BULLET]Los atacantes pierden %d1%% de salud por fase antes del combate; la caballería, la mitad[NEWLINE][ICON_BULLET]Cada descarga cuesta una fase: recargar</Spanish>
+		<Russian>[ICON_BULLET]Атакующие теряют %d1%% здоровья за фазу до боя; кавалерия вдвое меньше[NEWLINE][ICON_BULLET]Каждый залп стоит фазы: перезарядка</Russian>
+		<Hungarian>[ICON_BULLET]A támadók fázisonként %d1%% életerőt vesztenek a harc előtt; a lovasság a felét[NEWLINE][ICON_BULLET]Minden sortűz egy fázisba kerül: újratöltés</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_AMBUSH_HELP</Tag>
+		<English>[ICON_BULLET]In forest, jungle or swamp, from phase 2: an enemy who comes next to the unit loses %d1%% health per phase. Enemies do not see the ambush.[NEWLINE][ICON_BULLET]Attacks from there are %d2%% stronger per phase</English>
+		<Portuguese>[ICON_BULLET]Em floresta, selva ou pântano, a partir da fase 2: um inimigo que chega ao lado perde %d1%% de saúde por fase. Os inimigos não veem a emboscada.[NEWLINE][ICON_BULLET]Ataques dali são %d2%% mais fortes por fase</Portuguese>
+		<French>[ICON_BULLET]En forêt, jungle ou marais, dès la phase 2 : un ennemi qui arrive à côté perd %d1%% de santé par phase. L'ennemi ne voit pas l'embuscade.[NEWLINE][ICON_BULLET]Les attaques depuis là sont %d2%% plus fortes par phase</French>
+		<German>[ICON_BULLET]In Wald, Dschungel oder Sumpf, ab Phase 2: Ein Feind, der daneben ankommt, verliert %d1%% Gesundheit pro Phase. Feinde sehen den Hinterhalt nicht.[NEWLINE][ICON_BULLET]Angriffe von dort sind %d2%% stärker pro Phase</German>
+		<Italian>[ICON_BULLET]In foresta, giungla o palude, dalla fase 2: un nemico che arriva accanto perde %d1%% di salute per fase. I nemici non vedono l'imboscata.[NEWLINE][ICON_BULLET]Gli attacchi da lì sono %d2%% più forti per fase</Italian>
+		<Spanish>[ICON_BULLET]En bosque, selva o pantano, desde la fase 2: un enemigo que llega al lado pierde %d1%% de salud por fase. Los enemigos no ven la emboscada.[NEWLINE][ICON_BULLET]Los ataques desde allí son %d2%% más fuertes por fase</Spanish>
+		<Russian>[ICON_BULLET]В лесу, джунглях или на болоте, с фазы 2: враг, подошедший вплотную, теряет %d1%% здоровья за фазу. Враги не видят засаду.[NEWLINE][ICON_BULLET]Атаки оттуда сильнее на %d2%% за фазу</Russian>
+		<Hungarian>[ICON_BULLET]Erdőben, dzsungelben vagy mocsárban, a 2. fázistól: a mellé érkező ellenség fázisonként %d1%% életerőt veszít. Az ellenség nem látja.[NEWLINE][ICON_BULLET]Az innen indított támadás fázisonként %d2%% erősebb</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_CARACOLE_HELP</Tag>
+		<English>[ICON_BULLET]Attacks and rides away: %d1%% chance per phase to escape when an attack goes wrong[NEWLINE][ICON_BULLET]Cannot hold ground: %D2%% defense per phase</English>
+		<Portuguese>[ICON_BULLET]Ataca e se afasta: %d1%% de chance por fase de escapar quando um ataque dá errado[NEWLINE][ICON_BULLET]Não segura terreno: %D2%% de defesa por fase</Portuguese>
+		<French>[ICON_BULLET]Attaque et s'éloigne : %d1%% de chances par phase de s'échapper si l'attaque tourne mal[NEWLINE][ICON_BULLET]Ne tient pas le terrain : %D2%% de défense par phase</French>
+		<German>[ICON_BULLET]Greift an und reitet davon: %d1%% Chance pro Phase, bei einem Fehlschlag zu entkommen[NEWLINE][ICON_BULLET]Hält keine Stellung: %D2%% Verteidigung pro Phase</German>
+		<Italian>[ICON_BULLET]Attacca e si allontana: %d1%% di probabilità per fase di fuggire se l'attacco va male[NEWLINE][ICON_BULLET]Non tiene la posizione: %D2%% di difesa per fase</Italian>
+		<Spanish>[ICON_BULLET]Ataca y se aleja: %d1%% de probabilidad por fase de escapar si el ataque sale mal[NEWLINE][ICON_BULLET]No mantiene el terreno: %D2%% de defensa por fase</Spanish>
+		<Russian>[ICON_BULLET]Атакует и отходит: шанс %d1%% за фазу уйти при неудачной атаке[NEWLINE][ICON_BULLET]Не удерживает позицию: %D2%% защиты за фазу</Russian>
+		<Hungarian>[ICON_BULLET]Támad és ellovagol: fázisonként %d1%% esély a menekülésre, ha a támadás rosszul alakul[NEWLINE][ICON_BULLET]Nem tartja a terepet: %D2%% védelem fázisonként</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_STANDING</Tag>
+		<English>[ICON_BULLET]Builds up by itself while standing, up to phase %d1. Moving or attacking starts it over.</English>
+		<Portuguese>[ICON_BULLET]Aumenta sozinho parado, até a fase %d1. Mover ou atacar recomeça.</Portuguese>
+		<French>[ICON_BULLET]Progresse seul à l'arrêt, jusqu'à la phase %d1. Bouger ou attaquer remet au début.</French>
+		<German>[ICON_BULLET]Baut sich im Stehen von selbst auf, bis Phase %d1. Bewegung oder Angriff beginnt von vorn.</German>
+		<Italian>[ICON_BULLET]Cresce da sola restando fermi, fino alla fase %d1. Muoversi o attaccare fa ricominciare.</Italian>
+		<Spanish>[ICON_BULLET]Aumenta sola al estar quieto, hasta la fase %d1. Moverse o atacar la reinicia.</Spanish>
+		<Russian>[ICON_BULLET]Растёт сама на месте, до фазы %d1. Движение или атака начинают заново.</Russian>
+		<Hungarian>[ICON_BULLET]Álló helyzetben magától épül, az %d1. fázisig. Mozgás vagy támadás újrakezdi.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_MARCH</Tag>
+		<English>[ICON_BULLET]Builds up by itself, up to phase %d1. Up to phase %d2 also on the move. Attacking starts it over.</English>
+		<Portuguese>[ICON_BULLET]Aumenta sozinho, até a fase %d1. Até a fase %d2, também em movimento. Atacar recomeça.</Portuguese>
+		<French>[ICON_BULLET]Progresse seul, jusqu'à la phase %d1. Jusqu'à la phase %d2, aussi en marche. Attaquer remet au début.</French>
+		<German>[ICON_BULLET]Baut sich von selbst auf, bis Phase %d1. Bis Phase %d2 auch auf dem Marsch. Ein Angriff beginnt von vorn.</German>
+		<Italian>[ICON_BULLET]Cresce da sola, fino alla fase %d1. Fino alla fase %d2 anche in marcia. Attaccare fa ricominciare.</Italian>
+		<Spanish>[ICON_BULLET]Aumenta sola, hasta la fase %d1. Hasta la fase %d2, también en marcha. Atacar la reinicia.</Spanish>
+		<Russian>[ICON_BULLET]Растёт сама, до фазы %d1. До фазы %d2 и на марше. Атака начинает заново.</Russian>
+		<Hungarian>[ICON_BULLET]Magától épül, az %d1. fázisig. A %d2. fázisig menet közben is. Támadás újrakezdi.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_MOVING</Tag>
+		<English>[ICON_BULLET]Builds up by moving, up to phase %d1; standing still costs a phase. Attacking starts it over.</English>
+		<Portuguese>[ICON_BULLET]Aumenta ao se mover, até a fase %d1; ficar parado custa uma fase. Atacar recomeça.</Portuguese>
+		<French>[ICON_BULLET]Progresse en se déplaçant, jusqu'à la phase %d1 ; rester immobile coûte une phase. Attaquer remet au début.</French>
+		<German>[ICON_BULLET]Baut sich durch Bewegung auf, bis Phase %d1; Stillstand kostet eine Phase. Ein Angriff beginnt von vorn.</German>
+		<Italian>[ICON_BULLET]Cresce muovendosi, fino alla fase %d1; restare fermi costa una fase. Attaccare fa ricominciare.</Italian>
+		<Spanish>[ICON_BULLET]Aumenta al moverse, hasta la fase %d1; quedarse quieto cuesta una fase. Atacar la reinicia.</Spanish>
+		<Russian>[ICON_BULLET]Растёт в движении, до фазы %d1; стоянка стоит фазы. Атака начинает заново.</Russian>
+		<Hungarian>[ICON_BULLET]Mozgással épül, az %d1. fázisig; az állás egy fázisba kerül. Támadás újrakezdi.</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_TITLE</Tag>
 		<English>Can be built</English>
 		<Portuguese>Can be built</Portuguese>

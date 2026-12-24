@@ -23,6 +23,7 @@
 #include "DesyncMonitor.h"
 #include "CvSeaworthy.h" // Menfolk
 #include "CvHardship.h" // Menfolk
+#include "CvTactics.h" // Menfolk
 
 
 class WidgetData
@@ -3012,6 +3013,7 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 			{
 				szBuffer.append(CvWString::format(L"%s%s", NEWLINE, GC.getCommandInfo(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType()).getHelp()).c_str());
 			}
+			CvTactics::appendCommandHelp(szBuffer, static_cast<CommandTypes>(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType())); // Menfolk
 		}
 
 		if (GC.getActionInfo(widgetDataStruct.m_iData1).getAutomateType() != NO_AUTOMATE)
