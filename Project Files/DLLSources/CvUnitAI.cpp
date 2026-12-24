@@ -4484,6 +4484,11 @@ void CvUnitAI::AI_transportMoveFull()
 		return;
 	}
 
+	if (AI_carrySupplies()) // Menfolk
+	{
+		return;
+	}
+
 	bool bEenish = false;
 	if (AI_getUnitAIState() == UNITAI_STATE_SAIL)
 	{
@@ -4506,6 +4511,11 @@ void CvUnitAI::AI_transportMoveFull()
 		{
 			return;
 		}
+	}
+
+	if (AI_fetchSupplies()) // Menfolk
+	{
+		return;
 	}
 
 	if (AI_retreatToCity())
@@ -5158,11 +5168,212 @@ bool CvUnitAI::AI_sailToPreferredPort(bool bMove)
 	}
 }
 
+// Menfolk: construction supplies. Colonies only get them from Europe, from quests or by order. The ones that a colony cannot
+// use for what it is building are carried to one that can, by the AI's wagons and coastal ships and the automated ones of the player.
+static const int MENFOLK_SUPPLIES_MAX_TURNS = 10;
+
+// spare supplies on the ground in this colony (beyond what it can use itself)
+static void menfolkSpareSupplies(const CvCity& kCity, std::vector<CvUnit*>& apSpare)
+{
+	int iRoom = kCity.getSuppliesRoom();
+	for (CLLNode<IDInfo>* pNode = kCity.plot()->headUnitNode(); pNode != NULL; pNode = kCity.plot()->nextUnitNode(pNode))
+	{
+		CvUnit* const pUnit = ::getUnit(pNode->m_data);
+		if (pUnit != NULL && pUnit->getOwnerINLINE() == kCity.getOwnerINLINE() && !pUnit->isCargo() && !pUnit->isDelayedDeath() && pUnit->canUseProductionSupplies())
+		{
+			const int iValue = std::max(1, pUnit->getProductionSupplies());
+			if (iRoom >= iValue)
+			{
+				iRoom -= iValue;
+			}
+			else
+			{
+				apSpare.push_back(pUnit);
+			}
+		}
+	}
+}
+
+// the colony within reach whose building or unit is speeded up most (counting what it has and what is on its way)
+CvCity* CvUnitAI::AI_bestSuppliesCity(const CvPlot& kFrom, int iMaxTurns, int& iSuppliesNeeded) const
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	const int iFlags = isIgnoreDanger() ? MOVE_IGNORE_DANGER : MOVE_NO_ENEMY_TERRITORY;
+	CvCity* pBest = NULL;
+	int iBestValue = 0;
+	int iLoop;
+	for (CvCity* pCity = kOwner.firstCity(&iLoop); pCity != NULL; pCity = kOwner.nextCity(&iLoop))
+	{
+		if (pCity->plot() == &kFrom || pCity->getSuppliesRoom() <= 0)
+		{
+			continue;
+		}
+		int iWaiting = 0;
+		int iValue = 0; // of one
+		int iUnitLoop;
+		for (CvUnit* pUnit = kOwner.firstUnit(&iUnitLoop); pUnit != NULL; pUnit = kOwner.nextUnit(&iUnitLoop))
+		{
+			if (pUnit->getUnitInfo().getProductionWhenUsed() <= 0 || !pUnit->isOnMap())
+			{
+				continue;
+			}
+			iValue = std::max(iValue, pUnit->getProductionSupplies());
+			const CvUnit* const pTransport = pUnit->getTransportUnit();
+			if (pTransport == NULL ? pUnit->atPlot(pCity->plot()) : (pTransport->getGroup() != getGroup() && pTransport->getGroup()->AI_getMissionAIPlot() == pCity->plot()))
+			{
+				iWaiting += pUnit->getProductionSupplies();
+			}
+		}
+		if (iValue <= 0)
+		{
+			return NULL; // there are none
+		}
+		int iTurns = 0;
+		if (pCity->getSuppliesRoom() - iWaiting < iValue || !getGroup()->generatePath(&kFrom, pCity->plot(), iFlags, true, &iTurns, iMaxTurns) || iTurns > iMaxTurns)
+		{
+			continue;
+		}
+		const int iNeeded = (pCity->getSuppliesRoom(iTurns) - iWaiting) / iValue;
+		if (iNeeded <= 0)
+		{
+			continue;
+		}
+		// turns of work saved by one of them, less for a long way; the colony it is on its way to already stays the target
+		int iCityValue = 100 * iValue / std::max(1, pCity->getCurrentProductionDifference(false)) / (iTurns + 3) + 1;
+		if (getGroup()->AI_getMissionAIPlot() == pCity->plot())
+		{
+			iCityValue *= 2;
+		}
+		if (iCityValue > iBestValue)
+		{
+			iBestValue = iCityValue;
+			pBest = pCity;
+			iSuppliesNeeded = iNeeded;
+		}
+	}
+	return pBest;
+}
+
+// deliver the supplies aboard, or take spare ones along from the colony it is in. Returns true if it has a move for them
+bool CvUnitAI::AI_carrySupplies()
+{
+	if (!isOnMap() || cargoSpace() <= 0)
+	{
+		return false;
+	}
+	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getOwnerINLINE() != getOwnerINLINE())
+	{
+		pHere = NULL;
+	}
+	std::vector<CvUnit*> apAboard;
+	for (CLLNode<IDInfo>* pNode = plot()->headUnitNode(); pNode != NULL; pNode = plot()->nextUnitNode(pNode))
+	{
+		CvUnit* const pUnit = ::getUnit(pNode->m_data);
+		if (pUnit != NULL && pUnit->getTransportUnit() == this && !pUnit->isDelayedDeath() && pUnit->getUnitInfo().getProductionWhenUsed() > 0)
+		{
+			apAboard.push_back(pUnit);
+		}
+	}
+
+	// use here what fits
+	if (pHere != NULL && !apAboard.empty())
+	{
+		std::vector<CvUnit*> apUse;
+		int iRoom = pHere->getSuppliesRoom();
+		while (!apAboard.empty() && apAboard.back()->getProductionSupplies() <= iRoom)
+		{
+			iRoom -= apAboard.back()->getProductionSupplies();
+			apAboard.back()->unload();
+			apUse.push_back(apAboard.back());
+			apAboard.pop_back();
+		}
+		pHere->useSupplies(apUse);
+	}
+
+	int iNeeded = 0;
+	CvCity* pTarget = NULL;
+	if (!apAboard.empty())
+	{
+		pTarget = AI_bestSuppliesCity(*plot(), MENFOLK_SUPPLIES_MAX_TURNS, iNeeded);
+		if (pTarget == NULL && pHere != NULL)
+		{
+			// nobody can use them any more
+			for (size_t i = 0; i < apAboard.size(); ++i)
+			{
+				apAboard[i]->unload();
+			}
+		}
+	}
+	else if (pHere != NULL && getCargo() == 0)
+	{
+		std::vector<CvUnit*> apSpare;
+		menfolkSpareSupplies(*pHere, apSpare);
+		if (!apSpare.empty())
+		{
+			pTarget = AI_bestSuppliesCity(*plot(), MENFOLK_SUPPLIES_MAX_TURNS, iNeeded);
+		}
+		if (pTarget != NULL)
+		{
+			for (size_t i = 0; i < apSpare.size() && iNeeded > 0; ++i)
+			{
+				if (apSpare[i]->canLoadUnit(this, plot(), true))
+				{
+					apSpare[i]->loadUnit(this);
+					--iNeeded;
+				}
+			}
+			if (getCargo() == 0)
+			{
+				pTarget = NULL;
+			}
+		}
+	}
+	if (pTarget == NULL)
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE(), isIgnoreDanger() ? MOVE_IGNORE_DANGER : MOVE_NO_ENEMY_TERRITORY, false, false, MISSIONAI_TRANSPORT, pTarget->plot());
+	return true;
+}
+
+// a transport without other work goes to a colony with spare supplies, if another one can use them
+bool CvUnitAI::AI_fetchSupplies()
+{
+	if (!isOnMap() || cargoSpace() <= 0 || getCargo() > 0)
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	const int iFlags = isIgnoreDanger() ? MOVE_IGNORE_DANGER : MOVE_NO_ENEMY_TERRITORY;
+	int iLoop;
+	for (CvCity* pCity = kOwner.firstCity(&iLoop); pCity != NULL; pCity = kOwner.nextCity(&iLoop))
+	{
+		std::vector<CvUnit*> apSpare;
+		menfolkSpareSupplies(*pCity, apSpare);
+		int iTurns = 0;
+		int iNeeded = 0;
+		if (!apSpare.empty() && !atPlot(pCity->plot()) && kOwner.AI_plotTargetMissionAIs(pCity->plot(), MISSIONAI_TRANSPORT, getGroup()) == 0
+			&& generatePath(pCity->plot(), iFlags, true, &iTurns, MENFOLK_SUPPLIES_MAX_TURNS) && iTurns <= MENFOLK_SUPPLIES_MAX_TURNS
+			&& AI_bestSuppliesCity(*pCity->plot(), MENFOLK_SUPPLIES_MAX_TURNS, iNeeded) != NULL)
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pCity->getX_INLINE(), pCity->getY_INLINE(), iFlags, false, false, MISSIONAI_TRANSPORT, pCity->plot());
+			return true;
+		}
+	}
+	return false;
+}
+
 void CvUnitAI::AI_transportCoastMove()
 {
 	//const bool bEmpty = !getGroup()->hasCargo();
 
 	if (AI_breakAutomation())
+	{
+		return;
+	}
+
+	if (AI_carrySupplies()) // Menfolk
 	{
 		return;
 	}
@@ -5236,6 +5447,11 @@ void CvUnitAI::AI_transportCoastMove()
 	}
 
 	if (getGroup()->AI_tradeRoutes())
+	{
+		return;
+	}
+
+	if (AI_fetchSupplies()) // Menfolk
 	{
 		return;
 	}
@@ -11793,7 +12009,8 @@ bool CvUnitAI::AI_breakAutomation()
 					// WTP: colonists with the job automation and units transported to a city or plot are brought there by the
 					// transport (not a reason to stop)
 					if (((pLoopUnit->getYield() == NO_YIELD) || (pLoopUnit->AI_getUnitAIState() == UNITAI_STATE_PURCHASED))
-						&& static_cast<CvUnitAI*>(pLoopUnit)->AI_getWfTask() != WF_ASSIGN && static_cast<CvUnitAI*>(pLoopUnit)->AI_getWfTask() != WF_TRAVEL)
+						&& static_cast<CvUnitAI*>(pLoopUnit)->AI_getWfTask() != WF_ASSIGN && static_cast<CvUnitAI*>(pLoopUnit)->AI_getWfTask() != WF_TRAVEL
+						&& pLoopUnit->getUnitInfo().getProductionWhenUsed() <= 0) // Menfolk: supplies are delivered (AI_carrySupplies)
 					{
 						bBreak = true;
 					}

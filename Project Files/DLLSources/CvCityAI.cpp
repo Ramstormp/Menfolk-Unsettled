@@ -852,7 +852,8 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync) const
 		{
 			if (!isHuman() || (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == eUnitAI))
 			{
-				if (canTrain(eLoopUnit))
+				// Menfolk: supplies only by order, they would pile up
+				if (GC.getUnitInfo(eLoopUnit).getProductionWhenUsed() <= 0 && canTrain(eLoopUnit))
 				{
 					iOriginalValue = GET_PLAYER(getOwnerINLINE()).AI_unitValue(eLoopUnit, eUnitAI, area());
 
@@ -882,7 +883,8 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync) const
 		{
 			if (!isHuman() || (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == eUnitAI))
 			{
-				if (canTrain(eLoopUnit))
+				// Menfolk: supplies only by order, they would pile up
+				if (GC.getUnitInfo(eLoopUnit).getProductionWhenUsed() <= 0 && canTrain(eLoopUnit))
 				{
 					iValue = GET_PLAYER(getOwnerINLINE()).AI_unitValue(eLoopUnit, eUnitAI, area());
 

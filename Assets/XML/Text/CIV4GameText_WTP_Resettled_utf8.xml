@@ -2881,4 +2881,8 @@
 		<Tag>TXT_KEY_MENFOLK_CROWN_BROKEN</Tag>
 		<English>You promised the King %d1[ICON_GOLD] and did not have it. He took the %d2[ICON_GOLD] you had, your maximum tax rate rises by %d3, and he is furious.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SUPPLIES_USED</Tag>
+		<English>%s1: construction supplies used (%d2) for %s3</English>
+	</TEXT>
 </Civ4GameText>

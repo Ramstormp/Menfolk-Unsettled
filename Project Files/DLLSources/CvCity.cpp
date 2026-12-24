@@ -8706,6 +8706,46 @@ void CvCity::doCheat(bool bAlt, bool bShift, bool bCtrl)
 	}
 }
 
+int CvCity::getSuppliesRoom(int iTurns) const
+{
+	if ((!isProductionUnit() && !isProductionBuilding()) || isDisorder())
+	{
+		return 0;
+	}
+	return std::max(0, getProductionNeeded(YIELD_HAMMERS) - getProduction() - (iTurns + 1) * std::max(0, getCurrentProductionDifference(false)));
+}
+
+// Menfolk: the AI, and colonies whose production is automated, use the construction supplies that lie in the colony
+// for what they build, as long as nothing is wasted. (What is on a ship or a wagon stays there.)
+void CvCity::useWaitingSupplies()
+{
+	std::vector<CvUnit*> apSupplies;
+	for (CLLNode<IDInfo>* pNode = plot()->headUnitNode(); pNode != NULL; pNode = plot()->nextUnitNode(pNode))
+	{
+		CvUnit* pUnit = ::getUnit(pNode->m_data);
+		if (pUnit != NULL && pUnit->getOwnerINLINE() == getOwnerINLINE() && !pUnit->isCargo() && !pUnit->isDelayedDeath() && pUnit->canUseProductionSupplies())
+		{
+			apSupplies.push_back(pUnit);
+		}
+	}
+	useSupplies(apSupplies);
+}
+
+int CvCity::useSupplies(const std::vector<CvUnit*>& apSupplies)
+{
+	int iUsed = 0;
+	for (size_t i = 0; i < apSupplies.size() && apSupplies[i]->getProductionSupplies() <= getSuppliesRoom(); ++i)
+	{
+		apSupplies[i]->useProductionSupplies(false);
+		++iUsed;
+	}
+	if (iUsed > 0 && isHuman())
+	{
+		gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MENFOLK_SUPPLIES_USED", getNameKey(), iUsed, getProductionNameKey()), coord(), NULL, MESSAGE_TYPE_MINOR_EVENT, NULL, COLOR_WHITE, true, true);
+	}
+	return iUsed;
+}
+
 void CvCity::doProduction(bool bAllowNoProduction)
 {
 	OOS_LOG("CvCity::doProduction start", getID());
@@ -8746,6 +8786,11 @@ void CvCity::doProduction(bool bAllowNoProduction)
 	if (isDisorder())
 	{
 		return;
+	}
+
+	if ((!isHuman() || isProductionAutomated()) && !isNative()) // Menfolk
+	{
+		useWaitingSupplies();
 	}
 
 	if (isProduction())

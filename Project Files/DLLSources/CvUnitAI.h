@@ -177,6 +177,10 @@ public:
 	bool AI_startAutoAssign(int iCityID = -1, ProfessionTypes eProfession = NO_PROFESSION);
 	bool AI_doAutoAssign();
 	bool AI_transportAutoAssignColonists();
+	// Menfolk: spare construction supplies to the colonies that can use them
+	bool AI_carrySupplies();
+	bool AI_fetchSupplies();
+	CvCity* AI_bestSuppliesCity(const CvPlot& kFrom, int iMaxTurns, int& iSuppliesNeeded) const;
 
 protected:
 

@@ -3300,7 +3300,9 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 	case COMMAND_USE_CONSTRUCTION_SUPPLIES:
 		if (canUseProductionSupplies())
 		{
-			return true;
+			// Menfolk: not when the city builds nothing or has all the hammers it needs, they would be lost
+			const CvCity* pCity = plot()->getPlotCity();
+			return bTestVisible || ((pCity->isProductionUnit() || pCity->isProductionBuilding()) && pCity->getProduction() < pCity->getProductionNeeded(YIELD_HAMMERS));
 		}
 		break;
 	// WTP, ray, Construction Supplies - END
@@ -3887,10 +3889,7 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 
 		// WTP, ray, Construction Supplies - START
 		case COMMAND_USE_CONSTRUCTION_SUPPLIES:
-			if (isGroupHead())
-			{
-				useProductionSupplies();
-			}
+			useProductionSupplies(); // Menfolk: all that are selected, not only the first (canDoCommand stops them when there are enough)
 			break;
 		// WTP, ray, Construction Supplies - END
 		// Ramstormp, PTSD, Expedition Supplies - START
@@ -15093,7 +15092,7 @@ bool CvUnit::setTransportUnit(CvUnit* pTransportUnit, bool bUnload)
 
 		if (pTransportUnit != NULL)
 		{
-			FAssertMsg(pTransportUnit->cargoSpaceAvailable(getSpecialUnitType(), getDomainType()) > 0 || getYield() != NO_YIELD, "Cargo space is expected to be available");
+			FAssertMsg(CvHardship::getFreeSlots(*pTransportUnit, *this) > 0 || getYield() != NO_YIELD, "Cargo space is expected to be available");
 
 			setUnitTravelState(pTransportUnit->getUnitTravelState(), false);
 
@@ -19244,16 +19243,9 @@ bool CvUnit::canUseProductionSupplies() const
 	return true;
 }
 
-void CvUnit::useProductionSupplies()
+int CvUnit::getProductionSupplies() const
 {
 	int iProductionSuppliesToBeUsed = getUnitInfo().getProductionWhenUsed();
-	CvCity* pCity = plot()->getPlotCity();
-
-	// just for safety - should never happen due to "canUse.." check
-	if (pCity == NULL)
-	{
-		return;
-	}
 
 	iProductionSuppliesToBeUsed *= GLOBAL_DEFINE_UNIT_PRODUCTION_PERCENT;
 	iProductionSuppliesToBeUsed /= 100;
@@ -19272,7 +19264,21 @@ void CvUnit::useProductionSupplies()
 		iProductionSuppliesToBeUsed *= std::max(0, ((GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIPerEraModifier() * GET_PLAYER(getOwnerINLINE()).getCurrentEra()) + 100));
 		iProductionSuppliesToBeUsed /= 100;
 	}
+	return iProductionSuppliesToBeUsed;
+}
 
+void CvUnit::useProductionSupplies(bool bMessage)
+{
+	const int iProductionSuppliesToBeUsed = getProductionSupplies();
+	CvCity* pCity = plot()->getPlotCity();
+
+	// just for safety - should never happen due to "canUse.." check
+	if (pCity == NULL)
+	{
+		return;
+	}
+
+	if (bMessage)
 	gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CITY_CONSTRUCTION_SUPPLIES_USED", pCity->getNameKey()), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, getButton(), COLOR_GREEN, getX_INLINE(), getY_INLINE(), true, true);
 	pCity->changeProduction(iProductionSuppliesToBeUsed);
 	kill(true);

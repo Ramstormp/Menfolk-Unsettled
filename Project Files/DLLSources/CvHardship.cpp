@@ -389,6 +389,11 @@ int CvHardship::getUsedSlots(const CvUnit& kShip)
 
 int CvHardship::getFreeSlots(const CvUnit& kShip, const CvUnit& kPassenger)
 {
+	// building material goes on carts and wagons too, which otherwise take only goods
+	if (kPassenger.getUnitInfo().getProductionWhenUsed() > 0 || kPassenger.getUnitInfo().getExpeditionSuppliesWhenUsed() > 0)
+	{
+		return std::max(0, kShip.cargoSpace() - getUsedSlots(kShip));
+	}
 	const int iFree = kShip.cargoSpaceAvailable(kPassenger.getSpecialUnitType(), kPassenger.getDomainType());
 	const int iExtra = getExtraSlaveSlots(kShip);
 	return iExtra > 0 && isSlave(kPassenger) ? std::max(iFree, kShip.cargoSpace() + iExtra - kShip.getCargo()) : iFree;

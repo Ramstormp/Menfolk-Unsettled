@@ -236,7 +236,8 @@ public:
 
 	// WTP, ray, Construction Supplies - START
 	bool canUseProductionSupplies() const;
-	void useProductionSupplies();
+	int getProductionSupplies() const; // Menfolk: hammers it is worth when used
+	void useProductionSupplies(bool bMessage = true);
 	// WTP, ray, Construction Supplies - END
 	// Ramstormp, PTSD, Expedition Supplies - START
 	bool canUseExpeditionSupplies() const;

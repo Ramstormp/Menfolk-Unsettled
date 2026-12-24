@@ -173,6 +173,10 @@ public:
 	int getProductionModifier(BuildingTypes eBuilding) const;
 
 	int getCurrentProductionDifference(bool bOverflow) const;
+	// Menfolk: construction supplies
+	int getSuppliesRoom(int iTurns = 0) const; // hammers that supplies can still add to the current building or unit, after so many turns of work
+	void useWaitingSupplies();
+	int useSupplies(const std::vector<CvUnit*>& apSupplies); // as many as fit; returns how many
 
 	DllExport bool canHurry(HurryTypes eHurry, bool bTestVisible = false) const;
 	void hurry(HurryTypes eHurry);

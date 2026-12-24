@@ -578,7 +578,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMMAND_USE_CONSTRUCTION_SUPPLIES_HELP</Tag>
-		<English>Use the Construction Supply to transform it into Production of the City.</English>
+		<English>Use the Construction Supply to transform it into Production of the City. All selected supplies are used, as many as the current building or unit needs. Ctrl-click a supply below the map to select all of them.</English>
 		<German>Benutze das Baumaterial, um es in Produktion der Stadt umzuwandeln.</German>
 		<Russian>Используйте строительные материалы, чтобы ускорить производство в городе</Russian>
 	</TEXT>
