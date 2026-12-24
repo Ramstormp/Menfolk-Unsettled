@@ -1976,4 +1976,14 @@
 	<!-- WTP-Resettled port: values the AI, native and performance code reads -->
 	<!-- WTP-Resettled port: values the AI, native and performance code reads -->
 	<!-- WTP-Resettled port: values the AI, native and performance code reads -->
+	<!-- Menfolk: turns an abandoned colony stands empty before it falls to ruins (0: at once) -->
+	<Define>
+		<DefineName>ABANDONED_COLONY_RUIN_TURNS</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- Menfolk: 1: pioneers can remove roads -->
+	<Define>
+		<DefineName>MENFOLK_ROADS_CAN_BE_REMOVED</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
 </Civ4Defines>

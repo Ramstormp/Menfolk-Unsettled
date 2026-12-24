@@ -4159,6 +4159,45 @@ void CvCity::changeOccupationTimer(int iChange)
 	setOccupationTimer(getOccupationTimer() + iChange);
 }
 
+// Menfolk: a colony without people stands empty for some turns before it falls to ruins (idea and first version: PTSD 1.4.2)
+int CvCity::getAbandonedTurns() const
+{
+	return m_iAbandonedTurns;
+}
+
+void CvCity::setAbandonedTurns(int iNewValue)
+{
+	if (m_iAbandonedTurns != iNewValue)
+	{
+		m_iAbandonedTurns = iNewValue;
+		setBillboardDirty(true);
+	}
+}
+
+int CvCity::getTurnsUntilRuins() const
+{
+	const int iTurns = GC.getDefineINT("ABANDONED_COLONY_RUIN_TURNS");
+	return std::max(0, std::min(iTurns, iTurns + 1 - m_iAbandonedTurns));
+}
+
+// called once a turn for a colony without people; false: now it falls to ruins
+bool CvCity::doAbandonedTurn()
+{
+	setAbandonedTurns(getAbandonedTurns() + 1);
+	const int iLeft = getTurnsUntilRuins();
+	if (iLeft <= 0)
+	{
+		return false;
+	}
+
+	if (getAbandonedTurns() == 1 || iLeft == 10 || iLeft == 5 || iLeft == 1)
+	{
+		CvWString szBuffer = gDLL->getText("TXT_KEY_MENFOLK_COLONY_EMPTY", getNameKey(), iLeft);
+		gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, this, "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), COLOR_RED, true, true);
+	}
+	return true;
+}
+
 int CvCity::getForeignBuildingBurnTimer() const
 {
 	return m_iForeignBuildingBurnTimer;
@@ -9919,7 +9958,7 @@ bool CvCity::removePopulationUnit(AssertCallerData assertData, CvUnit* pUnit, bo
 	if (!bConquest && getPopulation() < 1 && isHuman() && (getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())) // R&R, ray, code adjusted by checking for ActivePlayer to prevent wrong messages
 	{
 		CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_TEXT);
-		pInfo->setText(gDLL->getText("ABANDONING_CITY"));
+		pInfo->setText(gDLL->getText("TXT_KEY_MENFOLK_COLONY_LEAVING", getNameKey(), getTurnsUntilRuins()));
 		gDLL->getInterfaceIFace()->addPopup(pInfo, getOwnerINLINE(), true, true);
 
 	}

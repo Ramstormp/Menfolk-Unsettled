@@ -1703,6 +1703,39 @@
 		<Hungarian>Bezárás</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_COLONY_LEAVING</Tag>
+		<English>Nobody is left in [COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT]. The colony will stand empty for %d2 turns. If no colonist moves back in by then, it will fall to ruins.</English>
+		<Portuguese>Não resta ninguém em [COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT]. A colônia ficará vazia por %d2 turnos. Se nenhum colono voltar até lá, ela cairá em ruínas.</Portuguese>
+		<French>Il ne reste personne à [COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT]. La colonie restera vide pendant %d2 tours. Si aucun colon ne s'y réinstalle d'ici là, elle tombera en ruine.</French>
+		<German>In [COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] ist niemand mehr. Die Kolonie steht %d2 Runden lang leer. Zieht bis dahin kein Kolonist wieder ein, verfällt sie zur Ruine.</German>
+		<Italian>Non è rimasto nessuno a [COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT]. La colonia resterà vuota per %d2 turni. Se nessun colono vi tornerà entro allora, cadrà in rovina.</Italian>
+		<Spanish>No queda nadie en [COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT]. La colonia permanecerá vacía durante %d2 turnos. Si ningún colono regresa para entonces, quedará en ruinas.</Spanish>
+		<Russian>В [COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] никого не осталось. Колония будет пустовать, ходов: %d2. Если до тех пор туда не вернётся ни один колонист, она превратится в руины.</Russian>
+		<Hungarian>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT]: senki sem maradt. A kolónia %d2 körig üresen áll. Ha addig egyetlen telepes sem költözik vissza, romba dől.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_COLONY_EMPTY</Tag>
+		<English>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] stands empty. Turns until it falls to ruins: %d2</English>
+		<Portuguese>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] está vazia. Turnos até cair em ruínas: %d2</Portuguese>
+		<French>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] est vide. Tours avant la ruine : %d2</French>
+		<German>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] steht leer. Runden bis zum Verfall: %d2</German>
+		<Italian>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] è vuota. Turni prima della rovina: %d2</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] está vacía. Turnos hasta quedar en ruinas: %d2</Spanish>
+		<Russian>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] пустует. Ходов до превращения в руины: %d2</Russian>
+		<Hungarian>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] üresen áll. Körök a romba dőlésig: %d2</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_COLONY_EMPTY_SHORT</Tag>
+		<English>[COLOR_WARNING_TEXT]Abandoned[COLOR_REVERT], turns until ruins: %d1</English>
+		<Portuguese>[COLOR_WARNING_TEXT]Abandonada[COLOR_REVERT], turnos até a ruína: %d1</Portuguese>
+		<French>[COLOR_WARNING_TEXT]Abandonnée[COLOR_REVERT], tours avant la ruine : %d1</French>
+		<German>[COLOR_WARNING_TEXT]Verlassen[COLOR_REVERT], Runden bis zur Ruine: %d1</German>
+		<Italian>[COLOR_WARNING_TEXT]Abbandonata[COLOR_REVERT], turni alla rovina: %d1</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Abandonada[COLOR_REVERT], turnos hasta la ruina: %d1</Spanish>
+		<Russian>[COLOR_WARNING_TEXT]Покинута[COLOR_REVERT], ходов до руин: %d1</Russian>
+		<Hungarian>[COLOR_WARNING_TEXT]Elhagyott[COLOR_REVERT], körök a romlásig: %d1</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_TITLE</Tag>
 		<English>Can be built</English>
 		<Portuguese>Can be built</Portuguese>

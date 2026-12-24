@@ -24,6 +24,7 @@
 	const int defaultDefenseDamage = 0 ;
 	const int defaultLastDefenseDamage = 0 ;
 	const int defaultOccupationTimer = 0 ;
+	const int defaultAbandonedTurns = 0; // Menfolk
 	const int defaultSlaveEmancipationPendingUnrest = 0; // WTP, Slave Emancipation
 	const int defaultForeignBuildingBurnTimer = 0;
 	const int defaultCultureUpdateTimer = 0 ;
@@ -197,6 +198,7 @@ enum SavegameVariableTypes
 
 	CitySave_AutoAssignTarget, // WTP: the colony takes colonists of the job automation
 	CitySave_DomesticMarketKeep, // Menfolk
+	CitySave_AbandonedTurns, // Menfolk
 	NUM_CITYSAVE_ENUM_VALUES,
 };
 
@@ -227,6 +229,7 @@ const char* getSavedEnumNameCity(SavegameVariableTypes eType)
 		case CitySave_FreeExperience: return "CitySave_FreeExperience";
 		case CitySave_DefenseDamage: return "CitySave_DefenseDamage";
 		case CitySave_LastDefenseDamage: return "CitySave_LastDefenseDamage";
+		case CitySave_AbandonedTurns: return "CitySave_AbandonedTurns"; // Menfolk
 		case CitySave_OccupationTimer: return "CitySave_OccupationTimer";
 		case CitySave_CultureUpdateTimer: return "CitySave_CultureUpdateTimer";
 		case CitySave_CitySizeBoost: return "CitySave_CitySizeBoost";
@@ -368,6 +371,7 @@ void CvCity::resetSavedData(int iID, PlayerTypes eOwner, Coordinates resetCoord,
 	m_iDefenseDamage = defaultDefenseDamage;
 	m_iLastDefenseDamage = defaultLastDefenseDamage;
 	m_iOccupationTimer = defaultOccupationTimer;
+	m_iAbandonedTurns = defaultAbandonedTurns; // Menfolk
 	m_iSlaveEmancipationPendingUnrest = defaultSlaveEmancipationPendingUnrest; // WTP, Slave Emancipation
 	m_iForeignBuildingBurnTimer = defaultForeignBuildingBurnTimer;
 	m_iCultureUpdateTimer = defaultCultureUpdateTimer;
@@ -523,6 +527,7 @@ void CvCity::read(CvSavegameReader reader)
 		case CitySave_FreeExperience                             : reader.Read(m_iFreeExperience)                           ; break;
 		case CitySave_DefenseDamage                              : reader.Read(m_iDefenseDamage)                            ; break;
 		case CitySave_LastDefenseDamage                          : reader.Read(m_iLastDefenseDamage)                        ; break;
+		case CitySave_AbandonedTurns                             : reader.Read(m_iAbandonedTurns)                           ; break; // Menfolk
 		case CitySave_OccupationTimer                            : reader.Read(m_iOccupationTimer)                          ; break;
 		case CitySave_SlaveEmancipationPendingUnrest             : reader.Read(m_iSlaveEmancipationPendingUnrest)           ; break; // WTP, Slave Emancipation
 		case CitySave_ForeignBuildingBurnTimer                   : reader.Read(m_iForeignBuildingBurnTimer)                 ; break;
@@ -689,6 +694,7 @@ void CvCity::write(CvSavegameWriter writer)
 	writer.Write(CitySave_DefenseDamage, m_iDefenseDamage, defaultDefenseDamage);
 	writer.Write(CitySave_LastDefenseDamage, m_iLastDefenseDamage, defaultLastDefenseDamage);
 	writer.Write(CitySave_OccupationTimer, m_iOccupationTimer, defaultOccupationTimer);
+	writer.Write(CitySave_AbandonedTurns, m_iAbandonedTurns, defaultAbandonedTurns); // Menfolk
 	writer.Write(CitySave_SlaveEmancipationPendingUnrest, m_iSlaveEmancipationPendingUnrest, defaultSlaveEmancipationPendingUnrest); // WTP, Slave Emancipation
 	writer.Write(CitySave_ForeignBuildingBurnTimer, m_iForeignBuildingBurnTimer, defaultForeignBuildingBurnTimer);
 	writer.Write(CitySave_AutoAssignTarget, m_bAutoAssignTarget, defaultAutoAssignTarget);

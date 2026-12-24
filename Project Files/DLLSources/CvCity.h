@@ -322,6 +322,12 @@ public:
 	bool isOccupation() const;
 	void setOccupationTimer(int iNewValue);
 	void changeOccupationTimer(int iChange);
+
+	// Menfolk: turns the colony has stood without people
+	int getAbandonedTurns() const;
+	void setAbandonedTurns(int iNewValue);
+	int getTurnsUntilRuins() const;
+	bool doAbandonedTurn();
 	void changeSlaveEmancipationPendingUnrest(int iChange); // WTP, Slave Emancipation
 	int getForeignBuildingBurnTimer() const;
 	void setForeignBuildingBurnTimer(int iNewValue);
@@ -864,6 +870,7 @@ protected:
 	int m_iDefenseDamage;
 	int m_iLastDefenseDamage;
 	int m_iOccupationTimer;
+	int m_iAbandonedTurns; // Menfolk
 	int m_iSlaveEmancipationPendingUnrest; // WTP, Slave Emancipation
 	int m_iForeignBuildingBurnTimer;
 	int m_iCultureUpdateTimer;

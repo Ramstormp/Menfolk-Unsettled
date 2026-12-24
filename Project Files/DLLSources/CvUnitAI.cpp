@@ -22278,36 +22278,7 @@ int CvUnitAI::AI_pillageValue(CvPlot* pPlot)
 
 	int iValue = 0;
 
-	if (pPlot->isRoute())
-	{
-		iValue++;
-
-		for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
-		{
-			CvPlot* pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
-
-			if (pAdjacentPlot != NULL && pAdjacentPlot->getTeam() == pPlot->getTeam())
-			{
-				if (pAdjacentPlot->isCity())
-				{
-					iValue += 10;
-				}
-
-				if (!(pAdjacentPlot->isRoute()))
-				{
-					if (!(pAdjacentPlot->isWater()) && !(pAdjacentPlot->isImpassable()))
-					{
-						iValue += 2;
-					}
-				}
-
-				if ((pPlot->getCrumbs() > 0) && isNative() && isEnemy(pAdjacentPlot->getTeam()))
-				{
-					iValue += 5;
-				}
-			}
-		}
-	}
+	// Menfolk: a road is worth nothing here, it cannot be destroyed
 
 	ImprovementTypes eImprovement;
 	if (pPlot->getImprovementDuration() > ((pPlot->isWater()) ? 20 : 5))

@@ -3438,6 +3438,13 @@ void CvGameTextMgr::setCityBarHelp(CvWStringBuffer &szString, CvCity* pCity)
 
 	szString.append(pCity->getName());
 
+	// Menfolk: a colony without people
+	if (pCity->getPopulation() == 0 && pCity->isHuman())
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_MENFOLK_COLONY_EMPTY_SHORT", pCity->getTurnsUntilRuins()));
+	}
+
 	bool bFirst = true;
 	CvWStringBuffer szTempBuffer;
 	for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)

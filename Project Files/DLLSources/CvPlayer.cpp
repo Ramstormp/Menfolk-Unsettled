@@ -2312,7 +2312,11 @@ void CvPlayer::doTurn()
 	// R&R Abandon City, ray START
 	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
-		if (pLoopCity->getPopulation() == 0 )
+		if (pLoopCity->getPopulation() == 0 && isHuman() && pLoopCity->doAbandonedTurn())
+		{
+			// Menfolk (from PTSD 1.4.2): an abandoned colony stands empty for some turns and can be settled again
+		}
+		else if (pLoopCity->getPopulation() == 0 )
 		{
 			CvWString szBuffer = gDLL->getText("CITY_ABANDONED", pLoopCity->getNameKey());
 			gDLL->UI().addPlayerMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, pLoopCity, "AS2D_CITYCAPTURED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), COLOR_RED, true, true);
@@ -2320,6 +2324,7 @@ void CvPlayer::doTurn()
 		}
 		else
 		{
+			pLoopCity->setAbandonedTurns(0);
 			pLoopCity->doTurn();
 		}
 	}
@@ -5311,6 +5316,7 @@ void CvPlayer::disband(CvCity* pCity, bool bAbandon)
 	}
 
 
+	const bool bLeaveRuins = pCity->getAbandonedTurns() > 0; // Menfolk: it stood empty until it fell to ruins
 	pCity->kill();
 
 
@@ -5324,7 +5330,10 @@ void CvPlayer::disband(CvCity* pCity, bool bAbandon)
 	CvPlot* const pCityPlot = pCity->plot();
 
 	// No ruins for a city that was voluntarily abandoned
-	pCityPlot->setImprovementType(NO_IMPROVEMENT);
+	if (!bLeaveRuins)
+	{
+		pCityPlot->setImprovementType(NO_IMPROVEMENT);
+	}
 
 	// Loop through all the plots of the city and subtract the free culture that the city itself added.
 	// Culture added by buildings will be kept
@@ -5353,11 +5362,7 @@ void CvPlayer::disband(CvCity* pCity, bool bAbandon)
 	}
 
 
-	if (pCityPlot->getOwnerINLINE() == NO_PLAYER)
-	{
-		// Remove road if we don't own the plot
-		pCityPlot->setRouteType(NO_ROUTE);
-	}
+	// Menfolk: the road stays (roads cannot be destroyed)
 }
 
 

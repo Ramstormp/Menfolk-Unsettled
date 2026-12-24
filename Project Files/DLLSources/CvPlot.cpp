@@ -2582,6 +2582,11 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 	// BuildTypes BuildTypesToCompare = (BuildTypes) BUILD_REMOVE_ROAD;
 	if (eRoute == NO_ROUTE && eBuild == BUILD_REMOVE_ROAD)
 	{
+		// Menfolk: roads cannot be destroyed
+		if (!GC.getDefineINT("MENFOLK_ROADS_CAN_BE_REMOVED"))
+		{
+			return false;
+		}
 		// never allow this to AI
 		if (!GET_PLAYER(ePlayer).isHuman())
 		{
@@ -10165,10 +10170,7 @@ void CvPlot::applyEvent(EventTypes eEvent)
 			setRouteType((RouteTypes)kEvent.getRoute());
 		}
 	}
-	else if (kEvent.getRouteChange() < 0)
-	{
-		setRouteType(NO_ROUTE);
-	}
+	// Menfolk: roads cannot be destroyed, also not by an event
 
 	for (int i = 0; i < NUM_YIELD_TYPES; ++i)
 	{

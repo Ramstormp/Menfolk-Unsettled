@@ -8428,10 +8428,7 @@ bool CvUnit::canPillage(const CvPlot* pPlot) const
 
 	if (pPlot->getImprovementType() == NO_IMPROVEMENT)
 	{
-		if (!(pPlot->isRoute()))
-		{
-			return false;
-		}
+		return false; // Menfolk: roads cannot be destroyed, so there is nothing to pillage
 	}
 	else
 	{
@@ -8572,11 +8569,7 @@ bool CvUnit::pillage()
 
 		pPlot->setImprovementType((ImprovementTypes)(GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementPillage()));
 	}
-	else if (pPlot->isRoute())
-	{
-		eTempRoute = pPlot->getRouteType();
-		pPlot->setRouteType(NO_ROUTE); // XXX downgrade rail???
-	}
+	// Menfolk: the road stays
 
 	changeMoves(GLOBAL_DEFINE_MOVE_DENOMINATOR);
 
