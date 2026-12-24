@@ -2764,7 +2764,12 @@ int CvPlot::getBuildTime(BuildTypes eBuild) const
 
 	if (getFeatureType() != NO_FEATURE)
 	{
-		iTime += GC.getBuildInfo(eBuild).getFeatureTime(getFeatureType()) / 4; //Ramstormp, PTSD, Slash & Burn quarter time for feature removal
+		//Ramstormp, PTSD, Slash & Burn quarter time for feature removal
+		// Menfolk: only when something is built there. Just clearing the plot (the careful way, for the lumber) takes the full time
+		const CvBuildInfo& kBuild = GC.getBuildInfo(eBuild);
+		const bool bOnlyClearing = kBuild.isFeatureRemove(getFeatureType()) && kBuild.getImprovement() == NO_IMPROVEMENT
+			&& kBuild.getRoute() == NO_ROUTE && kBuild.getResultTerrain() == NO_TERRAIN && kBuild.getResultFeature() == NO_FEATURE;
+		iTime += kBuild.getFeatureTime(getFeatureType()) / (bOnlyClearing ? 1 : 4);
 	}
 
 	iTime *= std::max(0, (GC.getTerrainInfo(getTerrainType()).getBuildModifier() + 100));
