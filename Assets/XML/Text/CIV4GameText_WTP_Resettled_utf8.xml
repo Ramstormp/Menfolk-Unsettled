@@ -2581,4 +2581,48 @@
 		<Tag>TXT_KEY_MENFOLK_FATHER_RIVALS_HELP</Tag>
 		<English>Shows how many points the other nations have, as flags on the point lines. Only nations you have met.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PAY_BUTTON</Tag>
+		<English>Owed to soldiers: %d1[ICON_GOLD]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PAY_HELP</Tag>
+		<English>Click to pay your soldiers.[NEWLINE]%d1 soldiers under arms earn %d2[ICON_GOLD] a turn. The longest wait is %d3 turns.[NEWLINE]After %d4 turns without pay they no longer heal, after %d5 turns they fight worse, up to 40%% weaker.[NEWLINE]If the gold is not enough for all, those who have waited longest are paid first. Militia, town guards, scouts and armed colonists want no pay.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PAY_DONE</Tag>
+		<English>%d1 soldiers got their pay: %d2[ICON_GOLD].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PAY_PARTLY</Tag>
+		<English>%d1 soldiers got their pay: %d2[ICON_GOLD]. There was not enough gold for the others, who are still owed %d3[ICON_GOLD].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PAY_NO_GOLD</Tag>
+		<English>There is not enough gold to pay a single soldier.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PAY_WARNING</Tag>
+		<English>Your soldiers are grumbling: they are owed %d1[ICON_GOLD]. In %d2 turns the wounded will no longer heal.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PAY_NO_HEAL</Tag>
+		<English>Your soldiers have waited too long for their pay, and their wounds no longer heal. They are owed %d1[ICON_GOLD].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PAY_WEAK</Tag>
+		<English>Your unpaid soldiers have lost heart and fight worse every turn. They are owed %d1[ICON_GOLD].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PAY_UNIT</Tag>
+		<English>Soldier's pay: %d1[ICON_GOLD] a turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PAY_UNIT_OWED</Tag>
+		<English>Soldier's pay: %d1[ICON_GOLD] a turn, owed %d2[ICON_GOLD] for %d3 turns</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PAY_UNIT_NO_HEAL</Tag>
+		<English>[COLOR_WARNING_TEXT]Does not heal until paid[COLOR_REVERT]</English>
+	</TEXT>
 </Civ4GameText>

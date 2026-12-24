@@ -36,6 +36,7 @@
 #include "CvSpoilage.h" // Menfolk
 #include "CvShipLoad.h" // Menfolk
 #include "CvHardship.h" // Menfolk
+#include "CvSoldierPay.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 
 int shortenID(int iId)
@@ -691,6 +692,10 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 
 	CvHardship::appendUnitHelp(szString, *pUnit); // Menfolk
 	CvTactics::appendUnitHelp(szString, *pUnit); // Menfolk
+	if (!bOneLine)
+	{
+		CvSoldierPay::appendUnitHelp(szString, *pUnit); // Menfolk
+	}
 
 	if (!bOneLine && pUnit->isHullWearing() && pUnit->getHullPercent() < 100 && pUnit->getTeam() == GC.getGameINLINE().getActiveTeam()) // Menfolk
 	{
@@ -5590,6 +5595,12 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		}
 		szTempBuffer.Format(L"%d%c", kUnitInfo.getMoves(), GC.getSymbolID(MOVES_CHAR));
 		szBuffer.append(szTempBuffer);
+	}
+
+	if (CvSoldierPay::getClassRate(unitClassIntToBeChecked) > 0) // Menfolk
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_PAY_UNIT", CvSoldierPay::getClassRate(unitClassIntToBeChecked)));
 	}
 
 	if (kUnitInfo.getLeaderExperience() > 0)

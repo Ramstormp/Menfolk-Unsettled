@@ -240,6 +240,7 @@ TOWN_FEET = {
 # the orders on the cards of the ships and wagons: number of the order (CvUnit::CityOrderTypes), its button
 SHIP_ORDER_FIRST = 10
 SHIP_ORDER_MARGIN = 15 # (percent: the round buttons have an empty margin, which may lie over the next one)
+SOLDIER_PAY = 40121 # Menfolk: data 1 of the text that pays the soldiers
 SHIP_NEXT = 40120 # (the arrow on the transport button)
 SHIP_ORDERS_LEFT = ((0, "unload_all_high_res.dds"), (1, "go_to_city_high_res.dds"), (2, "automate_transport_high_res.dds"))
 SHIP_ORDERS_RIGHT = ((3, "sail_to_mother_high_res.dds"), (4, "sail_to_africa_high_res.dds"), (5, "sail_to_portroyal_high_res.dds"), (6, "Menfolk_overhaul.dds"))
@@ -2999,9 +3000,29 @@ class CvMainInterface:
 			if (gc.getPlayer(ePlayer).isAlive()):
 				szText = CyGameTextMgr().getGoldStr(ePlayer)
 				screen.setLabel("GoldText", "Background", self.setFontSize(szText, 1), CvUtil.FONT_LEFT_JUSTIFY, 17, 17, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, TIMETEXT_ID, -1 )
+		self.updateSoldierPay()
 
 		return 0
 
+
+	# Menfolk: what the soldiers are owed, below the gold; a click pays them
+	def updateSoldierPay(self):
+		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
+		pPlayer = gc.getActivePlayer()
+		iOwed = 0
+		if CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp() and not CyEngine().isGlobeviewUp() and gc.getGame().getActivePlayer() >= 0:
+			iOwed = pPlayer.getSoldierPayInfo(0)
+		if iOwed <= 0:
+			screen.hide("SoldierPayText")
+			return
+		szText = localText.getText("TXT_KEY_MENFOLK_PAY_BUTTON", (iOwed, ))
+		iWait = pPlayer.getSoldierPayInfo(3)
+		if iWait >= pPlayer.getSoldierPayInfo(4):
+			szText = u"<color=255,110,90>" + szText + u"</color>"
+		elif iWait >= pPlayer.getSoldierPayInfo(4) - 3:
+			szText = u"<color=255,220,90>" + szText + u"</color>"
+		screen.setText("SoldierPayText", "Background", self.setFontSize(szText, 1), CvUtil.FONT_LEFT_JUSTIFY, 17, 42, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, SOLDIER_PAY, -1)
+		screen.show("SoldierPayText")
 
 	# Will update the selection Data Strings
 	def updateCityScreen( self ):
@@ -3432,6 +3453,7 @@ class CvMainInterface:
 				screen.setLabel("FoodStorageCapacityText", "Background", szFoodBuffer, CvUtil.FONT_CENTER_JUSTIFY, xResolution * 3 / 100 , CITY_TITLE_BAR_HEIGHT / 12, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, FOOD_STORAGE, -1 )
 			screen.hide("TimeText")
 			screen.hide("GoldText")
+			self.updateSoldierPay() # Menfolk
 
 		else: # CITY SCREEN IS DOWN
 			self.MINIMAP_SIDE_MARGIN = MINIMAP_HEIGHT * 13 / 100
@@ -3505,6 +3527,7 @@ class CvMainInterface:
 			# GOLD
 			screen.hide("TimeText")
 			screen.hide("GoldText")
+			self.updateSoldierPay() # Menfolk
 
 			#if pCity.AI_isEmphasize(AVOID_GROWTH):
 			#screen.overlayButtonGFC("AvoidGrowth", ArtFileMgr.getInterfaceArtInfo("INTERFACE_HIGHLIGHTED_BUTTON").getPath())
@@ -4544,6 +4567,7 @@ class CvMainInterface:
 		if (CyEngine().isGlobeviewUp() or CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_HIDE_ALL):
 			screen.hide("TimeText")
 			screen.hide("GoldText")
+			self.updateSoldierPay() # Menfolk
 			for iYield in EMPHASIZEYIELDS:
 				screen.hide("MapYieldBox" + str(iYield))
 				screen.hide("MapYieldIcon" + str(iYield))
@@ -4560,6 +4584,7 @@ class CvMainInterface:
 		else:
 			screen.show("TimeText")
 			screen.show("GoldText")
+			self.updateSoldierPay() # Menfolk
 			screen.setTableColumnHeader("CityBuildQueue", 0, u"", QueueWidth - (QueueWidth * 3 / 10))
 			screen.setTableColumnHeader("CityBuildQueue", 1, u"", QueueWidth * 3 / 10)
 
@@ -5103,6 +5128,9 @@ class CvMainInterface:
 					self.setCityView(VIEW_BUILDINGS) # a second click closes it
 				else:
 					self.setCityView(inputClass.getData1())
+
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == SOLDIER_PAY):
+				CyMessageControl().sendPlayerAction(gc.getGame().getActivePlayer(), PlayerActionTypes.PLAYER_ACTION_PAY_SOLDIERS, -1, -1, -1)
 
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == PLOT_ICONS_TOGGLE):
 				self.bPlotIcons = not self.bPlotIcons
@@ -5885,6 +5913,9 @@ class CvMainInterface:
 		if eWidgetType == WidgetTypes.WIDGET_GENERAL:
 			if iData1 == BUILDING_MANAGMENT_TOGGLE:
 				return localText.getText("TXT_KEY_INTERFACE_BUILD_TOGGLE", ());
+			elif iData1 == SOLDIER_PAY:
+				pPlayer = gc.getActivePlayer()
+				return localText.getText("TXT_KEY_MENFOLK_PAY_HELP", (pPlayer.getSoldierPayInfo(2), pPlayer.getSoldierPayInfo(1), pPlayer.getSoldierPayInfo(3), pPlayer.getSoldierPayInfo(4), pPlayer.getSoldierPayInfo(5)))
 			elif iData1 == PLOT_ICONS_TOGGLE:
 				return localText.getText("TXT_KEY_CITY_PLOT_ICONS_HELP", ())
 			elif iData1 == SHIP_NEXT:

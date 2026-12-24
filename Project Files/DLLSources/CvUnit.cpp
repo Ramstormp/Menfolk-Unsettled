@@ -37,6 +37,7 @@
 #include "CvSpoilage.h" // Menfolk
 #include "CvShipLoad.h" // Menfolk
 #include "CvHardship.h" // Menfolk
+#include "CvSoldierPay.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 /* // Ramstormp, PTSD, Tactics
 // --- single-child promotion cache (local to this .cpp) ---
@@ -494,6 +495,7 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 	setGameTurnCreated(pUnit->getGameTurnCreated());
 	setDisease(pUnit->getDisease(), pUnit->getDiseaseTurns()); // Menfolk
 	setTactic(pUnit->getTactic(), pUnit->getTacticPhase()); // Menfolk
+	setBackPay(pUnit->getBackPay(), pUnit->getUnpaidTurns()); // Menfolk
 	setDamage(pUnit->getDamage());
 	setMoves(pUnit->getMoves());
 	setYieldStored(pUnit->getYieldStored());
@@ -8018,6 +8020,10 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 	{
 		return CvHardship::getHealRate(*this, pPlot);
 	}
+	if (CvSoldierPay::isRefusingToHeal(*this)) // Menfolk
+	{
+		return 0;
+	}
 
 	CLLNode<IDInfo>* pUnitNode;
 	CvUnit* pLoopUnit;
@@ -8171,6 +8177,10 @@ int CvUnit::healTurns(const CvPlot* pPlot, int iDamage) const
 
 void CvUnit::doHeal()
 {
+	if (CvSoldierPay::isRefusingToHeal(*this)) // Menfolk: (and it costs nothing)
+	{
+		return;
+	}
 	changeDamage(-(healRate(plot())));
 	// Ramstormp, PTSD, Healing Cost - start
 	if (isHuman())
@@ -13723,7 +13733,7 @@ void CvUnit::changeAdjacentTileHeal(int iChange)
 
 int CvUnit::getExtraCombatPercent() const
 {
-	return m_iExtraCombatPercent + GET_PLAYER(getOwnerINLINE()).getUnitStrengthModifier(getUnitClassType());
+	return m_iExtraCombatPercent + GET_PLAYER(getOwnerINLINE()).getUnitStrengthModifier(getUnitClassType()) + CvSoldierPay::getStrengthModifier(*this); // Menfolk: soldiers without pay
 }
 
 

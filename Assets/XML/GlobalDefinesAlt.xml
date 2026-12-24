@@ -2081,4 +2081,33 @@
 		<DefineName>MENFOLK_OVERHAUL_TURNS</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
+	<!-- Menfolk: the pay of professional soldiers in gold per turn (0: none), what of it the AI pays (percent), and the turns without pay until they no longer heal and until they fight worse -->
+	<Define>
+		<DefineName>MENFOLK_PAY_FOOT</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PAY_MOUNTED</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PAY_ARTILLERY</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PAY_ELITE</DefineName>
+		<iDefineIntVal>7</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PAY_AI_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PAY_NO_HEAL_TURNS</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PAY_WEAK_TURNS</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
 </Civ4Defines>

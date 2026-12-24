@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CvTactics.h" // Menfolk
+#include "CvSoldierPay.h" // Menfolk
 #include "CvContentLimit.h" // Menfolk
 #include "CvGlobals.h"
 #include "CvArea.h"
@@ -2215,6 +2216,7 @@ void CvPlayer::doTurn()
 	doEra();
 
 	CvTactics::announce(getID()); // Menfolk
+	CvSoldierPay::doTurn(getID()); // Menfolk
 
 	EXTRA_POWER_CHECK
 
@@ -20313,6 +20315,9 @@ void CvPlayer::doAction(PlayerActionTypes eAction, int iData1, int iData2, int i
 		break;
 	case PLAYER_ACTION_SET_DIPLO_YIELD_AMOUNT:
 		GET_PLAYER((PlayerTypes)iData3).setDiploYieldAmount((YieldTypes)iData1, iData2);
+		break;
+	case PLAYER_ACTION_PAY_SOLDIERS: // Menfolk
+		CvSoldierPay::payByOrder(getID());
 		break;
 	default:
 		FAssertMsg(false, "Unknown action");

@@ -800,6 +800,10 @@ public:
 	int getDisease() const { return m_iDisease; } // Menfolk: see CvHardship.h
 	int getDiseaseTurns() const { return m_iDiseaseTurns; } // since it broke out, or in the colony without it
 	void setDisease(int iDisease, int iTurns) { m_iDisease = iDisease; m_iDiseaseTurns = iTurns; }
+	// Menfolk: the pay of professional soldiers, see CvSoldierPay
+	int getBackPay() const { return m_iBackPay; }
+	int getUnpaidTurns() const { return m_iUnpaidTurns; }
+	void setBackPay(int iGold, int iTurns) { m_iBackPay = iGold; m_iUnpaidTurns = iTurns; }
 	int getLoadedThisTurn(bool bBulk) const; // Menfolk: see CvShipLoad.h (places without a dock only)
 	void changeLoadedThisTurn(int iWeight, int iBulk);
 	// Ramstormp - END
@@ -1014,6 +1018,8 @@ protected:
 	int m_iHullWear; // Menfolk: tenths of a percent
 	int m_iDisease; // Menfolk: CvHardship::DiseaseStates
 	int m_iDiseaseTurns; // Menfolk
+	int m_iBackPay; // Menfolk: gold
+	int m_iUnpaidTurns; // Menfolk
 	int m_iLoadedTurn; // Menfolk: the turn of the next two
 	int m_iLoadedWeight; // Menfolk
 	int m_iLoadedBulk; // Menfolk

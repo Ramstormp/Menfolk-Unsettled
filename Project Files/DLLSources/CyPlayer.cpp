@@ -3,6 +3,7 @@
 //
 #include "CvGameCoreDLL.h"
 #include "CyPlayer.h"
+#include "CvSoldierPay.h" // Menfolk
 #include "CyUnit.h"
 #include "CyCity.h"
 #include "CyArea.h"
@@ -372,6 +373,11 @@ int CyPlayer::getTotalLand()
 int CyPlayer::getTotalLandScored()
 {
 	return m_pPlayer ? m_pPlayer->getTotalLandScored() : -1;
+}
+// Menfolk
+int CyPlayer::getSoldierPayInfo(int iInfo)
+{
+	return m_pPlayer ? CvSoldierPay::getInfo(m_pPlayer->getID(), iInfo) : 0;
 }
 int CyPlayer::getGold()
 {

@@ -160,6 +160,8 @@ enum SavegameVariableTypes
 	UnitSave_Tactic, // Menfolk
 	UnitSave_TacticPhase, // Menfolk
 	UnitSave_HullWear, // Menfolk
+	UnitSave_BackPay, // Menfolk
+	UnitSave_UnpaidTurns, // Menfolk
 
 	NUM_SAVE_ENUM_VALUES,
 };
@@ -197,6 +199,8 @@ const char* getSavedEnumNameUnit(SavegameVariableTypes eType)
 	case UnitSave_DiseaseTurns: return "UnitSave_DiseaseTurns"; // Menfolk
 	case UnitSave_Tactic: return "UnitSave_Tactic"; // Menfolk
 	case UnitSave_HullWear: return "UnitSave_HullWear"; // Menfolk
+	case UnitSave_BackPay: return "UnitSave_BackPay"; // Menfolk
+	case UnitSave_UnpaidTurns: return "UnitSave_UnpaidTurns"; // Menfolk
 	case UnitSave_TacticPhase: return "UnitSave_TacticPhase"; // Menfolk
 	case UnitSave_LoadedTurn: return "UnitSave_LoadedTurn"; // Menfolk
 	case UnitSave_LoadedWeight: return "UnitSave_LoadedWeight"; // Menfolk
@@ -296,6 +300,8 @@ void CvUnit::resetSavedData(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool b
 	m_iTactic = -1; // Menfolk
 	m_iTacticPhase = 0; // Menfolk
 	m_iHullWear = 0; // Menfolk
+	m_iBackPay = 0; // Menfolk
+	m_iUnpaidTurns = 0; // Menfolk
 	m_iLoadedTurn = -1; // Menfolk
 	m_iLoadedWeight = 0; // Menfolk
 	m_iLoadedBulk = 0; // Menfolk
@@ -408,6 +414,8 @@ void CvUnit::read(CvSavegameReader reader)
 		case UnitSave_DiseaseTurns: reader.Read(m_iDiseaseTurns); break; // Menfolk
 		case UnitSave_Tactic: reader.Read(m_iTactic); break; // Menfolk
 		case UnitSave_HullWear: reader.Read(m_iHullWear); break; // Menfolk
+		case UnitSave_BackPay: reader.Read(m_iBackPay); break; // Menfolk
+		case UnitSave_UnpaidTurns: reader.Read(m_iUnpaidTurns); break; // Menfolk
 		case UnitSave_TacticPhase: reader.Read(m_iTacticPhase); break; // Menfolk
 		case UnitSave_LoadedTurn: reader.Read(m_iLoadedTurn); break; // Menfolk
 		case UnitSave_LoadedWeight: reader.Read(m_iLoadedWeight); break; // Menfolk
@@ -528,6 +536,8 @@ void CvUnit::write(CvSavegameWriter writer)
 	writer.Write(UnitSave_Tactic, m_iTactic, -1); // Menfolk
 	writer.Write(UnitSave_TacticPhase, m_iTacticPhase, 0); // Menfolk
 	writer.Write(UnitSave_HullWear, m_iHullWear, 0); // Menfolk
+	writer.Write(UnitSave_BackPay, m_iBackPay, 0); // Menfolk
+	writer.Write(UnitSave_UnpaidTurns, m_iUnpaidTurns, 0); // Menfolk
 	writer.Write(UnitSave_LoadedTurn, m_iLoadedTurn, -1); // Menfolk
 	writer.Write(UnitSave_LoadedWeight, m_iLoadedWeight, 0); // Menfolk
 	writer.Write(UnitSave_LoadedBulk, m_iLoadedBulk, 0); // Menfolk
