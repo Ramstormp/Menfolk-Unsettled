@@ -83,6 +83,7 @@ void CyCityPythonInterface5(python::class_<CyCity>& x)
 		.def("getHappinessFromEducation", &CyCity::getHappinessFromEducation, "int ()")
 		.def("getHappinessFromDomesticDemandsFulfilled", &CyCity::getHappinessFromDomesticDemandsFulfilled, "int ()")
 		.def("getHappinessFromTreaties", &CyCity::getHappinessFromTreaties, "int ()")
+		.def("getHeritageMajorityName", &CyCity::getHeritageMajorityName, "wstring () - Menfolk: empty without a majority")
 
 		.def("getUnhappinessFromPopulation", &CyCity::getUnhappinessFromPopulation, "int ()")
 		.def("getUnhappinessFromCrime", &CyCity::getUnhappinessFromCrime, "int ()")

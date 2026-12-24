@@ -3,6 +3,7 @@
 #include "CvGameCoreDLL.h"
 #include "CvTactics.h" // Menfolk
 #include "CvSoldierPay.h" // Menfolk
+#include "CvHeritage.h" // Menfolk
 #include "CvContentLimit.h" // Menfolk
 #include "CvGlobals.h"
 #include "CvArea.h"
@@ -2217,6 +2218,7 @@ void CvPlayer::doTurn()
 
 	CvTactics::announce(getID()); // Menfolk
 	CvSoldierPay::doTurn(getID()); // Menfolk
+	CvHeritage::doPlayerTurn(getID()); // Menfolk
 
 	EXTRA_POWER_CHECK
 
@@ -20319,6 +20321,15 @@ void CvPlayer::doAction(PlayerActionTypes eAction, int iData1, int iData2, int i
 	case PLAYER_ACTION_PAY_SOLDIERS: // Menfolk
 		CvSoldierPay::payByOrder(getID());
 		break;
+	case PLAYER_ACTION_HERITAGE_ANSWER: // Menfolk
+		{
+			CvCity* const pCity = getCity(iData1);
+			if (pCity != NULL)
+			{
+				CvHeritage::answer(*pCity, iData2);
+			}
+		}
+		break;
 	default:
 		FAssertMsg(false, "Unknown action");
 		break;
@@ -23159,7 +23170,6 @@ bool CvPlayer::LbD_try_become_expert(CvUnit* convUnit, int base, int increase, i
 	int workedRounds = convUnit->getLbDrounds();
 	ProfessionTypes lastProfession = convUnit->getLastLbDProfession();
 	ProfessionTypes currentProfession = convUnit->getProfession();
-	EthnicityTypes lastEthnicity = convUnit->getUnitInfo().getEthnicity(); // Ramstormp, PTSD, No Losing Your Roots
 	//getting KI-Modifier
 	int ki_modifier = GC.getLBD_KI_MOD_EXPERT();
 
@@ -23227,7 +23237,7 @@ bool CvPlayer::LbD_try_become_expert(CvUnit* convUnit, int base, int increase, i
 	FAssert(expertUnit != NULL);
 	expertUnit->joinGroup(convUnit->getGroup());
 	expertUnit->convert(convUnit, true);
-	expertUnit->getUnitInfo().setEthnicity(lastEthnicity); // Ramstormp, PTSD, No Losing Your Roots
+	// Ramstormp, PTSD, No Losing Your Roots: see CvUnit::convert
 
 	// AddMessage
 	CvWString szBuffer = gDLL->getText("TXT_KEY_LBD_EXPERT", expertUnit->getUnitInfo().getDescription());

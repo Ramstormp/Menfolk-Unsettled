@@ -3,6 +3,7 @@
 //
 #include "CvGameCoreDLL.h"
 #include "CyCity.h"
+#include "CvHeritage.h" // Menfolk
 #include "CvCity.h"
 #include "CyPlot.h"
 #include "CyArea.h"
@@ -1535,6 +1536,11 @@ int CyCity::getHappinessFromDomesticDemandsFulfilled() const
 	return m_pCity ? m_pCity->getHappinessFromDomesticDemandsFulfilled() : -1;
 }
 
+// Menfolk
+std::wstring CyCity::getHeritageMajorityName() const
+{
+	return m_pCity ? CvHeritage::getMajorityName(*m_pCity) : std::wstring();
+}
 int CyCity::getHappinessFromTreaties() const
 {
 	return m_pCity ? m_pCity->getHappinessFromTreaties() : -1;

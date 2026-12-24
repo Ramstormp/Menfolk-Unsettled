@@ -2081,6 +2081,39 @@
 		<DefineName>MENFOLK_OVERHAUL_TURNS</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
+	<!-- Menfolk: heritage of the colonists, see CvHeritage (1: on), the years of the first arrivals, the smallest colony that wants something, turns between two demands and to keep a promise -->
+	<Define>
+		<DefineName>MENFOLK_HERITAGE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_HERITAGE_YEAR_SWEDE</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_HERITAGE_YEAR_FINN</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_HERITAGE_YEAR_SCANIAN</DefineName>
+		<iDefineIntVal>1658</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_HERITAGE_YEAR_POMERANIAN</DefineName>
+		<iDefineIntVal>1648</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_HERITAGE_MIN_POPULATION</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_HERITAGE_PAUSE</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_HERITAGE_PROMISE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
 	<!-- Menfolk: the pay of professional soldiers in gold per turn (0: none), what of it the AI pays (percent), and the turns without pay until they no longer heal and until they fight worse -->
 	<Define>
 		<DefineName>MENFOLK_PAY_FOOT</DefineName>

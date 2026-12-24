@@ -3116,6 +3116,9 @@ class CvMainInterface:
 				# Robert Surcouf, moved VET NewCapacity
 
 				szBuffer += u"</font>"
+				szHeritage = pHeadSelectedCity.getHeritageMajorityName() # Menfolk
+				if szHeritage:
+					szBuffer += u"<font=2>  " + szHeritage + u"</font>"
 
 				localText.changeTextColor(szBuffer, ColorTypes.COLOR_FONT_CREAM)
 				screen.setText("CityNameText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, xResolution / 2 , CITY_TITLE_BAR_HEIGHT / 12, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_NAME, -1, -1 )

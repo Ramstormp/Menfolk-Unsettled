@@ -37,6 +37,7 @@
 #include "CvShipLoad.h" // Menfolk
 #include "CvHardship.h" // Menfolk
 #include "CvSoldierPay.h" // Menfolk
+#include "CvHeritage.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 
 int shortenID(int iId)
@@ -695,6 +696,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 	if (!bOneLine)
 	{
 		CvSoldierPay::appendUnitHelp(szString, *pUnit); // Menfolk
+		CvHeritage::appendUnitHelp(szString, *pUnit); // Menfolk
 	}
 
 	if (!bOneLine && pUnit->isHullWearing() && pUnit->getHullPercent() < 100 && pUnit->getTeam() == GC.getGameINLINE().getActiveTeam()) // Menfolk
@@ -851,7 +853,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		// WTP, ray, Ethnically correct Population Growth - START
 		if (GLOBAL_DEFINE_ENABLE_ETHICALLY_CORRECT_GROWTH)
 		{
-			EthnicityTypes eEthnicity = pUnit->getUnitInfo().getEthnicity();
+			EthnicityTypes eEthnicity = pUnit->getEthnicity(); // Menfolk
 			if (eEthnicity == ETHNICITY_EUROPEAN)
 			{
 				szString.append(NEWLINE);
@@ -9287,6 +9289,12 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPINESS_TREATIES", info.getTextKeyWide(), iTreatiesHappiness, info.getChar()));
 			szBuffer.append(NEWLINE);
 		}
+		const int iHeritageHappiness = CvHeritage::getHappiness(city, false); // Menfolk
+		if (iHeritageHappiness != 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HAPPINESS_HERITAGE", info.getTextKeyWide(), iHeritageHappiness, info.getChar()));
+			szBuffer.append(NEWLINE);
+		}
 
 		szBuffer.append(SEPARATOR);
 		szBuffer.append(NEWLINE);
@@ -9299,7 +9307,8 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 			+ iLawHappiness
 			+ iEducationHappiness
 			+ iDomesticDemandHappiness
-			+ iTreatiesHappiness;
+			+ iTreatiesHappiness
+			+ iHeritageHappiness; // Menfolk
 		szBuffer.append(gDLL->getText("TXT_KEY_TOTAL_CITY_HAPPINESS", info.getTextKeyWide(), iTotalCityHappiness, info.getChar()));
 	}
 	else if (eYieldType == YIELD_UNHAPPINESS)
@@ -9349,6 +9358,12 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 			szBuffer.append(gDLL->getText("TXT_KEY_UNHAPPINES_TAX_RATE", info.getTextKeyWide(), iTaxRateUnHappiness, info.getChar()));
 			szBuffer.append(NEWLINE);
 		}
+		const int iHeritageUnHappiness = CvHeritage::getHappiness(city, true); // Menfolk
+		if (iHeritageUnHappiness != 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_UNHAPPINESS_HERITAGE", info.getTextKeyWide(), iHeritageUnHappiness, info.getChar()));
+			szBuffer.append(NEWLINE);
+		}
 
 
 		szBuffer.append(SEPARATOR);
@@ -9360,7 +9375,8 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 			+ iSlaveryUnHappiness
 			+ iWarsUnHappiness
 			+ iMissingDefenseUnHappiness
-			+ iTaxRateUnHappiness;
+			+ iTaxRateUnHappiness
+			+ iHeritageUnHappiness; // Menfolk
 		szBuffer.append(gDLL->getText("TXT_KEY_TOTAL_CITY_UNHAPPINESS", info.getTextKeyWide(), iTotalCityUnHappiness, info.getChar()));
 	}
 	// WTP, ray, Happiness - END
@@ -9653,6 +9669,14 @@ int CvGameTextMgr::setCityYieldModifierString(CvWStringBuffer& szBuffer, YieldTy
 		}
 	}
 	// WTP, ray, Improvements give Bonus to their City - PART 2 - END
+
+	const int iHeritageMod = CvHeritage::getYieldModifier(kCity, eYieldType); // Menfolk
+	if (iHeritageMod != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_YIELD", iHeritageMod, info.getChar()));
+		iBaseModifier += iHeritageMod;
+	}
 
 	FAssertMsg(iBaseModifier == kCity.getBaseYieldRateModifier(eYieldType), "Yield Modifier in setProductionHelp does not agree with actual value");
 

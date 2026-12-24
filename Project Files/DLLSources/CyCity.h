@@ -348,6 +348,7 @@ public:
 	int getHappinessFromEducation() const;
 	int getHappinessFromDomesticDemandsFulfilled() const;
 	int getHappinessFromTreaties() const;
+	std::wstring getHeritageMajorityName() const; // Menfolk
 
 	int getUnhappinessFromPopulation() const;
 	int getUnhappinessFromCrime() const;

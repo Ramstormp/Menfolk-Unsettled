@@ -17,6 +17,7 @@
 #include "CvDLLEventReporterIFaceBase.h"
 #include "CvDLLWidgetData.h"
 #include "CvPopupInfo.h"
+#include "CvHeritage.h" // Menfolk
 #include "FProfiler.h"
 
 #include "CvPythonCaller.h"
@@ -3681,6 +3682,7 @@ void CvDLLWidgetData::parsePopulationHelp(const CvWidgetDataStruct &widgetDataSt
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HEARTS_GROWTH", pHeadSelectedCity->getHearts(), pHeadSelectedCity->growthThreshold(), pHeadSelectedCity->getHeartsTurnsLeft())); // Ramstormp, PTSD, Growth from food consumption
 		szBuffer.append(NEWLINE);
+		CvHeritage::appendCityHelp(szBuffer, *pHeadSelectedCity); // Menfolk
 	} // Ramstormp - end
 }
 

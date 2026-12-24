@@ -2625,4 +2625,132 @@
 		<Tag>TXT_KEY_MENFOLK_PAY_UNIT_NO_HEAL</Tag>
 		<English>[COLOR_WARNING_TEXT]Does not heal until paid[COLOR_REVERT]</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SWEDE</Tag>
+		<English>Swedes</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_FINN</Tag>
+		<English>Finns</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SCANIAN</Tag>
+		<English>Scanians</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_POMERANIAN</Tag>
+		<English>Pomeranians</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SWEDE_ONE</Tag>
+		<English>Swede</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_FINN_ONE</Tag>
+		<English>Finn (works %d1%% faster in forests)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SCANIAN_ONE</Tag>
+		<English>Scanian</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_POMERANIAN_ONE</Tag>
+		<English>Pomeranian (as a soldier %d1[ICON_GOLD] less pay)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SWEDE_BONUS</Tag>
+		<English>A Swedish colony: +%d1%% ore and tools</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_FINN_BONUS</Tag>
+		<English>A Finnish colony: +%d1%% lumber and fur</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SCANIAN_BONUS</Tag>
+		<English>A Scanian colony: +%d1%% barley, cattle and pigs, +%d2%% food</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_POMERANIAN_BONUS</Tag>
+		<English>A Pomeranian colony: +%d1%% gold from the domestic market</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_HEADER</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Heritage[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_COUNT</Tag>
+		<English>%s1: %d2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MOOD_GOOD</Tag>
+		<English> [COLOR_POSITIVE_TEXT](pleased, +%d1 happiness for %d2 more turns)[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MOOD_BAD</Tag>
+		<English> [COLOR_WARNING_TEXT](sulking, +%d1 unhappiness for %d2 more turns)[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MOOD_ANGRY</Tag>
+		<English> [COLOR_NEGATIVE_TEXT](furious, working less, +%d1 unhappiness for %d2 more turns)[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MIXED</Tag>
+		<English>A mixed colony: +%d1%% culture</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_NO_MAJORITY</Tag>
+		<English>No bonus: a group needs more than half of the colony, and at least %d1 people</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_PROMISED</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Promised to the %s1: %s2, %d3 turns left[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_TITLE</Tag>
+		<English>The people of %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_WANTS</Tag>
+		<English>The %s1 want this building: %s2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_RULES</Tag>
+		<English>A kept promise gives +%d1 happiness for a long time. Those you refuse sulk for a while (+%d2 unhappiness). A broken promise is worst: +%d3 unhappiness, less work, and somebody may leave.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_PROMISE</Tag>
+		<English>Promise the %s1: %s2 (about %d3 turns to build)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_REFUSE</Tag>
+		<English>Promise nothing</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_KEPT</Tag>
+		<English>The %s1 of %s2 got what you promised (%s3). They are pleased.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_BROKEN</Tag>
+		<English>You broke your promise to the %s1 of %s2 (%s3). They are furious and work less.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_WAITING</Tag>
+		<English>The %s1 of %s2 are still waiting for what you promised: %s3. %d4 turns are left.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_LEFT</Tag>
+		<English>%s1 has had enough of %s2 and moved to %s3.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_YIELD</Tag>
+		<English>[ICON_BULLET]%D1%%%F2 from the heritage of the people</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HAPPINESS_HERITAGE</Tag>
+		<English>[ICON_BULLET]%d2%F3_Icon[TAB]from groups who got what they were promised</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_UNHAPPINESS_HERITAGE</Tag>
+		<English>[ICON_BULLET]%d2%F3_Icon[TAB]from groups who did not get what they wanted</English>
+	</TEXT>
 </Civ4GameText>

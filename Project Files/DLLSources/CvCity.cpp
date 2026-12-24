@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CvContentLimit.h" // Menfolk
+#include "CvHeritage.h" // Menfolk
 #include "CvGlobals.h"
 #include "CvCity.h"
 #include "CvArea.h"
@@ -609,6 +610,7 @@ void CvCity::doTurn()
 			doEntertainmentBuildings(); // R&R, ray, Entertainment Buildings
 			doLbD(); // TAC - LBD - Ray - START
 			doCityHealth(); // R&R, ray, Health
+			CvHeritage::doTurn(*this); // Menfolk
 			// WTP, ray, Happiness - START
 			updateCityHappiness();
 			updateCityUnHappiness();
@@ -3768,8 +3770,41 @@ void CvCity::setPopulation(int iNewValue)
 
 static const int WTP_AUTO_ASSIGN_TARGET_POPULATION = 5;
 
+// Menfolk
+int CvCity::getHeritageMajority() const
+{
+	if (m_iHeritageMajority == CvHeritage::MAJORITY_UNKNOWN)
+	{
+		m_iHeritageMajority = CvHeritage::countMajority(*this);
+	}
+	return m_iHeritageMajority;
+}
+
+int CvCity::getHeritageState(int iState) const
+{
+	return iState >= 0 && iState < static_cast<int>(m_aiHeritageState.size()) ? m_aiHeritageState[iState] : 0;
+}
+
+void CvCity::setHeritageState(int iState, int iValue)
+{
+	if (m_aiHeritageState.size() < CvHeritage::NUM_STATES)
+	{
+		m_aiHeritageState.resize(CvHeritage::NUM_STATES, 0);
+	}
+	m_aiHeritageState[iState] = iValue;
+}
+
+// (the people, their mood or both are no longer what they were)
+void CvCity::updateHeritage()
+{
+	m_iHeritageMajority = CvHeritage::MAJORITY_UNKNOWN;
+	GET_PLAYER(getOwnerINLINE()).invalidateYieldRankCache();
+	setYieldRateDirty();
+}
+
 void CvCity::updatePopulation(int iOldPopulation)
 {
+	m_iHeritageMajority = CvHeritage::MAJORITY_UNKNOWN; // Menfolk
 	GET_PLAYER(getOwnerINLINE()).invalidatePopulationRankCache();
 
 	if (getPopulation() > getHighestPopulation())
@@ -4792,6 +4827,8 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra) const
 	}
 
 	iModifier += iExtra;
+
+	iModifier += CvHeritage::getYieldModifier(*this, eIndex); // Menfolk
 
 	// WTP, ray, Improvements give Bonus to their City - START
 	if (eIndex == YIELD_CROSSES)
@@ -8148,6 +8185,7 @@ void CvCity::doYields()
 
 	// WTP, ray, Domestic Market Profit Modifier - START
 	int iDomesticMarketProfitModifierInPercent = GET_PLAYER(getOwnerINLINE()).getTotalPlayerDomesticMarketProfitModifierInPercent();
+	iDomesticMarketProfitModifierInPercent += CvHeritage::getTradeModifier(*this); // Menfolk
 	// WTP, ray, Domestic Market Profit Modifier - END
 
 	// R&R, ray, adjustment Domestic Markets
@@ -11523,6 +11561,7 @@ void CvCity::updateCityHappiness()
 	iTotalCityHappiness += getHappinessFromEducation();
 	iTotalCityHappiness += getHappinessFromDomesticDemandsFulfilled();
 	iTotalCityHappiness += getHappinessFromTreaties();
+	iTotalCityHappiness += CvHeritage::getHappiness(*this, false); // Menfolk
 
 	setCityHappiness(iTotalCityHappiness);
 }
@@ -11556,6 +11595,7 @@ void CvCity::updateCityUnHappiness()
 	iTotalCityUnHappiness += getUnhappinessFromWars();
 	iTotalCityUnHappiness += getUnhappinessFromMissingDefense();
 	iTotalCityUnHappiness += getUnhappinessFromTaxRate();
+	iTotalCityUnHappiness += CvHeritage::getHappiness(*this, true); // Menfolk
 
 	setCityUnHappiness(iTotalCityUnHappiness);
 }
@@ -13349,7 +13389,7 @@ UnitClassTypes CvCity::bestGrowthUnitClass() const
 	for (uint i = 0; i < m_aPopulationUnits.size(); ++i)
 	{
 		CvUnit* pLoopUnit = m_aPopulationUnits[i];
-		EthnicityTypes eEthnicityInsideCity = pLoopUnit->getUnitInfo().getEthnicity();
+		EthnicityTypes eEthnicityInsideCity = pLoopUnit->getEthnicity();
 		CitizenStatusTypes eCitizenStatusInsideCity = pLoopUnit->getUnitInfo().getCitizenStatus();
 
 		ethnicityCounts[eEthnicityInsideCity]++;
@@ -13364,7 +13404,7 @@ UnitClassTypes CvCity::bestGrowthUnitClass() const
 
 		if (pLoopUnit2 != NULL && pLoopUnit2->getOwnerINLINE() == getOwnerINLINE())
 		{
-			EthnicityTypes eEthnicityCityPlot = pLoopUnit2->getUnitInfo().getEthnicity();
+			EthnicityTypes eEthnicityCityPlot = pLoopUnit2->getEthnicity();
 			CitizenStatusTypes eCitizenStatusCityPlot = pLoopUnit2->getUnitInfo().getCitizenStatus();
 
 			ethnicityCounts[eEthnicityCityPlot]++;
@@ -13631,7 +13671,6 @@ bool CvCity::educateStudent(int iUnitId, UnitTypes eUnit)
 {
 
 	CvUnit* pUnit = getPopulationUnitById(iUnitId);
-	EthnicityTypes eEthnicity = pUnit->getUnitInfo().getEthnicity(); // Ramstormp, PTSD, No Losing Your Roots
 	if (pUnit == NULL)
 	{
 		return false;
@@ -13654,7 +13693,7 @@ bool CvCity::educateStudent(int iUnitId, UnitTypes eUnit)
 	CvUnit* pLearnUnit = GET_PLAYER(getOwnerINLINE()).initUnit(eUnit, NO_PROFESSION, pUnit->getX_INLINE(), pUnit->getY_INLINE(), pUnit->AI_getUnitAIType());
 	FAssert(pLearnUnit != NULL);
 	pLearnUnit->convert(pUnit, true);
-	pLearnUnit->getUnitInfo().setEthnicity(eEthnicity); // Ramstormp, PTSD, No Losing Your Roots
+	// Ramstormp, PTSD, No Losing Your Roots: see CvUnit::convert
 	OOS_LOG_3("Newly educated unit", CvString(getName()).c_str(), getTypeStr(eUnit));
 
 	// TAC - EDUCATION COST SYSTEM - koma13, KingMB, Netbandit - 23.11.09 - START

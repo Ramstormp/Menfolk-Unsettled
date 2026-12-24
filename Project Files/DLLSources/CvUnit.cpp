@@ -38,6 +38,7 @@
 #include "CvShipLoad.h" // Menfolk
 #include "CvHardship.h" // Menfolk
 #include "CvSoldierPay.h" // Menfolk
+#include "CvHeritage.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 /* // Ramstormp, PTSD, Tactics
 // --- single-child promotion cache (local to this .cpp) ---
@@ -359,6 +360,8 @@ void CvUnit::init(int iID, UnitTypes eUnit, ProfessionTypes eProfession, UnitAIT
 
 	// TAC - Great General Names - Ray - END
 
+	CvHeritage::assign(*this, initCoord.plot()); // Menfolk
+
 	setGameTurnCreated(GC.getGameINLINE().getGameTurn());
 
 	GC.getGameINLINE().incrementUnitCreatedCount(getUnitType());
@@ -444,6 +447,12 @@ void CvUnit::uninit()
 {
 }
 
+// Menfolk
+EthnicityTypes CvUnit::getEthnicity() const
+{
+	return m_iEthnicity >= 0 ? (EthnicityTypes)m_iEthnicity : getUnitInfo().getEthnicity();
+}
+
 
 // FUNCTION: reset()
 // Initializes data members that are serialized.
@@ -496,6 +505,12 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 	setDisease(pUnit->getDisease(), pUnit->getDiseaseTurns()); // Menfolk
 	setTactic(pUnit->getTactic(), pUnit->getTacticPhase()); // Menfolk
 	setBackPay(pUnit->getBackPay(), pUnit->getUnpaidTurns()); // Menfolk
+	setHeritage(pUnit->getHeritage()); // Menfolk
+	// Menfolk: No Losing Your Roots: who learns a trade stays who he is. It was written into the unit info, that is to everybody of that trade
+	if (getUnitInfo().getEthnicity() == ETHNICITY_EUROPEAN && pUnit->getEthnicity() != NO_ETHNICITY)
+	{
+		m_iEthnicity = pUnit->getEthnicity();
+	}
 	setDamage(pUnit->getDamage());
 	setMoves(pUnit->getMoves());
 	setYieldStored(pUnit->getYieldStored());
@@ -10768,6 +10783,7 @@ int CvUnit::workRate(bool bMax) const
 			}
 		}			//Schmiddie, added Pioneer Speed modifier for Terraformer Trait
 	}
+	iRate += iRate * CvHeritage::getWorkModifier(*this) / 100; // Menfolk
 	return iRate;
 }
 
@@ -19612,7 +19628,7 @@ int CvUnit::getForcedLaborFactor() const
 
 int CvUnit::getDiscriminationFactor() const
 {
-	EthnicityTypes eEthnicity = getUnitInfo().getEthnicity();
+	EthnicityTypes eEthnicity = getEthnicity(); // Menfolk
 	if (getOwnerR().isNative())
 	{
 		if (eEthnicity == ETHNICITY_INDIO)

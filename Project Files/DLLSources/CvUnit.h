@@ -801,6 +801,9 @@ public:
 	int getDiseaseTurns() const { return m_iDiseaseTurns; } // since it broke out, or in the colony without it
 	void setDisease(int iDisease, int iTurns) { m_iDisease = iDisease; m_iDiseaseTurns = iTurns; }
 	// Menfolk: the pay of professional soldiers, see CvSoldierPay
+	int getHeritage() const { return m_iHeritage; } // Menfolk: see CvHeritage
+	void setHeritage(int iHeritage) { m_iHeritage = iHeritage; }
+	EthnicityTypes getEthnicity() const; // Menfolk: of this person (the unit info only knows what is usual)
 	int getBackPay() const { return m_iBackPay; }
 	int getUnpaidTurns() const { return m_iUnpaidTurns; }
 	void setBackPay(int iGold, int iTurns) { m_iBackPay = iGold; m_iUnpaidTurns = iTurns; }
@@ -1018,6 +1021,8 @@ protected:
 	int m_iHullWear; // Menfolk: tenths of a percent
 	int m_iDisease; // Menfolk: CvHardship::DiseaseStates
 	int m_iDiseaseTurns; // Menfolk
+	int m_iHeritage; // Menfolk
+	int m_iEthnicity; // Menfolk: -1: that of the unit type
 	int m_iBackPay; // Menfolk: gold
 	int m_iUnpaidTurns; // Menfolk
 	int m_iLoadedTurn; // Menfolk: the turn of the next two

@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvSoldierPay.h"
+#include "CvHeritage.h" // Menfolk
 #include "CvUnitAI.h"
 #include "CvCity.h"
 #include "CvPlayerAI.h"
@@ -70,7 +71,8 @@ int CvSoldierPay::getClassRate(UnitClassTypes eUnitClass)
 
 int CvSoldierPay::getRate(const CvUnit& kUnit)
 {
-	const int iRate = getClassRate(kUnit.getUnitClassType());
+	const int iClassRate = getClassRate(kUnit.getUnitClassType());
+	const int iRate = iClassRate > 0 ? std::max(1, iClassRate - CvHeritage::getPayDiscount(kUnit)) : 0;
 	if (iRate == 0)
 	{
 		return 0;

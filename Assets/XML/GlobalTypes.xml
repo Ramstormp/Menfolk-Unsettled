@@ -226,6 +226,7 @@
 		<!-- OOS hunting tools END -->
 		<ButtonPopupType>BUTTONPOPUP_TRANSPORT_TO_MENU</ButtonPopupType> <!-- WTP-Resettled -->
 		<ButtonPopupType>BUTTONPOPUP_ASSIGN_JOB_MENU</ButtonPopupType> <!-- WTP-Resettled -->
+		<ButtonPopupType>BUTTONPOPUP_HERITAGE</ButtonPopupType> <!-- Menfolk -->
 	</ButtonPopupTypes>
 	<WidgetTypes>
 		<!-- vanilla widgets are script inserted to ensure exe compatibility -->

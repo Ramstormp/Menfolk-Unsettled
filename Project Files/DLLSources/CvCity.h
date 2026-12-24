@@ -812,6 +812,12 @@ public:
 	// WTP: the colony takes colonists of the job automation (switch of the city screen, off by default)
 	int getPlacementOutput(int iUnitId, int iPlotIndex, SpecialBuildingTypes eSpecialBuilding) const; // Menfolk
 	int getBestPlacement(int iUnitId, bool bLand) const; // Menfolk
+	// Menfolk: see CvHeritage
+	int getHeritageMajority() const;
+	bool hasHeritageState() const { return !m_aiHeritageState.empty(); }
+	int getHeritageState(int iState) const;
+	void setHeritageState(int iState, int iValue);
+	void updateHeritage();
 	bool isDomesticMarketKept(YieldTypes eYield) const { return m_em_bDomesticMarketKeep.get(eYield); } // Menfolk: not sold on the domestic market
 	bool isAutoAssignTarget() const { return m_bAutoAssignTarget; }
 	void setAutoAssignTarget(bool bNewValue) { m_bAutoAssignTarget = bNewValue; }
@@ -872,6 +878,8 @@ protected:
 	int m_iLastDefenseDamage;
 	int m_iOccupationTimer;
 	int m_iAbandonedTurns; // Menfolk
+	std::vector<int> m_aiHeritageState; // Menfolk: CvHeritage::StateTypes, empty: all 0
+	mutable int m_iHeritageMajority; // Menfolk: cache
 	int m_iSlaveEmancipationPendingUnrest; // WTP, Slave Emancipation
 	int m_iForeignBuildingBurnTimer;
 	int m_iCultureUpdateTimer;
