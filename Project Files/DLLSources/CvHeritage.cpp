@@ -51,12 +51,12 @@ static const int MIN_GROUP = 2; // people who can want something
 static const int TRADE_BONUS = 10;
 static const int MIXED_CULTURE_BONUS = 10;
 static const int FOREST_WORK_BONUS = 25;
-static const int ANGRY_WORK_LOSS = 20;
-static const int MOOD_KEPT = 3;
+// moods: what a group makes of its own is changed by so many percent
+static const int MOOD_KEPT = 15;
 static const int MOOD_KEPT_TURNS = 30;
-static const int MOOD_BROKEN = -3;
+static const int MOOD_BROKEN = -20;
 static const int MOOD_BROKEN_TURNS = 20;
-static const int MOOD_REFUSED = -1;
+static const int MOOD_REFUSED = -10;
 static const int MOOD_REFUSED_TURNS = 10;
 static const int MAX_BUILD_TURNS = 40; // nobody asks for what takes longer
 
@@ -197,6 +197,96 @@ int CvHeritage::countMajority(const CvCity& kCity)
 	return iGroups >= 2 ? MAJORITY_MIXED : NO_HERITAGE;
 }
 
+// what this inhabitant makes of a yield, before all modifiers (as in CvCityYields)
+static int getOutput(const CvCity& kCity, const CvUnit& kUnit, YieldTypes eYield)
+{
+	const ProfessionTypes eProfession = kUnit.getProfession();
+	if (eProfession == NO_PROFESSION)
+	{
+		return 0;
+	}
+	const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+	if (kProfession.isWorkPlot())
+	{
+		const CvPlot* pPlot = kCity.getPlotWorkedByUnit(&kUnit);
+		return pPlot != NULL ? std::max(0, pPlot->getYield(eYield)) : 0;
+	}
+	for (int i = 0; i < std::min(2, kProfession.getNumYieldsProduced()); ++i)
+	{
+		if (kProfession.getYieldsProduced(i) == eYield)
+		{
+			return kCity.getProfessionOutput(eProfession, &kUnit);
+		}
+	}
+	return 0;
+}
+
+// the moods of the groups as a percentage of all the colony makes of this yield: each counts only for the work of its own people
+static int getMoodModifier(const CvCity& kCity, YieldTypes eYield)
+{
+	int aiMoods[CvHeritage::NUM_HERITAGES];
+	bool bAny = false;
+	for (int i = 0; i < CvHeritage::NUM_HERITAGES; ++i)
+	{
+		aiMoods[i] = kCity.getHeritageState(CvHeritage::STATE_MOOD + i);
+		bAny = bAny || aiMoods[i] != 0;
+	}
+	if (!bAny)
+	{
+		return 0;
+	}
+	int iSum = 0;
+	for (int i = 0; i < kCity.getPopulation(); ++i)
+	{
+		const CvUnit* pUnit = kCity.getPopulationUnitByIndex(i);
+		if (pUnit != NULL && pUnit->getHeritage() >= 0 && pUnit->getHeritage() < CvHeritage::NUM_HERITAGES && aiMoods[pUnit->getHeritage()] != 0)
+		{
+			iSum += aiMoods[pUnit->getHeritage()] * getOutput(kCity, *pUnit, eYield);
+		}
+	}
+	const int iTotal = iSum != 0 ? kCity.yields().getBaseRawYieldProduced(eYield) : 0;
+	if (iTotal <= 0)
+	{
+		return 0;
+	}
+	// (all is rounded down: without this a few pleased people would make nothing more)
+	return iSum > 0 ? std::max(iSum / iTotal, (100 + iTotal - 1) / iTotal) : iSum / iTotal;
+}
+
+// the two goods most of a group work on: lumber and fur
+static CvWString getWork(const CvCity& kCity, int iHeritage)
+{
+	int aiYields[NUM_YIELD_TYPES] = { 0 };
+	for (int i = 0; i < kCity.getPopulation(); ++i)
+	{
+		const CvUnit* pUnit = kCity.getPopulationUnitByIndex(i);
+		if (pUnit != NULL && pUnit->getHeritage() == iHeritage)
+		{
+			for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
+			{
+				aiYields[eYield] += getOutput(kCity, *pUnit, eYield);
+			}
+		}
+	}
+	CvWString szWork;
+	for (int i = 0; i < 2; ++i)
+	{
+		const int iBest = std::max_element(aiYields, aiYields + NUM_YIELD_TYPES) - aiYields;
+		if (aiYields[iBest] <= 0)
+		{
+			break;
+		}
+		aiYields[iBest] = 0;
+		if (!szWork.empty())
+		{
+			szWork += L", ";
+		}
+		const CvYieldInfo& kYield = GC.getYieldInfo((YieldTypes)iBest);
+		szWork += CvWString::format(L"%c %s", kYield.getChar(), kYield.getDescription());
+	}
+	return szWork.empty() ? gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_NO_WORK") : szWork;
+}
+
 int CvHeritage::getYieldModifier(const CvCity& kCity, YieldTypes eYield)
 {
 	const int iMajority = kCity.getHeritageMajority();
@@ -230,45 +320,13 @@ int CvHeritage::getYieldModifier(const CvCity& kCity, YieldTypes eYield)
 		iModifier += MIXED_CULTURE_BONUS;
 	}
 
-	// a group whose promise was broken works less
-	if (kCity.hasHeritageState() && (eYield == YIELD_HAMMERS || GC.getYieldInfo(eYield).isCargo()))
-	{
-		for (int i = 0; i < NUM_HERITAGES; ++i)
-		{
-			if (kCity.getHeritageState(STATE_MOOD + i) <= MOOD_BROKEN)
-			{
-				int aiCount[NUM_HERITAGES];
-				countPeople(kCity, aiCount);
-				iModifier -= ANGRY_WORK_LOSS * aiCount[i] / std::max(1, kCity.getPopulation());
-			}
-		}
-	}
+	iModifier += getMoodModifier(kCity, eYield);
 	return iModifier;
 }
 
 int CvHeritage::getTradeModifier(const CvCity& kCity)
 {
 	return kCity.getHeritageMajority() == HERITAGE_POMERANIAN ? TRADE_BONUS : 0;
-}
-
-int CvHeritage::getHappiness(const CvCity& kCity, bool bUnhappy)
-{
-	if (!kCity.hasHeritageState())
-	{
-		return 0;
-	}
-	int aiCount[NUM_HERITAGES];
-	countPeople(kCity, aiCount);
-	int iTotal = 0;
-	for (int i = 0; i < NUM_HERITAGES; ++i)
-	{
-		const int iMood = kCity.getHeritageState(STATE_MOOD + i);
-		if (aiCount[i] > 0 && iMood != 0 && (iMood < 0) == bUnhappy)
-		{
-			iTotal += abs(iMood);
-		}
-	}
-	return iTotal;
 }
 
 int CvHeritage::getWorkModifier(const CvUnit& kUnit)
@@ -611,6 +669,8 @@ bool CvHeritage::launchPopup(CvPopup* pPopup, const CvCity* pCity)
 	}
 	CvDLLInterfaceIFaceBase* pInterface = gDLL->getInterfaceIFace();
 	CvWString szBody;
+	int aiCount[NUM_HERITAGES];
+	countPeople(*pCity, aiCount);
 	int aiHeritages[2];
 	BuildingTypes aeBuildings[2];
 	for (int i = 0; i < 2; ++i)
@@ -623,14 +683,14 @@ bool CvHeritage::launchPopup(CvPopup* pPopup, const CvCity* pCity)
 			{
 				szBody += L"\n";
 			}
-			szBody += gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_WANTS", getName(aiHeritages[i]).GetCString(), GC.getBuildingInfo(aeBuildings[i]).getTextKeyWide());
+			szBody += gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_WANTS", getName(aiHeritages[i]).GetCString(), GC.getBuildingInfo(aeBuildings[i]).getTextKeyWide(), aiCount[aiHeritages[i]], getWork(*pCity, aiHeritages[i]).GetCString());
 		}
 	}
 	if (szBody.empty())
 	{
 		return false;
 	}
-	szBody += L"\n\n" + gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_RULES", MOOD_KEPT, -MOOD_REFUSED, -MOOD_BROKEN);
+	szBody += L"\n\n" + gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_RULES", MOOD_KEPT, MOOD_KEPT_TURNS, -MOOD_REFUSED, MOOD_REFUSED_TURNS, -MOOD_BROKEN, MOOD_BROKEN_TURNS);
 	pInterface->popupSetHeaderString(pPopup, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_TITLE", pCity->getNameKey()));
 	pInterface->popupSetBodyString(pPopup, szBody);
 	for (int i = 0; i < 2; ++i)
@@ -672,7 +732,7 @@ void CvHeritage::appendCityHelp(CvWStringBuffer& szBuffer, const CvCity& kCity)
 			continue;
 		}
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_COUNT", getName(i).GetCString(), aiCount[i]));
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_COUNT", getName(i).GetCString(), aiCount[i], getWork(kCity, i).GetCString()));
 		const int iMood = kCity.getHeritageState(STATE_MOOD + i);
 		if (iMood != 0)
 		{

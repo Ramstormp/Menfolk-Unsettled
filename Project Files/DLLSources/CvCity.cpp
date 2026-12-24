@@ -11561,7 +11561,6 @@ void CvCity::updateCityHappiness()
 	iTotalCityHappiness += getHappinessFromEducation();
 	iTotalCityHappiness += getHappinessFromDomesticDemandsFulfilled();
 	iTotalCityHappiness += getHappinessFromTreaties();
-	iTotalCityHappiness += CvHeritage::getHappiness(*this, false); // Menfolk
 
 	setCityHappiness(iTotalCityHappiness);
 }
@@ -11595,7 +11594,6 @@ void CvCity::updateCityUnHappiness()
 	iTotalCityUnHappiness += getUnhappinessFromWars();
 	iTotalCityUnHappiness += getUnhappinessFromMissingDefense();
 	iTotalCityUnHappiness += getUnhappinessFromTaxRate();
-	iTotalCityUnHappiness += CvHeritage::getHappiness(*this, true); // Menfolk
 
 	setCityUnHappiness(iTotalCityUnHappiness);
 }

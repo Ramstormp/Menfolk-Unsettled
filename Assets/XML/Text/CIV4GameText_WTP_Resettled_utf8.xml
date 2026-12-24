@@ -2679,19 +2679,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_COUNT</Tag>
-		<English>%s1: %d2</English>
+		<English>%s1: %d2 (%s3)</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_MOOD_GOOD</Tag>
-		<English> [COLOR_POSITIVE_TEXT](pleased, +%d1 happiness for %d2 more turns)[COLOR_REVERT]</English>
+		<English> [COLOR_POSITIVE_TEXT]pleased: +%d1%% of what they make, %d2 more turns[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_MOOD_BAD</Tag>
-		<English> [COLOR_WARNING_TEXT](sulking, +%d1 unhappiness for %d2 more turns)[COLOR_REVERT]</English>
+		<English> [COLOR_WARNING_TEXT]sulking: -%d1%% of what they make, %d2 more turns[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_MOOD_ANGRY</Tag>
-		<English> [COLOR_NEGATIVE_TEXT](furious, working less, +%d1 unhappiness for %d2 more turns)[COLOR_REVERT]</English>
+		<English> [COLOR_NEGATIVE_TEXT]furious: -%d1%% of what they make, %d2 more turns[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_MIXED</Tag>
@@ -2711,11 +2711,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_WANTS</Tag>
-		<English>The %s1 want this building: %s2</English>
+		<English>The %s1 want this building: %s2[NEWLINE]They are %d3 people. Main work: %s4</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_RULES</Tag>
-		<English>A kept promise gives +%d1 happiness for a long time. Those you refuse sulk for a while (+%d2 unhappiness). A broken promise is worst: +%d3 unhappiness, less work, and somebody may leave.</English>
+		<English>This changes only what the people of that group make themselves:[NEWLINE][ICON_BULLET]Promise kept: +%d1%% for %d2 turns[NEWLINE][ICON_BULLET]Refused: -%d3%% for %d4 turns[NEWLINE][ICON_BULLET]Promise broken: -%d5%% for %d6 turns, and somebody may leave</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_PROMISE</Tag>
@@ -2727,7 +2727,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_KEPT</Tag>
-		<English>The %s1 of %s2 got what you promised (%s3). They are pleased.</English>
+		<English>The %s1 of %s2 got what you promised (%s3). They are pleased and work harder.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_BROKEN</Tag>
@@ -2746,11 +2746,7 @@
 		<English>[ICON_BULLET]%D1%%%F2 from the heritage of the people</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_HAPPINESS_HERITAGE</Tag>
-		<English>[ICON_BULLET]%d2%F3_Icon[TAB]from groups who got what they were promised</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_UNHAPPINESS_HERITAGE</Tag>
-		<English>[ICON_BULLET]%d2%F3_Icon[TAB]from groups who did not get what they wanted</English>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_NO_WORK</Tag>
+		<English>nothing</English>
 	</TEXT>
 </Civ4GameText>

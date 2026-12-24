@@ -5,7 +5,7 @@ class CvPopup;
 // Menfolk: where in the mother country the colonists come from (a trial: Sweden only, see aHeritages in the .cpp for the list).
 // Every European colonist has a heritage for life (CvUnit::getHeritage), a child takes after the people of the colony it is born in.
 // A group that is more than half of a colony gives it a bonus, and now and then the two largest groups each want a building:
-// the player promises one of them, or refuses both. Kept promises please the group, broken ones make it work less, and somebody leaves.
+// the player promises one of them, or refuses both. A pleased group makes more of what it works on, a refused one less, and after a broken promise somebody leaves.
 // The numbers and years are in GlobalDefinesAlt.xml (MENFOLK_HERITAGE_...).
 class CvHeritage
 {
@@ -47,7 +47,6 @@ public:
 	static int countMajority(const CvCity& kCity); // (slow, use CvCity::getHeritageMajority)
 	static int getYieldModifier(const CvCity& kCity, YieldTypes eYield); // percent
 	static int getTradeModifier(const CvCity& kCity); // percent, domestic market
-	static int getHappiness(const CvCity& kCity, bool bUnhappy);
 	static int getWorkModifier(const CvUnit& kUnit); // percent
 	static int getPayDiscount(const CvUnit& kUnit); // gold per turn
 

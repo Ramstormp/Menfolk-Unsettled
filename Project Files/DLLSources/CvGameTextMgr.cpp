@@ -9289,12 +9289,6 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPINESS_TREATIES", info.getTextKeyWide(), iTreatiesHappiness, info.getChar()));
 			szBuffer.append(NEWLINE);
 		}
-		const int iHeritageHappiness = CvHeritage::getHappiness(city, false); // Menfolk
-		if (iHeritageHappiness != 0)
-		{
-			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HAPPINESS_HERITAGE", info.getTextKeyWide(), iHeritageHappiness, info.getChar()));
-			szBuffer.append(NEWLINE);
-		}
 
 		szBuffer.append(SEPARATOR);
 		szBuffer.append(NEWLINE);
@@ -9307,8 +9301,7 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 			+ iLawHappiness
 			+ iEducationHappiness
 			+ iDomesticDemandHappiness
-			+ iTreatiesHappiness
-			+ iHeritageHappiness; // Menfolk
+			+ iTreatiesHappiness;
 		szBuffer.append(gDLL->getText("TXT_KEY_TOTAL_CITY_HAPPINESS", info.getTextKeyWide(), iTotalCityHappiness, info.getChar()));
 	}
 	else if (eYieldType == YIELD_UNHAPPINESS)
@@ -9358,12 +9351,6 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 			szBuffer.append(gDLL->getText("TXT_KEY_UNHAPPINES_TAX_RATE", info.getTextKeyWide(), iTaxRateUnHappiness, info.getChar()));
 			szBuffer.append(NEWLINE);
 		}
-		const int iHeritageUnHappiness = CvHeritage::getHappiness(city, true); // Menfolk
-		if (iHeritageUnHappiness != 0)
-		{
-			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_UNHAPPINESS_HERITAGE", info.getTextKeyWide(), iHeritageUnHappiness, info.getChar()));
-			szBuffer.append(NEWLINE);
-		}
 
 
 		szBuffer.append(SEPARATOR);
@@ -9375,8 +9362,7 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 			+ iSlaveryUnHappiness
 			+ iWarsUnHappiness
 			+ iMissingDefenseUnHappiness
-			+ iTaxRateUnHappiness
-			+ iHeritageUnHappiness; // Menfolk
+			+ iTaxRateUnHappiness;
 		szBuffer.append(gDLL->getText("TXT_KEY_TOTAL_CITY_UNHAPPINESS", info.getTextKeyWide(), iTotalCityUnHappiness, info.getChar()));
 	}
 	// WTP, ray, Happiness - END
