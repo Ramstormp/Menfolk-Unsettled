@@ -35,6 +35,7 @@
 #include "CvSeaworthy.h" // Menfolk
 #include "CvSpoilage.h" // Menfolk
 #include "CvShipLoad.h" // Menfolk
+#include "CvHardship.h" // Menfolk
 
 int shortenID(int iId)
 {
@@ -688,6 +689,8 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		}
     }
 
+	CvHardship::appendUnitHelp(szString, *pUnit); // Menfolk
+
 	// Menfolk: what healing costs the player
 	if (!bOneLine && pUnit->isHurt() && pUnit->getHealCost() > 0 && pUnit->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer() && pUnit->plot() != NULL)
 	{
@@ -717,6 +720,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 				szTempBuffer = NEWLINE + gDLL->getText("TXT_KEY_UNIT_CARGO_SPACE", pUnit->cargoSpace());
 			}
 			szString.append(szTempBuffer);
+			CvHardship::appendShipHelp(szString, *pUnit); // Menfolk
 			CvShipLoad::appendShipHelp(szString, *pUnit); // Menfolk
 			CvSpoilage::appendShipHelp(szString, *pUnit); // Menfolk
 
@@ -9906,6 +9910,7 @@ void CvGameTextMgr::setCitizenHelp(CvWStringBuffer &szString, const CvCity& kCit
 		szString.append(gDLL->getText("TXT_KEY_CITIZEN_HELP_UNIT_NAME_DISPLAY", kUnit.getNameKey()));
 	}
 	// WTP, ray, showing Profession Name in Citizen Help instead of Unit Name - START
+	CvHardship::appendUnitHelp(szString, kUnit); // Menfolk
 
 	PlayerTypes ePlayer = kCity.getOwnerINLINE();
 	if (ePlayer == NO_PLAYER)

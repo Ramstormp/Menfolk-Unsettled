@@ -32,6 +32,7 @@
 
 #include "CvSavegame.h"
 #include "BetterBTSAI.h"
+#include "CvHardship.h" // Menfolk
 
 // Public Functions...
 
@@ -3434,6 +3435,8 @@ int CvCity::getProfessionOutput(ProfessionTypes eProfession, const CvUnit* pUnit
 			}
 		}
 	}
+
+	iProfessionOutput = CvHardship::getOutput(pUnit, iProfessionOutput); // Menfolk
 
 	// WTP, ray, fix for Milk producing Cattle from thin air - START
 	// case for e.g. Milk

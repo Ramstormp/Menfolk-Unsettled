@@ -274,5 +274,12 @@
 			<bDefault>0</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_DISEASE_AND_HARDSHIP</Type>
+			<Description>TXT_KEY_GAMEOPTION_DISEASE_AND_HARDSHIP</Description>
+			<Help>TXT_KEY_GAMEOPTION_DISEASE_AND_HARDSHIP_HELP</Help>
+			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
 </GameOptionInfos>
 </Civ4GameOptionInfos>

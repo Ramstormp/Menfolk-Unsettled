@@ -2663,7 +2663,7 @@ class CvMainInterface:
 
 		iMostCargo = 2
 		for pShip in apShips:
-			iMostCargo = max(iMostCargo, pShip.cargoSpace())
+			iMostCargo = max(iMostCargo, pShip.getHoldCells())
 		iMostOrders = len(SHIP_ORDERS_LEFT)
 		for pShip in apShips:
 			iOrders = len(SHIP_ORDERS_LEFT)
@@ -2720,7 +2720,7 @@ class CvMainInterface:
 
 			# the picture: the ship lies on the water, which goes on below the hold
 			iInnerY = iY + iHead + iGap
-			iCellRows = (pShip.cargoSpace() + iMostInRow - 1) / iMostInRow
+			iCellRows = (pShip.getHoldCells() + iMostInRow - 1) / iMostInRow
 			if bWide:
 				iWater = iInnerY + (iHeight - iHead - iGap * 2) * 88 / 100
 				iPictureX = iX + iGap / 2
@@ -2741,7 +2741,7 @@ class CvMainInterface:
 				self.addShipPicture(screen, "ShipPicture" + str(i), pShip.getFullLengthIcon(), iPictureX + (iPicture - iSize / 2) / 2, iWater - iSize * 86 / 100 - (iPicture - iSize) / 4, iSize / 2, iSize, None, -1)
 
 			# the hold
-			iCells = pShip.cargoSpace()
+			iCells = pShip.getHoldCells()
 			iInRow = min(iCells, iMostInRow)
 			iCellX = iHoldX + (iHold - iInRow * (iCell + 2)) / 2
 			for j in range(iCells):
@@ -4279,7 +4279,7 @@ class CvMainInterface:
 			if not pTransport.isNone() and pTransport.getID() == self.iShownShip:
 				apCargo.append(pUnit)
 		self.tShownHold = tuple([(pUnit.getID(), pUnit.getYieldStored()) for pUnit in apCargo])
-		iSpace = max(1, pShown.cargoSpace())
+		iSpace = max(1, pShown.getHoldCells())
 		iHoldX = iX + iIcon + 12
 		iHoldWidth = iWidth - iIcon - 14
 		iHoldHeight = iHeight

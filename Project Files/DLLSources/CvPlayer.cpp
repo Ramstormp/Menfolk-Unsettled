@@ -38,6 +38,7 @@
 #include "CvSavegame.h"
 #include "BetterBTSAI.h"
 #include "CvShipLoad.h" // Menfolk
+#include "CvHardship.h" // Menfolk
 
 #include <algorithm>
 #include <numeric>
@@ -2507,6 +2508,8 @@ void CvPlayer::doTurnUnits()
 	{
 		pLoopSelectionGroup->doTurn();
 	}
+
+	CvHardship::doTurn(*this); // Menfolk
 
 
 	if (getParent() != NO_PLAYER)

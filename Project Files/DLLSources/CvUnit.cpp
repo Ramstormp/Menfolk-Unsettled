@@ -36,6 +36,7 @@
 #include "CvSeaworthy.h" // Menfolk
 #include "CvSpoilage.h" // Menfolk
 #include "CvShipLoad.h" // Menfolk
+#include "CvHardship.h" // Menfolk
 /* // Ramstormp, PTSD, Tactics
 // --- single-child promotion cache (local to this .cpp) ---
 static std::vector<PromotionTypes> s_singleChildPromotionMap;
@@ -490,6 +491,7 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 	CvUnit* pLoopUnit;
 
 	setGameTurnCreated(pUnit->getGameTurnCreated());
+	setDisease(pUnit->getDisease(), pUnit->getDiseaseTurns()); // Menfolk
 	setDamage(pUnit->getDamage());
 	setMoves(pUnit->getMoves());
 	setYieldStored(pUnit->getYieldStored());
@@ -5284,7 +5286,7 @@ bool CvUnit::canLoadUnit(const CvUnit* pTransport, const CvPlot* pPlot, bool bCh
 	}
 
 	// PatchMod: Berth size START
-	if (pTransport->cargoSpaceAvailable(getSpecialUnitType(), getDomainType()) < getUnitInfo().getBerthSize())
+	if (CvHardship::getFreeSlots(*pTransport, *this) < getUnitInfo().getBerthSize()) // Menfolk: slots for slaves
 	{
 		return false;
 	}
@@ -7900,6 +7902,11 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 {
 	PROFILE_FUNC();
 
+	if (CvHardship::isPatient(*this)) // Menfolk
+	{
+		return CvHardship::getHealRate(*this, pPlot);
+	}
+
 	CLLNode<IDInfo>* pUnitNode;
 	CvUnit* pLoopUnit;
 	CvPlot* pLoopPlot;
@@ -8194,6 +8201,10 @@ int CvUnit::getPromotionGoldCost() const
 // Ramstormp, PTSD, Healing Cost - start
 int CvUnit::getHealCost() const
 {
+	if (CvHardship::isPatient(*this)) // Menfolk: only soldiers and ships cost gold
+	{
+		return 0;
+	}
 	return m_iHealCost;
 }
 
@@ -11659,7 +11670,7 @@ void CvUnit::changeCargoSpace(int iChange)
 
 bool CvUnit::isFull() const
 {
-	return (getCargo() >= cargoSpace());
+	return (CvHardship::getUsedSlots(*this) >= cargoSpace()); // Menfolk: slots for slaves
 }
 
 
@@ -11685,7 +11696,7 @@ int CvUnit::cargoSpaceAvailable(SpecialUnitTypes eSpecialCargo, DomainTypes eDom
 		}
 	}
 
-	return std::max(0, (cargoSpace() - getCargo()));
+	return std::max(0, (cargoSpace() - CvHardship::getUsedSlots(*this))); // Menfolk: slots for slaves
 }
 
 
@@ -12814,6 +12825,11 @@ void CvUnit::setDamage(int iNewValue, CvUnit* pAttacker, bool bNotifyEntity)
 		{
 			gDLL->getInterfaceIFace()->setDirty(PlotListButtons_DIRTY_BIT, true);
 		}
+	}
+
+	if (iOldValue != getDamage())
+	{
+		CvHardship::onHealthChanged(*this); // Menfolk
 	}
 
 	if (isDead())
@@ -16845,10 +16861,12 @@ void CvUnit::doUnitTravelTimer()
 			case UNIT_TRAVEL_STATE_TO_EUROPE:
 			case UNIT_TRAVEL_STATE_FROM_AFRICA:
 			case UNIT_TRAVEL_STATE_TO_AFRICA:
+				CvHardship::doVoyage(*this, CvHardship::VOYAGE_CROSSING); // (they eat before the food spoils)
 				CvSpoilage::doVoyage(*this, CvSpoilage::VOYAGE_CROSSING);
 				break;
 			case UNIT_TRAVEL_STATE_FROM_PORT_ROYAL:
 			case UNIT_TRAVEL_STATE_TO_PORT_ROYAL:
+				CvHardship::doVoyage(*this, CvHardship::VOYAGE_PORT_ROYAL);
 				CvSpoilage::doVoyage(*this, CvSpoilage::VOYAGE_PORT_ROYAL);
 				break;
 			default:

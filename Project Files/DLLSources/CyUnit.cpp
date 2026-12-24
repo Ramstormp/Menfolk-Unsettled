@@ -16,6 +16,7 @@
 #include "CvGlobals.h"
 #include "DesyncMonitor.h"
 #include "CvShipLoad.h" // Menfolk
+#include "CvHardship.h" // Menfolk
 
 CvUnit* CyUnit::pointer(AssertCallerData data)
 {
@@ -565,6 +566,10 @@ int /*DomainTypes*/ CyUnit::domainCargo()
 int CyUnit::cargoSpace()
 {
 	return m_pUnit ? m_pUnit->cargoSpace() : -1;
+}
+int CyUnit::getHoldCells()
+{
+	return m_pUnit ? m_pUnit->cargoSpace() + CvHardship::getExtraSlaveSlots(*m_pUnit) : 0;
 }
 int CyUnit::getLoadPercent(bool bBulk)
 {

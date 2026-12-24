@@ -421,7 +421,8 @@ class CvPortRoyalScreen:
 			plot = unit.plot()
 			YieldOnBoard = False
 			iCargoCount = 0
-			iX_Space = iX + self.INPORT_SHIP_W * 17 / 32 - self.CARGO_SPACING * unit.cargoSpace() / 2
+			iX += max(0, unit.getHoldCells() - 6) * self.CARGO_SPACING / 2 # Menfolk: a long row of slots needs room on the left
+			iX_Space = iX + self.INPORT_SHIP_W * 17 / 32 - self.CARGO_SPACING * unit.getHoldCells() / 2
 			iX_Cargo = iX_Space
 			
 			UnitInfo = gc.getUnitInfo(unit.getUnitType())
@@ -429,7 +430,7 @@ class CvPortRoyalScreen:
 			iUnitArtStyle = gc.getCivilizationInfo(player.getCivilizationType()).getUnitArtStyleType()
 			screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", UnitInfo.getUnitArtStylesArtInfo(0, iProfession, iUnitArtStyle).getFullLengthIcon(), iX, 0, self.INPORT_SHIP_W, self.INPORT_SHIP_H, WidgetTypes.WIDGET_SHIP_CARGO_PORT_ROYAL, unit.getID(), -1)
 			
-			for i in range(unit.cargoSpace()):
+			for i in range(unit.getHoldCells()):
 				screen.addDDSGFCAt(self.getNextWidgetName(), "LoadingList", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_BOX_CARGO").getPath(), iX_Space , self.INPORT_SHIP_H * 7 / 12, self.CARGO_ICON_SIZE, self.CARGO_ICON_SIZE, WidgetTypes.WIDGET_SHIP_CARGO_PORT_ROYAL, unit.getID(), -1, False)
 				iX_Space += self.CARGO_SPACING
 				
@@ -462,7 +463,7 @@ class CvPortRoyalScreen:
 			
 			screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SAIL").getPath(), iX + self.INPORT_SHIP_W / 8, self.INPORT_SHIP_H * 9 / 20, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.SAIL_TO_NEW_WORLD, unit.getID())
 
-			iTotalCargoWidth = unit.cargoSpace() * self.CARGO_SPACING
+			iTotalCargoWidth = unit.getHoldCells() * self.CARGO_SPACING
 			if iTotalCargoWidth > self.INPORT_SHIP_W :
 				iX += iTotalCargoWidth + self.CARGO_ICON_SIZE / 2
 			else:

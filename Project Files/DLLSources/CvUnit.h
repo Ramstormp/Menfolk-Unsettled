@@ -779,6 +779,9 @@ public:
 	// Ramstormp, PTSD, Goods and slaves go to the hold - START
 	void setCabinPassengers(int iPassengers);
 	int getCabinPassengers() const;
+	int getDisease() const { return m_iDisease; } // Menfolk: see CvHardship.h
+	int getDiseaseTurns() const { return m_iDiseaseTurns; } // since it broke out, or in the colony without it
+	void setDisease(int iDisease, int iTurns) { m_iDisease = iDisease; m_iDiseaseTurns = iTurns; }
 	int getLoadedThisTurn(bool bBulk) const; // Menfolk: see CvShipLoad.h (places without a dock only)
 	void changeLoadedThisTurn(int iWeight, int iBulk);
 	// Ramstormp - END
@@ -988,6 +991,8 @@ protected:
 	int m_iLevel;
 	int m_iCargo;
 	int m_iCargoCapacity;
+	int m_iDisease; // Menfolk: CvHardship::DiseaseStates
+	int m_iDiseaseTurns; // Menfolk
 	int m_iLoadedTurn; // Menfolk: the turn of the next two
 	int m_iLoadedWeight; // Menfolk
 	int m_iLoadedBulk; // Menfolk

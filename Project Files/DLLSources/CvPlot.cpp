@@ -28,6 +28,7 @@
 #include "CvDLLPythonIFaceBase.h"
 #include "CvGameTextMgr.h"
 #include "EXE/EXE_Plot.h"
+#include "CvHardship.h" // Menfolk
 
 #define STANDARD_MINIMAP_ALPHA		(0.6f)
 
@@ -7188,7 +7189,7 @@ int CvPlot::calculatePotentialYield(YieldTypes eYield, const CvUnit* pUnit, bool
 		eRoute = getRouteType();
 	}
 
-	return calculatePotentialYield(eYield, ePlayer, eImprovement, false, eRoute, pUnit != NULL ? pUnit->getUnitType() : NO_UNIT, bDisplay);
+	return CvHardship::getOutput(pUnit, calculatePotentialYield(eYield, ePlayer, eImprovement, false, eRoute, pUnit != NULL ? pUnit->getUnitType() : NO_UNIT, bDisplay)); // Menfolk
 }
 
 int CvPlot::calculatePotentialYield(YieldTypes eYield, PlayerTypes ePlayer, ImprovementTypes eImprovement, bool bIgnoreFeature, RouteTypes eRoute, UnitTypes eUnit, bool bDisplay) const

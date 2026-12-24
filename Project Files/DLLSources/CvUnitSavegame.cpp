@@ -155,6 +155,8 @@ enum SavegameVariableTypes
 	UnitSave_LoadedTurn, // Menfolk
 	UnitSave_LoadedWeight, // Menfolk
 	UnitSave_LoadedBulk, // Menfolk
+	UnitSave_Disease, // Menfolk
+	UnitSave_DiseaseTurns, // Menfolk
 
 	NUM_SAVE_ENUM_VALUES,
 };
@@ -188,6 +190,8 @@ const char* getSavedEnumNameUnit(SavegameVariableTypes eType)
 
 	case UnitSave_ImmobileTimer: return "UnitSave_ImmobileTimer";
 	case UnitSave_YieldStored: return "UnitSave_YieldStored";
+	case UnitSave_Disease: return "UnitSave_Disease"; // Menfolk
+	case UnitSave_DiseaseTurns: return "UnitSave_DiseaseTurns"; // Menfolk
 	case UnitSave_LoadedTurn: return "UnitSave_LoadedTurn"; // Menfolk
 	case UnitSave_LoadedWeight: return "UnitSave_LoadedWeight"; // Menfolk
 	case UnitSave_LoadedBulk: return "UnitSave_LoadedBulk"; // Menfolk
@@ -281,6 +285,8 @@ void CvUnit::resetSavedData(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool b
 	m_iImmobileTimer = defaultImmobileTimer;
 	m_iYieldStored = defaultYieldStored;
 	m_iExtraWorkRate = defaultExtraWorkRate;
+	m_iDisease = 0; // Menfolk
+	m_iDiseaseTurns = 0; // Menfolk
 	m_iLoadedTurn = -1; // Menfolk
 	m_iLoadedWeight = 0; // Menfolk
 	m_iLoadedBulk = 0; // Menfolk
@@ -389,6 +395,8 @@ void CvUnit::read(CvSavegameReader reader)
 		}
 		case UnitSave_ImmobileTimer: reader.Read(m_iImmobileTimer); break;
 		case UnitSave_YieldStored: reader.Read(m_iYieldStored); break;
+		case UnitSave_Disease: reader.Read(m_iDisease); break; // Menfolk
+		case UnitSave_DiseaseTurns: reader.Read(m_iDiseaseTurns); break; // Menfolk
 		case UnitSave_LoadedTurn: reader.Read(m_iLoadedTurn); break; // Menfolk
 		case UnitSave_LoadedWeight: reader.Read(m_iLoadedWeight); break; // Menfolk
 		case UnitSave_LoadedBulk: reader.Read(m_iLoadedBulk); break; // Menfolk
@@ -503,6 +511,8 @@ void CvUnit::write(CvSavegameWriter writer)
 
 	writer.Write(UnitSave_ImmobileTimer, m_iImmobileTimer, defaultImmobileTimer);
 	writer.Write(UnitSave_YieldStored, m_iYieldStored, defaultYieldStored);
+	writer.Write(UnitSave_Disease, m_iDisease, 0); // Menfolk
+	writer.Write(UnitSave_DiseaseTurns, m_iDiseaseTurns, 0); // Menfolk
 	writer.Write(UnitSave_LoadedTurn, m_iLoadedTurn, -1); // Menfolk
 	writer.Write(UnitSave_LoadedWeight, m_iLoadedWeight, 0); // Menfolk
 	writer.Write(UnitSave_LoadedBulk, m_iLoadedBulk, 0); // Menfolk

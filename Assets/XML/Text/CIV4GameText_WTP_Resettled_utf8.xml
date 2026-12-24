@@ -1467,6 +1467,215 @@
 		<Hungarian>B %d1%%</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DISEASE_AND_HARDSHIP</Tag>
+		<English>Disease and Hardship</English>
+		<Portuguese>Disease and Hardship</Portuguese>
+		<French>Disease and Hardship</French>
+		<German>Disease and Hardship</German>
+		<Italian>Disease and Hardship</Italian>
+		<Spanish>Disease and Hardship</Spanish>
+		<Russian>Disease and Hardship</Russian>
+		<Hungarian>Disease and Hardship</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DISEASE_AND_HARDSHIP_HELP</Tag>
+		<English>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</English>
+		<Portuguese>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</Portuguese>
+		<French>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</French>
+		<German>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</German>
+		<Italian>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</Italian>
+		<Spanish>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</Spanish>
+		<Russian>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</Russian>
+		<Hungarian>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CROSSING_FED</Tag>
+		<English>The voyage on your %s1 has weakened the people on board a little: there was enough food</English>
+		<Portuguese>The voyage on your %s1 has weakened the people on board a little: there was enough food</Portuguese>
+		<French>The voyage on your %s1 has weakened the people on board a little: there was enough food</French>
+		<German>The voyage on your %s1 has weakened the people on board a little: there was enough food</German>
+		<Italian>The voyage on your %s1 has weakened the people on board a little: there was enough food</Italian>
+		<Spanish>The voyage on your %s1 has weakened the people on board a little: there was enough food</Spanish>
+		<Russian>The voyage on your %s1 has weakened the people on board a little: there was enough food</Russian>
+		<Hungarian>The voyage on your %s1 has weakened the people on board a little: there was enough food</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CROSSING_HUNGRY</Tag>
+		<English>The voyage on your %s1 has weakened the people on board: there was not enough food for them</English>
+		<Portuguese>The voyage on your %s1 has weakened the people on board: there was not enough food for them</Portuguese>
+		<French>The voyage on your %s1 has weakened the people on board: there was not enough food for them</French>
+		<German>The voyage on your %s1 has weakened the people on board: there was not enough food for them</German>
+		<Italian>The voyage on your %s1 has weakened the people on board: there was not enough food for them</Italian>
+		<Spanish>The voyage on your %s1 has weakened the people on board: there was not enough food for them</Spanish>
+		<Russian>The voyage on your %s1 has weakened the people on board: there was not enough food for them</Russian>
+		<Hungarian>The voyage on your %s1 has weakened the people on board: there was not enough food for them</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_DIED_AT_SEA</Tag>
+		<English>%s1 has died on the voyage on your %s2</English>
+		<Portuguese>%s1 has died on the voyage on your %s2</Portuguese>
+		<French>%s1 has died on the voyage on your %s2</French>
+		<German>%s1 has died on the voyage on your %s2</German>
+		<Italian>%s1 has died on the voyage on your %s2</Italian>
+		<Spanish>%s1 has died on the voyage on your %s2</Spanish>
+		<Russian>%s1 has died on the voyage on your %s2</Russian>
+		<Hungarian>%s1 has died on the voyage on your %s2</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_DIED_OUTSIDE</Tag>
+		<English>%s1 has died</English>
+		<Portuguese>%s1 has died</Portuguese>
+		<French>%s1 has died</French>
+		<German>%s1 has died</German>
+		<Italian>%s1 has died</Italian>
+		<Spanish>%s1 has died</Spanish>
+		<Russian>%s1 has died</Russian>
+		<Hungarian>%s1 has died</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_DIED_OF_DISEASE</Tag>
+		<English>%s1 has died of disease in %s2</English>
+		<Portuguese>%s1 has died of disease in %s2</Portuguese>
+		<French>%s1 has died of disease in %s2</French>
+		<German>%s1 has died of disease in %s2</German>
+		<Italian>%s1 has died of disease in %s2</Italian>
+		<Spanish>%s1 has died of disease in %s2</Spanish>
+		<Russian>%s1 has died of disease in %s2</Russian>
+		<Hungarian>%s1 has died of disease in %s2</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_DIED_OF_WEAKNESS</Tag>
+		<English>%s1 has died of exhaustion in %s2</English>
+		<Portuguese>%s1 has died of exhaustion in %s2</Portuguese>
+		<French>%s1 has died of exhaustion in %s2</French>
+		<German>%s1 has died of exhaustion in %s2</German>
+		<Italian>%s1 has died of exhaustion in %s2</Italian>
+		<Spanish>%s1 has died of exhaustion in %s2</Spanish>
+		<Russian>%s1 has died of exhaustion in %s2</Russian>
+		<Hungarian>%s1 has died of exhaustion in %s2</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FELL_ILL</Tag>
+		<English>%s1 has caught a disease in %s2</English>
+		<Portuguese>%s1 has caught a disease in %s2</Portuguese>
+		<French>%s1 has caught a disease in %s2</French>
+		<German>%s1 has caught a disease in %s2</German>
+		<Italian>%s1 has caught a disease in %s2</Italian>
+		<Spanish>%s1 has caught a disease in %s2</Spanish>
+		<Russian>%s1 has caught a disease in %s2</Russian>
+		<Hungarian>%s1 has caught a disease in %s2</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FELL_ILL_OUTSIDE</Tag>
+		<English>%s1 has caught a disease</English>
+		<Portuguese>%s1 has caught a disease</Portuguese>
+		<French>%s1 has caught a disease</French>
+		<German>%s1 has caught a disease</German>
+		<Italian>%s1 has caught a disease</Italian>
+		<Spanish>%s1 has caught a disease</Spanish>
+		<Russian>%s1 has caught a disease</Russian>
+		<Hungarian>%s1 has caught a disease</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RECOVERED</Tag>
+		<English>%s1 has survived the disease and is now immune</English>
+		<Portuguese>%s1 has survived the disease and is now immune</Portuguese>
+		<French>%s1 has survived the disease and is now immune</French>
+		<German>%s1 has survived the disease and is now immune</German>
+		<Italian>%s1 has survived the disease and is now immune</Italian>
+		<Spanish>%s1 has survived the disease and is now immune</Spanish>
+		<Russian>%s1 has survived the disease and is now immune</Russian>
+		<Hungarian>%s1 has survived the disease and is now immune</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HEALTH_HELP</Tag>
+		<English>Health %d1%%: produces %d2%% of the normal amount</English>
+		<Portuguese>Health %d1%%: produces %d2%% of the normal amount</Portuguese>
+		<French>Health %d1%%: produces %d2%% of the normal amount</French>
+		<German>Health %d1%%: produces %d2%% of the normal amount</German>
+		<Italian>Health %d1%%: produces %d2%% of the normal amount</Italian>
+		<Spanish>Health %d1%%: produces %d2%% of the normal amount</Spanish>
+		<Russian>Health %d1%%: produces %d2%% of the normal amount</Russian>
+		<Hungarian>Health %d1%%: produces %d2%% of the normal amount</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_ILL_HELP</Tag>
+		<English>Ill: may die, a Healer in the settlement halves the risk</English>
+		<Portuguese>Ill: may die, a Healer in the settlement halves the risk</Portuguese>
+		<French>Ill: may die, a Healer in the settlement halves the risk</French>
+		<German>Ill: may die, a Healer in the settlement halves the risk</German>
+		<Italian>Ill: may die, a Healer in the settlement halves the risk</Italian>
+		<Spanish>Ill: may die, a Healer in the settlement halves the risk</Spanish>
+		<Russian>Ill: may die, a Healer in the settlement halves the risk</Russian>
+		<Hungarian>Ill: may die, a Healer in the settlement halves the risk</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IMMUNE_HELP</Tag>
+		<English>Immune to diseases</English>
+		<Portuguese>Immune to diseases</Portuguese>
+		<French>Immune to diseases</French>
+		<German>Immune to diseases</German>
+		<Italian>Immune to diseases</Italian>
+		<Spanish>Immune to diseases</Spanish>
+		<Russian>Immune to diseases</Russian>
+		<Hungarian>Immune to diseases</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_EXPOSED_HELP</Tag>
+		<English>Can easily catch a disease</English>
+		<Portuguese>Can easily catch a disease</Portuguese>
+		<French>Can easily catch a disease</French>
+		<German>Can easily catch a disease</German>
+		<Italian>Can easily catch a disease</Italian>
+		<Spanish>Can easily catch a disease</Spanish>
+		<Russian>Can easily catch a disease</Russian>
+		<Hungarian>Can easily catch a disease</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SLAVE_SLOTS_HELP</Tag>
+		<English>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</English>
+		<Portuguese>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</Portuguese>
+		<French>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</French>
+		<German>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</German>
+		<Italian>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</Italian>
+		<Spanish>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</Spanish>
+		<Russian>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</Russian>
+		<Hungarian>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CROSSING_COLONIST_HELP</Tag>
+		<English>Ocean crossing: people lose %d1%% health</English>
+		<Portuguese>Ocean crossing: people lose %d1%% health</Portuguese>
+		<French>Ocean crossing: people lose %d1%% health</French>
+		<German>Ocean crossing: people lose %d1%% health</German>
+		<Italian>Ocean crossing: people lose %d1%% health</Italian>
+		<Spanish>Ocean crossing: people lose %d1%% health</Spanish>
+		<Russian>Ocean crossing: people lose %d1%% health</Russian>
+		<Hungarian>Ocean crossing: people lose %d1%% health</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CROSSING_SLAVE_HELP</Tag>
+		<English>Ocean crossing: slaves lose %d1%% health</English>
+		<Portuguese>Ocean crossing: slaves lose %d1%% health</Portuguese>
+		<French>Ocean crossing: slaves lose %d1%% health</French>
+		<German>Ocean crossing: slaves lose %d1%% health</German>
+		<Italian>Ocean crossing: slaves lose %d1%% health</Italian>
+		<Spanish>Ocean crossing: slaves lose %d1%% health</Spanish>
+		<Russian>Ocean crossing: slaves lose %d1%% health</Russian>
+		<Hungarian>Ocean crossing: slaves lose %d1%% health</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CROSSING_FOOD_HELP</Tag>
+		<English>%d1 food on board (or half as many provisions) would halve the loss</English>
+		<Portuguese>%d1 food on board (or half as many provisions) would halve the loss</Portuguese>
+		<French>%d1 food on board (or half as many provisions) would halve the loss</French>
+		<German>%d1 food on board (or half as many provisions) would halve the loss</German>
+		<Italian>%d1 food on board (or half as many provisions) would halve the loss</Italian>
+		<Spanish>%d1 food on board (or half as many provisions) would halve the loss</Spanish>
+		<Russian>%d1 food on board (or half as many provisions) would halve the loss</Russian>
+		<Hungarian>%d1 food on board (or half as many provisions) would halve the loss</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_TITLE</Tag>
 		<English>Can be built</English>
 		<Portuguese>Can be built</Portuguese>

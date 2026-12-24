@@ -22,6 +22,7 @@
 #include "CvPythonCaller.h"
 #include "DesyncMonitor.h"
 #include "CvSeaworthy.h" // Menfolk
+#include "CvHardship.h" // Menfolk
 
 
 class WidgetData
@@ -1236,7 +1237,7 @@ static bool wtpFillShipWithYield(const CvWidgetDataStruct& widgetDataStruct)
 		return true; // (handled: nothing to fill)
 	}
 
-	const int iFreeSlots = pShip->cargoSpace() - pShip->getCargo();
+	const int iFreeSlots = pShip->cargoSpace() - CvHardship::getUsedSlots(*pShip);
 	const int iSlotCapacity = GC.getGameINLINE().getCargoYieldCapacity();
 	if (iFreeSlots <= 0 || iSlotCapacity <= 0 || pShip->getLoadYieldAmount(eYield) <= 0)
 	{

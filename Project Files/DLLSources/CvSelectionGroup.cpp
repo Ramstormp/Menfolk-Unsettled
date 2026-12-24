@@ -26,6 +26,7 @@
 #include "CvSavegame.h"
 #include "KmodPathFinder.h"
 #include "BetterBTSAI.h"
+#include "CvHardship.h" // Menfolk
 
 KmodPathFinder CvSelectionGroup::path_finder; // K-Mod
 
@@ -3243,7 +3244,7 @@ void CvSelectionGroup::setTransportUnit(CvUnit* pTransportUnit)
 		CvUnit* pHeadUnit = getHeadUnit();
 		FAssertMsg(pHeadUnit != NULL, "non-zero group without head unit");
 
-		int iCargoSpaceAvailable = pTransportUnit->cargoSpaceAvailable(pHeadUnit->getSpecialUnitType(), pHeadUnit->getDomainType());
+		int iCargoSpaceAvailable = CvHardship::getFreeSlots(*pTransportUnit, *pHeadUnit); // Menfolk
 
 		// if no space at all, give up
 		if (iCargoSpaceAvailable < 1)
@@ -3279,7 +3280,7 @@ void CvSelectionGroup::setTransportUnit(CvUnit* pTransportUnit)
 				if (pLoopUnit != NULL && pLoopUnit->getTransportUnit() != pTransportUnit)
 				{
 					// if there is room, load the unit and stop the loop (since setTransportUnit ungroups this unit currently)
-					bool bSpaceAvailable = pTransportUnit->cargoSpaceAvailable(pLoopUnit->getSpecialUnitType(), pLoopUnit->getDomainType());
+					bool bSpaceAvailable = CvHardship::getFreeSlots(*pTransportUnit, *pLoopUnit) > 0; // Menfolk
 					if (bSpaceAvailable)
 					{
 						pLoopUnit->setTransportUnit(pTransportUnit);
