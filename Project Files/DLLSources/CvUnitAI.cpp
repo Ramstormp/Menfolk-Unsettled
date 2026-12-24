@@ -3168,7 +3168,7 @@ void CvUnitAI::AI_attackCityMove()
 	{
 		// force heal if we in our own city and damaged
 		// can we remove this or call AI_heal here?
-		if ((getGroup()->getNumUnits() == 1) && (getDamage() > 0))
+		if ((getGroup()->getNumUnits() == 1) && isHurt())
 		{
 			getGroup()->pushMission(MISSION_HEAL);
 			return;
@@ -7072,7 +7072,7 @@ void CvUnitAI::AI_exploreMove()
 		}
 	}
 
-	if (getDamage() > 0)
+	if (isHurt()) // Menfolk
 	{
 		// R&R, Robert Surcouf, Damage on Storm plots, Start
 		//getGroup()->pushMission(MISSION_HEAL);
@@ -12853,7 +12853,7 @@ bool CvUnitAI::AI_heal(int iDamagePercent, int iMaxPath)
 
     if (getGroup()->getNumUnits() == 1)
 	{
-	    if (getDamage() > 0)
+	    if (isHurt()) // Menfolk
         {
 
             if (plot()->isCity() || (healTurns(plot()) == 1))
@@ -12893,7 +12893,7 @@ bool CvUnitAI::AI_heal(int iDamagePercent, int iMaxPath)
 			iDamageThreshold /= 2;
 		}
 
-		if (pLoopUnit->getDamage() > 0)
+		if (pLoopUnit->isHurt()) // Menfolk
 		{
 		    iHurtUnitCount++;
 		}

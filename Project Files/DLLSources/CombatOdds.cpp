@@ -99,6 +99,9 @@ namespace
 			iAttackerFirepower = std::max(1, iAttackerFirepower - iLoss / 2);
 		}
 
+		// Menfolk: the shots of the attacker weaken the defender in the same way (about: the exact values are only known in the fight)
+		const int iShotDamage = CvTactics::getShotDamage(*pAttacker, *pDefender);
+
 		int iDefenderStrength = 0; // Filled by getDefenderCombatValues; not needed here.
 		int iAttackerDamage = 0;
 		int iDefenderDamage = 0;
@@ -109,6 +112,13 @@ namespace
 				iDefenderOdds, iDefenderStrength,
 				iAttackerDamage, iDefenderDamage,
 				NULL);
+
+		if (iShotDamage > 0)
+		{
+			const int iLossPercent = iShotDamage * 100 / std::max(1, pDefender->currHitPoints());
+			iAttackerDamage = std::max(1, iAttackerDamage * (200 - iLossPercent) / 200);
+			iDefenderDamage = iDefenderDamage * (200 + iLossPercent) / 200;
+		}
 
 		const int iCombatDieSides = GLOBAL_DEFINE_COMBAT_DIE_SIDES;
 
@@ -125,7 +135,7 @@ namespace
 		kParams.iCombatDieSides = iCombatDieSides;
 
 		kParams.iAttackerCurrHitPoints = pAttacker->currHitPoints() - iVolleyDamage;
-		kParams.iDefenderCurrHitPoints = pDefender->currHitPoints();
+		kParams.iDefenderCurrHitPoints = pDefender->currHitPoints() - iShotDamage;
 
 		kParams.iDamageToAttacker = iAttackerDamage;
 		kParams.iDamageToDefender = iDefenderDamage;

@@ -1149,6 +1149,7 @@ void CvUnit::doTurn()
 					changeDamage(iPotentialDamage, NULL);
 				}
 				// R&R, bugfix: we never destroy a unit from feature damage, ray, END
+				changeHullWear(GC.getDefineINT("MENFOLK_HULL_STORM") * 10); // Menfolk
 			}
 		}
 	}
@@ -1209,6 +1210,13 @@ void CvUnit::doTurn()
 	changeImmobileTimer(-1);
 	doUnitTravelTimer();
 
+	// Menfolk: the AI has its ships overhauled when they are in the right place (not as long as it has little gold for other things)
+	if (!isHuman() && m_iHullWear >= 300 && canOverhaul(false)
+		&& (m_iHullWear >= 450 || GET_PLAYER(getOwnerINLINE()).getGold() >= getOverhaulGold() * 2))
+	{
+		overhaul();
+	}
+
 	setMadeAttack(false);
 
 	if (USE_CLASSIC_MOVEMENT_SYSTEM)
@@ -1261,6 +1269,12 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 	CombatDetails cdAttackerDetails;
 	CombatDetails cdDefenderDetails;
 
+	// Menfolk: tactics: the pistols of the attacker
+	const int iShotDamage = CvTactics::getShotDamage(*this, *pDefender);
+	if (iShotDamage > 0)
+	{
+		pDefender->changeDamage(iShotDamage, this);
+	}
 	// Menfolk: tactics: the volley before the fight
 	const int iVolleyDamage = CvTactics::getVolleyDamage(*pDefender, *this);
 	if (iVolleyDamage > 0)
@@ -3303,7 +3317,18 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 	case COMMAND_TACTIC_AMBUSH:
 	case COMMAND_TACTIC_CARACOLE:
 	case COMMAND_TACTIC_END:
+	case COMMAND_TACTIC_PIKE_BLOCK:
+	case COMMAND_TACTIC_SHOT_VOLLEY:
+	case COMMAND_TACTIC_PLUG_BAYONET:
+	case COMMAND_TACTIC_SOCKET_BAYONET:
+	case COMMAND_TACTIC_RANGER:
+	case COMMAND_TACTIC_CUIRASSIER:
+	case COMMAND_TACTIC_HUSSAR:
+	case COMMAND_TACTIC_DEEP_COLUMN:
 		return CvTactics::canChoose(*this, CvTactics::getCommandTactic(eCommand));
+
+	case COMMAND_OVERHAUL: // Menfolk
+		return canOverhaul(bTestVisible);
 
 	case COMMAND_ALLOW_DIRECT_PATH:
 		if (!USE_CLASSIC_MOVEMENT_SYSTEM && isGroupHead() && !isAllowDirectPath())
@@ -3884,7 +3909,19 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 		case COMMAND_TACTIC_AMBUSH:
 		case COMMAND_TACTIC_CARACOLE:
 		case COMMAND_TACTIC_END:
+		case COMMAND_TACTIC_PIKE_BLOCK:
+		case COMMAND_TACTIC_SHOT_VOLLEY:
+		case COMMAND_TACTIC_PLUG_BAYONET:
+		case COMMAND_TACTIC_SOCKET_BAYONET:
+		case COMMAND_TACTIC_RANGER:
+		case COMMAND_TACTIC_CUIRASSIER:
+		case COMMAND_TACTIC_HUSSAR:
+		case COMMAND_TACTIC_DEEP_COLUMN:
 			CvTactics::choose(*this, CvTactics::getCommandTactic(eCommand));
+			break;
+
+		case COMMAND_OVERHAUL: // Menfolk
+			overhaul();
 			break;
 
 		case COMMAND_ALLOW_DIRECT_PATH:
@@ -6013,6 +6050,10 @@ bool CvUnit::canCrossOcean(const CvPlot* pPlot, UnitTravelStates eNewState) cons
 	{
 		return false;
 	}
+	if (getImmobileTimer() > 0 && getUnitTravelState() != NO_UNIT_TRAVEL_STATE) // Menfolk: in the dock in Europe
+	{
+		return false;
+	}
 
 	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
 	if (kOwner.getParent() == NO_PLAYER && !kOwner.isEurope())
@@ -6118,6 +6159,10 @@ void CvUnit::crossOcean(UnitTravelStates eNewState)
 bool CvUnit::canSailToAfrica(const CvPlot* pPlot, UnitTravelStates eNewState) const
 {
 	if (!isSeaworthy(*this, UNIT_TRAVEL_STATE_TO_AFRICA)) // Menfolk
+	{
+		return false;
+	}
+	if (getImmobileTimer() > 0 && getUnitTravelState() != NO_UNIT_TRAVEL_STATE) // Menfolk: in the dock in Europe
 	{
 		return false;
 	}
@@ -8080,7 +8125,7 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 
 int CvUnit::healTurns(const CvPlot* pPlot) const
 {
-	return healTurns(pPlot, getDamage());
+	return healTurns(pPlot, getDamage() - getHullDamage());
 }
 
 int CvUnit::healTurns(const CvPlot* pPlot, int iDamage) const
@@ -8182,6 +8227,9 @@ CvUnit::CityOrderStates CvUnit::getCityOrderState(int iOrder) const
 			return CITY_ORDER_ACTIVE;
 		}
 		return canSailToPortRoyal(plot()) || canAutomate(AUTOMATE_SAIL_TO_PORT_ROYAL) ? CITY_ORDER_POSSIBLE : CITY_ORDER_HIDDEN;
+
+	case CITY_ORDER_OVERHAUL:
+		return canOverhaul(false) ? CITY_ORDER_POSSIBLE : canOverhaul(true) ? CITY_ORDER_DISABLED : CITY_ORDER_HIDDEN;
 	}
 	return CITY_ORDER_HIDDEN;
 }
@@ -8250,6 +8298,137 @@ void CvUnit::sendCityOrder(int iOrder) const
 			gDLL->sendDoCommand(getID(), COMMAND_AUTOMATE, AUTOMATE_SAIL_TO_PORT_ROYAL, -1, false);
 		}
 		break;
+
+	case CITY_ORDER_OVERHAUL:
+		gDLL->sendDoCommand(getID(), COMMAND_OVERHAUL, -1, -1, false);
+		break;
+	}
+}
+
+bool CvUnit::isHullWearing() const
+{
+	// (not the ships of the kings, the natives and the pirates)
+	return getDomainType() == DOMAIN_SEA && !isFishingBoat() && !getUnitInfo().isAnimal() && getOwnerINLINE() != NO_PLAYER && GET_PLAYER(getOwnerINLINE()).getParent() != NO_PLAYER;
+}
+
+int CvUnit::getHullDamage() const
+{
+	return m_iHullWear <= 0 ? 0 : maxHitPoints() * m_iHullWear / 1000;
+}
+
+void CvUnit::changeHullWear(int iChange)
+{
+	if (iChange > 0 && !isHullWearing())
+	{
+		return;
+	}
+	const int iOldWear = m_iHullWear;
+	m_iHullWear = range(m_iHullWear + iChange, 0, 900); // (nobody sinks from it)
+	setDamage(getDamage()); // (not less than that of the hull)
+
+	const int iWarning = 400;
+	if (iOldWear < iWarning && m_iHullWear >= iWarning)
+	{
+		const CvWString szBuffer = gDLL->getText("TXT_KEY_MENFOLK_HULL_MESSAGE", getNameKey(), getHullPercent());
+		gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), COLOR_RED, getX_INLINE(), getY_INLINE(), true, true);
+	}
+}
+
+CvUnit::OverhaulPlaces CvUnit::getOverhaulPlace() const
+{
+	if (getUnitTravelState() == UNIT_TRAVEL_STATE_IN_EUROPE)
+	{
+		return OVERHAUL_EUROPE;
+	}
+	if (!isOnMap() || plot() == NULL)
+	{
+		return OVERHAUL_NOWHERE;
+	}
+	const CvCity* pCity = plot()->getPlotCity();
+	if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE())
+	{
+		return OVERHAUL_NOWHERE;
+	}
+
+	static const BuildingClassTypes aeYards[] = { (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_DRYDOCK"),
+		(BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_SHIPYARD"), (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_GREAT_SHIPYARD") };
+	for (int i = 0; i < 3; ++i)
+	{
+		if (aeYards[i] != NO_BUILDINGCLASS && pCity->isHasBuildingClass(aeYards[i]))
+		{
+			return OVERHAUL_YARD;
+		}
+	}
+	// (the AI gets workers from Europe: it would not know that it has to build a yard for a ship that cannot leave)
+	return isHuman() ? OVERHAUL_NOWHERE : OVERHAUL_EUROPE;
+}
+
+int CvUnit::getOverhaulGold() const
+{
+	return (m_iHullWear + 9) / 10 * GC.getDefineINT(getOverhaulPlace() == OVERHAUL_YARD ? "MENFOLK_OVERHAUL_GOLD" : "MENFOLK_OVERHAUL_GOLD_EUROPE");
+}
+
+int CvUnit::getOverhaulLumber() const
+{
+	return getOverhaulPlace() == OVERHAUL_YARD ? (m_iHullWear + 9) / 10 * GC.getDefineINT("MENFOLK_OVERHAUL_LUMBER") : 0;
+}
+
+bool CvUnit::canOverhaul(bool bTestVisible) const
+{
+	if (m_iHullWear < 50 || getImmobileTimer() > 0 || getOverhaulPlace() == OVERHAUL_NOWHERE)
+	{
+		return false;
+	}
+	if (bTestVisible)
+	{
+		return true;
+	}
+	const int iLumber = getOverhaulLumber();
+	return GET_PLAYER(getOwnerINLINE()).getGold() >= getOverhaulGold() && (iLumber <= 0 || plot()->getPlotCity()->getYieldStored(YIELD_LUMBER) >= iLumber);
+}
+
+void CvUnit::overhaul()
+{
+	if (!canOverhaul(false))
+	{
+		return;
+	}
+	const int iLumber = getOverhaulLumber();
+	GET_PLAYER(getOwnerINLINE()).changeGold(-getOverhaulGold());
+	if (iLumber > 0)
+	{
+		plot()->getPlotCity()->changeYieldStored(YIELD_LUMBER, -iLumber);
+	}
+
+	const int iHullDamage = getHullDamage();
+	m_iHullWear = 0;
+	changeDamage(-iHullDamage, NULL); // (damage from fights is repaired as always)
+
+	if (isHuman()) // (the ships of the AI would only be confused)
+	{
+		const int iTurns = GC.getDefineINT("MENFOLK_OVERHAUL_TURNS");
+		setImmobileTimer(iTurns);
+		const CvWString szBuffer = gDLL->getText("TXT_KEY_MENFOLK_OVERHAUL_DONE", getNameKey(), iTurns);
+		gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), COLOR_WHITE, getX_INLINE(), getY_INLINE(), false, false);
+		if (getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
+		{
+			gDLL->getInterfaceIFace()->setDirty(EuropeScreen_DIRTY_BIT, true);
+			gDLL->getInterfaceIFace()->setDirty(CitizenButtons_DIRTY_BIT, true);
+			gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
+		}
+	}
+}
+
+void CvUnit::appendOverhaulHelp(CvWStringBuffer& szBuffer) const
+{
+	szBuffer.append(NEWLINE);
+	if (getOverhaulPlace() == OVERHAUL_YARD)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_OVERHAUL_HELP", getHullPercent(), getOverhaulGold(), getOverhaulLumber(), GC.getDefineINT("MENFOLK_OVERHAUL_TURNS")));
+	}
+	else
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_OVERHAUL_EUROPE_HELP", getHullPercent(), getOverhaulGold(), GC.getDefineINT("MENFOLK_OVERHAUL_TURNS")));
 	}
 }
 
@@ -10703,7 +10882,7 @@ int CvUnit::currHitPoints()	const
 
 bool CvUnit::isHurt() const
 {
-	return (getDamage() > 0);
+	return (getDamage() > getHullDamage()); // Menfolk: (what an overhaul has to restore does not count)
 }
 
 
@@ -11549,6 +11728,7 @@ bool CvUnit::surviveDefeatAtSea(CvUnit& kWinner)
 	}
 
 	loseGoodsTo(kWinner);
+	changeHullWear(GC.getDefineINT("MENFOLK_HULL_DEFEAT") * 10);
 
 	const int iHealthLeft = 10;
 	setDamage(std::max(getDamage(), maxHitPoints() * (100 - iHealthLeft) / 100));
@@ -12976,7 +13156,7 @@ void CvUnit::setDamage(int iNewValue, CvUnit* pAttacker, bool bNotifyEntity)
 
 	iOldValue = getDamage();
 
-	m_iDamage = range(iNewValue, 0, maxHitPoints());
+	m_iDamage = range(iNewValue, getHullDamage(), maxHitPoints()); // Menfolk
 
 	FAssertMsg(currHitPoints() >= 0, "currHitPoints() is expected to be non-negative (invalid Index)");
 
@@ -17059,6 +17239,8 @@ void CvUnit::doUnitTravelTimer()
 			case UNIT_TRAVEL_STATE_TO_AFRICA:
 				CvHardship::doVoyage(*this, CvHardship::VOYAGE_CROSSING); // (they eat before the food spoils)
 				CvSpoilage::doVoyage(*this, CvSpoilage::VOYAGE_CROSSING);
+				// Menfolk: a sturdy ship, which keeps its goods well, wears more slowly
+				changeHullWear(GC.getDefineINT("MENFOLK_HULL_CROSSING") * (100 + getUnitInfo().getSpoilModifier()) / 10);
 				break;
 			case UNIT_TRAVEL_STATE_FROM_PORT_ROYAL:
 			case UNIT_TRAVEL_STATE_TO_PORT_ROYAL:

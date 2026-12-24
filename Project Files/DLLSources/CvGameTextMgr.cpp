@@ -692,6 +692,17 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 	CvHardship::appendUnitHelp(szString, *pUnit); // Menfolk
 	CvTactics::appendUnitHelp(szString, *pUnit); // Menfolk
 
+	if (!bOneLine && pUnit->isHullWearing() && pUnit->getHullPercent() < 100 && pUnit->getTeam() == GC.getGameINLINE().getActiveTeam()) // Menfolk
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_MENFOLK_HULL", pUnit->getHullPercent()));
+		if (pUnit->getHullPercent() < getOceanMinHealth())
+		{
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_MENFOLK_HULL_WORN"));
+		}
+	}
+
 	// Menfolk: what healing costs the player
 	if (!bOneLine && pUnit->isHurt() && pUnit->getHealCost() > 0 && pUnit->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer() && pUnit->plot() != NULL)
 	{

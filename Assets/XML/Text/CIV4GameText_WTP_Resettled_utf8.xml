@@ -1759,7 +1759,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_VOLLEY</Tag>
-		<English>Volley</English>
+		<English>Volley fire</English>
 		<Portuguese>Salva</Portuguese>
 		<French>Salve</French>
 		<German>Salve</German>
@@ -1846,17 +1846,6 @@
 		<Hungarian>Sortűz a harc előtt: a támadó %d1%% életerőt veszít</Hungarian>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_TACTIC_COMBAT_CARACOLE</Tag>
-		<English>Caracole: %d1%% chance to ride away if it goes wrong</English>
-		<Portuguese>Caracole: %d1%% de chance de escapar se der errado</Portuguese>
-		<French>Caracole : %d1%% de chances de s'échapper si cela tourne mal</French>
-		<German>Caracole: %d1%% Chance, davonzureiten, wenn es schiefgeht</German>
-		<Italian>Caracollo: %d1%% di probabilità di fuggire se va male</Italian>
-		<Spanish>Caracola: %d1%% de probabilidad de escapar si sale mal</Spanish>
-		<Russian>Караколь: шанс %d1%% ускакать при неудаче</Russian>
-		<Hungarian>Karakol: %d1%% esély az elvágtatásra, ha rosszul alakul</Hungarian>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_AMBUSH_OURS</Tag>
 		<English>Your %s1_Unit ambushed a %s2_Unit: it lost %d3%% health</English>
 		<Portuguese>Seu %s1_Unit emboscou um %s2_Unit: perdeu %d3%% de saúde</Portuguese>
@@ -1877,61 +1866,6 @@
 		<Spanish>Tu %s1_Unit cayó en una emboscada y perdió %d2%% de salud</Spanish>
 		<Russian>Ваш %s1_Unit попал в засаду и потерял %d2%% здоровья</Russian>
 		<Hungarian>%s1_Unit egységed rajtaütésbe került, és %d2%% életerőt vesztett</Hungarian>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_TACTIC_DIG_IN_HELP</Tag>
-		<English>[ICON_BULLET]Protects everybody on the plot against artillery: %D1%% defense per phase</English>
-		<Portuguese>[ICON_BULLET]Protege todos no terreno contra artilharia: %D1%% de defesa por fase</Portuguese>
-		<French>[ICON_BULLET]Protège toute la case contre l'artillerie : %D1%% de défense par phase</French>
-		<German>[ICON_BULLET]Schützt alle auf dem Feld gegen Artillerie: %D1%% Verteidigung pro Phase</German>
-		<Italian>[ICON_BULLET]Protegge tutti nella casella dall'artiglieria: %D1%% di difesa per fase</Italian>
-		<Spanish>[ICON_BULLET]Protege a todos en la casilla contra la artillería: %D1%% de defensa por fase</Spanish>
-		<Russian>[ICON_BULLET]Защищает всех на клетке от артиллерии: %D1%% защиты за фазу</Russian>
-		<Hungarian>[ICON_BULLET]Mindenkit véd a mezőn a tüzérség ellen: %D1%% védelem fázisonként</Hungarian>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_TACTIC_SQUARE_HELP</Tag>
-		<English>[ICON_BULLET]Stops cavalry: %D1%% defense against it per phase[NEWLINE][ICON_BULLET]Weaker against guns (%D2%%) and artillery (%D3%%)</English>
-		<Portuguese>[ICON_BULLET]Detém a cavalaria: %D1%% de defesa por fase[NEWLINE][ICON_BULLET]Mais fraco contra armas de fogo (%D2%%) e artilharia (%D3%%)</Portuguese>
-		<French>[ICON_BULLET]Arrête la cavalerie : %D1%% de défense par phase[NEWLINE][ICON_BULLET]Plus faible contre les fusils (%D2%%) et l'artillerie (%D3%%)</French>
-		<German>[ICON_BULLET]Hält Kavallerie auf: %D1%% Verteidigung pro Phase[NEWLINE][ICON_BULLET]Schwächer gegen Schützen (%D2%%) und Artillerie (%D3%%)</German>
-		<Italian>[ICON_BULLET]Ferma la cavalleria: %D1%% di difesa per fase[NEWLINE][ICON_BULLET]Più debole contro fucili (%D2%%) e artiglieria (%D3%%)</Italian>
-		<Spanish>[ICON_BULLET]Detiene a la caballería: %D1%% de defensa por fase[NEWLINE][ICON_BULLET]Más débil contra fusiles (%D2%%) y artillería (%D3%%)</Spanish>
-		<Russian>[ICON_BULLET]Останавливает кавалерию: %D1%% защиты за фазу[NEWLINE][ICON_BULLET]Слабее против стрелков (%D2%%) и артиллерии (%D3%%)</Russian>
-		<Hungarian>[ICON_BULLET]Megállítja a lovasságot: %D1%% védelem fázisonként[NEWLINE][ICON_BULLET]Gyengébb a lövészek (%D2%%) és a tüzérség (%D3%%) ellen</Hungarian>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_TACTIC_VOLLEY_HELP</Tag>
-		<English>[ICON_BULLET]Attackers lose %d1%% health per phase before the fight; cavalry half of that[NEWLINE][ICON_BULLET]Each volley costs a phase: reloading[NEWLINE][ICON_BULLET]No effect on artillery</English>
-		<Portuguese>[ICON_BULLET]Os atacantes perdem %d1%% de saúde por fase antes da luta; a cavalaria, metade[NEWLINE][ICON_BULLET]Cada salva custa uma fase: recarregar[NEWLINE][ICON_BULLET]Sem efeito sobre a artilharia</Portuguese>
-		<French>[ICON_BULLET]Les attaquants perdent %d1%% de santé par phase avant le combat ; la cavalerie, la moitié[NEWLINE][ICON_BULLET]Chaque salve coûte une phase : recharger[NEWLINE][ICON_BULLET]Sans effet sur l'artillerie</French>
-		<German>[ICON_BULLET]Angreifer verlieren vor dem Kampf %d1%% Gesundheit pro Phase; Kavallerie die Hälfte[NEWLINE][ICON_BULLET]Jede Salve kostet eine Phase: Nachladen[NEWLINE][ICON_BULLET]Keine Wirkung auf Artillerie</German>
-		<Italian>[ICON_BULLET]Gli attaccanti perdono %d1%% di salute per fase prima dello scontro; la cavalleria la metà[NEWLINE][ICON_BULLET]Ogni salva costa una fase: ricarica[NEWLINE][ICON_BULLET]Nessun effetto sull'artiglieria</Italian>
-		<Spanish>[ICON_BULLET]Los atacantes pierden %d1%% de salud por fase antes del combate; la caballería, la mitad[NEWLINE][ICON_BULLET]Cada descarga cuesta una fase: recargar[NEWLINE][ICON_BULLET]Sin efecto sobre la artillería</Spanish>
-		<Russian>[ICON_BULLET]Атакующие теряют %d1%% здоровья за фазу до боя; кавалерия вдвое меньше[NEWLINE][ICON_BULLET]Каждый залп стоит фазы: перезарядка[NEWLINE][ICON_BULLET]Не действует на артиллерию</Russian>
-		<Hungarian>[ICON_BULLET]A támadók fázisonként %d1%% életerőt vesztenek a harc előtt; a lovasság a felét[NEWLINE][ICON_BULLET]Minden sortűz egy fázisba kerül: újratöltés[NEWLINE][ICON_BULLET]Nincs hatása a tüzérségre</Hungarian>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_TACTIC_AMBUSH_HELP</Tag>
-		<English>[ICON_BULLET]In forest, jungle or swamp, from phase 2: an enemy who comes next to the unit loses %d1%% health per phase. Enemies do not see the ambush.[NEWLINE][ICON_BULLET]Attacks from there are %d2%% stronger per phase</English>
-		<Portuguese>[ICON_BULLET]Em floresta, selva ou pântano, a partir da fase 2: um inimigo que chega ao lado perde %d1%% de saúde por fase. Os inimigos não veem a emboscada.[NEWLINE][ICON_BULLET]Ataques dali são %d2%% mais fortes por fase</Portuguese>
-		<French>[ICON_BULLET]En forêt, jungle ou marais, dès la phase 2 : un ennemi qui arrive à côté perd %d1%% de santé par phase. L'ennemi ne voit pas l'embuscade.[NEWLINE][ICON_BULLET]Les attaques depuis là sont %d2%% plus fortes par phase</French>
-		<German>[ICON_BULLET]In Wald, Dschungel oder Sumpf, ab Phase 2: Ein Feind, der daneben ankommt, verliert %d1%% Gesundheit pro Phase. Feinde sehen den Hinterhalt nicht.[NEWLINE][ICON_BULLET]Angriffe von dort sind %d2%% stärker pro Phase</German>
-		<Italian>[ICON_BULLET]In foresta, giungla o palude, dalla fase 2: un nemico che arriva accanto perde %d1%% di salute per fase. I nemici non vedono l'imboscata.[NEWLINE][ICON_BULLET]Gli attacchi da lì sono %d2%% più forti per fase</Italian>
-		<Spanish>[ICON_BULLET]En bosque, selva o pantano, desde la fase 2: un enemigo que llega al lado pierde %d1%% de salud por fase. Los enemigos no ven la emboscada.[NEWLINE][ICON_BULLET]Los ataques desde allí son %d2%% más fuertes por fase</Spanish>
-		<Russian>[ICON_BULLET]В лесу, джунглях или на болоте, с фазы 2: враг, подошедший вплотную, теряет %d1%% здоровья за фазу. Враги не видят засаду.[NEWLINE][ICON_BULLET]Атаки оттуда сильнее на %d2%% за фазу</Russian>
-		<Hungarian>[ICON_BULLET]Erdőben, dzsungelben vagy mocsárban, a 2. fázistól: a mellé érkező ellenség fázisonként %d1%% életerőt veszít. Az ellenség nem látja.[NEWLINE][ICON_BULLET]Az innen indított támadás fázisonként %d2%% erősebb</Hungarian>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_TACTIC_CARACOLE_HELP</Tag>
-		<English>[ICON_BULLET]Attacks and rides away: %d1%% chance per phase to escape when an attack goes wrong[NEWLINE][ICON_BULLET]Cannot hold ground: %D2%% defense per phase</English>
-		<Portuguese>[ICON_BULLET]Ataca e se afasta: %d1%% de chance por fase de escapar quando um ataque dá errado[NEWLINE][ICON_BULLET]Não segura terreno: %D2%% de defesa por fase</Portuguese>
-		<French>[ICON_BULLET]Attaque et s'éloigne : %d1%% de chances par phase de s'échapper si l'attaque tourne mal[NEWLINE][ICON_BULLET]Ne tient pas le terrain : %D2%% de défense par phase</French>
-		<German>[ICON_BULLET]Greift an und reitet davon: %d1%% Chance pro Phase, bei einem Fehlschlag zu entkommen[NEWLINE][ICON_BULLET]Hält keine Stellung: %D2%% Verteidigung pro Phase</German>
-		<Italian>[ICON_BULLET]Attacca e si allontana: %d1%% di probabilità per fase di fuggire se l'attacco va male[NEWLINE][ICON_BULLET]Non tiene la posizione: %D2%% di difesa per fase</Italian>
-		<Spanish>[ICON_BULLET]Ataca y se aleja: %d1%% de probabilidad por fase de escapar si el ataque sale mal[NEWLINE][ICON_BULLET]No mantiene el terreno: %D2%% de defensa por fase</Spanish>
-		<Russian>[ICON_BULLET]Атакует и отходит: шанс %d1%% за фазу уйти при неудачной атаке[NEWLINE][ICON_BULLET]Не удерживает позицию: %D2%% защиты за фазу</Russian>
-		<Hungarian>[ICON_BULLET]Támad és ellovagol: fázisonként %d1%% esély a menekülésre, ha a támadás rosszul alakul[NEWLINE][ICON_BULLET]Nem tartja a terepet: %D2%% védelem fázisonként</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_STANDING</Tag>
@@ -2218,5 +2152,433 @@
 		<Portuguese>%s1_Unit tomou %d2 %s3 da sua unidade %s4_Unit</Portuguese>
 		<Russian>Корабль %s1_Unit захватил %d2 %s3 у вашего корабля %s4_Unit</Russian>
 		<Hungarian>%s1_Unit elvett ennyit: %d2 %s3, tőled, innen: %s4_Unit</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_TAKE_COVER</Tag>
+		<English>Take cover</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_RIFLE_PITS</Tag>
+		<English>Rifle pits</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_TRENCH</Tag>
+		<English>Trench</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_STAKES</Tag>
+		<English>Sharpened stakes</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_REDOUBT</Tag>
+		<English>Redoubt</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FORM_UP</Tag>
+		<English>Form up</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_CLOSE_SQUARE</Tag>
+		<English>The square closes</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FRONT_KNEELS</Tag>
+		<English>Front rank kneels</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SKIRMISHERS_OUT</Tag>
+		<English>Skirmishers step out</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_MARCHING_SQUARE</Tag>
+		<English>Marching square</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_LOAD</Tag>
+		<English>Loading</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FIRST_VOLLEY</Tag>
+		<English>First volley</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_ROLLING_FIRE</Tag>
+		<English>Rolling fire</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SMOKE</Tag>
+		<English>Powder smoke</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_ADVANCE_FIRING</Tag>
+		<English>Advance and fire</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_HIDE</Tag>
+		<English>Hidden</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SNIPERS</Tag>
+		<English>Marksmen in the trees</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_LIE_IN_WAIT</Tag>
+		<English>Lying in wait</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_ENCIRCLE</Tag>
+		<English>Encircle</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_STRIKE</Tag>
+		<English>Out of the trees</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_TROT</Tag>
+		<English>Trot</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FIRST_PISTOL</Tag>
+		<English>First pistol</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_WHEEL_AWAY</Tag>
+		<English>Wheel away</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SECOND_PISTOL</Tag>
+		<English>Second pistol</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SWORDS</Tag>
+		<English>Swords out</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_LOWER_PIKES</Tag>
+		<English>Pikes lowered</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_HEDGEHOG</Tag>
+		<English>Hedgehog</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SHOT_STEPS_OUT</Tag>
+		<English>The shot steps out</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_PUSH_OF_PIKE</Tag>
+		<English>Push of pike</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_LIGHT_MATCHES</Tag>
+		<English>Matches lit</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FULL_VOLLEY</Tag>
+		<English>Full volley</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_CLUBBED_MUSKETS</Tag>
+		<English>Clubbed muskets</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_PLUG_BAYONETS</Tag>
+		<English>Bayonets plugged in</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_BAYONET_CHARGE</Tag>
+		<English>Bayonet charge</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_PULL_BAYONETS</Tag>
+		<English>Pulling the bayonets out</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FIX_BAYONETS</Tag>
+		<English>Bayonets fixed</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_STEADY_LINE</Tag>
+		<English>Steady line</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SCOUT_AHEAD</Tag>
+		<English>Scouts ahead</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_HIT_AND_FADE</Tag>
+		<English>Hit and fade</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_WALK</Tag>
+		<English>Walk</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_GALLOP</Tag>
+		<English>Gallop</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_CHARGE_HOME</Tag>
+		<English>Charge home</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_BLOWN_HORSES</Tag>
+		<English>Blown horses</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_RAID</Tag>
+		<English>Raid</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FEIGNED_RETREAT</Tag>
+		<English>Feigned retreat</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SHADOW</Tag>
+		<English>Shadowing</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_PURSUIT</Tag>
+		<English>Pursuit</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FORM_COLUMN</Tag>
+		<English>Form the column</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_ADVANCE</Tag>
+		<English>Advance</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_BREAK_IN</Tag>
+		<English>Break in</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_BREAKTHROUGH</Tag>
+		<English>Breakthrough</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_RALLY</Tag>
+		<English>Rally</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_PIKE_BLOCK</Tag>
+		<English>Pike block</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_SHOT_VOLLEY</Tag>
+		<English>Shot volley</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_PLUG_BAYONET</Tag>
+		<English>Plug bayonet</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_SOCKET_BAYONET</Tag>
+		<English>Socket bayonet</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_RANGER</Tag>
+		<English>Rangers</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_CUIRASSIER</Tag>
+		<English>Cuirassier charge</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HUSSAR</Tag>
+		<English>Hussars</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_DEEP_COLUMN</Tag>
+		<English>Deep column</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_ATTACK</Tag>
+		<English>%D1%% when it attacks</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_SHOT</Tag>
+		<English>the enemy loses %d1%% health before its attack</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_ESCAPE</Tag>
+		<English>%d1%% chance to get away when its attack fails</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_VOLLEY</Tag>
+		<English>attackers lose %d1%% health before the fight</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_VOLLEY_CAVALRY</Tag>
+		<English>attacking cavalry loses %d1%% health before the fight</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_RELOAD</Tag>
+		<English>then it has to reload</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_TRAP</Tag>
+		<English>an enemy who comes next to it loses %d1%% health</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_STOP</Tag>
+		<English>and cannot move on</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_CAVALRY</Tag>
+		<English>%D1%% against cavalry</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_FOOT</Tag>
+		<English>%D1%% against foot soldiers</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_ARTILLERY</Tag>
+		<English>%D1%% against artillery</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_SHARE</Tag>
+		<English>for everybody on the plot</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_HEAL</Tag>
+		<English>heals %d1%% a turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_NONE</Tag>
+		<English>no effect yet</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_NOW</Tag>
+		<English>[ICON_BULLET]%s1: %s2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_NEXT</Tag>
+		<English>[ICON_BULLET]Next: %s1 (%s2)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_LIST</Tag>
+		<English>%d1. [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT]: %s3</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_LOOP</Tag>
+		<English>[ICON_BULLET]After phase %d1 it goes on with phase %d2.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_COVER</Tag>
+		<English>[ICON_BULLET]Only works in forest, jungle or swamp.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_OUTDATED</Tag>
+		<English>[COLOR_WARNING_TEXT]Outdated: only %d1%% of its strength is left[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_STOPPED</Tag>
+		<English>It is surrounded and cannot move on this turn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_INVENTED</Tag>
+		<English>A new tactic is known: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_INVENTED_OLD</Tag>
+		<English>A new tactic is known: %s1. Getting outdated: %s2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_COMBAT_SHOT</Tag>
+		<English>Shots before the attack: defender loses %d1%% health</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_DIG_IN</Tag>
+		<English>The spade was a weapon of its own: sieges and frontier forts were won by those who dug fastest.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_SQUARE</Tag>
+		<English>Bayonets on all four sides: horses will not run onto them. But a crowd of men is the best target a cannon can wish for.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_VOLLEY</Tag>
+		<English>Maurice of Nassau drilled his ranks to fire in turn, and Gustavus Adolphus made them fire together. Thin lines took the place of the deep blocks.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_AMBUSH</Tag>
+		<English>The way of war in the American forests. European columns learned it the hard way.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_CARACOLE</Tag>
+		<English>The German reiters rode up rank by rank, fired their wheellock pistols and wheeled away to load again.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_PIKE_BLOCK</Tag>
+		<English>The Spanish tercios ruled the battlefields this way: the pikes held the horsemen off while the shot loaded behind them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_SHOT_VOLLEY</Tag>
+		<English>Loading a matchlock could take a minute, with a burning match next to the powder. One volley, then you were on your own.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_PLUG_BAYONET</Tag>
+		<English>It was stuck into the muzzle, so nobody could fire with it. At Killiecrankie in 1689 the Highlanders were upon the soldiers before they had it in.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_SOCKET_BAYONET</Tag>
+		<English>It sits around the muzzle, so the musket still fires. Every musketeer was now his own pikeman, and the pike disappeared.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_RANGER</Tag>
+		<English>Benjamin Church and later Robert Rogers taught colonists to fight as their native allies did: small, quiet and always moving.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_CUIRASSIER</Tag>
+		<English>Breastplate, sword and no stopping to shoot. All depends on the moment: a horse can only gallop so far.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_HUSSAR</Tag>
+		<English>Light horsemen from Hungary, soon copied everywhere. They raided, scouted and ran away on purpose.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_DEEP_COLUMN</Tag>
+		<English>Squadron behind squadron on a narrow front: hard to stop, and hard to miss for a cannon.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OVERHAUL</Tag>
+		<English>Overhaul the ship</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OVERHAUL_HELP</Tag>
+		<English>[ICON_BULLET]The hull is at %d1%%, and repairs cannot bring the health above that. An overhaul brings it back to 100%%.[NEWLINE][ICON_BULLET]Costs %d2 gold and %d3 lumber[NEWLINE][ICON_BULLET]The ship cannot leave for %d4 turns</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OVERHAUL_EUROPE_HELP</Tag>
+		<English>[ICON_BULLET]The hull is at %d1%%, and repairs cannot bring the health above that. An overhaul brings it back to 100%%.[NEWLINE][ICON_BULLET]Costs %d2 gold[NEWLINE][ICON_BULLET]The ship cannot leave for %d3 turns</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HULL</Tag>
+		<English>Hull: %d1%%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HULL_WORN</Tag>
+		<English>[COLOR_WARNING_TEXT]Too worn to cross the ocean: needs an overhaul[COLOR_REVERT] (in a settlement with a drydock or shipyard)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HULL_MESSAGE</Tag>
+		<English>The hull of your %s1_unit is down to %d2%%. Have it overhauled in Europe or in a settlement with a drydock or shipyard, before it can no longer cross the ocean.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OVERHAUL_DONE</Tag>
+		<English>Your %s1_unit is being overhauled. It can leave in %d2 turns.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FATHER_RIVALS_ON</Tag>
+		<English>Rivals: shown</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FATHER_RIVALS_OFF</Tag>
+		<English>Rivals: hidden</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FATHER_RIVALS_HELP</Tag>
+		<English>Shows how many points the other nations have, as flags on the point lines. Only nations you have met.</English>
 	</TEXT>
 </Civ4GameText>

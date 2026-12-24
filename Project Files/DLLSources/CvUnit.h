@@ -260,7 +260,7 @@ public:
 	int getHealGoldTotal(const CvPlot* pPlot) const;
 	int getPromotionGoldCost() const;
 	// Menfolk: orders for the ships and wagons on the city screen
-	enum CityOrderTypes { CITY_ORDER_UNLOAD, CITY_ORDER_GOTO, CITY_ORDER_AUTOMATE, CITY_ORDER_EUROPE, CITY_ORDER_AFRICA, CITY_ORDER_PORT_ROYAL, NUM_CITY_ORDERS };
+	enum CityOrderTypes { CITY_ORDER_UNLOAD, CITY_ORDER_GOTO, CITY_ORDER_AUTOMATE, CITY_ORDER_EUROPE, CITY_ORDER_AFRICA, CITY_ORDER_PORT_ROYAL, CITY_ORDER_OVERHAUL, NUM_CITY_ORDERS };
 	enum CityOrderStates { CITY_ORDER_HIDDEN, CITY_ORDER_POSSIBLE, CITY_ORDER_ACTIVE, CITY_ORDER_DISABLED };
 	CityOrderStates getCityOrderState(int iOrder) const;
 	void sendCityOrder(int iOrder) const;
@@ -785,6 +785,18 @@ public:
 	int getTactic() const { return m_iTactic; } // Menfolk: see CvTactics.h
 	int getTacticPhase() const { return m_iTacticPhase; }
 	void setTactic(int iTactic, int iPhase);
+	// Menfolk: ships wear out: repairs cannot bring the health above the hull, only an overhaul restores that
+	enum OverhaulPlaces { OVERHAUL_NOWHERE, OVERHAUL_YARD, OVERHAUL_EUROPE };
+	bool isHullWearing() const; // the kind of ship
+	int getHullPercent() const { return 100 - m_iHullWear / 10; }
+	int getHullDamage() const; // the damage that cannot be repaired
+	void changeHullWear(int iChange); // in tenths of a percent
+	OverhaulPlaces getOverhaulPlace() const;
+	int getOverhaulGold() const;
+	int getOverhaulLumber() const;
+	bool canOverhaul(bool bTestVisible) const;
+	void overhaul();
+	void appendOverhaulHelp(CvWStringBuffer& szBuffer) const;
 	int getDisease() const { return m_iDisease; } // Menfolk: see CvHardship.h
 	int getDiseaseTurns() const { return m_iDiseaseTurns; } // since it broke out, or in the colony without it
 	void setDisease(int iDisease, int iTurns) { m_iDisease = iDisease; m_iDiseaseTurns = iTurns; }
@@ -999,6 +1011,7 @@ protected:
 	int m_iCargoCapacity;
 	int m_iTactic; // Menfolk: CvTactics::TacticTypes
 	int m_iTacticPhase; // Menfolk
+	int m_iHullWear; // Menfolk: tenths of a percent
 	int m_iDisease; // Menfolk: CvHardship::DiseaseStates
 	int m_iDiseaseTurns; // Menfolk
 	int m_iLoadedTurn; // Menfolk: the turn of the next two

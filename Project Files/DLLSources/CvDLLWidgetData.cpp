@@ -351,7 +351,7 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, const CvWidgetDataStr
 			if (widgetDataStruct.m_iData1 >= 10)
 			{
 				static const char* const aszOrder[CvUnit::NUM_CITY_ORDERS] = { "TXT_KEY_COMMAND_UNLOAD_ALL", "TXT_KEY_MENFOLK_SHIP_GOTO", "TXT_KEY_ACTION_AUTOMATE_TRANSPORT_FULL",
-					"TXT_KEY_COMMAND_SAIL_TO_EUROPE", "TXT_KEY_COMMAND_SAIL_TO_AFRICA", "TXT_KEY_COMMAND_SAIL_TO_PORT_ROYAL" };
+					"TXT_KEY_COMMAND_SAIL_TO_EUROPE", "TXT_KEY_COMMAND_SAIL_TO_AFRICA", "TXT_KEY_COMMAND_SAIL_TO_PORT_ROYAL", "TXT_KEY_MENFOLK_OVERHAUL" };
 				const int iOrder = widgetDataStruct.m_iData1 - 10;
 				const CvUnit* pUnit = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getUnit(widgetDataStruct.m_iData2);
 				if (iOrder < CvUnit::NUM_CITY_ORDERS && pUnit != NULL)
@@ -366,6 +366,10 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, const CvWidgetDataStr
 					else if (iOrder == CvUnit::CITY_ORDER_UNLOAD)
 					{
 						szBuffer.append(gDLL->getText(eState == CvUnit::CITY_ORDER_DISABLED ? "TXT_KEY_MENFOLK_SHIP_EMPTY_HELP" : "TXT_KEY_MENFOLK_SHIP_UNLOAD_HELP"));
+					}
+					else if (iOrder == CvUnit::CITY_ORDER_OVERHAUL)
+					{
+						pUnit->appendOverhaulHelp(szBuffer);
 					}
 					else if (iOrder == CvUnit::CITY_ORDER_GOTO)
 					{
@@ -3014,6 +3018,10 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 				szBuffer.append(CvWString::format(L"%s%s", NEWLINE, GC.getCommandInfo(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType()).getHelp()).c_str());
 			}
 			CvTactics::appendCommandHelp(szBuffer, static_cast<CommandTypes>(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType())); // Menfolk
+			if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_OVERHAUL && gDLL->getInterfaceIFace()->getHeadSelectedUnit() != NULL) // Menfolk
+			{
+				gDLL->getInterfaceIFace()->getHeadSelectedUnit()->appendOverhaulHelp(szBuffer);
+			}
 		}
 
 		if (GC.getActionInfo(widgetDataStruct.m_iData1).getAutomateType() != NO_AUTOMATE)

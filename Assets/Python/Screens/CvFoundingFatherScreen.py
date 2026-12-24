@@ -34,6 +34,10 @@ class CvFoundingFatherScreen:
 
 		self.TopPanelHeight = 55
 
+		# Menfolk: the flags of the rivals at the points they have (a click on the text at the top turns them on and off)
+		self.bRivals = True
+		self.aszRivals = []
+
 	def getScreen(self):
 		return CyGInterfaceScreen(self.SCREEN_NAME, CvScreenEnums.FATHER_SCREEN)
 
@@ -485,6 +489,86 @@ class CvFoundingFatherScreen:
 		screen.moveToFront("BottomBarMedalion")
 		screen.moveToFront("TopBarMedalion")
 
+		self.placeRivals() # Menfolk
+
+	# Menfolk: how far the other nations are: their flags at the point lines. Only nations we have met
+	def placeRivals (self):
+		screen = self.getScreen()
+		for szName in self.aszRivals:
+			screen.deleteWidget(szName)
+		self.aszRivals = []
+
+		szText = localText.getText("TXT_KEY_MENFOLK_FATHER_RIVALS_ON", ())
+		if not self.bRivals:
+			szText = localText.getText("TXT_KEY_MENFOLK_FATHER_RIVALS_OFF", ())
+		szText = localText.changeTextColor(szText, ColorTypes.COLOR_FONT_CREAM)
+		screen.setText("FatherRivals", "Background", u"<font=3>" + szText + u"</font>", CvUtil.FONT_RIGHT_JUSTIFY, self.XResolution - 24, 14, 0, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, 1112, -1)
+		if not self.bRivals:
+			return
+
+		iTopBarPointType, iBottomBarPointType = self.FatherBars[self.TypeSelection]
+		aFathers = self.Fathers[self.TypeSelection]
+		iSize = self.BarAreaHeight / 5
+		iMiddle = self.FATHERLIST_HEIGHT / 2
+		if iTopBarPointType != -1:
+			aBars = ((iTopBarPointType, iMiddle - self.BarAreaHeight / 2 - iSize), (iBottomBarPointType, iMiddle + self.BarAreaHeight / 2 - iSize))
+		else:
+			aBars = ((iBottomBarPointType, iMiddle - self.BarAreaHeight / 4 - iSize), )
+
+		iActiveTeam = gc.getPlayer(self.iCivSelected).getTeam()
+		for iPointType, iY in aBars:
+			if iPointType == -1:
+				continue
+			aFlags = []
+			aiTeams = [iActiveTeam]
+			for iPlayer in range(gc.getMAX_PLAYERS()):
+				player = gc.getPlayer(iPlayer)
+				if not player.isAlive() or player.isNative() or player.isEurope() or player.getTeam() in aiTeams:
+					continue
+				if not gc.getTeam(iActiveTeam).isHasMet(player.getTeam()):
+					continue
+				aiTeams.append(player.getTeam())
+				aFlags.append((self.getPointX(gc.getTeam(player.getTeam()), aFathers, iPointType) - iSize / 2, iPlayer))
+			aFlags.sort()
+			iFree = 0
+			for iX, iPlayer in aFlags:
+				iX = max(iX, iFree) # (side by side if they are equally far)
+				iFree = iX + iSize * 3 / 4
+				szName = "FatherRival" + str(iPointType) + "-" + str(iPlayer)
+				szButton = ArtFileMgr.getCivilizationArtInfo(gc.getCivilizationInfo(gc.getPlayer(iPlayer).getCivilizationType()).getArtDefineTag()).getButton()
+				screen.setImageButtonAt(szName, "FoundingFatherList" + str(self.TypeSelection), szButton, iX, iY, iSize, iSize, WidgetTypes.WIDGET_GENERAL, 1113 + iPointType, iPlayer)
+				screen.moveToFront(szName)
+				self.aszRivals.append(szName)
+
+	# the place of a team on the point line: like that of the medallion with our own points
+	def getPointX (self, team, aFathers, iPointType):
+		iPoints = team.getFatherPoints(iPointType)
+		iOffset = self.FatherRecordWidth / 2 + self.FatherRecordWidth / 16 + 4
+		iBefore = 0
+		for index in range(len(aFathers)):
+			iCost = team.getFatherPointCost(aFathers[index], iPointType)
+			if iCost > iPoints and iCost > iBefore:
+				iStart = self.FatherRecordWidth * index
+				iWidth = self.FatherRecordWidth
+				if index == 0:
+					iStart = self.FatherRecordWidth / 2
+					iWidth = self.FatherRecordWidth / 2
+				return iStart + iOffset + max(0, iPoints - iBefore) * iWidth / (iCost - iBefore)
+			iBefore = iCost
+		return self.FatherRecordWidth * len(aFathers) + iOffset + self.FatherRecordWidth / 2
+
+	def getWidgetHelp(self, argsList):
+		iScreen, eWidgetType, iData1, iData2, bOption = argsList
+		if eWidgetType == WidgetTypes.WIDGET_GENERAL:
+			if iData1 == 1112:
+				return localText.getText("TXT_KEY_MENFOLK_FATHER_RIVALS_HELP", ())
+			iPointType = iData1 - 1113
+			if iPointType >= 0 and iPointType < gc.getNumFatherPointInfos() and iData2 >= 0 and iData2 < gc.getMAX_PLAYERS():
+				player = gc.getPlayer(iData2)
+				szPoints = u"%i%c" % (gc.getTeam(player.getTeam()).getFatherPoints(iPointType), gc.getFatherPointInfo(iPointType).getChar())
+				return u"%s: %s" % (player.getCivilizationShortDescription(0), szPoints)
+		return u""
+
 	def updateFatherRecords (self, bForce):
 		self.placeFathers()
 
@@ -506,6 +590,10 @@ class CvFoundingFatherScreen:
 			return 1
 
 		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED):
+			if (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == 1112): # Menfolk
+				self.bRivals = not self.bRivals
+				self.placeRivals()
+				return 1
 			if (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == 1111):
 				self.TypeSelection = inputClass.getData2()
 				self.updateFatherRecords(False)

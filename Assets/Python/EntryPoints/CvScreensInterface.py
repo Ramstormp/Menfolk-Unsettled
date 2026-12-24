@@ -826,6 +826,7 @@ HandleMouseoverMap = {  EUROPE_SCREEN : europeScreen,
 				# add new screens here
 # Achievements START
 				ACHIEVE_ADVISOR : achieveAdvisor,
+				FATHER_SCREEN : fatherScreen, # Menfolk
 # Achievements END
 				# TAC - Trade Routes Advisor - koma13 - START
 						TRADE_ROUTES_ADVISOR : tradeRoutesAdvisor,

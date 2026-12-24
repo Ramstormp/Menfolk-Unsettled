@@ -1,6 +1,7 @@
 // player.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvTactics.h" // Menfolk
 #include "CvContentLimit.h" // Menfolk
 #include "CvGlobals.h"
 #include "CvArea.h"
@@ -2212,6 +2213,8 @@ void CvPlayer::doTurn()
 	gDLL->getEventReporterIFace()->beginPlayerTurn( GC.getGameINLINE().getGameTurn(),  getID());
 
 	doEra();
+
+	CvTactics::announce(getID()); // Menfolk
 
 	EXTRA_POWER_CHECK
 

@@ -514,7 +514,14 @@ class CvEuropeScreen:
 			if (not unit.isFull() and player.getNumEuropeUnits() > 0 and unit.specialCargo() == SpecialUnitTypes.NO_SPECIALUNIT):
 				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", gc.getCommandInfo(CommandTypes.COMMAND_LOAD).getButton(), iX + self.INPORT_SHIP_W * 15 / 16 - self.CARGO_ICON_SIZE * 17 / 8, self.INPORT_SHIP_H * 9 / 20, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.LOAD_ALL, unit.getID())
 
-			screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SAIL").getPath(), iX + self.INPORT_SHIP_W / 8, self.INPORT_SHIP_H * 9 / 20, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.SAIL_TO_NEW_WORLD, unit.getID())
+			if unit.getImmobileTimer() <= 0: # Menfolk: (a ship in the dock cannot leave)
+				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SAIL").getPath(), iX + self.INPORT_SHIP_W / 8, self.INPORT_SHIP_H * 9 / 20, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.SAIL_TO_NEW_WORLD, unit.getID())
+			# Menfolk: the overhaul of a worn ship (10 + CvUnit::CITY_ORDER_OVERHAUL)
+			iOverhaul = unit.getCityOrderState(6)
+			if iOverhaul != 0:
+				iOverhaulX = iX + self.INPORT_SHIP_W / 8 + self.CARGO_ICON_SIZE * 11 / 8
+				iOverhaulY = self.INPORT_SHIP_H * 9 / 20
+				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", "Art/Interface/Game Hud/Actions/Menfolk_overhaul.dds", iOverhaulX, iOverhaulY, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_CITY_VIEW, 16, unit.getID())
 
 			iTotalCargoWidth = unit.getHoldCells() * self.CARGO_SPACING
 			if iTotalCargoWidth > self.INPORT_SHIP_W :

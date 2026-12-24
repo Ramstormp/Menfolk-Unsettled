@@ -242,7 +242,7 @@ SHIP_ORDER_FIRST = 10
 SHIP_ORDER_MARGIN = 15 # (percent: the round buttons have an empty margin, which may lie over the next one)
 SHIP_NEXT = 40120 # (the arrow on the transport button)
 SHIP_ORDERS_LEFT = ((0, "unload_all_high_res.dds"), (1, "go_to_city_high_res.dds"), (2, "automate_transport_high_res.dds"))
-SHIP_ORDERS_RIGHT = ((3, "sail_to_mother_high_res.dds"), (4, "sail_to_africa_high_res.dds"), (5, "sail_to_portroyal_high_res.dds"))
+SHIP_ORDERS_RIGHT = ((3, "sail_to_mother_high_res.dds"), (4, "sail_to_africa_high_res.dds"), (5, "sail_to_portroyal_high_res.dds"), (6, "Menfolk_overhaul.dds"))
 VIEW_ORDERS = 3 # construction list, governor, city list
 VIEW_STOP_PLACING = 9
 PLOT_ICONS_TOGGLE = 9050 # data 1 of the button (WIDGET_GENERAL): the harvest beside the views as boxes or as the icons of the game
@@ -4337,7 +4337,7 @@ class CvMainInterface:
 
 		# the orders at the bottom, as many as there is room for, the way to Europe first
 		aOrders = []
-		for iOrder in (3, 1, 2, 0, 4, 5):
+		for iOrder in (3, 6, 1, 2, 0, 4, 5):
 			if pShown.getCityOrderState(iOrder) != 0:
 				aOrders.append(iOrder)
 		# in a wide box the hold has the whole width, below it a small picture of the ship and the orders; in a narrow one ship and hold
