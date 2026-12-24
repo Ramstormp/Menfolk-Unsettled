@@ -3670,7 +3670,7 @@
 					<Yields>
 						<Yield>
 							<YieldType>YIELD_LUMBER</YieldType>
-							<iYield>70</iYield>
+							<iYield>130</iYield>
 						</Yield>
 					</Yields>
 					<bRemove>1</bRemove>
@@ -3692,7 +3692,7 @@
 					<Yields>
 						<Yield>
 							<YieldType>YIELD_LUMBER</YieldType>
-							<iYield>70</iYield>
+							<iYield>130</iYield>
 						</Yield>
 					</Yields>
 					<bRemove>1</bRemove>
