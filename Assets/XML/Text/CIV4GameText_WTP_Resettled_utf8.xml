@@ -1902,14 +1902,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_VOLLEY_HELP</Tag>
-		<English>[ICON_BULLET]Attackers lose %d1%% health per phase before the fight; cavalry half of that[NEWLINE][ICON_BULLET]Each volley costs a phase: reloading</English>
-		<Portuguese>[ICON_BULLET]Os atacantes perdem %d1%% de saúde por fase antes da luta; a cavalaria, metade[NEWLINE][ICON_BULLET]Cada salva custa uma fase: recarregar</Portuguese>
-		<French>[ICON_BULLET]Les attaquants perdent %d1%% de santé par phase avant le combat ; la cavalerie, la moitié[NEWLINE][ICON_BULLET]Chaque salve coûte une phase : recharger</French>
-		<German>[ICON_BULLET]Angreifer verlieren vor dem Kampf %d1%% Gesundheit pro Phase; Kavallerie die Hälfte[NEWLINE][ICON_BULLET]Jede Salve kostet eine Phase: Nachladen</German>
-		<Italian>[ICON_BULLET]Gli attaccanti perdono %d1%% di salute per fase prima dello scontro; la cavalleria la metà[NEWLINE][ICON_BULLET]Ogni salva costa una fase: ricarica</Italian>
-		<Spanish>[ICON_BULLET]Los atacantes pierden %d1%% de salud por fase antes del combate; la caballería, la mitad[NEWLINE][ICON_BULLET]Cada descarga cuesta una fase: recargar</Spanish>
-		<Russian>[ICON_BULLET]Атакующие теряют %d1%% здоровья за фазу до боя; кавалерия вдвое меньше[NEWLINE][ICON_BULLET]Каждый залп стоит фазы: перезарядка</Russian>
-		<Hungarian>[ICON_BULLET]A támadók fázisonként %d1%% életerőt vesztenek a harc előtt; a lovasság a felét[NEWLINE][ICON_BULLET]Minden sortűz egy fázisba kerül: újratöltés</Hungarian>
+		<English>[ICON_BULLET]Attackers lose %d1%% health per phase before the fight; cavalry half of that[NEWLINE][ICON_BULLET]Each volley costs a phase: reloading[NEWLINE][ICON_BULLET]No effect on artillery</English>
+		<Portuguese>[ICON_BULLET]Os atacantes perdem %d1%% de saúde por fase antes da luta; a cavalaria, metade[NEWLINE][ICON_BULLET]Cada salva custa uma fase: recarregar[NEWLINE][ICON_BULLET]Sem efeito sobre a artilharia</Portuguese>
+		<French>[ICON_BULLET]Les attaquants perdent %d1%% de santé par phase avant le combat ; la cavalerie, la moitié[NEWLINE][ICON_BULLET]Chaque salve coûte une phase : recharger[NEWLINE][ICON_BULLET]Sans effet sur l'artillerie</French>
+		<German>[ICON_BULLET]Angreifer verlieren vor dem Kampf %d1%% Gesundheit pro Phase; Kavallerie die Hälfte[NEWLINE][ICON_BULLET]Jede Salve kostet eine Phase: Nachladen[NEWLINE][ICON_BULLET]Keine Wirkung auf Artillerie</German>
+		<Italian>[ICON_BULLET]Gli attaccanti perdono %d1%% di salute per fase prima dello scontro; la cavalleria la metà[NEWLINE][ICON_BULLET]Ogni salva costa una fase: ricarica[NEWLINE][ICON_BULLET]Nessun effetto sull'artiglieria</Italian>
+		<Spanish>[ICON_BULLET]Los atacantes pierden %d1%% de salud por fase antes del combate; la caballería, la mitad[NEWLINE][ICON_BULLET]Cada descarga cuesta una fase: recargar[NEWLINE][ICON_BULLET]Sin efecto sobre la artillería</Spanish>
+		<Russian>[ICON_BULLET]Атакующие теряют %d1%% здоровья за фазу до боя; кавалерия вдвое меньше[NEWLINE][ICON_BULLET]Каждый залп стоит фазы: перезарядка[NEWLINE][ICON_BULLET]Не действует на артиллерию</Russian>
+		<Hungarian>[ICON_BULLET]A támadók fázisonként %d1%% életerőt vesztenek a harc előtt; a lovasság a felét[NEWLINE][ICON_BULLET]Minden sortűz egy fázisba kerül: újratöltés[NEWLINE][ICON_BULLET]Nincs hatása a tüzérségre</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_AMBUSH_HELP</Tag>

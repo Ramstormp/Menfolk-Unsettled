@@ -114,7 +114,7 @@ bool CvTactics::isCover(const CvPlot* pPlot)
 
 bool CvTactics::canHave(const CvUnit& kUnit, int iTactic)
 {
-	if (!isActive() || kUnit.getDomainType() != DOMAIN_LAND || kUnit.getUnitInfo().isAnimal() || !kUnit.canFight())
+	if (!isActive() || kUnit.getDomainType() != DOMAIN_LAND || kUnit.getUnitInfo().isAnimal() || !kUnit.canFight() || kUnit.isUnarmed()) // (no ambush by pioneers)
 	{
 		return false;
 	}
@@ -247,11 +247,12 @@ void CvTactics::onMoved(CvUnit& kUnit)
 		{
 			CvUnit* pAmbusher = ::getUnit(pNode->m_data);
 			pNode = pAdjacent->nextUnitNode(pNode);
-			// (one who is half dead already is left alone: the next one of the group gets it)
+			// (one who is half dead already is left alone)
 			if (pAmbusher != NULL && getPhase(*pAmbusher, TACTIC_AMBUSH) > 1 && !pAmbusher->isCargo() && pAmbusher->isEnemy(kUnit.getTeam())
 				&& !pAmbusher->isFighting() && kUnit.currHitPoints() * 2 > kUnit.maxHitPoints())
 			{
 				ambush(*pAmbusher, kUnit);
+				return; // (one ambush for each who comes)
 			}
 		}
 	}
@@ -330,7 +331,8 @@ int CvTactics::getDefenseModifier(const CvUnit& kDefender, const CvUnit& kAttack
 int CvTactics::getVolleyDamage(const CvUnit& kDefender, const CvUnit& kAttacker)
 {
 	const int iPhase = getPhase(kDefender, TACTIC_VOLLEY);
-	if (iPhase <= 0 || !isActive() || kAttacker.getDomainType() != DOMAIN_LAND || !kDefender.canDefend())
+	// (artillery fires from farther away)
+	if (iPhase <= 0 || !isActive() || kAttacker.getDomainType() != DOMAIN_LAND || !kDefender.canDefend() || getBranch(kAttacker) == BRANCH_SIEGE)
 	{
 		return 0;
 	}
@@ -357,12 +359,13 @@ void CvTactics::afterCombat(CvUnit& kAttacker, CvUnit& kDefender)
 
 	if (kDefender.getTacticPhase() > 0)
 	{
+		const bool bSiege = getBranch(kAttacker) == BRANCH_SIEGE;
 		int iPhase = kDefender.getTacticPhase();
-		if (kDefender.getTactic() == TACTIC_VOLLEY) // (has to reload)
+		if (kDefender.getTactic() == TACTIC_VOLLEY && !bSiege) // (has to reload)
 		{
 			--iPhase;
 		}
-		if (getBranch(kAttacker) == BRANCH_SIEGE && kDefender.getTactic() != TACTIC_DIG_IN) // (artillery breaks up formations)
+		if (bSiege && kDefender.getTactic() != TACTIC_DIG_IN) // (artillery breaks up formations)
 		{
 			iPhase -= 2;
 		}
