@@ -8749,6 +8749,8 @@ void CvCity::doNativeTradePost()
 	//PlayerTypes eNativePlayer = getOwnerINLINE();
 	if (ePlayer != NO_PLAYER)
 	{
+		GET_PLAYER(getOwnerINLINE()).applyTradePostMestizoPoints(this); // Menfolk: from Resettled
+
 		int iNativeTradeModifierNation = 100 + GET_PLAYER(getOwnerINLINE()).getNativeTradeModifier();
 		int iNativeTradeModifierTradePostOwner = 100 + GET_PLAYER(ePlayer).getNativeTradeModifier();
 		int iNativeTradeRateCity = 100 + getNativeTradeRate();

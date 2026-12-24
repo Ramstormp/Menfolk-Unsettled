@@ -20696,48 +20696,37 @@ void CvPlayer::applyTradePostMestizoPoints(CvCity* pCity)
 {
 	FAssert(pCity->getOwnerINLINE() == getID());
 
-	PlayerTypes ePlayer = pCity->getTradePostPlayer();
-
-	if (ePlayer != NO_PLAYER)
+	const PlayerTypes ePlayer = pCity->getTradePostPlayer();
+	if (ePlayer == NO_PLAYER)
 	{
-		int iModifier = 100 + getNativeTradeModifier() + GET_PLAYER(ePlayer).getNativeTradeModifier();
+		return;
+	}
 
-		changeTradePostMestizoPoints(ePlayer, pCity->getNativeTradeRate() * iModifier / 100);
+	const int iModifier = 100 + getNativeTradeModifier() + GET_PLAYER(ePlayer).getNativeTradeModifier();
+	changeTradePostMestizoPoints(ePlayer, pCity->getNativeTradeRate() * iModifier / 100);
 
-		int iThreshold = tradePostMestizoThreshold(ePlayer);
+	const int iThreshold = tradePostMestizoThreshold(ePlayer);
+	if (getTradePostMestizoPoints(ePlayer) < iThreshold)
+	{
+		return;
+	}
 
-		if (getTradePostMestizoPoints(ePlayer) >= iThreshold && pCity->getPopulation() > 1)
-		{
-			UnitClassTypes eUnitClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_MESTIZZO");
-			UnitTypes eUnit = (UnitTypes)GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getCivilizationUnits(eUnitClass);
+	const UnitClassTypes eUnitClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_MESTIZZO");
+	const UnitTypes eUnit = (UnitTypes)GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getCivilizationUnits(eUnitClass);
+	if (eUnit == NO_UNIT)
+	{
+		return;
+	}
 
-			if (eUnit != NO_UNIT)
-			{
-				CvUnit* pNativeUnit = pCity->getPopulationUnitByIndex(0);
+	// Menfolk: a child of the trader, so the village does not lose a villager (Resettled takes one; villages grow slowly here)
+	CvUnit* pUnit = GET_PLAYER(ePlayer).initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), pCity->coord());
+	if (pUnit != NULL)
+	{
+		changeTradePostMestizoPoints(ePlayer, -iThreshold);
+		gDLL->getEventReporterIFace()->missionaryConvertedUnit(pUnit);
 
-				if (pNativeUnit != NULL)
-				{
-					if (pCity->removePopulationUnit(CREATE_ASSERT_DATA, pNativeUnit, true, NO_PROFESSION))
-					{
-						CvUnit* pUnit = GET_PLAYER(ePlayer).initUnit(
-							eUnit,
-							GC.getUnitInfo(eUnit).getDefaultProfession(),
-							pCity->coord()
-						);
-
-						if (pUnit != NULL)
-						{
-							gDLL->getEventReporterIFace()->missionaryConvertedUnit(pUnit);
-
-							CvWString szBuffer = gDLL->getText("TXT_KEY_TRADE_POST_MESTIZO_CREATED", pCity->getNameKey());
-							gDLL->UI().addPlayerMessage(ePlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, pCity, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_INFO, GC.getUnitInfo(eUnit).getButton(), COLOR_UNIT_TEXT, true, true);
-
-							changeTradePostMestizoPoints(ePlayer, -iThreshold);
-						}
-					}
-				}
-			}
-		}
+		CvWString szBuffer = gDLL->getText("TXT_KEY_TRADE_POST_MESTIZO_CREATED", pCity->getNameKey());
+		gDLL->UI().addPlayerMessage(ePlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, pCity, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_INFO, GC.getUnitInfo(eUnit).getButton(), COLOR_UNIT_TEXT, true, true);
 	}
 }
 // WTP, Schmiddie, Trade Post Mestizo - END
