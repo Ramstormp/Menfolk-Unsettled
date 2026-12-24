@@ -213,6 +213,7 @@ public:
 	int movesLeft() const; // K-Mod
 
 	int dangerDetectionRange() const;
+	bool isStoppedByDanger() const; // Menfolk
 	std::string CvSelectionGroup::debugString() const;
 
 	// for serialization

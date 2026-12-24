@@ -639,7 +639,8 @@ class CvMainInterface:
 		CITY["Shade"] = (iMainWidth - CITY["MapSize"]) / 2 - iGap
 		# the tab at the right edge that changes between the buildings and the map (narrow: beside the goods of the last buildings)
 		iTab = iMainWidth * 32 / 1000
-		CITY["Switch"] = (iGap + iMainWidth - iTab - 4, iMainY + (iMainHeight - iTab * 7 / 2) / 2, iTab, iTab * 7 / 2)
+		iTabs = iTab * 7 / 2 * 2 + iTab / 3 # (two of them, see drawViewSwitch)
+		CITY["Switch"] = (iGap + iMainWidth - iTab - 4, iMainY + (iMainHeight - iTabs) / 2, iTab, iTab * 7 / 2)
 
 		# the small town that opens the buildings, at the top left of the other views
 		iTown = max(min(CITY["Shade"] - iGap, iMainHeight * 36 / 100), iMainWidth * 14 / 100)
@@ -674,7 +675,7 @@ class CvMainInterface:
 				CITY[szKey + "Head"] = (iX + 4, iY + 4, iWidth - 8, iHead)
 				CITY[szKey] = (iX + iGap, iY + iHead + 6, iWidth - iGap * 2, iHeight - iHead - 10)
 		iX, iY, iWidth, iHeight = CITY["Ships"]
-		CITY["Ships"] = (iX + iTown + iGap, iY, iWidth - iTown - iGap, iHeight)
+		CITY["Ships"] = (iX + iTown + iGap, iY, iWidth - iTown - iGap - iTab, iHeight) # (at the right edge the tab)
 
 		# construction list, governor, city list
 		iList = iMainWidth * 60 / 100
@@ -1856,7 +1857,7 @@ class CvMainInterface:
 			iBuilding = kCivilization.getCivilizationBuildings(i)
 			if iBuilding != BuildingTypes.NO_BUILDING and pCity.canConstruct(iBuilding, False, True, False):
 				kBuilding = gc.getBuildingInfo(iBuilding)
-				bCan = pCity.canConstruct(iBuilding, False, False, False)
+				bCan = iBuilding in aiQueued[0] or pCity.canConstruct(iBuilding, False, False, False) # (what is in the queue cannot be ordered again)
 				aiCost = []
 				for iYield in range(YieldTypes.NUM_YIELD_TYPES):
 					aiCost.append(pCity.getBuildingYieldProductionNeeded(iBuilding, iYield))
@@ -1965,11 +1966,13 @@ class CvMainInterface:
 		iLines = max(1, min(len(aRows), 3))
 		iQueue = iLines * (iIcon + 2) + 6
 		iHeadY = iY + iQueue + 2
+		iHurry = iIcon + 4 # (the button that buys the current project)
 		iListY = iHeadY + iY - iTopY
 		CITY["LandList"] = (iX, iListY, iWidth, iY + iHeight - iListY)
 		tKey = (pCity.getID(), CITY["LandList"], repr(aRows))
 		if tKey != self.dBuildList.get("CityLandQueue"):
 			self.dBuildList["CityLandQueue"] = tKey
+			iWidth -= iHurry
 			screen.addTableControlGFC("CityLandQueue", 2, iX, iY, iWidth, iQueue, False, False, iIcon, iIcon, TableStyles.TABLE_STYLE_STANDARD)
 			screen.setStyle("CityLandQueue", "Table_EmptyScroll_Style")
 			screen.setTableColumnHeader("CityLandQueue", 0, u"", iWidth * 7 / 10 - SMALL_BUTTON_SIZE)
@@ -1983,7 +1986,11 @@ class CvMainInterface:
 				screen.setTableRowHeight("CityLandQueue", iRow, iIcon + 2)
 				screen.setTableText("CityLandQueue", 0, iRow, self.setFontSize(u" <color=" + szColor + u">" + szName + u"</color>", 0), szButton, WidgetTypes.WIDGET_HELP_SELECTED, i, -1, CvUtil.FONT_LEFT_JUSTIFY)
 				screen.setTableText("CityLandQueue", 1, iRow, self.setFontSize(u"<color=" + szColor + u">" + szTurns + u"</color>", 0), "", WidgetTypes.WIDGET_HELP_SELECTED, i, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+			iWidth += iHurry
 		screen.show("CityLandQueue")
+		screen.setImageButton("CityLandHurry", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_PURCHASE_UNIT").getPath(), iX + iWidth - iHurry + 2, iY + 2, iIcon, iIcon, WidgetTypes.WIDGET_HURRY, HurryTypes.HURRY_GOLD, -1)
+		screen.enable("CityLandHurry", len(aRows) > 0 and pCity.canHurry(HurryTypes.HURRY_GOLD, False))
+		screen.show("CityLandHurry")
 		szWork = localText.getText("TXT_KEY_CITY_BUILD_CURRENT", ())
 		if len(aRows) == 0:
 			szWork = localText.getText("TXT_KEY_CITY_BUILD_NOTHING", ())
@@ -1993,6 +2000,7 @@ class CvMainInterface:
 		screen.show("CityLandBuildList")
 		self.drawHeadings(screen, (
 			("CityLandHeadWork", szWork, CvUtil.FONT_LEFT_JUSTIFY, iX + 4, iTopY),
+			("CityLandHeadGold", self.getHurryText(pCity), CvUtil.FONT_RIGHT_JUSTIFY, iX + iWidth - 2, iTopY),
 			("CityLandHeadList", localText.getText("TXT_KEY_CITY_BUILD_TITLE", ()), CvUtil.FONT_LEFT_JUSTIFY, iX + 4, iHeadY),
 			("CityLandHeadNeeds", localText.getText("TXT_KEY_CITY_BUILD_NEEDS", ()), CvUtil.FONT_RIGHT_JUSTIFY, iRight - iTurns, iHeadY),
 			("CityLandHeadTurns", localText.getText("TXT_KEY_CITY_BUILD_TURNS", ()), CvUtil.FONT_RIGHT_JUSTIFY, iRight, iHeadY)))
@@ -2014,6 +2022,15 @@ class CvMainInterface:
 			elif iType == OrderTypes.ORDER_CONVINCE:
 				aRows.append((gc.getFatherPointInfo(iData).getDescription(), gc.getFatherPointInfo(iData).getButton(), u""))
 		return aRows
+
+	# Menfolk: the gold for which the current project is ready at once; nothing if there is no project or it costs nothing
+	def getHurryText( self, pCity ):
+		if CyInterface().getNumOrdersQueued() == 0:
+			return u""
+		iGold = pCity.hurryGold(HurryTypes.HURRY_GOLD)
+		if iGold <= 0:
+			return u""
+		return u"%d%c" % (iGold, CyGame().getSymbolID(FontSymbols.GOLD_CHAR))
 
 	# Menfolk: "2 turns"; nothing if it would never be ready
 	def getTurnsText( self, iTurns ):
@@ -2671,6 +2688,7 @@ class CvMainInterface:
 				if pShip.getCityOrderState(tOrder[0]) != 0:
 					iOrders += 1
 			iMostOrders = max(iMostOrders, iOrders)
+		iCount = STACK_BAR_HEIGHT * 3 / 4 # the amounts stand below the goods
 		tBest = None
 		for iColumns in range(1, min(5, len(apShips)) + 1):
 			iRows = (len(apShips) + iColumns - 1) / iColumns
@@ -2687,9 +2705,9 @@ class CvMainInterface:
 					iWidth = min(iWidth, iHeight * 5 / 4)
 					iHold = iWidth - iGap * 2
 				iButton = min(yResolution * 58 / 1000, iHold * 10 / (iMostOrders * 10 + 3), iInner * 30 / 100)
-				iCell = min(iHold / iMostInRow - 2, yResolution * 75 / 1000, (iInner - iButton - iGap - iHead * bWide) / iCellRows - 2)
+				iCell = min(iHold / iMostInRow - 2, yResolution * 75 / 1000, (iInner - iButton - iGap - iHead * bWide) / iCellRows - 2 - iCount)
 				if not bWide:
-					iPicture = min(iWidth - iGap * 2, iInner - iCellRows * (iCell + 2) - iButton - iGap)
+					iPicture = min(iWidth - iGap * 2, iInner - iCellRows * (iCell + 2 + iCount) - iButton - iGap)
 				if min(iPicture, iCell, iButton) < 8:
 					continue
 				iValue = min(iPicture, yResolution * 32 / 100) + iCell * 2 + iButton * 2
@@ -2726,13 +2744,13 @@ class CvMainInterface:
 				iPictureX = iX + iGap / 2
 				iHoldX = iX + iPicture + iGap
 				iButtonY = iY + iHeight - iGap - iButton
-				iCellY = iInnerY + iHead * 3 / 4 + max(0, (iButtonY - iInnerY - iHead * 3 / 4 - iCellRows * (iCell + 2)) / 2)
+				iCellY = iInnerY + iHead * 3 / 4 + max(0, (iButtonY - iInnerY - iHead * 3 / 4 - iCellRows * (iCell + 2 + iCount)) / 2)
 			else:
 				iPictureX = iX + (iWidth - iPicture) / 2
 				iHoldX = iX + iGap
 				iButtonY = iY + iHeight - iGap - iButton
-				iCellY = iButtonY - iGap - iCellRows * (iCell + 2)
-				iWater = iInnerY + iPicture + max(0, iButtonY - iGap - (iMostCargo + iMostInRow - 1) / iMostInRow * (iCell + 2) - iInnerY - iPicture) / 2
+				iCellY = iButtonY - iGap - iCellRows * (iCell + 2 + iCount)
+				iWater = iInnerY + iPicture + max(0, iButtonY - iGap - (iMostCargo + iMostInRow - 1) / iMostInRow * (iCell + 2 + iCount) - iInnerY - iPicture) / 2
 			if pShip.getDomainType() == DomainTypes.DOMAIN_SEA:
 				self.addShipPicture(screen, "ShipPicture" + str(i), pShip.getFullLengthIcon(), iPictureX, iWater - iPicture * 101 / 100, iPicture, iPicture * 7 / 4, None, -1)
 			else:
@@ -2745,7 +2763,7 @@ class CvMainInterface:
 			iInRow = min(iCells, iMostInRow)
 			iCellX = iHoldX + (iHold - iInRow * (iCell + 2)) / 2
 			for j in range(iCells):
-				self.addShipPicture(screen, "CargoCell" + str(i) + "-" + str(j), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_BOX_CARGO").getPath(), iCellX + (j % iInRow) * (iCell + 2), iCellY + (j / iInRow) * (iCell + 2), iCell, iCell, eDrop, iShip)
+				self.addShipPicture(screen, "CargoCell" + str(i) + "-" + str(j), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_BOX_CARGO").getPath(), iCellX + (j % iInRow) * (iCell + 2), iCellY + (j / iInRow) * (iCell + 2 + iCount), iCell, iCell, eDrop, iShip)
 			iLoaded = 0
 			for j in range(iNumUnits):
 				pCargo = CyInterface().getCachedInterfacePlotUnit(j)
@@ -2753,7 +2771,7 @@ class CvMainInterface:
 				if pTransport.isNone() or pTransport.getID() != iShip:
 					continue
 				iCargoX = iCellX + (iLoaded % iInRow) * (iCell + 2)
-				iCargoY = iCellY + (iLoaded / iInRow) * (iCell + 2)
+				iCargoY = iCellY + (iLoaded / iInRow) * (iCell + 2 + iCount)
 				iLoaded += 1
 				szName = "CargoUnit" + str(j)
 				screen.addDragableButtonAt(szPanel, szName, pCargo.getButton(), "", iCargoX + 1, iCargoY + 1, iCell - 2, iCell - 2, WidgetTypes.WIDGET_MOVE_CARGO_TO_CITY, iShip, pCargo.getID(), ButtonStyles.BUTTON_STYLE_LABEL)
@@ -2762,17 +2780,14 @@ class CvMainInterface:
 				if self.isMarkedUnit(pCargo):
 					self.drawMark(screen, szPanel, iCargoX, iCargoY, iCell, iCell, None)
 				if pCargo.isGoods():
-					iLine = STACK_BAR_HEIGHT * 3 / 4
-					for iShift in (1, -1): # (a shadow on two sides, as in the goods bar)
-						self.addShipLabel(screen, "CargoShadow" + str(iShift) + "-" + str(j), u"<color=8,8,8>%d</color>" % pCargo.getYieldStored(), -1, CvUtil.FONT_CENTER_JUSTIFY, iCargoX + iCell / 2 + iShift, iCargoY + iCell - iLine - 2 + iShift)
-					self.addShipLabel(screen, "CargoCount" + str(j), u"<color=119,255,255>%d</color>" % pCargo.getYieldStored(), -1, CvUtil.FONT_CENTER_JUSTIFY, iCargoX + iCell / 2, iCargoY + iCell - iLine - 2)
+					self.addShipLabel(screen, "CargoCount" + str(j), u"%d" % pCargo.getYieldStored(), 0, CvUtil.FONT_CENTER_JUSTIFY, iCargoX + iCell / 2, iCargoY + iCell)
 
 			# weight and bulk of the goods, if they are limited: below the hold, or at the top if there is no room
 			iWeight = pShip.getLoadPercent(False)
 			if iWeight >= 0:
 				iBulk = pShip.getLoadPercent(True)
 				iLine = STACK_BAR_HEIGHT * 3 / 4
-				iLoadY = iCellY + iCellRows * (iCell + 2) + 3
+				iLoadY = iCellY + iCellRows * (iCell + 2 + iCount) + 3
 				if iLoadY + iLine > iButtonY:
 					iLoadY = iInnerY - iGap / 2 + iLine
 				self.addShipLabel(screen, "ShipLoad" + str(i), self.getLoadColor(max(iWeight, iBulk)) + localText.getText("TXT_KEY_MENFOLK_LOAD_BOX", (iWeight, iBulk)) + u"</color>", -1, CvUtil.FONT_CENTER_JUSTIFY, iHoldX + iHold / 2, iLoadY)
@@ -3966,7 +3981,7 @@ class CvMainInterface:
 		if self.iCityView == VIEW_SHIPS: # (the large map has the tab at its right edge for this)
 			iX, iY, iWidth, iHeight = CITY["TileL"]
 			self.drawTownTile(screen, iX, iY, iWidth, iHeight, HideList)
-		if self.iCityView in (VIEW_BUILDINGS, VIEW_LAND):
+		if self.iCityView != VIEW_ORDERS:
 			self.drawViewSwitch(screen, HideList)
 		self.drawTransportTile(screen, pCity, HideList)
 
@@ -4150,25 +4165,42 @@ class CvMainInterface:
 	# dropped on it as on the other buttons of the views
 	def drawViewSwitch( self, screen, HideList ):
 		iX, iY, iWidth, iHeight = CITY["Switch"]
-		iView = VIEW_LAND
-		szArt = ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_MAP_BUTTON").getPath()
-		szArrow = "INTERFACE_CITY_RIGHT_ARROW"
+		# two tabs, one above the other: buildings or map, and the ships. In the ship view one that leads back, in the place of the latter
+		iUpper = VIEW_LAND
+		iLower = VIEW_SHIPS
 		if self.iCityView == VIEW_LAND:
-			iView = VIEW_BUILDINGS
-			szArrow = "INTERFACE_CITY_LEFT_ARROW"
-			for iSpecial in self.aiTownOrder:
-				if iSpecial in self.dTown and self.abTownWork[iSpecial]:
-					szArt = gc.getBuildingInfo(self.dTown[iSpecial]).getArtInfo().getCityTexture()
-					break
-		screen.addDDSGFC("CitySwitchEdge", "Art/Interface/Screens/City_Management/Menfolk_edge.dds", iX, iY, iWidth, iHeight, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.setImageButton("CitySwitch", "Art/Interface/Screens/City_Management/Menfolk_panel.dds", iX + 1, iY + 1, iWidth - 2, iHeight - 2, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
+			iUpper = VIEW_BUILDINGS
+		elif self.iCityView == VIEW_SHIPS:
+			iUpper = -1
+			iLower = self.iBeforeShips
 		iIcon = iWidth - 4
 		iStep = (iHeight - iIcon * 2) / 3
-		screen.setImageButton("CitySwitchIcon", szArt, iX + 2, iY + iStep, iIcon, iIcon, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
-		screen.setImageButton("CitySwitchArrow", ArtFileMgr.getInterfaceArtInfo(szArrow).getPath(), iX + 2, iY + iStep * 2 + iIcon, iIcon, iIcon, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
-		for szName in ("CitySwitchEdge", "CitySwitch", "CitySwitchIcon", "CitySwitchArrow"):
-			screen.show(szName)
-			HideList.append(szName)
+		for szTab, iView, iTabY in (("CitySwitch", iUpper, iY), ("CityShipSwitch", iLower, iY + iHeight + iWidth / 3)):
+			if iView < 0:
+				continue
+			szArrow = "INTERFACE_CITY_RIGHT_ARROW"
+			if self.iCityView == VIEW_SHIPS or iView == VIEW_BUILDINGS:
+				szArrow = "INTERFACE_CITY_LEFT_ARROW"
+			screen.addDDSGFC(szTab + "Edge", "Art/Interface/Screens/City_Management/Menfolk_edge.dds", iX, iTabY, iWidth, iHeight, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.setImageButton(szTab, "Art/Interface/Screens/City_Management/Menfolk_panel.dds", iX + 1, iTabY + 1, iWidth - 2, iHeight - 2, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
+			iMargin = 0
+			if iView == VIEW_SHIPS:
+				iMargin = iIcon * SHIP_ORDER_MARGIN / 100 # (this picture has an empty edge)
+			screen.setImageButton(szTab + "Icon", self.getViewArt(iView), iX + 2 - iMargin, iTabY + iStep - iMargin, iIcon + iMargin * 2, iIcon + iMargin * 2, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
+			screen.setImageButton(szTab + "Arrow", ArtFileMgr.getInterfaceArtInfo(szArrow).getPath(), iX + 2, iTabY + iStep * 2 + iIcon, iIcon, iIcon, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
+			for szPart in ("Edge", "", "Icon", "Arrow"):
+				screen.show(szTab + szPart)
+				HideList.append(szTab + szPart)
+
+	# Menfolk: the picture for a view on its tab
+	def getViewArt( self, iView ):
+		if iView == VIEW_SHIPS:
+			return "Art/Interface/Game Hud/Actions/" + SHIP_ORDERS_RIGHT[0][1]
+		if iView == VIEW_BUILDINGS:
+			for iSpecial in self.aiTownOrder:
+				if iSpecial in self.dTown and self.abTownWork[iSpecial]:
+					return gc.getBuildingInfo(self.dTown[iSpecial]).getArtInfo().getCityTexture()
+		return ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_MAP_BUTTON").getPath()
 
 	def drawTownTile( self, screen, iX, iY, iWidth, iHeight, HideList ):
 		iX, iY, iWidth, iHeight = self.addTile(screen, VIEW_BUILDINGS, "TXT_KEY_CITY_VIEW_BUILDINGS", iX, iY, iWidth, iHeight, HideList)
@@ -4299,14 +4331,15 @@ class CvMainInterface:
 		iLargest = iIcon * 6 / 10
 		if bWide:
 			iLargest = iHoldHeight
+		iCount = STACK_BAR_HEIGHT * 4 / 10 # the amounts stand at the lower edge of the goods, half below it
 		iCell = 0
 		for iTry in range(1, 5):
-			iSize = min(iHoldWidth / ((iSpace + iTry - 1) / iTry), iHoldHeight / iTry, iLargest)
+			iSize = min(iHoldWidth / ((iSpace + iTry - 1) / iTry), iHoldHeight / iTry - iCount, iLargest)
 			if iSize > iCell:
 				iCell = iSize
 				iColumns = (iSpace + iTry - 1) / iTry
 		iRows = (iSpace + iColumns - 1) / iColumns
-		iHoldY = iY + (iHoldHeight - iRows * iCell) / 2
+		iHoldY = iY + (iHoldHeight - iRows * (iCell + iCount)) / 2
 		iMove = (iHoldWidth - iColumns * iCell) / 2 # ship and hold in the middle of the box
 		iHoldX += iMove
 		iHoldWidth = iColumns * iCell
@@ -4325,30 +4358,28 @@ class CvMainInterface:
 				HideList.append(szName)
 		for i in range(iSpace):
 			iCellX = iHoldX + (i % iColumns) * iCell
-			iCellY = iHoldY + (i / iColumns) * iCell
+			iCellY = iHoldY + (i / iColumns) * (iCell + iCount)
 			aPictures.append(("CityTransportCell" + str(i), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_BOX_CARGO").getPath(), iCellX, iCellY, iCell - 1))
 		for szName, szArt, iPictureX, iPictureY, iSize in aPictures:
 			screen.setImageButton(szName, szArt, iPictureX, iPictureY, iSize, iSize, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
 			HideList.append(szName)
 		# what is on board can be dragged ashore, as on the cards of the transport view
-		iLine = STACK_BAR_HEIGHT * 3 / 4
 		for i in range(min(iSpace, len(apCargo))):
 			pCargo = apCargo[i]
 			iCellX = iHoldX + (i % iColumns) * iCell
-			iCellY = iHoldY + (i / iColumns) * iCell
+			iCellY = iHoldY + (i / iColumns) * (iCell + iCount)
 			szName = "CityTransportLoad" + str(i)
 			screen.addDragableButton(szName, pCargo.getButton(), "", iCellX + 2, iCellY + 2, iCell - 5, iCell - 5, WidgetTypes.WIDGET_MOVE_CARGO_TO_CITY, self.iShownShip, pCargo.getID(), ButtonStyles.BUTTON_STYLE_IMAGE)
 			screen.show(szName)
 			HideList.append(szName)
 			if self.isMarkedUnit(pCargo):
 				self.drawMark(screen, "", iCellX + 4, iCellY + 4, iCell - 9, iCell - 9, HideList, "Ship")
-			if pCargo.isGoods() and iCell >= iLine * 2:
-				for iShift, szColor in ((1, "8,8,8"), (-1, "8,8,8"), (0, "119,255,255")): # (a shadow on two sides, as in the goods bar)
-					szText = "CityTransportCount" + str(iShift) + "-" + str(i)
-					screen.setLabel(szText, "Background", self.setFontSize(u"<color=%s>%d</color>" % (szColor, pCargo.getYieldStored()), -1), CvUtil.FONT_CENTER_JUSTIFY, iCellX + iCell / 2 + iShift, iCellY + iCell - iLine - 3 + iShift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-					screen.setHitTest(szText, HitTestTypes.HITTEST_NOHIT)
-					screen.show(szText)
-					HideList.append(szText)
+			if pCargo.isGoods():
+				szText = "CityTransportCount" + str(i)
+				screen.setLabel(szText, "Background", self.setFontSize(u"%d" % pCargo.getYieldStored(), 0), CvUtil.FONT_CENTER_JUSTIFY, iCellX + iCell / 2, iCellY + iCell - STACK_BAR_HEIGHT * 35 / 100, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setHitTest(szText, HitTestTypes.HITTEST_NOHIT)
+				screen.show(szText)
+				HideList.append(szText)
 		if iShips > 1:
 			iTextY = CITY[szTile][1] + 4 # beside the name
 			iTextX = iX + iWidth - iText * 2
@@ -5006,7 +5037,9 @@ class CvMainInterface:
 					pass # (an order of a ship, see CvUnit::sendCityOrder)
 				elif inputClass.getData1() == VIEW_STOP_PLACING:
 					self.stopPlacing()
-				elif inputClass.getData1() in (VIEW_SHIPS, VIEW_LAND) and self.iCityView == inputClass.getData1():
+				elif inputClass.getData1() == VIEW_SHIPS and self.iCityView == VIEW_SHIPS:
+					self.setCityView(self.iBeforeShips) # back to where the player was
+				elif inputClass.getData1() == VIEW_LAND and self.iCityView == VIEW_LAND:
 					self.setCityView(VIEW_BUILDINGS) # a second click closes it
 				else:
 					self.setCityView(inputClass.getData1())
@@ -5083,7 +5116,8 @@ class CvMainInterface:
 			# (in case the icon or the text of the bar do deliver clicks too: the same)
 			elif (not (inputClass.getFlags() & MouseFlags.MOUSE_RBUTTONUP) and self.getProductionBarSpecial(inputClass.getFunctionName()) >= 0):
 				self.showBuildingUpgradePanel(self.getProductionBarSpecial(inputClass.getFunctionName()), inputClass.getMouseX(), inputClass.getMouseY())
-			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_CONSTRUCT and inputClass.getFunctionName().startswith("WtpUpg")):
+			# (after an order the panel stays open and shows it, so that it can be bought there; when bought it closes)
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_HURRY and inputClass.getFunctionName().startswith("WtpUpg")):
 				self.hideBuildingUpgradePanel()
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == self.BUTTON_BUILDING_UPGRADE_CLOSE):
 				self.hideBuildingUpgradePanel()
@@ -5091,7 +5125,7 @@ class CvMainInterface:
 
 	# WTP: panel of the city screen to upgrade a building (click on the building): the buildings of the same slot that can be
 	# constructed now, with the hammers; the buttons are the construction buttons of the game (tooltip of the building, a click
-	# puts the building to the top of the construction list)
+	# puts the building to the top of the construction list, with the shift key to its end)
 	def hideBuildingUpgradePanel(self):
 		try:
 			screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
@@ -5113,7 +5147,11 @@ class CvMainInterface:
 		except:
 			return -1
 
-	def showBuildingUpgradePanel(self, iSpecial, iMouseX, iMouseY):
+	# Menfolk: what the panel shows of the queue; if it changes the panel is drawn again
+	def getUpgradeKey(self, pCity):
+		return (repr(self.getQueueRows(pCity)), self.getHurryText(pCity), pCity.canHurry(HurryTypes.HURRY_GOLD, False))
+
+	def showBuildingUpgradePanel(self, iSpecial, iMouseX, iMouseY, tPlace = None):
 		try:
 			self.hideBuildingUpgradePanel()
 			pCity = CyInterface().getHeadSelectedCity()
@@ -5133,8 +5171,19 @@ class CvMainInterface:
 				elif pCity.canConstruct(iBuilding, False, False, False):
 					# the same test as the construction list on the right side
 					aiCandidates.append((iBuildingClass, iBuilding))
-			if iCurrent < 0 or len(aiCandidates) == 0:
+			# Menfolk: those in the queue already are shown with their turns
+			dQueued = {}
+			for i in range(CyInterface().getNumOrdersQueued()):
+				if CyInterface().getOrderNodeType(i) == OrderTypes.ORDER_CONSTRUCT:
+					iBuilding = CyInterface().getOrderNodeData1(i)
+					if gc.getBuildingInfo(iBuilding).getSpecialBuildingType() == iSpecial and not dQueued.has_key(iBuilding):
+						dQueued[iBuilding] = self.getTurnsText(pCity.getBuildingProductionTurnsLeft(iBuilding, i))
+						tCandidate = (gc.getBuildingInfo(iBuilding).getBuildingClassType(), iBuilding)
+						if tCandidate not in aiCandidates:
+							aiCandidates.append(tCandidate)
+			if iCurrent < 0 or (len(aiCandidates) == 0 and tPlace is None):
 				return
+			bHurry = CyInterface().getNumOrdersQueued() > 0
 
 			screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
 			xRes = screen.getXResolution()
@@ -5144,7 +5193,7 @@ class CvMainInterface:
 			iPad = max(8, iRow / 3)
 			iWidth = max(340, int(xRes * 0.17))
 			iHeaderHeight = iRow
-			iHeight = iPad * 2 + iHeaderHeight + (len(aiCandidates) + 1) * iRow
+			iHeight = iPad * 2 + iHeaderHeight + (len(aiCandidates) + 1 + bHurry) * iRow
 			# anchored at the cursor: left of it, on the right side if there is not enough room on the left
 			iCursorX = gc.getGame().getCursorClientX()
 			iCursorY = gc.getGame().getCursorClientY()
@@ -5159,7 +5208,11 @@ class CvMainInterface:
 			else:
 				iX = min(iCursorX + iGap, xRes - iWidth - 4)
 			iY = min(max(0, iCursorY - iPad), yRes - iHeight - 4)
+			if tPlace is not None: # (drawn again: it stays where it is)
+				iX, iY = tPlace
+				iY = min(iY, yRes - iHeight - 4)
 			self.iUpgradeCity = pCity.getID()
+			self.tUpgrade = (iSpecial, iX, iY, self.getUpgradeKey(pCity))
 
 			# a denser background (the panel style is semi-transparent)
 			for iLayer in range(3):
@@ -5183,15 +5236,34 @@ class CvMainInterface:
 				szText = u"%s (%d%c)" % (kBuilding.getDescription(), iHammers, gc.getYieldInfo(YieldTypes.YIELD_HAMMERS).getChar())
 				szIcon = "WtpUpgIcon%d" % i
 				szLabel = "WtpUpgText%d" % i
-				screen.setImageButton(szIcon, kBuilding.getButton(), iX + iPad, iRowY, iIcon, iIcon, WidgetTypes.WIDGET_CONSTRUCT, iBuildingClass, pCity.getID())
-				screen.setText(szLabel, "Background", self.setFontSize(szText, -1), CvUtil.FONT_LEFT_JUSTIFY, iX + iPad + iIcon + 8, iRowY + iIcon / 4, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_CONSTRUCT, iBuildingClass, pCity.getID())
+				eWidget = WidgetTypes.WIDGET_CONSTRUCT
+				if dQueued.has_key(iBuilding):
+					eWidget = WidgetTypes.WIDGET_GENERAL # (ordered already)
+					szText = u"<color=150,205,130>" + kBuilding.getDescription() + u"  " + dQueued[iBuilding] + u"</color>"
+				screen.setImageButton(szIcon, kBuilding.getButton(), iX + iPad, iRowY, iIcon, iIcon, eWidget, iBuildingClass, pCity.getID())
+				screen.setText(szLabel, "Background", self.setFontSize(szText, -1), CvUtil.FONT_LEFT_JUSTIFY, iX + iPad + iIcon + 8, iRowY + iIcon / 4, -0.3, FontTypes.SMALL_FONT, eWidget, iBuildingClass, pCity.getID())
 				for szName in (szIcon, szLabel):
 					screen.show(szName)
 					screen.moveToFront(szName)
 					self.aszUpgradeWidgets.append(szName)
 				iRowY += iRow
 
-			szClose = localText.getText("TXT_KEY_NEVER_MIND", ())
+			# Menfolk: buy the current project
+			if bHurry:
+				szText = localText.getText("TXT_KEY_MISC_HURRY_PROD", (pCity.getProductionNameKey(), )) + u"  " + self.getHurryText(pCity)
+				bCan = pCity.canHurry(HurryTypes.HURRY_GOLD, False)
+				if not bCan:
+					szText = u"<color=140,132,118>" + pCity.getProductionName() + u"  " + self.getHurryText(pCity) + u"</color>"
+				screen.setImageButton("WtpUpgHurry", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_PURCHASE_UNIT").getPath(), iX + iPad, iRowY, iIcon, iIcon, WidgetTypes.WIDGET_HURRY, HurryTypes.HURRY_GOLD, -1)
+				screen.enable("WtpUpgHurry", bCan)
+				screen.setText("WtpUpgHurryText", "Background", self.setFontSize(szText, -1), CvUtil.FONT_LEFT_JUSTIFY, iX + iPad + iIcon + 8, iRowY + iIcon / 4, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HURRY, HurryTypes.HURRY_GOLD, -1)
+				for szName in ("WtpUpgHurry", "WtpUpgHurryText"):
+					screen.show(szName)
+					screen.moveToFront(szName)
+					self.aszUpgradeWidgets.append(szName)
+				iRowY += iRow
+
+			szClose = localText.getText("TXT_KEY_CITY_BUILD_CLOSE", ())
 			screen.setText("WtpUpgClose", "Background", self.setFontSize(szClose, -1), CvUtil.FONT_LEFT_JUSTIFY, iX + iPad + iIcon + 8, iRowY + iIcon / 4, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, self.BUTTON_BUILDING_UPGRADE_CLOSE, -1)
 			screen.show("WtpUpgClose")
 			screen.moveToFront("WtpUpgClose")
@@ -5206,6 +5278,9 @@ class CvMainInterface:
 			pUpgradeCity = CyInterface().getHeadSelectedCity()
 			if (not CyInterface().isCityScreenUp()) or pUpgradeCity is None or pUpgradeCity.getID() != self.iUpgradeCity:
 				self.hideBuildingUpgradePanel()
+			elif self.tUpgrade is not None and self.tUpgrade[3] != self.getUpgradeKey(pUpgradeCity):
+				iSpecial, iX, iY, tKey = self.tUpgrade
+				self.showBuildingUpgradePanel(iSpecial, iX, iY, (iX, iY))
 
 	def updateTerritorialInfluenceEditor(self):
 
@@ -5304,6 +5379,8 @@ class CvMainInterface:
 	m_pCurrentTerritorialInfluencePlot = None
 	aszUpgradeWidgets = ()
 	iUpgradeCity = -1
+	tUpgrade = None
+	iBeforeShips = 0
 	TableYields = ()
 	aszGoodsHead = ()
 	abTownWork = ()
@@ -5328,6 +5405,10 @@ class CvMainInterface:
 	# Menfolk: opens a view of the city screen
 	def setCityView( self, iView ):
 		self.hideBuildingUpgradePanel()
+		if iView == VIEW_SHIPS and self.iCityView != VIEW_SHIPS:
+			self.iBeforeShips = VIEW_BUILDINGS
+			if self.iCityView == VIEW_LAND:
+				self.iBeforeShips = VIEW_LAND
 		self.iCityView = iView
 		CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True) # (the camera moves between the large map and the box)
 		self.redrawCityView()
@@ -5619,7 +5700,7 @@ class CvMainInterface:
 
 		if iView != VIEW_LAND:
 			screen.hide("CityLandBuildList")
-			for szName in ("CityLandQueue", "CityLandHeadList", "CityLandHeadNeeds", "CityLandHeadTurns", "CityLandHeadWork"):
+			for szName in ("CityLandQueue", "CityLandHeadList", "CityLandHeadNeeds", "CityLandHeadTurns", "CityLandHeadWork", "CityLandHeadGold", "CityLandHurry"):
 				screen.hide(szName)
 
 		if iView != VIEW_ORDERS:

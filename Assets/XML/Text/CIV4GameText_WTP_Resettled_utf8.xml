@@ -1681,6 +1681,28 @@
 		<Hungarian>%d1 food on board (or half as many provisions) would halve the loss</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_UNIT_BUILDS</Tag>
+		<English>%s1 (%d2 [NUM2:turn:turns] left)</English>
+		<Portuguese>%s1 (%d2 [NUM2:turn:turns] left)</Portuguese>
+		<French>%s1 (%d2 [NUM2:turn:turns] left)</French>
+		<German>%s1 (%d2 [NUM2:turn:turns] left)</German>
+		<Italian>%s1 (%d2 [NUM2:turn:turns] left)</Italian>
+		<Spanish>%s1 (%d2 [NUM2:turn:turns] left)</Spanish>
+		<Russian>%s1 (%d2 [NUM2:turn:turns] left)</Russian>
+		<Hungarian>%s1 (%d2 [NUM2:turn:turns] left)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BUILD_CLOSE</Tag>
+		<English>Close</English>
+		<Portuguese>Fechar</Portuguese>
+		<French>Fermer</French>
+		<German>Schließen</German>
+		<Italian>Chiudi</Italian>
+		<Spanish>Cerrar</Spanish>
+		<Russian>Закрыть</Russian>
+		<Hungarian>Bezárás</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_TITLE</Tag>
 		<English>Can be built</English>
 		<Portuguese>Can be built</Portuguese>

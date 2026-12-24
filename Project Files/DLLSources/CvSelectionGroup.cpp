@@ -240,7 +240,7 @@ void CvSelectionGroup::doTurn()
 		{
 			if (getActivityType() == ACTIVITY_MISSION)
 			{
-				if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), dangerDetectionRange()) > 0)
+				if (isStoppedByDanger()) // Menfolk
 				{
 					clearMissionQueue();
 				}
@@ -535,7 +535,7 @@ void CvSelectionGroup::autoMission()
 		{
 			if (!isBusy())
 			{
-				if (isHuman() && GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), dangerDetectionRange()) > 0)
+				if (isHuman() && isStoppedByDanger()) // Menfolk
 				{
 					clearMissionQueue();
 				}
@@ -4684,6 +4684,60 @@ int CvSelectionGroup::movesLeft() const
 // We'd prefer to the the group's visibility range, but that may be problematic on land
 // due to some plots having a very large bonus range and hence units travelling through such plots
 // may be "spooked" by enemies that could not possibly attack this turn
+// Menfolk: does an enemy near the group end its orders? Not those of a group that has something to build if only natives are near
+// (those in a camp never go away, so the pioneers could never work there)
+bool CvSelectionGroup::isStoppedByDanger() const
+{
+	const int iRange = dangerDetectionRange();
+	if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), iRange) <= 0)
+	{
+		return false;
+	}
+
+	bool bBuilds = false;
+	for (CLLNode<MissionData>* pNode = headMissionQueueNode(); pNode != NULL && !bBuilds; pNode = nextMissionQueueNode(pNode))
+	{
+		switch (pNode->m_data.eMissionType)
+		{
+		case MISSION_BUILD:
+		case MISSION_ROUTE_TO:
+		case MISSION_ROUTE_TO_ROAD:
+		case MISSION_ROUTE_TO_COUNTRY_ROAD:
+			bBuilds = true;
+			break;
+		default:
+			break;
+		}
+	}
+	if (!bBuilds)
+	{
+		return true;
+	}
+
+	for (int iDX = -iRange; iDX <= iRange; ++iDX)
+	{
+		for (int iDY = -iRange; iDY <= iRange; ++iDY)
+		{
+			const CvPlot* pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot->area() != plot()->area())
+			{
+				continue;
+			}
+			for (CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode(); pUnitNode != NULL; pUnitNode = pLoopPlot->nextUnitNode(pUnitNode))
+			{
+				const CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				if (pLoopUnit != NULL && !pLoopUnit->isNative() && !pLoopUnit->isBarbarian() && !GET_TEAM(pLoopUnit->getTeam()).isBarbarian()
+					&& !pLoopUnit->getUnitInfo().isAnimal() && pLoopUnit->isEnemy(getTeam()) && pLoopUnit->canAttack()
+					&& !pLoopUnit->isInvisible(getTeam(), false) && pLoopUnit->canMoveOrAttackInto(plot()))
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
 int CvSelectionGroup::dangerDetectionRange() const
 {
 	if (getDomainType() == DOMAIN_SEA)

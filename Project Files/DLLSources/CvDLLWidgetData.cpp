@@ -401,8 +401,13 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, const CvWidgetDataStr
 			}
 			int iUnitId = widgetDataStruct.m_iData2;
 			CvUnit* pUnit = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getUnit(iUnitId);
-			if (pUnit == NULL || pUnit->isGoods())
+			if (pUnit == NULL)
 			{
+				break;
+			}
+			if (pUnit->isGoods())
+			{
+				GAMETEXT.setUnitHelp(szBuffer, pUnit, false, true); // Menfolk: goods on board have a tooltip too
 				break;
 			}
 			parseEjectCitizenHelp(widgetDataStruct, szBuffer, true);
@@ -1507,7 +1512,9 @@ void CvDLLWidgetData::doConstruct(const CvWidgetDataStruct &widgetDataStruct)
 	if (widgetDataStruct.m_iData2 != FFreeList::INVALID_INDEX)
 	{
 		// WTP: (the building upgrade panel of the city screen) like a ctrl click on the construction list: put the building on top of the queue, the current project stays in the queue
-		gDLL->sendPushOrder(widgetDataStruct.m_iData2, ORDER_CONSTRUCT, eBuilding, false, false, true);
+		// Menfolk: with the shift key the building goes to the end of the queue
+		const bool bShift = gDLL->shiftKey();
+		gDLL->sendPushOrder(widgetDataStruct.m_iData2, ORDER_CONSTRUCT, eBuilding, false, bShift, !bShift);
 	}
 	else
 	{

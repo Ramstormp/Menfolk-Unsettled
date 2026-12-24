@@ -491,8 +491,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 	if (eBuild != NO_BUILD)
 	{
 		szString.append(L", ");
-		szTempBuffer.Format(L"%s (%d)", GC.getBuildInfo(eBuild).getDescription(), pUnit->plot()->getBuildTurnsLeft(eBuild, 0, 0));
-		szString.append(szTempBuffer);
+		szString.append(gDLL->getText("TXT_KEY_MENFOLK_UNIT_BUILDS", GC.getBuildInfo(eBuild).getTextKeyWide(), pUnit->plot()->getBuildTurnsLeft(eBuild, 0, 0))); // Menfolk
 	}
 
 	if (pUnit->getImmobileTimer() > 0)
@@ -1611,6 +1610,16 @@ void CvGameTextMgr::setProfessionHelp(CvWStringBuffer &szBuffer, ProfessionTypes
 	}
 }
 
+// Menfolk: as CvUnit::getNameAndProfession, but without the own name of one unit: for several of them
+static CvWString getTypeAndProfession(const CvUnit& kUnit)
+{
+	if (kUnit.getProfession() == NO_PROFESSION || kUnit.getUnitInfo().isGatherBoat())
+	{
+		return kUnit.getUnitInfo().getDescription();
+	}
+	return CvWString::format(L"%s (%s)", GC.getProfessionInfo(kUnit.getProfession()).getDescription(), kUnit.getUnitInfo().getDescription());
+}
+
 void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPlot, bool bOneLine, bool bShort)
 {
 	CxDesyncMonitor StartAsyncExecution;
@@ -1930,38 +1939,65 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPl
 
 	const bool bMilitaryOnly = (iNumMilitary > 0);
 
-	// key = unitType * MAX_PLAYERS + owner
-	std::map<int, int> aiGroupCount;
+	// Menfolk: units that differ in what they are or do get a line of their own, own ones that are alone in it with all details
+	std::vector<CvUnit*> apFirst;
+	std::vector<int> aiCount;
 	for (size_t i = 0; i < apVisible.size(); ++i)
 	{
 		CvUnit* pUnit = apVisible[i];
-		if (bMilitaryOnly && !pUnit->canFight())
+		if (bMilitaryOnly && !pUnit->canFight() && (pUnit->getTeam() != eActiveTeam || pUnit->getBuildType() == NO_BUILD))
 		{
 			continue;
 		}
-		++aiGroupCount[pUnit->getUnitType() * MAX_PLAYERS + pUnit->getOwnerINLINE()];
+		size_t iGroup = 0;
+		for (; iGroup < apFirst.size(); ++iGroup)
+		{
+			const CvUnit* pFirst = apFirst[iGroup];
+			if (pFirst->getUnitType() == pUnit->getUnitType() && pFirst->getOwnerINLINE() == pUnit->getOwnerINLINE()
+				&& pFirst->getProfession() == pUnit->getProfession() && pFirst->getBuildType() == pUnit->getBuildType())
+			{
+				break;
+			}
+		}
+		if (iGroup == apFirst.size())
+		{
+			apFirst.push_back(pUnit);
+			aiCount.push_back(0);
+		}
+		++aiCount[iGroup];
 	}
 
-	bool bFirst = true;
-	for (std::map<int, int>::const_iterator it = aiGroupCount.begin(); it != aiGroupCount.end(); ++it)
+	for (size_t i = 0; i < apFirst.size(); ++i)
 	{
-		const UnitTypes eUnit = (UnitTypes)(it->first / MAX_PLAYERS);
-		const PlayerTypes ePlayer = (PlayerTypes)(it->first % MAX_PLAYERS);
-
-		if (!bFirst)
+		const CvUnit* pUnit = apFirst[i];
+		if (i > 0)
 		{
 			szString.append(NEWLINE);
 		}
-		bFirst = false;
 
-		szString.append(CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_UNIT_TEXT"), GC.getUnitInfo(eUnit).getDescription()));
-
-		if (it->second > 1)
+		if (aiCount[i] == 1 && pUnit->getTeam() == eActiveTeam && !pUnit->isGoods())
 		{
-			szString.append(CvWString::format(L" x%d", it->second));
+			setUnitHelp(szString, pUnit, true, true);
+			continue;
 		}
 
-		if (ePlayer != GC.getGameINLINE().getActivePlayer() && !GC.getUnitInfo(eUnit).isHiddenNationality())
+		szString.append(CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_UNIT_TEXT"),
+			aiCount[i] == 1 ? pUnit->getNameAndProfession().GetCString() : getTypeAndProfession(*pUnit).GetCString()));
+
+		if (aiCount[i] > 1)
+		{
+			szString.append(CvWString::format(L" x%d", aiCount[i]));
+		}
+
+		const BuildTypes eBuild = pUnit->getBuildType();
+		if (eBuild != NO_BUILD && pUnit->getTeam() == eActiveTeam)
+		{
+			szString.append(L", ");
+			szString.append(gDLL->getText("TXT_KEY_MENFOLK_UNIT_BUILDS", GC.getBuildInfo(eBuild).getTextKeyWide(), pPlot->getBuildTurnsLeft(eBuild, 0, 0)));
+		}
+
+		const PlayerTypes ePlayer = pUnit->getOwnerINLINE();
+		if (ePlayer != GC.getGameINLINE().getActivePlayer() && !pUnit->getUnitInfo().isHiddenNationality())
 		{
 			szString.append(L", ");
 			szString.append(CvWString::format(SETCOLR L"%s" ENDCOLR,

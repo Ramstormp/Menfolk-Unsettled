@@ -3517,6 +3517,7 @@
 			<Description>TXT_KEY_YIELD_FUR</Description>
 			<Civilopedia>TXT_KEY_YIELD_FUR_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<iWeight>60</iWeight>
 			<iBulk>110</iBulk>
 			<bIsExportYield>1</bIsExportYield>
@@ -3589,6 +3590,7 @@
 			<Description>TXT_KEY_YIELD_PREMIUM_FUR</Description>
 			<Civilopedia>TXT_KEY_YIELD_PREMIUM_FUR_PEDIA</Civilopedia>
 			<bCargo>1</bCargo>
+			<iSpoilAtSea>5</iSpoilAtSea>
 			<iWeight>60</iWeight>
 			<iBulk>110</iBulk>
 			<bIsExportYield>1</bIsExportYield>
