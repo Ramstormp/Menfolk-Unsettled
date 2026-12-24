@@ -1312,6 +1312,13 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 			}
 		}
 
+		// Menfolk: a beaten ship rather loses its cargo than sinks
+		if (iNewAttackerDamage >= iMaxHP && surviveDefeatAtSea(*pDefender))
+		{
+			bCombatEndedUnresolved = false;
+			break;
+		}
+
 		// --- 1. DEATH CHECK FIRST ---
 		if (iNewAttackerDamage >= iMaxHP)
 		{
@@ -1389,6 +1396,13 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 				bCombatEndedUnresolved = false;
 				break;
 			}
+		}
+
+		// Menfolk: a beaten ship rather loses its cargo than sinks
+		if (!isDead() && pDefender->getDamage() + iDefenderDamage >= pDefender->maxHitPoints() && pDefender->surviveDefeatAtSea(*this))
+		{
+			bCombatEndedUnresolved = false;
+			break;
 		}
 
 		pDefender->changeDamage(iDefenderDamage, this);
@@ -11517,6 +11531,111 @@ int CvUnit::getEvasionProbability(const CvUnit& kAttacker) const
 	}
 
 	return 100 * maxMoves() / std::max(1, maxMoves() + kAttacker.maxMoves());
+}
+
+// Menfolk: called when this ship would sink. True: it gets away as a wreck, to the nearest port of its owner, and the winner has its goods
+bool CvUnit::surviveDefeatAtSea(CvUnit& kWinner)
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	// (ships of the kings and of the pirates sink as always)
+	if (getDomainType() != DOMAIN_SEA || kWinner.getDomainType() != DOMAIN_SEA || getUnitInfo().isAnimal() || kOwner.getParent() == NO_PLAYER || !isOnMap())
+	{
+		return false;
+	}
+
+	if (!isFishingBoat() && GC.getGameINLINE().getSorenRandNum(100, "Ship sinks") < GC.getDefineINT("MENFOLK_SHIP_SINK_CHANCE"))
+	{
+		return false;
+	}
+
+	loseGoodsTo(kWinner);
+
+	const int iHealthLeft = 10;
+	setDamage(std::max(getDamage(), maxHitPoints() * (100 - iHealthLeft) / 100));
+
+	CvCity* pPort = getNearestPort();
+	if (pPort != NULL)
+	{
+		setPostCombatPlot(pPort->coord());
+	}
+
+	const CvWString szBuffer = gDLL->getText("TXT_KEY_MENFOLK_SHIP_SURVIVED", getNameKey(), kWinner.getNameKey());
+	gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, getButton(), COLOR_RED, getX_INLINE(), getY_INLINE(), true, true);
+	return true;
+}
+
+void CvUnit::loseGoodsTo(CvUnit& kWinner)
+{
+	std::vector<IDInfo> aGoods;
+	for (CLLNode<IDInfo>* pNode = plot()->headUnitNode(); pNode != NULL; pNode = plot()->nextUnitNode(pNode))
+	{
+		const CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		if (pLoopUnit != NULL && pLoopUnit->getTransportUnit() == this && pLoopUnit->isYield())
+		{
+			aGoods.push_back(pNode->m_data);
+		}
+	}
+
+	for (uint i = 0; i < aGoods.size(); ++i)
+	{
+		CvUnit* pGoods = ::getUnit(aGoods[i]);
+		if (pGoods == NULL || kWinner.cargoSpaceAvailable(pGoods->getSpecialUnitType(), pGoods->getDomainType()) <= 0)
+		{
+			continue; // (no room for it: stays aboard)
+		}
+
+		const UnitTypes eGoods = pGoods->getUnitType();
+		const ProfessionTypes eProfession = pGoods->getProfession();
+		const YieldTypes eYield = pGoods->getYield();
+		const int iAmount = pGoods->getYieldStored();
+		pGoods->setTransportUnit(NULL, false);
+		pGoods->kill(false);
+
+		CvUnit* pTaken = GET_PLAYER(kWinner.getOwnerINLINE()).initUnit(eGoods, eProfession, kWinner.getX_INLINE(), kWinner.getY_INLINE(), NO_UNITAI, NO_DIRECTION, iAmount);
+		if (pTaken == NULL)
+		{
+			continue;
+		}
+		if (pTaken->getTransportUnit() == NULL)
+		{
+			pTaken->setTransportUnit(&kWinner);
+		}
+		if (pTaken->getTransportUnit() == NULL)
+		{
+			pTaken->kill(false);
+			continue;
+		}
+
+		if (eYield != NO_YIELD)
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MENFOLK_CARGO_TAKEN", kWinner.getNameKey(), iAmount, GC.getYieldInfo(eYield).getTextKeyWide(), getNameKey());
+			gDLL->UI().addPlayerMessage(kWinner.getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITCAPTURE", MESSAGE_TYPE_INFO, GC.getYieldInfo(eYield).getButton(), COLOR_GREEN, getX_INLINE(), getY_INLINE(), true, true);
+			szBuffer = gDLL->getText("TXT_KEY_MENFOLK_CARGO_LOST", kWinner.getNameKey(), iAmount, GC.getYieldInfo(eYield).getTextKeyWide(), getNameKey());
+			gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITCAPTURE", MESSAGE_TYPE_INFO, GC.getYieldInfo(eYield).getButton(), COLOR_RED, getX_INLINE(), getY_INLINE(), true, true);
+		}
+	}
+}
+
+CvCity* CvUnit::getNearestPort() const
+{
+	CvCity* pBestCity = NULL;
+	int iBestDistance = MAX_INT;
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iLoop;
+	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	{
+		if ((pLoopCity->getArea() == getArea() || pLoopCity->plot()->isAdjacentToArea(getArea())) && pLoopCity->plot()->isFriendlyCity(*this, true)
+			&& pLoopCity->plot()->hasDeepWaterCoast())
+		{
+			const int iDistance = ::plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+			if (iDistance < iBestDistance)
+			{
+				iBestDistance = iDistance;
+				pBestCity = pLoopCity;
+			}
+		}
+	}
+	return pBestCity;
 }
 
 CvCity* CvUnit::getEvasionCity() const

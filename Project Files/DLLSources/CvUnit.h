@@ -400,6 +400,9 @@ public:
 	int withdrawalProbability() const;
 	int getEvasionProbability(const CvUnit& kAttacker) const;
 	CvCity* getEvasionCity() const;
+	bool surviveDefeatAtSea(CvUnit& kWinner); // Menfolk
+	CvCity* getNearestPort() const; // Menfolk
+	void loseGoodsTo(CvUnit& kWinner); // Menfolk
 
 	int cityAttackModifier() const;
 	int cityDefenseModifier() const;

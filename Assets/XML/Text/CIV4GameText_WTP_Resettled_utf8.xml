@@ -2186,4 +2186,37 @@
 		<Russian>No ships or wagons are here.</Russian>
 		<Hungarian>No ships or wagons are here.</Hungarian>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_SURVIVED</Tag>
+		<English>Your %s1_Unit was beaten by a %s2_Unit and only just got away. It needs repairs</English>
+		<French>Votre %s1_Unit a été battu par un %s2_Unit et s'en est sorti de justesse. Il doit être réparé</French>
+		<German>Deine Einheit %s1_Unit wurde von %s2_Unit geschlagen und ist nur knapp entkommen. Sie muss repariert werden</German>
+		<Italian>La tua unità %s1_Unit è stata battuta da %s2_Unit ed è sfuggita per un soffio. Deve essere riparata</Italian>
+		<Spanish>Tu unidad %s1_Unit fue vencida por %s2_Unit y escapó por poco. Necesita reparaciones</Spanish>
+		<Portuguese>A sua unidade %s1_Unit foi vencida por %s2_Unit e escapou por pouco. Precisa de reparos</Portuguese>
+		<Russian>Ваш корабль %s1_Unit разбит кораблём %s2_Unit и едва ушёл. Ему нужен ремонт</Russian>
+		<Hungarian>%s1_Unit egységedet legyőzte: %s2_Unit. Alig menekült meg, javításra szorul</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CARGO_TAKEN</Tag>
+		<English>Your %s1_Unit took %d2 %s3 from a %s4_Unit</English>
+		<French>Votre %s1_Unit a pris %d2 %s3 à un %s4_Unit</French>
+		<German>Deine Einheit %s1_Unit hat %d2 %s3 von %s4_Unit erbeutet</German>
+		<Italian>La tua unità %s1_Unit ha preso %d2 %s3 da %s4_Unit</Italian>
+		<Spanish>Tu unidad %s1_Unit tomó %d2 %s3 de %s4_Unit</Spanish>
+		<Portuguese>A sua unidade %s1_Unit tomou %d2 %s3 de %s4_Unit</Portuguese>
+		<Russian>Ваш корабль %s1_Unit захватил %d2 %s3 у корабля %s4_Unit</Russian>
+		<Hungarian>%s1_Unit egységed zsákmánya: %d2 %s3, innen: %s4_Unit</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CARGO_LOST</Tag>
+		<English>A %s1_Unit took %d2 %s3 from your %s4_Unit</English>
+		<French>Un %s1_Unit a pris %d2 %s3 à votre %s4_Unit</French>
+		<German>%s1_Unit hat %d2 %s3 von deiner Einheit %s4_Unit erbeutet</German>
+		<Italian>%s1_Unit ha preso %d2 %s3 dalla tua unità %s4_Unit</Italian>
+		<Spanish>%s1_Unit tomó %d2 %s3 de tu unidad %s4_Unit</Spanish>
+		<Portuguese>%s1_Unit tomou %d2 %s3 da sua unidade %s4_Unit</Portuguese>
+		<Russian>Корабль %s1_Unit захватил %d2 %s3 у вашего корабля %s4_Unit</Russian>
+		<Hungarian>%s1_Unit elvett ennyit: %d2 %s3, tőled, innen: %s4_Unit</Hungarian>
+	</TEXT>
 </Civ4GameText>

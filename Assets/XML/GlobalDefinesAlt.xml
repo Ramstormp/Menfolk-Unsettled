@@ -1991,4 +1991,8 @@
 		<DefineName>MENFOLK_TACTICS</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<Define>
+		<DefineName>MENFOLK_SHIP_SINK_CHANCE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
 </Civ4Defines>
