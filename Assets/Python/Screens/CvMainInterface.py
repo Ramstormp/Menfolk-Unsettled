@@ -4036,6 +4036,7 @@ class CvMainInterface:
 				return # (the camera still moves; if the map does not come to fit, pictures of the terrain take its place)
 		iMapWidth = CyMap().getGridWidth()
 		szShade = "Art/Interface/Screens/City_Management/Menfolk_shade.dds"
+		aiLandGoods = self.getLandGoods(pCity)
 		for iPlotIndex in range(gc.getNUM_CITY_PLOTS()):
 			pPlot = pCity.getCityIndexPlot(iPlotIndex)
 			if pPlot.isNone():
@@ -4084,6 +4085,8 @@ class CvMainInterface:
 				elif pPlot.getBonusType() >= 0 and bBoxes: # (as large as the goods of a plot in use, and in the same corner)
 					iIcon = min(iCell * 54 / 100 - 5, (iCell - 6) / 2 - 1)
 					self.addLandPicture(screen, "CityLandBonus" + szPlot, gc.getBonusInfo(pPlot.getBonusType()).getButton(), iCellX + iCell - iIcon - 3, iCellY + 2, iIcon, iIcon, HideList)
+				if bBoxes and pCity.canWork(pPlot):
+					self.drawFreePlotGoods(screen, pPlot, szPlot, aiLandGoods, iCellX, iCellY, iCell, HideList)
 				continue
 
 			iFigure = iCell * 46 / 100
@@ -4142,6 +4145,63 @@ class CvMainInterface:
 			for iShift, szColor in ((1, "8,8,8"), (-1, "8,8,8"), (0, "130,240,110")): # (green as all production, with a shadow on two sides)
 				szName = "CityLandAmount" + str(iShift) + "-" + szGood
 				screen.setLabel(szName, "Background", self.setFontSize(u"<color=%s>+%d</color>" % (szColor, iAmount), iFont), CvUtil.FONT_RIGHT_JUSTIFY, iGoodX + iGoodWidth - 2 + iShift, iTextY + iShift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
+				screen.show(szName)
+				HideList.append(szName)
+
+	# Menfolk: the goods colonists can harvest on plots
+	def getLandGoods( self, pCity ):
+		kCivilization = gc.getCivilizationInfo(pCity.getCivilizationType())
+		aiGoods = []
+		for iProfession in range(gc.getNumProfessionInfos()):
+			kProfession = gc.getProfessionInfo(iProfession)
+			if kProfession.isWorkPlot() and kCivilization.isValidProfession(iProfession) and kProfession.getNumYieldsProduced() > 0:
+				iGood = kProfession.getYieldsProduced(0)
+				if iGood >= 0 and iGood not in aiGoods:
+					aiGoods.append(iGood)
+		return aiGoods
+
+	# Menfolk: what a free plot would give: small icons at the lower edge, first the food, then the other good of which it gives most
+	# (several if they give the same amount); from the left, a second row above the first
+	def drawFreePlotGoods( self, screen, pPlot, szPlot, aiLandGoods, iCellX, iCellY, iCell, HideList ):
+		aShown = []
+		iMost = 0
+		aBest = []
+		for iGood in aiLandGoods:
+			iAmount = pPlot.getFreeYield(iGood)
+			if iAmount <= 0:
+				continue
+			if iGood == YieldTypes.YIELD_FOOD:
+				aShown.append((iGood, iAmount))
+			elif iAmount > iMost:
+				iMost = iAmount
+				aBest = [(iGood, iAmount)]
+			elif iAmount == iMost:
+				aBest.append((iGood, iAmount))
+		# not more than there is room for (the most valuable ones then): on the small plots of a large map one row, else two; the upper
+		# right corner is for the bonus
+		aPrices = [(-self.getGoodsPrice(iGood), iGood, iAmount) for iGood, iAmount in aBest]
+		aPrices.sort()
+		iRoom = 5
+		if gc.getCityDiameter() > 3:
+			iRoom = 3
+		elif pPlot.getBonusType() >= 0:
+			iRoom = 4
+		aShown = (aShown + [(iGood, iAmount) for iPrice, iGood, iAmount in aPrices])[:iRoom]
+		iIcon = iCell * 28 / 100
+		if iRoom == 3:
+			iIcon = (iCell - 12) / 3
+		iLine = STACK_BAR_HEIGHT * 3 / 4
+		for i in range(len(aShown)):
+			iGood, iAmount = aShown[i]
+			szGood = szPlot + "-" + str(i)
+			iX = iCellX + 3 + (i % 3) * (iIcon + (iCell - 8 - iIcon * 3) / 2)
+			iY = iCellY + iCell - 5 - iIcon - (i / 3) * (iIcon + 2)
+			self.addLandPicture(screen, "CityLandFreeBox" + szGood, "Art/Interface/Screens/City_Management/Menfolk_shade.dds", iX - 1, iY - 1, iIcon + 2, iIcon + 2, HideList)
+			self.addLandPicture(screen, "CityLandFree" + szGood, gc.getYieldInfo(iGood).getIcon(), iX, iY, iIcon, iIcon, HideList)
+			for iShift, szColor in ((1, "8,8,8"), (-1, "8,8,8"), (0, "130,240,110")): # (as the amounts of the plots in use)
+				szName = "CityLandFreeAmount" + str(iShift) + "-" + szGood
+				screen.setLabel(szName, "Background", self.setFontSize(u"<color=%s>%d</color>" % (szColor, iAmount), -1), CvUtil.FONT_RIGHT_JUSTIFY, iX + iIcon + iShift, iY + iIcon - iLine + iShift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
 				screen.show(szName)
 				HideList.append(szName)

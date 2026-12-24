@@ -630,6 +630,11 @@ int CyPlot::calculateNatureYield(YieldTypes eIndex, TeamTypes eTeam, bool bIgnor
 {
 	return m_pPlot ? m_pPlot->calculateNatureYield(eIndex, eTeam, bIgnoreFeature) : -1;
 }
+// Menfolk: what a colonist without a special skill would harvest here
+int CyPlot::getFreeYield(int /*YieldTypes*/ eIndex)
+{
+	return m_pPlot ? m_pPlot->calculatePotentialYield((YieldTypes)eIndex, NULL, false) : 0;
+}
 int CyPlot::calculateBestNatureYield(YieldTypes eIndex, TeamTypes eTeam)
 {
 	return m_pPlot ? m_pPlot->calculateBestNatureYield(eIndex, eTeam) : -1;
