@@ -16899,6 +16899,12 @@ void CvUnit::setUnitTravelState(UnitTravelStates eState, bool bShowEuropeScreen)
 		UnitTravelStates eFromState = getUnitTravelState();
 		m_eUnitTravelState = eState;
 
+		// Menfolk: the buttons of the ports light up while ships wait there
+		if (getOwnerINLINE() == GC.getGameINLINE().getActivePlayer() && getDomainType() == DOMAIN_SEA)
+		{
+			gDLL->getInterfaceIFace()->setDirty(GameData_DIRTY_BIT, true);
+		}
+
 		if (pPlot != NULL)
 		{
 			if (eFromState == UNIT_TRAVEL_STATE_FROM_EUROPE)

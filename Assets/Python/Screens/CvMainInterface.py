@@ -923,18 +923,21 @@ class CvMainInterface:
 		screen.setImageShape("EuropeScreenButton", ImageShapes.IMAGE_SHAPE_ELLIPSE, -1)
 		screen.setHitMargins("EuropeScreenButton", self.ADVISOR_BUTTON_SIZE / 6, self.ADVISOR_BUTTON_SIZE / 6)
 		self.appendtoHideState(screen, "EuropeScreenButton", HIDE_TYPE_MAP, HIDE_LEVEL_HIDE)
+		self.addPortGlow(screen, "Europe", iBtnX)
 		iBtnX += self.ADVISOR_BUTTON_SPACING
 
 		screen.setImageButton("AfricaScreenButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_AFRICA").getPath(), iBtnX, (TOP_CENTER_HUD_HEIGHT - self.ADVISOR_BUTTON_SIZE) / 2, self.ADVISOR_BUTTON_SIZE, self.ADVISOR_BUTTON_SIZE, WidgetTypes.WIDGET_ACTION, gc.getControlInfo(ControlTypes.CONTROL_AFRICA_SCREEN).getActionInfoIndex(), -1 )
 		screen.setImageShape("AfricaScreenButton", ImageShapes.IMAGE_SHAPE_ELLIPSE, -1)
 		screen.setHitMargins("AfricaScreenButton", self.ADVISOR_BUTTON_SIZE / 6, self.ADVISOR_BUTTON_SIZE / 6)
 		self.appendtoHideState(screen, "AfricaScreenButton", HIDE_TYPE_MAP, HIDE_LEVEL_HIDE)
+		self.addPortGlow(screen, "Africa", iBtnX)
 		iBtnX += self.ADVISOR_BUTTON_SPACING
 
 		screen.setImageButton("PortRoyalScreenButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_PORT_ROYAL").getPath(), iBtnX, (TOP_CENTER_HUD_HEIGHT - self.ADVISOR_BUTTON_SIZE) / 2, self.ADVISOR_BUTTON_SIZE, self.ADVISOR_BUTTON_SIZE, WidgetTypes.WIDGET_ACTION, gc.getControlInfo(ControlTypes.CONTROL_PORT_ROYAL_SCREEN).getActionInfoIndex(), -1 )
 		screen.setImageShape("PortRoyalScreenButton", ImageShapes.IMAGE_SHAPE_ELLIPSE, -1)
 		screen.setHitMargins("PortRoyalScreenButton", self.ADVISOR_BUTTON_SIZE / 6, self.ADVISOR_BUTTON_SIZE / 6)
 		self.appendtoHideState(screen, "PortRoyalScreenButton", HIDE_TYPE_MAP, HIDE_LEVEL_HIDE)
+		self.addPortGlow(screen, "PortRoyal", iBtnX)
 		iBtnX += self.ADVISOR_BUTTON_SPACING
 
 		screen.setImageButton("DiplomacyButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_DIPLOMACY").getPath(), iBtnX, (TOP_CENTER_HUD_HEIGHT - self.ADVISOR_BUTTON_SIZE) / 2, self.ADVISOR_BUTTON_SIZE, self.ADVISOR_BUTTON_SIZE, WidgetTypes.WIDGET_ACTION, gc.getControlInfo(ControlTypes.CONTROL_DIPLOMACY).getActionInfoIndex(), -1 )
@@ -1474,6 +1477,29 @@ class CvMainInterface:
 		return 0
 
 	# Update the miscellaneous buttons
+	# Menfolk: the light around the button of a port where ships of the player wait
+	def addPortGlow(self, screen, szPort, iX):
+		szName = szPort + "ScreenGlow"
+		iSize = self.ADVISOR_BUTTON_SIZE
+		screen.addDDSGFC(szName, "Art/Interface/Game Hud/Top_buttons/Ship_waiting.dds", iX, (TOP_CENTER_HUD_HEIGHT - iSize) / 2, iSize, iSize, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
+		screen.hide(szName)
+
+	def updatePortGlow(self):
+		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
+		aWaiting = {}
+		if CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp() and not CyEngine().isGlobeviewUp() and gc.getGame().getActivePlayer() >= 0:
+			(pUnit, iter) = gc.getActivePlayer().firstUnit()
+			while pUnit:
+				if pUnit.getDomainType() == DomainTypes.DOMAIN_SEA and not pUnit.isDelayedDeath():
+					aWaiting[int(pUnit.getUnitTravelState())] = True
+				(pUnit, iter) = gc.getActivePlayer().nextUnit(iter)
+		for szPort, eState in (("Europe", UnitTravelStates.UNIT_TRAVEL_STATE_IN_EUROPE), ("Africa", UnitTravelStates.UNIT_TRAVEL_STATE_IN_AFRICA), ("PortRoyal", UnitTravelStates.UNIT_TRAVEL_STATE_IN_PORT_ROYAL)):
+			if aWaiting.has_key(int(eState)):
+				screen.show(szPort + "ScreenGlow")
+			else:
+				screen.hide(szPort + "ScreenGlow")
+
 	def updateMiscButtons( self ):
 		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
 
@@ -1503,6 +1529,7 @@ class CvMainInterface:
 			self.SetHideState(screen, HIDE_TYPE_GLOBAL, iLevel)
 		else:
 			self.SetHideState(screen, HIDE_TYPE_MAP, iLevel)
+		self.updatePortGlow()
 
 		screen.updateMinimapVisibility()
 
@@ -3002,6 +3029,7 @@ class CvMainInterface:
 				szText = CyGameTextMgr().getGoldStr(ePlayer)
 				screen.setLabel("GoldText", "Background", self.setFontSize(szText, 1), CvUtil.FONT_LEFT_JUSTIFY, 17, 17, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, TIMETEXT_ID, -1 )
 		self.updateSoldierPay()
+		self.updatePortGlow()
 
 		return 0
 
