@@ -6,7 +6,9 @@ class CvPopup;
 // Every European colonist has a heritage for life (CvUnit::getHeritage), a child takes after the people of the colony it is born in.
 // The largest group of a colony, if it is a third of it or more, gives it a bonus, and now and then the two largest groups each want a building:
 // the player promises one of them, or refuses both. A pleased group makes more of what it works on, a refused one less, and after a broken promise somebody leaves.
-// The numbers and years are in GlobalDefinesAlt.xml (MENFOLK_HERITAGE_...).
+// If one of the largest group is Clannish the colony is the clan town of that group and he leads it, as long as he lives there: a larger bonus and
+// more of the same people from across the sea, but what they are promised and refused counts more, and the others move away one by one.
+// The numbers and years are in GlobalDefinesAlt.xml (MENFOLK_HERITAGE_..., MENFOLK_CLAN_...).
 class CvHeritage
 {
 public:
@@ -31,10 +33,11 @@ public:
 	{
 		CHARACTER_UNKNOWN = -1,
 		CHARACTER_NONE,
-		CHARACTER_LOYALIST, // for both: a large colony of his own people with a church
+		CHARACTER_LOYALIST, // for both: a large colony with a church
 		CHARACTER_PATRIOT, // for the church, against the king: a colony with a town hall
 		CHARACTER_NONCONFORMIST, // against the church, for the king: among other people
 		CHARACTER_SEPARATIST, // against both: a small colony without a church
+		CHARACTER_CLANNISH, // his own people before both: a colony where they lead, and he leads them
 		NUM_CHARACTERS,
 	};
 
@@ -56,8 +59,10 @@ public:
 		STATE_PAUSE, // turns until somebody may want something again
 		STATE_STARTED,
 		STATE_OUTGROWN, // the player was told that it is too large for its Separatists
+		STATE_CLAN, // whose clan town it was last turn
 		NUM_STATES,
-		NUM_STATES_OLD = NUM_STATES - 2, // before the last heritage was added
+		NUM_STATES_NO_CLAN = NUM_STATES - 1, // before the clan towns
+		NUM_STATES_OLD = NUM_STATES_NO_CLAN - 2, // before the last heritage was added
 	};
 
 	static void assign(CvUnit& kUnit, const CvPlot* pPlot); // gives it a heritage if it should have one
@@ -65,6 +70,7 @@ public:
 	static CvWString getMajorityName(const CvCity& kCity); // empty: no majority
 
 	static bool isContent(const CvCity& kCity, const CvUnit& kUnit);
+	static const CvUnit* getClanLeader(const CvCity& kCity); // NULL: not a clan town
 	static int countMajority(const CvCity& kCity); // (slow, use CvCity::getHeritageMajority)
 	static int getYieldModifier(const CvCity& kCity, YieldTypes eYield); // percent
 	static int getTradeModifier(const CvCity& kCity); // percent, domestic market

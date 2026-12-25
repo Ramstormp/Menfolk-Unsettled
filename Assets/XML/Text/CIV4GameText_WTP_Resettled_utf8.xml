@@ -2703,7 +2703,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_LOYALIST</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Loyalist[COLOR_REVERT] (for church and king): likes a colony of %d1 or more with a church, where their own people are the leading group</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Loyalist[COLOR_REVERT] (for church and king): likes a colony of %d1 or more with a church</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_PATRIOT</Tag>
@@ -2740,6 +2740,42 @@
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_COUNT</Tag>
 		<English>%s1: %d2, content: %d3</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CLAN_NAME</Tag>
+		<English>%s1 (clan)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CLAN_BEGINS</Tag>
+		<English>%s1 is now the clan town of the %s2. Their leader: %s3</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CLAN_ENDS</Tag>
+		<English>%s1 is no longer a clan town of the %s2: nobody leads them there any more, or they are no longer the leading group.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CLAN_DRIFT</Tag>
+		<English>%s1 does not feel at home among the %s2 of %s3 and moved to %s4. (Colonists locked to their work stay.)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CLAN_RULES</Tag>
+		<English>[ICON_BULLET]The %s1 are a clan here: for them all of this counts %d2%% more</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CLAN_LEADS</Tag>
+		<English>[COLOR_POSITIVE_TEXT]Leads the clan of the %s1 here[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CLAN_CITY</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Clan town[COLOR_REVERT] led by %s2: their bonus is %d3%% larger and more %s1 come from across the sea. Others move away to colonies with more of their own people, unless they are locked to their work.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_CLANNISH</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Clannish[COLOR_REVERT] (own people before church and king): likes a colony where their own people are the leading group, and makes it a clan town</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_CHARACTER_CLANNISHS</Tag>
+		<English>Clannish</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_OUTGROWN</Tag>

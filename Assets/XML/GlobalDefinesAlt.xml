@@ -2204,6 +2204,19 @@
 		<DefineName>MENFOLK_HERITAGE_PROMISE</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
+	<!-- Menfolk: clan towns, see CvHeritage: how much larger the bonus of the leading group is (percent), turns until somebody of another group moves away (on average, 0: nobody), and the chance per turn that a leader comes forward where half of the colony is one group (percent) -->
+	<Define>
+		<DefineName>MENFOLK_CLAN_BONUS_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_CLAN_DRIFT_TURNS</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_CLAN_LEADER_PERCENT</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 	<!-- Menfolk: how many of a hundred have a character (church and king, see CvHeritage) -->
 	<Define>
 		<DefineName>MENFOLK_CHARACTER_PERCENT</DefineName>

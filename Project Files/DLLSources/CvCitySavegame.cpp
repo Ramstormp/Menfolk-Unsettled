@@ -680,6 +680,10 @@ void CvCity::read(CvSavegameReader reader)
 		m_aiHeritageState.insert(m_aiHeritageState.begin() + CvHeritage::STATE_MOOD_TURNS - 1, 0);
 		m_aiHeritageState.insert(m_aiHeritageState.begin() + CvHeritage::STATE_DEMAND_HERITAGE - 1, 0);
 	}
+	if (m_aiHeritageState.size() == CvHeritage::NUM_STATES_NO_CLAN)
+	{
+		m_aiHeritageState.push_back(0);
+	}
 	else if (m_aiHeritageState.size() != CvHeritage::NUM_STATES)
 	{
 		m_aiHeritageState.clear(); // (from the first trial with fewer groups)

@@ -89,7 +89,12 @@ static const int MOOD_REFUSED = -10;
 static const int MOOD_REFUSED_TURNS = 10;
 static const int LOYALIST_MIN_POPULATION = 10;
 static const int SEPARATIST_MAX_POPULATION = 5;
-static const char* const aszCharacters[CvHeritage::NUM_CHARACTERS] = { "", "LOYALIST", "PATRIOT", "NONCONFORMIST", "SEPARATIST" };
+static const char* const aszCharacters[CvHeritage::NUM_CHARACTERS] = { "", "LOYALIST", "PATRIOT", "NONCONFORMIST", "SEPARATIST", "CLANNISH" };
+// clan towns
+static const int CLAN_MOOD_PERCENT = 150; // the moods of the clan
+static const int CLAN_LETTERS_PERCENT = 20; // so many of those who arrive follow the letters from a clan town, for each of them
+static const int CLAN_LETTERS_MAX = 40;
+static const int CLAN_EMERGE_MIN = 5; // people of the group, and half of the colony, before a leader comes forward among them
 static const int MAX_BUILD_TURNS = 40; // nobody asks for what takes longer
 
 static bool isActive()
@@ -155,7 +160,56 @@ CvWString CvHeritage::getName(int iHeritage)
 
 CvWString CvHeritage::getMajorityName(const CvCity& kCity)
 {
-	return getName(kCity.getHeritageMajority());
+	const CvWString szName = getName(kCity.getHeritageMajority());
+	return getClanLeader(kCity) != NULL ? gDLL->getText("TXT_KEY_MENFOLK_CLAN_NAME", szName.GetCString()) : szName;
+}
+
+// (if there are several the one who came first)
+const CvUnit* CvHeritage::getClanLeader(const CvCity& kCity)
+{
+	const int iMajority = kCity.getHeritageMajority();
+	const CvUnit* pLeader = NULL;
+	for (int i = 0; iMajority >= 0 && i < kCity.getPopulation(); ++i)
+	{
+		const CvUnit* pUnit = kCity.getPopulationUnitByIndex(i);
+		if (pUnit != NULL && pUnit->getCharacter() == CHARACTER_CLANNISH && pUnit->getHeritage() == iMajority && (pLeader == NULL || pUnit->getID() < pLeader->getID()))
+		{
+			pLeader = pUnit;
+		}
+	}
+	return pLeader;
+}
+
+static bool isClan(const CvCity& kCity, int iHeritage)
+{
+	return iHeritage >= 0 && iHeritage == kCity.getHeritageMajority() && CvHeritage::getClanLeader(kCity) != NULL;
+}
+
+// what a clan is promised and refused counts more
+static int getMood(const CvCity& kCity, int iHeritage, int iMood)
+{
+	return isClan(kCity, iHeritage) ? iMood * CLAN_MOOD_PERCENT / 100 : iMood;
+}
+
+// somebody who read the letters from one of the clan towns of the player
+static int getLetters(PlayerTypes ePlayer)
+{
+	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	std::vector<int> aiClans;
+	int iLoop;
+	for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
+	{
+		if (CvHeritage::getClanLeader(*pCity) != NULL)
+		{
+			aiClans.push_back(pCity->getHeritageMajority());
+		}
+	}
+	const int iPercent = std::min(CLAN_LETTERS_MAX, CLAN_LETTERS_PERCENT * static_cast<int>(aiClans.size()));
+	if (iPercent == 0 || GC.getGameINLINE().getSorenRandNum(100, "Menfolk clan letters") >= iPercent)
+	{
+		return CvHeritage::NO_HERITAGE;
+	}
+	return aiClans[GC.getGameINLINE().getSorenRandNum(aiClans.size(), "Menfolk clan letter")];
 }
 
 // who may arrive now, returns the sum
@@ -223,7 +277,7 @@ void CvHeritage::assign(CvUnit& kUnit, const CvPlot* pPlot)
 		if (iRand < 0)
 		{
 			iRand = GC.getGameINLINE().getSorenRandNum(100, "Menfolk character");
-			kUnit.setCharacter(iRand < 35 ? CHARACTER_LOYALIST : iRand < 55 ? CHARACTER_PATRIOT : iRand < 75 ? CHARACTER_NONCONFORMIST : CHARACTER_SEPARATIST);
+			kUnit.setCharacter(iRand < 25 ? CHARACTER_LOYALIST : iRand < 42 ? CHARACTER_PATRIOT : iRand < 59 ? CHARACTER_NONCONFORMIST : iRand < 78 ? CHARACTER_SEPARATIST : CHARACTER_CLANNISH);
 		}
 	}
 	if (kUnit.getHeritage() != NO_HERITAGE)
@@ -244,6 +298,11 @@ void CvHeritage::assign(CvUnit& kUnit, const CvPlot* pPlot)
 	}
 	if (iTotal == 0) // from across the sea
 	{
+		kUnit.setHeritage(getLetters(kUnit.getOwnerINLINE()));
+		if (kUnit.getHeritage() != NO_HERITAGE)
+		{
+			return;
+		}
 		if (GC.getGameINLINE().getSorenRandNum(100, "Menfolk heritage wave") < WAVE_PERCENT)
 		{
 			kUnit.setHeritage(getWave(kUnit.getOwnerINLINE()));
@@ -292,13 +351,15 @@ bool CvHeritage::isContent(const CvCity& kCity, const CvUnit& kUnit)
 	switch (kUnit.getCharacter())
 	{
 	case CHARACTER_LOYALIST:
-		return kCity.getPopulation() >= LOYALIST_MIN_POPULATION && iMajority >= 0 && iMajority == kUnit.getHeritage() && hasChurch(kCity);
+		return kCity.getPopulation() >= LOYALIST_MIN_POPULATION && hasChurch(kCity);
 	case CHARACTER_PATRIOT:
 		return hasTownHall(kCity);
 	case CHARACTER_NONCONFORMIST:
 		return iMajority == MAJORITY_MIXED || (iMajority >= 0 && iMajority != kUnit.getHeritage());
 	case CHARACTER_SEPARATIST:
 		return kCity.getPopulation() <= SEPARATIST_MAX_POPULATION && !hasChurch(kCity);
+	case CHARACTER_CLANNISH:
+		return iMajority >= 0 && iMajority == kUnit.getHeritage();
 	default:
 		return false;
 	}
@@ -378,7 +439,7 @@ static int getMoodModifier(const CvCity& kCity, YieldTypes eYield)
 			continue;
 		}
 		int iMood = bAny ? aiMoods[pUnit->getHeritage()] : 0;
-		if (iMood == MOOD_REFUSED && pUnit->getCharacter() == CvHeritage::CHARACTER_NONCONFORMIST)
+		if (iMood < 0 && iMood > MOOD_BROKEN && pUnit->getCharacter() == CvHeritage::CHARACTER_NONCONFORMIST)
 		{
 			iMood = 0; // does not care what the others wanted
 		}
@@ -440,6 +501,12 @@ static CvWString getWork(const CvCity& kCity, int iHeritage)
 	return szWork.empty() ? gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_NO_WORK") : szWork;
 }
 
+// the bonus of the leading group, larger in a clan town
+static int getBonus(const CvCity& kCity, int iPercent)
+{
+	return iPercent > 0 && CvHeritage::getClanLeader(kCity) != NULL ? iPercent * (100 + GC.getDefineINT("MENFOLK_CLAN_BONUS_PERCENT")) / 100 : iPercent;
+}
+
 int CvHeritage::getYieldModifier(const CvCity& kCity, YieldTypes eYield)
 {
 	const int iMajority = kCity.getHeritageMajority();
@@ -464,7 +531,7 @@ int CvHeritage::getYieldModifier(const CvCity& kCity, YieldTypes eYield)
 		{
 			if (aaiYields[iMajority][j] == eYield)
 			{
-				iModifier += aHeritages[iMajority].aYields[j].iPercent;
+				iModifier += getBonus(kCity, aHeritages[iMajority].aYields[j].iPercent);
 			}
 		}
 	}
@@ -480,7 +547,7 @@ int CvHeritage::getYieldModifier(const CvCity& kCity, YieldTypes eYield)
 int CvHeritage::getTradeModifier(const CvCity& kCity)
 {
 	const int iMajority = kCity.getHeritageMajority();
-	return iMajority >= 0 ? aHeritages[iMajority].iTrade : 0;
+	return iMajority >= 0 ? getBonus(kCity, aHeritages[iMajority].iTrade) : 0;
 }
 
 int CvHeritage::getWorkModifier(const CvUnit& kUnit)
@@ -673,6 +740,107 @@ static void leave(CvCity& kCity, int iHeritage)
 	}
 }
 
+// The people of a clan town who are not of the clan: one of them moves to a colony with more of his own people. Who is locked to his work or
+// a Nonconformist stays. If there is no such colony nobody leaves.
+static void doDrift(CvCity& kCity)
+{
+	const int iDriftTurns = GC.getDefineINT("MENFOLK_CLAN_DRIFT_TURNS");
+	const int iClan = kCity.getHeritageMajority();
+	if (iDriftTurns <= 0 || kCity.getPopulation() < MIN_TO_LEAVE || !isClan(kCity, iClan) || GC.getGameINLINE().getSorenRandNum(iDriftTurns, "Menfolk clan drift") != 0)
+	{
+		return;
+	}
+	CvPlayer& kOwner = GET_PLAYER(kCity.getOwnerINLINE());
+	int aiHere[CvHeritage::NUM_HERITAGES];
+	countPeople(kCity, aiHere);
+	CvCity* apBest[CvHeritage::NUM_HERITAGES] = { NULL };
+	int iLoop;
+	for (CvCity* pCity = kOwner.firstCity(&iLoop); pCity != NULL; pCity = kOwner.nextCity(&iLoop))
+	{
+		if (pCity == &kCity || pCity->isOccupation())
+		{
+			continue;
+		}
+		int aiCount[CvHeritage::NUM_HERITAGES];
+		countPeople(*pCity, aiCount);
+		for (int i = 0; i < CvHeritage::NUM_HERITAGES; ++i)
+		{
+			// (not to the clan town of others)
+			if (i != iClan && aiCount[i] > aiHere[i] && (isClan(*pCity, i) || CvHeritage::getClanLeader(*pCity) == NULL))
+			{
+				aiHere[i] = aiCount[i];
+				apBest[i] = pCity;
+			}
+		}
+	}
+	const ProfessionTypes eProfession = (ProfessionTypes)GC.getCivilizationInfo(kOwner.getCivilizationType()).getDefaultProfession();
+	std::vector<CvUnit*> apUnits;
+	for (int i = 0; i < kCity.getPopulation(); ++i)
+	{
+		CvUnit* pUnit = kCity.getPopulationUnitByIndex(i);
+		if (pUnit != NULL && pUnit->getHeritage() >= 0 && pUnit->getHeritage() < CvHeritage::NUM_HERITAGES && apBest[pUnit->getHeritage()] != NULL
+			&& pUnit->getCharacter() != CvHeritage::CHARACTER_NONCONFORMIST && !pUnit->isColonistLocked() && pUnit->canHaveProfession(eProfession, false))
+		{
+			apUnits.push_back(pUnit);
+		}
+	}
+	if (apUnits.empty())
+	{
+		return;
+	}
+	CvUnit* pUnit = apUnits[GC.getGameINLINE().getSorenRandNum(apUnits.size(), "Menfolk clan drift unit")];
+	const CvCity& kNewHome = *apBest[pUnit->getHeritage()];
+	if (kCity.removePopulationUnit(CREATE_ASSERT_DATA, pUnit, false, eProfession))
+	{
+		const CvWString szUnit = pUnit->getName();
+		pUnit->jumpTo(kNewHome.coord());
+		sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_CLAN_DRIFT", szUnit.GetCString(), CvHeritage::getName(iClan).GetCString(), kCity.getNameKey(), kNewHome.getNameKey()), false);
+	}
+}
+
+// A clan town begins or ends, or a leader comes forward in a colony with many people of one group
+static void doClan(CvCity& kCity)
+{
+	const int iMajority = kCity.getHeritageMajority();
+	const CvUnit* pLeader = CvHeritage::getClanLeader(kCity);
+	if (pLeader == NULL && iMajority >= 0 && GC.getGameINLINE().getSorenRandNum(100, "Menfolk clan leader") < GC.getDefineINT("MENFOLK_CLAN_LEADER_PERCENT"))
+	{
+		int aiCount[CvHeritage::NUM_HERITAGES];
+		countPeople(kCity, aiCount);
+		if (aiCount[iMajority] >= CLAN_EMERGE_MIN && aiCount[iMajority] * 2 >= kCity.getPopulation())
+		{
+			for (int i = 0; i < kCity.getPopulation() && pLeader == NULL; ++i)
+			{
+				CvUnit* pUnit = kCity.getPopulationUnitByIndex(i);
+				if (pUnit != NULL && pUnit->getHeritage() == iMajority && pUnit->getCharacter() == CvHeritage::CHARACTER_NONE)
+				{
+					pUnit->setCharacter(CvHeritage::CHARACTER_CLANNISH);
+					pLeader = pUnit;
+				}
+			}
+		}
+	}
+
+	const int iBefore = kCity.getHeritageState(CvHeritage::STATE_CLAN) - 1;
+	const int iClan = pLeader != NULL ? iMajority : CvHeritage::NO_HERITAGE;
+	if (iClan != iBefore)
+	{
+		kCity.setHeritageState(CvHeritage::STATE_CLAN, iClan + 1);
+		if (kCity.isHuman())
+		{
+			if (pLeader != NULL)
+			{
+				const CvWString szLeader = pLeader->getName();
+				sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_CLAN_BEGINS", kCity.getNameKey(), CvHeritage::getName(iClan).GetCString(), szLeader.GetCString()), true);
+			}
+			else
+			{
+				sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_CLAN_ENDS", kCity.getNameKey(), CvHeritage::getName(iBefore).GetCString()), false);
+			}
+		}
+	}
+}
+
 void CvHeritage::answer(CvCity& kCity, int iChoice)
 {
 	if (kCity.getHeritageState(STATE_DEMAND_HERITAGE) == 0)
@@ -692,7 +860,7 @@ void CvHeritage::answer(CvCity& kCity, int iChoice)
 	{
 		if (!bPromise || i != iChoice)
 		{
-			setMood(kCity, aiHeritages[i], MOOD_REFUSED, MOOD_REFUSED_TURNS);
+			setMood(kCity, aiHeritages[i], getMood(kCity, aiHeritages[i], MOOD_REFUSED), MOOD_REFUSED_TURNS);
 		}
 	}
 	if (bPromise)
@@ -748,6 +916,8 @@ void CvHeritage::doTurn(CvCity& kCity)
 			assign(*pUnit, kCity.plot());
 		}
 	}
+	doClan(kCity);
+	doDrift(kCity);
 
 	if (kCity.getHeritageState(STATE_STARTED) == 0)
 	{
@@ -802,13 +972,13 @@ void CvHeritage::doTurn(CvCity& kCity)
 		else if (isBuilt(kCity, eBuilding))
 		{
 			clearPromise(kCity);
-			setMood(kCity, iPromised, MOOD_KEPT, MOOD_KEPT_TURNS);
+			setMood(kCity, iPromised, getMood(kCity, iPromised, MOOD_KEPT), MOOD_KEPT_TURNS);
 			sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_KEPT", getName(iPromised).GetCString(), kCity.getNameKey(), GC.getBuildingInfo(eBuilding).getTextKeyWide()), true);
 		}
 		else if (iTurns <= 0)
 		{
 			clearPromise(kCity);
-			setMood(kCity, iPromised, MOOD_BROKEN, MOOD_BROKEN_TURNS);
+			setMood(kCity, iPromised, getMood(kCity, iPromised, MOOD_BROKEN), MOOD_BROKEN_TURNS);
 			sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_BROKEN", getName(iPromised).GetCString(), kCity.getNameKey(), GC.getBuildingInfo(eBuilding).getTextKeyWide()), false);
 			leave(kCity, iPromised);
 		}
@@ -889,6 +1059,13 @@ bool CvHeritage::launchPopup(CvPopup* pPopup, const CvCity* pCity)
 		return false;
 	}
 	szBody += L"\n\n" + gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_RULES", MOOD_KEPT, MOOD_KEPT_TURNS, -MOOD_REFUSED, MOOD_REFUSED_TURNS, -MOOD_BROKEN, MOOD_BROKEN_TURNS);
+	for (int i = 0; i < 2; ++i)
+	{
+		if (isClan(*pCity, aiHeritages[i]))
+		{
+			szBody += L"\n" + gDLL->getText("TXT_KEY_MENFOLK_CLAN_RULES", getName(aiHeritages[i]).GetCString(), CLAN_MOOD_PERCENT - 100);
+		}
+	}
 	pInterface->popupSetHeaderString(pPopup, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_TITLE", pCity->getNameKey()));
 	pInterface->popupSetBodyString(pPopup, szBody);
 	for (int i = 0; i < 2; ++i)
@@ -934,6 +1111,11 @@ void CvHeritage::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_CHARACTER_CONTENT"));
 		}
+		if (pCity != NULL && getClanLeader(*pCity) == &kUnit)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_CLAN_LEADS", getName(kUnit.getHeritage()).GetCString()));
+		}
 	}
 }
 
@@ -964,6 +1146,7 @@ void CvHeritage::appendCityHelp(CvWStringBuffer& szBuffer, const CvCity& kCity)
 	}
 	const int iMajority = kCity.getHeritageMajority();
 	szBuffer.append(NEWLINE);
+	const CvUnit* pLeader = getClanLeader(kCity);
 	if (iMajority >= 0)
 	{
 		CvWString szBonus;
@@ -973,14 +1156,20 @@ void CvHeritage::appendCityHelp(CvWStringBuffer& szBuffer, const CvCity& kCity)
 			if (iYield >= 0)
 			{
 				const CvYieldInfo& kYield = GC.getYieldInfo((YieldTypes)iYield);
-				szBonus += CvWString::format(L"%s+%d%%%c %s", szBonus.empty() ? L"" : L", ", aHeritages[iMajority].aYields[i].iPercent, kYield.getChar(), kYield.getDescription());
+				szBonus += CvWString::format(L"%s+%d%%%c %s", szBonus.empty() ? L"" : L", ", getBonus(kCity, aHeritages[iMajority].aYields[i].iPercent), kYield.getChar(), kYield.getDescription());
 			}
 		}
 		if (aHeritages[iMajority].iTrade > 0)
 		{
-			szBonus += (szBonus.empty() ? L"" : L", ") + gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_TRADE", aHeritages[iMajority].iTrade);
+			szBonus += (szBonus.empty() ? L"" : L", ") + gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_TRADE", getTradeModifier(kCity));
 		}
 		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_LEADING", getName(iMajority).GetCString(), szBonus.GetCString()));
+		if (pLeader != NULL)
+		{
+			const CvWString szLeader = pLeader->getName();
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_CLAN_CITY", getName(iMajority).GetCString(), szLeader.GetCString(), GC.getDefineINT("MENFOLK_CLAN_BONUS_PERCENT")));
+		}
 	}
 	else if (iMajority == MAJORITY_MIXED)
 	{
