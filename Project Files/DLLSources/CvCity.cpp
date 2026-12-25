@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CvColonyOffers.h" // Menfolk
+#include "CvColonySkills.h" // Menfolk
 #include "CvContentLimit.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
 #include "CvGlobals.h"
@@ -4857,6 +4858,7 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra) const
 	iModifier += iExtra;
 
 	iModifier += CvHeritage::getYieldModifier(*this, eIndex); // Menfolk
+	iModifier += CvColonySkills::getYieldModifier(*this, eIndex); // Menfolk
 
 	// WTP, ray, Improvements give Bonus to their City - START
 	if (eIndex == YIELD_CROSSES)
@@ -7357,6 +7359,10 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			}
 
 			gDLL->getEventReporterIFace()->unitBuilt(this, pUnit);
+			if (pUnit->getDomainType() == DOMAIN_SEA) // Menfolk
+			{
+				CvColonySkills::onDeed(GET_PLAYER(getOwnerINLINE()), CvColonySkills::DEED_SHIP_BUILT);
+			}
 
 			if (gCityLogLevel >= 1) { // BETTER_BTS_AI_MOD, AI logging, 10/02/09, jdog5000
 				CvWString szString; getUnitAIString(szString, pUnit->AI_getUnitAIType());
@@ -7392,6 +7398,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			}
 
 			gDLL->getEventReporterIFace()->buildingBuilt(this, eConstructBuilding);
+			CvColonySkills::onDeed(GET_PLAYER(getOwnerINLINE()), CvColonySkills::DEED_BUILDING); // Menfolk
 
 			if (gCityLogLevel >= 1) // BETTER_BTS_AI_MOD, AI logging, 10/02/09, jdog5000
 				logBBAI("    City %S finishes production of building %S", getName().GetCString(), GC.getBuildingInfo(eConstructBuilding).getDescription());
@@ -8197,7 +8204,9 @@ void CvCity::doYields()
 {
 	OOS_LOG("CvCity::doYields start", getID());
 	int aiYields[NUM_YIELD_TYPES];
-	calculateNetYields(aiYields, NULL, NULL, true);
+	int aiProduced[NUM_YIELD_TYPES]; // Menfolk
+	calculateNetYields(aiYields, aiProduced, NULL, true);
+	CvColonySkills::doCityTurn(*this, aiProduced); // Menfolk
 
 	const int iTotalYields = getTotalYieldStored();
 	const int iMaxCapacity = getMaxYieldCapacity();
@@ -14677,6 +14686,7 @@ bool CvCity::LbD_try_become_expert(CvUnit* convUnit, int base, int increase, int
 	}
 
 	calculatedChance = calculatedChance * GET_PLAYER(getOwnerINLINE()).getLearningByDoingModifier() / 100; // CivEffects - Nightinggale
+	calculatedChance = calculatedChance * (100 + CvColonySkills::getPerk(GET_PLAYER(getOwnerINLINE()), CvColonySkills::PERK_APPRENTICES)) / 100; // Menfolk
 
 	//ray Multiplayer Random Fix
 	//int randomValue = rand() % 1000 + 1;

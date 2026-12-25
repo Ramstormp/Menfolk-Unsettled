@@ -1,8 +1,10 @@
 #pragma once
 
 // Menfolk: professional soldiers want pay. Nothing is taken by itself: what they are owed adds up until the player pays with the button
-// below the gold (PLAYER_ACTION_PAY_SOLDIERS). Soldiers who wait too long no longer heal, and later they fight worse.
-// Only people whose trade is war are paid, and only while they are under arms: called up colonists, militia, town guards and scouts are not.
+// below the gold (PLAYER_ACTION_PAY_SOLDIERS). The button only comes up when a larger sum is owed: the bill. From then on the turns without
+// pay count: soldiers who wait too long no longer heal, and later they fight worse.
+// Paid are people whose trade is war, and with less gold all others who bear arms (militia). Town guards and scouts are not. The AI only
+// pays the professionals.
 // A soldier who works in a colony or stands on town guard earns nothing, but keeps what is owed.
 // The amounts and turns are in GlobalDefinesAlt.xml (MENFOLK_PAY_...).
 class CvSoldierPay
@@ -16,6 +18,7 @@ public:
 		INFO_LONGEST_WAIT,
 		INFO_NO_HEAL_TURNS,
 		INFO_WEAK_TURNS,
+		INFO_BILL, // what is owed if the bill is there, otherwise 0
 	};
 
 	static int getClassRate(UnitClassTypes eUnitClass); // gold per turn under arms, 0 for those who are not professional soldiers

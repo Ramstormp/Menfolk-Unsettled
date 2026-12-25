@@ -2583,11 +2583,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_BUTTON</Tag>
-		<English>Owed to soldiers: %d1[ICON_GOLD]</English>
+		<English>Maintain military: %d1[ICON_GOLD]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_HELP</Tag>
-		<English>Click to pay your soldiers.[NEWLINE]%d1 soldiers under arms earn %d2[ICON_GOLD] a turn. The longest wait is %d3 turns.[NEWLINE]After %d4 turns without pay they no longer heal, after %d5 turns they fight worse, up to 40%% weaker.[NEWLINE]If the gold is not enough for all, those who have waited longest are paid first. Militia, town guards, scouts and armed colonists want no pay.</English>
+		<English>Click to pay your soldiers.[NEWLINE]%d1 soldiers cost %d2[ICON_GOLD] a turn. This bill only comes up when a larger sum is owed. It has been waiting for %d3 turns.[NEWLINE]After %d4 turns without pay wounded soldiers no longer heal, after %d5 turns they all fight worse, up to 40%% weaker.[NEWLINE]If the gold is not enough for all, those who have waited longest are paid first. Armed colonists and militia cost less than professional soldiers. Town guards and scouts cost nothing.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_DONE</Tag>
@@ -2619,7 +2619,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_UNIT_OWED</Tag>
-		<English>Soldier's pay: %d1[ICON_GOLD] a turn, owed %d2[ICON_GOLD] for %d3 turns</English>
+		<English>Soldier's pay: %d1[ICON_GOLD] a turn, owed %d2[ICON_GOLD]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_UNIT_NO_HEAL</Tag>
@@ -3054,6 +3054,14 @@
 		<English>Drag a colonist from the dock here to learn a trade for some gold. Some turns later an expert waits on the dock. Converted natives pay half.[NEWLINE]%d1 of %d2 places taken</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH</Tag>
+		<English>Seminary</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_HELP</Tag>
+		<English>Drag a colonist from the dock here to be trained for the church for some gold. Some turns later a clergyman or a missionary waits on the dock. Converted natives pay half.[NEWLINE]%d1 of %d2 places taken</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_PLACES</Tag>
 		<English>%d1 of %d2 places are taken.</English>
 	</TEXT>
@@ -3091,11 +3099,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_KING</Tag>
-		<English>The king wants to see the natives civilized: send a converted native to the %s1 in Europe within %d2 [NUM2:turn:turns]. He gives %d3 to %d4[ICON_GOLD] and his goodwill when the studies are done.</English>
+		<English>The king wants to see the natives civilized: send a converted native to the %s1 or the Seminary in Europe within %d2 [NUM2:turn:turns]. He gives %d3 to %d4[ICON_GOLD] and his goodwill when the studies are done.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_TOWN</Tag>
-		<English>The %s1 of %s2 want to see the natives civilized: send a converted native to the %s3 in Europe within %d4 [NUM4:turn:turns]. They give %d5 to %d6[ICON_GOLD] and work with a will for a while when the studies are done.</English>
+		<English>The %s1 of %s2 want to see the natives civilized: send a converted native to the %s3 or the Seminary in Europe within %d4 [NUM4:turn:turns]. They give %d5 to %d6[ICON_GOLD] and work with a will for a while when the studies are done.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_BEGUN</Tag>
@@ -3318,6 +3326,166 @@
 		<English>You do not have enough gold for this.</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILLS</Tag>
+		<English>Skills of the colony</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILLS_BUTTON</Tag>
+		<English>Skills of the colony</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_SEAFARING</Tag>
+		<English>Seafaring</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_CRAFTS</Tag>
+		<English>Crafts</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_SEAFARING_HELP</Tag>
+		<English>Grows with every ocean voyage, ship built and fight won at sea.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_CRAFTS_HELP</Tag>
+		<English>Grows with the goods of your workshops and every building finished.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_PROGRESS</Tag>
+		<English>%s1: %d3 of %d4 points towards step %d2 of 3</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_ALL_STEPS</Tag>
+		<English>%s1: all 3 steps reached</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_DISCOUNT</Tag>
+		<English>This step costs %d1%% fewer points, because nations you have met are ahead of you.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_SCHOOLS</Tag>
+		<English>The schools in your colonies also add points to: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_SET_SCHOOLS</Tag>
+		<English>Let the schools add points to: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_TAKE_STEP</Tag>
+		<English>Choose an improvement: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_CHOOSE</Tag>
+		<English>%s1, step %d2 of 3: your colonists have gained enough experience for an improvement. Choose one of the two. It lasts for the rest of the game. The other option will not be available again.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_LATER</Tag>
+		<English>Decide later (you will be asked again)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_DRY_HOLDS</Tag>
+		<English>Dry holds</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_DRY_HOLDS_HELP</Tag>
+		<English>%d1%% less spoils at sea</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_DARING</Tag>
+		<English>Daring captains</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_DARING_HELP</Tag>
+		<English>ships may cross the ocean with %d1 percent less health</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_TARRED_HULLS</Tag>
+		<English>Tarred hulls</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_TARRED_HULLS_HELP</Tag>
+		<English>ships wear out %d1%% more slowly</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_SHIPWRIGHTS</Tag>
+		<English>Shipwrights</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_SHIPWRIGHTS_HELP</Tag>
+		<English>ships are built %d1%% faster</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_CAREENING</Tag>
+		<English>Careening</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_CAREENING_HELP</Tag>
+		<English>overhauls cost %d1%% less gold</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_GUNNERY</Tag>
+		<English>Gun drill</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_GUNNERY_HELP</Tag>
+		<English>ships fight with %d1%% more strength</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_TRADE_WINDS</Tag>
+		<English>Trade winds</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_TRADE_WINDS_HELP</Tag>
+		<English>voyages are %d1 [NUM1:turn:turns] shorter, but take at least one</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_BUILDERS</Tag>
+		<English>Master builders</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_BUILDERS_HELP</Tag>
+		<English>buildings are finished %d1%% faster</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_APPRENTICES</Tag>
+		<English>Apprentices</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_APPRENTICES_HELP</Tag>
+		<English>colonists are %d1%% more likely to become experts at the work they do</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_SMITHS</Tag>
+		<English>Smiths</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_SMITHS_HELP</Tag>
+		<English>%d1%% more tools, blades, muskets and cannons</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_FINE_GOODS</Tag>
+		<English>Fine goods</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_FINE_GOODS_HELP</Tag>
+		<English>%d1%% more of all other goods from workshops</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_MASTERS</Tag>
+		<English>Town masters</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_MASTERS_HELP</Tag>
+		<English>%d1%% more of all goods from workshops in colonies with at least 10 colonists</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_COTTAGE_WORK</Tag>
+		<English>Cottage work</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SKILL_COTTAGE_WORK_HELP</Tag>
+		<English>%d1%% more of all goods from workshops in every colony</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_WAR_BEGINS</Tag>
 		<English>War in Europe: %s1. Less is produced, and the armies take weapons, horses and provisions.</English>
 	</TEXT>
@@ -3415,7 +3583,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_MISSING</Tag>
-		<English>Not possible now (there is / needed):</English>
+		<English>You can't choose these right now:</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_GOLD</Tag>
+		<English>costs %d1[ICON_GOLD], you have %d2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_STOCK</Tag>
+		<English>needs %d1 %s2, only %d3 for sale here</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_HELP</Tag>

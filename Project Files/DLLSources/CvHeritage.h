@@ -1,30 +1,23 @@
 #pragma once
 
 class CvPopup;
+class CvXMLLoadUtility;
 
-// Menfolk: where in the mother country the colonists come from (a trial: Sweden only, see aHeritages in the .cpp for the list).
+// Menfolk: where in the mother country the colonists come from (the lists <Heritages> of the nations in CIV4CivilizationInfos.xml, a trial: Sweden only).
 // Every European colonist has a heritage for life (CvUnit::getHeritage), a child takes after the people of the colony it is born in.
 // The largest group of a colony, if it is a third of it or more, gives it a bonus, and now and then the two largest groups each want a building:
 // the player promises one of them, or refuses both. A pleased group makes more of what it works on, a refused one less, and after a broken promise somebody leaves.
 // If one of the largest group is Clannish the colony is the clan town of that group and he leads it, as long as he lives there: a larger bonus and
 // more of the same people from across the sea, but what they are promised and refused counts more, and the others move away one by one.
-// The numbers and years are in GlobalDefinesAlt.xml (MENFOLK_HERITAGE_..., MENFOLK_CLAN_...).
+// The other numbers are in GlobalDefinesAlt.xml (MENFOLK_HERITAGE_..., MENFOLK_CLAN_...).
 class CvHeritage
 {
 public:
 	enum HeritageTypes
 	{
 		NO_HERITAGE = -1,
-		HERITAGE_SVEALANNING, // (saved: new ones at the end)
-		HERITAGE_FINN,
-		HERITAGE_SCANIAN,
-		HERITAGE_POMERANIAN,
-		HERITAGE_VASTGOTE,
-		HERITAGE_DALECARLIAN,
-		HERITAGE_NORRLANNING,
-		HERITAGE_WALLOON,
-		HERITAGE_SMALANNING,
-		NUM_HERITAGES,
+		NUM_HERITAGES = 32, // places for them, those of all nations together; the numbers follow the XML
+		NUM_OLD_HERITAGES = 9, // in savegames without the names
 	};
 
 	// what somebody thinks of the church and the king; about one in three thinks of it at all.
@@ -60,10 +53,14 @@ public:
 		STATE_STARTED,
 		STATE_OUTGROWN, // the player was told that it is too large for its Separatists
 		STATE_CLAN, // whose clan town it was last turn
-		NUM_STATES,
-		NUM_STATES_NO_CLAN = NUM_STATES - 1, // before the clan towns
-		NUM_STATES_OLD = NUM_STATES_NO_CLAN - 2, // before the last heritage was added
+		NUM_STATES, // (new ones: see convertSavedStates)
 	};
+
+	static void readXML(CvXMLLoadUtility* pXML, const char* szCivilization);
+	static std::vector<CvWString> getSaveNames();
+	static void setSaveNames(std::vector<CvWString> aszNames); // before the units and colonies of a savegame are read; empty: an old one
+	static int fromSave(int iHeritage);
+	static void convertSavedStates(std::vector<int>& aiStates);
 
 	static void assign(CvUnit& kUnit, const CvPlot* pPlot); // gives it a heritage if it should have one
 	static CvWString getName(int iHeritage); // the people: Finns

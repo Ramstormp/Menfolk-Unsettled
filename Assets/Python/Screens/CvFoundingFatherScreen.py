@@ -524,6 +524,9 @@ class CvFoundingFatherScreen:
 	# Menfolk: how far the other nations are: their flags at the point lines. Only nations we have met
 	def placeRivals (self):
 		screen = self.getScreen()
+		if gc.getPlayer(gc.getGame().getActivePlayer()).getColonySkillsHelp(): # (the button of the skills of the colony)
+			szSkills = localText.changeTextColor(localText.getText("TXT_KEY_MENFOLK_SKILLS_BUTTON", ()), ColorTypes.COLOR_FONT_CREAM)
+			screen.setText("FatherSkills", "Background", u"<font=3>" + szSkills + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, 24, 14, 0, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, 1131, -1)
 		for szName in self.aszRivals:
 			screen.deleteWidget(szName)
 		self.aszRivals = []
@@ -594,6 +597,8 @@ class CvFoundingFatherScreen:
 		if eWidgetType == WidgetTypes.WIDGET_GENERAL:
 			if iData1 == 1112:
 				return localText.getText("TXT_KEY_MENFOLK_FATHER_RIVALS_HELP", ())
+			if iData1 == 1131:
+				return gc.getPlayer(gc.getGame().getActivePlayer()).getColonySkillsHelp()
 			if iData1 == 1130:
 				return localText.getText("TXT_KEY_MENFOLK_FATHER_POSTPONED_HELP", ())
 			iPointType = iData1 - 1113
@@ -627,6 +632,10 @@ class CvFoundingFatherScreen:
 			if (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == 1130): # Menfolk
 				CyMessageControl().sendPlayerAction(gc.getGame().getActivePlayer(), PlayerActionTypes.PLAYER_ACTION_CONVINCE_FATHER, inputClass.getData2(), 3, -1)
 				screen.hideScreen() # (his offer appears on the map)
+				return 1
+			if (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == 1131): # Menfolk
+				screen.hideScreen()
+				gc.getPlayer(gc.getGame().getActivePlayer()).openColonySkills()
 				return 1
 			if (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == 1112): # Menfolk
 				self.bRivals = not self.bRivals

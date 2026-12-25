@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvContentLimit.h" // Menfolk
+#include "CvHeritage.h" // Menfolk
 #include "CvInitCore.h"
 #include "CvDLLInterfaceIFaceBase.h"
 
@@ -117,6 +118,7 @@ enum SavegameVariableTypes
 	GameSave_LogGameStart,
 	GameSave_ContentSwaps,
 	GameSave_BuriedTreasures,
+	GameSave_Heritages, // Menfolk
 
 	NUM_SAVE_ENUM_VALUES,
 };
@@ -191,6 +193,7 @@ const char* getSavedEnumNameGame(SavegameVariableTypes eType)
 	case GameSave_LogGameStart: return "GameSave_LogGameStart";
 	case GameSave_ContentSwaps: return "GameSave_ContentSwaps";
 	case GameSave_BuriedTreasures: return "GameSave_BuriedTreasures";
+	case GameSave_Heritages: return "GameSave_Heritages"; // Menfolk
 	}
 	FAssertMsg(0, "Missing case");
 	return "";
@@ -282,6 +285,7 @@ void CvGame::read(CvSavegameReader reader)
 	// loop read all the variables
 	// As long as each variable has a UnitSavegameVariables "header", order doesn't matter.
 	// Variables can be read in any order and any number of variables can be skipped.
+	std::vector<CvWString> aszHeritages; // Menfolk
 	bool bContinue = true;
 	while (bContinue)
 	{
@@ -356,9 +360,11 @@ void CvGame::read(CvSavegameReader reader)
 		case GameSave_LogGameStart: reader.Read(m_iLogGameStart); break;
 		case GameSave_ContentSwaps: reader.Read(m_iContentSwaps); break;
 		case GameSave_BuriedTreasures: reader.Read(m_aiBuriedTreasures); break;
+		case GameSave_Heritages: reader.Read(aszHeritages); break; // Menfolk
 		}
 
 	}
+	CvHeritage::setSaveNames(aszHeritages); // Menfolk
 	CvContentLimit::update(m_iContentSwaps); // Menfolk: the options are read already, the players and cities are not
 
 	// WTP: a game saved before the log folders were introduced gets its log folder now
@@ -479,6 +485,7 @@ void CvGame::write(CvSavegameWriter writer)
 	writer.Write(GameSave_LogGameStart, m_iLogGameStart, defaultLogGameStart);
 	writer.Write(GameSave_ContentSwaps, m_iContentSwaps, defaultContentSwaps);
 	writer.Write(GameSave_BuriedTreasures, m_aiBuriedTreasures);
+	writer.Write(GameSave_Heritages, CvHeritage::getSaveNames()); // Menfolk
 
 	writer.Write(GameSave_END);
 }

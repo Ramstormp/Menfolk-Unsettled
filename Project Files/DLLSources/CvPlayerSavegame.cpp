@@ -355,6 +355,7 @@ enum SavegameVariableTypes
 	PlayerSave_Students, // Menfolk
 	PlayerSave_Studies, // Menfolk
 	PlayerSave_StudyWish, // Menfolk
+	PlayerSave_Skills, // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 
 	NUM_SAVE_ENUM_VALUES,
@@ -587,6 +588,7 @@ const char* getSavedEnumNamePlayer(SavegameVariableTypes eType)
 	case PlayerSave_Students: return "PlayerSave_Students"; // Menfolk
 	case PlayerSave_Studies: return "PlayerSave_Studies"; // Menfolk
 	case PlayerSave_StudyWish: return "PlayerSave_StudyWish"; // Menfolk
+	case PlayerSave_Skills: return "PlayerSave_Skills"; // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 	}
 	FAssertMsg(0, "Missing case");
@@ -774,6 +776,7 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 	m_units.reset();
 
 	CvUniversity::clear(*this); // Menfolk
+	m_aiSkills.clear(); // Menfolk
 	freeEuropeUnits();
 	freeAfricaUnits();
 	freePortRoyalUnits();
@@ -1039,7 +1042,8 @@ void CvPlayer::read(CvSavegameReader reader)
 		case PlayerSave_ColonyOffer: reader.Read(m_aiColonyOffer); break; // Menfolk
 		case PlayerSave_Students: reader.Read(m_aStudents); break; // Menfolk
 		case PlayerSave_Studies: reader.Read(m_aiStudies); break; // Menfolk
-		case PlayerSave_StudyWish: reader.Read(m_aiStudyWish); break; // Menfolk
+		case PlayerSave_StudyWish: reader.Read(m_aiStudyWish); CvUniversity::onLoad(*this); break; // Menfolk
+		case PlayerSave_Skills: reader.Read(m_aiSkills); break; // Menfolk
 		// WTP, Schmiddie, Trade Post Mestizo - END
 		case PlayerSave_ProfessionEquipmentModifier: reader.Read(m_em_iProfessionEquipmentModifier); break;
 		case PlayerSave_TraitCount: reader.Read(m_em_iTraitCount); break;
@@ -1344,6 +1348,7 @@ void CvPlayer::write(CvSavegameWriter writer)
 	writer.Write(PlayerSave_Students, m_aStudents); // Menfolk
 	writer.Write(PlayerSave_Studies, m_aiStudies); // Menfolk
 	writer.Write(PlayerSave_StudyWish, m_aiStudyWish); // Menfolk
+	writer.Write(PlayerSave_Skills, m_aiSkills); // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 	writer.Write(PlayerSave_ProfessionEquipmentModifier, m_em_iProfessionEquipmentModifier);
 	writer.Write(PlayerSave_TraitCount, m_em_iTraitCount);

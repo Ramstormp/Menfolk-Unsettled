@@ -84,6 +84,7 @@ class CvEuropeScreen:
 		self.EMBARGO_EXEC = 38
 		self.CHANGE_PROFESSION = 60 # Menfolk: button of the units on the dock
 		self.STUDY = 100 # Menfolk: the school, CvUniversity::WIDGET_DATA
+		self.STUDY_CHURCH = 101
 		self.SectorNames = dict([(0, 'NFrigid'), (1, 'NTemperate'), (2, 'NTropic'), (3, 'STropic'), (4, 'STemperate'), (5, 'SFrigid')])
 		# R&R, vetiarvind, Navigation Sectors - END
 		self.bBookIntro, self.bBookOutro = False, False
@@ -377,11 +378,19 @@ class CvEuropeScreen:
 		if (gc.getPlayer(gc.getGame().getActivePlayer()).canTradeWithEurope()):
 			# screen.addUnitGraphicGFC("PurchaseButton", gc.getInfoTypeForString("UNIT_GREAT_GENERAL"), -1, self.XResolution - self.RECRUIT_W - self.STANDARD_MARGIN, self.RECRUIT_Y, self.RECRUIT_W, self.RECRUIT_H, WidgetTypes.WIDGET_GENERAL, self.BUY_UNIT_BUTTON_ID, -1, 0, 0, 1.0, False)
 			#screen.setImageButton("PurchaseButton",  "Art/Interface/Screens/Europe/Great_General_Dollar.dds",	self.XResolution - self.RECRUIT_W - self.STANDARD_MARGIN,  self.RECRUIT_Y, self.RECRUIT_W,self.RECRUIT_H,  WidgetTypes.WIDGET_GENERAL, self.BUY_UNIT_BUTTON_ID, -1)
-			screen.setImageButton("PurchaseButton",	 "Art/Interface/Screens/Europe/Great_General_Dollar.dds",  self.XResolution - self.RECRUIT_W*19/4 - self.STANDARD_MARGIN,  self.DOCK_Y* 3/4, self.RECRUIT_W * 2/3,self.RECRUIT_H * 2/3,	 WidgetTypes.WIDGET_GENERAL, self.BUY_UNIT_BUTTON_ID, -1)
+			screen.setImageButton("PurchaseButton",	 "Art/Interface/Screens/Europe/Great_General_Dollar.dds",  self.XResolution - self.RECRUIT_W*19/4 - self.STANDARD_MARGIN,  self.getQuayY(self.XResolution - self.RECRUIT_W*19/4 - self.STANDARD_MARGIN + self.RECRUIT_W / 3, self.RECRUIT_H * 2/3 * 126 / 128), self.RECRUIT_W * 2/3,self.RECRUIT_H * 2/3,	 WidgetTypes.WIDGET_GENERAL, self.BUY_UNIT_BUTTON_ID, -1)
 
 		# draw the contents
 		self.drawContents()
 
+
+	# Menfolk: the top of a picture whose feet, iFeet below it, shall stand on the stone quay in front of the town. In the winter picture
+	# the quay goes down to the right
+	def getQuayY(self, iX, iFeet):
+		iQuay = 222
+		if self.iThisWinter:
+			iQuay = 199 + 40 * iX / self.XResolution
+		return self.YResolution * iQuay / 900 - iFeet
 
 	def drawContents(self):
 		player = self.player
@@ -511,20 +520,22 @@ class CvEuropeScreen:
 						iX_Cargo += self.CARGO_SPACING + iX_TreasureSpace
 					iCargoCount += 1
 # Ramstormp - END
+			# Menfolk: four places for buttons, evenly spread: sail, overhaul, load, sell
+			iButtonStep = (self.INPORT_SHIP_W * 13 / 16 - self.CARGO_ICON_SIZE * 5 / 4) / 3
 			if (YieldOnBoard):
 				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", gc.getCommandInfo(CommandTypes.COMMAND_YIELD_TRADE).getButton(), iX + self.INPORT_SHIP_W * 15 / 16 - self.CARGO_ICON_SIZE * 5 / 4, self.INPORT_SHIP_H * 9 / 20, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.SELL_ALL, unit.getID())
 			elif (iCargoCount == 0) and (gc.getUnitInfo(unit.getUnitType()).getEuropeCost() > 0) and (iSeaUnitCount > 1) and (self.iSellShip > 0):
 				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_PURCHASE_UNIT").getPath(), iX + self.INPORT_SHIP_W * 15 / 16 - self.CARGO_ICON_SIZE * 5 / 4, self.INPORT_SHIP_H * 9 / 20, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.SELL_SHIP, unit.getID())
 
 			if (not unit.isFull() and player.getNumEuropeUnits() > 0 and unit.specialCargo() == SpecialUnitTypes.NO_SPECIALUNIT):
-				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", gc.getCommandInfo(CommandTypes.COMMAND_LOAD).getButton(), iX + self.INPORT_SHIP_W * 15 / 16 - self.CARGO_ICON_SIZE * 17 / 8, self.INPORT_SHIP_H * 9 / 20, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.LOAD_ALL, unit.getID())
+				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", gc.getCommandInfo(CommandTypes.COMMAND_LOAD).getButton(), iX + self.INPORT_SHIP_W / 8 + iButtonStep * 2, self.INPORT_SHIP_H * 9 / 20, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.LOAD_ALL, unit.getID())
 
 			if unit.getImmobileTimer() <= 0: # Menfolk: (a ship in the dock cannot leave)
 				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SAIL").getPath(), iX + self.INPORT_SHIP_W / 8, self.INPORT_SHIP_H * 9 / 20, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.SAIL_TO_NEW_WORLD, unit.getID())
 			# Menfolk: the overhaul of a worn ship (10 + CvUnit::CITY_ORDER_OVERHAUL)
 			iOverhaul = unit.getCityOrderState(6)
 			if iOverhaul != 0:
-				iOverhaulX = iX + self.INPORT_SHIP_W / 8 + self.CARGO_ICON_SIZE * 11 / 8
+				iOverhaulX = iX + self.INPORT_SHIP_W / 8 + iButtonStep
 				iOverhaulY = self.INPORT_SHIP_H * 9 / 20
 				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", "Art/Interface/Game Hud/Actions/Menfolk_overhaul.dds", iOverhaulX, iOverhaulY, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_CITY_VIEW, 16, unit.getID())
 
@@ -614,20 +625,25 @@ class CvEuropeScreen:
 			iX += self.OUTBOUND_SHIP_W / iNumOutbound * 6
 			iH = iW * 7 / 4
 
-		# Menfolk: the places in front of the school: the students, and an outline for every free place. A colonist from the dock is dropped there
+		# Menfolk: the places in front of the school and of the church: the students, and an outline for every free place. A colonist from the
+		# dock is dropped there
 		if player.canTradeWithEurope():
 			iW = self.RECRUIT_W * 3 / 4
 			iH = self.RECRUIT_H * 3 / 4
-			iX = self.XResolution * 107 / 160
-			iY = self.YResolution * 236 / 900 - iH # (their feet on the quay)
-			for i in range(player.getStudyPlaces()):
-				pStudent = player.getStudent(i)
-				if pStudent.isNone():
-					screen.setImageButton(self.getNextWidgetName(), "Art/Interface/Screens/Europe/Menfolk_study_slot.dds", iX, iY, iW, iH, WidgetTypes.WIDGET_CITY_VIEW, self.STUDY, -1)
-				else:
-					iUnitArtStyle = gc.getCivilizationInfo(player.getCivilizationType()).getUnitArtStyleType()
-					screen.addDDSGFC(self.getNextWidgetName(), gc.getUnitInfo(pStudent.getUnitType()).getUnitArtStylesArtInfo(0, pStudent.getProfession(), iUnitArtStyle).getFullLengthIcon(), iX, iY, iW, iH, WidgetTypes.WIDGET_CITY_VIEW, self.STUDY, -1)
-				iX += iW
+			for (bChurch, iPlaceX, iWidget) in ((False, 107, self.STUDY), (True, 146, self.STUDY_CHURCH)):
+				iX = self.XResolution * iPlaceX / 160
+				iY = self.getQuayY(iX + iW / 2, iH * 122 / 128)
+				iPlaces = player.getStudyPlaces(bChurch)
+				for i in range(max(iPlaces, 4)): # (an older savegame can have more students than places)
+					pStudent = player.getStudent(i, bChurch)
+					if pStudent.isNone():
+						if i >= iPlaces:
+							break
+						screen.setImageButton(self.getNextWidgetName(), "Art/Interface/Screens/Europe/Menfolk_study_slot.dds", iX, iY, iW, iH, WidgetTypes.WIDGET_CITY_VIEW, iWidget, -1)
+					else:
+						iUnitArtStyle = gc.getCivilizationInfo(player.getCivilizationType()).getUnitArtStyleType()
+						screen.addDDSGFC(self.getNextWidgetName(), gc.getUnitInfo(pStudent.getUnitType()).getUnitArtStylesArtInfo(0, pStudent.getProfession(), iUnitArtStyle).getFullLengthIcon(), iX, iY, iW, iH, WidgetTypes.WIDGET_CITY_VIEW, iWidget, -1)
+					iX += iW
 
 		# Units waiting on Docks
 		iX = 0

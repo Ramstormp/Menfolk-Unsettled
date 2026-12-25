@@ -3,6 +3,7 @@
 #include "CvGameCoreDLL.h"
 #include "CvColonyOffers.h" // Menfolk
 #include "CvUniversity.h" // Menfolk
+#include "CvColonySkills.h" // Menfolk
 #include "CvEuropeStock.h"
 #include "CvTactics.h" // Menfolk
 #include "CvSoldierPay.h" // Menfolk
@@ -2236,6 +2237,7 @@ void CvPlayer::doTurn()
 	CvHeritage::doPlayerTurn(getID()); // Menfolk
 	CvColonyOffers::doTurn(getID()); // Menfolk
 	CvUniversity::doTurn(*this); // Menfolk
+	CvColonySkills::doTurn(*this); // Menfolk
 
 	EXTRA_POWER_CHECK
 
@@ -6810,6 +6812,11 @@ int CvPlayer::getProductionModifier(UnitTypes eUnit) const
 {
 	int iMultiplier = 0;
 
+	if (GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_SEA)
+	{
+		iMultiplier += CvColonySkills::getPerk(*this, CvColonySkills::PERK_SHIPWRIGHTS); // Menfolk
+	}
+
 	if (GC.getUnitInfo(eUnit).isMilitaryProduction())
 	{
 		iMultiplier += getMilitaryProductionModifier();
@@ -6833,7 +6840,7 @@ int CvPlayer::getProductionModifier(UnitTypes eUnit) const
 
 int CvPlayer::getProductionModifier(BuildingTypes eBuilding) const
 {
-	int iMultiplier = 0;
+	int iMultiplier = CvColonySkills::getPerk(*this, CvColonySkills::PERK_BUILDERS); // Menfolk
 	for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
 	{
 		if (hasTrait((TraitTypes)iI))
@@ -20337,6 +20344,9 @@ void CvPlayer::doAction(PlayerActionTypes eAction, int iData1, int iData2, int i
 	case PLAYER_ACTION_PAY_CROWN: // Menfolk
 		payCrownDebt(true);
 		break;
+	case PLAYER_ACTION_COLONY_SKILL: // Menfolk
+		CvColonySkills::onAction(*this, iData1, iData2, iData3);
+		break;
 	case PLAYER_ACTION_STUDY: // Menfolk
 		CvUniversity::enroll(*this, iData1, (UnitTypes)iData2);
 		break;
@@ -22747,6 +22757,10 @@ int CvPlayer::getNumCombatsWon()
 void CvPlayer::changeNumSeaCombatsWon(int iChange) // R&R, ray, Achievments for Sea Combats
 {
 	m_iNumSeaCombatsWon += iChange;
+	if (iChange > 0)
+	{
+		CvColonySkills::onDeed(*this, CvColonySkills::DEED_SEA_FIGHT); // Menfolk
+	}
 }
 
 int CvPlayer::getNumSeaCombatsWon() // R&R, ray, Achievments for Sea Combats
@@ -28000,7 +28014,7 @@ int CvPlayer::calculateEuropeTravelTime(EuropeTypes eEurope) const
 		}
 	}
 	FAssertMsg(iTravelTime >= 0, "Europe travel time cannot be negative");
-	return iTravelTime;
+	return CvColonySkills::getTravelTime(*this, iTravelTime); // Menfolk
 }
 
 

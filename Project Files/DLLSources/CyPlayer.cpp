@@ -3,6 +3,7 @@
 //
 #include "CvGameCoreDLL.h"
 #include "CvUniversity.h" // Menfolk
+#include "CvColonySkills.h" // Menfolk
 #include "CyPlayer.h"
 #include "CvSoldierPay.h" // Menfolk
 #include "CyUnit.h"
@@ -393,13 +394,24 @@ CyPlot* CyPlayer::getSeaPlacePlot(int iIndex)
 	return new CyPlot(m_pPlayer ? m_pPlayer->getSeaPlacePlot(iIndex) : NULL);
 }
 // Menfolk: the school in Europe
-int CyPlayer::getStudyPlaces()
+int CyPlayer::getStudyPlaces(bool bChurch)
 {
-	return CvUniversity::getPlaces();
+	return CvUniversity::getPlaces(bChurch);
 }
-CyUnit* CyPlayer::getStudent(int iIndex)
+void CyPlayer::openColonySkills()
 {
-	return m_pPlayer ? new CyUnit(CvUniversity::getStudent(*m_pPlayer, iIndex)) : NULL;
+	if (m_pPlayer)
+	{
+		CvColonySkills::openOverview(m_pPlayer->getID());
+	}
+}
+std::wstring CyPlayer::getColonySkillsHelp()
+{
+	return m_pPlayer ? CvColonySkills::getOverview(*m_pPlayer) : std::wstring();
+}
+CyUnit* CyPlayer::getStudent(int iIndex, bool bChurch)
+{
+	return m_pPlayer ? new CyUnit(CvUniversity::getStudent(*m_pPlayer, iIndex, bChurch)) : NULL;
 }
 
 std::wstring CyPlayer::getSeaPlaceNameAt(int iX, int iY)

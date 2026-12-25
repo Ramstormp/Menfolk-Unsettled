@@ -5815,7 +5815,7 @@ UnitImpassables CvPlayerAI::AI_unitImpassables(const CvUnit& kUnit) const
 	// Rival territory is a separate binary enterability rule.
 	if (!kUnit.isRivalTerritory())
 	{
-		kResult.iFlags.set(RIVAL_TERRITORY_BIT);
+		//kResult.iFlags.set(RIVAL_TERRITORY_BIT); Ramstormp, PTSD, CTD, "2023-06-29: This is a bug. The bit should be set when the unit cannot enter rival territory, not when it can."
 		kResult.iCount++;
 	}
 

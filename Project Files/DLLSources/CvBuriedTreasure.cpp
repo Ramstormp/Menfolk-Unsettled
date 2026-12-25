@@ -228,6 +228,17 @@ void CvBuriedTreasure::doTurn()
 		return;
 	}
 
+	// the sign of each treasure the player at this computer knows of, also one that is missing in an older save
+	const PlayerTypes eActive = kGame.getActivePlayer();
+	for (int i = 0; eActive != NO_PLAYER && i + NUM_DATA <= static_cast<int>(kGame.getBuriedTreasures().size()); i += NUM_DATA)
+	{
+		const CvPlot& kPlot = *GC.getMap().plotByIndexINLINE(kGame.getBuriedTreasures()[i + DATA_PLOT]);
+		if (find(kPlot, eActive) == i)
+		{
+			mark(kPlot, eActive, true);
+		}
+	}
+
 	const int iRange = 10 * getSpeedPercent(); // (chances are of 1000 at normal speed)
 	std::vector<int>& aiData = kGame.getBuriedTreasures();
 	int iPirates = 0;

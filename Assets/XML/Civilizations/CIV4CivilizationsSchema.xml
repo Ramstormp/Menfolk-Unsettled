@@ -532,6 +532,32 @@
 	<ElementType name="CivilizationSelectionSound" content="textOnly"/>
 	<ElementType name="CivilizationActionSound" content="textOnly"/>
 	<ElementType name="UnitArtStyleType" content="textOnly"/>
+	<ElementType name="iYear" content="textOnly" dt:type="int"/>
+	<ElementType name="iMoreWeight" content="textOnly" dt:type="int"/>
+	<ElementType name="iMoreYear" content="textOnly" dt:type="int"/>
+	<ElementType name="iTradeModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iForestWorkModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iPayDiscount" content="textOnly" dt:type="int"/>
+	<ElementType name="HeritageType" content="textOnly"/>
+	<ElementType name="BuildingWishes" content="eltOnly">
+		<element type="BuildingClassType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Heritage" content="eltOnly">
+		<element type="HeritageType"/>
+		<element type="Description"/>
+		<element type="iWeight"/>
+		<element type="iYear" minOccurs="0"/>
+		<element type="iMoreWeight" minOccurs="0"/>
+		<element type="iMoreYear" minOccurs="0"/>
+		<element type="iTradeModifier" minOccurs="0"/>
+		<element type="iForestWorkModifier" minOccurs="0"/>
+		<element type="iPayDiscount" minOccurs="0"/>
+		<element type="YieldModifiers" minOccurs="0"/>
+		<element type="BuildingWishes" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Heritages" content="eltOnly">
+		<element type="Heritage" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="CivilizationInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -570,6 +596,7 @@
 		<element type="FreeYields"/>
 		<element type="CapturedCityUnitClass"/>
 		<element type="InitialCivics"/>
+		<element type="Heritages" minOccurs="0"/>
 		<element type="Leaders" minOccurs="0"/>
 		<element type="DerivativeCiv"/>
 		<element type="CivilizationSelectionSound"/>

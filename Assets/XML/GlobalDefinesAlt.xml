@@ -2143,54 +2143,10 @@
 		<DefineName>MENFOLK_CROWN_DEBT_BROKEN_TAX</DefineName>
 		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
-	<!-- Menfolk: heritage of the colonists, see CvHeritage (1: on), the years of the first arrivals, the smallest colony that wants something, turns between two demands and to keep a promise -->
+	<!-- Menfolk: heritage of the colonists, see CvHeritage (1: on; the groups of a nation are in CIV4CivilizationInfos.xml), the smallest colony that wants something, turns between two demands and to keep a promise -->
 	<Define>
 		<DefineName>MENFOLK_HERITAGE</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_SVEALANNING</DefineName>
-		<iDefineIntVal>0</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_FINN</DefineName>
-		<iDefineIntVal>0</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_SCANIAN</DefineName>
-		<iDefineIntVal>1658</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_POMERANIAN</DefineName>
-		<iDefineIntVal>1630</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_VASTGOTE</DefineName>
-		<iDefineIntVal>0</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_DALECARLIAN</DefineName>
-		<iDefineIntVal>0</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_NORRLANNING</DefineName>
-		<iDefineIntVal>0</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_WALLOON</DefineName>
-		<iDefineIntVal>1620</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_SMALANNING</DefineName>
-		<iDefineIntVal>0</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_POMERANIAN_MORE</DefineName>
-		<iDefineIntVal>1648</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>MENFOLK_HERITAGE_YEAR_SMALANNING_MORE</DefineName>
-		<iDefineIntVal>1700</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_HERITAGE_MIN_POPULATION</DefineName>
@@ -2227,22 +2183,35 @@
 		<DefineName>MENFOLK_CHARACTER_PERCENT</DefineName>
 		<iDefineIntVal>33</iDefineIntVal>
 	</Define>
-	<!-- Menfolk: the pay of professional soldiers in gold per turn (0: none), what of it the AI pays (percent), and the turns without pay until they no longer heal and until they fight worse -->
+	<!-- Menfolk: the pay of soldiers in gold per turn (0: none). ARMED: colonists under arms and militia (not for the AI). The bill comes up when BILL_GOLD is owed and at least
+	     BILL_TURNS turns of pay. AI_PERCENT: what of the pay the AI pays. Then the turns after the bill until they no longer heal and until they fight worse -->
+	<Define>
+		<DefineName>MENFOLK_PAY_ARMED</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PAY_BILL_GOLD</DefineName>
+		<iDefineIntVal>300</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PAY_BILL_TURNS</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>MENFOLK_PAY_FOOT</DefineName>
-		<iDefineIntVal>4</iDefineIntVal>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_PAY_MOUNTED</DefineName>
-		<iDefineIntVal>6</iDefineIntVal>
+		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_PAY_ARTILLERY</DefineName>
-		<iDefineIntVal>5</iDefineIntVal>
+		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_PAY_ELITE</DefineName>
-		<iDefineIntVal>7</iDefineIntVal>
+		<iDefineIntVal>4</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_PAY_AI_PERCENT</DefineName>
@@ -2250,11 +2219,11 @@
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_PAY_NO_HEAL_TURNS</DefineName>
-		<iDefineIntVal>8</iDefineIntVal>
+		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_PAY_WEAK_TURNS</DefineName>
-		<iDefineIntVal>12</iDefineIntVal>
+		<iDefineIntVal>15</iDefineIntVal>
 	</Define>
 	<!-- the current of large rivers: 1 on, 0 off, -1 the other way round -->
 	<Define>
@@ -2300,7 +2269,17 @@
 		<DefineName>MENFOLK_COLONY_OFFER_BUY_PERCENT</DefineName>
 		<iDefineIntVal>140</iDefineIntVal>
 	</Define>
-	<!-- the school in Europe teaches the simple trades, and from this year on the crafts too -->
+	<!-- the school in Europe: how many colonists can learn there at the same time -->
+	<Define>
+		<DefineName>MENFOLK_STUDY_PLACES</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- the church in Europe: how many can be trained as priests, preachers or missionaries at the same time (0: none) -->
+	<Define>
+		<DefineName>MENFOLK_STUDY_PLACES_CHURCH</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- the school teaches the simple trades, and from this year on the crafts too -->
 	<Define>
 		<DefineName>MENFOLK_STUDY_CRAFTS_YEAR</DefineName>
 		<iDefineIntVal>1592</iDefineIntVal>
@@ -2436,5 +2415,114 @@
 	<Define>
 		<DefineName>MENFOLK_GUARD_UNITS_PERCENT</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- skills of the colony, a trial with seafaring and crafts (0: off) -->
+	<Define>
+		<DefineName>MENFOLK_SKILLS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- points for each step (at normal speed), percent less for each nation you have met which is further, at most -->
+	<Define>
+		<DefineName>MENFOLK_SKILL_STEP1</DefineName>
+		<iDefineIntVal>80</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_STEP2</DefineName>
+		<iDefineIntVal>240</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_STEP3</DefineName>
+		<iDefineIntVal>560</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_CATCH_UP</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_CATCH_UP_MAX</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<!-- points for a voyage across the ocean, to or from Port Royal, a ship built, a fight won at sea, a building finished -->
+	<Define>
+		<DefineName>MENFOLK_SKILL_CROSSING</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_PORT_ROYAL</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_SHIP_BUILT</DefineName>
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_SEA_FIGHT</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_BUILDING</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<!-- so many goods of the workshops, or so much education in the schools, give one point -->
+	<Define>
+		<DefineName>MENFOLK_SKILL_GOODS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_SCHOOL</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- the advantages, in percent (DARING: instead of dry holds without the option for spoilage; TRADE_WINDS: turns) -->
+	<Define>
+		<DefineName>MENFOLK_SKILL_DRY_HOLDS</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_DARING</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_TARRED_HULLS</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_SHIPWRIGHTS</DefineName>
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_CAREENING</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_GUNNERY</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_TRADE_WINDS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_BUILDERS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_APPRENTICES</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_SMITHS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_FINE_GOODS</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_MASTERS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SKILL_COTTAGE_WORK</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
 </Civ4Defines>

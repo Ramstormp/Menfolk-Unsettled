@@ -229,6 +229,7 @@
 		<ButtonPopupType>BUTTONPOPUP_HERITAGE</ButtonPopupType> <!-- Menfolk -->
 		<ButtonPopupType>BUTTONPOPUP_RUNAWAY</ButtonPopupType> <!-- Menfolk -->
 		<ButtonPopupType>BUTTONPOPUP_STUDY</ButtonPopupType> <!-- Menfolk -->
+		<ButtonPopupType>BUTTONPOPUP_COLONY_SKILLS</ButtonPopupType> <!-- Menfolk -->
 	</ButtonPopupTypes>
 	<WidgetTypes>
 		<!-- vanilla widgets are script inserted to ensure exe compatibility -->

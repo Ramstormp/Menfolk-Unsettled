@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CvColonyOffers.h" // Menfolk
+#include "CvColonySkills.h" // Menfolk
 #include "CombatOdds.h"
 #include "CvUnit.h"
 #include "CvArea.h"
@@ -6295,6 +6296,7 @@ void CvUnit::crossOcean(UnitTravelStates eNewState)
 	// Ramstormp - END
 	iTravelTime *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent();
 	iTravelTime /= 100;
+	iTravelTime = CvColonySkills::getTravelTime(GET_PLAYER(getOwnerINLINE()), iTravelTime); // Menfolk
 
 	setUnitTravelState(eNewState, false);
 	if (iTravelTime > 0)
@@ -8484,6 +8486,10 @@ void CvUnit::changeHullWear(int iChange)
 	{
 		return;
 	}
+	if (iChange > 0)
+	{
+		iChange = iChange * (100 - CvColonySkills::getPerk(GET_PLAYER(getOwnerINLINE()), CvColonySkills::PERK_TARRED_HULLS)) / 100;
+	}
 	const int iOldWear = m_iHullWear;
 	m_iHullWear = range(m_iHullWear + iChange, 0, 900); // (nobody sinks from it)
 	setDamage(getDamage()); // (not less than that of the hull)
@@ -8527,7 +8533,8 @@ CvUnit::OverhaulPlaces CvUnit::getOverhaulPlace() const
 
 int CvUnit::getOverhaulGold() const
 {
-	return (m_iHullWear + 9) / 10 * GC.getDefineINT(getOverhaulPlace() == OVERHAUL_YARD ? "MENFOLK_OVERHAUL_GOLD" : "MENFOLK_OVERHAUL_GOLD_EUROPE");
+	const int iGold = (m_iHullWear + 9) / 10 * GC.getDefineINT(getOverhaulPlace() == OVERHAUL_YARD ? "MENFOLK_OVERHAUL_GOLD" : "MENFOLK_OVERHAUL_GOLD_EUROPE");
+	return iGold * (100 - CvColonySkills::getPerk(GET_PLAYER(getOwnerINLINE()), CvColonySkills::PERK_CAREENING)) / 100;
 }
 
 int CvUnit::getOverhaulLumber() const
@@ -11162,6 +11169,10 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 	int iExtraModifier;
 
 	iExtraModifier = getExtraCombatPercent();
+	if (getDomainType() == DOMAIN_SEA)
+	{
+		iExtraModifier += CvColonySkills::getPerk(GET_PLAYER(getOwnerINLINE()), CvColonySkills::PERK_GUNNERY); // Menfolk
+	}
 	iModifier += iExtraModifier;
 	if (pCombatDetails != NULL)
 	{
@@ -17451,11 +17462,19 @@ void CvUnit::doUnitTravelTimer()
 				CvSpoilage::doVoyage(*this, CvSpoilage::VOYAGE_CROSSING);
 				// Menfolk: a sturdy ship, which keeps its goods well, wears more slowly
 				changeHullWear(GC.getDefineINT("MENFOLK_HULL_CROSSING") * (100 + getUnitInfo().getSpoilModifier()) / 10);
+				if (isHullWearing())
+				{
+					CvColonySkills::onDeed(GET_PLAYER(getOwnerINLINE()), CvColonySkills::DEED_CROSSING);
+				}
 				break;
 			case UNIT_TRAVEL_STATE_FROM_PORT_ROYAL:
 			case UNIT_TRAVEL_STATE_TO_PORT_ROYAL:
 				CvHardship::doVoyage(*this, CvHardship::VOYAGE_PORT_ROYAL);
 				CvSpoilage::doVoyage(*this, CvSpoilage::VOYAGE_PORT_ROYAL);
+				if (isHullWearing())
+				{
+					CvColonySkills::onDeed(GET_PLAYER(getOwnerINLINE()), CvColonySkills::DEED_PORT_ROYAL);
+				}
 				break;
 			default:
 				break;

@@ -8,6 +8,7 @@
 //  Copyright (c) 2003 Firaxis Games, Inc. All rights reserved.
 //------------------------------------------------------------------------------------------------
 #include "CvGameCoreDLL.h"
+#include "CvHeritage.h" // Menfolk
 #include "CvInfos.h"
 #include "CvGlobals.h"
 #include "CvArtFileMgr.h"
@@ -6964,6 +6965,7 @@ bool CvCivilizationInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetEnum(getType(), m_eCivCategory, "eCivCategory");
 
 	pXML->GetEnum(getType(), m_eCivEffect, "eCivEffect", false);
+	CvHeritage::readXML(pXML, getType()); // Menfolk
 
 	// if we can set the current xml node to it's next sibling
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"Buildings"))

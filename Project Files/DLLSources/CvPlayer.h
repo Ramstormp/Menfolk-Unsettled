@@ -1105,6 +1105,8 @@ protected:
 	std::vector<CvUnit*> m_aStudents; // neither on the map nor on the dock
 	std::vector<int> m_aiStudies; // of each student: unit type to become, turn when it is done
 	std::vector<int> m_aiStudyWish;
+	friend class CvColonySkills; // Menfolk
+	std::vector<int> m_aiSkills;
 	void endCrownDebt();
 
 	int NBMOD_GetNewTaxRate(int iWantedTax) const;

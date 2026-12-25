@@ -27,10 +27,10 @@ def gameUtils():
 def markBuriedTreasure(argsList):
 	iX, iY, iPlayer, iAdd = argsList
 	pPlot = CyMap().plot(iX, iY)
+	CyEngine().removeSign(pPlot, iPlayer)
 	if (iAdd):
-		CyEngine().addSign(pPlot, iPlayer, CyTranslator().getText("TXT_KEY_MENFOLK_TREASURE_SIGN", ()))
-	else:
-		CyEngine().removeSign(pPlot, iPlayer)
+		# (the engine takes no unicode)
+		CyEngine().addSign(pPlot, iPlayer, CyTranslator().getText("TXT_KEY_MENFOLK_TREASURE_SIGN", ()).encode("latin_1", "replace"))
 	return 0
 
 # Menfolk: the window for the name of a place at sea (CvSeaPlaces.cpp)

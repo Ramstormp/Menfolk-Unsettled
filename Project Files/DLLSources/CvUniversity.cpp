@@ -40,8 +40,20 @@ int CvUniversity::getStage()
 	return iYear >= GC.getDefineINT("MENFOLK_STUDY_CRAFTS_YEAR") ? 2 : 1;
 }
 
-CvWString CvUniversity::getName()
+bool CvUniversity::isClergy(UnitTypes eExpert)
 {
+	static const int s_iPreacher = GC.getInfoTypeForString("UNITCLASS_PREACHER", true);
+	static const int s_iMissionary = GC.getInfoTypeForString("UNITCLASS_CHRISTIAN_MISSIONARY", true);
+	const int iClass = GC.getUnitInfo(eExpert).getUnitClassType();
+	return iClass >= 0 && (iClass == s_iPreacher || iClass == s_iMissionary);
+}
+
+CvWString CvUniversity::getName(bool bChurch)
+{
+	if (bChurch)
+	{
+		return gDLL->getText("TXT_KEY_MENFOLK_STUDY_CHURCH");
+	}
 	const int iStage = getStage();
 	return gDLL->getText(iStage == 1 ? "TXT_KEY_MENFOLK_STUDY_GUILD" : (iStage == 2 ? "TXT_KEY_MENFOLK_STUDY_CRAFTS" : "TXT_KEY_MENFOLK_STUDY_UNIVERSITY"));
 }
@@ -53,14 +65,34 @@ const char* CvUniversity::getButton()
 	return iBuilding >= 0 ? GC.getBuildingInfo((BuildingTypes)iBuilding).getButton() : "";
 }
 
-int CvUniversity::getPlaces()
+int CvUniversity::getPlaces(bool bChurch)
 {
-	return getStage() + 1;
+	return std::max(0, GC.getDefineINT(bChurch ? "MENFOLK_STUDY_PLACES_CHURCH" : "MENFOLK_STUDY_PLACES"));
 }
 
-CvUnit* CvUniversity::getStudent(const CvPlayer& kPlayer, int iIndex)
+int CvUniversity::getNumStudents(const CvPlayer& kPlayer, bool bChurch)
 {
-	return iIndex >= 0 && iIndex < (int)kPlayer.m_aStudents.size() ? kPlayer.m_aStudents[iIndex] : NULL;
+	int iCount = 0;
+	for (size_t i = 0; i < kPlayer.m_aStudents.size(); ++i)
+	{
+		if (isClergy((UnitTypes)kPlayer.m_aiStudies[2 * i]) == bChurch)
+		{
+			++iCount;
+		}
+	}
+	return iCount;
+}
+
+CvUnit* CvUniversity::getStudent(const CvPlayer& kPlayer, int iIndex, bool bChurch)
+{
+	for (size_t i = 0; i < kPlayer.m_aStudents.size(); ++i)
+	{
+		if (isClergy((UnitTypes)kPlayer.m_aiStudies[2 * i]) == bChurch && iIndex-- == 0)
+		{
+			return kPlayer.m_aStudents[i];
+		}
+	}
+	return NULL;
 }
 
 bool CvUniversity::canStudy(const CvPlayer& kPlayer, const CvUnit& kUnit)
@@ -68,16 +100,16 @@ bool CvUniversity::canStudy(const CvPlayer& kPlayer, const CvUnit& kUnit)
 	return kPlayer.isHuman() && kUnit.getUnitInfo().getStudentWeight() > 0 && !isSlave(kUnit.getUnitType());
 }
 
-bool CvUniversity::isTaught(const CvPlayer& kPlayer, UnitTypes eExpert)
+bool CvUniversity::isTaught(const CvPlayer& kPlayer, UnitTypes eExpert, bool bChurch)
 {
-	if (eExpert < 0 || eExpert >= GC.getNumUnitInfos())
+	if (eExpert < 0 || eExpert >= GC.getNumUnitInfos() || isClergy(eExpert) != bChurch)
 	{
 		return false;
 	}
 	const CvUnitInfo& kExpert = GC.getUnitInfo(eExpert);
 	const int iLevel = kExpert.NBMOD_GetTeachLevel();
 	// (a cost of -1: not known in Europe, like the planters of the new world. Other negative ones only come as immigrants, but they can be taught)
-	if (iLevel < 1 || iLevel > getStage() || std::abs(kExpert.getEuropeCost()) <= 1 || kExpert.getStudentWeight() > 0)
+	if (iLevel < 1 || iLevel > (bChurch ? 3 : getStage()) || std::abs(kExpert.getEuropeCost()) <= 1 || kExpert.getStudentWeight() > 0)
 	{
 		return false;
 	}
@@ -116,8 +148,9 @@ int CvUniversity::getTurns(const CvUnit& kUnit, UnitTypes eExpert)
 void CvUniversity::enroll(CvPlayer& kPlayer, int iUnitId, UnitTypes eExpert)
 {
 	CvUnit* const pUnit = kPlayer.getEuropeUnitById(iUnitId);
+	const bool bChurch = eExpert >= 0 && eExpert < GC.getNumUnitInfos() && isClergy(eExpert);
 	// (checked again: the message may come later than the click)
-	if (pUnit == NULL || !kPlayer.canTradeWithEurope() || !canStudy(kPlayer, *pUnit) || !isTaught(kPlayer, eExpert) || (int)kPlayer.m_aStudents.size() >= getPlaces())
+	if (pUnit == NULL || !kPlayer.canTradeWithEurope() || !canStudy(kPlayer, *pUnit) || !isTaught(kPlayer, eExpert, bChurch) || getNumStudents(kPlayer, bChurch) >= getPlaces(bChurch))
 	{
 		return;
 	}
@@ -277,9 +310,9 @@ CvWString CvUniversity::getWishText(const CvPlayer& kPlayer)
 	const int iLeft = std::max(0, aiWish[WISH_LAST_TURN] - GC.getGameINLINE().getGameTurn());
 	if (bKing)
 	{
-		return gDLL->getText("TXT_KEY_MENFOLK_STUDY_WISH_KING", getName().GetCString(), iLeft, getGift(true, 1), getGift(true, getStage()));
+		return gDLL->getText("TXT_KEY_MENFOLK_STUDY_WISH_KING", getName().GetCString(), iLeft, getGift(true, 1), getGift(true, 3));
 	}
-	return gDLL->getText("TXT_KEY_MENFOLK_STUDY_WISH_TOWN", CvHeritage::getName(aiWish[WISH_HERITAGE]).GetCString(), pCity->getNameKey(), getName().GetCString(), iLeft, getGift(false, 1), getGift(false, getStage()));
+	return gDLL->getText("TXT_KEY_MENFOLK_STUDY_WISH_TOWN", CvHeritage::getName(aiWish[WISH_HERITAGE]).GetCString(), pCity->getNameKey(), getName().GetCString(), iLeft, getGift(false, 1), getGift(false, 3));
 }
 
 void CvUniversity::thank(CvPlayer& kPlayer, UnitTypes eExpert)
@@ -306,6 +339,19 @@ void CvUniversity::thank(CvPlayer& kPlayer, UnitTypes eExpert)
 	}
 }
 
+void CvUniversity::onLoad(CvPlayer& kPlayer)
+{
+	if (hasWish(kPlayer) && kPlayer.m_aiStudyWish[WISH_CITY] >= 0)
+	{
+		int& iHeritage = kPlayer.m_aiStudyWish[WISH_HERITAGE];
+		iHeritage = CvHeritage::fromSave(iHeritage);
+		if (iHeritage < 0)
+		{
+			kPlayer.m_aiStudyWish.clear(); // no longer in the XML
+		}
+	}
+}
+
 void CvUniversity::clear(CvPlayer& kPlayer)
 {
 	for (size_t i = 0; i < kPlayer.m_aStudents.size(); ++i)
@@ -326,25 +372,29 @@ void CvUniversity::close(CvPlayer& kPlayer)
 	clear(kPlayer);
 }
 
-CvWString CvUniversity::getStudentList(const CvPlayer& kPlayer)
+CvWString CvUniversity::getStudentList(const CvPlayer& kPlayer, bool bChurch)
 {
 	CvWString szList;
 	for (size_t i = 0; i < kPlayer.m_aStudents.size(); ++i)
 	{
+		if (isClergy((UnitTypes)kPlayer.m_aiStudies[2 * i]) != bChurch)
+		{
+			continue;
+		}
 		szList += L"\n" + gDLL->getText("TXT_KEY_MENFOLK_STUDY_STUDENT", kPlayer.m_aStudents[i]->getName().GetCString(), GC.getUnitInfo((UnitTypes)kPlayer.m_aiStudies[2 * i]).getTextKeyWide(),
 			std::max(1, kPlayer.m_aiStudies[2 * i + 1] - GC.getGameINLINE().getGameTurn()));
 	}
 	return szList;
 }
 
-CvWString CvUniversity::getHelp(const CvPlayer& kPlayer)
+CvWString CvUniversity::getHelp(const CvPlayer& kPlayer, bool bChurch)
 {
-	return getName() + L"\n" + gDLL->getText("TXT_KEY_MENFOLK_STUDY_HELP", (int)kPlayer.m_aStudents.size(), getPlaces()) + getStudentList(kPlayer) + (hasWish(kPlayer) ? L"\n\n" + getWishText(kPlayer) : CvWString());
+	return getName(bChurch) + L"\n" + gDLL->getText(bChurch ? "TXT_KEY_MENFOLK_STUDY_CHURCH_HELP" : "TXT_KEY_MENFOLK_STUDY_HELP", getNumStudents(kPlayer, bChurch), getPlaces(bChurch)) + getStudentList(kPlayer, bChurch) + (hasWish(kPlayer) ? L"\n\n" + getWishText(kPlayer) : CvWString());
 }
 
-void CvUniversity::openPopup(PlayerTypes ePlayer, int iUnitId)
+void CvUniversity::openPopup(PlayerTypes ePlayer, int iUnitId, bool bChurch)
 {
-	gDLL->getInterfaceIFace()->addPopup(new CvPopupInfo(BUTTONPOPUP_STUDY, iUnitId), ePlayer, true);
+	gDLL->getInterfaceIFace()->addPopup(new CvPopupInfo(BUTTONPOPUP_STUDY, iUnitId, bChurch ? 1 : 0), ePlayer, true);
 }
 
 bool CvUniversity::launchPopup(CvPopup* pPopup, CvPopupInfo& info)
@@ -357,7 +407,8 @@ bool CvUniversity::launchPopup(CvPopup* pPopup, CvPopupInfo& info)
 	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 	CvDLLInterfaceIFaceBase* const pInterface = gDLL->getInterfaceIFace();
 	const CvUnit* pUnit = info.getData1() >= 0 ? kPlayer.getEuropeUnitById(info.getData1()) : NULL;
-	const bool bFull = (int)kPlayer.m_aStudents.size() >= getPlaces();
+	const bool bChurch = info.getData2() == 1;
+	const bool bFull = getNumStudents(kPlayer, bChurch) >= getPlaces(bChurch);
 	CvWString szBody;
 	if (pUnit != NULL && (bFull || !canStudy(kPlayer, *pUnit)))
 	{
@@ -369,10 +420,10 @@ bool CvUniversity::launchPopup(CvPopup* pPopup, CvPopupInfo& info)
 		info.setData1(-1);
 	}
 
-	pInterface->popupSetHeaderString(pPopup, getName());
+	pInterface->popupSetHeaderString(pPopup, getName(bChurch));
 	if (pUnit == NULL)
 	{
-		szBody += gDLL->getText("TXT_KEY_MENFOLK_STUDY_PLACES", (int)kPlayer.m_aStudents.size(), getPlaces()) + getStudentList(kPlayer) + L"\n\n";
+		szBody += gDLL->getText("TXT_KEY_MENFOLK_STUDY_PLACES", getNumStudents(kPlayer, bChurch), getPlaces(bChurch)) + getStudentList(kPlayer, bChurch) + L"\n\n";
 		if (hasWish(kPlayer))
 		{
 			szBody += getWishText(kPlayer) + L"\n\n";
@@ -404,7 +455,7 @@ bool CvUniversity::launchPopup(CvPopup* pPopup, CvPopupInfo& info)
 		for (int i = 0; i < GC.getNumUnitInfos(); ++i)
 		{
 			const UnitTypes eExpert = (UnitTypes)i;
-			if (!isTaught(kPlayer, eExpert))
+			if (!isTaught(kPlayer, eExpert, bChurch))
 			{
 				continue;
 			}
@@ -444,7 +495,7 @@ void CvUniversity::onPopup(const CvPopupInfo& info, int iButton)
 	const PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
 	if (info.getData1() < 0)
 	{
-		openPopup(ePlayer, iButton);
+		openPopup(ePlayer, iButton, info.getData2() == 1);
 	}
 	else
 	{

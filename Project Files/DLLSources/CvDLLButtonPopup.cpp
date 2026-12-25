@@ -27,6 +27,7 @@
 #include "CvHeritage.h" // Menfolk
 #include "CvRunaways.h" // Menfolk
 #include "CvUniversity.h" // Menfolk
+#include "CvColonySkills.h" // Menfolk
 #include "CvTribalLand.h" // Menfolk
 // Ramstormp - small inline helper: direct scan for a single child promotion
 /*
@@ -575,6 +576,7 @@ void CvDLLButtonPopup::OnEscape(CvPopup& popup, CvPopupInfo &info)
 	case BUTTONPOPUP_HERITAGE: // Menfolk: asked again next turn
 	case BUTTONPOPUP_RUNAWAY: // Menfolk
 	case BUTTONPOPUP_STUDY: // Menfolk
+	case BUTTONPOPUP_COLONY_SKILLS: // Menfolk
 	case BUTTONPOPUP_CHOOSE_CITY_PLOT_YIELD:
 		gDLL->getInterfaceIFace()->popupSetAsCancelled(&popup);
 		break;
@@ -1595,6 +1597,10 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 		}
 		break;
 
+	case BUTTONPOPUP_COLONY_SKILLS: // Menfolk
+		CvColonySkills::onPopup(info, pPopupReturn->getButtonClicked());
+		break;
+
 	case BUTTONPOPUP_STUDY: // Menfolk
 		CvUniversity::onPopup(info, pPopupReturn->getButtonClicked());
 		break;
@@ -2014,6 +2020,9 @@ bool CvDLLButtonPopup::launchButtonPopup(CvPopup* pPopup, CvPopupInfo &info)
 		break;
 	case BUTTONPOPUP_TRANSPORT_TO_MENU: // WTP
 		bLaunched = launchTransportToMenuPopup(pPopup, info);
+		break;
+	case BUTTONPOPUP_COLONY_SKILLS: // Menfolk
+		bLaunched = CvColonySkills::launchPopup(pPopup, info);
 		break;
 	case BUTTONPOPUP_STUDY: // Menfolk
 		bLaunched = CvUniversity::launchPopup(pPopup, info);
@@ -3701,7 +3710,7 @@ static CvWString getEuropeProfessionsMissing(const CvUnit& kUnit)
 				{
 					szReason += L", ";
 				}
-				szReason += CvWString::format(L"%d/%d %c", iStock, iMissing, GC.getYieldInfo(eYield).getChar());
+				szReason += gDLL->getText("TXT_KEY_MENFOLK_EUROPE_PROFESSION_STOCK", iMissing, CvWString::format(L"%c", GC.getYieldInfo(eYield).getChar()).GetCString(), iStock);
 			}
 		}
 		if (szReason.empty())
@@ -3709,7 +3718,7 @@ static CvWString getEuropeProfessionsMissing(const CvUnit& kUnit)
 			const int iCost = kUnit.getEuropeProfessionChangeCost(eProfession);
 			if (iCost > kOwner.getGold())
 			{
-				szReason = CvWString::format(L"%d/%d %c", kOwner.getGold(), iCost, GC.getSymbolID(GOLD_CHAR));
+				szReason = gDLL->getText("TXT_KEY_MENFOLK_EUROPE_PROFESSION_GOLD", iCost, kOwner.getGold());
 			}
 		}
 		if (!szReason.empty())

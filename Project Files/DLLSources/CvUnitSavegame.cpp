@@ -1,4 +1,5 @@
 #include "CvGameCoreDLL.h"
+#include "CvHeritage.h" // Menfolk
 
 #include "CvSavegame.h"
 
@@ -440,7 +441,7 @@ void CvUnit::read(CvSavegameReader reader)
 		case UnitSave_RunawayFrom: reader.Read(m_iRunawayFrom); break; // Menfolk
 		case UnitSave_PorterTribe: reader.Read(m_iPorterTribe); break; // Menfolk
 		case UnitSave_PorterCity: reader.Read(m_iPorterCity); break; // Menfolk
-		case UnitSave_Heritage: reader.Read(m_iHeritage); break; // Menfolk
+		case UnitSave_Heritage: reader.Read(m_iHeritage); m_iHeritage = CvHeritage::fromSave(m_iHeritage); break; // Menfolk
 		case UnitSave_Ethnicity: reader.Read(m_iEthnicity); break; // Menfolk
 		case UnitSave_BackPay: reader.Read(m_iBackPay); break; // Menfolk
 		case UnitSave_UnpaidTurns: reader.Read(m_iUnpaidTurns); break; // Menfolk

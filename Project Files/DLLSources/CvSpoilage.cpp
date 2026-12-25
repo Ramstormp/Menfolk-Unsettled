@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvSpoilage.h"
+#include "CvColonySkills.h"
 #include "CvDLLInterfaceIFaceBase.h"
 
 bool CvSpoilage::isActive()
@@ -26,7 +27,7 @@ int CvSpoilage::getRemaining(YieldTypes eYield, int iAmount, const CvUnit& kShip
 
 	// a ship with half of its health loses a quarter more
 	const int iDamagePercent = kShip.getDamage() * 100 / std::max(1, kShip.maxHitPoints());
-	int iLoss = iBase * std::max(0, 100 + kShip.getUnitInfo().getSpoilModifier() + iDamagePercent / 2); // in 1/10000 of the amount
+	int iLoss = iBase * std::max(0, 100 + kShip.getUnitInfo().getSpoilModifier() + iDamagePercent / 2 + CvColonySkills::getSpoilage(GET_PLAYER(kShip.getOwnerINLINE()))); // in 1/10000 of the amount
 	switch (eVoyage)
 	{
 	case VOYAGE_PORT_ROYAL: iLoss /= 5; break;

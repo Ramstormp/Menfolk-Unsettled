@@ -1221,7 +1221,7 @@ class CvEventManager:
 			if (len(szOld) > 0):
 				CyEngine().removeSign(pPlot, playerID)
 			if (len(szNew) > 0):
-				CyEngine().addSign(pPlot, playerID, szNew)
+				CyEngine().addSign(pPlot, playerID, szNew.encode("latin_1", "replace"))
 
 	def __eventWBAllPlotsPopupBegin(self, argsList):
 		CvScreensInterface.getWorldBuilderScreen().allPlotsCB()

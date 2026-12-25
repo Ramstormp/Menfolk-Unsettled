@@ -9,69 +9,242 @@
 #include "CvPopupInfo.h"
 #include "CvInitCore.h"
 #include "CvDLLInterfaceIFaceBase.h"
+#include "CvXMLLoadUtility.h"
+#include "CvDLLXMLIFaceBase.h"
 #include <algorithm>
 #include <cstring>
 
-static const int MAX_YIELDS = 4;
-static const int MAX_WISHES = 8;
-
-struct HeritageYield
-{
-	const char* szYield;
-	int iPercent;
-};
-
 struct HeritageInfo
 {
-	const char* szName; // TXT_KEY_MENFOLK_HERITAGE_..., _ONE; the year of the first arrivals is MENFOLK_HERITAGE_YEAR_...
-	const char* szCivilization;
+	HeritageInfo() : iCivilization(NO_CIVILIZATION), iWeight(0), iYear(0), iMoreWeight(0), iMoreYear(0), iTrade(0), iForestWork(0), iPayDiscount(0) {}
+
+	CvString szType;
+	CvString szText; // the people, + _ONE: one of them
+	CvString szCivilization;
+	int iCivilization;
 	int iWeight; // among those who arrive
+	int iYear; // of the first arrivals
+	int iMoreWeight; // added to the weight
+	int iMoreYear;
 	int iTrade; // percent, domestic market
-	HeritageYield aYields[MAX_YIELDS];
-	const char* aszWishes[MAX_WISHES]; // building classes
-	int iMore; // added to the weight from MENFOLK_HERITAGE_YEAR_..._MORE on
+	int iForestWork; // percent
+	int iPayDiscount;
+	std::vector< std::pair<CvString, int> > aszYields;
+	std::vector<CvString> aszWishes;
+	std::vector< std::pair<int, int> > aiYields; // of aszYields and aszWishes what exists
+	std::vector<int> aiWishes; // building classes
 };
 
-// (all looked up by name, what does not exist is left out)
-static const HeritageInfo aHeritages[CvHeritage::NUM_HERITAGES] =
+// (as read from the XML; the other infos they name may be read later)
+static std::vector<HeritageInfo> s_aHeritages;
+static bool s_bNamesFound = false;
+
+static const HeritageInfo& getInfo(int iHeritage)
 {
-	// around Stockholm and Uppsala: crown, church and learning
-	{ "SVEALANNING", "CIVILIZATION_SWEDEN", 20, 0,
-		{ { "YIELD_BELLS", 15 }, { "YIELD_EDUCATION", 10 } },
-		{ "TOWNHALL", "SCHOOLHOUSE", "CHURCH", "AMERICAN_LITERATURE", "CATHEDRAL", "COLLEGE" } },
-	// Finland was a part of the kingdom until 1809; many lived by slash and burn
-	{ "FINN", "CIVILIZATION_SWEDEN", 20, 0,
-		{ { "YIELD_LUMBER", 15 }, { "YIELD_HARDWOOD", 15 }, { "YIELD_FUR", 10 }, { "YIELD_PREMIUM_FUR", 10 } },
-		{ "NEW_WORLD_RECREATION", "CROSS_CULTURAL_FELLOWSHIP", "LUMBER_MILL", "FUR_TRADING_POST", "VILLAGE_WELL", "CHAPEL" } },
-	// Danish until 1658
-	{ "SCANIAN", "CIVILIZATION_SWEDEN", 17, 0,
-		{ { "YIELD_FOOD", 5 }, { "YIELD_BARLEY", 15 }, { "YIELD_CATTLE", 15 }, { "YIELD_PIGS", 15 } },
-		{ "TAVERN", "SALOON", "BREWERS_HOUSE", "BREWERY", "WINDMILL", "BUTCHERS_HOUSE", "STABLE" } },
-	// Swedish from 1630, by treaty from 1648: the brewers and craftsmen of Stralsund, and many soldiers
-	{ "POMERANIAN", "CIVILIZATION_SWEDEN", 6, 0,
-		{ { "YIELD_BEER", 15 }, { "YIELD_FURNITURE", 15 }, { "YIELD_POTTERY", 10 } },
-		{ "BREWERS_HOUSE", "BREWERY", "FURNITURE_MAKERS_HOUSE", "CATHEDRAL", "DRYDOCK", "THEATRE" }, 9 },
-	// Vastergotland: weavers and peddlers
-	{ "VASTGOTE", "CIVILIZATION_SWEDEN", 19, 10,
-		{ { "YIELD_CLOTH", 15 }, { "YIELD_WOOL_CLOTH", 15 } },
-		{ "MARKET", "WINDMILL", "WEAVERS_HOUSE", "DOCK", "TOWN_MARKET", "CHURCH", "TEXTILE_MILL" } },
-	// the mines of Falun and the ironworks around, Varmland too
-	{ "DALECARLIAN", "CIVILIZATION_SWEDEN", 18, 0,
-		{ { "YIELD_ORE", 15 }, { "YIELD_SILVER", 10 }, { "YIELD_CHAR_COAL", 15 } },
-		{ "VILLAGEHALL", "BLACKSMITH_HOUSE", "CHURCH", "TAVERN", "SCHOOLHOUSE", "BLACKSMITH_SHOP" } },
-	// the forests, the coast and the mountain farms of the north, Jamtland too
-	{ "NORRLANNING", "CIVILIZATION_SWEDEN", 14, 0,
-		{ { "YIELD_FUR", 15 }, { "YIELD_PREMIUM_FUR", 15 }, { "YIELD_GOATS", 10 }, { "YIELD_CHEESE", 10 } },
-		{ "FUR_TRADERS_HOUSE", "FUR_TRADING_POST", "DOCK", "STABLE", "CHAPEL", "NEW_WORLD_RECREATION" } },
-	// smiths brought in from about 1620
-	{ "WALLOON", "CIVILIZATION_SWEDEN", 9, 0,
-		{ { "YIELD_TOOLS", 15 }, { "YIELD_BLADES", 15 }, { "YIELD_MUSKETS", 15 }, { "YIELD_CANNONS", 15 } },
-		{ "BLACKSMITH_SHOP", "IRONWORKS", "ARMORY", "MAGAZINE", "CHAPEL" } },
-	// Smaland: oxen and timber from poor and stony forest farms, few at first
-	{ "SMALANNING", "CIVILIZATION_SWEDEN", 5, 0,
-		{ { "YIELD_CATTLE", 15 }, { "YIELD_LUMBER", 10 }, { "YIELD_HARDWOOD", 10 } },
-		{ "STABLE", "LUMBER_MILL", "BUTCHERS_HOUSE", "CHURCH", "MARKET", "SCHOOLHOUSE", "CHAPEL" }, 15 },
-};
+	if (!s_bNamesFound)
+	{
+		for (size_t i = 0; i < s_aHeritages.size(); ++i)
+		{
+			HeritageInfo& kInfo = s_aHeritages[i];
+			kInfo.iCivilization = GC.getInfoTypeForString(kInfo.szCivilization.c_str(), true);
+			kInfo.aiYields.clear();
+			for (size_t j = 0; j < kInfo.aszYields.size(); ++j)
+			{
+				const int iYield = GC.getInfoTypeForString(kInfo.aszYields[j].first.c_str(), true);
+				if (iYield >= 0)
+				{
+					kInfo.aiYields.push_back(std::make_pair(iYield, kInfo.aszYields[j].second));
+				}
+			}
+			kInfo.aiWishes.clear();
+			for (size_t j = 0; j < kInfo.aszWishes.size(); ++j)
+			{
+				const int iClass = GC.getInfoTypeForString(kInfo.aszWishes[j].c_str(), true);
+				if (iClass >= 0)
+				{
+					kInfo.aiWishes.push_back(iClass);
+				}
+			}
+		}
+		s_bNamesFound = true;
+	}
+	static const HeritageInfo kNothing;
+	return iHeritage >= 0 && iHeritage < static_cast<int>(s_aHeritages.size()) ? s_aHeritages[iHeritage] : kNothing;
+}
+
+// the list <Heritages> of a civilization
+void CvHeritage::readXML(CvXMLLoadUtility* pXML, const char* szCivilization)
+{
+	CvDLLXmlIFaceBase* const pInterface = gDLL->getXMLIFace();
+	for (size_t i = s_aHeritages.size(); i > 0; --i) // (if it is read again)
+	{
+		if (s_aHeritages[i - 1].szCivilization == szCivilization)
+		{
+			s_aHeritages.erase(s_aHeritages.begin() + i - 1);
+		}
+	}
+	s_bNamesFound = false;
+	if (!pInterface->SetToChildByTagName(pXML->GetXML(), "Heritages"))
+	{
+		return;
+	}
+	if (pInterface->SetToChildByTagName(pXML->GetXML(), "Heritage"))
+	{
+		do
+		{
+			HeritageInfo kInfo;
+			char szVal[256];
+			kInfo.szCivilization = szCivilization;
+			pXML->GetChildXmlValByName(szVal, "HeritageType");
+			kInfo.szType = szVal;
+			pXML->GetChildXmlValByName(szVal, "Description");
+			kInfo.szText = szVal;
+			pXML->GetChildXmlValByName(&kInfo.iWeight, "iWeight");
+			pXML->GetChildXmlValByName(&kInfo.iYear, "iYear");
+			pXML->GetChildXmlValByName(&kInfo.iMoreWeight, "iMoreWeight");
+			pXML->GetChildXmlValByName(&kInfo.iMoreYear, "iMoreYear");
+			pXML->GetChildXmlValByName(&kInfo.iTrade, "iTradeModifier");
+			pXML->GetChildXmlValByName(&kInfo.iForestWork, "iForestWorkModifier");
+			pXML->GetChildXmlValByName(&kInfo.iPayDiscount, "iPayDiscount");
+			if (pInterface->SetToChildByTagName(pXML->GetXML(), "YieldModifiers"))
+			{
+				if (pInterface->SetToChildByTagName(pXML->GetXML(), "YieldModifier"))
+				{
+					do
+					{
+						int iPercent = 0;
+						pXML->GetChildXmlValByName(szVal, "YieldType");
+						pXML->GetChildXmlValByName(&iPercent, "iYield");
+						kInfo.aszYields.push_back(std::make_pair(CvString(szVal), iPercent));
+					}
+					while (pInterface->LocateNextSiblingNodeByTagName(pXML->GetXML(), "YieldModifier"));
+					pInterface->SetToParent(pXML->GetXML());
+				}
+				pInterface->SetToParent(pXML->GetXML());
+			}
+			if (pInterface->SetToChildByTagName(pXML->GetXML(), "BuildingWishes"))
+			{
+				if (pInterface->SetToChildByTagName(pXML->GetXML(), "BuildingClassType"))
+				{
+					do
+					{
+						pXML->GetXmlVal(szVal);
+						kInfo.aszWishes.push_back(CvString(szVal));
+					}
+					while (pInterface->LocateNextSiblingNodeByTagName(pXML->GetXML(), "BuildingClassType"));
+					pInterface->SetToParent(pXML->GetXML());
+				}
+				pInterface->SetToParent(pXML->GetXML());
+			}
+			FAssertMsg(s_aHeritages.size() < NUM_HERITAGES, "too many heritages in CIV4CivilizationInfos.xml");
+			if (s_aHeritages.size() < NUM_HERITAGES)
+			{
+				s_aHeritages.push_back(kInfo);
+			}
+		}
+		while (pInterface->LocateNextSiblingNodeByTagName(pXML->GetXML(), "Heritage"));
+		pInterface->SetToParent(pXML->GetXML());
+	}
+	pInterface->SetToParent(pXML->GetXML());
+}
+
+// Savegames have the numbers of the heritages and the list of their names, so the XML may change.
+// Before there was a list there were these:
+static const char* const aszOldHeritages[CvHeritage::NUM_OLD_HERITAGES] = { "HERITAGE_SVEALANNING", "HERITAGE_FINN", "HERITAGE_SCANIAN", "HERITAGE_POMERANIAN",
+	"HERITAGE_VASTGOTE", "HERITAGE_DALECARLIAN", "HERITAGE_NORRLANNING", "HERITAGE_WALLOON", "HERITAGE_SMALANNING" };
+static std::vector<int> s_aiSaved; // what the numbers of the savegame are now
+
+std::vector<CvWString> CvHeritage::getSaveNames()
+{
+	std::vector<CvWString> aszNames;
+	for (size_t i = 0; i < s_aHeritages.size(); ++i)
+	{
+		aszNames.push_back(CvWString(s_aHeritages[i].szType));
+	}
+	return aszNames;
+}
+
+void CvHeritage::setSaveNames(std::vector<CvWString> aszNames)
+{
+	if (aszNames.empty())
+	{
+		for (int i = 0; i < NUM_OLD_HERITAGES; ++i)
+		{
+			aszNames.push_back(CvWString(aszOldHeritages[i]));
+		}
+	}
+	s_aiSaved.assign(aszNames.size(), NO_HERITAGE);
+	for (size_t i = 0; i < aszNames.size(); ++i)
+	{
+		for (size_t j = 0; j < s_aHeritages.size(); ++j)
+		{
+			if (aszNames[i] == CvWString(s_aHeritages[j].szType))
+			{
+				s_aiSaved[i] = j;
+			}
+		}
+	}
+}
+
+int CvHeritage::fromSave(int iHeritage)
+{
+	return iHeritage < 0 ? iHeritage : iHeritage < static_cast<int>(s_aiSaved.size()) ? s_aiSaved[iHeritage] : NO_HERITAGE;
+}
+
+// what a colony remembers: moods and turns of all heritages first, then the rest, which has not changed
+void CvHeritage::convertSavedStates(std::vector<int>& aiStates)
+{
+	const int iRest = NUM_STATES - STATE_DEMAND_HERITAGE;
+	int iPlaces = NUM_HERITAGES;
+	if (aiStates.size() == 2 * (NUM_OLD_HERITAGES - 1) + iRest - 1) // before the last of the old ones was added
+	{
+		iPlaces = NUM_OLD_HERITAGES - 1;
+		aiStates.push_back(0);
+	}
+	else if (aiStates.size() == 2 * NUM_OLD_HERITAGES + iRest - 1) // before the clan towns
+	{
+		iPlaces = NUM_OLD_HERITAGES;
+		aiStates.push_back(0);
+	}
+	else if (aiStates.size() == 2 * NUM_OLD_HERITAGES + iRest)
+	{
+		iPlaces = NUM_OLD_HERITAGES;
+	}
+	else if (aiStates.size() != NUM_STATES)
+	{
+		aiStates.clear();
+		return;
+	}
+	std::vector<int> aiNew(NUM_STATES, 0);
+	for (int i = 0; i < iPlaces; ++i)
+	{
+		const int iHeritage = fromSave(i);
+		if (iHeritage >= 0)
+		{
+			aiNew[STATE_MOOD + iHeritage] = aiStates[i];
+			aiNew[STATE_MOOD_TURNS + iHeritage] = aiStates[iPlaces + i];
+		}
+	}
+	for (int i = 0; i < iRest; ++i)
+	{
+		aiNew[STATE_DEMAND_HERITAGE + i] = aiStates[2 * iPlaces + i];
+	}
+	static const int aiWithHeritage[] = { STATE_DEMAND_HERITAGE, STATE_DEMAND_HERITAGE + 1, STATE_PROMISE_HERITAGE, STATE_CLAN };
+	for (int i = 0; i < 4; ++i)
+	{
+		int& iState = aiNew[aiWithHeritage[i]];
+		const bool bBefore = iState > 0;
+		iState = bBefore ? fromSave(iState - 1) + 1 : 0;
+		if (bBefore && iState == 0) // that group is no longer in the XML
+		{
+			for (int j = STATE_DEMAND_HERITAGE; j <= STATE_PROMISE_TURNS; ++j)
+			{
+				aiNew[j] = 0;
+			}
+		}
+	}
+	aiStates.swap(aiNew);
+}
 
 static const int MIN_MAJORITY = 3; // people, and a third of the colony
 static const int WAVE_PERCENT = 50; // so many of those who arrive are of the region that people leave at the time
@@ -79,7 +252,6 @@ static const int WAVE_TURNS = 20;
 static const int MIN_TO_LEAVE = 5; // nobody leaves a smaller colony
 static const int MIN_GROUP = 2; // people who can want something
 static const int MIXED_CULTURE_BONUS = 10;
-static const int FOREST_WORK_BONUS = 25;
 // moods: what a group makes of its own is changed by so many percent
 static const int MOOD_KEPT = 15;
 static const int MOOD_KEPT_TURNS = 30;
@@ -105,17 +277,7 @@ static bool isActive()
 
 static bool isOfNation(int iHeritage, CivilizationTypes eCivilization)
 {
-	static int aiCivilizations[CvHeritage::NUM_HERITAGES];
-	static bool bInit = false;
-	if (!bInit)
-	{
-		for (int i = 0; i < CvHeritage::NUM_HERITAGES; ++i)
-		{
-			aiCivilizations[i] = GC.getInfoTypeForString(aHeritages[i].szCivilization, true);
-		}
-		bInit = true;
-	}
-	return eCivilization != NO_CIVILIZATION && aiCivilizations[iHeritage] == eCivilization;
+	return eCivilization != NO_CIVILIZATION && getInfo(iHeritage).iCivilization == eCivilization;
 }
 
 static bool hasHeritages(PlayerTypes ePlayer)
@@ -137,7 +299,7 @@ static bool hasHeritages(PlayerTypes ePlayer)
 
 static CvWString getHeritageText(int iHeritage, const char* szSuffix, int iData1 = 0, int iData2 = 0)
 {
-	return gDLL->getText(CvString::format("TXT_KEY_MENFOLK_HERITAGE_%s%s", aHeritages[iHeritage].szName, szSuffix).c_str(), iData1, iData2);
+	return gDLL->getText(CvString::format("%s%s", getInfo(iHeritage).szText.c_str(), szSuffix).c_str(), iData1, iData2);
 }
 
 static void countPeople(const CvCity& kCity, int aiCount[CvHeritage::NUM_HERITAGES])
@@ -155,7 +317,7 @@ static void countPeople(const CvCity& kCity, int aiCount[CvHeritage::NUM_HERITAG
 
 CvWString CvHeritage::getName(int iHeritage)
 {
-	return iHeritage >= 0 && iHeritage < NUM_HERITAGES ? getHeritageText(iHeritage, "") : CvWString();
+	return !getInfo(iHeritage).szText.empty() ? getHeritageText(iHeritage, "") : CvWString();
 }
 
 CvWString CvHeritage::getMajorityName(const CvCity& kCity)
@@ -221,13 +383,10 @@ static int getArrivals(PlayerTypes ePlayer, int aiWeights[CvHeritage::NUM_HERITA
 	for (int i = 0; i < CvHeritage::NUM_HERITAGES; ++i)
 	{
 		aiWeights[i] = 0;
-		if (isOfNation(i, eCivilization) && iYear >= GC.getDefineINT(CvString::format("MENFOLK_HERITAGE_YEAR_%s", aHeritages[i].szName).c_str()))
+		const HeritageInfo& kInfo = getInfo(i);
+		if (isOfNation(i, eCivilization) && iYear >= kInfo.iYear)
 		{
-			aiWeights[i] = aHeritages[i].iWeight;
-			if (aHeritages[i].iMore > 0 && iYear >= GC.getDefineINT(CvString::format("MENFOLK_HERITAGE_YEAR_%s_MORE", aHeritages[i].szName).c_str()))
-			{
-				aiWeights[i] += aHeritages[i].iMore;
-			}
+			aiWeights[i] = std::max(0, kInfo.iWeight + (iYear >= kInfo.iMoreYear ? kInfo.iMoreWeight : 0));
 			iTotal += aiWeights[i];
 		}
 	}
@@ -513,25 +672,12 @@ int CvHeritage::getYieldModifier(const CvCity& kCity, YieldTypes eYield)
 	int iModifier = 0;
 	if (iMajority >= 0)
 	{
-		static int aaiYields[NUM_HERITAGES][MAX_YIELDS];
-		static bool bInit = false;
-		if (!bInit)
+		const std::vector< std::pair<int, int> >& aiYields = getInfo(iMajority).aiYields;
+		for (size_t i = 0; i < aiYields.size(); ++i)
 		{
-			for (int i = 0; i < NUM_HERITAGES; ++i)
+			if (aiYields[i].first == eYield)
 			{
-				for (int j = 0; j < MAX_YIELDS; ++j)
-				{
-					const char* szYield = aHeritages[i].aYields[j].szYield;
-					aaiYields[i][j] = szYield != NULL ? GC.getInfoTypeForString(szYield, true) : -1;
-				}
-			}
-			bInit = true;
-		}
-		for (int j = 0; j < MAX_YIELDS; ++j)
-		{
-			if (aaiYields[iMajority][j] == eYield)
-			{
-				iModifier += getBonus(kCity, aHeritages[iMajority].aYields[j].iPercent);
+				iModifier += getBonus(kCity, aiYields[i].second);
 			}
 		}
 	}
@@ -547,12 +693,13 @@ int CvHeritage::getYieldModifier(const CvCity& kCity, YieldTypes eYield)
 int CvHeritage::getTradeModifier(const CvCity& kCity)
 {
 	const int iMajority = kCity.getHeritageMajority();
-	return iMajority >= 0 ? getBonus(kCity, aHeritages[iMajority].iTrade) : 0;
+	return iMajority >= 0 ? getBonus(kCity, getInfo(iMajority).iTrade) : 0;
 }
 
 int CvHeritage::getWorkModifier(const CvUnit& kUnit)
 {
-	if (kUnit.getHeritage() != HERITAGE_FINN)
+	const int iForestWork = getInfo(kUnit.getHeritage()).iForestWork;
+	if (iForestWork == 0)
 	{
 		return 0;
 	}
@@ -561,12 +708,12 @@ int CvHeritage::getWorkModifier(const CvUnit& kUnit)
 	{
 		return 0;
 	}
-	return strstr(GC.getFeatureInfo(pPlot->getFeatureType()).getType(), "FOREST") != NULL ? FOREST_WORK_BONUS : 0;
+	return strstr(GC.getFeatureInfo(pPlot->getFeatureType()).getType(), "FOREST") != NULL ? iForestWork : 0;
 }
 
 int CvHeritage::getPayDiscount(const CvUnit& kUnit)
 {
-	return kUnit.getHeritage() == HERITAGE_POMERANIAN ? 1 : 0;
+	return getInfo(kUnit.getHeritage()).iPayDiscount;
 }
 
 static void sendMessage(const CvCity& kCity, const CvWString& szText, bool bGood)
@@ -623,14 +770,10 @@ static BuildingTypes findWish(const CvCity& kCity, int iHeritage, BuildingTypes 
 {
 	std::vector<BuildingTypes> aeWishes;
 	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(kCity.getCivilizationType());
-	for (int i = 0; i < MAX_WISHES && aHeritages[iHeritage].aszWishes[i] != NULL; ++i)
+	const std::vector<int>& aiWishes = getInfo(iHeritage).aiWishes;
+	for (size_t i = 0; i < aiWishes.size(); ++i)
 	{
-		const int iClass = GC.getInfoTypeForString(CvString::format("BUILDINGCLASS_%s", aHeritages[iHeritage].aszWishes[i]).c_str(), true);
-		if (iClass < 0)
-		{
-			continue;
-		}
-		const BuildingTypes eBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings((BuildingClassTypes)iClass);
+		const BuildingTypes eBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings((BuildingClassTypes)aiWishes[i]);
 		if (eBuilding == NO_BUILDING || eBuilding == eNotThis || isBuilt(kCity, eBuilding) || kCity.getFirstBuildingOrder(eBuilding) != -1)
 		{
 			continue;
@@ -1091,7 +1234,7 @@ bool CvHeritage::launchPopup(CvPopup* pPopup, const CvCity* pCity)
 
 CvWString CvHeritage::getEthnicityHelp(const CvUnit& kUnit)
 {
-	if (kUnit.getHeritage() < 0 || kUnit.getHeritage() >= NUM_HERITAGES)
+	if (getInfo(kUnit.getHeritage()).szText.empty())
 	{
 		return CvWString();
 	}
@@ -1100,12 +1243,13 @@ CvWString CvHeritage::getEthnicityHelp(const CvUnit& kUnit)
 
 void CvHeritage::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
 {
-	if (kUnit.getHeritage() == HERITAGE_FINN)
+	const int iForestWork = getInfo(kUnit.getHeritage()).iForestWork;
+	if (iForestWork > 0)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_FORESTS", FOREST_WORK_BONUS));
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_FORESTS", iForestWork));
 	}
-	else if (getPayDiscount(kUnit) > 0)
+	if (getPayDiscount(kUnit) > 0)
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_CHEAP", getPayDiscount(kUnit)));
@@ -1158,16 +1302,13 @@ void CvHeritage::appendCityHelp(CvWStringBuffer& szBuffer, const CvCity& kCity)
 	if (iMajority >= 0)
 	{
 		CvWString szBonus;
-		for (int i = 0; i < MAX_YIELDS; ++i)
+		const std::vector< std::pair<int, int> >& aiYields = getInfo(iMajority).aiYields;
+		for (size_t i = 0; i < aiYields.size(); ++i)
 		{
-			const int iYield = aHeritages[iMajority].aYields[i].szYield != NULL ? GC.getInfoTypeForString(aHeritages[iMajority].aYields[i].szYield, true) : -1;
-			if (iYield >= 0)
-			{
-				const CvYieldInfo& kYield = GC.getYieldInfo((YieldTypes)iYield);
-				szBonus += CvWString::format(L"%s+%d%%%c %s", szBonus.empty() ? L"" : L", ", getBonus(kCity, aHeritages[iMajority].aYields[i].iPercent), kYield.getChar(), kYield.getDescription());
-			}
+			const CvYieldInfo& kYield = GC.getYieldInfo((YieldTypes)aiYields[i].first);
+			szBonus += CvWString::format(L"%s+%d%%%c %s", szBonus.empty() ? L"" : L", ", getBonus(kCity, aiYields[i].second), kYield.getChar(), kYield.getDescription());
 		}
-		if (aHeritages[iMajority].iTrade > 0)
+		if (getInfo(iMajority).iTrade > 0)
 		{
 			szBonus += (szBonus.empty() ? L"" : L", ") + gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_TRADE", getTradeModifier(kCity));
 		}

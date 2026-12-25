@@ -16,7 +16,7 @@ class CvEventTriggerInfo;
 struct UnitImpassables
 {
 	int iCount;                                // Count of impassable terrains/features
-	#define UNIT_IMPASSABLES_BITS 80		   // Max bitset size
+	#define UNIT_IMPASSABLES_BITS 256		   // Max bitset size
 	std::bitset<UNIT_IMPASSABLES_BITS> iFlags; // Bitset for impassable types
 
 	UnitImpassables()

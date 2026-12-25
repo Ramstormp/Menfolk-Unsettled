@@ -352,7 +352,8 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, const CvWidgetDataStr
 	case WIDGET_CITY_VIEW: // Menfolk
 		switch (widgetDataStruct.m_iData1)
 		{
-		case CvUniversity::WIDGET_DATA: szBuffer.append(CvUniversity::getHelp(GET_PLAYER(GC.getGameINLINE().getActivePlayer()))); break;
+		case CvUniversity::WIDGET_DATA:
+		case CvUniversity::WIDGET_DATA_CHURCH: szBuffer.append(CvUniversity::getHelp(GET_PLAYER(GC.getGameINLINE().getActivePlayer()), widgetDataStruct.m_iData1 == CvUniversity::WIDGET_DATA_CHURCH)); break;
 		case 0: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_BUILDINGS_HELP")); break;
 		case 1: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_LAND_HELP")); break;
 		case 2: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_SHIPS_HELP")); break;
@@ -391,7 +392,7 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, const CvWidgetDataStr
 						if ((iOrder == CvUnit::CITY_ORDER_EUROPE || iOrder == CvUnit::CITY_ORDER_AFRICA) && !isSeaworthy(*pUnit))
 						{
 							szBuffer.append(NEWLINE);
-							szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_SHIP_DAMAGED_HELP", getOceanMinHealth()));
+							szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_SHIP_DAMAGED_HELP", getOceanMinHealth(*pUnit)));
 						}
 					}
 				}
@@ -751,9 +752,9 @@ bool CvDLLWidgetData::executeAction(const CvWidgetDataStruct &widgetDataStruct)
 		break;
 
 	case WIDGET_CITY_VIEW: // Menfolk: the orders of the ships and wagons (the views themselves are handled by Python)
-		if (widgetDataStruct.m_iData1 == CvUniversity::WIDGET_DATA)
+		if (widgetDataStruct.m_iData1 == CvUniversity::WIDGET_DATA || widgetDataStruct.m_iData1 == CvUniversity::WIDGET_DATA_CHURCH)
 		{
-			CvUniversity::openPopup(GC.getGameINLINE().getActivePlayer(), -1);
+			CvUniversity::openPopup(GC.getGameINLINE().getActivePlayer(), -1, widgetDataStruct.m_iData1 == CvUniversity::WIDGET_DATA_CHURCH);
 			break;
 		}
 		if (widgetDataStruct.m_iData1 >= 10)
@@ -1049,11 +1050,11 @@ bool CvDLLWidgetData::executeDropOn(const CvWidgetDataStruct& destinationWidgetD
 	// Menfolk: city screen: a drop on the small map or the small town opens that view, and the colonist gets the most suitable place there
 	// (see CvMainInterface.cityViewDrop). A drop on the transport button goes on board of the ship shown there (or the first one that has
 	// room for it); the view stays as it is
-	if (destinationWidgetData.m_eWidgetType == WIDGET_CITY_VIEW && destinationWidgetData.m_iData1 == CvUniversity::WIDGET_DATA)
+	if (destinationWidgetData.m_eWidgetType == WIDGET_CITY_VIEW && (destinationWidgetData.m_iData1 == CvUniversity::WIDGET_DATA || destinationWidgetData.m_iData1 == CvUniversity::WIDGET_DATA_CHURCH))
 	{
 		if (sourceWidgetData.m_eWidgetType == WIDGET_DOCK)
 		{
-			CvUniversity::openPopup(GC.getGameINLINE().getActivePlayer(), sourceWidgetData.m_iData1); // a colonist from the dock of Europe
+			CvUniversity::openPopup(GC.getGameINLINE().getActivePlayer(), sourceWidgetData.m_iData1, destinationWidgetData.m_iData1 == CvUniversity::WIDGET_DATA_CHURCH); // a colonist from the dock of Europe
 		}
 		return true;
 	}

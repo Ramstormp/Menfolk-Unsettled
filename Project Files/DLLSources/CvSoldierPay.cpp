@@ -72,10 +72,16 @@ int CvSoldierPay::getClassRate(UnitClassTypes eUnitClass)
 int CvSoldierPay::getRate(const CvUnit& kUnit)
 {
 	const int iClassRate = getClassRate(kUnit.getUnitClassType());
-	const int iRate = iClassRate > 0 ? std::max(1, iClassRate - CvHeritage::getPayDiscount(kUnit)) : 0;
+	int iRate = iClassRate > 0 ? std::max(1, iClassRate - CvHeritage::getPayDiscount(kUnit)) : 0;
 	if (iRate == 0)
 	{
-		return 0;
+		// called up colonists
+		if (!kUnit.isHuman() || kUnit.getDomainType() != DOMAIN_LAND || kUnit.getProfession() == NO_PROFESSION
+			|| GC.getProfessionInfo(kUnit.getProfession()).getCombatChange() <= 0)
+		{
+			return 0;
+		}
+		iRate = std::max(0, GC.getDefineINT("MENFOLK_PAY_ARMED"));
 	}
 	const CvPlayer& kOwner = GET_PLAYER(kUnit.getOwnerINLINE());
 	if (kOwner.isNative() || kOwner.isEurope() || GET_TEAM(kOwner.getTeam()).isBarbarian())
@@ -131,6 +137,21 @@ static void getPeople(const CvPlayer& kPlayer, std::vector<CvUnit*>& apUnits)
 			}
 		}
 	}
+}
+
+// the bill comes when enough gold is owed, and not sooner than after some turns of pay; then it stays until it is paid
+static bool isBillDue(const std::vector<CvUnit*>& apUnits)
+{
+	int iOwed = 0;
+	int iPerTurn = 0;
+	bool bWaiting = false;
+	for (uint i = 0; i < apUnits.size(); ++i)
+	{
+		iOwed += apUnits[i]->getBackPay();
+		iPerTurn += CvSoldierPay::getRate(*apUnits[i]);
+		bWaiting = bWaiting || apUnits[i]->getUnpaidTurns() > 0;
+	}
+	return iOwed > 0 && iOwed >= GC.getDefineINT("MENFOLK_PAY_BILL_GOLD") && (bWaiting || iOwed >= iPerTurn * GC.getDefineINT("MENFOLK_PAY_BILL_TURNS"));
 }
 
 static bool isWaitingLonger(const CvUnit* pFirst, const CvUnit* pSecond)
@@ -206,6 +227,14 @@ int CvSoldierPay::getInfo(PlayerTypes ePlayer, int iInfo)
 
 	std::vector<CvUnit*> apUnits;
 	getPeople(GET_PLAYER(ePlayer), apUnits);
+	if (iInfo == INFO_BILL)
+	{
+		if (!isBillDue(apUnits))
+		{
+			return 0;
+		}
+		iInfo = INFO_OWED;
+	}
 	int iValue = 0;
 	for (uint i = 0; i < apUnits.size(); ++i)
 	{
@@ -239,11 +268,31 @@ void CvSoldierPay::doTurn(PlayerTypes ePlayer)
 		{
 			continue;
 		}
-		pUnit->setBackPay(pUnit->getBackPay() + iRate, pUnit->getUnpaidTurns() + 1);
-		if (pUnit->getUnpaidTurns() > iLongest)
+		pUnit->setBackPay(pUnit->getBackPay() + iRate, pUnit->getUnpaidTurns());
+	}
+
+	// the turns without pay only count while the bill is there
+	std::vector<CvUnit*> apUnits;
+	getPeople(kPlayer, apUnits);
+	const bool bDue = isBillDue(apUnits);
+	for (uint i = 0; i < apUnits.size(); ++i)
+	{
+		CvUnit& kUnit = *apUnits[i];
+		if (!bDue)
 		{
-			iLongest = pUnit->getUnpaidTurns();
-			bLonger = true;
+			if (kUnit.getUnpaidTurns() > 0)
+			{
+				kUnit.setBackPay(kUnit.getBackPay(), 0);
+			}
+		}
+		else if (getRate(kUnit) > 0 && kUnit.getBackPay() > 0 && kUnit.getUnpaidTurns() < MAX_UNPAID_TURNS)
+		{
+			kUnit.setBackPay(kUnit.getBackPay(), kUnit.getUnpaidTurns() + 1);
+			if (kUnit.getUnpaidTurns() > iLongest)
+			{
+				iLongest = kUnit.getUnpaidTurns();
+				bLonger = true;
+			}
 		}
 	}
 	if (ePlayer == GC.getGameINLINE().getActivePlayer())
@@ -296,7 +345,7 @@ void CvSoldierPay::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit
 	szBuffer.append(NEWLINE);
 	if (kUnit.getBackPay() > 0)
 	{
-		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_PAY_UNIT_OWED", iRate, kUnit.getBackPay(), kUnit.getUnpaidTurns()));
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_PAY_UNIT_OWED", iRate, kUnit.getBackPay()));
 	}
 	else
 	{

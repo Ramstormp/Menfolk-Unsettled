@@ -128,8 +128,10 @@ public:
 	int getNumSeaPlaces(); // Menfolk
 	CyPlot* getSeaPlacePlot(int iIndex);
 	std::wstring getSeaPlaceNameAt(int iX, int iY);
-	int getStudyPlaces();
-	CyUnit* getStudent(int iIndex);
+	int getStudyPlaces(bool bChurch);
+	void openColonySkills();
+	std::wstring getColonySkillsHelp();
+	CyUnit* getStudent(int iIndex, bool bChurch);
 	void setSeaPlace(int iX, int iY, std::wstring szName);
 	void setGold(int iNewValue);
 	void changeGold(int iChange);

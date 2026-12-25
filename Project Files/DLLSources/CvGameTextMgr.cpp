@@ -736,7 +736,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 	{
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_MENFOLK_HULL", pUnit->getHullPercent()));
-		if (pUnit->getHullPercent() < getOceanMinHealth())
+		if (pUnit->getHullPercent() < getOceanMinHealth(*pUnit))
 		{
 			szString.append(NEWLINE);
 			szString.append(gDLL->getText("TXT_KEY_MENFOLK_HULL_WORN"));
@@ -749,7 +749,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		if (!isSeaworthy(*pUnit)) // Menfolk
 		{
 			szString.append(NEWLINE);
-			szString.append(gDLL->getText("TXT_KEY_MENFOLK_SHIP_DAMAGED_HELP", getOceanMinHealth()));
+			szString.append(gDLL->getText("TXT_KEY_MENFOLK_SHIP_DAMAGED_HELP", getOceanMinHealth(*pUnit)));
 		}
 		const int iHealGold = pUnit->getHealGoldTotal(pUnit->plot());
 		if (iHealGold > 0)

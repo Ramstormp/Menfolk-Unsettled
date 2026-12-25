@@ -3040,7 +3040,7 @@ class CvMainInterface:
 		pPlayer = gc.getActivePlayer()
 		iOwed = 0
 		if CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp() and not CyEngine().isGlobeviewUp() and gc.getGame().getActivePlayer() >= 0:
-			iOwed = pPlayer.getSoldierPayInfo(0)
+			iOwed = pPlayer.getSoldierPayInfo(6)
 		# what was promised to the king, below that
 		iCrown = 0
 		if CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp() and not CyEngine().isGlobeviewUp() and gc.getGame().getActivePlayer() >= 0:
@@ -3054,8 +3054,8 @@ class CvMainInterface:
 				szText = u"<color=255,220,90>" + szText + u"</color>"
 			iY = 42
 			if iOwed > 0:
-				iY = 67
-			screen.setText("CrownDebtText", "Background", self.setFontSize(szText, 1), CvUtil.FONT_LEFT_JUSTIFY, 17, iY, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, CROWN_DEBT, -1)
+				iY = 62
+			screen.setText("CrownDebtText", "Background", self.setFontSize(szText, -1), CvUtil.FONT_LEFT_JUSTIFY, 17, iY, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, CROWN_DEBT, -1)
 			screen.show("CrownDebtText")
 		else:
 			screen.hide("CrownDebtText")
@@ -3068,7 +3068,7 @@ class CvMainInterface:
 			szText = u"<color=255,110,90>" + szText + u"</color>"
 		elif iWait >= pPlayer.getSoldierPayInfo(4) - 3:
 			szText = u"<color=255,220,90>" + szText + u"</color>"
-		screen.setText("SoldierPayText", "Background", self.setFontSize(szText, 1), CvUtil.FONT_LEFT_JUSTIFY, 17, 42, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, SOLDIER_PAY, -1)
+		screen.setText("SoldierPayText", "Background", self.setFontSize(szText, -1), CvUtil.FONT_LEFT_JUSTIFY, 17, 42, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, SOLDIER_PAY, -1)
 		screen.show("SoldierPayText")
 
 	# Will update the selection Data Strings
