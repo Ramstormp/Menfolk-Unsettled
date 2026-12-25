@@ -383,6 +383,27 @@ int CyPlayer::getCrownDebtInfo(int iInfo)
 {
 	return m_pPlayer ? m_pPlayer->getCrownDebtInfo(iInfo) : 0;
 }
+int CyPlayer::getNumSeaPlaces()
+{
+	return m_pPlayer ? m_pPlayer->getNumSeaPlaces() : 0;
+}
+CyPlot* CyPlayer::getSeaPlacePlot(int iIndex)
+{
+	return new CyPlot(m_pPlayer ? m_pPlayer->getSeaPlacePlot(iIndex) : NULL);
+}
+std::wstring CyPlayer::getSeaPlaceNameAt(int iX, int iY)
+{
+	const CvPlot* pPlot = GC.getMap().plot(iX, iY);
+	return m_pPlayer != NULL && pPlot != NULL ? std::wstring(m_pPlayer->getSeaPlaceName(m_pPlayer->findSeaPlace(*pPlot)).c_str()) : std::wstring();
+}
+void CyPlayer::setSeaPlace(int iX, int iY, std::wstring szName)
+{
+	const CvPlot* pPlot = GC.getMap().plot(iX, iY);
+	if (m_pPlayer != NULL && pPlot != NULL)
+	{
+		m_pPlayer->setSeaPlace(*pPlot, CvWString(szName));
+	}
+}
 int CyPlayer::getGold()
 {
 	return m_pPlayer ? m_pPlayer->getGold() : -1;

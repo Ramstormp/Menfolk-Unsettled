@@ -3186,6 +3186,22 @@
 		<English>We have got hold of a treasure map! A treasure of about %d1[ICON_GOLD] is buried at the place marked on the map. Send a buccaneer to dig it up.</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SEA_PLACE</Tag>
+		<English>Name this place at sea</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SEA_PLACE_HELP</Tag>
+		<English>Gives the tile a name and a sign on the map. All your ships can then choose it in their list of destinations, also when they leave Europe, Africa or Port Royal.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SEA_PLACE_ASK</Tag>
+		<English>What is the name of this place at sea? Leave it empty to have no name here.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SEA_PLACE_DEFAULT</Tag>
+		<English>Anchorage %d1</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_SIGN</Tag>
 		<English>Buried treasure</English>
 	</TEXT>

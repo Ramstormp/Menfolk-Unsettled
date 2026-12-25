@@ -147,6 +147,7 @@ class CvEventManager:
 			CvUtil.EventEditCity : ('EditCity', self.__eventEditCityApply, self.__eventEditCityBegin),
 			CvUtil.EventPlaceObject : ('PlaceObject', self.__eventPlaceObjectApply, self.__eventPlaceObjectBegin),
 			CvUtil.EventAwardGold: ('AwardGold', self.__EventAwardGoldApply, self.__EventAwardGoldBegin),
+			CvUtil.EventNameSeaPlace : ('NameSeaPlace', self.__eventNameSeaPlaceApply, self.__eventNameSeaPlaceBegin), # Menfolk
 			CvUtil.EventEditUnitName : ('EditUnitName', self.__eventEditUnitNameApply, self.__eventEditUnitNameBegin),
 			CvUtil.EventWBAllPlotsPopup : ('WBAllPlotsPopup', self.__eventWBAllPlotsPopupApply, self.__eventWBAllPlotsPopupBegin),
 			CvUtil.EventWBLandmarkPopup : ('WBLandmarkPopup', self.__eventWBLandmarkPopupApply, self.__eventWBLandmarkPopupBegin),
@@ -1194,6 +1195,33 @@ class CvEventManager:
 		if (len(newName) > 25):
 			newName = newName[:25]
 		unit.setName(newName)
+
+	# Menfolk: the name of a place at sea, for the lists of destinations of the ships (CvSeaPlaces.cpp)
+	def __eventNameSeaPlaceBegin(self, argsList):
+		iX, iY = argsList
+		player = gc.getPlayer(gc.getGame().getActivePlayer())
+		szName = player.getSeaPlaceNameAt(iX, iY)
+		if (len(szName) == 0):
+			szName = localText.getText("TXT_KEY_MENFOLK_SEA_PLACE_DEFAULT", (player.getNumSeaPlaces() + 1, ))
+		popup = CyPopup(CvUtil.EventNameSeaPlace, EventContextTypes.EVENTCONTEXT_ALL, True)
+		popup.setUserData((iX, iY))
+		popup.setBodyString(localText.getText("TXT_KEY_MENFOLK_SEA_PLACE_ASK", ()), CvUtil.FONT_CENTER_JUSTIFY)
+		popup.createEditBox(szName, 0)
+		popup.setEditBoxMaxCharCount(25, 25, 0)
+		popup.launch(True, PopupStates.POPUPSTATE_IMMEDIATE)
+
+	def __eventNameSeaPlaceApply(self, playerID, userData, popupReturn):
+		iX, iY = userData
+		player = gc.getPlayer(playerID)
+		szOld = player.getSeaPlaceNameAt(iX, iY)
+		player.setSeaPlace(iX, iY, popupReturn.getEditBoxString(0).strip()[:25])
+		szNew = player.getSeaPlaceNameAt(iX, iY)
+		if (playerID == gc.getGame().getActivePlayer()):
+			pPlot = CyMap().plot(iX, iY)
+			if (len(szOld) > 0):
+				CyEngine().removeSign(pPlot, playerID)
+			if (len(szNew) > 0):
+				CyEngine().addSign(pPlot, playerID, szNew)
 
 	def __eventWBAllPlotsPopupBegin(self, argsList):
 		CvScreensInterface.getWorldBuilderScreen().allPlotsCB()

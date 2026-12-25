@@ -211,6 +211,12 @@ public:
 	void doCrownDebt();
 	int getCrownDebt() const { return m_iCrownDebt; }
 	int getCrownDebtInfo(int iInfo) const; // for Python
+
+	int getNumSeaPlaces() const; // Menfolk: see CvSeaPlaces.cpp
+	CvPlot* getSeaPlacePlot(int iIndex) const;
+	CvWString getSeaPlaceName(int iIndex) const;
+	int findSeaPlace(const CvPlot& kPlot) const; // -1 if it has no name
+	void setSeaPlace(const CvPlot& kPlot, const CvWString& szName);
 	void NBMOD_IncreaseMaxTaxRate(); // Steuergrenze anheben
     void NBMOD_DecreaseMaxTaxRate(); // Steuergrenze senken
 	//Ende ray10
@@ -1089,6 +1095,8 @@ protected:
 	int m_iMaxTaxRate;
 	int m_iCrownDebt; // Menfolk: promised to the king, see CvCrownDebt.cpp
 	int m_iCrownDebtTurns;
+	std::vector<int> m_aiSeaPlacePlots; // Menfolk
+	std::vector<CvWString> m_aszSeaPlaceNames;
 	void endCrownDebt();
 
 	int NBMOD_GetNewTaxRate(int iWantedTax) const;

@@ -346,6 +346,8 @@ enum SavegameVariableTypes
 	PlayerSave_TradePostMestizoThresholdMultiplier,
 	PlayerSave_CrownDebt, // Menfolk
 	PlayerSave_CrownDebtTurns, // Menfolk
+	PlayerSave_SeaPlacePlots, // Menfolk
+	PlayerSave_SeaPlaceNames, // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 
 	NUM_SAVE_ENUM_VALUES,
@@ -570,6 +572,8 @@ const char* getSavedEnumNamePlayer(SavegameVariableTypes eType)
 	case PlayerSave_TradePostMestizoThresholdMultiplier: return "PlayerSave_TradePostMestizoThresholdMultiplier";
 	case PlayerSave_CrownDebt: return "PlayerSave_CrownDebt"; // Menfolk
 	case PlayerSave_CrownDebtTurns: return "PlayerSave_CrownDebtTurns"; // Menfolk
+	case PlayerSave_SeaPlacePlots: return "PlayerSave_SeaPlacePlots"; // Menfolk
+	case PlayerSave_SeaPlaceNames: return "PlayerSave_SeaPlaceNames"; // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 	}
 	FAssertMsg(0, "Missing case");
@@ -734,6 +738,8 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 	m_em_iTradePostMestizoThresholdMultiplier.reset();
 	m_iCrownDebt = 0; // Menfolk
 	m_iCrownDebtTurns = 0;
+	m_aiSeaPlacePlots.clear(); // Menfolk
+	m_aszSeaPlaceNames.clear();
 	// WTP, Schmiddie, Trade Post Mestizo - END
 	m_em_iProfessionEquipmentModifier.reset();
 	m_em_iTraitCount.reset();
@@ -1009,6 +1015,8 @@ void CvPlayer::read(CvSavegameReader reader)
 		case PlayerSave_TradePostMestizoThresholdMultiplier: reader.Read(m_em_iTradePostMestizoThresholdMultiplier); break;
 		case PlayerSave_CrownDebt: reader.Read(m_iCrownDebt); break; // Menfolk
 		case PlayerSave_CrownDebtTurns: reader.Read(m_iCrownDebtTurns); break; // Menfolk
+		case PlayerSave_SeaPlacePlots: reader.Read(m_aiSeaPlacePlots); break; // Menfolk
+		case PlayerSave_SeaPlaceNames: reader.Read(m_aszSeaPlaceNames); break; // Menfolk
 		// WTP, Schmiddie, Trade Post Mestizo - END
 		case PlayerSave_ProfessionEquipmentModifier: reader.Read(m_em_iProfessionEquipmentModifier); break;
 		case PlayerSave_TraitCount: reader.Read(m_em_iTraitCount); break;
@@ -1305,6 +1313,8 @@ void CvPlayer::write(CvSavegameWriter writer)
 	writer.Write(PlayerSave_TradePostMestizoThresholdMultiplier, m_em_iTradePostMestizoThresholdMultiplier);
 	writer.Write(PlayerSave_CrownDebt, m_iCrownDebt, 0); // Menfolk
 	writer.Write(PlayerSave_CrownDebtTurns, m_iCrownDebtTurns, 0); // Menfolk
+	writer.Write(PlayerSave_SeaPlacePlots, m_aiSeaPlacePlots); // Menfolk
+	writer.Write(PlayerSave_SeaPlaceNames, m_aszSeaPlaceNames); // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 	writer.Write(PlayerSave_ProfessionEquipmentModifier, m_em_iProfessionEquipmentModifier);
 	writer.Write(PlayerSave_TraitCount, m_em_iTraitCount);

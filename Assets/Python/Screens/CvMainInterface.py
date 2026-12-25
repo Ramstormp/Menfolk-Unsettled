@@ -2425,7 +2425,7 @@ class CvMainInterface:
 			if pHeadSelectedCity:
 				iPlotSize = self.getCityPlotSize(pHeadSelectedCity)
 				self.drawTown(pHeadSelectedCity)
-			ButtonSize = iPlotSize * 94 / 100
+			ButtonSize = min(iPlotSize * 94 / 100, self.getPlotPeople()) # (with few and large plots the colonists do not grow with them)
 
 			self.applyCityView()
 			if (pHeadSelectedCity.getPopulation() == 0): # TAC abandon city
@@ -3938,8 +3938,8 @@ class CvMainInterface:
 			# as large as they would be without that
 			iFirstBar = iAreaY + iBackPitch + iBack * 15 / 100 - yResolution * 11 / 1000 # (a little up, close to the top row)
 			iLastBar = iAreaY + iBarRows * (iBackPitch + iBar) + iGoodsRows * iPitch + iBest * 15 / 100
-			iPeopleBack = iBack * 80 / 100
-			iPeople = iBest * 80 / 100
+			iPeopleBack = iBack * 89 / 100
+			iPeople = iBest * 89 / 100
 			iRowStep = (iLastBar - iFirstBar) / max(1, iBarRows + iGoodsRows - 1)
 			iBest = min(iBest, iRowStep * 94 / 100)
 			iBack = min(iBack, iBest * 94 / 100)
@@ -3956,6 +3956,16 @@ class CvMainInterface:
 				self.placeTownBuilding(aiGoods[i], iAreaX + (i % iGoodsColumns) * iStep + (iStep - iBest - iSide) / 2, iFirstBar + (iBarRows + i / iGoodsColumns) * iRowStep - iBest * 87 / 100, iBest, iPeople)
 				if i >= iGoodsColumns:
 					self.dTownAbove[aiGoods[i]] = aiGoods[i - iGoodsColumns]
+
+	# Menfolk: the largest height of the colonists on the plots of the large map, a little more than that of the people in front of the buildings
+	def getPlotPeople( self ):
+		iPeople = 0
+		for iSpecial in self.dTownPeople.keys():
+			if self.abTownWork[iSpecial]:
+				iPeople = max(iPeople, self.dTownPeople[iSpecial])
+		if iPeople == 0:
+			return yResolution
+		return iPeople * 120 / 100
 
 	# Menfolk: width of the column with the goods beside a building
 	def getGoodsColumn( self ):
@@ -4162,12 +4172,15 @@ class CvMainInterface:
 					self.drawFreePlotGoods(screen, pPlot, szPlot, aiLandGoods, iCellX, iCellY, iCell, HideList)
 				continue
 
-			iFigure = iCell * 46 / 100
+			iFigureHeight = min(iCell - 6, self.getPlotPeople() * 88 / 100) # (standing at the lower edge)
+			iFigure = min(iCell * 46 / 100, iFigureHeight / 2)
+			iFigureX = iCellX + 2 + (iCell * 46 / 100 - iFigure) / 2
+			iFigureY = iCellY + iCell - 4 - iFigureHeight
 			szName = "CityLandWorker" + szPlot
-			screen.addDragableButton(szName, pUnit.getFullLengthIcon(), "", iCellX + 2, iCellY + 2, iFigure, iCell - 6, WidgetTypes.WIDGET_CITIZEN, pUnit.getID(), -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+			screen.addDragableButton(szName, pUnit.getFullLengthIcon(), "", iFigureX, iFigureY, iFigure, iFigureHeight, WidgetTypes.WIDGET_CITIZEN, pUnit.getID(), -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 			HideList.append(szName)
 			if self.isMarkedUnit(pUnit):
-				self.drawMark(screen, "", iCellX + 4, iCellY + 4, iFigure - 4, iCell - 10, HideList, "Small")
+				self.drawMark(screen, "", iFigureX + 2, iFigureY + 2, iFigure - 4, iFigureHeight - 4, HideList, "Small")
 			if not bBoxes:
 				continue
 

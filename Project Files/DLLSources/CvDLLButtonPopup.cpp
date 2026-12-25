@@ -1668,6 +1668,14 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 				}
 			}
 		}
+		else if (pPopupReturn->getButtonClicked() <= -100) // Menfolk: a named place at sea
+		{
+			const CvPlot* pPlace = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getSeaPlacePlot(-100 - pPopupReturn->getButtonClicked());
+			if (pPlace != NULL)
+			{
+				gDLL->sendPushMission(info.getData1(), MISSION_MOVE_TO, pPlace->getX_INLINE(), pPlace->getY_INLINE(), 0, false);
+			}
+		}
 		else if (pPopupReturn->getButtonClicked() == -4) //port royal
 		{
 			CvUnit* pUnit = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getUnit(info.getData1());
@@ -4721,6 +4729,29 @@ bool CvDLLButtonPopup::launchGotoMenuPopup(CvPopup* pPopup, CvPopupInfo &info)
 			}
 		}
 	}
+
+	// Menfolk: the named places at sea - START
+	if (pUnit->getDomainType() == DOMAIN_SEA)
+	{
+		for (int i = 0; i < kPlayer.getNumSeaPlaces(); ++i)
+		{
+			CvPlot* const pPlace = kPlayer.getSeaPlacePlot(i);
+			if (pPlace == NULL || pPlace == pUnit->plot())
+			{
+				continue;
+			}
+			KmodPathFinder alt_finder;
+			alt_finder.SetSettings(pUnit->getGroup());
+			if (alt_finder.GeneratePath(pPlace))
+			{
+				const CvWString szName = kPlayer.getSeaPlaceName(i);
+				gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, L"  " + gDLL->getText("TXT_KEY_COMMAND_GOTO_MENU_SELECTION", szName.GetCString(), alt_finder.GetPathTurns()),
+					GC.getCommandInfo(COMMAND_NAME_SEA_PLACE).getButton(), -100 - i, WIDGET_GENERAL, pUnit->getID(), -1);
+				bValid = true;
+			}
+		}
+	}
+	// Menfolk: the named places at sea - END
 
 	if (!bValid)
 	{

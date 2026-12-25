@@ -43,6 +43,7 @@
 #include "CvTownVisit.h" // Menfolk
 #include "CvPorters.h" // Menfolk
 #include "CvBuriedTreasure.h" // Menfolk
+#include "CvSeaPlaces.h" // Menfolk
 /* // Ramstormp, PTSD, Tactics
 // --- single-child promotion cache (local to this .cpp) ---
 static std::vector<PromotionTypes> s_singleChildPromotionMap;
@@ -3435,6 +3436,9 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 	case COMMAND_DIG_TREASURE: // Menfolk
 		return CvBuriedTreasure::canDig(*this, bTestVisible);
 
+	case COMMAND_NAME_SEA_PLACE: // Menfolk
+		return CvSeaPlaces::canName(*this, bTestVisible);
+
 	case COMMAND_ALLOW_DIRECT_PATH:
 		if (!USE_CLASSIC_MOVEMENT_SYSTEM && isGroupHead() && !isAllowDirectPath())
 		{
@@ -4047,6 +4051,10 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 
 		case COMMAND_DIG_TREASURE: // Menfolk
 			CvBuriedTreasure::dig(*this);
+			break;
+
+		case COMMAND_NAME_SEA_PLACE: // Menfolk
+			CvSeaPlaces::askName(*this);
 			break;
 
 		case COMMAND_ALLOW_DIRECT_PATH:

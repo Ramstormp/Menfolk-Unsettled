@@ -782,7 +782,9 @@ class CvPortRoyalScreen:
 					if (inputClass.getFunctionName() == "DialogTable") :
 						if (not transport.isNone()) and transport.getUnitTravelState() != UnitTravelStates.UNIT_TRAVEL_STATE_FROM_PORT_ROYAL:
 							pCity, pPlot = self.CityPlotList[index][0], self.CityPlotList[index][1]
-							if pCity != None:
+							if pCity == None: # Menfolk: a named place at sea
+								self.sailToSeaPlace(inputClass.getData2(), pPlot, self.CityPlotList[index][2])
+							else:
 								if pPlot == None:
 									pPlot = self.getBestCityPlot(pCity.plot()) 
 									self.CityPlotList[index] = [pCity, pPlot]
@@ -1039,12 +1041,25 @@ class CvPortRoyalScreen:
 			screen.appendTableRow("DialogTable")
 			screen.setTableRowHeight("DialogTable", iI, 32)
 			screen.setTableText("DialogTable", 0, iI, u"%d" % iI, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
-			screen.setTableText("DialogTable", 1, iI, u"%s" % pCity.getName(), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
-			screen.setTableText("DialogTable", 2, iI, self.getTradeRouteIcon(pCity, pTransport), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+			if pCity == None: # Menfolk: a named place at sea
+				szName = player.getSeaPlaceNameAt(item[2].getX(), item[2].getY())
+				szIcon = u""
+			else:
+				szName = pCity.getName()
+				szIcon = self.getTradeRouteIcon(pCity, pTransport)
+			screen.setTableText("DialogTable", 1, iI, u"%s" % szName, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+			screen.setTableText("DialogTable", 2, iI, szIcon, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 			screen.setImageButtonAt("DialogTable" + str(iI), "DialogTable", "", 0, iI * 32, self.DIALOG_TABLE_W, 32, WidgetTypes.WIDGET_GENERAL, self.SAIL_EXEC, iUnit)
 			iI += 1
 		
 		
+	# Menfolk: the ship arrives at pArrival, the plot at the edge of the ocean nearest to the place, and goes on from there
+	def sailToSeaPlace(self, iUnit, pArrival, pPlace):
+		if pArrival.getX() != pPlace.getX() or pArrival.getY() != pPlace.getY():
+			CyMessageControl().sendApplyEvent(CvUtil.EventDoEuropeScreen, EventContextTypes.EVENTCONTEXT_ALL, (SEND_TO_NEW_WORLD_CITY, iUnit, pArrival.getX(), pArrival.getY(), pPlace.getX(), pPlace.getY(), -1, -1, -1))
+		self.sailToEastOrWest(iUnit, pArrival)
+
+
 	def sailToEastOrWest(self, iUnit, pPlot):
 		CyMessageControl().sendApplyEvent(CvUtil.EventDoEuropeScreen, EventContextTypes.EVENTCONTEXT_ALL, (SEND_TO_EAST_OR_WEST, iUnit, pPlot.getX(), pPlot.getY(), -1, -1, -1, -1, -1))
 		CyMessageControl().sendDoCommand(iUnit, CommandTypes.COMMAND_SAIL_TO_PORT_ROYAL, UnitTravelStates.UNIT_TRAVEL_STATE_FROM_PORT_ROYAL, -1, False)
@@ -1158,6 +1173,9 @@ class CvPortRoyalScreen:
 		player = gc.getPlayer(gc.getGame().getActivePlayer())
 		index = self.getCityByTableRow(iRow)
 		pCity = self.CityPlotList[index][0]
+		if pCity == None: # Menfolk: a named place at sea
+			self.showPreview(index, self.CityPlotList[index][2])
+			return
 		iX = self.BOX_X
 		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary START
 		iY = self.BOX_Y
@@ -1183,11 +1201,16 @@ class CvPortRoyalScreen:
 			## R&R, Robert Surcouf,  Multiple rows of Yields if necessary END
 		screen.setLabelAt("DialogWarehouse", "DialogBackground", u"<font=4>" + localText.getText("TXT_KEY_EU_WAREHOUSE_INFO", (pCity.getName(), pCity.getMaxYieldCapacity())) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.BOX_X, self.BOX_Y - self.STANDARD_MARGIN, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1) 
 	
-		#city preview	
+		self.showPreview(index, pCity.plot())
+
+
+	def showPreview(self, index, pPlot):
+		screen = self.getScreen()
+		player = gc.getPlayer(gc.getGame().getActivePlayer())
 		if sdToolKit.sdGetVal('komaScreens', player.getID(), 'PreviewMode') == "INTERFACE_DOMESTIC_ADVISOR":
 			szName = "DialogImage" + str(index)
 			if not szName in self.PreviewPlotList:
-				screen.addPlotGraphicGFC(szName, self.DIALOG_X + self.MAP_X, self.DIALOG_Y + self.MAP_Y, self.MAP_SIZE, self.MAP_SIZE, pCity.plot(), 350, True, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.addPlotGraphicGFC(szName, self.DIALOG_X + self.MAP_X, self.DIALOG_Y + self.MAP_Y, self.MAP_SIZE, self.MAP_SIZE, pPlot, 350, True, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				screen.setLabelAt(szName + "Label", szName, u"<font=4>" + localText.getText("TXT_KEY_EU_SAIL", ()) + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.MAP_SIZE / 2, self.STANDARD_MARGIN * 3 / 2, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				self.createBorder(0, 0, self.MAP_SIZE, self.MAP_SIZE, self.BORDER_SIZE, szName, True)
 				self.PreviewPlotList.append(szName)
@@ -1290,6 +1313,14 @@ class CvPortRoyalScreen:
 				elif unit.getGroup().generatePath(plotWest, city.plot(), 0, False, None):
 					self.CityPlotList.append([city, None])
 			(city, iter) = player.nextCity(iter, False)
+
+		# Menfolk: the named places at sea: no colony, the plot of arrival, the place
+		for i in range(player.getNumSeaPlaces()):
+			pPlace = player.getSeaPlacePlot(i)
+			if not pPlace.isNone():
+				pArrival = unit.findEuropeArrivalPlot(pPlace)
+				if not pArrival.isNone():
+					self.CityPlotList.append([None, pArrival, pPlace])
 	
 	
 	def getCenterPlot (self):
@@ -1403,7 +1434,15 @@ class CvPortRoyalScreen:
 			direction = localText.getText("TXT_KEY_EU_SAIL_EAST", ())
 		else:
 			direction = localText.getText("TXT_KEY_EU_SAIL_WEST", ())
-		if (nextCityName == ""):
+		# Menfolk: a named place at sea
+		szPlace = u""
+		if player.getUnit(iUnit).getUnitTravelState() == UnitTravelStates.UNIT_TRAVEL_STATE_FROM_PORT_ROYAL:
+			if player.getUnit(iUnit).getGroup().getLengthMissionQueue() >= 1:
+				plot = player.getUnit(iUnit).getGroup().lastMissionPlot()
+			szPlace = player.getSeaPlaceNameAt(plot.getX(), plot.getY())
+		if (len(szPlace) > 0):
+			nextCity = localText.getText("TXT_KEY_EU_TO_CITY", (szPlace, ()))
+		elif (nextCityName == ""):
 			nextCity = u""
 		elif player.getUnit(iUnit).getGroup().getLengthMissionQueue() >= 1 :
 			nextCityName = localText.getText("%s1", (player.getUnit(iUnit).getGroup().lastMissionPlot().getPlotCity().getName(), ()))

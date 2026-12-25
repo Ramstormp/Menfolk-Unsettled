@@ -33,6 +33,12 @@ def markBuriedTreasure(argsList):
 		CyEngine().removeSign(pPlot, iPlayer)
 	return 0
 
+# Menfolk: the window for the name of a place at sea (CvSeaPlaces.cpp)
+def nameSeaPlace(argsList):
+	iX, iY = argsList
+	CvEventInterface.beginEvent(CvUtil.EventNameSeaPlace, (iX, iY))
+	return 0
+
 def isVictoryTest():
 	#CvUtil.pyPrint( "CvGameInterface.isVictoryTest" )
 	return gameUtils().isVictoryTest()

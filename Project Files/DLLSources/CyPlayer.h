@@ -125,6 +125,10 @@ public:
 	int getGold();
 	int getSoldierPayInfo(int iInfo); // Menfolk
 	int getCrownDebtInfo(int iInfo); // Menfolk
+	int getNumSeaPlaces(); // Menfolk
+	CyPlot* getSeaPlacePlot(int iIndex);
+	std::wstring getSeaPlaceNameAt(int iX, int iY);
+	void setSeaPlace(int iX, int iY, std::wstring szName);
 	void setGold(int iNewValue);
 	void changeGold(int iChange);
 	int getAdvancedStartPoints();
