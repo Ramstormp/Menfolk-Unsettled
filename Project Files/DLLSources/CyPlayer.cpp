@@ -401,7 +401,7 @@ void CyPlayer::setSeaPlace(int iX, int iY, std::wstring szName)
 	const CvPlot* pPlot = GC.getMap().plot(iX, iY);
 	if (m_pPlayer != NULL && pPlot != NULL)
 	{
-		m_pPlayer->setSeaPlace(*pPlot, CvWString(szName));
+		pointer(CREATE_ASSERT_DATA)->setSeaPlace(*pPlot, CvWString(szName));
 	}
 }
 int CyPlayer::getGold()
