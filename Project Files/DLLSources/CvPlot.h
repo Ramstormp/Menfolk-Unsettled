@@ -120,7 +120,8 @@ public:
 	bool isVisibleWorked() const;
 	bool isWithinTeamCityRadius(TeamTypes eTeam, PlayerTypes eIgnorePlayer = NO_PLAYER) const;
 
-	DllExport bool isLake() const;
+	DllExport bool isLake() const; // only for the game engine, use isLakeTerrain
+	bool isLakeTerrain() const;
 
 	bool isRiverMask() const;
 	DllExport bool isRiverCrossingFlowClockwise(DirectionTypes eDirection) const;
@@ -644,6 +645,8 @@ protected:
 	EnumMap<BuildTypes, short> m_em_iBuildProgress;
 
 	CvFeature* m_pFeatureSymbol;
+	CvFeature* m_pCurrentSymbol; // Menfolk: CvRiverCurrent
+	CvFeature* m_pSwirlSymbol;
 	CvRoute* m_pRouteSymbol;
 	CvRiver* m_pRiverSymbol;
 	CvFlagEntity* m_pFlagSymbol;

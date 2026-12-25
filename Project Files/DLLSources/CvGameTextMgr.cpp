@@ -2981,7 +2981,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		//WTP, ray, Lakes - START
 		//not needed anymore, because we have Terrain Lake
 		/*
-		if (pPlot->isLake())
+		if (pPlot->isLakeTerrain())
 		{
 			szString.append(NEWLINE);
 			szString.append(gDLL->getText("TXT_KEY_PLOT_FRESH_WATER_LAKE"));
@@ -3342,7 +3342,7 @@ void CvGameTextMgr::setCityPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 	//WTP, ray, Lakes - START
 	//not needed anymore, because we have Terrain Lake
 	/*
-	if (pPlot->isLake())
+	if (pPlot->isLakeTerrain())
 	{
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_PLOT_FRESH_WATER_LAKE"));

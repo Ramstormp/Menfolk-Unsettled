@@ -65,7 +65,7 @@ bool CyPlot::isWithinTeamCityRadius(int /*TeamTypes*/ eTeam, int /*PlayerTypes*/
 }
 bool CyPlot::isLake()
 {
-	return m_pPlot ? m_pPlot->isLake() : false;
+	return m_pPlot ? m_pPlot->isLakeTerrain() : false;
 }
 bool CyPlot::isRiverSide()
 {

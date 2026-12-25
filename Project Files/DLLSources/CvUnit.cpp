@@ -650,7 +650,7 @@ static bool isValidWTPShipwreckSpawnPlot(CvPlot* pPlot)
 		return false;
 	}
 
-	if (pPlot->isLake())
+	if (pPlot->isLakeTerrain())
 	{
 		return false;
 	}

@@ -1,6 +1,7 @@
 // plot.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvRiverCurrent.h"
 #include "CvContentLimit.h" // Menfolk
 #include "CvPlot.h"
 #include "CvCity.h"
@@ -199,6 +200,8 @@ void CvPlot::setUnitVisibilityBonusCache()
 CvPlot::CvPlot()
 {
 	m_pFeatureSymbol = NULL;
+	m_pCurrentSymbol = NULL;
+	m_pSwirlSymbol = NULL;
 	m_pPlotBuilder = NULL;
 	m_pRouteSymbol = NULL;
 	m_pRiverSymbol = NULL;
@@ -240,6 +243,9 @@ void CvPlot::uninit()
 	SAFE_DELETE_ARRAY(m_szScriptData);
 
 	gDLL->getFeatureIFace()->destroy(m_pFeatureSymbol);
+	gDLL->getFeatureIFace()->destroy(m_pCurrentSymbol);
+	gDLL->getFeatureIFace()->destroy(m_pSwirlSymbol);
+	CvRiverCurrent::setDirty();
 	gDLL->getPlotBuilderIFace()->destroy(m_pPlotBuilder);
 	gDLL->getRouteIFace()->destroy(m_pRouteSymbol);
 	gDLL->getRiverIFace()->destroy(m_pRiverSymbol);
@@ -295,6 +301,7 @@ void CvPlot::setupGraphical()
 
 	updateSymbols();
 	updateFeatureSymbol(false, false);
+	CvRiverCurrent::update(*this, m_pCurrentSymbol, m_pSwirlSymbol); // Menfolk
 	updateRiverSymbol();
 	updateMinimapColor();
 
@@ -1261,7 +1268,13 @@ bool CvPlot::isWithinTeamCityRadius(TeamTypes eTeam, PlayerTypes eIgnorePlayer) 
 }
 
 
+// Menfolk: the engine draws surf along the coasts of the sea, large rivers have a current instead (CvRiverCurrent)
 bool CvPlot::isLake() const
+{
+	return isLakeTerrain() || getTerrainType() == TERRAIN_LARGE_RIVERS;
+}
+
+bool CvPlot::isLakeTerrain() const
 {
 	//WTP, ray, Lakes - START
 	// all of this is now unnecessary, since we have the Terrain Lake
@@ -3463,7 +3476,7 @@ void CvPlot::calculateCanalValue()
 			{
 				for (int iJ = iI + 1; iJ < iPlotsFound; ++iJ)
 				{
-					if(!apPlotsToCheck[iI]->isLake() || !apPlotsToCheck[iJ]->isLake())
+					if(!apPlotsToCheck[iI]->isLakeTerrain() || !apPlotsToCheck[iJ]->isLakeTerrain())
 					{
 						int iDistance = GC.getMap().calculatePathDistance(apPlotsToCheck[iI], apPlotsToCheck[iJ]);
 						if(iDistance == -1)
@@ -5003,7 +5016,7 @@ void CvPlot::setArea(int iNewValue)
 
 	if (getArea() != iNewValue)
 	{
-		bOldLake = isLake();
+		bOldLake = isLakeTerrain();
 
 		if (area() != NULL)
 		{
@@ -6214,6 +6227,17 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 			//gDLL->getEngineIFace()->SetDirty(GlobeTexture_DIRTY_BIT, true);
 
 			updateFeatureSymbol();
+			// Menfolk: the river may flow another way now
+			CvRiverCurrent::setDirty();
+			updateFeatureSymbolVisibility();
+			for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; ++iDirection)
+			{
+				CvPlot* pNextPlot = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iDirection);
+				if (pNextPlot != NULL)
+				{
+					pNextPlot->updateFeatureSymbolVisibility();
+				}
+			}
 			setLayoutDirty(true);
 			updateRouteSymbol(false, true);
 			updateRiverSymbol(false, true);
@@ -8744,6 +8768,8 @@ void CvPlot::updateFeatureSymbolVisibility()
 	{
 		return;
 	}
+
+	CvRiverCurrent::update(*this, m_pCurrentSymbol, m_pSwirlSymbol); // Menfolk
 
 	if (m_pFeatureSymbol != NULL)
 	{

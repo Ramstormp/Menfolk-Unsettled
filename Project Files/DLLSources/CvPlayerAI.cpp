@@ -3027,7 +3027,7 @@ int CvPlayerAI::AI_foundValueNative(int iX, int iY, bool allowSettleOnBonus) con
 		CvPlot* pLoopPlot = plotDirection(iX, iY, (DirectionTypes)iDirection);
 		if (pLoopPlot != NULL)
 		{
-			if (pLoopPlot->isWater() && !pLoopPlot->isLake())
+			if (pLoopPlot->isWater() && !pLoopPlot->isLakeTerrain())
 			{
 				iWaterCount++;
 			}

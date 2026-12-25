@@ -2957,4 +2957,12 @@
 		<Tag>TXT_KEY_MENFOLK_NO_MOVES_TO_JOIN</Tag>
 		<English>[COLOR_WARNING_TEXT]Needs movement left to join the colony[COLOR_REVERT]</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RIVER_CURRENT</Tag>
+		<English>River Current</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RIVER_CURRENT_PEDIA</Tag>
+		<English>The water of a large river on its way to the sea.</English>
+	</TEXT>
 </Civ4GameText>
