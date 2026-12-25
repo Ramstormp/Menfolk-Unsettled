@@ -18,6 +18,7 @@ const short defaultMinOriginalStartDist = -1;
 const short defaultRiverCrossingCount = 0;
 const short defaultDistanceToOcean = 0; // value to skip saving for water plots. Actual default set in reset()
 const short defaultCrumbs = 0;
+const short defaultOutpostStock = 0; // Menfolk
 
 const int defaultCanalValue = 0;
 const int defaultChokeValue = 0;
@@ -113,6 +114,8 @@ enum SavegameVariableTypes
 
 	Save_NotCulture,
 
+	Save_OutpostStock, // Menfolk
+
 	NUM_SAVE_ENUM_VALUES,
 };
 
@@ -191,6 +194,7 @@ const char* getSavedEnumNamePlot(SavegameVariableTypes eType)
 	case Save_Units: return "Save_Units";
 
 	case Save_NotCulture: return "Save_NotCulture";
+	case Save_OutpostStock: return "Save_OutpostStock";
 	}
 	FAssertMsg(0, "Missing case");
 	return "";
@@ -213,6 +217,7 @@ void CvPlot::resetSavedData()
 	m_iRiverCrossingCount = defaultRiverCrossingCount;
 	m_iDistanceToOcean = defaultDistanceToOcean;
 	m_iCrumbs = defaultCrumbs;
+	m_iOutpostStock = defaultOutpostStock; // Menfolk
 
 	// Super Forts begin *canal* *choke*
 	m_iCanalValue = defaultCanalValue;
@@ -359,6 +364,7 @@ void CvPlot::read(CvSavegameReader reader)
 		// PlayerArrays
 		case Save_Culture                  : reader.Read(m_em_iCulture)                       ; break;
 		case Save_NotCulture               : reader.Read(m_em_bNotCulture)                    ; break;
+		case Save_OutpostStock:            reader.Read(m_iOutpostStock              ); break; // Menfolk
 		case Save_CultureRangeForts        : reader.Read(m_em_iCultureRangeForts)             ; break;
 		case Save_DangerMap                : reader.Read(m_em_iDangerMap)                     ; break;
 		case Save_FoundValue               : reader.Read(m_em_iFoundValue)                    ; break;
@@ -501,6 +507,7 @@ void CvPlot::write(CvSavegameWriter writer)
 	writer.Write(Save_DangerMap, m_em_iDangerMap);
 	writer.Write(Save_Culture, m_em_iCulture);
 	writer.Write(Save_NotCulture, m_em_bNotCulture);
+	writer.Write(Save_OutpostStock, m_iOutpostStock, defaultOutpostStock); // Menfolk
 	writer.Write(Save_CultureRangeForts, m_em_iCultureRangeForts);
 	writer.Write(Save_FoundValue, m_em_iFoundValue);
 	writer.Write(Save_PlayerCityRadiusCount, m_em_iPlayerCityRadiusCount);

@@ -161,6 +161,10 @@
             <bBuild>1</bBuild>
           </Build>
           <Build>
+            <BuildType>BUILD_OUTPOST</BuildType>
+            <bBuild>1</bBuild>
+          </Build>
+          <Build>
             <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
             <bBuild>1</bBuild>
           </Build>
@@ -987,6 +991,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -1683,6 +1691,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -2259,6 +2271,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -3024,6 +3040,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -3783,6 +3803,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -4617,6 +4641,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -5444,6 +5472,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -6235,6 +6267,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -7673,6 +7709,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -8280,6 +8320,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -8868,6 +8912,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -9478,6 +9526,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -10085,6 +10137,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -10673,6 +10729,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -11267,6 +11327,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -11858,6 +11922,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -12430,6 +12498,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -13018,6 +13090,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -13600,6 +13676,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -14186,6 +14266,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -14766,6 +14850,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -15354,6 +15442,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -15936,6 +16028,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -16527,6 +16623,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -17109,6 +17209,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -17697,6 +17801,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -18282,6 +18390,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -18859,6 +18971,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -19442,6 +19558,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -20019,6 +20139,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -20606,6 +20730,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -21186,6 +21314,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -21763,6 +21895,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -22347,6 +22483,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -22944,6 +23084,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -23528,6 +23672,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -24105,6 +24253,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -24690,6 +24842,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -25265,6 +25421,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -25846,6 +26006,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -26421,6 +26585,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -27002,6 +27170,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -27577,6 +27749,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -28158,6 +28334,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -28717,6 +28897,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -29283,6 +29467,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -29837,6 +30025,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -30446,6 +30638,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -30576,11 +30772,11 @@
             <YieldModifiers>
                 <YieldModifier>
                     <YieldType>YIELD_TOOLS</YieldType>
-                    <iYieldMod>133</iYieldMod>
+                    <iYieldMod>134</iYieldMod>
                 </YieldModifier>
                 <YieldModifier>
                     <YieldType>YIELD_BLADES</YieldType>
-                    <iYieldMod>133</iYieldMod>
+                    <iYieldMod>134</iYieldMod>
                 </YieldModifier>
             </YieldModifiers>
             <YieldDemands>
@@ -31050,6 +31246,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -31659,6 +31859,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -32262,6 +32466,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -32875,6 +33083,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -33478,6 +33690,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -34088,6 +34304,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -34691,6 +34911,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -35300,6 +35524,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -35906,6 +36134,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -36501,6 +36733,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -37739,6 +37975,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -38341,6 +38581,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -38940,6 +39184,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -39546,6 +39794,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -40156,6 +40408,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -40755,6 +41011,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -41368,6 +41628,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -41971,6 +42235,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -42580,6 +42848,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -43181,6 +43453,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -43740,6 +44016,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -44333,6 +44613,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -44934,6 +45218,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -45532,6 +45820,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -46141,6 +46433,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -46744,6 +47040,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -47353,6 +47653,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -47948,6 +48252,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -48549,6 +48857,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -49147,6 +49459,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -49742,6 +50058,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -50356,6 +50676,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -50989,6 +51313,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -51556,6 +51884,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -52134,6 +52466,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -52747,6 +53083,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -53357,6 +53697,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -58602,6 +58946,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -59128,6 +59476,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -59696,6 +60048,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -60204,6 +60560,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -60736,6 +61096,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -61262,6 +61626,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -61795,6 +62163,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -64003,6 +64375,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -64552,6 +64928,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -65069,6 +65449,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -65592,6 +65976,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -66178,6 +66566,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -66751,6 +67143,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -67330,6 +67726,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -67903,6 +68303,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -69617,6 +70021,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -70210,6 +70618,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -70790,6 +71202,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -71363,6 +71779,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -71946,6 +72366,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -72470,6 +72894,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -72991,6 +73419,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -74190,6 +74622,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -75779,6 +76215,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -76245,6 +76685,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -99476,6 +99920,10 @@
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
                     <BuildType>BUILD_REMOVE_JUNGLE</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
@@ -100040,6 +100488,10 @@
                 </Build>
                 <Build>
                     <BuildType>BUILD_MONASTERY</BuildType>
+                    <bBuild>1</bBuild>
+                </Build>
+                <Build>
+                    <BuildType>BUILD_OUTPOST</BuildType>
                     <bBuild>1</bBuild>
                 </Build>
                 <Build>
@@ -100683,6 +101135,157 @@
                     <bIsNotAllowed>1</bIsNotAllowed>
                 </ProfessionNotAllowed>
             </ProfessionsNotAllowed>
+        </UnitInfo>
+        <UnitInfo>
+            <Type>UNIT_OUTPOST_CART</Type>
+            <Class>UNITCLASS_OUTPOST_CART</Class>
+            <UniqueNames/>
+            <Special>NONE</Special>
+            <Capture>UNITCLASS_OUTPOST_CART</Capture>
+            <Combat>NONE</Combat>
+            <Domain>DOMAIN_LAND</Domain>
+            <DefaultUnitAI>UNITAI_WAGON</DefaultUnitAI>
+            <DefaultProfession>NONE</DefaultProfession>
+            <eEthnicity>NONE</eEthnicity>
+            <eCitizenStatus>NONE</eCitizenStatus>
+            <Invisible>NONE</Invisible>
+            <SeeInvisible>NONE</SeeInvisible>
+            <Description>TXT_KEY_UNIT_OUTPOST_CART</Description>
+            <Civilopedia>TXT_KEY_UNIT_OUTPOST_CART_PEDIA</Civilopedia>
+            <Strategy>TXT_KEY_UNIT_OUTPOST_CART_STRATEGY</Strategy>
+            <iTeachLevel>100</iTeachLevel>
+            <fNBMOD_REF_StrengthWeight>1.0</fNBMOD_REF_StrengthWeight>
+            <bGraphicalOnly>0</bGraphicalOnly>
+            <bNoBadGoodies>0</bNoBadGoodies>
+            <bOnlyDefensive>1</bOnlyDefensive>
+            <bNoCapture>0</bNoCapture>
+            <bQuickCombat>0</bQuickCombat>
+            <bRivalTerritory>1</bRivalTerritory>
+            <bMilitaryProduction>0</bMilitaryProduction>
+            <bFound>0</bFound>
+            <bInvisible>0</bInvisible>
+            <bNoDefensiveBonus>0</bNoDefensiveBonus>
+            <bCanMoveImpassable>0</bCanMoveImpassable>
+            <bMoveIntoPeak>0</bMoveIntoPeak>
+            <bCanMoveAllTerrain>0</bCanMoveAllTerrain>
+            <bFlatMovementCost>0</bFlatMovementCost>
+            <bIgnoreTerrainCost>0</bIgnoreTerrainCost>
+            <bMechanized>0</bMechanized>
+            <bLineOfSight>0</bLineOfSight>
+            <bHiddenNationality>0</bHiddenNationality>
+            <bAlwaysHostile>0</bAlwaysHostile>
+            <bTreasure>0</bTreasure>
+            <bLbDCanBecomeExpert>0</bLbDCanBecomeExpert>
+            <bLbDCanGetFree>0</bLbDCanGetFree>
+            <bLbDCanEscape>0</bLbDCanEscape>
+            <bLbDCanRevolt>0</bLbDCanRevolt>
+            <UnitClassUpgrades/>
+            <UnitAIs>
+                <UnitAI>
+                    <UnitAIType>UNITAI_WAGON</UnitAIType>
+                    <bUnitAI>1</bUnitAI>
+                </UnitAI>
+            </UnitAIs>
+            <NotUnitAIs/>
+            <Builds/>
+            <PrereqBuilding>NONE</PrereqBuilding>
+            <PrereqOrBuildings/>
+            <ProductionTraits/>
+            <iAIWeight>0</iAIWeight>
+            <YieldCosts/>
+            <iHurryCostModifier>0</iHurryCostModifier>
+            <iAdvancedStartCost>-1</iAdvancedStartCost>
+            <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+            <iEuropeCost>-1</iEuropeCost>
+			<iGameYearAvailable>1402</iGameYearAvailable>
+            <iEuropeCostIncrease>0</iEuropeCostIncrease>
+            <iImmigrationWeight>0</iImmigrationWeight>
+            <iImmigrationWeightDecay>0</iImmigrationWeightDecay>
+            <iMinAreaSize>-1</iMinAreaSize>
+            <iMoves>1</iMoves>
+            <bCapturesCargo>0</bCapturesCargo>
+            <bCapturesShips>0</bCapturesShips>
+            <iCaptureShipsChanceIncrease>0</iCaptureShipsChanceIncrease>
+            <iWorkRate>0</iWorkRate>
+            <iWorkRateModifier>0</iWorkRateModifier>
+            <iMissionaryRateModifier>0</iMissionaryRateModifier>
+            <iNativeTradeRateModifier>0</iNativeTradeRateModifier>
+            <TerrainImpassables>
+                <TerrainImpassable>
+                    <TerrainType>TERRAIN_LARGE_RIVERS</TerrainType>
+                    <bTerrainImpassable>1</bTerrainImpassable>
+                </TerrainImpassable>
+            </TerrainImpassables>
+            <FeatureImpassables>
+                <FeatureImpassable>
+                    <FeatureType>FEATURE_ROCK_FORMATIONS_DESERT</FeatureType>
+                    <bFeatureImpassable>1</bFeatureImpassable>
+                </FeatureImpassable>
+                <FeatureImpassable>
+                    <FeatureType>FEATURE_ROCK_FORMATIONS_TEMPERATE</FeatureType>
+                    <bFeatureImpassable>1</bFeatureImpassable>
+                </FeatureImpassable>
+                <FeatureImpassable>
+                    <FeatureType>FEATURE_ROCK_FORMATIONS_POLAR</FeatureType>
+                    <bFeatureImpassable>1</bFeatureImpassable>
+                </FeatureImpassable>
+            </FeatureImpassables>
+            <EvasionBuildings/>
+            <iCombat>2</iCombat>
+            <iXPValueAttack>0</iXPValueAttack>
+            <iXPValueDefense>0</iXPValueDefense>
+            <iWithdrawalProb>0</iWithdrawalProb>
+            <iCityAttack>0</iCityAttack>
+            <iCityDefense>0</iCityDefense>
+            <iHillsAttack>0</iHillsAttack>
+            <iHillsDefense>0</iHillsDefense>
+            <iDomesticBonus>0</iDomesticBonus>
+            <TerrainAttacks/>
+            <TerrainDefenses/>
+            <FeatureAttacks/>
+            <FeatureDefenses/>
+            <UnitClassAttackMods/>
+            <UnitClassDefenseMods/>
+            <UnitCombatMods/>
+            <DomainMods/>
+            <YieldModifiers/>
+            <YieldChanges/>
+            <BonusYieldChanges/>
+            <bLandYieldChanges>1</bLandYieldChanges>
+            <bWaterYieldChanges>1</bWaterYieldChanges>
+            <iBombardRate>0</iBombardRate>
+            <SpecialCargo>SPECIALUNIT_YIELD_CARGO</SpecialCargo>
+            <DomainCargo>DOMAIN_LAND</DomainCargo>
+            <iCargo>1</iCargo>
+                <iRequiredTransportSize>4</iRequiredTransportSize>
+            <iBerthSize>3</iBerthSize>
+            <iAsset>10</iAsset>
+            <iPower>0</iPower>
+            <iNativeLearnTime>-1</iNativeLearnTime>
+            <iStudentWeight>0</iStudentWeight>
+            <iTeacherWeight>0</iTeacherWeight>
+            <ProfessionMeshGroups>
+                <UnitMeshGroups>
+                    <ProfessionType>NONE</ProfessionType>
+                    <fMaxSpeed>1.25</fMaxSpeed>
+                    <fPadTime>1</fPadTime>
+                    <iMeleeWaveSize>1</iMeleeWaveSize>
+                    <iRangedWaveSize>1</iRangedWaveSize>
+                    <UnitMeshGroup>
+                        <iRequired>1</iRequired>
+                        <ArtDefineTag>ART_DEF_UNIT_OXCART</ArtDefineTag>
+                    </UnitMeshGroup>
+                </UnitMeshGroups>
+            </ProfessionMeshGroups>
+            <FormationType>FORMATION_TYPE_DEFAULT</FormationType>
+            <HotKey/>
+            <bAltDown>0</bAltDown>
+            <bShiftDown>0</bShiftDown>
+            <bCtrlDown>0</bCtrlDown>
+            <iHotKeyPriority>0</iHotKeyPriority>
+            <FreePromotions/>
+            <LeaderPromotion>NONE</LeaderPromotion>
+            <iLeaderExperience>0</iLeaderExperience>
         </UnitInfo>
     </UnitInfos>
 </Civ4UnitInfos>

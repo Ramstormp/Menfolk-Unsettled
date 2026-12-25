@@ -3190,6 +3190,134 @@
 		<English>Build a [LINK=IMPROVEMENT_MONASTERY]%s1[\LINK]</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_OUTPOST</Tag>
+		<English>Outpost</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_OUTPOST_PEDIA</Tag>
+		<English>[BOLD]Strategy :[\BOLD][PARAGRAPH:1]An outpost gathers the main good of a resource that lies outside the reach of your colonies. A [COLOR_HIGHLIGHT_TEXT]colonist has to stay there[COLOR_REVERT], asleep, fortified or on watch, and holds the land for you. An expert for the good gathers more. It gives less than the same land would in a colony with farms and mines.[PARAGRAPH:1]As soon as a cart is full it sets out for your nearest colony by itself, unloads there and is gone. Enemies can capture the cart on its way, or pillage the outpost and take what lies there. While enemies are near, the goods wait in the outpost.[PARAGRAPH:2][BOLD]Background :[\BOLD][PARAGRAPH:1]Long before there were towns, a few people in a log house were often all there was of a colony: trappers, loggers and herders who lived by themselves for months and sent out their goods whenever there was enough to fill a cart.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_OUTPOST</Tag>
+		<English>Build an [LINK=IMPROVEMENT_OUTPOST]outpost[\LINK]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_OUTPOST_HELP</Tag>
+		<English>Gathers the goods of a far-off resource</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCLASS_OUTPOST_CART</Tag>
+		<English>Outpost Cart</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OUTPOST_CART</Tag>
+		<English>Outpost Cart:Outpost Carts</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OUTPOST_CART_PEDIA</Tag>
+		<English>[COLOR_UNIT_TEXT]Outpost Carts[COLOR_REVERT] bring the goods of an [LINK=IMPROVEMENT_OUTPOST]outpost[\LINK] home.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OUTPOST_CART_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Outpost Carts[COLOR_REVERT] set out by themselves as soon as they are full, unload in your nearest colony and are gone after that. You can send them elsewhere on the way. They cannot defend themselves well, so an escort is wise when enemies are about.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OUTPOST_NO_WAY</Tag>
+		<English>A cart with %d1%F2 is ready in an outpost, but there is no way by land to any of our colonies. It waits for your orders.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OUTPOST_ARRIVED</Tag>
+		<English>A cart from an outpost has brought %d1%F2 to %s3.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OUTPOST_IN_TOWN</Tag>
+		<English>Worked by a colony now, so the outpost rests</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OUTPOST_EMPTY</Tag>
+		<English>Nobody lives here. With a colonist who stays: +%d1%F2 each turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OUTPOST_RATE</Tag>
+		<English>Gathers %d1%F2 each turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OUTPOST_STOCK</Tag>
+		<English>In stock: %d1%F3 (a cart leaves with %d2)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OUTPOST_HELD</Tag>
+		<English>The cart waits: enemies are near, or another cart is still here</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OUTPOST_BUILD</Tag>
+		<English>A colonist who stays here gathers %d1%F2 each turn, an expert more. Every %d3%F2 a cart sets out for your nearest colony.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SCOUTS</Tag>
+		<English>Ask what the villagers see</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SCOUTS_HELP</Tag>
+		<English>The people of %s1 tell us what goes on within %d2 plots of their village until the turn is over.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SCOUTS_PRICE</Tag>
+		<English>Costs %d1[ICON_GOLD]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SCOUTS_FREE</Tag>
+		<English>[COLOR_POSITIVE_TEXT]Free: our missionary or trader lives there[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SCOUTS_DISLIKE</Tag>
+		<English>[COLOR_NEGATIVE]The %s1 dislike us and tell us nothing.[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SCOUTS_FRIEND</Tag>
+		<English>[COLOR_NEGATIVE]The %s1 are friends of our enemy, %s2, and tell us nothing.[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SCOUTS_DONE</Tag>
+		<English>They have told somebody already this turn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SCOUTS_ENEMIES</Tag>
+		<English>The people of %s1 have seen enemies near their village: %d2.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SCOUTS_QUIET</Tag>
+		<English>The people of %s1 have seen no enemies near their village.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_BUY_SHIPS</Tag>
+		<English>Ships</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_BUY_SOLDIERS</Tag>
+		<English>Soldiers</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_BUY_FIELD</Tag>
+		<English>Field workers</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_BUY_CRAFT</Tag>
+		<English>Craftsmen</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_BUY_OTHERS</Tag>
+		<English>Settlers and others</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_BUY_AMOUNT</Tag>
+		<English>Buy %d1: %d2[ICON_GOLD]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_BUY_NO_GOLD</Tag>
+		<English>You do not have enough gold for this.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_WAR_BEGINS</Tag>
 		<English>War in Europe: %s1. Less is produced, and the armies take weapons, horses and provisions.</English>
 	</TEXT>

@@ -1411,5 +1411,10 @@
 			<Description>TXT_KEY_UNIT_FREED_NATIVE</Description>
 			<DefaultUnit>UNIT_FREED_NATIVE</DefaultUnit>
 		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_OUTPOST_CART</Type>
+			<Description>TXT_KEY_UNITCLASS_OUTPOST_CART</Description>
+			<DefaultUnit>UNIT_OUTPOST_CART</DefaultUnit>
+		</UnitClassInfo>
 	</UnitClassInfos>
 </Civ4UnitClassInfos>

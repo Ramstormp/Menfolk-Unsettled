@@ -8,6 +8,7 @@
 #include "CvSoldierPay.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
 #include "CvContentLimit.h" // Menfolk
+#include "CvOutpost.h" // Menfolk
 #include "CvGlobals.h"
 #include "CvArea.h"
 #include "CvGameAI.h"
@@ -7467,6 +7468,11 @@ bool CvPlayer::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestEra, b
 	// CivEffect check
 	// Should be first because of lazy checking optimization. It's just a BoolArray lookup, hence very fast
 	if (!CvContentLimit::isImprovementAllowed((ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement())) // Menfolk
+	{
+		return false;
+	}
+
+	if (!CvOutpost::canBuild(*pPlot, eBuild, getID())) // Menfolk
 	{
 		return false;
 	}

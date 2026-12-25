@@ -43,7 +43,9 @@
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
 #include "CvChurchNames.h" // Menfolk
+#include "CvOutpost.h" // Menfolk
 #include "CvPorters.h" // Menfolk
+#include "CvNativeScouts.h" // Menfolk
 #include "CvBuriedTreasure.h" // Menfolk
 #include "CvSeaPlaces.h" // Menfolk
 /* // Ramstormp, PTSD, Tactics
@@ -1151,6 +1153,11 @@ void CvUnit::doTurn()
 
 	FAssertMsg(!isDead(), "isDead did not return false as expected");
 	FAssert(getGroup() != NULL || GET_PLAYER(getOwnerINLINE()).getPopulationUnitCity(getID()) != NULL);
+
+	if (CvOutpost::doCartTurn(*this)) // Menfolk
+	{
+		return;
+	}
 
 	testPromotionReady();
 
@@ -3429,6 +3436,9 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 	case COMMAND_TREAT_COLONY: // Menfolk
 		return CvTownVisit::canTreat(*this, bTestVisible);
 
+	case COMMAND_ASK_NATIVE_SCOUTS: // Menfolk
+		return CvNativeScouts::canAsk(*this, bTestVisible);
+
 	case COMMAND_HIRE_PORTERS: // Menfolk
 		return CvPorters::canHire(*this, bTestVisible);
 
@@ -4039,6 +4049,10 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 
 		case COMMAND_TREAT_COLONY: // Menfolk
 			CvTownVisit::treat(*this);
+			break;
+
+		case COMMAND_ASK_NATIVE_SCOUTS: // Menfolk
+			CvNativeScouts::ask(*this);
 			break;
 
 		case COMMAND_HIRE_PORTERS: // Menfolk
@@ -8918,6 +8932,7 @@ bool CvUnit::pillage()
 				iPillageGold += getPillageChange() * iPillageGold / 100;
 			}
 			// K-Mod end
+			iPillageGold += CvOutpost::getLoot(*pPlot); // Menfolk
 
 			if (iPillageGold > 0)
 			{
@@ -9516,6 +9531,10 @@ bool CvUnit::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible)
 	// R&R, ray, AI Improvement - START
 	if (!isHuman() || isAutomated())  //R&R 2.3, ray's fix for automated pioneers
 	{
+		if (CvOutpost::isOutpost((ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement())) // Menfolk: only on orders
+		{
+			return false;
+		}
 		// only go into here, if there is a Terrain Feature and build would remove it
 		if (pPlot->getFeatureType() != NO_FEATURE && GC.getBuildInfo(eBuild).isFeatureRemove(pPlot->getFeatureType()))
 		{

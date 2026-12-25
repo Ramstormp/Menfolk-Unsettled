@@ -3862,6 +3862,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -5010,6 +5014,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -6168,6 +6176,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -7323,6 +7335,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -8471,6 +8487,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -9629,6 +9649,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -10781,6 +10805,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -11939,6 +11967,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -13094,6 +13126,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -14238,6 +14274,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -15388,6 +15428,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -16532,6 +16576,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -17683,6 +17731,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -18841,6 +18893,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -19989,6 +20045,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -21147,6 +21207,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -22299,6 +22363,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -23457,6 +23525,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -24605,6 +24677,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -25763,6 +25839,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -26918,6 +26998,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -28066,6 +28150,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -29224,6 +29312,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -30379,6 +30471,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -31527,6 +31623,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -32685,6 +32785,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -33833,6 +33937,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -34991,6 +35099,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -36142,6 +36254,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TREK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -37286,6 +37402,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -38437,6 +38557,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_OXCART</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_OUTPOST_CART</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>

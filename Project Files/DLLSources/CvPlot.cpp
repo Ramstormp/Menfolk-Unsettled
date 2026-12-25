@@ -30,6 +30,7 @@
 #include "CvGameTextMgr.h"
 #include "EXE/EXE_Plot.h"
 #include "CvHardship.h" // Menfolk
+#include "CvOutpost.h" // Menfolk
 
 #define STANDARD_MINIMAP_ALPHA		(0.6f)
 
@@ -589,6 +590,7 @@ void CvPlot::doTurn()
 	doFort();
 	doMonastery();
 	// R&R, ray, Monasteries and Forts - END
+	CvOutpost::doPlotTurn(*this); // Menfolk
 
 	// XXX
 #ifdef FASSERT_ENABLE
@@ -6555,6 +6557,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 		// Super Forts end
 
 		m_eImprovementType = eNewValue;
+		setOutpostStock(0); // Menfolk
 
 		// update caches right away as they are used by updateSeeFromSight
 		if (bUpdateSight)

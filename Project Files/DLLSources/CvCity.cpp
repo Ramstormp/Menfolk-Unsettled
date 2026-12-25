@@ -37,6 +37,7 @@
 #include "CvHardship.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
 #include "CvTownHealth.h" // Menfolk
+#include "CvNativeScouts.h" // Menfolk
 #include "CvRunaways.h" // Menfolk
 #include "CvTribalLand.h" // Menfolk
 
@@ -439,6 +440,7 @@ void CvCity::kill()
 
 	CvPlot* pPlot = plot();
 
+	CvNativeScouts::endReport(*this); // Menfolk
 	removeTradeRoutes();
 
 	// WTP: private routes from or to this colony go with it (the export and import settings do not remove them)

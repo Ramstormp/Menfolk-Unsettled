@@ -43,6 +43,7 @@
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
 #include "CvChurchNames.h" // Menfolk
+#include "CvOutpost.h" // Menfolk
 #include "CvTownHealth.h" // Menfolk
 #include "CvRunaways.h" // Menfolk
 #include "CvBuriedTreasure.h" // Menfolk
@@ -3056,6 +3057,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		{
 			szString.append(NEWLINE);
 			szString.append(CvChurchNames::getImprovement(eImprovement, pPlot->getRevealedOwner(GC.getGameINLINE().getActiveTeam(), true)));
+			CvOutpost::appendPlotHelp(szString, *pPlot); // Menfolk
 
 			if (GC.getImprovementInfo(eImprovement).getImprovementUpgrade() != NO_IMPROVEMENT)
 			{
@@ -3387,6 +3389,7 @@ void CvGameTextMgr::setCityPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 	{
 		szString.append(NEWLINE);
 		szString.append(CvChurchNames::getImprovement(eImprovement, pPlot->getRevealedOwner(GC.getGameINLINE().getActiveTeam(), true)));
+		CvOutpost::appendPlotHelp(szString, *pPlot); // Menfolk
 		if (GC.getImprovementInfo(eImprovement).getImprovementUpgrade() != NO_IMPROVEMENT)
 		{
 			if ((pPlot->getUpgradeProgress() > 0) || pPlot->isBeingWorked())

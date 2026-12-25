@@ -546,6 +546,8 @@ public:
 	int getDistanceToOcean() const;
 
 	int getCrumbs() const;
+	int getOutpostStock() const { return m_iOutpostStock; } // Menfolk
+	void setOutpostStock(int iNewValue) { m_iOutpostStock = (short)iNewValue; } // Menfolk
 	void addCrumbs(int iQuantity);
 
 	DllExport const char* getResourceLayerIcon(ResourceLayerOptions eOption, CvWStringBuffer& szHelp, PlotIndicatorVisibilityFlags& eVisibilityFlag, ColorTypes& eColor) const;
@@ -584,6 +586,7 @@ protected:
 	short m_iRiverCrossingCount;
 	short m_iDistanceToOcean;
 	short m_iCrumbs;
+	short m_iOutpostStock; // Menfolk: goods waiting in an outpost
 	// Super Forts begin *canal* *choke*
 	int m_iCanalValue;
 	int m_iChokeValue;

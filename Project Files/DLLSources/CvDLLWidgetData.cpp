@@ -28,8 +28,10 @@
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
 #include "CvChurchNames.h" // Menfolk
+#include "CvOutpost.h" // Menfolk
 #include "CvRunaways.h" // Menfolk
 #include "CvPorters.h" // Menfolk
+#include "CvNativeScouts.h" // Menfolk
 #include "CvBuriedTreasure.h" // Menfolk
 
 
@@ -2574,6 +2576,8 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 						// Super Forts end
 					}
 
+					CvOutpost::appendBuildHelp(szBuffer, *pMissionPlot, eBuildImprovement, pHeadSelectedUnit->getOwnerINLINE()); // Menfolk
+
 					if (GC.getImprovementInfo(eBuildImprovement).getImprovementUpgrade() != NO_IMPROVEMENT)
 					{
 						iTurns = pMissionPlot->getUpgradeTimeLeft(eBuildImprovement, pHeadSelectedUnit->getOwnerINLINE());
@@ -3055,6 +3059,10 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 			{
 				CvTownVisit::appendCommandHelp(szBuffer, *gDLL->getInterfaceIFace()->getHeadSelectedUnit(), static_cast<CommandTypes>(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType()));
 				CvBuriedTreasure::appendCommandHelp(szBuffer, *gDLL->getInterfaceIFace()->getHeadSelectedUnit(), static_cast<CommandTypes>(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType()));
+				if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_ASK_NATIVE_SCOUTS)
+				{
+					CvNativeScouts::appendCommandHelp(szBuffer, *gDLL->getInterfaceIFace()->getHeadSelectedUnit());
+				}
 				if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_HIRE_PORTERS)
 				{
 					CvPorters::appendCommandHelp(szBuffer, *gDLL->getInterfaceIFace()->getHeadSelectedUnit());

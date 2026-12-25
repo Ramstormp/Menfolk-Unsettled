@@ -3,6 +3,7 @@
 #include "CvGameCoreDLL.h"
 #include "CvContentLimit.h" // Menfolk
 #include "CvBuriedTreasure.h" // Menfolk
+#include "CvNativeScouts.h" // Menfolk
 #include "CvGameCoreUtils.h"
 #include "CvGameCoreUtils.h"
 #include <time.h>
@@ -5571,6 +5572,7 @@ void CvGame::doTurn()
 	createAnimalsLand();
 	createAnimalsSea();
 	CvBuriedTreasure::doTurn(); // Menfolk
+	CvNativeScouts::doTurn(); // Menfolk
 	// < JAnimals Mod End >
 	gDLL->getInterfaceIFace()->setEndTurnMessage(false);
 	gDLL->getInterfaceIFace()->setHasMovedUnit(false);
