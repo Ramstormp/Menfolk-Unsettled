@@ -1,6 +1,7 @@
 // player.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvColonyOffers.h" // Menfolk
 #include "CvEuropeStock.h"
 #include "CvTactics.h" // Menfolk
 #include "CvSoldierPay.h" // Menfolk
@@ -2229,6 +2230,7 @@ void CvPlayer::doTurn()
 	CvSoldierPay::doTurn(getID()); // Menfolk
 	doCrownDebt(); // Menfolk
 	CvHeritage::doPlayerTurn(getID()); // Menfolk
+	CvColonyOffers::doTurn(getID()); // Menfolk
 
 	EXTRA_POWER_CHECK
 
@@ -17909,6 +17911,7 @@ void CvPlayer::sellYieldUnitToEurope(CvUnit* pUnit, int iAmount, int iCommission
 				}
 				// R&R, vetiarvind, Price dependent tax rate change - End
 
+				CvColonyOffers::count(*this, eYield, iAmount); // Menfolk
 				pUnit->setYieldStored(pUnit->getYieldStored() - iAmount);
 				if (pUnit->getYieldStored() <= 0)
 				{
@@ -18074,6 +18077,7 @@ CvUnit* CvPlayer::buyYieldUnit(YieldTypes eYield, int iAmount, CvUnit* pTranspor
 		case TRADE_LOCATION_EUROPE:
 			pUnit->setUnitTravelState(UNIT_TRAVEL_STATE_IN_EUROPE, false);
 			kPlayerEurope.changeEuropeWarehouseStock(eYield, -iAmount); // PTSD Ramstormp, Europe Stock
+			CvColonyOffers::count(*this, eYield, -iAmount); // Menfolk
 			break;
 		case TRADE_LOCATION_AFRICA:
 			pUnit->setUnitTravelState(UNIT_TRAVEL_STATE_IN_AFRICA, false);
@@ -20399,7 +20403,7 @@ int CvPlayer::getTradeYieldCargoAmount(YieldTypes eYield, CvUnit* pTransport) co
 		//	return 0;
 		//}
 		
-		int iCityAmount = pCity->getYieldStored(eYield);
+		int iCityAmount = std::max(pCity->getYieldStored(eYield), CvColonyOffers::getAmount(eOwner, pTransport->getOwnerINLINE(), eYield, true)); // Menfolk
 		int iAmountAvailable = pTransport->getLoadYieldAmount(eYield);
 		
 		iAmount = std::min(iCityAmount, iAmountAvailable);
@@ -21211,6 +21215,10 @@ void CvPlayer::doMarketPrices(TradeLocationTypes eLocation)
 		const int iThreshold = std::max(1, kYield.getPriceChangeThreshold() * iSpeedModifier / 10000);
 		const int iTraded = range(getYieldBoughtTotal(eLocation, eYield), -100 * iThreshold, 100 * iThreshold);
 		iMiddle += range(iTraded * 100 / iThreshold, -iMiddle / 2, iMiddle / 2);
+		if (eLocation == TRADE_LOCATION_EUROPE)
+		{
+			iMiddle += iMiddle * CvEuropeStock::getPriceChange(*this, eYield) / 100;
+		}
 
 		int iNewPrice = iPrice * 100;
 		iNewPrice += (iMiddle - iNewPrice) * iReturn / 100;
@@ -22277,7 +22285,7 @@ int CvPlayer::getMaxGoldTrade(PlayerTypes eOtherPlayer, const IDInfo& kTransport
 
 	if (pTradeCity != NULL && pTradeCity->getOwnerINLINE() == getID())
 	{
-		return pTradeCity->AI_maxGoldTrade(eOtherPlayer);
+		return std::max(pTradeCity->AI_maxGoldTrade(eOtherPlayer), CvColonyOffers::getGold(getID(), eOtherPlayer)); // Menfolk
 	}
 	else if (!isNative())
 	{
@@ -22399,6 +22407,7 @@ void CvPlayer::changeProfessionEurope(int iUnitId, ProfessionTypes eProfession)
 			{
 				iCost += getDockBuyCost(eLocation, eYieldType, iMissing);
 				kEurope.changeDockStock(eLocation, eYieldType, -iMissing);
+				CvColonyOffers::count(*this, eYieldType, -iMissing); // Menfolk
 				//GC.getGameINLINE().changeYieldBoughtTotal(kEurope.getID(), eYieldType, iMissing);
 			}
 			else if (iMissing > 0 && iMissing > iEuropeYieldStock)

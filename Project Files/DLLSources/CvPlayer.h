@@ -1097,6 +1097,10 @@ protected:
 	int m_iCrownDebtTurns;
 	std::vector<int> m_aiSeaPlacePlots; // Menfolk
 	std::vector<CvWString> m_aszSeaPlaceNames;
+	friend class CvColonyOffers; // Menfolk
+	EnumMap<YieldTypes, int> m_em_iColonySold;
+	EnumMap<YieldTypes, int> m_em_iColonyBought;
+	std::vector<int> m_aiColonyOffer;
 	void endCrownDebt();
 
 	int NBMOD_GetNewTaxRate(int iWantedTax) const;

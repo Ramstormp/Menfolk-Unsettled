@@ -2274,6 +2274,32 @@
 		<DefineName>MENFOLK_PRICE_FALL_PERCENT</DefineName>
 		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
+	<!-- how much more a good costs in Europe if there is none of it, and how much less if there is three times as much as usual -->
+	<Define>
+		<DefineName>MENFOLK_PRICE_SCARCE_PERCENT</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PRICE_PLENTY_PERCENT</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- offers of the colonies of other nations: the chance each turn, how long they stand (more if it is far), the prices in percent of what Europe pays -->
+	<Define>
+		<DefineName>MENFOLK_COLONY_OFFER_CHANCE</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_COLONY_OFFER_TURNS</DefineName>
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_COLONY_OFFER_SELL_PERCENT</DefineName>
+		<iDefineIntVal>65</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_COLONY_OFFER_BUY_PERCENT</DefineName>
+		<iDefineIntVal>140</iDefineIntVal>
+	</Define>
 	<!-- how much of the goods in Europe is used up there each turn -->
 	<Define>
 		<DefineName>MENFOLK_EUROPE_USE_PER_MILLE</DefineName>

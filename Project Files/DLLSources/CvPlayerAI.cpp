@@ -1,6 +1,7 @@
 // playerAI.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvColonyOffers.h" // Menfolk
 #include "CvContentLimit.h" // Menfolk
 #include "CvPlayerAI.h"
 #include "CvRandom.h"
@@ -5335,6 +5336,7 @@ int CvPlayerAI::AI_yieldTradeVal(YieldTypes eYield, const IDInfo& kTransport, Pl
 						iValue = std::min(iValue, AI_yieldValue(eYield, true, iAmount) * 90 / 100);
 					}
 				}
+				iValue = CvColonyOffers::getTradeValue(ePlayer, getID(), pCity->getOwnerINLINE(), eYield, iAmount, iValue); // Menfolk
 			}
 		}
 	}
@@ -5401,6 +5403,14 @@ DenialTypes CvPlayerAI::AI_yieldTrade(YieldTypes eYield, const IDInfo& kTranspor
 		{
 			if (getID() == pCity->getOwnerINLINE())
 			{
+				if (CvColonyOffers::getAmount(getID(), ePlayer, eYield, true) > 0) // Menfolk
+				{
+					return NO_DENIAL;
+				}
+				if (CvColonyOffers::getAmount(getID(), ePlayer, eYield, false) > 0) // Menfolk
+				{
+					return DENIAL_NO_GAIN;
+				}
 				if (eYield == YIELD_BLADES || eYield == YIELD_MUSKETS || eYield == YIELD_CANNONS || eYield == YIELD_BLACK_POWDER || eYield == YIELD_HORSES)
 				{
 					return DENIAL_NEVER;

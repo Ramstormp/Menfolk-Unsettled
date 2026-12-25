@@ -1,6 +1,7 @@
 // CvDeal.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvColonyOffers.h" // Menfolk
 #include "CvGlobals.h"
 #include "CvGameAI.h"
 #include "CvTeamAI.h"
@@ -597,6 +598,7 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 					//load yields from city onto transport
 					if(pCity->getOwnerINLINE() == eFromPlayer)
 					{
+						CvColonyOffers::beforeDeal(*pCity, eToPlayer, eYield, iWantedAmount); // Menfolk
 						iAmount = std::min(iWantedAmount, pTransport->getMaxLoadYieldAmount(eYield));
 						if (iAmount > 0)
 						{
@@ -638,6 +640,7 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 						}
 					}
 
+					CvColonyOffers::onDeal(*pCity, eFromPlayer, eToPlayer, eYield, iAmount); // Menfolk
 					GET_PLAYER(eFromPlayer).setDiploYieldAmount(eYield, -1);
 
 					if (iAmount > 0)

@@ -11,6 +11,8 @@
 //---------------------------------------------------------------------------------------
 
 #include "CvGameCoreDLL.h"
+#include "CvColonyOffers.h" // Menfolk
+#include "CvEuropeStock.h" // Menfolk
 #include "CvGameTextMgr.h"
 #include "CombatOdds.h"
 #include "CvGameCoreUtils.h"
@@ -3470,6 +3472,7 @@ void CvGameTextMgr::setCityBarHelp(CvWStringBuffer &szString, CvCity* pCity)
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_MENFOLK_COLONY_EMPTY_SHORT", pCity->getTurnsUntilRuins()));
 	}
+	CvColonyOffers::appendCityHelp(szString, *pCity); // Menfolk
 
 	bool bFirst = true;
 	CvWStringBuffer szTempBuffer;
@@ -8686,6 +8689,7 @@ void CvGameTextMgr::setYieldPriceHelp(CvWStringBuffer &szBuffer, PlayerTypes ePl
 		CvPlayer& kParent = GET_PLAYER(kPlayer.getParent());
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_BUY_AND_SELL_YIELD", kParent.getYieldBuyPrice(eYield), kParent.getYieldSellPrice(eYield)));
+		CvEuropeStock::appendYieldHelp(szBuffer, kParent, eYield); // Menfolk
 	}
 	// R&R, ray, Africa
 	if (info.isCargo() && kPlayer.isYieldAfricaTradable(eYield))
@@ -8703,6 +8707,7 @@ void CvGameTextMgr::setYieldPriceHelp(CvWStringBuffer &szBuffer, PlayerTypes ePl
 		szBuffer.append(gDLL->getText("TXT_KEY_BUY_AND_SELL_YIELD_PORT_ROYAL", kParent.getYieldPortRoyalBuyPrice(eYield), kParent.getYieldPortRoyalSellPrice(eYield)));
 	}
 	// R&R, ray, Port Royal - END
+	CvColonyOffers::appendYieldHelp(szBuffer, eYield); // Menfolk
 	CvShipLoad::appendYieldHelp(szBuffer, eYield); // Menfolk
 	CvSpoilage::appendYieldHelp(szBuffer, eYield); // Menfolk
 	szBuffer.append(ENDCOLR);

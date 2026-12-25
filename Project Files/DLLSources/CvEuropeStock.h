@@ -13,8 +13,11 @@ class CvEuropeStock
 public:
 	static int getUsualStock(YieldTypes eYield, int iYear);
 	static void doTurn(CvPlayer& kKing);
+	static int getPriceChange(const CvPlayer& kKing, YieldTypes eYield); // in percent: scarce goods cost more, plentiful ones less
+	static void appendYieldHelp(CvWStringBuffer& szBuffer, const CvPlayer& kKing, YieldTypes eYield);
 
 private:
+	static int getStockPercent(const CvPlayer& kKing, YieldTypes eYield);
 	static int getUsualStock100(YieldTypes eYield, int iYear);
 	static void getWar(CivilizationTypes eCivilization, int iYear, int& iProduction, int& iArmies);
 	static void doMessages(const CvPlayer& kKing, int iLastYear, int iYear);

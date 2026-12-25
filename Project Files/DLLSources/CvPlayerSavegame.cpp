@@ -348,6 +348,9 @@ enum SavegameVariableTypes
 	PlayerSave_CrownDebtTurns, // Menfolk
 	PlayerSave_SeaPlacePlots, // Menfolk
 	PlayerSave_SeaPlaceNames, // Menfolk
+	PlayerSave_ColonySold, // Menfolk
+	PlayerSave_ColonyBought, // Menfolk
+	PlayerSave_ColonyOffer, // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 
 	NUM_SAVE_ENUM_VALUES,
@@ -574,6 +577,9 @@ const char* getSavedEnumNamePlayer(SavegameVariableTypes eType)
 	case PlayerSave_CrownDebtTurns: return "PlayerSave_CrownDebtTurns"; // Menfolk
 	case PlayerSave_SeaPlacePlots: return "PlayerSave_SeaPlacePlots"; // Menfolk
 	case PlayerSave_SeaPlaceNames: return "PlayerSave_SeaPlaceNames"; // Menfolk
+	case PlayerSave_ColonySold: return "PlayerSave_ColonySold"; // Menfolk
+	case PlayerSave_ColonyBought: return "PlayerSave_ColonyBought"; // Menfolk
+	case PlayerSave_ColonyOffer: return "PlayerSave_ColonyOffer"; // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 	}
 	FAssertMsg(0, "Missing case");
@@ -740,6 +746,9 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 	m_iCrownDebtTurns = 0;
 	m_aiSeaPlacePlots.clear(); // Menfolk
 	m_aszSeaPlaceNames.clear();
+	m_em_iColonySold.reset(); // Menfolk
+	m_em_iColonyBought.reset();
+	m_aiColonyOffer.clear();
 	// WTP, Schmiddie, Trade Post Mestizo - END
 	m_em_iProfessionEquipmentModifier.reset();
 	m_em_iTraitCount.reset();
@@ -1017,6 +1026,9 @@ void CvPlayer::read(CvSavegameReader reader)
 		case PlayerSave_CrownDebtTurns: reader.Read(m_iCrownDebtTurns); break; // Menfolk
 		case PlayerSave_SeaPlacePlots: reader.Read(m_aiSeaPlacePlots); break; // Menfolk
 		case PlayerSave_SeaPlaceNames: reader.Read(m_aszSeaPlaceNames); break; // Menfolk
+		case PlayerSave_ColonySold: reader.Read(m_em_iColonySold); break; // Menfolk
+		case PlayerSave_ColonyBought: reader.Read(m_em_iColonyBought); break; // Menfolk
+		case PlayerSave_ColonyOffer: reader.Read(m_aiColonyOffer); break; // Menfolk
 		// WTP, Schmiddie, Trade Post Mestizo - END
 		case PlayerSave_ProfessionEquipmentModifier: reader.Read(m_em_iProfessionEquipmentModifier); break;
 		case PlayerSave_TraitCount: reader.Read(m_em_iTraitCount); break;
@@ -1315,6 +1327,9 @@ void CvPlayer::write(CvSavegameWriter writer)
 	writer.Write(PlayerSave_CrownDebtTurns, m_iCrownDebtTurns, 0); // Menfolk
 	writer.Write(PlayerSave_SeaPlacePlots, m_aiSeaPlacePlots); // Menfolk
 	writer.Write(PlayerSave_SeaPlaceNames, m_aszSeaPlaceNames); // Menfolk
+	writer.Write(PlayerSave_ColonySold, m_em_iColonySold); // Menfolk
+	writer.Write(PlayerSave_ColonyBought, m_em_iColonyBought); // Menfolk
+	writer.Write(PlayerSave_ColonyOffer, m_aiColonyOffer); // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 	writer.Write(PlayerSave_ProfessionEquipmentModifier, m_em_iProfessionEquipmentModifier);
 	writer.Write(PlayerSave_TraitCount, m_em_iTraitCount);

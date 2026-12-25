@@ -201,6 +201,41 @@ void CvEuropeStock::doMessages(const CvPlayer& kKing, int iLastYear, int iYear)
 	}
 }
 
+// the stock in percent of the usual one, 100 for goods which Europe usually does not have
+int CvEuropeStock::getStockPercent(const CvPlayer& kKing, YieldTypes eYield)
+{
+	const int iUsual = getUsualStock(eYield, GC.getGameINLINE().getGameTurnYear());
+	if (iUsual <= 0)
+	{
+		return 100;
+	}
+	// (the 10: a few more or less of a rare good are no reason for another price)
+	return (std::min(1000000, std::max(0, kKing.getEuropeWarehouseStock(eYield))) + 10) * 100 / (iUsual + 10);
+}
+
+int CvEuropeStock::getPriceChange(const CvPlayer& kKing, YieldTypes eYield)
+{
+	const int iPercent = getStockPercent(kKing, eYield);
+	if (iPercent < 100)
+	{
+		return (100 - iPercent) * GC.getDefineINT("MENFOLK_PRICE_SCARCE_PERCENT") / 100;
+	}
+	return -(std::min(iPercent, 300) - 100) * GC.getDefineINT("MENFOLK_PRICE_PLENTY_PERCENT") / 200;
+}
+
+void CvEuropeStock::appendYieldHelp(CvWStringBuffer& szBuffer, const CvPlayer& kKing, YieldTypes eYield)
+{
+	const int iUsual = getUsualStock(eYield, GC.getGameINLINE().getGameTurnYear());
+	if (!kKing.isEurope() || iUsual <= 0)
+	{
+		return;
+	}
+	const int iPercent = getStockPercent(kKing, eYield);
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText(iPercent < 70 ? "TXT_KEY_MENFOLK_STOCK_SCARCE" : iPercent > 150 ? "TXT_KEY_MENFOLK_STOCK_PLENTY" : "TXT_KEY_MENFOLK_STOCK_USUAL",
+		std::max(0, kKing.getEuropeWarehouseStock(eYield)), iUsual));
+}
+
 void CvEuropeStock::doTurn(CvPlayer& kKing)
 {
 	CvGame& kGame = GC.getGameINLINE();

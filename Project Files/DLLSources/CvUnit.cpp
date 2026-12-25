@@ -1,6 +1,7 @@
 // unit.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvColonyOffers.h" // Menfolk
 #include "CombatOdds.h"
 #include "CvUnit.h"
 #include "CvArea.h"
@@ -4204,6 +4205,11 @@ bool CvUnit::canEnterTerritory(PlayerTypes ePlayer, bool bIgnoreRightOfPassage) 
 		return true;
 	}
 
+	if (cargoSpace() > 0 && CvColonyOffers::isInvited(getOwnerINLINE(), ePlayer)) // Menfolk
+	{
+		return true;
+	}
+
 	if (!bIgnoreRightOfPassage)
 	{
 		if (GET_TEAM(getTeam()).isOpenBorders(eTeam))
@@ -5994,7 +6000,7 @@ bool CvUnit::canTradeYield(const CvPlot* pPlot) const
 	{
 		for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
 		{
-			if ((pCity->getYieldStored(eYield) > 0) && (getLoadYieldAmount(eYield) > 0))
+			if ((pCity->getYieldStored(eYield) > 0 || CvColonyOffers::getAmount(pCity->getOwnerINLINE(), getOwnerINLINE(), eYield, true) > 0) && (getLoadYieldAmount(eYield) > 0)) // Menfolk
 			{
 				bYieldFound = true;
 				break;

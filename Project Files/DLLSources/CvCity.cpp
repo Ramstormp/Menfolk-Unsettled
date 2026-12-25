@@ -1,6 +1,7 @@
 // city.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvColonyOffers.h" // Menfolk
 #include "CvContentLimit.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
 #include "CvGlobals.h"
@@ -8392,6 +8393,7 @@ void CvCity::doYields()
 					int iLoss = std::max(GC.getCITY_YIELD_DECAY_PERCENT() * iExcess / 100, GC.getMIN_CITY_YIELD_DECAY());
 					iLoss = std::min(iLoss, iExcess);
 					changeYieldStored(eYield, -iLoss);
+					CvColonyOffers::count(GET_PLAYER(getOwnerINLINE()), eYield, iLoss); // Menfolk
 					
 					// compare possible profits from selling Europe and Africa, and use the best possible
 					const int iEuropeProfit = GET_PLAYER(getOwnerINLINE()).getSellToEuropeProfit(eYield, iLoss);

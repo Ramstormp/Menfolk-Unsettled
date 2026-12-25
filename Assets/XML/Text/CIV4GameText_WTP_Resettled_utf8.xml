@@ -3002,6 +3002,42 @@
 		<English>The water of a large river on its way to the sea.</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STOCK_SCARCE</Tag>
+		<English>In stock in Europe: %d1, usually %d2. [COLOR_NEGATIVE_TEXT]Scarce, the price goes up[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STOCK_PLENTY</Tag>
+		<English>In stock in Europe: %d1, usually %d2. [COLOR_POSITIVE_TEXT]Plentiful, the price goes down[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STOCK_USUAL</Tag>
+		<English>In stock in Europe: %d1, usually %d2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OFFER_SELLS</Tag>
+		<English>%s1 has more %s2 than it can use. A ship that comes to %s3 within %d4 turns can buy %d5 for about %d6 gold. Europe pays %d7 for that.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OFFER_BUYS</Tag>
+		<English>%s1 is short of %s2. A ship that brings %d5 to %s3 within %d4 turns gets about %d6 gold for it. Europe pays %d7.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OFFER_SELLS_SHORT</Tag>
+		<English>[COLOR_POSITIVE_TEXT]%s1 sells %d5 %s2 in %s3 for about %d6 gold[COLOR_REVERT] (Europe pays %d7, %d4 turns left)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OFFER_BUYS_SHORT</Tag>
+		<English>[COLOR_POSITIVE_TEXT]%s1 buys %d5 %s2 in %s3 for about %d6 gold[COLOR_REVERT] (Europe pays %d7, %d4 turns left)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OFFER_SELLS_OVER</Tag>
+		<English>%s1 no longer sells its %s2 cheaply in %s3.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_OFFER_BUYS_OVER</Tag>
+		<English>%s1 no longer pays extra for %s2 in %s3.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_WAR_BEGINS</Tag>
 		<English>War in Europe: %s1. Less is produced, and the armies take weapons, horses and provisions.</English>
 	</TEXT>
