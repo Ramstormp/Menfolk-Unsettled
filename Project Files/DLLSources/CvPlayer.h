@@ -949,6 +949,14 @@ public:
 	void taxIncreaseDiploCall(int iOldTaxRate, int iNewTaxRate, int iChange);
 	void changeProfessionEurope(int iUnitId, ProfessionTypes eProfession);
 
+	// Menfolk: goods and prices of the port where a unit waits on the dock (Europe, Africa or Port Royal)
+	TradeLocationTypes getDockLocation(int iUnitId) const;
+	int getDockStock(TradeLocationTypes eLocation, YieldTypes eYield) const;
+	void changeDockStock(TradeLocationTypes eLocation, YieldTypes eYield, int iChange);
+	int getDockBuyCost(TradeLocationTypes eLocation, YieldTypes eYield, int iAmount) const;
+	int getDockSellProfit(TradeLocationTypes eLocation, YieldTypes eYield, int iAmount) const;
+	bool isDockTradable(TradeLocationTypes eLocation, YieldTypes eYield) const;
+
 	int getNumRevolutionEuropeUnits() const;
 	UnitTypes getRevolutionEuropeUnit(int i) const;
 	ProfessionTypes getRevolutionEuropeProfession(int i) const;

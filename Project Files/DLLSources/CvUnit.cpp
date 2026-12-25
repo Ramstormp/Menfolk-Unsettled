@@ -14293,6 +14293,27 @@ bool CvUnit::canHaveProfession(ProfessionTypes eProfession, bool bBumpOther, con
 		}
 	}
 
+	// Menfolk: on the dock of Africa or Port Royal the equipment is bought there
+	if (pCity == NULL && !bEuropeUnit && !isOnMap_() && kOwner.isHuman() && kOwner.getParent() != NO_PLAYER)
+	{
+		const TradeLocationTypes eDock = kOwner.getDockLocation(getID());
+		if (eDock != NO_TRADELOCATION)
+		{
+			if (getEuropeProfessionChangeCost(eProfession) > kOwner.getGold())
+			{
+				return false;
+			}
+			for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_CARGO_YIELD_TYPES; ++eYield)
+			{
+				const int iMissing = getProfessionChangeYieldRequired(eProfession, eYield);
+				if (iMissing > 0 && (!kOwner.isDockTradable(eDock, eYield) || kOwner.getDockStock(eDock, eYield) < iMissing))
+				{
+					return false;
+				}
+			}
+		}
+	}
+
 	if (bEuropeUnit && !kOwner.isEurope())
 	{
 		if (getEuropeProfessionChangeCost(eProfession) > kOwner.getGold())
@@ -14619,22 +14640,23 @@ int CvUnit::getEuropeProfessionChangeCost(ProfessionTypes eProfession) const
 {
 	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
 	FAssert(kOwner.getParent() != NO_PLAYER);
-	CvPlayer& kEurope = GET_PLAYER(kOwner.getParent());
+
 
 	int iGoldCost = 0;
+	const TradeLocationTypes eDock = kOwner.getDockLocation(getID()); // Menfolk: Africa and Port Royal have their own goods and prices
 	// Ramstormp, PTSD, Europe Stock - start
 	int iEuropeStock = 0;
 	for (YieldTypes eYieldType = FIRST_YIELD; eYieldType < NUM_YIELD_TYPES; ++eYieldType)
 	{
 		int iMissing = getProfessionChangeYieldRequired(eProfession, eYieldType);
-		iEuropeStock = kEurope.getEuropeWarehouseStock(eYieldType);
+		iEuropeStock = kOwner.getDockStock(eDock, eYieldType);
 		if (iMissing > 0 && (iEuropeStock >= iMissing || !kOwner.isHuman()))
 		{
-			iGoldCost += kEurope.getYieldSellPrice(eYieldType) * iMissing;
+			iGoldCost += kOwner.getDockBuyCost(eDock, eYieldType, iMissing);
 		}
 		else if (iMissing < 0)
 		{
-			iGoldCost -= kOwner.getSellToEuropeProfit(eYieldType, -iMissing);
+			iGoldCost -= kOwner.getDockSellProfit(eDock, eYieldType, -iMissing);
 		}
 		// Ramstormp - end
 	}

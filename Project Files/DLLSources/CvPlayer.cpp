@@ -22252,10 +22252,92 @@ int CvPlayer::getMaxGoldTrade(PlayerTypes eOtherPlayer, const IDInfo& kTransport
 	return 0;
 }
 
+TradeLocationTypes CvPlayer::getDockLocation(int iUnitId) const
+{
+	if (getEuropeUnitById(iUnitId) != NULL)
+	{
+		return TRADE_LOCATION_EUROPE;
+	}
+	if (getAfricaUnitById(iUnitId) != NULL)
+	{
+		return TRADE_LOCATION_AFRICA;
+	}
+	return getPortRoyalUnitById(iUnitId) != NULL ? TRADE_LOCATION_PORT_ROYAL : NO_TRADELOCATION;
+}
+
+int CvPlayer::getDockStock(TradeLocationTypes eLocation, YieldTypes eYield) const
+{
+	const CvPlayer& kKing = GET_PLAYER(getParent());
+	switch (eLocation)
+	{
+	case TRADE_LOCATION_AFRICA: return kKing.getAfricaWarehouseStock(eYield);
+	case TRADE_LOCATION_PORT_ROYAL: return kKing.getPortRoyalWarehouseStock(eYield);
+	default: return kKing.getEuropeWarehouseStock(eYield);
+	}
+}
+
+// (of the king)
+void CvPlayer::changeDockStock(TradeLocationTypes eLocation, YieldTypes eYield, int iChange)
+{
+	switch (eLocation)
+	{
+	case TRADE_LOCATION_AFRICA:
+		changeAfricaWarehouseStock(eYield, iChange);
+		break;
+	case TRADE_LOCATION_PORT_ROYAL:
+		changePortRoyalWarehouseStock(eYield, iChange);
+		break;
+	default:
+		changeEuropeWarehouseStock(eYield, iChange);
+		break;
+	}
+}
+
+int CvPlayer::getDockBuyCost(TradeLocationTypes eLocation, YieldTypes eYield, int iAmount) const
+{
+	const CvPlayer& kKing = GET_PLAYER(getParent());
+	switch (eLocation)
+	{
+	case TRADE_LOCATION_AFRICA: return iAmount * kKing.getYieldAfricaSellPrice(eYield);
+	case TRADE_LOCATION_PORT_ROYAL: return iAmount * kKing.getYieldPortRoyalSellPrice(eYield);
+	default: return iAmount * kKing.getYieldSellPrice(eYield);
+	}
+}
+
+int CvPlayer::getDockSellProfit(TradeLocationTypes eLocation, YieldTypes eYield, int iAmount) const
+{
+	switch (eLocation)
+	{
+	case TRADE_LOCATION_AFRICA: return getSellToAfricaProfit(eYield, iAmount);
+	case TRADE_LOCATION_PORT_ROYAL: return getSellToPortRoyalProfit(eYield, iAmount);
+	default: return getSellToEuropeProfit(eYield, iAmount);
+	}
+}
+
+bool CvPlayer::isDockTradable(TradeLocationTypes eLocation, YieldTypes eYield) const
+{
+	switch (eLocation)
+	{
+	case TRADE_LOCATION_AFRICA: return isYieldAfricaTradable(eYield);
+	case TRADE_LOCATION_PORT_ROYAL: return isYieldPortRoyalTradable(eYield);
+	default: return isYieldEuropeTradable(eYield);
+	}
+}
+
+// Menfolk: also for the units on the docks of Africa and Port Royal
 void CvPlayer::changeProfessionEurope(int iUnitId, ProfessionTypes eProfession)
 {
 	FAssert(getParent() != NO_PLAYER);
+	const TradeLocationTypes eLocation = getDockLocation(iUnitId);
 	CvUnit* pUnit = getEuropeUnitById(iUnitId);
+	if (eLocation == TRADE_LOCATION_AFRICA)
+	{
+		pUnit = getAfricaUnitById(iUnitId);
+	}
+	else if (eLocation == TRADE_LOCATION_PORT_ROYAL)
+	{
+		pUnit = getPortRoyalUnitById(iUnitId);
+	}
 	FAssert(pUnit != NULL);
 	if (pUnit == NULL)
 	{
@@ -22263,6 +22345,10 @@ void CvPlayer::changeProfessionEurope(int iUnitId, ProfessionTypes eProfession)
 	}
 
 	FAssert(pUnit->canHaveProfession(eProfession, false));
+	if (isHuman() && !pUnit->canHaveProfession(eProfession, false)) // Menfolk: before anything is paid
+	{
+		return;
+	}
 
 	if (eProfession != pUnit->getProfession())
 	{
@@ -22272,14 +22358,12 @@ void CvPlayer::changeProfessionEurope(int iUnitId, ProfessionTypes eProfession)
 		{
 			
 			// PTSD, Ramstormp, Europe Stock - START
-			int iEuropeYieldStock = kEurope.getEuropeWarehouseStock(eYieldType);
+			int iEuropeYieldStock = getDockStock(eLocation, eYieldType);
 			int iMissing = pUnit->getProfessionChangeYieldRequired(eProfession, eYieldType);
 			if (iMissing > 0 && (iMissing <= iEuropeYieldStock || !isHuman())) // Menfolk: the AI is not held up by an empty warehouse, it buys goods there too
 			{
-				iCost += iMissing * kEurope.getYieldSellPrice(eYieldType);
-				//changeYieldTradedTotal(eYieldType, iMissing);
-				//kEurope.changeYieldTradedTotal(eYieldType, iMissing);
-				kEurope.changeEuropeWarehouseStock(eYieldType, -iMissing);
+				iCost += getDockBuyCost(eLocation, eYieldType, iMissing);
+				kEurope.changeDockStock(eLocation, eYieldType, -iMissing);
 				//GC.getGameINLINE().changeYieldBoughtTotal(kEurope.getID(), eYieldType, iMissing);
 			}
 			else if (iMissing > 0 && iMissing > iEuropeYieldStock)
@@ -22288,12 +22372,11 @@ void CvPlayer::changeProfessionEurope(int iUnitId, ProfessionTypes eProfession)
 			}
 			else if (iMissing < 0)
 			{
-				int iGold = getSellToEuropeProfit(eYieldType, -iMissing);
+				int iGold = getDockSellProfit(eLocation, eYieldType, -iMissing);
 				iCost -= iGold;
-				changeYieldTradedCounters(TRADE_LOCATION_EUROPE, eYieldType, -iMissing);
+				changeYieldTradedCounters(eLocation, eYieldType, -iMissing);
 
-				//kEurope.changeYieldTradedTotal(eYieldType, -iMissing);
-				kEurope.changeEuropeWarehouseStock(eYieldType, -iMissing);
+				kEurope.changeDockStock(eLocation, eYieldType, -iMissing);
 				// Ramstormp - END
 				//GC.getGameINLINE().changeYieldBoughtTotal(kEurope.getID(), eYieldType, iMissing);
 
@@ -22309,7 +22392,18 @@ void CvPlayer::changeProfessionEurope(int iUnitId, ProfessionTypes eProfession)
 		pUnit->setProfession(eProfession);
 		OOS_LOG_3("change profession Europe", getTypeStr(eProfession), iCost);
 		changeGold(-iCost);
-		gDLL->getInterfaceIFace()->setDirty(EuropeScreen_DIRTY_BIT, true);
+		switch (eLocation)
+		{
+		case TRADE_LOCATION_AFRICA:
+			gDLL->getInterfaceIFace()->setDirty(AfricaScreen_DIRTY_BIT, true);
+			break;
+		case TRADE_LOCATION_PORT_ROYAL:
+			gDLL->getInterfaceIFace()->setDirty(PortRoyalScreen_DIRTY_BIT, true);
+			break;
+		default:
+			gDLL->getInterfaceIFace()->setDirty(EuropeScreen_DIRTY_BIT, true);
+			break;
+		}
 	}
 }
 

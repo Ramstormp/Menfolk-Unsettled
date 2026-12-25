@@ -1362,9 +1362,11 @@ bool CvDLLWidgetData::executeDoubleClick(const CvWidgetDataStruct& widgetDataStr
 	/*** TRIANGLETRADE 10/28/08 by DPII ***/
 	case WIDGET_DOCK_AFRICA:
 		doDoubleClickDock(widgetDataStruct);
+		break;
 
 	case WIDGET_DOCK_PORT_ROYAL: // R&R, ray, Port Royal
 		doDoubleClickDock(widgetDataStruct);
+		break;
 
 	default:
 		bHandled = false;
@@ -3861,6 +3863,11 @@ void CvDLLWidgetData::parseAfricaUnitHelp(const CvWidgetDataStruct &widgetDataSt
 	if (pUnit != NULL)
 	{
 		GAMETEXT.setUnitHelp(szBuffer, pUnit, false, true);
+		if (pUnit->getProfession() != NO_PROFESSION)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_EUROPE_PROFESSION_HELP")); // Menfolk
+		}
 	}
 }
 
@@ -3872,6 +3879,11 @@ void CvDLLWidgetData::parsePortRoyalUnitHelp(const CvWidgetDataStruct &widgetDat
 	if (pUnit != NULL)
 	{
 		GAMETEXT.setUnitHelp(szBuffer, pUnit, false, true);
+		if (pUnit->getProfession() != NO_PROFESSION)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_EUROPE_PROFESSION_HELP")); // Menfolk
+		}
 	}
 }
 // R&R, ray, Port Royal - END

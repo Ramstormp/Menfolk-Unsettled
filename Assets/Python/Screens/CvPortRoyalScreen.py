@@ -45,6 +45,7 @@ class CvPortRoyalScreen:
 		self.BUY_YIELD_BUTTON_ID = 3
 		self.YIELD_CARGO_BUTTON_ID = 4
 		self.BUY_UNIT_BUTTON_ID = 5
+		self.CHANGE_PROFESSION = 60 # Menfolk: button of the units on the dock
 		self.DOCK_BUTTON_ID = 6
 		self.SAIL_TO_NEW_WORLD = 7
 		self.SELL_ALL = 8
@@ -562,6 +563,11 @@ class CvPortRoyalScreen:
 			iProfession = loopUnit.getProfession()
 			iUnitArtStyle = gc.getCivilizationInfo(player.getCivilizationType()).getUnitArtStyleType()
 			screen.addDragableButtonAt("DockList", self.getNextWidgetName(), UnitInfo.getUnitArtStylesArtInfo(0, iProfession, iUnitArtStyle).getFullLengthIcon(), "", iX, iY, iW, self.DOCK_UNIT_H, WidgetTypes.WIDGET_DOCK_PORT_ROYAL, loopUnit.getID(), -1, ButtonStyles.BUTTON_STYLE_LABEL )
+			# Menfolk: a button to choose the profession, a double click on the unit does the same
+			if iProfession != ProfessionTypes.NO_PROFESSION:
+				iSize = min(self.DOCK_UNIT_W * 2 / 5, self.DOCK_UNIT_W * 6 / iNumDocks)
+				if iSize >= 12:
+					screen.setImageButtonAt(self.getNextWidgetName(), "DockList", "Art/Interface/Game Hud/Actions/Change_profession.dds", iX, 0, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.CHANGE_PROFESSION, loopUnit.getID())
 			iX += self.DOCK_UNIT_W * 6 / iNumDocks
 		
 		screen.addDDSGFC("DockOverlay", "Art/Interface/Screens/Port_Royal/DockOverlay.dds", 0, 0, self.XResolution, self.YResolution, WidgetTypes.WIDGET_GENERAL, -1, -1)
@@ -739,6 +745,14 @@ class CvPortRoyalScreen:
 				if inputClass.getFunctionName() == self.szTradeTable:
 					self.toggleTradeLog()
 					
+				elif (inputClass.getData1() == self.CHANGE_PROFESSION) :
+					popupInfo = CyPopupInfo()
+					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_CHOOSE_PROFESSION)
+					popupInfo.setData1(-1)
+					popupInfo.setData2(inputClass.getData2())
+					popupInfo.setData3(0)
+					CyInterface().addPopup(popupInfo, gc.getGame().getActivePlayer(), True, False)
+
 				elif (inputClass.getData1() == self.BUY_UNIT_BUTTON_ID) :
 					popupInfo = CyPopupInfo()
 					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PURCHASE_PORT_ROYAL_UNIT)
@@ -936,6 +950,8 @@ class CvPortRoyalScreen:
 				return localText.getText("TXT_KEY_SELL_ALL", ())
 			elif iData1 == self.LOAD_ALL:
 				return localText.getText("TXT_KEY_LOAD_ALL_EUROPE", ())
+			elif iData1 == self.CHANGE_PROFESSION:
+				return localText.getText("TXT_KEY_MENFOLK_EUROPE_PROFESSION_BUTTON", ())
 			elif iData1 == self.BUY_UNIT_BUTTON_ID:
 				return localText.getText("TXT_KEY_PURCHASE_EUROPE", ())
 			elif iData1 == self.TREASURY_ID:

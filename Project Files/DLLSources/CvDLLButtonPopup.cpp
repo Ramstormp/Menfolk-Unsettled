@@ -1145,7 +1145,7 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 			{
 				gDLL->sendDoCommand(info.getData2(), COMMAND_PROFESSION, pPopupReturn->getButtonClicked(), -1, false);
 			}
-			else if (GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getEuropeUnitById(info.getData2()) != NULL)
+			else if (GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getDockLocation(info.getData2()) != NO_TRADELOCATION)
 			{
 				gDLL->sendPlayerAction(GC.getGameINLINE().getActivePlayer(), PLAYER_ACTION_EUROPE_CHANGE_PROFESSION, info.getData2(), pPopupReturn->getButtonClicked(), -1);
 			}
@@ -3635,7 +3635,7 @@ static CvWString getEuropeProfessionsMissing(const CvUnit& kUnit)
 	{
 		return szList;
 	}
-	const CvPlayer& kEurope = GET_PLAYER(kOwner.getParent());
+	const TradeLocationTypes eDock = kOwner.getDockLocation(kUnit.getID());
 
 	FOREACH_PROFESSION(eProfession, kProfession)
 	{
@@ -3649,7 +3649,7 @@ static CvWString getEuropeProfessionsMissing(const CvUnit& kUnit)
 		for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_CARGO_YIELD_TYPES; ++eYield)
 		{
 			const int iMissing = kUnit.getProfessionChangeYieldRequired(eProfession, eYield);
-			const int iStock = kEurope.getEuropeWarehouseStock(eYield);
+			const int iStock = kOwner.isDockTradable(eDock, eYield) ? kOwner.getDockStock(eDock, eYield) : 0; // (nothing is sold to us in a boycott)
 			if (iMissing > 0 && iStock < iMissing)
 			{
 				if (!szReason.empty())
@@ -3697,6 +3697,9 @@ bool CvDLLButtonPopup::launchChooseProfessionPopup(CvPopup* pPopup, CvPopupInfo&
 	else
 	{
 		pUnit = GET_PLAYER(ePlayer).getEuropeUnitById(info.getData2());
+		// Menfolk: or on the dock of Africa or Port Royal
+		if (!pUnit) pUnit = GET_PLAYER(ePlayer).getAfricaUnitById(info.getData2());
+		if (!pUnit) pUnit = GET_PLAYER(ePlayer).getPortRoyalUnitById(info.getData2());
 		bEuropeUnit = (pUnit != NULL);
 	}
 	if (!pUnit) pUnit = GET_PLAYER(ePlayer).getUnit(info.getData2());
