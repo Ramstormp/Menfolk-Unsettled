@@ -25,6 +25,7 @@
 #include "CvSeaworthy.h" // Menfolk
 #include "CvHardship.h" // Menfolk
 #include "CvTactics.h" // Menfolk
+#include "CvTownVisit.h" // Menfolk
 
 
 class WidgetData
@@ -3022,6 +3023,10 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 			if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_OVERHAUL && gDLL->getInterfaceIFace()->getHeadSelectedUnit() != NULL) // Menfolk
 			{
 				gDLL->getInterfaceIFace()->getHeadSelectedUnit()->appendOverhaulHelp(szBuffer);
+			}
+			if (gDLL->getInterfaceIFace()->getHeadSelectedUnit() != NULL) // Menfolk
+			{
+				CvTownVisit::appendCommandHelp(szBuffer, *gDLL->getInterfaceIFace()->getHeadSelectedUnit(), static_cast<CommandTypes>(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType()));
 			}
 		}
 

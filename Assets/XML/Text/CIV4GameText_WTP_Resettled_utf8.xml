@@ -2893,4 +2893,56 @@
 		<Tag>TXT_KEY_COMMAND_USE_EXPEDITION_SUPPLIES_HELP</Tag>
 		<English>Hand out the supplies: your nation gets expedition points for exploring at once. Works anywhere in the New World, also aboard a ship. No colony is needed.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SERMON</Tag>
+		<English>Inspired Sermon</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SERMON_HELP</Tag>
+		<English>The whole colony comes to listen: %d1%F2 at once, and %d3%% more%F2 for %d4 turns after. Nobody builds anything today.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SERMON_DONE</Tag>
+		<English>%s1_unit holds an inspired sermon in %s2_city: %d3%F4! Nobody builds anything there today.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SERMON_YIELD</Tag>
+		<English>[ICON_BULLET]%D1%%%F2 from the inspired sermon</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIREBRAND</Tag>
+		<English>The preaching of our %s1_unit in %s2_city has caught fire! Take them out of the colony and send them from town to town: for %d3 turns they can hold an Inspired Sermon in each one.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIREBRAND_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Firebrand[COLOR_REVERT]: %d1 more turns to hold an Inspired Sermon in every colony, +1 movement</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIREBRAND_OVER</Tag>
+		<English>The fire of our %s1_unit has burned out. They are an ordinary preacher again.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREAT</Tag>
+		<English>Treat the Colony</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREAT_HELP</Tag>
+		<English>The health of the colony goes from %d1 to %d2. People who are ill or weak: %d3 (the ill are cured, the weak get better). Costs %d4 gold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREAT_DONE</Tag>
+		<English>%s1_unit treated %s2_city: health +%d3, now %d4. People who got help: %d5</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREAT_NO_GOLD</Tag>
+		<English>[COLOR_WARNING_TEXT]Not enough gold[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_DOCTOR_RESTS</Tag>
+		<English>The doctor has to rest for %d1 more turns before treating a colony again</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_VISIT_WAIT</Tag>
+		<English>[COLOR_WARNING_TEXT]%s1_city has to wait %d2 more turns[COLOR_REVERT]</English>
+	</TEXT>
 </Civ4GameText>

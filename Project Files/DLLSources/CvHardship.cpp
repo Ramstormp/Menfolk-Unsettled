@@ -19,6 +19,7 @@ static const int CHANCE_DIE = 142; // 60 % in 6 turns
 static const int CHANCE_DIE_HEALER = 58; // 30 % in 6 turns
 static const int WEAK_HEALTH = 25;
 static const int CHANCE_DIE_WEAK = 30;
+static const int TREAT_HEALTH = 25; // what a doctor gives back
 
 static int getSpeedPercent()
 {
@@ -329,6 +330,46 @@ void CvHardship::doPerson(CvUnit& kUnit, CvCity* pCity, int iIllHere)
 	{
 		die(kUnit, pCity, "TXT_KEY_MENFOLK_DIED_OF_WEAKNESS");
 	}
+}
+
+int CvHardship::treat(CvCity& kCity, bool bTest)
+{
+	if (!isActive())
+	{
+		return 0;
+	}
+	std::vector<CvUnit*> apPeople;
+	for (int i = 0; i < kCity.getPopulation(); ++i)
+	{
+		apPeople.push_back(kCity.getPopulationUnitByIndex(i));
+	}
+	for (CLLNode<IDInfo>* pNode = kCity.plot()->headUnitNode(); pNode != NULL; pNode = kCity.plot()->nextUnitNode(pNode))
+	{
+		CvUnit* pUnit = ::getUnit(pNode->m_data);
+		if (pUnit != NULL && pUnit->getOwnerINLINE() == kCity.getOwnerINLINE() && !pUnit->isDelayedDeath())
+		{
+			apPeople.push_back(pUnit);
+		}
+	}
+	int iPatients = 0;
+	for (uint i = 0; i < apPeople.size(); ++i)
+	{
+		CvUnit* pUnit = apPeople[i];
+		if (pUnit == NULL || !isPerson(*pUnit) || (pUnit->getDisease() != DISEASE_ILL && (pUnit->getDamage() <= 0 || !isPatient(*pUnit))))
+		{
+			continue;
+		}
+		++iPatients;
+		if (!bTest)
+		{
+			if (pUnit->getDisease() == DISEASE_ILL)
+			{
+				pUnit->setDisease(DISEASE_IMMUNE, 0);
+			}
+			pUnit->changeDamage(-std::min(pUnit->getDamage(), std::max(1, pUnit->maxHitPoints() * TREAT_HEALTH / 100)));
+		}
+	}
+	return iPatients;
 }
 
 void CvHardship::doTurn(CvPlayer& kPlayer)

@@ -30,6 +30,7 @@ public:
 
 	static void doVoyage(CvUnit& kShip, VoyageTypes eVoyage);
 	static void doTurn(CvPlayer& kPlayer);
+	static int treat(CvCity& kCity, bool bTest); // by a doctor (CvTownVisit), returns how many were ill or weak
 
 	static int getExtraSlaveSlots(const CvUnit& kShip);
 	static int getUsedSlots(const CvUnit& kShip); // without those that only slaves can use

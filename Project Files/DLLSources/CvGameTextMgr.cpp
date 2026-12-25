@@ -39,6 +39,7 @@
 #include "CvSoldierPay.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
 #include "CvTactics.h" // Menfolk
+#include "CvTownVisit.h" // Menfolk
 
 int shortenID(int iId)
 {
@@ -720,6 +721,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 	{
 		CvSoldierPay::appendUnitHelp(szString, *pUnit); // Menfolk
 		CvHeritage::appendUnitHelp(szString, *pUnit); // Menfolk
+		CvTownVisit::appendUnitHelp(szString, *pUnit); // Menfolk
 	}
 
 	if (!bOneLine && pUnit->isHullWearing() && pUnit->getHullPercent() < 100 && pUnit->getTeam() == GC.getGameINLINE().getActiveTeam()) // Menfolk
@@ -9662,6 +9664,14 @@ int CvGameTextMgr::setCityYieldModifierString(CvWStringBuffer& szBuffer, YieldTy
 		iBaseModifier += iHeritageMod;
 	}
 
+	const int iSermonMod = eYieldType == YIELD_CROSSES ? CvTownVisit::getCrossesModifier(kCity) : 0; // Menfolk
+	if (iSermonMod != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_SERMON_YIELD", iSermonMod, info.getChar()));
+		iBaseModifier += iSermonMod;
+	}
+
 	FAssertMsg(iBaseModifier == kCity.getBaseYieldRateModifier(eYieldType), "Yield Modifier in setProductionHelp does not agree with actual value");
 
 	return iBaseModifier;
@@ -9745,6 +9755,8 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 		}
 	}
 	// WTP, ray, Crime and Law - END
+
+	CvTownVisit::appendBillboard(szBuffer, *pCity); // Menfolk
 
 	// WTP, ray, new Harbour System - START
 	if (GLOBAL_DEFINE_ENABLE_NEW_HARBOUR_SYSTEM && pCity->plot()->isCoastalLand() && pCity->isHuman())
@@ -10008,6 +10020,7 @@ void CvGameTextMgr::setCitizenHelp(CvWStringBuffer &szString, const CvCity& kCit
 		appendEthnicity(szString, kUnit);
 	}
 	CvHeritage::appendUnitHelp(szString, kUnit);
+	CvTownVisit::appendUnitHelp(szString, kUnit);
 
 	ProfessionTypes eProfession = kUnit.getProfession();
 	if (NO_PROFESSION != eProfession)

@@ -822,6 +822,12 @@ public:
 	int getHeritageState(int iState) const;
 	void setHeritageState(int iState, int iValue);
 	void updateHeritage();
+	// Menfolk: see CvTownVisit
+	int getSermonWait() const { return m_iSermonWait; } // turns until there can be another one
+	int getSermonGlow() const { return m_iSermonGlow; } // turns that it has an effect, with the day itself
+	void setSermon(int iWait, int iGlow) { m_iSermonWait = iWait; m_iSermonGlow = iGlow; }
+	int getTreatWait() const { return m_iTreatWait; }
+	void setTreatWait(int iWait) { m_iTreatWait = iWait; }
 	bool isDomesticMarketKept(YieldTypes eYield) const { return m_em_bDomesticMarketKeep.get(eYield); } // Menfolk: not sold on the domestic market
 	bool isAutoAssignTarget() const { return m_bAutoAssignTarget; }
 	void setAutoAssignTarget(bool bNewValue) { m_bAutoAssignTarget = bNewValue; }
@@ -882,6 +888,9 @@ protected:
 	int m_iLastDefenseDamage;
 	int m_iOccupationTimer;
 	int m_iAbandonedTurns; // Menfolk
+	int m_iSermonWait; // Menfolk
+	int m_iSermonGlow; // Menfolk
+	int m_iTreatWait; // Menfolk
 	std::vector<int> m_aiHeritageState; // Menfolk: CvHeritage::StateTypes, empty: all 0
 	mutable int m_iHeritageMajority; // Menfolk: cache
 	int m_iSlaveEmancipationPendingUnrest; // WTP, Slave Emancipation

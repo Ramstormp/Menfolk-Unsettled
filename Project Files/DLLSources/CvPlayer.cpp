@@ -42,6 +42,7 @@
 #include "BetterBTSAI.h"
 #include "CvShipLoad.h" // Menfolk
 #include "CvHardship.h" // Menfolk
+#include "CvTownVisit.h" // Menfolk
 
 #include <algorithm>
 #include <numeric>
@@ -2552,6 +2553,7 @@ void CvPlayer::doTurnUnits()
 	}
 
 	CvHardship::doTurn(*this); // Menfolk
+	CvTownVisit::doTurn(*this); // Menfolk
 
 
 	if (getParent() != NO_PLAYER)

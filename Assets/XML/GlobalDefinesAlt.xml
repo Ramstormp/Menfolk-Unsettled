@@ -2081,6 +2081,55 @@
 		<DefineName>MENFOLK_OVERHAUL_TURNS</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
+	<!-- Menfolk: the firebrand preacher (turns on tour; chance in 1/1000 per turn with an expert preacher at work, and in the years of the great awakening; crosses of a sermon in percent of what the next immigrant needs) and the travelling doctor -->
+	<Define>
+		<DefineName>MENFOLK_FIREBRAND_TURNS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_FIREBRAND_CHANCE</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_FIREBRAND_CHANCE_AWAKENING</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_FIREBRAND_YEAR_FROM</DefineName>
+		<iDefineIntVal>1730</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_FIREBRAND_YEAR_TO</DefineName>
+		<iDefineIntVal>1760</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SERMON_PERCENT_PER_COLONIST</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SERMON_MAX_PERCENT</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SERMON_CITY_TURNS</DefineName>
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_SERMON_GLOW_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_TREAT_GOLD_PER_COLONIST</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_TREAT_REST_TURNS</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_TREAT_CITY_TURNS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
 	<!-- Menfolk: gold for the king that is paid later: turns until it is due, percent on top, what is added to the maximum tax rate if it is not paid -->
 	<Define>
 		<DefineName>MENFOLK_CROWN_DEBT_TURNS</DefineName>

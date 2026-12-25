@@ -25,6 +25,7 @@
 #include "CvSavegame.h"
 #include "BetterBTSAI.h"
 #include "CvSeaworthy.h" // Menfolk
+#include "CvTownVisit.h" // Menfolk
 
 #define FOUND_RANGE				(10)
 
@@ -117,6 +118,11 @@ bool CvUnitAI::AI_update()
 	if (getUnitTravelState() == UNIT_TRAVEL_STATE_IN_EUROPE || getUnitTravelState() == UNIT_TRAVEL_STATE_IN_AFRICA)
 	{
 		AI_europeUpdate();
+		return false;
+	}
+
+	if (!isHuman() && getCalling() > 0 && CvTownVisit::doAI(*this)) // Menfolk
+	{
 		return false;
 	}
 

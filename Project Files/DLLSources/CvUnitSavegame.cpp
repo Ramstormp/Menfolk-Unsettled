@@ -165,6 +165,7 @@ enum SavegameVariableTypes
 	UnitSave_Heritage, // Menfolk
 	UnitSave_Ethnicity, // Menfolk
 	UnitSave_Character, // Menfolk
+	UnitSave_Calling, // Menfolk
 
 	NUM_SAVE_ENUM_VALUES,
 };
@@ -203,6 +204,7 @@ const char* getSavedEnumNameUnit(SavegameVariableTypes eType)
 	case UnitSave_Tactic: return "UnitSave_Tactic"; // Menfolk
 	case UnitSave_HullWear: return "UnitSave_HullWear"; // Menfolk
 	case UnitSave_Character: return "UnitSave_Character"; // Menfolk
+	case UnitSave_Calling: return "UnitSave_Calling"; // Menfolk
 	case UnitSave_Heritage: return "UnitSave_Heritage"; // Menfolk
 	case UnitSave_Ethnicity: return "UnitSave_Ethnicity"; // Menfolk
 	case UnitSave_BackPay: return "UnitSave_BackPay"; // Menfolk
@@ -308,6 +310,7 @@ void CvUnit::resetSavedData(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool b
 	m_iHullWear = 0; // Menfolk
 	m_iHeritage = -1; // Menfolk
 	m_iCharacter = -1; // Menfolk
+	m_iCalling = 0; // Menfolk
 	m_iEthnicity = -1; // Menfolk
 	m_iBackPay = 0; // Menfolk
 	m_iUnpaidTurns = 0; // Menfolk
@@ -424,6 +427,7 @@ void CvUnit::read(CvSavegameReader reader)
 		case UnitSave_Tactic: reader.Read(m_iTactic); break; // Menfolk
 		case UnitSave_HullWear: reader.Read(m_iHullWear); break; // Menfolk
 		case UnitSave_Character: reader.Read(m_iCharacter); break; // Menfolk
+		case UnitSave_Calling: reader.Read(m_iCalling); break; // Menfolk
 		case UnitSave_Heritage: reader.Read(m_iHeritage); break; // Menfolk
 		case UnitSave_Ethnicity: reader.Read(m_iEthnicity); break; // Menfolk
 		case UnitSave_BackPay: reader.Read(m_iBackPay); break; // Menfolk
@@ -549,6 +553,7 @@ void CvUnit::write(CvSavegameWriter writer)
 	writer.Write(UnitSave_TacticPhase, m_iTacticPhase, 0); // Menfolk
 	writer.Write(UnitSave_HullWear, m_iHullWear, 0); // Menfolk
 	writer.Write(UnitSave_Character, m_iCharacter, -1); // Menfolk
+	writer.Write(UnitSave_Calling, m_iCalling, 0); // Menfolk
 	writer.Write(UnitSave_Heritage, m_iHeritage, -1); // Menfolk
 	writer.Write(UnitSave_Ethnicity, m_iEthnicity, -1); // Menfolk
 	writer.Write(UnitSave_BackPay, m_iBackPay, 0); // Menfolk

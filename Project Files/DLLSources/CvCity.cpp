@@ -34,6 +34,7 @@
 #include "CvSavegame.h"
 #include "BetterBTSAI.h"
 #include "CvHardship.h" // Menfolk
+#include "CvTownVisit.h" // Menfolk
 
 // Public Functions...
 
@@ -582,7 +583,10 @@ void CvCity::doTurn()
 		{
 			updateSlaveWorkerProductionBonus(); // WTP, ray, since it is cached / recalculated it needs to be recalculated here
 		}
+		std::vector<int> aiKeep; // Menfolk
+		CvTownVisit::beginYields(*this, aiKeep);
 		doYields();
+		CvTownVisit::endYields(*this, aiKeep);
 		doGrowth();
 		doCulture();
 		doPlotCulture(false, getOwnerINLINE(), getCultureRate());
@@ -630,6 +634,11 @@ void CvCity::doTurn()
 	}
 
 	doDecay();
+
+	// Menfolk: after the sermon or the doctor
+	m_iSermonWait = std::max(0, m_iSermonWait - 1);
+	m_iSermonGlow = std::max(0, m_iSermonGlow - 1);
+	m_iTreatWait = std::max(0, m_iTreatWait - 1);
 
 	doMissionaries();
 
@@ -4820,6 +4829,11 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra) const
 
 	// R&R, ray, Health
 	iModifier += getCityHealth(); // negative CityHealth is possible
+
+	if (eIndex == YIELD_CROSSES)
+	{
+		iModifier += CvTownVisit::getCrossesModifier(*this); // Menfolk
+	}
 
 	if (isCapital())
 	{

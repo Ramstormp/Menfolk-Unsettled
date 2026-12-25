@@ -806,6 +806,8 @@ public:
 	void setHeritage(int iHeritage) { m_iHeritage = iHeritage; }
 	int getCharacter() const { return m_iCharacter; } // Menfolk: CvHeritage::CharacterTypes
 	void setCharacter(int iCharacter) { m_iCharacter = iCharacter; }
+	int getCalling() const { return m_iCalling; } // Menfolk: turns, see CvTownVisit
+	void setCalling(int iTurns) { m_iCalling = iTurns; }
 	EthnicityTypes getEthnicity() const; // Menfolk: of this person (the unit info only knows what is usual)
 	int getBackPay() const { return m_iBackPay; }
 	int getUnpaidTurns() const { return m_iUnpaidTurns; }
@@ -1026,6 +1028,7 @@ protected:
 	int m_iDiseaseTurns; // Menfolk
 	int m_iHeritage; // Menfolk
 	int m_iCharacter; // Menfolk
+	int m_iCalling; // Menfolk
 	int m_iEthnicity; // Menfolk: -1: that of the unit type
 	int m_iBackPay; // Menfolk: gold
 	int m_iUnpaidTurns; // Menfolk

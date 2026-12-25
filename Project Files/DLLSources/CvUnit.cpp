@@ -40,6 +40,7 @@
 #include "CvSoldierPay.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
 #include "CvTactics.h" // Menfolk
+#include "CvTownVisit.h" // Menfolk
 /* // Ramstormp, PTSD, Tactics
 // --- single-child promotion cache (local to this .cpp) ---
 static std::vector<PromotionTypes> s_singleChildPromotionMap;
@@ -507,6 +508,7 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 	setBackPay(pUnit->getBackPay(), pUnit->getUnpaidTurns()); // Menfolk
 	setHeritage(pUnit->getHeritage()); // Menfolk
 	setCharacter(pUnit->getCharacter()); // Menfolk
+	setCalling(pUnit->getCalling()); // Menfolk
 	// Menfolk: No Losing Your Roots: who learns a trade stays who he is. It was written into the unit info, that is to everybody of that trade
 	if (getUnitInfo().getEthnicity() == ETHNICITY_EUROPEAN && pUnit->getEthnicity() != NO_ETHNICITY)
 	{
@@ -3350,6 +3352,12 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 	case COMMAND_OVERHAUL: // Menfolk
 		return canOverhaul(bTestVisible);
 
+	case COMMAND_INSPIRED_SERMON: // Menfolk
+		return CvTownVisit::canPreach(*this, bTestVisible);
+
+	case COMMAND_TREAT_COLONY: // Menfolk
+		return CvTownVisit::canTreat(*this, bTestVisible);
+
 	case COMMAND_ALLOW_DIRECT_PATH:
 		if (!USE_CLASSIC_MOVEMENT_SYSTEM && isGroupHead() && !isAllowDirectPath())
 		{
@@ -3940,6 +3948,14 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 
 		case COMMAND_OVERHAUL: // Menfolk
 			overhaul();
+			break;
+
+		case COMMAND_INSPIRED_SERMON: // Menfolk
+			CvTownVisit::preach(*this);
+			break;
+
+		case COMMAND_TREAT_COLONY: // Menfolk
+			CvTownVisit::treat(*this);
 			break;
 
 		case COMMAND_ALLOW_DIRECT_PATH:
@@ -10606,6 +10622,11 @@ int CvUnit::baseMoves() const
 	if (getProfession() != NO_PROFESSION)
 	{
 		iBaseMoves += GET_PLAYER(getOwnerINLINE()).getProfessionMoveChange(getProfession());
+	}
+
+	if (m_iCalling > 0) // Menfolk
+	{
+		iBaseMoves += CvTownVisit::getExtraMoves(*this);
 	}
 
 	// WTP, Faster Ships game option - START
