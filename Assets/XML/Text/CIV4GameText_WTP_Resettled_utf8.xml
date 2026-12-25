@@ -2945,4 +2945,16 @@
 		<Tag>TXT_KEY_MENFOLK_VISIT_WAIT</Tag>
 		<English>[COLOR_WARNING_TEXT]%s1_city has to wait %d2 more turns[COLOR_REVERT]</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_ACO_Unresolved</Tag>
+		<English>[COLOR_UNIT_TEXT]Both survive[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FOUGHT_THIS_TURN</Tag>
+		<English>[COLOR_WARNING_TEXT]Attacked this turn: keeps this profession until the next turn[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_NO_MOVES_TO_JOIN</Tag>
+		<English>[COLOR_WARNING_TEXT]Needs movement left to join the colony[COLOR_REVERT]</English>
+	</TEXT>
 </Civ4GameText>

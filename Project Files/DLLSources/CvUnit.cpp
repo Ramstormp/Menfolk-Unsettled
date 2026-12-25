@@ -9280,22 +9280,11 @@ bool CvUnit::canJoinCity(const CvPlot* pPlot, bool bTestVisible, bool bIgnoreFoo
 			// TAC - Clear Specialty Fix - koma13 - END
 		}
 
-		ProfessionTypes eProfession = getProfession();
-		if (eProfession == NO_PROFESSION || GC.getProfessionInfo(eProfession).isUnarmed() || GC.getProfessionInfo(eProfession).isCitizen())
+		// Menfolk: armed units too as long as they have movement left (they had to stand still the whole turn), but not after an attack: the
+		// weapons would go to the next one, who could attack with them in the same turn
+		if (movesLeft() <= 0 || isMadeAttack())
 		{
-			// ray, new Movement Calculation - START
-			// if (movesLeft() == 0)
-			if (movesLeft() <= 0)
-			{
-				return false;
-			}
-		}
-		else
-		{
-			if (hasMoved())
-			{
-				return false;
-			}
+			return false;
 		}
 	}
 #if 0
@@ -14175,6 +14164,12 @@ bool CvUnit::canHaveProfession(ProfessionTypes eProfession, bool bBumpOther, con
 	if (!bForceCheck && eProfession == getProfession())
 	{
 		return true;
+	}
+
+	// Menfolk: who attacked this turn keeps the weapons until the next one, nobody else can use them in the same turn
+	if (isMadeAttack() && eProfession != getProfession() && !gDLL->GetWorldBuilderMode())
+	{
+		return false;
 	}
 	///TK Viscos Mod
 	//for (iJ = 0; iJ < GC.getNumProfessionInfos(); iJ++)

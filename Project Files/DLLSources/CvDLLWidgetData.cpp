@@ -2329,10 +2329,15 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 			{
 				if (!pHeadSelectedUnit->canJoinCity(pMissionPlot))
 				{
-					if (pHeadSelectedUnit->hasMoved())
+					if (pHeadSelectedUnit->isMadeAttack())
 					{
 						szBuffer.append(NEWLINE);
-						szBuffer.append(gDLL->getText("TXT_KEY_ACTION_CANNOT_JOIN_MOVE"));
+						szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_FOUGHT_THIS_TURN"));
+					}
+					else if (pHeadSelectedUnit->movesLeft() <= 0)
+					{
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_NO_MOVES_TO_JOIN"));
 					}
 
 					CvCity* pCity = pMissionPlot->getPlotCity();
@@ -3027,6 +3032,11 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 			if (gDLL->getInterfaceIFace()->getHeadSelectedUnit() != NULL) // Menfolk
 			{
 				CvTownVisit::appendCommandHelp(szBuffer, *gDLL->getInterfaceIFace()->getHeadSelectedUnit(), static_cast<CommandTypes>(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType()));
+				if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_PROFESSION && gDLL->getInterfaceIFace()->getHeadSelectedUnit()->isMadeAttack())
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_FOUGHT_THIS_TURN"));
+				}
 			}
 		}
 
