@@ -4426,8 +4426,8 @@
 		<ScriptID>AS2D_CITYCRIME</ScriptID>
 		<SoundID>SND_CITYCRIME</SoundID>
 		<SoundType>GAME_INTERFACE</SoundType>
-		<iMinVolume>80</iMinVolume>
-		<iMaxVolume>80</iMaxVolume>
+		<iMinVolume>40</iMinVolume>
+		<iMaxVolume>40</iMaxVolume>
 		<iPitchChangeDown>0</iPitchChangeDown>
 		<iPitchChangeUp>0</iPitchChangeUp>
 		<iMinLeftPan>-1</iMinLeftPan>
@@ -5070,8 +5070,8 @@
 		<ScriptID>AS2D_KISS_MY_RING</ScriptID>
 		<SoundID>SND_KISS_MY_RING</SoundID>
 		<SoundType>GAME_INTERFACE</SoundType>
-		<iMinVolume>60</iMinVolume>
-		<iMaxVolume>60</iMaxVolume>
+		<iMinVolume>30</iMinVolume>
+		<iMaxVolume>30</iMaxVolume>
 		<iPitchChangeDown>0</iPitchChangeDown>
 		<iPitchChangeUp>0</iPitchChangeUp>
 		<iMinLeftPan>-1</iMinLeftPan>
