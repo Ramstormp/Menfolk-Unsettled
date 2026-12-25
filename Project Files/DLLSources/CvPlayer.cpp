@@ -49,6 +49,7 @@
 
 #include <algorithm>
 #include <numeric>
+#include "CvTribalLand.h" // Menfolk
 #include <map>
 #include <vector>
 
@@ -1215,7 +1216,10 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 		}
 	}
 
-	pNewCity = initCity(pCityPlot->coord(), !bConquest);
+	{
+		const CvTribalLand::CaptureScope kCapture(bConquest && !isNative() && !GET_PLAYER(eOldOwner).isNative()); // Menfolk
+		pNewCity = initCity(pCityPlot->coord(), !bConquest);
+	}
 
 	FAssertMsg(pNewCity != NULL, "NewCity is not assigned a valid value");
 
@@ -1344,6 +1348,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 	if (bEmptyColony)
 	{
 		pNewCity->setOccupationTimer(0); // (there is nobody to revolt)
+		CvTribalLand::keep(*pNewCity, false);
 		szBuffer = gDLL->getText("TXT_KEY_MENFOLK_COLONY_EMPTY", pNewCity->getNameKey(), pNewCity->getTurnsUntilRuins());
 		gDLL->UI().addPlayerMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, pNewCity, "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), COLOR_RED, true, true);
 	}
@@ -1384,7 +1389,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade)
 					&& ((getTeam() == GET_PLAYER(eHighestCulturePlayer).getTeam())
 						|| GET_TEAM(getTeam()).isOpenBorders(GET_PLAYER(eHighestCulturePlayer).getTeam())));
 
-				if (bRaze || bGift)
+				if (bRaze || bGift || CvTribalLand::getClaimant(*pNewCity) != NO_PLAYER) // Menfolk: or a tribe wants its land back
 				{
 					CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_RAZECITY);
 					pInfo->setData1(pNewCity->getID());
@@ -5233,6 +5238,17 @@ void CvPlayer::raze(CvCity* pCity)
 	FAssert(pCity->getOwnerINLINE() == getID());
 
 	PlayerTypes eHighestCulturePlayer = pCity->findHighestCulture();
+
+	// Menfolk: a tribe is glad when a colony on its land is burned
+	const PlayerTypes eClaimant = CvTribalLand::getClaimant(*pCity);
+	if (eClaimant != NO_PLAYER)
+	{
+		CvTribalLand::onRaze(*pCity, eClaimant);
+	}
+	if (eHighestCulturePlayer != NO_PLAYER && GET_PLAYER(eHighestCulturePlayer).isNative() && CvTribalLand::isTakenFromColonists(*pCity))
+	{
+		eHighestCulturePlayer = NO_PLAYER; // (it was not their settlement)
+	}
 
 	if (eHighestCulturePlayer != NO_PLAYER)
 	{

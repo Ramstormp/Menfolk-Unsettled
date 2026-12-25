@@ -26,6 +26,7 @@
 #include "DesyncMonitor.h"
 #include "CvHeritage.h" // Menfolk
 #include "CvRunaways.h" // Menfolk
+#include "CvTribalLand.h" // Menfolk
 // Ramstormp - small inline helper: direct scan for a single child promotion
 /*
 static PromotionTypes GetSingleChildPromotionDirect(PromotionTypes ePromo)
@@ -797,11 +798,15 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 
 			gDLL->sendDoTask(info.getData1(), TASK_GIFT, info.getData2(), -1, false, false, false, false);
 		}
-		else if (pPopupReturn->getButtonClicked() == 0)
+		else if (pPopupReturn->getButtonClicked() == 0 || pPopupReturn->getButtonClicked() == 3) // Menfolk: 3 pays the tribe for the land
 		{
 			CvCity* pCity = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCity(info.getData1());
 			if (NULL != pCity)
 			{
+				if (CvTribalLand::getClaimant(*pCity) != NO_PLAYER)
+				{
+					gDLL->sendDoTask(info.getData1(), TASK_KEEP_TRIBAL_LAND, pPopupReturn->getButtonClicked() == 3 ? 1 : 0, -1, false, false, false, false);
+				}
 				pCity->chooseProduction();
 				gDLL->getEventReporterIFace()->cityAcquiredAndKept(GC.getGameINLINE().getActivePlayer(), pCity);
 			}
@@ -2654,8 +2659,18 @@ bool CvDLLButtonPopup::launchRazeCityPopup(CvPopup* pPopup, CvPopupInfo &info)
 	{
 		szBuffer = gDLL->getText("TXT_KEY_POPUP_CITY_CAPTURE_KEEP", pNewCity->getNameKey());
 	}
+	// Menfolk
+	const PlayerTypes eTribe = CvTribalLand::getClaimant(*pNewCity);
+	if (eTribe != NO_PLAYER)
+	{
+		szBuffer += CvTribalLand::getPopupText(*pNewCity, eTribe, bRaze);
+	}
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szBuffer);
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_KEEP_CAPTURED_CITY").c_str(), NULL, 0, WIDGET_GENERAL);
+	if (eTribe != NO_PLAYER && player.getGold() >= CvTribalLand::getPrice(*pNewCity, eTribe))
+	{
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_MENFOLK_LAND_PAY", GET_PLAYER(eTribe).getCivilizationAdjectiveKey(), CvTribalLand::getPrice(*pNewCity, eTribe)).c_str(), NULL, 3, WIDGET_GENERAL);
+	}
 
 	if (bRaze)
 	{

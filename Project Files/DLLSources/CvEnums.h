@@ -721,6 +721,7 @@ enum TaskTypes
 	TASK_DOMESTIC_MARKET_KEEP, // Menfolk: a good is not sold on the domestic market
 	// WTP, Slave Emancipation
 	TASK_GRANT_FREEDOM,
+	TASK_KEEP_TRIBAL_LAND, // Menfolk: a captured colony on the land of a tribe is kept (iData1: 1 to pay for the land)
 
 	NUM_TASK_TYPES
 };

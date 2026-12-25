@@ -3193,4 +3193,40 @@
 		<Tag>TXT_KEY_MENFOLK_TREASURE_PLOT</Tag>
 		<English>[COLOR_HIGHLIGHT_TEXT]Buried treasure: %d1[ICON_GOLD][COLOR_REVERT] (+%d2%% since it was buried)</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LAND_CLAIM</Tag>
+		<English>[NEWLINE][NEWLINE]This town stands on land that was taken from the [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]. They are %s2 towards us, and they are waiting to see what we do.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LAND_IF_RAZED</Tag>
+		<English>[NEWLINE][ICON_BULLET]If we burn it, they get their land back and will like us better.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LAND_IF_KEPT</Tag>
+		<English>[NEWLINE][ICON_BULLET]If we keep it, they will hold it against us, though less than if we had taken the land ourselves. If they already hate us, it can mean war.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LAND_IF_KEPT_ALLY</Tag>
+		<English>[NEWLINE][ICON_BULLET]If we keep it, they will be disappointed, but as our allies they will not go to war over it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LAND_TOO_EXPENSIVE</Tag>
+		<English>[NEWLINE][ICON_BULLET]They would accept %d1[ICON_GOLD] for the land, but we do not have that much.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LAND_PAY</Tag>
+		<English>Yes, and pay the %s1 for their land (%d2[ICON_GOLD]).</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LAND_FREED</Tag>
+		<English>The %s1 are glad that %s2 is gone and that their land is free again.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LAND_PAID</Tag>
+		<English>The %s1 accept %d3[ICON_GOLD] for the land of %s2. It is ours by right now.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LAND_KEPT</Tag>
+		<English>The %s1 had hoped to get the land of %s2 back. They will remember that we kept it.</English>
+	</TEXT>
 </Civ4GameText>

@@ -34,6 +34,7 @@
 
 #include "DeferredPopEject.h"
 #include "CvSpoilage.h" // Menfolk
+#include "CvTribalLand.h" // Menfolk
 
 DeferredPopEjectQueue* g_pDeferredPopEjectQ = NULL;
 
@@ -1826,12 +1827,16 @@ void CvPlayerAI::AI_conquerCity(CvCity* pCity)
 		}
 	}
 
+	bool bPayForLand = false; // Menfolk
+	CvTribalLand::decideAI(*pCity, bRaze, bPayForLand);
+
 	if (bRaze)
 	{
 		pCity->doTask(TASK_RAZE);
 	}
 	else
 	{
+		CvTribalLand::keep(*pCity, bPayForLand); // Menfolk
 		gDLL->getEventReporterIFace()->cityAcquiredAndKept(GC.getGameINLINE().getActivePlayer(), pCity);
 	}
 }
@@ -3979,7 +3984,7 @@ int CvPlayerAI::AI_getStolenPlotsAttitude(PlayerTypes ePlayer)
 			return 0;
 		}
 
-		int iStolenPlots = 0;
+		int iStolenPlots = 0; // Menfolk: in halves
 		for(int i=0;i<GC.getMap().numPlotsINLINE();i++)
 		{
 			CvPlot* pLoopPlot = GC.getMap().plotByIndexINLINE(i);
@@ -3987,13 +3992,16 @@ int CvPlayerAI::AI_getStolenPlotsAttitude(PlayerTypes ePlayer)
 			{
 				if (!pLoopPlot->isNotCulture(ePlayer))
 				{
-					++iStolenPlots;
+					// Menfolk: the land around a colony that other colonists founded weighs half, they were the ones who stole it
+					const CvCity* pCity = pLoopPlot->getPlotCity() != NULL ? pLoopPlot->getPlotCity() : pLoopPlot->getWorkingCity();
+					const PlayerTypes eFounder = pCity != NULL ? pCity->getOriginalOwner() : NO_PLAYER;
+					iStolenPlots += eFounder != NO_PLAYER && eFounder != ePlayer && !GET_PLAYER(eFounder).isNative() ? 1 : 2;
 				}
 			}
 		}
 
 		// change attitude by stolen plots per city
-		m_em_iStolenPlotsAttitudeCache.set(ePlayer, GC.getLeaderHeadInfo(getPersonalityType()).getCloseBordersAttitudeChange() * iStolenPlots / std::max(getNumCities(), 1));
+		m_em_iStolenPlotsAttitudeCache.set(ePlayer, GC.getLeaderHeadInfo(getPersonalityType()).getCloseBordersAttitudeChange() * iStolenPlots / (2 * std::max(getNumCities(), 1)));
 	}
 
 	return m_em_iStolenPlotsAttitudeCache.get(ePlayer);

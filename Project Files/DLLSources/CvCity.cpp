@@ -36,6 +36,7 @@
 #include "CvHardship.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
 #include "CvRunaways.h" // Menfolk
+#include "CvTribalLand.h" // Menfolk
 
 // Public Functions...
 
@@ -340,7 +341,10 @@ void CvCity::init(int iID, PlayerTypes eOwner, Coordinates initCoord, bool bBump
 		if (kPlayer.isAlive())
 		{
 			kPlayer.AI_invalidateCloseBordersAttitudeCache();
-			kPlayer.AI_diplomaticHissyFit(getOwnerINLINE(), kPlayer.AI_getStolenPlotsAttitude(eOwner) - aOldAttitude[i]);
+			if (!CvTribalLand::isCapturing()) // Menfolk: it depends on what we do with a captured colony
+			{
+				kPlayer.AI_diplomaticHissyFit(getOwnerINLINE(), kPlayer.AI_getStolenPlotsAttitude(eOwner) - aOldAttitude[i]);
+			}
 		}
 	}
 
@@ -862,6 +866,10 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 	{
 	case TASK_RAZE:
 		GET_PLAYER(getOwnerINLINE()).raze(this);
+		break;
+
+	case TASK_KEEP_TRIBAL_LAND: // Menfolk
+		CvTribalLand::keep(*this, iData1 != 0);
 		break;
 
 	case TASK_GIFT:
