@@ -120,7 +120,8 @@ public:
 	bool isVisibleWorked() const;
 	bool isWithinTeamCityRadius(TeamTypes eTeam, PlayerTypes eIgnorePlayer = NO_PLAYER) const;
 
-	DllExport bool isLake() const; // only for the game engine, use isLakeTerrain
+	// isLake is only for the game engine, use isLakeTerrain
+	DllExport bool isLake() const;
 	bool isLakeTerrain() const;
 
 	bool isRiverMask() const;
