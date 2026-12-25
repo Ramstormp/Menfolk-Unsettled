@@ -2885,4 +2885,12 @@
 		<Tag>TXT_KEY_MENFOLK_SUPPLIES_USED</Tag>
 		<English>%s1: construction supplies used (%d2) for %s3</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_EXPEDITION_SUPPLIES_USED</Tag>
+		<English>Expedition supplies handed out: %d1 more expedition points, %d2 in all.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_USE_EXPEDITION_SUPPLIES_HELP</Tag>
+		<English>Hand out the supplies: your nation gets expedition points for exploring at once. Works anywhere in the New World, also aboard a ship. No colony is needed.</English>
+	</TEXT>
 </Civ4GameText>

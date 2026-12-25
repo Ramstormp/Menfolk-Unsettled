@@ -3903,6 +3903,7 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 		// Ramstormp, PTSD, Trade in Smaller Chunks - START
 		case COMMAND_YIELD_TRADE_MAX_AMOUNT:
 			changeMaxTradeYieldAmount();
+			break; // Menfolk: it went on and allowed dangerous paths too
 
 		case COMMAND_ALLOW_DANGEROUS_PATH:
 			if (isGroupHead())
@@ -19289,61 +19290,24 @@ void CvUnit::useProductionSupplies(bool bMessage)
 // Ramstormp, PTSD Expedition Supplies - START
 bool CvUnit::canUseExpeditionSupplies() const
 {
-	if (getUnitInfo().getExpeditionSuppliesWhenUsed() <= 0)
-	{
-		return false;
-	}
-
-	// only in Cities
-	//if (plot()->isCity() == false)
-	//{
-	//	return false;
-	//}
-
-	// only for our own Cities
-	//if (plot()->getPlotCity()->getOwnerINLINE() != getOwnerINLINE())
-	//{
-	//	return false;
-	//}
-
-	return true;
+	// Menfolk: anywhere in the New World, in a colony, on land or aboard a ship (not in Europe or on the way)
+	return getUnitInfo().getExpeditionSuppliesWhenUsed() > 0 && isOnMap();
 }
 
 void CvUnit::useExpeditionSupplies()
 {
-	int iExpeditionSuppliesToBeUsed = getUnitInfo().getExpeditionSuppliesWhenUsed();
-	CvCity* pCity = plot()->getPlotCity();
-
 	// just for safety - should never happen due to "canUse.." check
-	if (pCity == NULL)
+	if (!canUseExpeditionSupplies())
 	{
 		return;
 	}
 
-	//iExpeditionSuppliesToBeUsed *= GLOBAL_DEFINE_UNIT_EXPEDITION_PERCENT;
-	//iExpeditionSuppliesToBeUsed /= 100;
-
-	iExpeditionSuppliesToBeUsed *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent();
-	iExpeditionSuppliesToBeUsed /= 100;
-
-	iExpeditionSuppliesToBeUsed *= GC.getEraInfo(GC.getGameINLINE().getStartEra()).getTrainPercent();
-	iExpeditionSuppliesToBeUsed /= 100;
-
-	if (!isHuman() && !isNative())
-	{
-		iExpeditionSuppliesToBeUsed *= GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAITrainPercent();
-		iExpeditionSuppliesToBeUsed /= 100;
-
-		iExpeditionSuppliesToBeUsed *= std::max(0, ((GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIPerEraModifier() * GET_PLAYER(getOwnerINLINE()).getCurrentEra()) + 100));
-		iExpeditionSuppliesToBeUsed /= 100;
-	}
-	iExpeditionSuppliesToBeUsed = std::min(GC.getDefineINT("EXPEDITION_SUPPLY"), iExpeditionSuppliesToBeUsed);
-	gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CITY_EXPEDITION_SUPPLIES_USED", pCity->getNameKey()), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, getButton(), COLOR_GREEN, getX_INLINE(), getY_INLINE(), true, true);
-	GET_PLAYER(getOwnerINLINE()).changeExpeditionSupply(iExpeditionSuppliesToBeUsed);
-	//promote(PROMOTION_COASTAL_EXPEDITION);
+	// Menfolk: no colony needed, and the points come at once (they went into the slow resupply, which pays out only below 200 points)
+	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	const int iPoints = getUnitInfo().getExpeditionSuppliesWhenUsed();
+	kOwner.changeExpeditionPoints(iPoints);
+	gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MENFOLK_EXPEDITION_SUPPLIES_USED", iPoints, kOwner.getExpeditionPoints()), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, getButton(), COLOR_GREEN, getX_INLINE(), getY_INLINE(), true, true);
 	kill(true);
-
-	return;
 }
 int CvUnit::getExpeditionCost(CvPlot const& kPlot) const
 {
