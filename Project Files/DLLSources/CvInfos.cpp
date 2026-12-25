@@ -5321,6 +5321,7 @@ m_bWorksWater(false),
 m_bWater(false),
 m_bRiver(false),
 m_bCapital(false),
+m_bInvention(false), // Menfolk
 m_bNationalWonder(false), // R&R, ray, National Wonders
 m_bNeverCapture(false),
 m_bCenterInCity(false),
@@ -5806,6 +5807,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bRiver);
 	stream->Read(&m_bCapital);
 	stream->Read(&m_bNationalWonder); // R&R, ray, National Wonders
+	stream->Read(&m_bInvention); // Menfolk
 	stream->Read(&m_bNeverCapture);
 	stream->Read(&m_bCenterInCity);
 	stream->ReadString(m_szConstructSound);
@@ -5905,6 +5907,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bRiver);
 	stream->Write(m_bCapital);
 	stream->Write(m_bNationalWonder); // R&R, ray, National Wonders
+	stream->Write(m_bInvention); // Menfolk
 	stream->Write(m_bNeverCapture);
 	stream->Write(m_bCenterInCity);
 	stream->WriteString(m_szConstructSound);
@@ -5973,6 +5976,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bRiver, "bRiver");
 	pXML->GetChildXmlValByName(&m_bCapital, "bCapital");
 	pXML->GetChildXmlValByName(&m_bNationalWonder, "bNationalWonder"); // R&R, ray, National Wonders
+	pXML->GetChildXmlValByName(&m_bInvention, "bInvention", false); // Menfolk
 	pXML->GetChildXmlValByName(&m_bNeverCapture, "bNeverCapture");
 	pXML->GetChildXmlValByName(&m_bCenterInCity, "bCenterInCity");
 	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");

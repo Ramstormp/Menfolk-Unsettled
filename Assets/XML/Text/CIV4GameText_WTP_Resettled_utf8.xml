@@ -3327,11 +3327,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SKILLS</Tag>
-		<English>Skills of the colony</English>
+		<English>Inventions</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SKILLS_BUTTON</Tag>
-		<English>Skills of the colony</English>
+		<English>Inventions</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SKILL_SEAFARING</Tag>
@@ -3788,5 +3788,145 @@
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FATHER_POSTPONED_HELP</Tag>
 		<English>You told this father "perhaps later". When you spend points on another father and then reach this point on the line again, you are asked again. Until then another nation can win this father over.[NEWLINE]Click to get the offer again right away.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_DONE</Tag>
+		<English>News from %s1: your %s2 there has thought of %s3.[NEWLINE][NEWLINE]Your colonies can now build: %s4. In the town where it was invented this goes %d5%% faster.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_RIVAL</Tag>
+		<English>News from another colony (%s1): they have thought of %s2 (%s3). Now that you know of it, your own people are more likely to find it too.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_INTRO</Tag>
+		<English>Your people invent better workshops by doing. The more of them work in a trade, the more they make and sell, the sooner it happens. Masters, workshops and schools in the same town help, and so do other nations who already know it. Before 1600 inventions are rare.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_LINE</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]: %s2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_REASONS</Tag>
+		<English>At work: %d1, of them masters: %d2, towns with a good workshop: %d3</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_NATIONS</Tag>
+		<English>Nations you have met who have it: %d1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_HARDLY</Tag>
+		<English>not likely yet</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_POSSIBLE</Tag>
+		<English>possible</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_LIKELY</Tag>
+		<English>likely</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_SOON</Tag>
+		<English>very likely soon</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_NOBODY</Tag>
+		<English>nobody works in this trade now</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_NO_TRADE</Tag>
+		<English>No trade of yours has made a start yet. Put colonists to work in your workshops.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_KNOWN</Tag>
+		<English>Already invented: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_INVENTION_MISSING</Tag>
+		<English>[NEWLINE]Not invented yet: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_SPICE_TRADERS_HALL</Tag>
+		<English>a drying floor for spices that keeps the damp out</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_TEXTILE_MILL</Tag>
+		<English>spinning wheels and looms driven by water</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_LARGE_DYERY</Tag>
+		<English>large copper vats that keep the dye at an even heat</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_FUR_FACTORY</Tag>
+		<English>a way for many hands to work on one coat, each at their own step</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_LEATHER_FACTORY</Tag>
+		<English>a bark mill turned by a horse, for tanning many hides at once</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_BEER_FACTORY</Tag>
+		<English>a brewhouse with cool cellars, where beer keeps through the summer</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_RUM_FACTORY</Tag>
+		<English>a larger still that gives a cleaner spirit</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_WINE_FACTORY</Tag>
+		<English>a great screw press that wastes hardly a grape</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_CIGAR_FACTORY</Tag>
+		<English>long tables where many hands roll leaves side by side</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_FURNITURE_FACTORY</Tag>
+		<English>a lathe with a flywheel and patterns for every part</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_IRONWORKS</Tag>
+		<English>a blast furnace with bellows driven by water</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_FIREWORKERS_FACTORY</Tag>
+		<English>a stamp mill that grinds powder without a man near it</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_HORSE_MARKET</Tag>
+		<English>a cool stone dairy with presses for large cheeses</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_SLAUGHTERHOUSE</Tag>
+		<English>overhead rails that carry the meat from one butcher to the next</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_CONFECTIONER_FACTORY</Tag>
+		<English>a heated grinding stone for smooth chocolate</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_LEATHER_PADDER_FACTORY</Tag>
+		<English>cutting patterns, so that every coat and boot fits the next</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_OIL_TRADER_FACTORY</Tag>
+		<English>a mill and press under one roof, turned by an ox</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_ROASTER_FACTORY</Tag>
+		<English>a turning iron drum that roasts beans evenly</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_POTTERY_FACTORY</Tag>
+		<English>a large kiln with chambers, fired day and night</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_TAILOR_FACTORY</Tag>
+		<English>clothes cut in a few common sizes instead of one by one</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_IDEA_BAKERY</Tag>
+		<English>a large brick oven that stays hot all day</English>
 	</TEXT>
 </Civ4GameText>

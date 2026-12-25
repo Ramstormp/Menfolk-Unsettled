@@ -39,6 +39,7 @@
 #include "CvShipLoad.h" // Menfolk
 #include "CvHardship.h" // Menfolk
 #include "CvSoldierPay.h" // Menfolk
+#include "CvInventions.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
@@ -7135,6 +7136,10 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 		if (!bFirst)
 		{
 			szBuffer.append(ENDCOLR);
+		}
+		if (ePlayer != NO_PLAYER) // Menfolk
+		{
+			szBuffer.append(CvInventions::getHelp(GET_PLAYER(ePlayer), eBuilding));
 		}
 		for (BuildingClassTypes eBuildingClass = FIRST_BUILDINGCLASS; eBuildingClass < NUM_BUILDINGCLASS_TYPES; ++eBuildingClass)
 		{

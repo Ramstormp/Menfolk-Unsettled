@@ -3,7 +3,7 @@
 //
 #include "CvGameCoreDLL.h"
 #include "CvUniversity.h" // Menfolk
-#include "CvColonySkills.h" // Menfolk
+#include "CvInventions.h" // Menfolk
 #include "CyPlayer.h"
 #include "CvSoldierPay.h" // Menfolk
 #include "CyUnit.h"
@@ -402,12 +402,12 @@ void CyPlayer::openColonySkills()
 {
 	if (m_pPlayer)
 	{
-		CvColonySkills::openOverview(m_pPlayer->getID());
+		CvInventions::openOverview(m_pPlayer->getID());
 	}
 }
 std::wstring CyPlayer::getColonySkillsHelp()
 {
-	return m_pPlayer ? CvColonySkills::getOverview(*m_pPlayer) : std::wstring();
+	return m_pPlayer ? CvInventions::getOverview(*m_pPlayer) : std::wstring();
 }
 CyUnit* CyPlayer::getStudent(int iIndex, bool bChurch)
 {

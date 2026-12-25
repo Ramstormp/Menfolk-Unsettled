@@ -3,6 +3,7 @@
 #include "CvGameCoreDLL.h"
 #include "CvColonyOffers.h" // Menfolk
 #include "CvColonySkills.h" // Menfolk
+#include "CvInventions.h" // Menfolk
 #include "CvContentLimit.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
 #include "CvGlobals.h"
@@ -1833,7 +1834,7 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 	const CvPlot* pPlot = plot();
 	//WTP, Nightinggale - Terrain locator - end
 	// Ramstormp, PTSD, Game Year Based Building Availability - start
-	if (kBuilding.getGameYearAvailable() > GC.getGame().getGameTurnYear())
+	if (!GET_PLAYER(getOwnerINLINE()).isBuildingAvailableByGameYear(eBuilding)) // Menfolk: or not invented
 	{
 		return false;
 	}
@@ -1949,7 +1950,9 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 
 			if (ePrereqBuilding != NO_BUILDING)
 			{
-				if (!isHasConceptualBuilding(ePrereqBuilding))
+				// Menfolk: an early invention does not have to wait for the year of the city hall
+				const bool bEarly = kBuilding.isInvention() && !GET_PLAYER(getOwnerINLINE()).isBuildingAvailableByGameYear(ePrereqBuilding);
+				if (!bEarly && !isHasConceptualBuilding(ePrereqBuilding))
 				{
 					return false;
 				}
@@ -2691,7 +2694,7 @@ int CvCity::getProductionModifier(UnitTypes eUnit) const
 
 int CvCity::getProductionModifier(BuildingTypes eBuilding) const
 {
-	int iMultiplier = GET_PLAYER(getOwnerINLINE()).getProductionModifier(eBuilding);
+	int iMultiplier = GET_PLAYER(getOwnerINLINE()).getProductionModifier(eBuilding) + CvInventions::getTownBonus(*this, eBuilding); // Menfolk
 
 	return std::max(0, iMultiplier);
 }
@@ -8207,6 +8210,7 @@ void CvCity::doYields()
 	int aiProduced[NUM_YIELD_TYPES]; // Menfolk
 	calculateNetYields(aiYields, aiProduced, NULL, true);
 	CvColonySkills::doCityTurn(*this, aiProduced); // Menfolk
+	CvInventions::doCityTurn(*this, aiProduced); // Menfolk
 
 	const int iTotalYields = getTotalYieldStored();
 	const int iMaxCapacity = getMaxYieldCapacity();

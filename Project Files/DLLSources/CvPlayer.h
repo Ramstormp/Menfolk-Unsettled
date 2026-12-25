@@ -1105,6 +1105,10 @@ protected:
 	std::vector<CvUnit*> m_aStudents; // neither on the map nor on the dock
 	std::vector<int> m_aiStudies; // of each student: unit type to become, turn when it is done
 	std::vector<int> m_aiStudyWish;
+	friend class CvInventions; // Menfolk
+	bool m_bInventions; // the first turn is done
+	EnumMap<BuildingTypes, int> m_em_iInventionPoints; // tenths
+	EnumMap<BuildingTypes, int> m_em_iInventionCity; // 0: not invented, else the id of the city + 1, or -1 if it was there from the start
 	friend class CvColonySkills; // Menfolk
 	std::vector<int> m_aiSkills;
 	void endCrownDebt();

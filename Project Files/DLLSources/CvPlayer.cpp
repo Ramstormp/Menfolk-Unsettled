@@ -4,6 +4,7 @@
 #include "CvColonyOffers.h" // Menfolk
 #include "CvUniversity.h" // Menfolk
 #include "CvColonySkills.h" // Menfolk
+#include "CvInventions.h" // Menfolk
 #include "CvEuropeStock.h"
 #include "CvTactics.h" // Menfolk
 #include "CvSoldierPay.h" // Menfolk
@@ -2238,6 +2239,7 @@ void CvPlayer::doTurn()
 	CvColonyOffers::doTurn(getID()); // Menfolk
 	CvUniversity::doTurn(*this); // Menfolk
 	CvColonySkills::doTurn(*this); // Menfolk
+	CvInventions::doTurn(*this); // Menfolk
 
 	EXTRA_POWER_CHECK
 
@@ -6548,6 +6550,11 @@ bool CvPlayer::isBuildingAvailableByGameYear(BuildingTypes eBuilding) const
 	if (eBuilding == NO_BUILDING)
 	{
 		return true;
+	}
+
+	if (CvInventions::isNeeded(*this, eBuilding)) // Menfolk
+	{
+		return CvInventions::isInvented(*this, eBuilding);
 	}
 
 	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
@@ -19833,6 +19840,7 @@ void CvPlayer::changeYieldTradedCounters(TradeLocationTypes eLocation, YieldType
 	}
 	
 	pColonial->changeYieldTradedTaxCounter(eLocation, eYield, iAmountSold);
+	CvInventions::onSold(*pColonial, eYield, iAmountSold); // Menfolk
 	pKing->changeYieldTradedTaxCounter(eLocation, eYield, iAmountSold);
 }
 

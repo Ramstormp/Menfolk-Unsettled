@@ -2419,7 +2419,7 @@
 	<!-- skills of the colony, a trial with seafaring and crafts (0: off) -->
 	<Define>
 		<DefineName>MENFOLK_SKILLS</DefineName>
-		<iDefineIntVal>1</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<!-- points for each step (at normal speed), percent less for each nation you have met which is further, at most -->
 	<Define>
@@ -2524,5 +2524,31 @@
 	<Define>
 		<DefineName>MENFOLK_SKILL_COTTAGE_WORK</DefineName>
 		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<!-- Menfolk: the great workshops (bInvention in CIV4BuildingInfos.xml) have to be invented (0: they come in their year). GOODS and SOLD: so many goods made or sold for one point.
+	     DIFFICULTY: more is slower. SPREAD: percent more chance for each nation you have met which has it. TOWN_BONUS: percent faster in the town of the inventor -->
+	<Define>
+		<DefineName>MENFOLK_INVENTIONS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_INVENTION_GOODS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_INVENTION_SOLD</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_INVENTION_DIFFICULTY</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_INVENTION_SPREAD</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_INVENTION_TOWN_BONUS</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 </Civ4Defines>

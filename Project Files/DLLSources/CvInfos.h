@@ -1422,6 +1422,7 @@ public:
 	bool isRiver() const;
 	bool isCapital() const;
 	bool isNationalWonder() const; // R&R, ray, National Wonders
+	bool isInvention() const { return m_bInvention; } // Menfolk: has to be invented, see CvInventions
 	bool isNeverCapture() const;
 	bool isCenterInCity() const;
 	int getDomesticMarketModifier() const { return m_iDomesticMarketModifier; }
@@ -1528,6 +1529,7 @@ protected:
 	bool m_bWater;
 	bool m_bRiver;
 	bool m_bCapital;
+	bool m_bInvention; // Menfolk
 	bool m_bNationalWonder; // R&R, ray, National Wonders
 	bool m_bNeverCapture;
 	bool m_bCenterInCity;

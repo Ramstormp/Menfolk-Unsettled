@@ -1437,6 +1437,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -3946,6 +3947,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -4252,6 +4254,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -4579,6 +4582,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -4906,6 +4910,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -5220,6 +5225,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -5523,6 +5529,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -5832,6 +5839,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -6134,6 +6142,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -6643,6 +6652,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -6946,6 +6956,7 @@
             <iPower>100</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -7887,6 +7898,7 @@
             <iPower>200</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -8333,6 +8345,7 @@
             <iPower>100</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -9085,6 +9098,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -12398,6 +12412,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -12722,6 +12737,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -13041,6 +13057,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -13369,6 +13386,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -13688,6 +13706,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -14000,6 +14019,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>
@@ -14324,6 +14344,7 @@
             <iPower>0</iPower>
             <iYieldStorage>0</iYieldStorage>
 			<iGameYearAvailable>1600</iGameYearAvailable>
+			<bInvention>1</bInvention>
             <iStorageLossSellPercentage>0</iStorageLossSellPercentage>
             <fVisibilityPriority>1.0</fVisibilityPriority>
             <LandPlotYieldChanges/>

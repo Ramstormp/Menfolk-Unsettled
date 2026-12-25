@@ -50,6 +50,7 @@
 	<ElementType name="bRiver" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bCapital" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNationalWonder" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bInvention" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNeverCapture" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bCenterInCity" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iAIWeight" content="textOnly" dt:type="int"/>
@@ -283,6 +284,7 @@
 		<element type="iYieldStorage"/>
 		<element type="iFoodStorage" minOccurs="0"/>
 		<element type="iGameYearAvailable" minOccurs="0"/>
+		<element type="bInvention" minOccurs="0"/>
 		<element type="iMaxHarbourSpaceProvided" minOccurs="0"/>
 		<element type="iMaxBarracksSpaceProvided" minOccurs="0"/>
 		<element type="iStorageLossSellPercentage"/>
