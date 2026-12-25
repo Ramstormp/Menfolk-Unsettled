@@ -2,6 +2,7 @@
 #include "CvEuropeStock.h"
 #include "CvEuropeStockData.h"
 #include "CvContentLimit.h"
+#include "CvDLLInterfaceIFaceBase.h"
 
 namespace
 {
