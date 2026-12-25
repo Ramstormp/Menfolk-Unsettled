@@ -2,6 +2,7 @@
 // Python wrapper class for CvPlayer
 //
 #include "CvGameCoreDLL.h"
+#include "CvUniversity.h" // Menfolk
 #include "CyPlayer.h"
 #include "CvSoldierPay.h" // Menfolk
 #include "CyUnit.h"
@@ -391,6 +392,16 @@ CyPlot* CyPlayer::getSeaPlacePlot(int iIndex)
 {
 	return new CyPlot(m_pPlayer ? m_pPlayer->getSeaPlacePlot(iIndex) : NULL);
 }
+// Menfolk: the school in Europe
+int CyPlayer::getStudyPlaces()
+{
+	return CvUniversity::getPlaces();
+}
+CyUnit* CyPlayer::getStudent(int iIndex)
+{
+	return m_pPlayer ? new CyUnit(CvUniversity::getStudent(*m_pPlayer, iIndex)) : NULL;
+}
+
 std::wstring CyPlayer::getSeaPlaceNameAt(int iX, int iY)
 {
 	const CvPlot* pPlot = GC.getMap().plot(iX, iY);

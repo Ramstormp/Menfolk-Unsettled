@@ -770,6 +770,7 @@ enum PlayerActionTypes
 	PLAYER_ACTION_HERITAGE_ANSWER, // Menfolk: colony, choice
 	PLAYER_ACTION_PAY_CROWN, // Menfolk
 	PLAYER_ACTION_RUNAWAY_ANSWER, // Menfolk: tribe * 2 + choice, village, unit type
+	PLAYER_ACTION_STUDY, // Menfolk: unit in Europe, unit type to become
 
 	NUM_PLAYER_ACTION_TYPES
 };

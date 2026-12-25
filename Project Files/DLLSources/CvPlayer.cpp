@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CvColonyOffers.h" // Menfolk
+#include "CvUniversity.h" // Menfolk
 #include "CvEuropeStock.h"
 #include "CvTactics.h" // Menfolk
 #include "CvSoldierPay.h" // Menfolk
@@ -150,6 +151,7 @@ void CvPlayer::init(PlayerTypes eID)
 	m_tradeRoutes.reset();
 	m_units.reset();
 
+	CvUniversity::clear(*this); // Menfolk
 	freeEuropeUnits();
 	freeAfricaUnits(); /*** TRIANGLETRADE 10/23/08 by DPII ***/
 	freePortRoyalUnits(); // R&R, ray, Port Royal
@@ -238,6 +240,7 @@ void CvPlayer::uninit()
 	m_aTradeGroups.reset(); //R&R mod, vetiarvind, trade groups
 	m_units.reset();
 
+	CvUniversity::clear(*this); // Menfolk
 	freeEuropeUnits();
 	freeAfricaUnits(); /*** TRIANGLETRADE 10/23/08 by DPII ***/
 	freePortRoyalUnits(); // R&R, ray, Port Royal
@@ -2231,6 +2234,7 @@ void CvPlayer::doTurn()
 	doCrownDebt(); // Menfolk
 	CvHeritage::doPlayerTurn(getID()); // Menfolk
 	CvColonyOffers::doTurn(getID()); // Menfolk
+	CvUniversity::doTurn(*this); // Menfolk
 
 	EXTRA_POWER_CHECK
 
@@ -6961,6 +6965,10 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 	{
 		apUnits.push_back(m_aEuropeUnits[i]);
 	}
+	for (uint i = 0; i < m_aStudents.size(); ++i) // Menfolk
+	{
+		apUnits.push_back(m_aStudents[i]);
+	}
 	/*** TRIANGLETRADE 10/23/08 by DPII ***/
 	for (uint i = 0; i < m_aAfricaUnits.size(); ++i)
 	{
@@ -10291,6 +10299,10 @@ void CvPlayer::changeProfessionCombatChange(ProfessionTypes eIndex, int iChange)
 		{
 			m_aEuropeUnits[i]->processProfession(m_aEuropeUnits[i]->getProfession(), -1, false);
 		}
+		for (uint i = 0; i < m_aStudents.size(); ++i) // Menfolk
+		{
+			m_aStudents[i]->processProfession(m_aStudents[i]->getProfession(), -1, false);
+		}
 
 		for (CvCity* pCity = firstCity(&iLoop); pCity != NULL; pCity = nextCity(&iLoop))
 		{
@@ -10314,6 +10326,10 @@ void CvPlayer::changeProfessionCombatChange(ProfessionTypes eIndex, int iChange)
 		for (uint i = 0; i < m_aEuropeUnits.size(); ++i)
 		{
 			m_aEuropeUnits[i]->processProfession(m_aEuropeUnits[i]->getProfession(), 1, false);
+		}
+		for (uint i = 0; i < m_aStudents.size(); ++i) // Menfolk
+		{
+			m_aStudents[i]->processProfession(m_aStudents[i]->getProfession(), 1, false);
 		}
 
 		for (CvCity* pCity = firstCity(&iLoop); pCity != NULL; pCity = nextCity(&iLoop))
@@ -20315,6 +20331,9 @@ void CvPlayer::doAction(PlayerActionTypes eAction, int iData1, int iData2, int i
 	case PLAYER_ACTION_PAY_CROWN: // Menfolk
 		payCrownDebt(true);
 		break;
+	case PLAYER_ACTION_STUDY: // Menfolk
+		CvUniversity::enroll(*this, iData1, (UnitTypes)iData2);
+		break;
 	case PLAYER_ACTION_RUNAWAY_ANSWER: // Menfolk
 		CvRunaways::answer(getID(), iData1, iData2, iData3);
 		break;
@@ -22476,6 +22495,13 @@ bool CvPlayer::checkPopulation() const
 			++iNumPopulation;
 		}
 	}
+	for (uint i = 0; i < m_aStudents.size(); ++i) // Menfolk
+	{
+		if (m_aStudents[i]->getUnitInfo().isFound())
+		{
+			++iNumPopulation;
+		}
+	}
 
 	/*** TRIANGLETRADE 10/23/08 by DPII ***/
 	for (uint i = 0; i < m_aAfricaUnits.size(); ++i)
@@ -22536,6 +22562,11 @@ bool CvPlayer::checkPower(bool bReset)
 	{
 		iPower += m_aEuropeUnits[i]->getPower();
 		iAsset += m_aEuropeUnits[i]->getAsset();
+	}
+	for (uint i = 0; i < m_aStudents.size(); ++i) // Menfolk
+	{
+		iPower += m_aStudents[i]->getPower();
+		iAsset += m_aStudents[i]->getAsset();
 	}
 	/*** TRIANGLETRADE 10/23/08 by DPII ***/
 	for (uint i = 0; i < m_aAfricaUnits.size(); ++i)
@@ -22681,6 +22712,7 @@ void CvPlayer::interceptEuropeUnits()
 			m_aEuropeUnits[i]->updateOwnerCache(-1);
 		}
 		freeEuropeUnits();
+		CvUniversity::close(*this); // Menfolk
 	}
 }
 

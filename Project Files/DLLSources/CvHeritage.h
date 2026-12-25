@@ -80,6 +80,7 @@ public:
 	static void doPlayerTurn(PlayerTypes ePlayer);
 	static void doTurn(CvCity& kCity);
 	static void answer(CvCity& kCity, int iChoice); // 0 or 1: a promise to that group, 2: no to both
+	static void pleased(CvCity& kCity, int iHeritage); // like after a kept promise
 	static bool launchPopup(CvPopup* pPopup, const CvCity* pCity);
 
 	static CvWString getEthnicityHelp(const CvUnit& kUnit); // the ethnicity in the tooltip, empty: no heritage

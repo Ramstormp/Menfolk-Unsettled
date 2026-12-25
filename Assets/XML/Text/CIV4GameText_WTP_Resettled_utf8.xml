@@ -3038,6 +3038,86 @@
 		<English>%s1 no longer pays extra for %s2 in %s3.</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_GUILD</Tag>
+		<English>Guild School</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CRAFTS</Tag>
+		<English>Craft School</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_UNIVERSITY</Tag>
+		<English>University</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_HELP</Tag>
+		<English>Drag a colonist from the dock here to learn a trade for some gold. Some turns later an expert waits on the dock. Converted natives pay half.[NEWLINE]%d1 of %d2 places taken</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_PLACES</Tag>
+		<English>%d1 of %d2 places are taken.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_STUDENT</Tag>
+		<English>[ICON_BULLET]%s1 becomes %s2 (%d3 [NUM3:turn:turns] left)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_FULL</Tag>
+		<English>There is no free place now.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_NOBODY</Tag>
+		<English>Nobody on the dock can study. Free colonists, servants, criminals and converted natives can.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_WHO</Tag>
+		<English>Who shall study?</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_WHAT</Tag>
+		<English>What shall %s1 learn?</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_EXPENSIVE</Tag>
+		<English>%d1 more [NUM1:subject costs:subjects cost] more gold than you have (%d2 or more).</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_SUBJECT</Tag>
+		<English>%s1: %d2[ICON_GOLD], %d3 [NUM3:turn:turns]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_DONE</Tag>
+		<English>%s1 has finished the studies and waits in Europe as %s2.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_KING</Tag>
+		<English>The king wants to see the natives civilized: send a converted native to the %s1 in Europe within %d2 [NUM2:turn:turns]. He gives %d3 to %d4[ICON_GOLD] and his goodwill when the studies are done.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_TOWN</Tag>
+		<English>The %s1 of %s2 want to see the natives civilized: send a converted native to the %s3 in Europe within %d4 [NUM4:turn:turns]. They give %d5 to %d6[ICON_GOLD] and work with a will for a while when the studies are done.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_BEGUN</Tag>
+		<English>A converted native is studying, as you were asked.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_OVER</Tag>
+		<English>Nobody asks any more for a converted native to be sent to school in Europe.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_THANKS_KING</Tag>
+		<English>The king is pleased with the schooled native. He gives you %d1[ICON_GOLD] and thinks better of you.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_THANKS_TOWN</Tag>
+		<English>The %s1 of %s2 are proud of the schooled native. They give %d3[ICON_GOLD] and work with a will.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CANNOT</Tag>
+		<English>%s1 cannot study here.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_WAR_BEGINS</Tag>
 		<English>War in Europe: %s1. Less is produced, and the armies take weapons, horses and provisions.</English>
 	</TEXT>

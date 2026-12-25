@@ -18,6 +18,7 @@
 #include "CvDLLWidgetData.h"
 #include "CvPopupInfo.h"
 #include "CvHeritage.h" // Menfolk
+#include "CvUniversity.h" // Menfolk
 #include "FProfiler.h"
 
 #include "CvPythonCaller.h"
@@ -348,6 +349,7 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, const CvWidgetDataStr
 	case WIDGET_CITY_VIEW: // Menfolk
 		switch (widgetDataStruct.m_iData1)
 		{
+		case CvUniversity::WIDGET_DATA: szBuffer.append(CvUniversity::getHelp(GET_PLAYER(GC.getGameINLINE().getActivePlayer()))); break;
 		case 0: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_BUILDINGS_HELP")); break;
 		case 1: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_LAND_HELP")); break;
 		case 2: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_SHIPS_HELP")); break;
@@ -746,6 +748,11 @@ bool CvDLLWidgetData::executeAction(const CvWidgetDataStruct &widgetDataStruct)
 		break;
 
 	case WIDGET_CITY_VIEW: // Menfolk: the orders of the ships and wagons (the views themselves are handled by Python)
+		if (widgetDataStruct.m_iData1 == CvUniversity::WIDGET_DATA)
+		{
+			CvUniversity::openPopup(GC.getGameINLINE().getActivePlayer(), -1);
+			break;
+		}
 		if (widgetDataStruct.m_iData1 >= 10)
 		{
 			const CvUnit* pUnit = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getUnit(widgetDataStruct.m_iData2);
@@ -1039,6 +1046,14 @@ bool CvDLLWidgetData::executeDropOn(const CvWidgetDataStruct& destinationWidgetD
 	// Menfolk: city screen: a drop on the small map or the small town opens that view, and the colonist gets the most suitable place there
 	// (see CvMainInterface.cityViewDrop). A drop on the transport button goes on board of the ship shown there (or the first one that has
 	// room for it); the view stays as it is
+	if (destinationWidgetData.m_eWidgetType == WIDGET_CITY_VIEW && destinationWidgetData.m_iData1 == CvUniversity::WIDGET_DATA)
+	{
+		if (sourceWidgetData.m_eWidgetType == WIDGET_DOCK)
+		{
+			CvUniversity::openPopup(GC.getGameINLINE().getActivePlayer(), sourceWidgetData.m_iData1); // a colonist from the dock of Europe
+		}
+		return true;
+	}
 	if (destinationWidgetData.m_eWidgetType == WIDGET_CITY_VIEW && destinationWidgetData.m_iData1 >= 10)
 	{
 		return true; // an order button of a ship: nothing can be dropped there

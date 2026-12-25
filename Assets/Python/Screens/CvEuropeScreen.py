@@ -81,6 +81,7 @@ class CvEuropeScreen:
 		self.EMBARGO = 37
 		self.EMBARGO_EXEC = 38
 		self.CHANGE_PROFESSION = 60 # Menfolk: button of the units on the dock
+		self.STUDY = 100 # Menfolk: the school, CvUniversity::WIDGET_DATA
 		self.SectorNames = dict([(0, 'NFrigid'), (1, 'NTemperate'), (2, 'NTropic'), (3, 'STropic'), (4, 'STemperate'), (5, 'SFrigid')])
 		# R&R, vetiarvind, Navigation Sectors - END
 		self.bBookIntro, self.bBookOutro = False, False
@@ -609,6 +610,21 @@ class CvEuropeScreen:
 
 			iX += self.OUTBOUND_SHIP_W / iNumOutbound * 6
 			iH = iW * 7 / 4
+
+		# Menfolk: the places in front of the school: the students, and an outline for every free place. A colonist from the dock is dropped there
+		if player.canTradeWithEurope():
+			iW = self.RECRUIT_W * 3 / 4
+			iH = self.RECRUIT_H * 3 / 4
+			iX = self.XResolution * 107 / 160
+			iY = self.YResolution * 236 / 900 - iH # (their feet on the quay)
+			for i in range(player.getStudyPlaces()):
+				pStudent = player.getStudent(i)
+				if pStudent.isNone():
+					screen.setImageButton(self.getNextWidgetName(), "Art/Interface/Screens/Europe/Menfolk_study_slot.dds", iX, iY, iW, iH, WidgetTypes.WIDGET_CITY_VIEW, self.STUDY, -1)
+				else:
+					iUnitArtStyle = gc.getCivilizationInfo(player.getCivilizationType()).getUnitArtStyleType()
+					screen.addDDSGFC(self.getNextWidgetName(), gc.getUnitInfo(pStudent.getUnitType()).getUnitArtStylesArtInfo(0, pStudent.getProfession(), iUnitArtStyle).getFullLengthIcon(), iX, iY, iW, iH, WidgetTypes.WIDGET_CITY_VIEW, self.STUDY, -1)
+				iX += iW
 
 		# Units waiting on Docks
 		iX = 0

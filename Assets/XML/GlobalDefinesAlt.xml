@@ -2300,6 +2300,43 @@
 		<DefineName>MENFOLK_COLONY_OFFER_BUY_PERCENT</DefineName>
 		<iDefineIntVal>140</iDefineIntVal>
 	</Define>
+	<!-- the school in Europe teaches the simple trades, and from this year on the crafts too -->
+	<Define>
+		<DefineName>MENFOLK_STUDY_CRAFTS_YEAR</DefineName>
+		<iDefineIntVal>1592</iDefineIntVal>
+	</Define>
+	<!-- from this year on it is a university and teaches the learned professions too -->
+	<Define>
+		<DefineName>MENFOLK_STUDY_UNIVERSITY_YEAR</DefineName>
+		<iDefineIntVal>1650</iDefineIntVal>
+	</Define>
+	<!-- of the price of a ready expert, and 10 more for each level (1 trade, 2 craft, 3 profession) -->
+	<Define>
+		<DefineName>MENFOLK_STUDY_PRICE_PERCENT</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<!-- at normal speed, times the level + 1 -->
+	<Define>
+		<DefineName>MENFOLK_STUDY_TURNS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<!-- the king or a town asks for a converted native to be schooled in Europe: turns until the studies must have begun, turns between two requests, gold for a simple trade (a third more for each higher level) -->
+	<Define>
+		<DefineName>MENFOLK_STUDY_WISH_TURNS</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_STUDY_WISH_PAUSE</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_STUDY_WISH_KING_GOLD</DefineName>
+		<iDefineIntVal>450</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_STUDY_WISH_TOWN_GOLD</DefineName>
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
 	<!-- how much of the goods in Europe is used up there each turn -->
 	<Define>
 		<DefineName>MENFOLK_EUROPE_USE_PER_MILLE</DefineName>

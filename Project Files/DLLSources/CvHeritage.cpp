@@ -1029,6 +1029,14 @@ void CvHeritage::doTurn(CvCity& kCity)
 	kCity.updateHeritage();
 }
 
+void CvHeritage::pleased(CvCity& kCity, int iHeritage)
+{
+	if (iHeritage >= 0 && iHeritage < NUM_HERITAGES)
+	{
+		setMood(kCity, iHeritage, getMood(kCity, iHeritage, MOOD_KEPT), MOOD_KEPT_TURNS);
+	}
+}
+
 bool CvHeritage::launchPopup(CvPopup* pPopup, const CvCity* pCity)
 {
 	if (pCity == NULL || pCity->getHeritageState(STATE_DEMAND_HERITAGE) == 0)
