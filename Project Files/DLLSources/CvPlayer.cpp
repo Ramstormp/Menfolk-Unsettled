@@ -1,6 +1,7 @@
 // player.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvEuropeStock.h"
 #include "CvTactics.h" // Menfolk
 #include "CvSoldierPay.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
@@ -10145,7 +10146,7 @@ void CvPlayer::initYieldStock()
 	{
 		YieldTypes eYield = (YieldTypes)iYield;
 		iRandom = GC.getGameINLINE().getSorenRandNum(1000, "random Process") % 40 - 20;
-		iEuropeStock = GC.getYieldInfo(eYield).getEuropeStock();
+		iEuropeStock = CvEuropeStock::getUsualStock(eYield, GC.getGameINLINE().getGameTurnYear()); // Menfolk
 		iAfricaStock = GC.getYieldInfo(eYield).getAfricaStock();
 		iPortRoyalStock = GC.getYieldInfo(eYield).getPortRoyalStock();
 		if (iEuropeStock > 0) // Ramstormp, added > 0
@@ -10574,45 +10575,9 @@ void CvPlayer::changeEuropeWarehouseStock(YieldTypes eYield, int iChange)
 }
 void CvPlayer::doEuropeStock()
 {
-	int iProduced = 0;
-	int iConsumed = 0;
-	int iGameYear = GC.getGameINLINE().getGameTurnYear();
-	int iYieldInflation = 0;
-	for (int i = 0; i < 600; i += 50)
-	{
-		if (iGameYear > (1600 + i))
-		{
-			iYieldInflation++;
-		}
-	}
 	if (isEurope())
 	{
-		//CvPlayer& kPlayerEurope = GET_PLAYER(getParent());
-		for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
-		{
-			YieldTypes eYield = (YieldTypes)iYield;
-			CvYieldInfo& kYield = GC.getYieldInfo(eYield);
-			iProduced = iYieldInflation + (GC.getYieldInfo(eYield).getEuropeStock() / 50);
-
-			if (getEuropeWarehouseStock(eYield) > 20)
-			{
-				iConsumed = GC.getGameINLINE().getSorenRandNum(6, "Stock consumed");
-				changeEuropeWarehouseStock(eYield, -iConsumed);
-			}
-
-			if (getEuropeWarehouseStock(eYield) > (GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()))
-			{
-				changeEuropeWarehouseStock(eYield, (-2 * iConsumed));
-			}
-			if (getEuropeWarehouseStock(eYield) > (2 * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()))
-			{
-				changeEuropeWarehouseStock(eYield, (-3 * iConsumed));
-			}
-			if (GC.getYieldInfo(eYield).getEuropeStock() > 0)
-			{
-				changeEuropeWarehouseStock(eYield, iProduced);
-			}
-		}
+		CvEuropeStock::doTurn(*this); // Menfolk
 	}
 }
 int CvPlayer::getAfricaWarehouseStock(YieldTypes eYield) const
@@ -22309,7 +22274,7 @@ void CvPlayer::changeProfessionEurope(int iUnitId, ProfessionTypes eProfession)
 			// PTSD, Ramstormp, Europe Stock - START
 			int iEuropeYieldStock = kEurope.getEuropeWarehouseStock(eYieldType);
 			int iMissing = pUnit->getProfessionChangeYieldRequired(eProfession, eYieldType);
-			if (iMissing > 0 && iMissing <= iEuropeYieldStock)
+			if (iMissing > 0 && (iMissing <= iEuropeYieldStock || !isHuman())) // Menfolk: the AI is not held up by an empty warehouse, it buys goods there too
 			{
 				iCost += iMissing * kEurope.getYieldSellPrice(eYieldType);
 				//changeYieldTradedTotal(eYieldType, iMissing);

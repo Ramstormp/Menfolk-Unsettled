@@ -67,7 +67,7 @@
 	</Define>
 	<Define>
 		<DefineName>IMMIGRATION_MAX_CROSS_LIMIT</DefineName>
-		<iDefineIntVal>1000</iDefineIntVal>
+		<iDefineIntVal>500</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>NO_BAD_GOODIES_MAP_RANGE_PERCENT</DefineName>
@@ -2255,5 +2255,10 @@
 	<Define>
 		<DefineName>MENFOLK_PRICE_FALL_PERCENT</DefineName>
 		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<!-- how much of the goods in Europe is used up there each turn -->
+	<Define>
+		<DefineName>MENFOLK_EUROPE_USE_PER_MILLE</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 </Civ4Defines>

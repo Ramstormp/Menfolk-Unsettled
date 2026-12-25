@@ -2965,4 +2965,112 @@
 		<Tag>TXT_KEY_MENFOLK_RIVER_CURRENT_PEDIA</Tag>
 		<English>The water of a large river on its way to the sea.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_BEGINS</Tag>
+		<English>War in Europe: %s1. Less is produced, and the armies take weapons, horses and provisions.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_ENDS</Tag>
+		<English>Peace in Europe: %s1. The warehouses fill up again.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_THIRTY_YEARS</Tag>
+		<English>the Thirty Years' War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_NINE_YEARS</Tag>
+		<English>the Nine Years' War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_SPANISH_SUCCESSION</Tag>
+		<English>the War of the Spanish Succession</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_AUSTRIAN_SUCCESSION</Tag>
+		<English>the War of the Austrian Succession</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_SEVEN_YEARS</Tag>
+		<English>the Seven Years' War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_REVOLUTION</Tag>
+		<English>the wars of the French Revolution</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_SPANISH</Tag>
+		<English>the war with Spain</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_CIVIL</Tag>
+		<English>the English Civil War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_AMERICAN</Tag>
+		<English>the War of American Independence</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_RELIGION</Tag>
+		<English>the French Wars of Religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_DUTCH_REVOLT</Tag>
+		<English>the Dutch Revolt</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_FRANCO_SPANISH</Tag>
+		<English>the war between France and Spain</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_DUTCH</Tag>
+		<English>the Franco-Dutch War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_RESTORATION</Tag>
+		<English>the Portuguese Restoration War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_NORTHERN_SEVEN</Tag>
+		<English>the Northern Seven Years' War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_NORTHERN</Tag>
+		<English>the Second Northern War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_SCANIAN</Tag>
+		<English>the Scanian War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_GREAT_NORTHERN</Tag>
+		<English>the Great Northern War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_RUSSO_SWEDISH</Tag>
+		<English>the Russo-Swedish War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_LIVONIAN</Tag>
+		<English>the Livonian War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_TROUBLES</Tag>
+		<English>the Time of Troubles</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_WAR_RUSSO_POLISH</Tag>
+		<English>the Russo-Polish War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_MISSING</Tag>
+		<English>Not possible now (there is / needed):</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_HELP</Tag>
+		<English>Double click: change the profession</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_BUTTON</Tag>
+		<English>Change the profession. The equipment is bought from the stock of Europe, and what is given back is sold there.</English>
+	</TEXT>
 </Civ4GameText>

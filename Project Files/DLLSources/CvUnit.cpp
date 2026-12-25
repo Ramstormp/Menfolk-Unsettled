@@ -14304,6 +14304,15 @@ bool CvUnit::canHaveProfession(ProfessionTypes eProfession, bool bBumpOther, con
 		{
 			for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
 			{
+				// Menfolk: Europe has not enough of the equipment
+				if (kOwner.isHuman())
+				{
+					const int iMissing = getProfessionChangeYieldRequired(eProfession, eYield);
+					if (iMissing > 0 && GET_PLAYER(kOwner.getParent()).getEuropeWarehouseStock(eYield) < iMissing)
+					{
+						return false;
+					}
+				}
 				if (!kOwner.isYieldEuropeTradable(eYield))
 				{
 					if (kOwner.getYieldEquipmentAmount(eProfession, eYield) > kOwner.getYieldEquipmentAmount(getProfession(), eYield))
@@ -14619,7 +14628,7 @@ int CvUnit::getEuropeProfessionChangeCost(ProfessionTypes eProfession) const
 	{
 		int iMissing = getProfessionChangeYieldRequired(eProfession, eYieldType);
 		iEuropeStock = kEurope.getEuropeWarehouseStock(eYieldType);
-		if (iMissing > 0 && iEuropeStock > iMissing)
+		if (iMissing > 0 && (iEuropeStock >= iMissing || !kOwner.isHuman()))
 		{
 			iGoldCost += kEurope.getYieldSellPrice(eYieldType) * iMissing;
 		}

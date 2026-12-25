@@ -1,0 +1,184 @@
+#pragma once
+
+// Menfolk: the history behind the stock of the goods in Europe, see CvEuropeStock.h
+
+static const int NUM_STOCK_YEARS = 7;
+static const int aiStockYears[NUM_STOCK_YEARS] = { 1500, 1550, 1600, 1650, 1700, 1750, 1800 };
+
+// how much of a good Europe usually has in these years, in percent of its iEuropeStock (CIV4YieldInfos.xml)
+struct StockCurve
+{
+	const char* szYield;
+	int aiPercent[NUM_STOCK_YEARS];
+};
+
+static const StockCurve aStockCurves[] =
+{
+	// the harvest follows the number of people
+	{ "YIELD_FOOD", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_BARLEY", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_FRUITS", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_GRAPES", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_OLIVES", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_RAPE", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_MILK", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_CHEESE", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_BEER", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_WINE", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_HOOCH", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_OLIVE_OIL", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_RAPE_OIL", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_BAKERY_GOODS", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_RAW_SALT", { 90, 105, 115, 110, 125, 150, 190 } },
+	{ "YIELD_SALT", { 90, 105, 115, 110, 125, 150, 190 } },
+	// livestock
+	{ "YIELD_CHICKEN", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_GEESE", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_SHEEP", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_GOATS", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_PIGS", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_CATTLE", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_HORSES", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_WOOL", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_GOAT_HIDES", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_PIG_SKIN", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_HIDES", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_DOWNS", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_WILD_FEATHERS", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_LEATHER", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_PIG_LEATHER", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_GOAT_HIDE_BOOTS", { 95, 105, 110, 110, 125, 145, 170 } },
+	{ "YIELD_PADDED_LEATHER_COATS", { 95, 105, 110, 110, 125, 145, 170 } },
+	// the forests of Europe are cut down
+	{ "YIELD_LUMBER", { 110, 105, 95, 85, 75, 65, 60 } },
+	{ "YIELD_HARDWOOD", { 110, 105, 95, 85, 75, 65, 60 } },
+	{ "YIELD_CHAR_COAL", { 110, 105, 95, 85, 75, 65, 60 } },
+	// quarries, clay and peat
+	{ "YIELD_STONE", { 90, 105, 120, 125, 140, 160, 190 } },
+	{ "YIELD_CLAY", { 90, 105, 120, 125, 140, 160, 190 } },
+	{ "YIELD_PEAT", { 90, 105, 120, 125, 140, 160, 190 } },
+	{ "YIELD_POTTERY", { 90, 105, 120, 125, 140, 160, 190 } },
+	// mines and iron works, the industry begins
+	{ "YIELD_ORE", { 100, 120, 145, 155, 200, 290, 500 } },
+	{ "YIELD_COAL", { 100, 120, 145, 155, 200, 290, 500 } },
+	{ "YIELD_BLADES", { 100, 120, 145, 155, 200, 290, 500 } },
+	{ "YIELD_TOOLS", { 100, 120, 145, 155, 200, 290, 500 } },
+	{ "YIELD_FIELD_WORKER_TOOLS", { 100, 120, 145, 155, 200, 290, 500 } },
+	// the armies grow
+	{ "YIELD_MUSKETS", { 60, 85, 120, 170, 220, 260, 330 } },
+	{ "YIELD_CANNONS", { 60, 85, 120, 170, 220, 260, 330 } },
+	{ "YIELD_BLACK_POWDER", { 60, 85, 120, 170, 220, 260, 330 } },
+	// ships
+	{ "YIELD_HEMP", { 80, 100, 130, 160, 190, 220, 270 } },
+	{ "YIELD_FLAX", { 80, 100, 130, 160, 190, 220, 270 } },
+	{ "YIELD_ROPE", { 80, 100, 130, 160, 190, 220, 270 } },
+	{ "YIELD_SAILCLOTH", { 80, 100, 130, 160, 190, 220, 270 } },
+	// cloth
+	{ "YIELD_WOOL_CLOTH", { 85, 100, 120, 130, 170, 230, 380 } },
+	{ "YIELD_COLOURED_WOOL_CLOTH", { 85, 100, 120, 130, 170, 230, 380 } },
+	{ "YIELD_EVERYDAY_CLOTHES", { 85, 100, 120, 130, 170, 230, 380 } },
+	{ "YIELD_HOUSEHOLD_GOODS", { 85, 100, 120, 130, 170, 230, 380 } },
+	// cotton comes from the east, later from America
+	{ "YIELD_COTTON", { 30, 40, 60, 90, 150, 260, 900 } },
+	{ "YIELD_CLOTH", { 15, 20, 30, 40, 60, 100, 260 } },
+	{ "YIELD_COLOURED_CLOTH", { 15, 20, 30, 40, 60, 100, 260 } },
+	{ "YIELD_FESTIVE_CLOTHES", { 15, 20, 30, 40, 60, 100, 260 } },
+	// dyes
+	{ "YIELD_INDIGO", { 40, 80, 140, 200, 260, 330, 400 } },
+	{ "YIELD_LOGWOOD", { 40, 80, 140, 200, 260, 330, 400 } },
+	// from Mexico
+	{ "YIELD_COCHINEAL", { 0, 60, 130, 180, 220, 250, 280 } },
+	// silver of Potosi
+	{ "YIELD_SILVER", { 100, 250, 450, 350, 300, 400, 500 } },
+	{ "YIELD_GOLD", { 100, 130, 130, 120, 150, 250, 220 } },
+	{ "YIELD_GEMS", { 100, 130, 130, 120, 150, 250, 220 } },
+	// sugar islands
+	{ "YIELD_SUGAR", { 5, 12, 25, 45, 90, 160, 240 } },
+	{ "YIELD_RUM", { 5, 12, 25, 45, 90, 160, 240 } },
+	{ "YIELD_TOBACCO", { 0, 5, 40, 150, 350, 550, 700 } },
+	{ "YIELD_CIGARS", { 0, 5, 40, 150, 350, 550, 700 } },
+	// coffee houses
+	{ "YIELD_COFFEE_BERRIES", { 0, 0, 2, 8, 35, 90, 150 } },
+	{ "YIELD_COFFEE", { 0, 0, 2, 8, 35, 90, 150 } },
+	{ "YIELD_COCOA_FRUITS", { 0, 2, 8, 20, 45, 75, 100 } },
+	{ "YIELD_COCOA", { 0, 2, 8, 20, 45, 75, 100 } },
+	{ "YIELD_CHOCOLATE", { 0, 2, 8, 20, 45, 75, 100 } },
+	// spices
+	{ "YIELD_RED_PEPPER", { 60, 90, 110, 130, 140, 150, 160 } },
+	{ "YIELD_SPICES", { 60, 90, 110, 130, 140, 150, 160 } },
+	{ "YIELD_VANILLA_PODS", { 0, 2, 5, 10, 15, 22, 30 } },
+	{ "YIELD_VANILLA", { 0, 2, 5, 10, 15, 22, 30 } },
+	// hardly known in Europe
+	{ "YIELD_PEANUTS", { 0, 0, 3, 5, 8, 10, 14 } },
+	{ "YIELD_ROASTED_PEANUTS", { 0, 0, 3, 5, 8, 10, 14 } },
+	{ "YIELD_MAPLE_SIRUP", { 0, 0, 3, 5, 8, 10, 14 } },
+	{ "YIELD_COCA_LEAVES", { 0, 0, 3, 5, 8, 10, 14 } },
+	{ "YIELD_YERBA_LEAVES", { 0, 0, 3, 5, 8, 10, 14 } },
+	{ "YIELD_YERBA_TEA", { 0, 0, 3, 5, 8, 10, 14 } },
+	{ "YIELD_CASSAVA", { 0, 0, 3, 5, 8, 10, 14 } },
+	{ "YIELD_KAUTSCHUK", { 0, 0, 0, 0, 0, 3, 12 } },
+	{ "YIELD_RICE", { 50, 60, 65, 70, 80, 90, 110 } },
+	// fur becomes rare in Europe, later it comes from America and Siberia
+	{ "YIELD_FUR", { 100, 85, 70, 85, 100, 105, 90 } },
+	{ "YIELD_COATS", { 100, 85, 70, 85, 100, 105, 90 } },
+	// the last beavers
+	{ "YIELD_PREMIUM_FUR", { 90, 60, 40, 70, 120, 130, 90 } },
+	{ "YIELD_PREMIUM_COATS", { 90, 60, 40, 70, 120, 130, 90 } },
+	// whaling
+	{ "YIELD_WHALE_BLUBBER", { 8, 15, 35, 80, 110, 130, 150 } },
+	{ "YIELD_WHALE_OIL", { 8, 15, 35, 80, 110, 130, 150 } },
+	{ "YIELD_VALUABLE_WOOD", { 60, 80, 110, 130, 170, 230, 320 } },
+	{ "YIELD_FURNITURE", { 60, 80, 110, 130, 170, 230, 320 } },
+	{ "YIELD_PADDED_FURNITURE", { 60, 80, 110, 130, 170, 230, 320 } },
+	{ "YIELD_LUXURY_GOODS", { 60, 80, 110, 130, 170, 230, 320 } },
+	// trade goods for the natives
+	{ "YIELD_TRADE_GOODS", { 100, 110, 125, 135, 160, 200, 260 } },
+};
+
+// what the armies need
+static const char* const aszArmyYields[] = { "YIELD_MUSKETS", "YIELD_CANNONS", "YIELD_BLACK_POWDER", "YIELD_BLADES", "YIELD_HORSES", "YIELD_BAKERY_GOODS" };
+
+// the wars: nation (NULL: all of Europe), first and last year, how much is still produced, how much of the goods of the armies is used up (percent), name
+struct EuropeWar
+{
+	const char* szCivilization;
+	int iFirstYear;
+	int iLastYear;
+	int iProduction;
+	int iArmies;
+	const char* szName;
+};
+
+static const EuropeWar aEuropeWars[] =
+{
+	{ NULL, 1618, 1648, 75, 250, "TXT_KEY_MENFOLK_WAR_THIRTY_YEARS" },
+	{ NULL, 1688, 1697, 85, 200, "TXT_KEY_MENFOLK_WAR_NINE_YEARS" },
+	{ NULL, 1701, 1714, 75, 250, "TXT_KEY_MENFOLK_WAR_SPANISH_SUCCESSION" },
+	{ NULL, 1740, 1748, 85, 200, "TXT_KEY_MENFOLK_WAR_AUSTRIAN_SUCCESSION" },
+	{ NULL, 1756, 1763, 70, 300, "TXT_KEY_MENFOLK_WAR_SEVEN_YEARS" },
+	{ NULL, 1792, 1815, 60, 300, "TXT_KEY_MENFOLK_WAR_REVOLUTION" },
+	{ "CIVILIZATION_ENGLAND_EUROPE", 1585, 1604, 90, 160, "TXT_KEY_MENFOLK_WAR_SPANISH" },
+	{ "CIVILIZATION_ENGLAND_EUROPE", 1642, 1651, 65, 250, "TXT_KEY_MENFOLK_WAR_CIVIL" },
+	{ "CIVILIZATION_ENGLAND_EUROPE", 1775, 1783, 85, 200, "TXT_KEY_MENFOLK_WAR_AMERICAN" },
+	{ "CIVILIZATION_FRANCE_EUROPE", 1562, 1598, 75, 200, "TXT_KEY_MENFOLK_WAR_RELIGION" },
+	{ "CIVILIZATION_FRANCE_EUROPE", 1778, 1783, 90, 160, "TXT_KEY_MENFOLK_WAR_AMERICAN" },
+	{ "CIVILIZATION_SPAIN_EUROPE", 1568, 1609, 85, 180, "TXT_KEY_MENFOLK_WAR_DUTCH_REVOLT" },
+	{ "CIVILIZATION_SPAIN_EUROPE", 1649, 1659, 80, 200, "TXT_KEY_MENFOLK_WAR_FRANCO_SPANISH" },
+	{ "CIVILIZATION_DUTCH_EUROPE", 1568, 1609, 85, 200, "TXT_KEY_MENFOLK_WAR_DUTCH_REVOLT" },
+	{ "CIVILIZATION_DUTCH_EUROPE", 1672, 1678, 60, 250, "TXT_KEY_MENFOLK_WAR_DUTCH" },
+	{ "CIVILIZATION_PORTUGAL_EUROPE", 1649, 1668, 80, 200, "TXT_KEY_MENFOLK_WAR_RESTORATION" },
+	{ "CIVILIZATION_DENMARK_EUROPE", 1563, 1570, 75, 200, "TXT_KEY_MENFOLK_WAR_NORTHERN_SEVEN" },
+	{ "CIVILIZATION_DENMARK_EUROPE", 1657, 1660, 60, 250, "TXT_KEY_MENFOLK_WAR_NORTHERN" },
+	{ "CIVILIZATION_DENMARK_EUROPE", 1675, 1679, 80, 200, "TXT_KEY_MENFOLK_WAR_SCANIAN" },
+	{ "CIVILIZATION_DENMARK_EUROPE", 1709, 1720, 75, 220, "TXT_KEY_MENFOLK_WAR_GREAT_NORTHERN" },
+	{ "CIVILIZATION_SWEDEN_EUROPE", 1563, 1570, 75, 200, "TXT_KEY_MENFOLK_WAR_NORTHERN_SEVEN" },
+	{ "CIVILIZATION_SWEDEN_EUROPE", 1655, 1660, 75, 220, "TXT_KEY_MENFOLK_WAR_NORTHERN" },
+	{ "CIVILIZATION_SWEDEN_EUROPE", 1675, 1679, 75, 220, "TXT_KEY_MENFOLK_WAR_SCANIAN" },
+	{ "CIVILIZATION_SWEDEN_EUROPE", 1700, 1721, 60, 300, "TXT_KEY_MENFOLK_WAR_GREAT_NORTHERN" },
+	{ "CIVILIZATION_SWEDEN_EUROPE", 1788, 1790, 85, 180, "TXT_KEY_MENFOLK_WAR_RUSSO_SWEDISH" },
+	{ "CIVILIZATION_RUSSIA_EUROPE", 1558, 1583, 80, 200, "TXT_KEY_MENFOLK_WAR_LIVONIAN" },
+	{ "CIVILIZATION_RUSSIA_EUROPE", 1598, 1613, 60, 200, "TXT_KEY_MENFOLK_WAR_TROUBLES" },
+	{ "CIVILIZATION_RUSSIA_EUROPE", 1654, 1667, 80, 200, "TXT_KEY_MENFOLK_WAR_RUSSO_POLISH" },
+	{ "CIVILIZATION_RUSSIA_EUROPE", 1700, 1721, 75, 250, "TXT_KEY_MENFOLK_WAR_GREAT_NORTHERN" },
+	{ "CIVILIZATION_RUSSIA_EUROPE", 1788, 1790, 90, 160, "TXT_KEY_MENFOLK_WAR_RUSSO_SWEDISH" },
+};

@@ -3626,6 +3626,58 @@ bool CvDLLButtonPopup::launchFoundingFatherPopup(CvPopup* pPopup, CvPopupInfo &i
 	return true;
 }
 
+// Menfolk: the professions which a colonist in Europe could take if there were enough goods or gold, with the reason why not
+static CvWString getEuropeProfessionsMissing(const CvUnit& kUnit)
+{
+	const CvPlayer& kOwner = GET_PLAYER(kUnit.getOwnerINLINE());
+	CvWString szList;
+	if (kOwner.getParent() == NO_PLAYER)
+	{
+		return szList;
+	}
+	const CvPlayer& kEurope = GET_PLAYER(kOwner.getParent());
+
+	FOREACH_PROFESSION(eProfession, kProfession)
+	{
+		if (kProfession.isCitizen() || eProfession == kUnit.getProfession() || kUnit.canHaveProfession(eProfession, false)
+			|| kUnit.getUnitInfo().getProfessionsNotAllowed(eProfession) || !kOwner.isProfessionValid(eProfession, kUnit.getUnitType()))
+		{
+			continue;
+		}
+
+		CvWString szReason;
+		for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_CARGO_YIELD_TYPES; ++eYield)
+		{
+			const int iMissing = kUnit.getProfessionChangeYieldRequired(eProfession, eYield);
+			const int iStock = kEurope.getEuropeWarehouseStock(eYield);
+			if (iMissing > 0 && iStock < iMissing)
+			{
+				if (!szReason.empty())
+				{
+					szReason += L", ";
+				}
+				szReason += CvWString::format(L"%d/%d %c", iStock, iMissing, GC.getYieldInfo(eYield).getChar());
+			}
+		}
+		if (szReason.empty())
+		{
+			const int iCost = kUnit.getEuropeProfessionChangeCost(eProfession);
+			if (iCost > kOwner.getGold())
+			{
+				szReason = CvWString::format(L"%d/%d %c", kOwner.getGold(), iCost, gDLL->getSymbolID(GOLD_CHAR));
+			}
+		}
+		if (!szReason.empty())
+		{
+			szList += L"\n";
+			szList += kProfession.getDescription();
+			szList += L": ";
+			szList += szReason;
+		}
+	}
+	return szList;
+}
+
 bool CvDLLButtonPopup::launchChooseProfessionPopup(CvPopup* pPopup, CvPopupInfo& info)
 {
 	// ------------------------------------------------------------------
@@ -3720,6 +3772,16 @@ bool CvDLLButtonPopup::launchChooseProfessionPopup(CvPopup* pPopup, CvPopupInfo&
 		"TXT_KEY_CHOOSE_PROFESSION",
 		pUnit->getNameKey(),
 		GC.getProfessionInfo(pUnit->getProfession()).getTextKeyWide());
+	if (bEuropeUnit)
+	{
+		const CvWString szMissing = getEuropeProfessionsMissing(*pUnit);
+		if (!szMissing.empty())
+		{
+			header += L"\n\n";
+			header += gDLL->getText("TXT_KEY_MENFOLK_EUROPE_PROFESSION_MISSING");
+			header += szMissing;
+		}
+	}
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, header);
 
 	// Cancel and automate (non-citizen mode)

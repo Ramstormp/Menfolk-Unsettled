@@ -3845,6 +3845,11 @@ void CvDLLWidgetData::parseEuropeUnitHelp(const CvWidgetDataStruct &widgetDataSt
 	if (pUnit != NULL)
 	{
 		GAMETEXT.setUnitHelp(szBuffer, pUnit, false, true);
+		if (pUnit->getProfession() != NO_PROFESSION)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_EUROPE_PROFESSION_HELP")); // Menfolk
+		}
 	}
 }
 

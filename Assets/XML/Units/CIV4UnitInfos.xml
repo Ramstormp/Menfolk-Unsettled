@@ -7764,7 +7764,7 @@
             <iEuropeCost>800</iEuropeCost>
 			<iGameYearAvailable>1402</iGameYearAvailable>
             <iEuropeCostIncrease>100</iEuropeCostIncrease>
-            <iImmigrationWeight>10</iImmigrationWeight>
+            <iImmigrationWeight>50</iImmigrationWeight>
             <iImmigrationWeightDecay>0</iImmigrationWeightDecay>
             <iMinAreaSize>-1</iMinAreaSize>
             <iMoves>1</iMoves>
@@ -10176,7 +10176,7 @@
             <iEuropeCost>800</iEuropeCost>
 			<iGameYearAvailable>1402</iGameYearAvailable>
             <iEuropeCostIncrease>100</iEuropeCostIncrease>
-            <iImmigrationWeight>10</iImmigrationWeight>
+            <iImmigrationWeight>50</iImmigrationWeight>
             <iImmigrationWeightDecay>0</iImmigrationWeightDecay>
             <iMinAreaSize>-1</iMinAreaSize>
             <iMoves>1</iMoves>
@@ -22441,7 +22441,7 @@
             <iEuropeCost>800</iEuropeCost>
 			<iGameYearAvailable>1402</iGameYearAvailable>
             <iEuropeCostIncrease>100</iEuropeCostIncrease>
-            <iImmigrationWeight>10</iImmigrationWeight>
+            <iImmigrationWeight>50</iImmigrationWeight>
             <iImmigrationWeightDecay>0</iImmigrationWeightDecay>
             <iMinAreaSize>-1</iMinAreaSize>
             <iMoves>1</iMoves>
@@ -28249,7 +28249,7 @@
             <iEuropeCost>800</iEuropeCost>
 			<iGameYearAvailable>1402</iGameYearAvailable>
             <iEuropeCostIncrease>100</iEuropeCostIncrease>
-            <iImmigrationWeight>10</iImmigrationWeight>
+            <iImmigrationWeight>50</iImmigrationWeight>
             <iImmigrationWeightDecay>0</iImmigrationWeightDecay>
             <iMinAreaSize>-1</iMinAreaSize>
             <iMoves>1</iMoves>
@@ -35997,7 +35997,7 @@
             <iEuropeCost>1200</iEuropeCost>
 			<iGameYearAvailable>1402</iGameYearAvailable>
             <iEuropeCostIncrease>200</iEuropeCostIncrease>
-            <iImmigrationWeight>10</iImmigrationWeight>
+            <iImmigrationWeight>50</iImmigrationWeight>
             <iImmigrationWeightDecay>0</iImmigrationWeightDecay>
             <iMinAreaSize>-1</iMinAreaSize>
             <iMoves>1</iMoves>
