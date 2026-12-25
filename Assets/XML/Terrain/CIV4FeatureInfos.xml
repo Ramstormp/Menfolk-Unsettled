@@ -188,6 +188,14 @@
                     <YieldType>YIELD_GEESE</YieldType>
                     <iValue>-4</iValue>
                 </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>-3</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_RICE</YieldType>
+                    <iValue>-3</iValue>
+                </YieldIntegerPair>
             </YieldChanges>
             <RiverYieldIncreases>
                 <YieldIntegerPair>
@@ -204,6 +212,22 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_COCOA_FRUITS</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_ORE</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_COAL</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_KAUTSCHUK</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>
@@ -379,6 +403,14 @@
                     <YieldType>YIELD_GEESE</YieldType>
                     <iValue>-4</iValue>
                 </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>-3</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_RICE</YieldType>
+                    <iValue>-3</iValue>
+                </YieldIntegerPair>
             </YieldChanges>
             <RiverYieldIncreases>
                 <YieldIntegerPair>
@@ -395,6 +427,18 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LOGWOOD</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_ORE</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_COAL</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>
@@ -570,6 +614,14 @@
                     <YieldType>YIELD_GEESE</YieldType>
                     <iValue>-4</iValue>
                 </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>-3</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_RICE</YieldType>
+                    <iValue>-3</iValue>
+                </YieldIntegerPair>
             </YieldChanges>
             <RiverYieldIncreases>
                 <YieldIntegerPair>
@@ -586,6 +638,18 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_HARDWOOD</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_ORE</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_COAL</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>
@@ -2040,6 +2104,10 @@
                     <YieldType>YIELD_GEESE</YieldType>
                     <iValue>-4</iValue>
                 </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>-3</iValue>
+                </YieldIntegerPair>
             </YieldChanges>
             <RiverYieldIncreases>
                 <YieldIntegerPair>
@@ -2052,6 +2120,18 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LUMBER</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_ORE</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_COAL</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>
@@ -2271,6 +2351,10 @@
                     <YieldType>YIELD_GEESE</YieldType>
                     <iValue>-4</iValue>
                 </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>-3</iValue>
+                </YieldIntegerPair>
             </YieldChanges>
             <RiverYieldIncreases>
                 <YieldIntegerPair>
@@ -2283,6 +2367,18 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LUMBER</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_ORE</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_COAL</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>
@@ -2462,6 +2558,10 @@
                     <YieldType>YIELD_HORSES</YieldType>
                     <iValue>-4</iValue>
                 </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>-3</iValue>
+                </YieldIntegerPair>
             </YieldChanges>
             <RiverYieldIncreases>
                 <YieldIntegerPair>
@@ -2474,6 +2574,18 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LUMBER</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_ORE</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_COAL</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>
@@ -2637,6 +2749,10 @@
                     <YieldType>YIELD_GEESE</YieldType>
                     <iValue>-4</iValue>
                 </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>-3</iValue>
+                </YieldIntegerPair>
             </YieldChanges>
             <RiverYieldIncreases>
                 <YieldIntegerPair>
@@ -2661,6 +2777,18 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_VALUABLE_WOOD</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_ORE</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_COAL</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>
@@ -2820,6 +2948,10 @@
                     <YieldType>YIELD_GEESE</YieldType>
                     <iValue>-4</iValue>
                 </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>-3</iValue>
+                </YieldIntegerPair>
             </YieldChanges>
             <RiverYieldIncreases>
                 <YieldIntegerPair>
@@ -2840,6 +2972,18 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_HARDWOOD</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_ORE</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_COAL</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>
@@ -3091,6 +3235,18 @@
                 </YieldIntegerPair>
                 <YieldIntegerPair>
                     <YieldType>YIELD_LUMBER</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_CLAY</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_ORE</YieldType>
+                    <iValue>1</iValue>
+                </YieldIntegerPair>
+                <YieldIntegerPair>
+                    <YieldType>YIELD_COAL</YieldType>
                     <iValue>1</iValue>
                 </YieldIntegerPair>
             </RiverYieldIncreases>

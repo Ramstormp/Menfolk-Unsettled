@@ -1318,6 +1318,8 @@ protected:
 	void doWarnings();
 	void doEvents();
 	void doPrices();
+	void doMarketPrices(TradeLocationTypes eLocation); // Menfolk
+	int getMarketPriceMax(TradeLocationTypes eLocation, YieldTypes eYield) const;
 	void doTaxRaises(); //WTP, jburet, Tax Reform
 	void doAfricaPrices(); // R&R, ray, Africa
 	void doPortRoyalPrices(); // R&R, ray, Port Royal

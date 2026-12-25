@@ -1881,12 +1881,12 @@
 			Unlike vanilla, this won't reset on tax changes.
 		-->
 		<DefineName>TRADE_DECAY_TURN</DefineName>
-		<iDefineIntVal>1020</iDefineIntVal>
+		<iDefineIntVal>960</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- see comments for TRADE_DECAY_TURN -->
 		<DefineName>TRADE_DECAY_PRICE_CHANGE</DefineName>
-		<iDefineIntVal>128</iDefineIntVal>
+		<iDefineIntVal>1024</iDefineIntVal>
 	</Define>
 
 	<!-- WTP-Resettled port: values the AI, native and performance code reads -->
@@ -2242,5 +2242,18 @@
 	<Define>
 		<DefineName>MENFOLK_RIVER_CURRENT</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- market prices, changed once per turn: how far one turn can move them, how fast they come back to the middle price, how far that falls during the whole game -->
+	<Define>
+		<DefineName>MENFOLK_PRICE_SWING_PERCENT</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PRICE_RETURN_PERCENT</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PRICE_FALL_PERCENT</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
 </Civ4Defines>

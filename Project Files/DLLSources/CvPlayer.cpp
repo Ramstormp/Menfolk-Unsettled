@@ -17789,7 +17789,7 @@ void CvPlayer::setYieldBuyPrice(YieldTypes eYield, int iPrice, bool bMessage)
 	//Never let price end up outside of range set in xml
 	const CvYieldInfo& kYield = GC.getYieldInfo(eYield);
 	iPrice = std::max(iPrice, kYield.price(TRADE_LOCATION_EUROPE).buyLow);
-	iPrice = std::min(iPrice, kYield.price(TRADE_LOCATION_EUROPE).buyHigh);
+	iPrice = std::min(iPrice, getMarketPriceMax(TRADE_LOCATION_EUROPE, eYield)); // Menfolk
 
 	// TAC - Price Limits - Ray - END
 
@@ -17991,9 +17991,7 @@ void CvPlayer::sellYieldUnitToEurope(CvUnit* pUnit, int iAmount, int iCommission
 		}
 	}
 
-	// PatchMod: Check Europe prices after each trade START
-	GET_PLAYER(getParent()).doPrices();
-	// PatchMod: Check Europe prices after each trade END
+	// Menfolk: the prices only change at the end of the turn (doMarketPrices)
 }
 
 CvUnit* CvPlayer::buyYieldUnit(YieldTypes eYield, int iAmount, CvUnit* pTransport, TradeLocationTypes eLocation)
@@ -18156,18 +18154,7 @@ CvUnit* CvPlayer::buyYieldUnit(YieldTypes eYield, int iAmount, CvUnit* pTranspor
 		gDLL->getEventReporterIFace()->yieldBoughtFromEurope(getID(), eYield, iAmount);
 	}
 
-	// PatchMod: Check prices after each trade based on location
-	switch (eLocation) {
-	case TRADE_LOCATION_EUROPE:
-		GET_PLAYER(getParent()).doPrices();
-		break;
-	case TRADE_LOCATION_AFRICA:
-		GET_PLAYER(getParent()).doAfricaPrices();
-		break;
-	case TRADE_LOCATION_PORT_ROYAL:
-		GET_PLAYER(getParent()).doPortRoyalPrices();
-		break;
-	}
+	// Menfolk: the prices only change at the end of the turn (doMarketPrices)
 	CvShipLoad::onLoaded(*pTransport, eYield, iAmount); // Menfolk
 
 	return pUnit;
@@ -18874,9 +18861,7 @@ void CvPlayer::sellYieldUnitToAfrica(CvUnit* pUnit, int iAmount, int iCommission
 		}
 	}
 
-	// PatchMod: Check Africa prices after each trade START
-	GET_PLAYER(getParent()).doAfricaPrices();
-	// PatchMod: Check Africa prices after each trade END
+	// Menfolk: the prices only change at the end of the turn (doMarketPrices)
 }
 // R&R, ray, Africa - END
 
@@ -19409,9 +19394,7 @@ void CvPlayer::sellYieldUnitToPortRoyal(CvUnit* pUnit, int iAmount, int iCommiss
 		}
 	}
 
-	// PatchMod: Check Port Royal prices after each trade START
-	GET_PLAYER(getParent()).doPortRoyalPrices();
-	// PatchMod: Check Port Royal prices after each trade END
+	// Menfolk: the prices only change at the end of the turn (doMarketPrices)
 }
 // R&R, ray, Port Royal - END
 
@@ -21174,35 +21157,87 @@ bool CvPlayer::isProfessionValid(ProfessionTypes eProfession, UnitTypes eUnit) c
 
 
 
-void CvPlayer::doPrices()
+// Menfolk: the prices of a market swing around a middle price, once at the end of each turn. The middle price starts where the prices of the good
+// start (iBuyLowInit, iBuyHighInit) and slowly falls during the game. Much sold there presses it down for some turns, much bought raises it.
+// MENFOLK_PRICE_SWING_PERCENT, MENFOLK_PRICE_RETURN_PERCENT, MENFOLK_PRICE_FALL_PERCENT, TRADE_DECAY_TURN. iPriceCorrectionPercent 0: a fixed price
+int CvPlayer::getMarketPriceMax(TradeLocationTypes eLocation, YieldTypes eYield) const
 {
-	OOS_LOG("CvPlayer::doPrices start", getID());
-	FAssertMsg(isEurope(), "Only the European Homeland player - i.e the King - should calculate price changes in Europe");
+	const CvYieldInfo& kYield = GC.getYieldInfo(eYield);
+	const int iStartPrice2 = kYield.price(eLocation).buyLowInit + kYield.price(eLocation).buyHighInit;
+	return std::max(static_cast<int>(kYield.price(eLocation).buyHigh), (iStartPrice2 * 7 + 5) / 10); // room for the swings above the start
+}
 
-	const int iSpeedModifier = GC.getHandicapInfo(getHandicapType()).getEuropePriceThresholdMultiplier() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent();
+void CvPlayer::doMarketPrices(TradeLocationTypes eLocation)
+{
+	if (!isEurope())
+	{
+		return;
+	}
+
+	static const int iSwing = GC.getDefineINT("MENFOLK_PRICE_SWING_PERCENT");
+	static const int iReturn = GC.getDefineINT("MENFOLK_PRICE_RETURN_PERCENT");
+	static const int iFall = GC.getDefineINT("MENFOLK_PRICE_FALL_PERCENT");
+
+	CvGame& kGame = GC.getGameINLINE();
+	const int iSpeedModifier = GC.getHandicapInfo(getHandicapType()).getEuropePriceThresholdMultiplier() * GC.getGameSpeedInfo(kGame.getGameSpeedType()).getGrowthPercent();
+	const int iLength = std::max(1, kGame.getEstimateEndTurn());
+	const int iTurn = range(kGame.getGameTurn(), 0, iLength);
 
 	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_CARGO_YIELD_TYPES; ++eYield)
 	{
 		const CvYieldInfo& kYield = GC.getYieldInfo(eYield);
 
+		kGame.changeYieldBoughtTotal(eLocation, getID(), eYield, kYield.price(eLocation).volumeAttrition);
+		applyYieldTradedModifier(eLocation, eYield, GLOBAL_DEFINE_TRADE_DECAY_TURN);
 
-		// R&R, Androrc Price Recovery
-		GC.getGameINLINE().changeYieldBoughtTotal(TRADE_LOCATION_EUROPE, getID(), eYield, kYield.price(TRADE_LOCATION_EUROPE).volumeAttrition);
-		//Androrc End
-
-		applyYieldTradedModifier(TRADE_LOCATION_EUROPE, eYield, GLOBAL_DEFINE_TRADE_DECAY_TURN);
-
-		int iBaseThreshold = kYield.getPriceChangeThreshold() * iSpeedModifier / 10000;
-		int iNewPrice = kYield.price(TRADE_LOCATION_EUROPE).buyLow + GC.getGameINLINE().getSorenRandNum(kYield.price(TRADE_LOCATION_EUROPE).buyHigh - kYield.price(TRADE_LOCATION_EUROPE).buyLow + 1, "Price selection");
-		iNewPrice += getYieldBoughtTotal(TRADE_LOCATION_EUROPE, eYield) / std::max(1, iBaseThreshold);
-
-		if (GC.getGameINLINE().getSorenRandNum(100, "Price correction") < kYield.getPriceCorrectionPercent() * std::abs(iNewPrice - getYieldBuyPrice(eYield)))
+		if (kYield.getPriceCorrectionPercent() <= 0)
 		{
-			iNewPrice = std::min(iNewPrice, getYieldBuyPrice(eYield) + 1);
-			iNewPrice = std::max(iNewPrice, getYieldBuyPrice(eYield) - 1);
-			setYieldBuyPrice(eYield, iNewPrice, true);
+			continue;
+		}
+
+		int iPrice = 0;
+		switch (eLocation)
+		{
+		case TRADE_LOCATION_EUROPE: iPrice = getYieldBuyPrice(eYield); break;
+		case TRADE_LOCATION_AFRICA: iPrice = getYieldAfricaBuyPriceNoModifier(eYield); break;
+		case TRADE_LOCATION_PORT_ROYAL: iPrice = getYieldPortRoyalBuyPriceNoModifier(eYield); break;
+		default: FAssert(false); return;
+		}
+
+		// all in hundredths
+		int iMiddle = (kYield.price(eLocation).buyLowInit + kYield.price(eLocation).buyHighInit) * 50;
+		iMiddle -= iMiddle * iFall / 100 * iTurn / iLength;
+
+		const int iThreshold = std::max(1, kYield.getPriceChangeThreshold() * iSpeedModifier / 10000);
+		const int iTraded = range(getYieldBoughtTotal(eLocation, eYield), -100 * iThreshold, 100 * iThreshold);
+		iMiddle += range(iTraded * 100 / iThreshold, -iMiddle / 2, iMiddle / 2);
+
+		int iNewPrice = iPrice * 100;
+		iNewPrice += (iMiddle - iNewPrice) * iReturn / 100;
+		iNewPrice += iMiddle * iSwing / 100 * (kGame.getSorenRandNum(201, "Market price swing") - 100) / 100;
+
+		// the hundredths are the chance of one more
+		iNewPrice = (std::max(0, iNewPrice) + kGame.getSorenRandNum(100, "Market price rounding")) / 100;
+		iNewPrice = range(iNewPrice, kYield.price(eLocation).buyLow, getMarketPriceMax(eLocation, eYield));
+
+		if (iNewPrice != iPrice)
+		{
+			switch (eLocation)
+			{
+			case TRADE_LOCATION_EUROPE: setYieldBuyPrice(eYield, iNewPrice, true); break;
+			case TRADE_LOCATION_AFRICA: setYieldAfricaBuyPrice(eYield, iNewPrice, true); break;
+			case TRADE_LOCATION_PORT_ROYAL: setYieldPortRoyalBuyPrice(eYield, iNewPrice, true); break;
+			default: break;
+			}
 		}
 	}
+}
+
+void CvPlayer::doPrices()
+{
+	OOS_LOG("CvPlayer::doPrices start", getID());
+	FAssertMsg(isEurope(), "Only the European Homeland player - i.e the King - should calculate price changes in Europe");
+	doMarketPrices(TRADE_LOCATION_EUROPE);
 }
 
 //returns a tax hike chance out of 1000
@@ -21302,36 +21337,7 @@ void CvPlayer::taxIncreaseDiploCall(int iOldTaxRate, int iNewTaxRate, int iChang
 void CvPlayer::doAfricaPrices()
 {
 	OOS_LOG("CvPlayer::doAfricaPrices start", getID());
-	if (isEurope())
-	{
-		const int iSpeedModifier = GC.getHandicapInfo(getHandicapType()).getEuropePriceThresholdMultiplier() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent();
-
-		for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_CARGO_YIELD_TYPES; ++eYield)
-		{
-			const CvYieldInfo& kYield = GC.getYieldInfo(eYield);
-
-			{
-				// WTP, ray, Yields Traded Total for Africa and Port Royal - START
-				// R&R, Androrc Price Recovery
-				GC.getGameINLINE().changeYieldBoughtTotal(TRADE_LOCATION_AFRICA, getID(), eYield, kYield.price(TRADE_LOCATION_AFRICA).volumeAttrition);
-				//Androrc End
-				// WTP, ray, Yields Traded Total for Africa and Port Royal - END
-
-				applyYieldTradedModifier(TRADE_LOCATION_AFRICA, eYield, GLOBAL_DEFINE_TRADE_DECAY_TURN);
-
-				int iBaseThreshold = kYield.getPriceChangeThreshold() * iSpeedModifier / 10000;
-				int iNewPrice = kYield.price(TRADE_LOCATION_AFRICA).buyLow + GC.getGameINLINE().getSorenRandNum(kYield.price(TRADE_LOCATION_AFRICA).buyHigh - kYield.price(TRADE_LOCATION_AFRICA).buyLow + 1, "Price selection");
-				iNewPrice += getYieldBoughtTotal(TRADE_LOCATION_AFRICA, eYield) / std::max(1, iBaseThreshold); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
-
-				if (GC.getGameINLINE().getSorenRandNum(100, "Price correction") < kYield.getPriceCorrectionPercent() * std::abs(iNewPrice - getYieldAfricaBuyPriceNoModifier(eYield)))
-				{
-					iNewPrice = std::min(iNewPrice, getYieldAfricaBuyPriceNoModifier(eYield) + 1);
-					iNewPrice = std::max(iNewPrice, getYieldAfricaBuyPriceNoModifier(eYield) - 1);
-					setYieldAfricaBuyPrice(eYield, iNewPrice, true);
-				}
-			}
-		}
-	}
+	doMarketPrices(TRADE_LOCATION_AFRICA);
 }
 // R&R, ray, Africa - END
 
@@ -21339,36 +21345,7 @@ void CvPlayer::doAfricaPrices()
 void CvPlayer::doPortRoyalPrices()
 {
 	OOS_LOG("CvPlayer::DoPortRoyalPrices start", getID());
-	if (isEurope())
-	{
-		const int iSpeedModifier = GC.getHandicapInfo(getHandicapType()).getEuropePriceThresholdMultiplier() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent();
-
-		for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_CARGO_YIELD_TYPES; ++eYield)
-		{
-			const CvYieldInfo& kYield = GC.getYieldInfo(eYield);
-
-			{
-				// WTP, ray, Yields Traded Total for Africa and Port Royal - START
-				// R&R, Androrc Price Recovery
-				GC.getGameINLINE().changeYieldBoughtTotal(TRADE_LOCATION_PORT_ROYAL, getID(), eYield, kYield.price(TRADE_LOCATION_PORT_ROYAL).volumeAttrition);
-				//Androrc End
-				// WTP, ray, Yields Traded Total for Africa and Port Royal - END
-
-				applyYieldTradedModifier(TRADE_LOCATION_PORT_ROYAL, eYield, GLOBAL_DEFINE_TRADE_DECAY_TURN);
-
-				int iBaseThreshold = kYield.getPriceChangeThreshold() * iSpeedModifier / 10000;
-				int iNewPrice = kYield.price(TRADE_LOCATION_PORT_ROYAL).buyLow + GC.getGameINLINE().getSorenRandNum(kYield.price(TRADE_LOCATION_PORT_ROYAL).buyHigh - kYield.price(TRADE_LOCATION_PORT_ROYAL).buyLow + 1, "Price selection");
-				iNewPrice += getYieldBoughtTotal(TRADE_LOCATION_PORT_ROYAL, eYield) / std::max(1, iBaseThreshold); // WTP, ray, Yields Traded Total for Africa and Port Royal - START
-
-				if (GC.getGameINLINE().getSorenRandNum(100, "Price correction") < kYield.getPriceCorrectionPercent() * std::abs(iNewPrice - getYieldPortRoyalBuyPriceNoModifier(eYield)))
-				{
-					iNewPrice = std::min(iNewPrice, getYieldPortRoyalBuyPriceNoModifier(eYield) + 1);
-					iNewPrice = std::max(iNewPrice, getYieldPortRoyalBuyPriceNoModifier(eYield) - 1);
-					setYieldPortRoyalBuyPrice(eYield, iNewPrice, true);
-				}
-			}
-		}
-	}
+	doMarketPrices(TRADE_LOCATION_PORT_ROYAL);
 }
 // R&R, ray, Port Royal - END
 
