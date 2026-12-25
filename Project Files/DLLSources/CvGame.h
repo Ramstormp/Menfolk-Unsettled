@@ -381,6 +381,7 @@ public:
 	TeamTypes getFatherTeam(FatherTypes eFather) const;
 	int getFatherGameTurn(FatherTypes eFather) const;
 	void setFatherTeam(AssertCallerData assertData, FatherTypes eFather, TeamTypes eTeam);
+	std::vector<int>& getBuriedTreasures() { return m_aiBuriedTreasures; } // Menfolk: see CvBuriedTreasure
 	bool getRemainingFathers(FatherPointTypes ePointType, std::vector<FatherTypes>& aFathers);
 	int getFatherCategoryPosition(FatherTypes eFather) const;
 
@@ -455,6 +456,7 @@ protected:
 
 	unsigned int m_uiInitialTime;
 	unsigned int m_uiWorldBuilderUseCount;
+	std::vector<int> m_aiBuriedTreasures; // Menfolk: see CvBuriedTreasure
 	int m_iContentSwaps; // Menfolk: the goods which are exchanged in this game (CvContentLimit)
 	int m_iLogGameStart; // WTP: time the game was started (time_t): names its log folder
 public:

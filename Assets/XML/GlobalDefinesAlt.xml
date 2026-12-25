@@ -2261,4 +2261,61 @@
 		<DefineName>MENFOLK_EUROPE_USE_PER_MILLE</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
+	<!-- whether people who run away from a colony go to a native village or into the wild -->
+	<Define>
+		<DefineName>MENFOLK_RUNAWAYS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- how often they run away from colonies of the AI, in percent of the chance for a human -->
+	<Define>
+		<DefineName>MENFOLK_RUNAWAYS_AI_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<!-- turns (at normal speed) until a runaway in the wild is free for good -->
+	<Define>
+		<DefineName>MENFOLK_RUNAWAYS_FREE_TURNS</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<!-- native porters: price, price per turn of the walk, part of a treasure, and their time in percent of the walk -->
+	<Define>
+		<DefineName>MENFOLK_PORTERS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PORTERS_GOLD</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PORTERS_GOLD_PER_TURN</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PORTERS_TREASURE_PERCENT</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PORTERS_TURNS_PERCENT</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
+	<!-- buried treasures: growth per turn, chances of 1000 per turn (at normal speed) of a map for each of them and of a new one of the pirates, and its usual gold -->
+	<Define>
+		<DefineName>MENFOLK_BURIED_TREASURE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_TREASURE_GROWTH_PERCENT</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_TREASURE_MAP_CHANCE</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_TREASURE_PIRATE_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_TREASURE_PIRATE_GOLD</DefineName>
+		<iDefineIntVal>1000</iDefineIntVal>
+	</Define>
 </Civ4Defines>

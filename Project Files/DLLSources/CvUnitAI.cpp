@@ -26,6 +26,8 @@
 #include "BetterBTSAI.h"
 #include "CvSeaworthy.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
+#include "CvRunaways.h" // Menfolk
+#include "CvBuriedTreasure.h" // Menfolk
 
 #define FOUND_RANGE				(10)
 
@@ -122,6 +124,11 @@ bool CvUnitAI::AI_update()
 	}
 
 	if (!isHuman() && getCalling() > 0 && CvTownVisit::doAI(*this)) // Menfolk
+	{
+		return false;
+	}
+
+	if (!isHuman() && CvBuriedTreasure::doAI(*this)) // Menfolk
 	{
 		return false;
 	}
@@ -1488,6 +1495,11 @@ bool CvUnitAI::AI_animalSeaPatrol()
 void CvUnitAI::AI_FleeingMove()
 {
 	PROFILE_FUNC();
+
+	if (CvRunaways::doMove(*this)) // Menfolk
+	{
+		return;
+	}
 
 	CvPlot* pAdjacentPlot;
 	CvPlot* pBestPlot;

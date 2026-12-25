@@ -116,6 +116,7 @@ enum SavegameVariableTypes
 	GameSave_AsyncRand,
 	GameSave_LogGameStart,
 	GameSave_ContentSwaps,
+	GameSave_BuriedTreasures,
 
 	NUM_SAVE_ENUM_VALUES,
 };
@@ -189,6 +190,7 @@ const char* getSavedEnumNameGame(SavegameVariableTypes eType)
 	case GameSave_AsyncRand: return "GameSave_AsyncRand";
 	case GameSave_LogGameStart: return "GameSave_LogGameStart";
 	case GameSave_ContentSwaps: return "GameSave_ContentSwaps";
+	case GameSave_BuriedTreasures: return "GameSave_BuriedTreasures";
 	}
 	FAssertMsg(0, "Missing case");
 	return "";
@@ -253,6 +255,7 @@ void CvGame::resetSavedData(HandicapTypes eHandicap, bool bConstructorCall)
 	m_aszGreatGeneralBorn.clear();
 	m_aszGreatAdmiralBorn.clear();
 	m_aszShipNamed.clear();
+	m_aiBuriedTreasures.clear(); // Menfolk
 	m_deals.removeAll();
 	m_mapRand.reset();
 	m_sorenRand.reset();
@@ -352,6 +355,7 @@ void CvGame::read(CvSavegameReader reader)
 		case GameSave_AsyncRand: reader.Read(m_em_AsyncRand); break;
 		case GameSave_LogGameStart: reader.Read(m_iLogGameStart); break;
 		case GameSave_ContentSwaps: reader.Read(m_iContentSwaps); break;
+		case GameSave_BuriedTreasures: reader.Read(m_aiBuriedTreasures); break;
 		}
 
 	}
@@ -474,6 +478,7 @@ void CvGame::write(CvSavegameWriter writer)
 	writer.Write(GameSave_AsyncRand, m_em_AsyncRand);
 	writer.Write(GameSave_LogGameStart, m_iLogGameStart, defaultLogGameStart);
 	writer.Write(GameSave_ContentSwaps, m_iContentSwaps, defaultContentSwaps);
+	writer.Write(GameSave_BuriedTreasures, m_aiBuriedTreasures);
 
 	writer.Write(GameSave_END);
 }

@@ -808,6 +808,11 @@ public:
 	void setCharacter(int iCharacter) { m_iCharacter = iCharacter; }
 	int getCalling() const { return m_iCalling; } // Menfolk: turns, see CvTownVisit
 	void setCalling(int iTurns) { m_iCalling = iTurns; }
+	int getRunawayFrom() const { return m_iRunawayFrom; } // Menfolk: player + 1, 0 if it is no runaway, see CvRunaways
+	void setRunawayFrom(int iPlayer) { m_iRunawayFrom = iPlayer; }
+	int getPorterTribe() const { return m_iPorterTribe; } // Menfolk: player + 1, see CvPorters
+	int getPorterCity() const { return m_iPorterCity; }
+	void setPorters(int iTribe, int iCity) { m_iPorterTribe = iTribe; m_iPorterCity = iCity; }
 	EthnicityTypes getEthnicity() const; // Menfolk: of this person (the unit info only knows what is usual)
 	int getBackPay() const { return m_iBackPay; }
 	int getUnpaidTurns() const { return m_iUnpaidTurns; }
@@ -1029,6 +1034,9 @@ protected:
 	int m_iHeritage; // Menfolk
 	int m_iCharacter; // Menfolk
 	int m_iCalling; // Menfolk
+	int m_iRunawayFrom; // Menfolk
+	int m_iPorterTribe; // Menfolk
+	int m_iPorterCity; // Menfolk
 	int m_iEthnicity; // Menfolk: -1: that of the unit type
 	int m_iBackPay; // Menfolk: gold
 	int m_iUnpaidTurns; // Menfolk

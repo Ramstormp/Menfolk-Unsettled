@@ -3073,4 +3073,124 @@
 		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_BUTTON</Tag>
 		<English>Change the profession. The equipment is bought from the stock of this port, and what is given back is sold there.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RUNAWAY_FREE</Tag>
+		<English>A runaway %s1 was never found. After all these turns in the wild we must count this one as free.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RUNAWAY_RETURNED</Tag>
+		<English>The %s3 of %s2 sent a runaway %s1 back to us.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RUNAWAY_ADOPTED</Tag>
+		<English>A runaway %s1 reached %s2, and the %s3 have taken this one in.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RUNAWAY_REFUSED</Tag>
+		<English>The %s3 of %s2 will not give up the %s1. They did not like the question.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RUNAWAY_TITLE</Tag>
+		<English>A runaway in %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RUNAWAY_BODY</Tag>
+		<English>A %s1 who ran away from us has reached %s2, and the %s3 have taken this one in. What do we do?</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RUNAWAY_LET_STAY</Tag>
+		<English>Let this one live there in peace (+1 relations)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RUNAWAY_ASK</Tag>
+		<English>Ask for this one back (%d1%% chance, -1 relations)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RUNAWAY_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Runaway[COLOR_REVERT] from a %s1 colony (%d2 [NUM2:turn:turns] ago)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RUNAWAY_CITY</Tag>
+		<English>Slaves and convicts, each turn: %s1%% run away, %s2%% revolt</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RUNAWAY_CAUSES</Tag>
+		<English>[ICON_BULLET]%d1%% of the people are not free[NEWLINE][ICON_BULLET]Crime above the law: %d2[NEWLINE][ICON_BULLET]Soldiers here: %d3 (each makes it less likely)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PORTERS</Tag>
+		<English>Hire native porters</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PORTERS_LEAVE</Tag>
+		<English>The %s1 have set off with our %s2. They should reach %s3 in %d4 [NUM4:turn:turns].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PORTERS_ARRIVE</Tag>
+		<English>The %s1 porters brought our %s2 safely to %s3.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PORTERS_STOLEN</Tag>
+		<English>The %s1 porters have betrayed us! Our %s2 never arrived, and they kept it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PORTERS_KILLED</Tag>
+		<English>The %s1 porters have betrayed us! Our %s2 was killed on the way.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PORTERS_NEAR</Tag>
+		<English>%s1 is so near that nobody needs porters.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PORTERS_HELP</Tag>
+		<English>The %s1 take this unit to %s2, our settlement nearest to their border, for %d3[ICON_GOLD]. It is off the map for %d4 [NUM4:turn:turns] (to walk: %d5).</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PORTERS_RISK</Tag>
+		<English>[COLOR_WARNING_TEXT]Risk that they rob or kill it: %d1%%[COLOR_REVERT] (the better our relations, the smaller)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PORTERS_NO_GOLD</Tag>
+		<English>[COLOR_NEGATIVE]We do not have enough gold.[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREASURE_BURY</Tag>
+		<English>Bury the treasure</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREASURE_DIG</Tag>
+		<English>Dig up the treasure</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREASURE_BURY_HELP</Tag>
+		<English>It is worth %d1%% more every turn (at most %d2%% more). Only a buccaneer can dig it up, and a treasure map can show the place to others.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREASURE_BURIED</Tag>
+		<English>A treasure of %d1[ICON_GOLD] was buried here. Only a buccaneer can dig it up.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREASURE_DUG</Tag>
+		<English>Our buccaneer dug up a treasure of %d1[ICON_GOLD]!</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREASURE_GONE</Tag>
+		<English>Somebody was here before us: the buried treasure is gone!</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREASURE_RUMOUR</Tag>
+		<English>They say in the taverns that somebody else has a map of a buried treasure that we know of.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREASURE_MAP</Tag>
+		<English>We have got hold of a treasure map! A treasure of about %d1[ICON_GOLD] is buried at the place marked on the map. Send a buccaneer to dig it up.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREASURE_SIGN</Tag>
+		<English>Buried treasure</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TREASURE_PLOT</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Buried treasure: %d1[ICON_GOLD][COLOR_REVERT] (+%d2%% since it was buried)</English>
+	</TEXT>
 </Civ4GameText>

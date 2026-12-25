@@ -40,6 +40,8 @@
 #include "CvHeritage.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
+#include "CvRunaways.h" // Menfolk
+#include "CvBuriedTreasure.h" // Menfolk
 
 int shortenID(int iId)
 {
@@ -722,6 +724,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		CvSoldierPay::appendUnitHelp(szString, *pUnit); // Menfolk
 		CvHeritage::appendUnitHelp(szString, *pUnit); // Menfolk
 		CvTownVisit::appendUnitHelp(szString, *pUnit); // Menfolk
+		CvRunaways::appendUnitHelp(szString, *pUnit); // Menfolk
 	}
 
 	if (!bOneLine && pUnit->isHullWearing() && pUnit->getHullPercent() < 100 && pUnit->getTeam() == GC.getGameINLINE().getActiveTeam()) // Menfolk
@@ -2565,6 +2568,8 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		createTestFontString(szString);
 		return;
 	}
+
+	CvBuriedTreasure::appendPlotHelp(szString, *pPlot, GC.getGameINLINE().getActivePlayer()); // Menfolk
 
 	CvWString szTempBuffer;
 	ImprovementTypes eImprovement;

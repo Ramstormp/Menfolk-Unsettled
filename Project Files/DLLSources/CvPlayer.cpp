@@ -44,6 +44,8 @@
 #include "CvShipLoad.h" // Menfolk
 #include "CvHardship.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
+#include "CvRunaways.h" // Menfolk
+#include "CvPorters.h" // Menfolk
 
 #include <algorithm>
 #include <numeric>
@@ -2555,6 +2557,8 @@ void CvPlayer::doTurnUnits()
 
 	CvHardship::doTurn(*this); // Menfolk
 	CvTownVisit::doTurn(*this); // Menfolk
+	CvRunaways::doTurn(*this); // Menfolk
+	CvPorters::doTurn(*this); // Menfolk
 
 
 	if (getParent() != NO_PLAYER)
@@ -20278,6 +20282,9 @@ void CvPlayer::doAction(PlayerActionTypes eAction, int iData1, int iData2, int i
 		break;
 	case PLAYER_ACTION_PAY_CROWN: // Menfolk
 		payCrownDebt(true);
+		break;
+	case PLAYER_ACTION_RUNAWAY_ANSWER: // Menfolk
+		CvRunaways::answer(getID(), iData1, iData2, iData3);
 		break;
 	case PLAYER_ACTION_HERITAGE_ANSWER: // Menfolk
 		{

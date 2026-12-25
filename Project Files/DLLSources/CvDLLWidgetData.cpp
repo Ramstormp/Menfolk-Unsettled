@@ -26,6 +26,9 @@
 #include "CvHardship.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
+#include "CvRunaways.h" // Menfolk
+#include "CvPorters.h" // Menfolk
+#include "CvBuriedTreasure.h" // Menfolk
 
 
 class WidgetData
@@ -1972,6 +1975,7 @@ void CvDLLWidgetData::parseCityNameHelp(const CvWidgetDataStruct &widgetDataStru
 		//WTP, ray, Slave Hunter and Slave Master - START
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_CITY_SLAVE_REVOLT_REDUCTION_BONUS", pHeadSelectedCity->getSlaveRevoltReductionBonus()));
+		CvRunaways::appendCityHelp(szBuffer, *pHeadSelectedCity); // Menfolk
 
 		// WTP, ray, since it is cached / recalculated it needs to be recalculated here
 		pHeadSelectedCity->updateSlaveWorkerProductionBonus();
@@ -3034,6 +3038,11 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 			if (gDLL->getInterfaceIFace()->getHeadSelectedUnit() != NULL) // Menfolk
 			{
 				CvTownVisit::appendCommandHelp(szBuffer, *gDLL->getInterfaceIFace()->getHeadSelectedUnit(), static_cast<CommandTypes>(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType()));
+				CvBuriedTreasure::appendCommandHelp(szBuffer, *gDLL->getInterfaceIFace()->getHeadSelectedUnit(), static_cast<CommandTypes>(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType()));
+				if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_HIRE_PORTERS)
+				{
+					CvPorters::appendCommandHelp(szBuffer, *gDLL->getInterfaceIFace()->getHeadSelectedUnit());
+				}
 				if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_PROFESSION && gDLL->getInterfaceIFace()->getHeadSelectedUnit()->isMadeAttack())
 				{
 					szBuffer.append(NEWLINE);

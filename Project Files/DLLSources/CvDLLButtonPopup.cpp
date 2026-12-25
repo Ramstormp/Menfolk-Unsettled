@@ -25,6 +25,7 @@
 #include "CvPythonCaller.h"
 #include "DesyncMonitor.h"
 #include "CvHeritage.h" // Menfolk
+#include "CvRunaways.h" // Menfolk
 // Ramstormp - small inline helper: direct scan for a single child promotion
 /*
 static PromotionTypes GetSingleChildPromotionDirect(PromotionTypes ePromo)
@@ -570,6 +571,7 @@ void CvDLLButtonPopup::OnEscape(CvPopup& popup, CvPopupInfo &info)
 	case BUTTONPOPUP_ACHIEVEMENTS: //closing achievement window with escape
 	case BUTTONPOPUP_GOTO_MENU:		// TAC - Goto Menu - koma13
 	case BUTTONPOPUP_HERITAGE: // Menfolk: asked again next turn
+	case BUTTONPOPUP_RUNAWAY: // Menfolk
 	case BUTTONPOPUP_CHOOSE_CITY_PLOT_YIELD:
 		gDLL->getInterfaceIFace()->popupSetAsCancelled(&popup);
 		break;
@@ -1586,6 +1588,13 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 		}
 		break;
 
+	case BUTTONPOPUP_RUNAWAY: // Menfolk
+		if (pPopupReturn->getButtonClicked() == 0 || pPopupReturn->getButtonClicked() == 1)
+		{
+			gDLL->sendPlayerAction(GC.getGameINLINE().getActivePlayer(), PLAYER_ACTION_RUNAWAY_ANSWER, info.getData1() * 2 + pPopupReturn->getButtonClicked(), info.getData2(), info.getData3());
+		}
+		break;
+
 	case BUTTONPOPUP_HERITAGE: // Menfolk
 		if (pPopupReturn->getButtonClicked() >= 0)
 		{
@@ -1986,6 +1995,9 @@ bool CvDLLButtonPopup::launchButtonPopup(CvPopup* pPopup, CvPopupInfo &info)
 		break;
 	case BUTTONPOPUP_TRANSPORT_TO_MENU: // WTP
 		bLaunched = launchTransportToMenuPopup(pPopup, info);
+		break;
+	case BUTTONPOPUP_RUNAWAY: // Menfolk
+		bLaunched = CvRunaways::launchPopup(pPopup, info);
 		break;
 	case BUTTONPOPUP_HERITAGE: // Menfolk
 		bLaunched = CvHeritage::launchPopup(pPopup, GC.getGameINLINE().getActivePlayer() != NO_PLAYER ? GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCity(info.getData1()) : NULL);

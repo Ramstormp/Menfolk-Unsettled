@@ -41,6 +41,8 @@
 #include "CvHeritage.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
+#include "CvPorters.h" // Menfolk
+#include "CvBuriedTreasure.h" // Menfolk
 /* // Ramstormp, PTSD, Tactics
 // --- single-child promotion cache (local to this .cpp) ---
 static std::vector<PromotionTypes> s_singleChildPromotionMap;
@@ -3358,6 +3360,15 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 	case COMMAND_TREAT_COLONY: // Menfolk
 		return CvTownVisit::canTreat(*this, bTestVisible);
 
+	case COMMAND_HIRE_PORTERS: // Menfolk
+		return CvPorters::canHire(*this, bTestVisible);
+
+	case COMMAND_BURY_TREASURE: // Menfolk
+		return CvBuriedTreasure::canBury(*this, bTestVisible);
+
+	case COMMAND_DIG_TREASURE: // Menfolk
+		return CvBuriedTreasure::canDig(*this, bTestVisible);
+
 	case COMMAND_ALLOW_DIRECT_PATH:
 		if (!USE_CLASSIC_MOVEMENT_SYSTEM && isGroupHead() && !isAllowDirectPath())
 		{
@@ -3958,6 +3969,20 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 			CvTownVisit::treat(*this);
 			break;
 
+		case COMMAND_HIRE_PORTERS: // Menfolk
+			CvPorters::hire(*this);
+			bCycle = true;
+			break;
+
+		case COMMAND_BURY_TREASURE: // Menfolk
+			CvBuriedTreasure::bury(*this);
+			bCycle = true;
+			break;
+
+		case COMMAND_DIG_TREASURE: // Menfolk
+			CvBuriedTreasure::dig(*this);
+			break;
+
 		case COMMAND_ALLOW_DIRECT_PATH:
 			if (isGroupHead())
 			{
@@ -4076,7 +4101,7 @@ bool CvUnit::canEnterTerritory(PlayerTypes ePlayer, bool bIgnoreRightOfPassage) 
 	// R&R, ray, Fleeing Units START
 	if(AI_getUnitAIType() == UNITAI_FLEEING)
 	{
-		return false;
+		return getRunawayFrom() > 0 && GET_PLAYER(ePlayer).isNative(); // Menfolk: runaways go to the natives
 	}
 	// R&R, ray, Fleeing Units - END
 
@@ -17304,6 +17329,11 @@ CvCity* CvUnit::getHomeCity() const
 
 void CvUnit::doUnitTravelTimer()
 {
+	if (getUnitTravelState() == UNIT_TRAVEL_STATE_WITH_PORTERS)
+	{
+		return; // Menfolk: see CvPorters::doTurn
+	}
+
 	if (getUnitTravelTimer() > 0)
 	{
 		setUnitTravelTimer(getUnitTravelTimer() - 1);

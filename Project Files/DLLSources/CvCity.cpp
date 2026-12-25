@@ -35,6 +35,7 @@
 #include "BetterBTSAI.h"
 #include "CvHardship.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
+#include "CvRunaways.h" // Menfolk
 
 // Public Functions...
 
@@ -14812,7 +14813,8 @@ bool CvCity::LbD_try_get_free(CvUnit* convUnit, int base, int increase, int pre_
 bool CvCity::LbD_try_escape(CvUnit* convUnit, int base, int mod_crim, int mod_serv)
 {
 	//Feature deactivated for KI
-	if (!isHuman()) {
+	// Menfolk: not any more
+	if (!isHuman() && !CvRunaways::isActive()) {
 		return false;
 	}
 
@@ -14856,10 +14858,10 @@ bool CvCity::LbD_try_escape(CvUnit* convUnit, int base, int mod_crim, int mod_se
 
 	//ray Multiplayer Random Fix
 	//int randomValue = rand() % 1000 + 1;
-	int randomValue = GC.getGameINLINE().getSorenRandNum(1000, "LbD Escape City");
+	int randomValue = GC.getGameINLINE().getSorenRandNum(CvRunaways::isActive() ? 10000 : 1000, "LbD Escape City");
 
 	// no Success if randomValue larger calculatedChance
-	if (randomValue > calculatedChance)
+	if (CvRunaways::isActive() ? randomValue >= CvRunaways::getChance(*this, *convUnit, false) : randomValue > calculatedChance)
 	{
 		return false;
 	}
@@ -14867,7 +14869,17 @@ bool CvCity::LbD_try_escape(CvUnit* convUnit, int base, int mod_crim, int mod_se
 	char const* buttonStringForMessage = convUnit->getButton();
 
 	// with true, we greate Unit with Default AI, otherwise it is AI_Flee
-	createFleeingUnit(convUnit->getUnitType(), false);
+	if (CvRunaways::isActive())
+	{
+		if (!CvRunaways::escape(*this, *convUnit))
+		{
+			return false;
+		}
+	}
+	else
+	{
+		createFleeingUnit(convUnit->getUnitType(), false);
+	}
 
 	//Unit is then simply destroyed
 	bool remove = removePopulationUnit(CREATE_ASSERT_DATA, convUnit, false, GC.getCivilizationInfo(GET_PLAYER(getOwnerINLINE()).getCivilizationType()).getDefaultProfession());
@@ -14952,10 +14964,10 @@ bool CvCity::LbD_try_revolt(CvUnit* convUnit, int base, int mod_crim, int mod_sl
 	calculatedChance = calculatedChance * (100 + iLearningByDoingRevoltModifier) / 100 ;
 	// WTP, ray, adding modifiers for other LBD features - END
 
-	int randomValue = GC.getGameINLINE().getSorenRandNum(1000, "LbD Revolt Slave");
+	int randomValue = GC.getGameINLINE().getSorenRandNum(CvRunaways::isActive() ? 10000 : 1000, "LbD Revolt Slave");
 
 	// no Success if randomValue larger calculatedChance
-	if (randomValue > calculatedChance)
+	if (CvRunaways::isActive() ? randomValue >= CvRunaways::getChance(*this, *convUnit, true) : randomValue > calculatedChance)
 	{
 		return false;
 	}

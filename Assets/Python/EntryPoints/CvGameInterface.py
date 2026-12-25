@@ -23,6 +23,16 @@ def gameUtils():
 	' replace normalGameUtils with your mod version'
 	return normalGameUtils
 
+# Menfolk: a sign on the map for a player who knows of a buried treasure (CvBuriedTreasure.cpp)
+def markBuriedTreasure(argsList):
+	iX, iY, iPlayer, iAdd = argsList
+	pPlot = CyMap().plot(iX, iY)
+	if (iAdd):
+		CyEngine().addSign(pPlot, iPlayer, CyTranslator().getText("TXT_KEY_MENFOLK_TREASURE_SIGN", ()))
+	else:
+		CyEngine().removeSign(pPlot, iPlayer)
+	return 0
+
 def isVictoryTest():
 	#CvUtil.pyPrint( "CvGameInterface.isVictoryTest" )
 	return gameUtils().isVictoryTest()

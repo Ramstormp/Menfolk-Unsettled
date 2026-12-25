@@ -1056,5 +1056,57 @@
 			<bVisible>1</bVisible>
 			<Button>Art/Interface/Game Hud/Actions/Menfolk_treat.dds</Button>
 		</CommandInfo>
+		<!-- Menfolk: native porters and buried treasures -->
+		<CommandInfo>
+			<Type>COMMAND_HIRE_PORTERS</Type>
+			<Description>TXT_KEY_MENFOLK_PORTERS</Description>
+			<Help></Help>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Game Hud/Actions/Natives_box.dds</Button>
+		</CommandInfo>
+		<CommandInfo>
+			<Type>COMMAND_BURY_TREASURE</Type>
+			<Description>TXT_KEY_MENFOLK_TREASURE_BURY</Description>
+			<Help></Help>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Game Hud/Actions/Button_Merge Treasure.dds</Button>
+		</CommandInfo>
+		<CommandInfo>
+			<Type>COMMAND_DIG_TREASURE</Type>
+			<Description>TXT_KEY_MENFOLK_TREASURE_DIG</Description>
+			<Help></Help>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Game Hud/Actions/mine_high_res.dds</Button>
+		</CommandInfo>
 	</CommandInfos>
 </Civ4CommandInfos>
