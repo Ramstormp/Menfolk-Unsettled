@@ -3664,7 +3664,7 @@ static CvWString getEuropeProfessionsMissing(const CvUnit& kUnit)
 			const int iCost = kUnit.getEuropeProfessionChangeCost(eProfession);
 			if (iCost > kOwner.getGold())
 			{
-				szReason = CvWString::format(L"%d/%d %c", kOwner.getGold(), iCost, gDLL->getSymbolID(GOLD_CHAR));
+				szReason = CvWString::format(L"%d/%d %c", kOwner.getGold(), iCost, GC.getSymbolID(GOLD_CHAR));
 			}
 		}
 		if (!szReason.empty())
