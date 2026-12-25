@@ -172,6 +172,12 @@ bool CyTeam::isFatherConvinced(int /*FatherTypes*/ eFather) const
 // Ramstormp - end
 
 // TAC - Python Export - koma13 - START
+// Menfolk
+bool CyTeam::isFatherPostponed(int /*FatherTypes*/ eFather) const
+{
+	return m_pTeam ? m_pTeam->isFatherPostponed((FatherTypes) eFather) : false;
+}
+
 bool CyTeam::isFatherIgnore(int /*FatherTypes*/ eFather) const
 {
 	return m_pTeam ? m_pTeam->isFatherIgnore((FatherTypes) eFather) : false;

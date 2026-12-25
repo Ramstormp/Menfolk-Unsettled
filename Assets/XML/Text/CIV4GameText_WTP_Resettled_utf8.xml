@@ -3229,4 +3229,20 @@
 		<Tag>TXT_KEY_MENFOLK_LAND_KEPT</Tag>
 		<English>The %s1 had hoped to get the land of %s2 back. They will remember that we kept it.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FATHER_LATER</Tag>
+		<English>Perhaps later. Ask again when we reach this point on the line the next time.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FATHER_NEVER</Tag>
+		<English>No, never.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FATHER_POSTPONED</Tag>
+		<English>Perhaps later (click to ask now)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FATHER_POSTPONED_HELP</Tag>
+		<English>You told this father "perhaps later". When you spend points on another father and then reach this point on the line again, you are asked again. Until then another nation can win this father over.[NEWLINE]Click to get the offer again right away.</English>
+	</TEXT>
 </Civ4GameText>

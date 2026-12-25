@@ -1856,6 +1856,18 @@ void CvTeam::changeFatherPoints(FatherPointTypes ePointType, int iChange)
 		{
 			m_em_iFatherPoints.add(ePointType, iChange);
 			FAssert(m_em_iFatherPoints.get(ePointType) >= 0);
+
+			// Menfolk: we passed the points of a postponed father on the way back, so he counts as new when we reach them again
+			if (iChange < 0)
+			{
+				for (FatherTypes eFather = FIRST_FATHER; eFather < NUM_FATHER_TYPES; ++eFather)
+				{
+					if (m_em_bFatherPostponed.get(eFather) && getFatherPoints(ePointType) < getFatherPointCost(eFather, ePointType))
+					{
+						m_em_bFatherPostponed.set(eFather, false);
+					}
+				}
+			}
 		}
 	}
 }
@@ -1891,8 +1903,43 @@ void CvTeam::setFatherIgnore(FatherTypes eFather, bool bValue)
 	m_em_bFatherIgnore.set(eFather, bValue);
 }
 
+// Menfolk
+bool CvTeam::isFatherPostponed(FatherTypes eFather) const
+{
+	return m_em_bFatherPostponed.get(eFather);
+}
+
+void CvTeam::postponeFather(FatherTypes eFather)
+{
+	if (canConvinceFather(eFather))
+	{
+		m_em_bFatherPostponed.set(eFather, true);
+		if (isHuman())
+		{
+			offerNextFoundingFather();
+		}
+	}
+}
+
+void CvTeam::askPostponedFather(FatherTypes eFather)
+{
+	if (isFatherPostponed(eFather))
+	{
+		m_em_bFatherPostponed.set(eFather, false);
+		if (canConvinceFather(eFather)) // (another nation can have him by now)
+		{
+			offerFoundingFather(eFather);
+		}
+	}
+}
+
 bool CvTeam::canConvinceFather(FatherTypes eFather) const
 {
+	if (isFatherPostponed(eFather)) // Menfolk
+	{
+		return false;
+	}
+
 	// Ramstormp, PTSD, Everyone can have every dad - start
 	// R&R, ray, Founding Fathers Available again, when Civ destroyed - START
 	

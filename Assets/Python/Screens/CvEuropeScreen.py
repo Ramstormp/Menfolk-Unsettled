@@ -849,6 +849,8 @@ class CvEuropeScreen:
 		## Ramstormp, PTSD, Triangle Trade - START
 #				elif (inputClass.getData1() == self.SAIL_TO_NEW_WORLD) :
 #					self.sailToNewWorld(inputClass.getData2())
+				elif (inputClass.getData1() == self.SAIL_TO_NEW_WORLD and not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_TRIANGLE_TRADE)):
+					self.sailToNewWorld(inputClass.getData2()) # Menfolk: without the triangle trade the player chooses the colony or the coast
 				elif (inputClass.getData1() == self.SAIL_TO_NEW_WORLD) :
 					activePlayer = gc.getPlayer(gc.getGame().getActivePlayer())
 					transport = activePlayer.getUnit(inputClass.getData2())

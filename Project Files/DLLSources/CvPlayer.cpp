@@ -20220,7 +20220,19 @@ void CvPlayer::doAction(PlayerActionTypes eAction, int iData1, int iData2, int i
 		applyEvent((EventTypes) iData1, iData2);
 		break;
 	case PLAYER_ACTION_CONVINCE_FATHER:
-		GET_TEAM(getTeam()).convinceFather((FatherTypes) iData1, iData2 != 0);
+		// Menfolk: 2 is "perhaps later", 3 asks a postponed father now
+		if (iData2 == 2)
+		{
+			GET_TEAM(getTeam()).postponeFather((FatherTypes) iData1);
+		}
+		else if (iData2 == 3)
+		{
+			GET_TEAM(getTeam()).askPostponedFather((FatherTypes) iData1);
+		}
+		else
+		{
+			GET_TEAM(getTeam()).convinceFather((FatherTypes) iData1, iData2 != 0);
+		}
 		break;
 	case PLAYER_ACTION_SET_CIVIC:
 		setCivic((CivicOptionTypes) iData1, (CivicTypes) iData2);

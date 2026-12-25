@@ -54,6 +54,7 @@ enum SavegameVariableTypes
 	TeamSave_EuropeUnitsPurchased,
 
 	TeamSave_RevealedBonuses,
+	TeamSave_FatherPostponed, // Menfolk
 	NUM_SAVE_ENUM_VALUES,
 };
 
@@ -92,6 +93,7 @@ const char* getSavedEnumNameTeam(SavegameVariableTypes eType)
 	case TeamSave_EuropeUnitsPurchased: return "TeamSave_EuropeUnitsPurchased";
 
 	case TeamSave_RevealedBonuses: return "TeamSave_RevealedBonuses";
+	case TeamSave_FatherPostponed: return "TeamSave_FatherPostponed"; // Menfolk
 	}
 	FAssertMsg(0, "Missing case");
 	return "";
@@ -128,6 +130,7 @@ void CvTeam::resetSavedData(TeamTypes eID)
 		m_em_bForcePeace.reset();
 
 		m_em_bFatherIgnore.reset();
+		m_em_bFatherPostponed.reset(); // Menfolk
 		m_em_bFatherConvinced.reset(); // Ramstormp, PTSD, Everyone can have every dad
 		m_em_iFatherPoints.reset();
 		m_em_iUnitClassCount.reset();
@@ -187,6 +190,7 @@ void CvTeam::read(CvSavegameReader reader)
 		case TeamSave_EuropeUnitsPurchased: reader.Read(m_em_iEuropeUnitsPurchased); break;
 
 		case TeamSave_RevealedBonuses: reader.Read(m_aeRevealedBonuses); break;
+		case TeamSave_FatherPostponed: reader.Read(m_em_bFatherPostponed); break; // Menfolk
 		}
 	}
 	
@@ -233,5 +237,6 @@ void CvTeam::write(CvSavegameWriter writer)
 	writer.Write(TeamSave_EuropeUnitsPurchased, m_em_iEuropeUnitsPurchased);
 
 	writer.Write(TeamSave_RevealedBonuses, m_aeRevealedBonuses);
+	writer.Write(TeamSave_FatherPostponed, m_em_bFatherPostponed); // Menfolk
 	writer.Write(TeamSave_END);
 }

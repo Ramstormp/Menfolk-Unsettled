@@ -6048,7 +6048,7 @@ class CvMainInterface:
 
 		for i in range(gc.getNumFatherInfos()):
 			if gc.getGame().getFatherTeam(i) == TeamTypes.NO_TEAM:
-				if not team.isFatherIgnore(i):
+				if not team.isFatherIgnore(i) and not team.isFatherPostponed(i):
 					iType = gc.getFatherInfo(i).getFatherCategory()
 					Fathers[iType].append(i)
 

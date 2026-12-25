@@ -95,6 +95,10 @@ public:
 
 	bool isFatherIgnore(FatherTypes eFather) const;
 	void setFatherIgnore(FatherTypes eFather, bool bValue);
+	// Menfolk: "perhaps later": he is offered again once our points have dropped below his price and reach it again
+	bool isFatherPostponed(FatherTypes eFather) const;
+	void postponeFather(FatherTypes eFather);
+	void askPostponedFather(FatherTypes eFather);
 	// Ramstormp, PTSD, Everyone can have every dad - start
 	// FatherTypes getFatherConvinced() const;
 	void setFatherConvinced(FatherTypes eFather, bool bValue);
@@ -260,6 +264,7 @@ protected:
 	EnumMap<TeamTypes, bool> m_em_bForcePeace;
 
 	EnumMap<FatherTypes, bool> m_em_bFatherIgnore;
+	EnumMap<FatherTypes, bool> m_em_bFatherPostponed; // Menfolk
 	EnumMap<FatherTypes, bool> m_em_bFatherConvinced; // Ramstormp, PTSD, Everyone can have every dad
 	EnumMap<FatherPointTypes, int> m_em_iFatherPoints;
 	EnumMap<UnitClassTypes, int> m_em_iUnitClassCount;

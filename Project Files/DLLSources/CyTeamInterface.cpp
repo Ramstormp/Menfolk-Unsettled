@@ -51,6 +51,7 @@ void CyTeamPythonInterface()
 		.def("getFatherPointCost", &CyTeam::getFatherPointCost, "int (int /*FatherTypes*/ eFather, int /*FatherPointTypes*/ ePointType)")
 		.def("isFatherConvinced", &CyTeam::isFatherConvinced, "bool (int /*FatherTypes*/)") // Ramstormp, PTSD, Everyone can have every dad
 		// TAC - Python Export - koma13 - START
+		.def("isFatherPostponed", &CyTeam::isFatherPostponed, "bool (int /*FatherTypes*/)") // Menfolk
 		.def("isFatherIgnore", &CyTeam::isFatherIgnore, "bool (int /*FatherTypes*/)")
 		// TAC - Python Export - koma13 - END
 		.def("canConvinceFather", &CyTeam::canConvinceFather, "bool (int /*FatherTypes*/)")

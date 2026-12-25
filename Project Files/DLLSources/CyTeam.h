@@ -60,6 +60,7 @@ public:
 	// Ramstormp - end
 	// TAC - Python Export - koma13 - START
 	bool isFatherIgnore(int /*FatherTypes*/ eFather) const;
+	bool isFatherPostponed(int /*FatherTypes*/ eFather) const; // Menfolk
 	// TAC - Python Export - koma13 - END
 	bool canConvinceFather(int /*FatherTypes*/ eFather) const;
 	void changeFatherPoints(int /*FatherPointTypes*/ ePointType, int iChange);

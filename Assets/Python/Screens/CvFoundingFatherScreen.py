@@ -36,6 +36,7 @@ class CvFoundingFatherScreen:
 
 		# Menfolk: the flags of the rivals at the points they have (a click on the text at the top turns them on and off)
 		self.bRivals = True
+		self.aszPostponed = []
 		self.aszRivals = []
 
 	def getScreen(self):
@@ -489,7 +490,36 @@ class CvFoundingFatherScreen:
 		screen.moveToFront("BottomBarMedalion")
 		screen.moveToFront("TopBarMedalion")
 
+		self.placePostponed() # Menfolk
 		self.placeRivals() # Menfolk
+
+	# Menfolk: our fathers who were told "perhaps later" can be asked at once with a click
+	def placePostponed (self):
+		screen = self.getScreen()
+		for szName in self.aszPostponed:
+			screen.deleteWidget(szName)
+		self.aszPostponed = []
+		if self.iCivSelected != gc.getGame().getActivePlayer():
+			return
+		team = gc.getTeam(gc.getPlayer(self.iCivSelected).getTeam())
+		szText = localText.changeTextColor(localText.getText("TXT_KEY_MENFOLK_FATHER_POSTPONED", ()), ColorTypes.COLOR_YELLOW)
+		aFathers = self.Fathers[self.TypeSelection]
+		for index in range(len(aFathers)):
+			i = aFathers[index]
+			if not team.isFatherPostponed(i) or gc.getGame().getFatherTeam(i) != TeamTypes.NO_TEAM:
+				continue
+			j = index + 1
+			if index % 2 == 0:
+				eJustify = CvUtil.FONT_LEFT_JUSTIFY
+				iX = (self.FatherRecordWidth * (j + 1)) - (self.FatherRecordHeight * 6 / 7) + (self.FatherRecordHeight * 9 / 10)
+				iY = self.BarAreaHeight + self.FatherRecordHeight - 30 + (self.FatherRecordWidth / 5) + (self.FatherRecordWidth / 5)
+			else:
+				eJustify = CvUtil.FONT_RIGHT_JUSTIFY
+				iX = (self.FatherRecordWidth * (j - 1)) + self.FatherRecordWidth + (self.FatherRecordHeight / 20)
+				iY = self.TopPanelHeight + (self.FatherRecordHeight / 2) - (self.FatherRecordHeight / 12) + (self.FatherRecordWidth / 5)
+			szName = "FatherPostponed" + str(i)
+			screen.setTextAt(szName, "FoundingFatherList" + str(self.TypeSelection), u"<font=3>" + szText + u"</font>", eJustify, iX, iY, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, 1130, i)
+			self.aszPostponed.append(szName)
 
 	# Menfolk: how far the other nations are: their flags at the point lines. Only nations we have met
 	def placeRivals (self):
@@ -564,6 +594,8 @@ class CvFoundingFatherScreen:
 		if eWidgetType == WidgetTypes.WIDGET_GENERAL:
 			if iData1 == 1112:
 				return localText.getText("TXT_KEY_MENFOLK_FATHER_RIVALS_HELP", ())
+			if iData1 == 1130:
+				return localText.getText("TXT_KEY_MENFOLK_FATHER_POSTPONED_HELP", ())
 			iPointType = iData1 - 1113
 			if iPointType >= 0 and iPointType < gc.getNumFatherPointInfos() and iData2 >= 0 and iData2 < gc.getMAX_PLAYERS():
 				player = gc.getPlayer(iData2)
@@ -592,6 +624,10 @@ class CvFoundingFatherScreen:
 			return 1
 
 		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED):
+			if (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == 1130): # Menfolk
+				CyMessageControl().sendPlayerAction(gc.getGame().getActivePlayer(), PlayerActionTypes.PLAYER_ACTION_CONVINCE_FATHER, inputClass.getData2(), 3, -1)
+				screen.hideScreen() # (his offer appears on the map)
+				return 1
 			if (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == 1112): # Menfolk
 				self.bRivals = not self.bRivals
 				self.placeRivals()
