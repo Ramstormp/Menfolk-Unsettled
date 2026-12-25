@@ -36,6 +36,7 @@
 #include "BetterBTSAI.h"
 #include "CvHardship.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
+#include "CvTownHealth.h" // Menfolk
 #include "CvRunaways.h" // Menfolk
 #include "CvTribalLand.h" // Menfolk
 
@@ -619,6 +620,7 @@ void CvCity::doTurn()
 			doExtraCityDefenseAttacks(); // R&R, ray, Extra City Defense Attacks
 			doEntertainmentBuildings(); // R&R, ray, Entertainment Buildings
 			doLbD(); // TAC - LBD - Ray - START
+			CvTownHealth::doTurn(*this); // Menfolk
 			doCityHealth(); // R&R, ray, Health
 			CvHeritage::doTurn(*this); // Menfolk
 			// WTP, ray, Happiness - START
@@ -1095,7 +1097,7 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 				}
 				else if (eUnitClass == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE)
 				{
-					eFreedUnitClass = GLOBAL_DEFINE_UNITCLASS_CONVERTED_NATIVE;
+					eFreedUnitClass = UNITCLASS_FREED_NATIVE;
 				}
 				else if (eUnitClass == UNITCLASS_PRISONER_OF_WAR)
 				{
@@ -10878,7 +10880,8 @@ int CvCity::getCityHealthChange() const
 	int iHealthFromCityCenterPlot = getCityHealthChangeFromCentralPlot();
 	int iHealthChangeFromRessources = getCityHealthChangeFromRessourcesInCityRadius();
 
-	int iTotalHealthChange = iPosHealthFromHealers - iNegHealthFromPopulation + iHealthFromCityCenterPlot + iHealthChangeFromRessources;
+	int iTotalHealthChange = iPosHealthFromHealers - iNegHealthFromPopulation + iHealthFromCityCenterPlot + iHealthChangeFromRessources
+		+ CvTownHealth::getDiet(*this) - CvTownHealth::getFeverLoss(*this); // Menfolk
 	return iTotalHealthChange;
 	// WTP, ray, Health Overhaul - END
 }
@@ -14763,11 +14766,11 @@ bool CvCity::LbD_try_get_free(CvUnit* convUnit, int base, int increase, int pre_
 		GeneratedUnitType = owner.getUnitType(GLOBAL_DEFINE_UNITCLASS_FREED_SLAVE);
 	}
 
-	// If Native Slave generate a Converted Native
+	// If Native Slave generate a Freed Native (Menfolk: nobody converted him)
 	else if (modcase == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE)
 	{
 		mod = mod_crim; // we just use the same lower chance as for Criminals
-		GeneratedUnitType = owner.getUnitType(GLOBAL_DEFINE_UNITCLASS_CONVERTED_NATIVE);
+		GeneratedUnitType = owner.getUnitType(UNITCLASS_FREED_NATIVE);
 	}
 
 	//default case is servant (and potential others to be configured)

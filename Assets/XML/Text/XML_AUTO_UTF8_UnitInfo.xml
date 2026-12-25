@@ -7269,7 +7269,7 @@
     <TEXT>
         <Tag>TXT_KEY_UNIT_FREED_SLAVE</Tag>
         <English>
-            <Text>Freed Slave:Freed Slaves</Text>
+            <Text>Freed African:Freed Africans</Text>
             <Gender>Male</Gender>
             <Plural>0:1</Plural>
         </English>
@@ -7297,7 +7297,7 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_UNIT_FREED_SLAVE_STRATEGY</Tag>
-		<English>You can acquire [COLOR_UNIT_TEXT]freed slaves[COLOR_REVERT] only if [COLOR_UNIT_TEXT]African slaves[COLOR_REVERT] work long enough in a city and are granted freedom for their loyal service.[NEWLINE]They're like [LINK=UNIT_CONVERTED_NATIVE]converted Natives[\LINK].[NEWLINE]They will no longer try to flee.[NEWLINE]They are especially productive in the fields, but will accomplish less in expert and master professions unless they've been educated in a school or one of its upgrades.[PARAGRAPH:2]For more information, see [LINK=CONCEPT_SLAVES]Servants, Criminals and Slaves[\LINK].</English>
+		<English>You can acquire [COLOR_UNIT_TEXT]freed Africans[COLOR_REVERT] only if [COLOR_UNIT_TEXT]African slaves[COLOR_REVERT] work long enough in a city and are granted freedom for their loyal service.[NEWLINE]They're like [LINK=UNIT_CONVERTED_NATIVE]converted Natives[\LINK].[NEWLINE]They will no longer try to flee.[NEWLINE]They are especially productive in the fields, but will accomplish less in expert and master professions unless they've been educated in a school or one of its upgrades.[PARAGRAPH:2]For more information, see [LINK=CONCEPT_SLAVES]Servants, Criminals and Slaves[\LINK].</English>
         <German>[COLOR_UNIT_TEXT]Befreite Sklaven[COLOR_REVERT] werden nur dadurch erlangt, dass [COLOR_UNIT_TEXT]Versklavte Afrikaner[COLOR_REVERT] lange Zeit loyal in Ihrem Beruf gearbeit haben, wodurch sie sich ihre Freiheit verdienten.[NEWLINE]Sie sind exzellente Feldarbeiter, ähnlich wie [LINK=UNIT_CONVERTED_NATIVE]Konvertierte Ureinwohner[\LINK], und werden nicht mehr davonlaufen.[PARAGRAPH:2]Für weitere Informationen siehe [LINK=CONCEPT_SLAVES]Schuldknechte, Kriminelle und Sklaven[\LINK].</German>
     </TEXT>
     <TEXT>

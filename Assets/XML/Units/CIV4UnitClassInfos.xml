@@ -1406,5 +1406,10 @@
 			<Description>TXT_KEY_UNIT_PEMMICAN_MAKER</Description>
 			<DefaultUnit>UNIT_NATIVE</DefaultUnit>
 		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_FREED_NATIVE</Type>
+			<Description>TXT_KEY_UNIT_FREED_NATIVE</Description>
+			<DefaultUnit>UNIT_FREED_NATIVE</DefaultUnit>
+		</UnitClassInfo>
 	</UnitClassInfos>
 </Civ4UnitClassInfos>

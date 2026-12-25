@@ -2337,6 +2337,23 @@
 		<DefineName>MENFOLK_STUDY_WISH_TOWN_GOLD</DefineName>
 		<iDefineIntVal>200</iDefineIntVal>
 	</Define>
+	<!-- swamp fever: chance each turn in 1/1000 for each marsh or swamp around a colony (at most 5), its turns, health lost each turn, turns until it can come back -->
+	<Define>
+		<DefineName>MENFOLK_FEVER_CHANCE</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_FEVER_TURNS</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_FEVER_HEALTH</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_FEVER_PAUSE</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
 	<!-- how much of the goods in Europe is used up there each turn -->
 	<Define>
 		<DefineName>MENFOLK_EUROPE_USE_PER_MILLE</DefineName>

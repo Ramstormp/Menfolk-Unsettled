@@ -19511,17 +19511,17 @@ void CvPlayerAI::AI_doWorkforcePlan()
 	}
 	// colonists that never work in buildings (indentured servants, mulattoes, mestizos, slaves, converted natives); failed
 	// traders only as carpenters, disillusioned missionaries only in the church (all of them may work plots)
-	const UnitClassTypes aeFieldOnly[6] = { (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_INDENTURED_SERVANT"),
+	const UnitClassTypes aeFieldOnly[7] = { (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_INDENTURED_SERVANT"),
 		(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_MULATTO"), (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_MESTIZZO"),
 		(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_AFRICAN_SLAVE"), (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_NATIVE_SLAVE"),
-		(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_CONVERTED_NATIVE") };
+		(UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_CONVERTED_NATIVE"), UNITCLASS_FREED_NATIVE };
 	const UnitClassTypes eFailedTrader = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_FAILED_TRADER");
 	const UnitClassTypes eFailedMissionary = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_FAILED_MISSIONARY");
 	for (int t = 0; t < iNumTypes; ++t)
 	{
 		const UnitClassTypes eTypeClass = (UnitClassTypes)GC.getUnitInfo(aeTypes[t]).getUnitClassType();
 		bool bFieldOnly = false;
-		for (int k = 0; k < 6; ++k)
+		for (int k = 0; k < 7; ++k)
 		{
 			bFieldOnly = bFieldOnly || (eTypeClass != NO_UNITCLASS && eTypeClass == aeFieldOnly[k]);
 		}
@@ -24231,9 +24231,9 @@ namespace
 		{
 			return true;
 		}
-		const char* const aszFieldOnly[6] = { "UNITCLASS_INDENTURED_SERVANT", "UNITCLASS_MULATTO", "UNITCLASS_MESTIZZO",
-			"UNITCLASS_AFRICAN_SLAVE", "UNITCLASS_NATIVE_SLAVE", "UNITCLASS_CONVERTED_NATIVE" };
-		for (int k = 0; k < 6; ++k)
+		const char* const aszFieldOnly[7] = { "UNITCLASS_INDENTURED_SERVANT", "UNITCLASS_MULATTO", "UNITCLASS_MESTIZZO",
+			"UNITCLASS_AFRICAN_SLAVE", "UNITCLASS_NATIVE_SLAVE", "UNITCLASS_CONVERTED_NATIVE", "UNITCLASS_FREED_NATIVE" };
+		for (int k = 0; k < 7; ++k)
 		{
 			if (eClass == (UnitClassTypes)GC.getInfoTypeForString(aszFieldOnly[k]))
 			{

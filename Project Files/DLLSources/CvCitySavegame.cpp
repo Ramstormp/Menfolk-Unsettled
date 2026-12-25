@@ -204,6 +204,7 @@ enum SavegameVariableTypes
 	CitySave_SermonWait, // Menfolk
 	CitySave_SermonGlow, // Menfolk
 	CitySave_TreatWait, // Menfolk
+	CitySave_Fever, // Menfolk
 	NUM_CITYSAVE_ENUM_VALUES,
 };
 
@@ -238,6 +239,7 @@ const char* getSavedEnumNameCity(SavegameVariableTypes eType)
 		case CitySave_SermonWait: return "CitySave_SermonWait"; // Menfolk
 		case CitySave_SermonGlow: return "CitySave_SermonGlow"; // Menfolk
 		case CitySave_TreatWait: return "CitySave_TreatWait"; // Menfolk
+		case CitySave_Fever: return "CitySave_Fever"; // Menfolk
 		case CitySave_AbandonedTurns: return "CitySave_AbandonedTurns"; // Menfolk
 		case CitySave_OccupationTimer: return "CitySave_OccupationTimer";
 		case CitySave_CultureUpdateTimer: return "CitySave_CultureUpdateTimer";
@@ -384,6 +386,7 @@ void CvCity::resetSavedData(int iID, PlayerTypes eOwner, Coordinates resetCoord,
 	m_iSermonWait = 0; // Menfolk
 	m_iSermonGlow = 0; // Menfolk
 	m_iTreatWait = 0; // Menfolk
+	m_iFever = 0; // Menfolk
 	m_aiHeritageState.clear(); // Menfolk
 	m_iHeritageMajority = CvHeritage::MAJORITY_UNKNOWN; // Menfolk
 	m_iSlaveEmancipationPendingUnrest = defaultSlaveEmancipationPendingUnrest; // WTP, Slave Emancipation
@@ -545,6 +548,7 @@ void CvCity::read(CvSavegameReader reader)
 		case CitySave_SermonWait: reader.Read(m_iSermonWait); break; // Menfolk
 		case CitySave_SermonGlow: reader.Read(m_iSermonGlow); break; // Menfolk
 		case CitySave_TreatWait: reader.Read(m_iTreatWait); break; // Menfolk
+		case CitySave_Fever: reader.Read(m_iFever); break; // Menfolk
 		case CitySave_AbandonedTurns                             : reader.Read(m_iAbandonedTurns)                           ; break; // Menfolk
 		case CitySave_OccupationTimer                            : reader.Read(m_iOccupationTimer)                          ; break;
 		case CitySave_SlaveEmancipationPendingUnrest             : reader.Read(m_iSlaveEmancipationPendingUnrest)           ; break; // WTP, Slave Emancipation
@@ -731,6 +735,7 @@ void CvCity::write(CvSavegameWriter writer)
 	writer.Write(CitySave_SermonWait, m_iSermonWait, 0); // Menfolk
 	writer.Write(CitySave_SermonGlow, m_iSermonGlow, 0); // Menfolk
 	writer.Write(CitySave_TreatWait, m_iTreatWait, 0); // Menfolk
+	writer.Write(CitySave_Fever, m_iFever, 0); // Menfolk
 	writer.Write(CitySave_SlaveEmancipationPendingUnrest, m_iSlaveEmancipationPendingUnrest, defaultSlaveEmancipationPendingUnrest); // WTP, Slave Emancipation
 	writer.Write(CitySave_ForeignBuildingBurnTimer, m_iForeignBuildingBurnTimer, defaultForeignBuildingBurnTimer);
 	writer.Write(CitySave_AutoAssignTarget, m_bAutoAssignTarget, defaultAutoAssignTarget);

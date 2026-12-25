@@ -1162,7 +1162,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_MONASTERY_CROSS_MODIFIER_IF_WORKED</Tag>
-		<English>[ICON_BULLET]Adds additional %d1_crossesbonus%%%F2_Icon if the monastery has missionaries and its plot is worked by a citizen inside the city</English>
+		<English>[ICON_BULLET]Adds additional %d1_crossesbonus%%%F2_Icon if it has missionaries and its plot is worked by a citizen inside the city</English>
 		<French>[ICON_BULLET]Ajoute %d1_crossesbonus%%%F2_Icon si le monastère est occupé avec des missionnaires et si son emplacement est travaillé par un citoyen de la ville.</French>
 		<German>[ICON_BULLET]Gibt der Stadt einen zusätzliche %d1_crossesbonus%%%F2_Icon, wenn das Kloster durch Mönche besetzt ist und dessen Feld durch einen Arbeiter in der Stadt bearbeitet wird</German>
 		<Russian>[ICON_BULLET]Дает дополнительный бонус %d1_crossesbonus%%%F2_Icon, если в нем находится миссионер, а его участок внутри города обрабатывается горожанином.</Russian>
@@ -1259,21 +1259,21 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MONASTERY_IMPROVEMENT_APEASED_RAIDING_NATIVE</Tag>
-		<English>[COLOR_POSITIVE_TEXT]Good news, Milord! [COLOR_REVERT]A monastery successfully deterred some young Natives from a raid!</English>
+		<English>[COLOR_POSITIVE_TEXT]Good news, Milord! [COLOR_REVERT]One of our religious houses successfully deterred some young Natives from a raid!</English>
 		<French>[COLOR_POSITIVE_TEXT]Bonne nouvelle, Sire! [COLOR_REVERT]Un monastère a calmé avec succès des jeunes indigènes partis pour un raid !</French>
 		<German>[COLOR_POSITIVE_TEXT]Frohe Kunde, Milord! [COLOR_REVERT]Ein Kloster hat erfolgreich einen Ureinwohner von einem Raubzug abgehalten!</German>
 		<Russian>[COLOR_POSITIVE_TEXT]Хорошие новости, Милорд! [COLOR_REVERT]Монастырь успешно удержал некоторых молодых туземцев от набега!</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MONASTERY_IMPROVEMENT_GOT_PRESENT</Tag>
-		<English>[COLOR_POSITIVE_TEXT]Good news, Milord! [COLOR_REVERT]Natives brought a monastery gifts worth %d1[ICON_GOLD]!</English>
+		<English>[COLOR_POSITIVE_TEXT]Good news, Milord! [COLOR_REVERT]Natives brought one of our religious houses gifts worth %d1[ICON_GOLD]!</English>
 		<French>[COLOR_POSITIVE_TEXT]Bonne nouvelle, Sire! [COLOR_REVERT]Des indigènes ont apportés des présents dans un monastère pour une valeur de %d1[ICON_GOLD]!</French>
 		<German>[COLOR_POSITIVE_TEXT]Frohe Kunde, Milord! [COLOR_REVERT]Ureinwohner haben einem Kloster Geschenke im Wert von %d1[ICON_GOLD] gebracht!</German>
 		<Russian>[COLOR_POSITIVE_TEXT]Хорошие новости, Милорд! [COLOR_REVERT]Индейцы принесли монастырю дары на %d1[ICON_GOLD]!</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MONASTERY_IMPROVEMENT_CONVERTED_NATIVE</Tag>
-		<English>[COLOR_POSITIVE_TEXT]Good news, Milord! [COLOR_REVERT]A monastery has successfully converted a visiting Native!</English>
+		<English>[COLOR_POSITIVE_TEXT]Good news, Milord! [COLOR_REVERT]One of our religious houses has successfully converted a visiting Native!</English>
 		<French>[COLOR_POSITIVE_TEXT]Bonne nouvelle, Sire! [COLOR_REVERT]Un monastère a converti avec succès des indigènes de passage !</French>
 		<German>[COLOR_POSITIVE_TEXT]Frohe Kunde, Milord! [COLOR_REVERT]Ein Kloster hat erfolgreich einen Ureinwohner konvertiert!</German>
 		<Russian>[COLOR_POSITIVE_TEXT]Хорошие новости, Милорд! [COLOR_REVERT]Монастырь обратил проезжавшего мимо индейца в нашу веру!</Russian>

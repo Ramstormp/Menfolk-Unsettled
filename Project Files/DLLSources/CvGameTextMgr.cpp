@@ -42,6 +42,8 @@
 #include "CvHeritage.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
+#include "CvChurchNames.h" // Menfolk
+#include "CvTownHealth.h" // Menfolk
 #include "CvRunaways.h" // Menfolk
 #include "CvBuriedTreasure.h" // Menfolk
 
@@ -522,7 +524,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 	if (eBuild != NO_BUILD)
 	{
 		szString.append(L", ");
-		szString.append(gDLL->getText("TXT_KEY_MENFOLK_UNIT_BUILDS", GC.getBuildInfo(eBuild).getTextKeyWide(), pUnit->plot()->getBuildTurnsLeft(eBuild, 0, 0))); // Menfolk
+		szString.append(gDLL->getText("TXT_KEY_MENFOLK_UNIT_BUILDS", CvChurchNames::getBuild(eBuild, pUnit->getOwnerINLINE()).GetCString(), pUnit->plot()->getBuildTurnsLeft(eBuild, 0, 0))); // Menfolk
 	}
 
 	if (pUnit->getImmobileTimer() > 0)
@@ -2018,7 +2020,7 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPl
 		if (eBuild != NO_BUILD && pUnit->getTeam() == eActiveTeam)
 		{
 			szString.append(L", ");
-			szString.append(gDLL->getText("TXT_KEY_MENFOLK_UNIT_BUILDS", GC.getBuildInfo(eBuild).getTextKeyWide(), pPlot->getBuildTurnsLeft(eBuild, 0, 0)));
+			szString.append(gDLL->getText("TXT_KEY_MENFOLK_UNIT_BUILDS", CvChurchNames::getBuild(eBuild, pUnit->getOwnerINLINE()).GetCString(), pPlot->getBuildTurnsLeft(eBuild, 0, 0)));
 		}
 
 		const PlayerTypes ePlayer = pUnit->getOwnerINLINE();
@@ -3053,7 +3055,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		if (eImprovement != NO_IMPROVEMENT)
 		{
 			szString.append(NEWLINE);
-			szString.append(GC.getImprovementInfo(eImprovement).getDescription());
+			szString.append(CvChurchNames::getImprovement(eImprovement, pPlot->getRevealedOwner(GC.getGameINLINE().getActiveTeam(), true)));
 
 			if (GC.getImprovementInfo(eImprovement).getImprovementUpgrade() != NO_IMPROVEMENT)
 			{
@@ -3064,7 +3066,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 				{
 					iTurns = pPlot->getUpgradeTimeLeft(eImprovement, eRevealOwner);
 
-					szString.append(gDLL->getText("TXT_KEY_PLOT_IMP_UPGRADE", iTurns, GC.getImprovementInfo((ImprovementTypes) GC.getImprovementInfo(eImprovement).getImprovementUpgrade()).getTextKeyWide()));
+					szString.append(gDLL->getText("TXT_KEY_PLOT_IMP_UPGRADE", iTurns, CvChurchNames::getImprovement((ImprovementTypes) GC.getImprovementInfo(eImprovement).getImprovementUpgrade(), eRevealOwner).GetCString()));
 				}
 				else
 				{
@@ -3384,7 +3386,7 @@ void CvGameTextMgr::setCityPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 	if (eImprovement != NO_IMPROVEMENT)
 	{
 		szString.append(NEWLINE);
-		szString.append(GC.getImprovementInfo(eImprovement).getDescription());
+		szString.append(CvChurchNames::getImprovement(eImprovement, pPlot->getRevealedOwner(GC.getGameINLINE().getActiveTeam(), true)));
 		if (GC.getImprovementInfo(eImprovement).getImprovementUpgrade() != NO_IMPROVEMENT)
 		{
 			if ((pPlot->getUpgradeProgress() > 0) || pPlot->isBeingWorked())
@@ -3392,7 +3394,7 @@ void CvGameTextMgr::setCityPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 				eRevealOwner = pPlot->getRevealedOwner(GC.getGameINLINE().getActiveTeam(), true);
 				iTurns = pPlot->getUpgradeTimeLeft(eImprovement, eRevealOwner);
 				szString.append(NEWLINE);
-				szString.append(gDLL->getText("TXT_KEY_PLOT_IMP_UPGRADE", iTurns, GC.getImprovementInfo((ImprovementTypes) GC.getImprovementInfo(eImprovement).getImprovementUpgrade()).getTextKeyWide()));
+				szString.append(gDLL->getText("TXT_KEY_PLOT_IMP_UPGRADE", iTurns, CvChurchNames::getImprovement((ImprovementTypes) GC.getImprovementInfo(eImprovement).getImprovementUpgrade(), eRevealOwner).GetCString()));
 			}
 		}
 	}
@@ -3599,6 +3601,7 @@ void CvGameTextMgr::setCityBarHelp(CvWStringBuffer &szString, CvCity* pCity)
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_TOTAL_CITY_HEALTH", pCity->getCityHealth(), GC.getYieldInfo(YIELD_HEALTH).getChar()));
 	}
+	CvTownHealth::appendCityHelp(szString, *pCity); // Menfolk
 	// R&R, ray, Health - END
 	// WTP, ray, Happiness - START
 	int iHappiness = pCity->getCityHappiness();
@@ -9223,6 +9226,10 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		szBuffer.append(SEPARATOR);
 		szBuffer.append(NEWLINE);
 		// WTP, ray, Health Overhaul - END
+
+		CvTownHealth::appendHealthHelp(szBuffer, city); // Menfolk
+		szBuffer.append(SEPARATOR);
+		szBuffer.append(NEWLINE);
 
 		int iCityHealthChangeFromPopulation = -city.getCityHealthChangeFromPopulation();
 		szBuffer.append(gDLL->getText("TXT_KEY_YIELD_HEALTH_POP_CHANGE", info.getTextKeyWide(), iCityHealthChangeFromPopulation, info.getChar()));

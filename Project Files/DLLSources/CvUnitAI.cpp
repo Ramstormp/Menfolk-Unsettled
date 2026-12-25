@@ -1592,6 +1592,7 @@ void CvUnitAI::AI_colonistMove()
 						pLoopUnit->getUnitInfo().getUnitClassType();
 
 					if (eLoopUnitClass == GLOBAL_DEFINE_UNITCLASS_FREED_SLAVE ||
+						eLoopUnitClass == UNITCLASS_FREED_NATIVE ||
 						eLoopUnitClass == GLOBAL_DEFINE_UNITCLASS_CONVERTED_NATIVE)
 					{
 						++iFreedSlaveReserve;

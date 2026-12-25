@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvTownVisit.h"
+#include "CvTownHealth.h"
 #include "CvHardship.h"
 #include "CvUnitAI.h"
 #include "CvPlayerAI.h"
@@ -201,8 +202,8 @@ bool CvTownVisit::canTreat(const CvUnit& kUnit, bool bTestVisible)
 	{
 		return false;
 	}
-	return bTestVisible || (kUnit.canMove() && kUnit.getCalling() <= 0 && pCity->getTreatWait() <= 0 && GET_PLAYER(kUnit.getOwnerINLINE()).getGold() >= getTreatGold(*pCity)
-		&& (getHealthGain(*pCity) > 0 || CvHardship::treat(*pCity, true) > 0));
+	return bTestVisible || (kUnit.canMove() && kUnit.getCalling() <= 0 && (pCity->getTreatWait() <= 0 || CvTownHealth::hasFever(*pCity)) && GET_PLAYER(kUnit.getOwnerINLINE()).getGold() >= getTreatGold(*pCity)
+		&& (getHealthGain(*pCity) > 0 || CvTownHealth::hasFever(*pCity) || CvHardship::treat(*pCity, true) > 0));
 }
 
 void CvTownVisit::treat(CvUnit& kUnit)
@@ -215,11 +216,14 @@ void CvTownVisit::treat(CvUnit& kUnit)
 	const int iGain = getHealthGain(kCity);
 	GET_PLAYER(kUnit.getOwnerINLINE()).changeGold(-getTreatGold(kCity));
 	kCity.changeCityHealth(iGain);
+	const bool bFever = CvTownHealth::hasFever(kCity);
+	CvTownHealth::endFever(kCity);
 	const int iPeople = CvHardship::treat(kCity, false);
 	kCity.setTreatWait(scaleTurns("MENFOLK_TREAT_CITY_TURNS"));
 	kUnit.setCalling(scaleTurns("MENFOLK_TREAT_REST_TURNS"));
 	kUnit.finishMoves();
-	message(kUnit.getOwnerINLINE(), kUnit.plot(), gDLL->getText("TXT_KEY_MENFOLK_TREAT_DONE", kUnit.getNameKey(), kCity.getNameKey(), iGain, kCity.getCityHealth(), iPeople), kUnit.getButton(), false);
+	message(kUnit.getOwnerINLINE(), kUnit.plot(), gDLL->getText("TXT_KEY_MENFOLK_TREAT_DONE", kUnit.getNameKey(), kCity.getNameKey(), iGain, kCity.getCityHealth(), iPeople)
+		+ (bFever ? L" " + gDLL->getText("TXT_KEY_MENFOLK_FEVER_CURED") : CvWString()), kUnit.getButton(), false);
 	updateCity(kCity);
 }
 
@@ -412,7 +416,15 @@ void CvTownVisit::appendCommandHelp(CvWStringBuffer& szBuffer, const CvUnit& kUn
 	{
 		const int iGold = getTreatGold(*pCity);
 		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TREAT_HELP", pCity->getCityHealth(), pCity->getCityHealth() + getHealthGain(*pCity), CvHardship::treat(*pCity, true), iGold));
-		iWait = pCity->getTreatWait();
+		if (CvTownHealth::hasFever(*pCity))
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_FEVER_TREAT"));
+		}
+		else
+		{
+			iWait = pCity->getTreatWait();
+		}
 		if (kUnit.getCalling() > 0)
 		{
 			szBuffer.append(NEWLINE);
@@ -439,7 +451,7 @@ void CvTownVisit::appendBillboard(CvWStringBuffer& szBuffer, const CvCity& kCity
 	{
 		return;
 	}
-	if (kCity.getCityHealth() <= BAD_HEALTH)
+	if (kCity.getCityHealth() <= BAD_HEALTH || CvTownHealth::hasFever(kCity))
 	{
 		szBuffer.append(CvWString::format(L" %d%c", kCity.getCityHealth(), GC.getYieldInfo(YIELD_HEALTH).getChar()));
 	}

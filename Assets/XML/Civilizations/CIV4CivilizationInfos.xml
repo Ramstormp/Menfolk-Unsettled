@@ -3898,6 +3898,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -5049,6 +5053,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -6193,6 +6201,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -7347,6 +7359,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -8495,6 +8511,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -9649,6 +9669,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -10797,6 +10821,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -11951,6 +11979,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -13098,6 +13130,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -14241,6 +14277,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -15381,6 +15421,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -16531,6 +16575,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -17675,6 +17723,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -18825,6 +18877,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -19969,6 +20025,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -21127,6 +21187,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -22275,6 +22339,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -23429,6 +23497,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -24569,6 +24641,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -25723,6 +25799,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -26871,6 +26951,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -28025,6 +28109,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -29176,6 +29264,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -30320,6 +30412,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -31474,6 +31570,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -32625,6 +32725,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -33769,6 +33873,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -34919,6 +35027,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -36066,6 +36178,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -37206,6 +37322,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -38357,6 +38477,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FREED_SLAVE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FREED_NATIVE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>

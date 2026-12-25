@@ -373,6 +373,7 @@ static const char* const PTSD24_UNITS[] = {
 	"UNIT_FLAX",
 	"UNIT_FLUYT",
 	"UNIT_FOOD",
+	"UNIT_FREED_NATIVE",
 	"UNIT_FREED_SLAVE",
 	"UNIT_FRIGATE",
 	"UNIT_FRUITS",

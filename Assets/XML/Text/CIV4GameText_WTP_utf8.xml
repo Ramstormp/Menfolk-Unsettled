@@ -83,7 +83,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_HELP_MONASTERY_BONUS</Tag>
-		<English>[ICON_BULLET]+%d1_NewVal%%%F2_Icon Monastery Bonus</English>
+		<English>[ICON_BULLET]+%d1_NewVal%%%F2_Icon Religious House Bonus</English>
 		<French>[ICON_BULLET]+%d1_NewVal%%%F2_Icon bonus de monastère</French>
 		<German>[ICON_BULLET]+%d1_NewVal%%%F2_Icon Bonus durch Klöster</German>
 		<Russian>[ICON_BULLET]+%d1_NewVal%%%F2_Icon от Монастыря</Russian>

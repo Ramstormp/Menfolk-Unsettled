@@ -266,7 +266,7 @@ int CvHardship::getCatchChance(const CvUnit& kUnit)
 	{
 		return CHANCE_CATCH;
 	}
-	return kUnit.getUnitClassType() == GLOBAL_DEFINE_UNITCLASS_CONVERTED_NATIVE ? CHANCE_CATCH / 2 : 0;
+	return kUnit.getUnitClassType() == GLOBAL_DEFINE_UNITCLASS_CONVERTED_NATIVE || kUnit.getUnitClassType() == UNITCLASS_FREED_NATIVE ? CHANCE_CATCH / 2 : 0;
 }
 
 void CvHardship::message(const CvUnit& kUnit, const CvWString& szText, bool bBad)

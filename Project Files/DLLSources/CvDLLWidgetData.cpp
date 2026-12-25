@@ -27,6 +27,7 @@
 #include "CvHardship.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
+#include "CvChurchNames.h" // Menfolk
 #include "CvRunaways.h" // Menfolk
 #include "CvPorters.h" // Menfolk
 #include "CvBuriedTreasure.h" // Menfolk
@@ -2261,7 +2262,7 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 	bShift = gDLL->shiftKey();
 
 	CvWString szTemp;
-	szTemp.Format(SETCOLR L"%s" ENDCOLR , TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), GC.getActionInfo(widgetDataStruct.m_iData1).getHotKeyDescription().c_str());
+	szTemp.Format(SETCOLR L"%s" ENDCOLR , TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), CvChurchNames::getAction(widgetDataStruct.m_iData1).GetCString());
 	szBuffer.assign(szTemp);
 
 	pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
@@ -2307,7 +2308,7 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 				if (pMissionPlot->getImprovementType() != NO_IMPROVEMENT)
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_ACTION_DESTROY_IMP", GC.getImprovementInfo(pMissionPlot->getImprovementType()).getTextKeyWide()));
+					szBuffer.append(gDLL->getText("TXT_KEY_ACTION_DESTROY_IMP", CvChurchNames::getImprovement(pMissionPlot->getImprovementType(), pMissionPlot->getOwnerINLINE()).GetCString()));
 				}
 				else if (pMissionPlot->getRouteType() != NO_ROUTE)
 				{
@@ -2499,7 +2500,7 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 					if (pMissionPlot->getImprovementType() != NO_IMPROVEMENT)
 					{
 						szBuffer.append(NEWLINE);
-						szBuffer.append(gDLL->getText("TXT_KEY_ACTION_WILL_DESTROY_IMP", GC.getImprovementInfo(pMissionPlot->getImprovementType()).getTextKeyWide()));
+						szBuffer.append(gDLL->getText("TXT_KEY_ACTION_WILL_DESTROY_IMP", CvChurchNames::getImprovement(pMissionPlot->getImprovementType(), pMissionPlot->getOwnerINLINE()).GetCString()));
 					}
 				}
 
@@ -2578,7 +2579,7 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 						iTurns = pMissionPlot->getUpgradeTimeLeft(eBuildImprovement, pHeadSelectedUnit->getOwnerINLINE());
 
 						szBuffer.append(NEWLINE);
-						szBuffer.append(gDLL->getText("TXT_KEY_ACTION_BECOMES_IMP", GC.getImprovementInfo((ImprovementTypes) GC.getImprovementInfo(eBuildImprovement).getImprovementUpgrade()).getTextKeyWide(), iTurns));
+						szBuffer.append(gDLL->getText("TXT_KEY_ACTION_BECOMES_IMP", CvChurchNames::getImprovement((ImprovementTypes) GC.getImprovementInfo(eBuildImprovement).getImprovementUpgrade(), pHeadSelectedUnit->getOwnerINLINE()).GetCString(), iTurns));
 					}
 				}
 

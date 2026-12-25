@@ -42,6 +42,7 @@
 #include "CvHeritage.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
+#include "CvChurchNames.h" // Menfolk
 #include "CvPorters.h" // Menfolk
 #include "CvBuriedTreasure.h" // Menfolk
 #include "CvSeaPlaces.h" // Menfolk
@@ -8933,7 +8934,7 @@ bool CvUnit::pillage()
 				OOS_LOG("CvUnit::pillage gold", iPillageGold);
 				GET_PLAYER(getOwnerINLINE()).changeGold(iPillageGold);
 
-				szBuffer = gDLL->getText("TXT_KEY_MISC_PLUNDERED_GOLD_FROM_IMP", iPillageGold, GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_PLUNDERED_GOLD_FROM_IMP", iPillageGold, CvChurchNames::getImprovement(pPlot->getImprovementType(), pPlot->getOwnerINLINE()).GetCString());
 				// ------ BEGIN InfluenceDrivenWar -------------------------------
 				if (fInfluenceRatio > 0.0f)
 				{
@@ -8946,7 +8947,7 @@ bool CvUnit::pillage()
 
 				if (pPlot->isOwned())
 				{
-					szBuffer = gDLL->getText("TXT_KEY_MISC_IMP_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getNameOrProfessionKey(), getVisualCivAdjective(pPlot->getTeam()));
+					szBuffer = gDLL->getText("TXT_KEY_MISC_IMP_DESTROYED", CvChurchNames::getImprovement(pPlot->getImprovementType(), pPlot->getOwnerINLINE()).GetCString(), getNameOrProfessionKey(), getVisualCivAdjective(pPlot->getTeam()));
 					// ------ BEGIN InfluenceDrivenWar -------------------------------
 					if (fInfluenceRatio > 0.0f)
 					{
@@ -19066,7 +19067,7 @@ bool CvUnit::canGrantFreedom() const
 	}
 	else if (eUnitClass == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE)
 	{
-		eFreedUnitClass = GLOBAL_DEFINE_UNITCLASS_CONVERTED_NATIVE;
+		eFreedUnitClass = UNITCLASS_FREED_NATIVE;
 	}
 	else if (eUnitClass == UNITCLASS_PRISONER_OF_WAR)
 	{
@@ -19191,7 +19192,7 @@ void CvUnit::grantFreedom()
 	}
 	else if (eUnitClass == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE)
 	{
-		eFreedUnitClass = GLOBAL_DEFINE_UNITCLASS_CONVERTED_NATIVE;
+		eFreedUnitClass = UNITCLASS_FREED_NATIVE;
 	}
 	else if (eUnitClass == UNITCLASS_PRISONER_OF_WAR)
 	{

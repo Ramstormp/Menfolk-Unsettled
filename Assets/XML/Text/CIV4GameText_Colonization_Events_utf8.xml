@@ -873,14 +873,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_PRISONER_OF_WAR_AT_MONASTERY</Tag>
-		<English>News spread that the release of a prisoner of war has been negotiated by a [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT] monastery. Praise the Lord for his mercy.</English>
+		<English>News spread that the release of a prisoner of war has been negotiated by a [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT] religious house. Praise the Lord for his mercy.</English>
 		<French>La nouvelle se propage selon laquelle la libération des prisonniers de guerre a été négociée par un monastère [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT]. Que le Seigneur soit loué dans sa miséricorde.</French>
 		<German>Es verbreitet sich die Meldung, dass die Freilassung eines Kriegsgefangenen durch ein [COLOR_HIGHLIGHT_TEXT]%s1:4_civ_adjective[COLOR_REVERT] Kloster verhandelt wurde. Gelobt sei der Herr für seine Gnade.</German>
 		<Russian>Ходят слухи о том, что переговоры об освобождении военнопленного ведутся в одном из [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT] монастырей. Хвала Господу нашему за Его Милосердие.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_PRISONER_OF_WAR_AT_MONASTERY</Tag>
-		<English>Milord, the abbot of the monastery wants to speak to you about our prisoner of war. He takes a personal interest because his brother died in captivity. He begs you to allow him to negotiate with our rivals for this prisoner's release. [NEWLINE]He promises your support will improve our standing within the church. He will also try to negotiate a ransom.</English>
+		<English>Milord, the head of a religious house wants to speak to you about our prisoner of war. He takes a personal interest because his brother died in captivity. He begs you to allow him to negotiate with our rivals for this prisoner's release. [NEWLINE]He promises your support will improve our standing within the church. He will also try to negotiate a ransom.</English>
 		<French>Sire, le frère supérieur du monastère demande une entrevue pour discuter au sujet des prisonniers de guerre. Il se sent personellement touché dans cette affaire car son propre fère est mort en captivité. Il nous prie donc de négocier les termes de la libération du prisonnier avec nos rivaux. [NEWLINE]Il promet que de telles actions vont augmenter notre réputation auprès de l'Église. Il essaiera aussi de négocier une rançon.</French>
 		<German>Milor, der Abt des Klosters bittet darum mit euch über das Schicksal unseres Kriegsgefangenen reden zu dürfen. Er hat ein persönliches Interess an der Angelegenheit, da sein Bruder in Gefangenschaft starb. Daher bittet er darum, mit unseren Rivalen die Bedingungen der Freilassung dieses Gefangenen vermitteln zu dürfen. [NEWLINE]Er verspricht, dass dies unser Ansehen bei der Kirche verbessern wird. Er will aber auch ein Lösegeld verhandeln.</German>
 		<Russian>Милорд, настоятель монастыря просит разрешения поговорить с вами о нашем военнопленном. Он проявляет личный интерес к этому вопросу, поскольку его брат умер в плену. Он не хочет, чтобы такая же участь постигла других бедолаг и просит разрешить ему обсудить условия освобождения этого заключенного с нашими соперниками.[NEWLINE]Он обещает, что этот шаг улучшит наше положение в церкви. Также он попытается договориться о сумме выкупа.</Russian>
@@ -2645,42 +2645,42 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MONASTERY_TRADING_FOOD</Tag>
-		<English>After a long hard winter Natives have come to a monastery to buy food.</English>
+		<English>After a long hard winter Natives have come to a religious house to buy food.</English>
 		<French>Après un hiver long et vigoureux, des indigènes sont venues au Monastère pour acheter de la nourriture.</French>
 		<German>Nach einem langen harten Winter kamen Ureinwohner in ein Kloster, um Nahrung zu kaufen.</German>
 		<Russian>После долгой суровой зимы индейцы пришли в монастырь купить еды.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MONASTERY_TRADING_FOOD</Tag>
-		<English>After a long hard winter, Natives from a nearby village have come to one of our monasteries hoping to buy food. They do not have much to offer in exchange.</English>
+		<English>After a long hard winter, Natives from a nearby village have come to one of our religious houses hoping to buy food. They do not have much to offer in exchange.</English>
 		<French>Après un hiver long et vigoureux, des indigènes sont venues au Monastère pour acheter de la nourriture. Ils n'ont pas grand-chose à offrir en échange.</French>
 		<German>Nach einem langen harten Winter kamen Ureinwohner aus einem benachbarten Dorf in eines unserer Kloster, um Nahrung zu kaufen. Sie haben aber im Austausch wenig anzubieten.</German>
 		<Russian>После долгой суровой зимы в один из наших монастырей из близлежащей деревни пришли индейцы в надежде купить еды. Но им нечего предложить взамен.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MONASTERY_HIDING_SLAVES</Tag>
-		<English>Some Native slaves escaped a foreign colony to seek protection in our monasteries.</English>
+		<English>Some Native slaves escaped a foreign colony to seek protection in our religious houses.</English>
 		<French>Des esclaves indigènes se sont enfuis et cherchent la protection dans nos monastères.</French>
 		<German>Einige Ureinwohner sind der Sklaverei des Weissen Mannes entflohen und suchen Schutz in Klöstern.</German>
 		<Russian>Несколько туземных рабов сбежало из чужой колонии в поисках защиты в наших монастырях.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MONASTERY_HIDING_SLAVES</Tag>
-		<English>Some Native slaves escaped from a foreign colony. They want protection in one of our monasteries. Troops from our European neighbour have surrounded the monastery to demand that their property be returned to them.</English>
+		<English>Some Native slaves escaped from a foreign colony. They want protection in one of our religious houses. Troops from our European neighbour have surrounded it to demand that their property be returned to them.</English>
 		<French>Des esclaves indigènes se sont enfuis de chez l'un de nos voisins européens et cherchent la protection de l'un de nos monastères. Des troupes des colons européens voisins encerclent le monastère et demandent que leur propriété leur soit rendu.</French>
 		<German>Einige Ureinwohner konnten aus der Sklaverei in einer nahegelegenen Siedlung eines unserer europäischen Nachbarn entfliehen. Sie suchen nun um Schutz in einem unserer Klöster nach. Truppen unseres Nachbarn sind ihnen gefolgt und haben nun das Kloster umstellt. Sie verlangen die Herausgabe der Sklaven.</German>
 		<Russian>Несколько туземных рабов сбежало из чужой колонии. Они просят защиты в одном из наших монастырей. Войска нашего европейского соседа окружили монастырь, требуя вернуть им их имущество.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MONASTERY_HEALING_WOUNDED</Tag>
-		<English>Natives brought a wounded warrior to a monastery.</English>
+		<English>Natives brought a wounded warrior to a religious house.</English>
 		<French>Des indigènes ont apporté un guerrier blessé dans un monastère.</French>
 		<German>Ureinwohner brachten Verwundeten in ein Kloster.</German>
 		<Russian>Индейцы принесли в монастырь раненого воина.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MONASTERY_HEALING_WOUNDED</Tag>
-		<English>Some Natives from a nearby village brought a young warrior, badly wounded, to one of our monasteries. He was attacked by a bear. If we do not help him, he will surely die.</English>
+		<English>Some Natives from a nearby village brought a young warrior, badly wounded, to one of our religious houses. He was attacked by a bear. If we do not help him, he will surely die.</English>
 		<French>Des indigènes d'un village avoisinant ont ramené un jeune guerrier sérieusement blessé dans l'un de nos monastères. Il semble avoir été attaqué par un ours. Si nous ne l'aidons pas, il va probablement mourir.</French>
 		<German>Einige Ureinwohner eines nahegelegen Dorfes haben einen schwer verwundeten jungen Krieger in eines unserer Klöster gebracht. Er scheint vom einem Bären angegriffen worden zu sein. Wenn wir nicht helfen, wird er sterben.</German>
 		<Russian>Индейцы из близлежащей деревни принесли в один из наших монастырей тяжело раненного молодого воина. На него напал медведь. Если мы ему не поможем, он наверняка умрет.</Russian>
@@ -6323,19 +6323,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_BUILD_MONASTERY_START</Tag>
-		<English>Milord, some of our [COLOR_HIGHLIGHT_TEXT]missionaries[COLOR_REVERT] must have lost their way in the wilderness. It's a long time since anyone has heard from them. We'd be wiser to set up a [COLOR_HIGHLIGHT_TEXT]monastery[COLOR_REVERT] here instead of having missionaries vanish into the wilderness.</English>
+		<English>Milord, some of our [COLOR_HIGHLIGHT_TEXT]missionaries[COLOR_REVERT] must have lost their way in the wilderness. It's a long time since anyone has heard from them. We'd be wiser to set up a [COLOR_HIGHLIGHT_TEXT]monastery or religious community[COLOR_REVERT] here instead of having missionaries vanish into the wilderness.</English>
 		<German>Milord, einige unserer [COLOR_HIGHLIGHT_TEXT]Missionare[COLOR_REVERT] haben sich offenbar in der Wildnis verirrt, jedenfalls hat niemand mehr etwas von ihnen gehört. Wir sollten lieber eine [COLOR_HIGHLIGHT_TEXT]Missionsstation[COLOR_REVERT] errichten, statt die Missionare in der Wildnis zu verlieren.</German>
 		<Russian>Милорд, некоторые из наших [COLOR_HIGHLIGHT_TEXT]миссионеров[COLOR_REVERT], кажется, заблудились в глуши. Хорошо бы нам основать [COLOR_HIGHLIGHT_TEXT]монастырь[COLOR_REVERT], чтобы не терять миссионеров в этих диких местах.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_BUILD_MONASTERY_DONE</Tag>
-		<English>A colony has set up a new [COLOR_HIGHLIGHT_TEXT]monastery[COLOR_REVERT] to convert Natives to the Christian faith.</English>
+		<English>A colony has set up a new [COLOR_HIGHLIGHT_TEXT]monastery or religious community[COLOR_REVERT] to convert Natives to the Christian faith.</English>
 		<German>Eine Kolonie hat eine neue [COLOR_HIGHLIGHT_TEXT]Missionstation[COLOR_REVERT] errichtet, um die Wilden zum christlichen Gott zu bekehren.</German>
 		<Russian>Европейцы основали [COLOR_HIGHLIGHT_TEXT]монастырь[COLOR_REVERT], чтобы обращать туземцев в христианскую веру.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_BUILD_MONASTERY_DONE</Tag>
-		<English>Milord, we have finally completed the monastery. The [COLOR_HIGHLIGHT_TEXT]missionaries[COLOR_REVERT] can begin their work.</English>
+		<English>Milord, we have finally completed the building. The [COLOR_HIGHLIGHT_TEXT]missionaries[COLOR_REVERT] can begin their work.</English>
 		<German>Milord, wir haben endlich die Missionsstation fertiggestellt. Die [COLOR_HIGHLIGHT_TEXT]Missionare[COLOR_REVERT] können mit ihrer Arbeit beginnen.</German>
 		<Russian>Милорд, мы наконец-то закончили строительство монастыря. [COLOR_HIGHLIGHT_TEXT]Миссионеры[COLOR_REVERT] могут приступить к работе.</Russian>
 	</TEXT>
@@ -6347,7 +6347,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FAIL_BUILD_MONASTERY</Tag>
-		<English>Milord, we couldn't finish the construction in time. The money and building materials for the monastery have been lost.</English>
+		<English>Milord, we couldn't finish the construction in time. The money and building materials have been lost.</English>
 		<German>Milord, wir konnten den Bau nicht rechtzeitig fertigstellen. Das Geld und das Baumaterial für die Missionsstation sind verloren.</German>
 		<Russian>Милорд, мы не смогли закончить строительство вовремя. Деньги и строительные материалы для монастыря были потеряны...</Russian>
 	</TEXT>
@@ -6371,7 +6371,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_BUILD_MONASTERY_HELP</Tag>
-		<English>[ICON_BULLET] Within [COLOR_UNIT_TEXT]40[COLOR_REVERT] turns, build a [COLOR_UNIT_TEXT]monastery[COLOR_REVERT] in the colony to support the church's missionary efforts in this region. The church will reward you.</English>
+		<English>[ICON_BULLET] Within [COLOR_UNIT_TEXT]40[COLOR_REVERT] turns, build a [COLOR_UNIT_TEXT]monastery or religious community[COLOR_REVERT] in the colony to support the church's missionary efforts in this region. The church will reward you.</English>
 		<German>[ICON_BULLET] Errichtet innerhalb von [COLOR_UNIT_TEXT]40[COLOR_REVERT] Runden ein [COLOR_UNIT_TEXT]Kloster[COLOR_REVERT] in der Kolonie, um die Missionierungsversuche der Kirche in dieser Region zu unterstützen. Die Kirche wird es Euch danken.</German>
 		<Russian>[ICON_BULLET] В течении [COLOR_UNIT_TEXT]40[COLOR_REVERT] ходов постройте [COLOR_UNIT_TEXT]монастырь[COLOR_REVERT] в указанном месте, чтобы поддержать миссионеров этого региона. Церковь вознаградит вас.</Russian>
 	</TEXT>

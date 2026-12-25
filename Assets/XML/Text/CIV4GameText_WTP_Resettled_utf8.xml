@@ -3118,6 +3118,78 @@
 		<English>%s1 cannot study here.</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_FREED_NATIVE</Tag>
+		<English>Freed Native:Freed Natives</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FREED_NATIVE_PEDIA</Tag>
+		<English>Natives were enslaved in every part of the New World: taken in war, sold by rival nations or carried off from their villages. Spain forbade it by the New Laws of 1542, but the trade went on for a long time.[NEWLINE]Some won their freedom through long service or in the courts, or were released by their owners. Many had no village left to return to and stayed near the colonies as field hands, herders and servants. Quite a few of them kept their own beliefs.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FREED_NATIVE_STRATEGY</Tag>
+		<English>A [LINK=UNIT_NATIVE_SLAVE]Native slave[\LINK] who is freed, by you or for his long service, becomes a [COLOR_UNIT_TEXT]Freed Native[COLOR_REVERT].[NEWLINE]He works like a [LINK=UNIT_CONVERTED_NATIVE]converted Native[\LINK]: well in the fields, less well in buildings. He no longer tries to flee, and he can learn a trade.[NEWLINE]As he does not belong to a mission, he pays the full price at the school in Europe.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_DIET</Tag>
+		<English>Varied diet = %d1%F2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_DIET_HAVE</Tag>
+		<English>In stock: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_DIET_MISSING</Tag>
+		<English>Too little of: %s1 (%d2 needed; every 2 kinds give 1 health)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FEVER</Tag>
+		<English>[COLOR_WARNING_TEXT]Swamp fever = %d1%F2[COLOR_REVERT] (%d3 more [NUM3:turn:turns]). A Healer at work halves the time, a visiting Doctor ends it at once</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FEVER_RISK</Tag>
+		<English>Marsh and swamp plots around: %d1. Fever can break out; a varied diet makes it rarer, and so does draining them</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FEVER_MAP</Tag>
+		<English>[COLOR_WARNING_TEXT]Swamp fever[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FEVER_BEGINS</Tag>
+		<English>Swamp fever has broken out in %s1! It costs %d2 health each turn. A Healer at work there halves the time, and a Doctor who treats the colony ends it at once.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FEVER_OVER</Tag>
+		<English>The swamp fever in %s1 is over.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FEVER_CURED</Tag>
+		<English>The swamp fever is over.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FEVER_TREAT</Tag>
+		<English>Ends the swamp fever.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SEPARATIST_COMMUNITY</Tag>
+		<English>Separatist Community</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LARGE_SEPARATIST_COMMUNITY</Tag>
+		<English>Large Separatist Community</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_RELIGIOUS_COMMUNITY</Tag>
+		<English>Religious Community</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LARGE_RELIGIOUS_COMMUNITY</Tag>
+		<English>Large Religious Community</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_BUILD_COMMUNITY</Tag>
+		<English>Build a [LINK=IMPROVEMENT_MONASTERY]%s1[\LINK]</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_WAR_BEGINS</Tag>
 		<English>War in Europe: %s1. Less is produced, and the armies take weapons, horses and provisions.</English>
 	</TEXT>

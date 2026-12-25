@@ -4040,7 +4040,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNITCLASS_FREED_SLAVE</Tag>
 		<English>
-			<Text>Freed Slave:Freed Slaves</Text>
+			<Text>Freed African:Freed Africans</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
