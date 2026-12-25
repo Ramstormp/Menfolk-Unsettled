@@ -2801,6 +2801,60 @@ bool CvUnit::isActionRecommended(int iAction) const
 }
 
 
+// Menfolk
+int CvUnit::getGuardValue() const
+{
+	int iValue = 0;
+	if (getLeaderUnitType() != NO_UNIT)
+	{
+		iValue += 5;
+	}
+	for (int iTier = 10; iTier <= 80 && getExperience() >= iTier; iTier *= 2)
+	{
+		++iValue;
+	}
+	if (getSameTileHeal() > 0)
+	{
+		iValue += 2;
+	}
+	if (getProfession() != NO_PROFESSION)
+	{
+		const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+		if (kOwner.getYieldEquipmentAmount(getProfession(), YIELD_CANNONS) > 0)
+		{
+			iValue += 2;
+		}
+		if (kOwner.getYieldEquipmentAmount(getProfession(), YIELD_HORSES) > 0)
+		{
+			++iValue;
+		}
+	}
+	return std::min(iValue, 10);
+}
+
+int CvUnit::getGuardedOdds(int iOdds) const
+{
+	return iOdds - (1000 - iOdds) * getGuardValue() * GLOBAL_DEFINE_MENFOLK_GUARD_UNITS_PERCENT / 100;
+}
+
+// the odds of a defender (of 1000) from the strength of both, roughly: a small advantage in strength is a large one in battle
+static int getRoughDefenseOdds(int iDefense, int iAttack)
+{
+	static const int aiShare[] = { 0, 333, 400, 444, 476, 500, 524, 556, 600, 667, 1000 };
+	static const int aiOdds[] = { 0, 5, 70, 200, 370, 500, 630, 800, 930, 995, 1000 };
+	if (iDefense <= 0 || iAttack <= 0)
+	{
+		return iDefense > 0 ? 1000 : 0;
+	}
+	const int iShare = static_cast<int>(static_cast<double>(iDefense) * 1000 / (static_cast<double>(iDefense) + iAttack));
+	int i = 1;
+	while (iShare > aiShare[i])
+	{
+		++i;
+	}
+	return aiOdds[i - 1] + (aiOdds[i] - aiOdds[i - 1]) * (iShare - aiShare[i - 1]) / (aiShare[i] - aiShare[i - 1]);
+}
+
 bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker, bool bBreakTies) const
 {
 	int iOurDefense;
@@ -2845,6 +2899,18 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 	iTheirDefense = pDefender->currCombatStr(plot(), pAttacker);
 
 	iTheirDefense /= (pDefender->getCargo() + 1);
+
+	// Menfolk
+	if (pAttacker != NULL && GLOBAL_DEFINE_MENFOLK_GUARD_UNITS_PERCENT > 0)
+	{
+		const int iAttack = pAttacker->currCombatStr(NULL, NULL);
+		const int iOurRank = getGuardedOdds(getRoughDefenseOdds(iOurDefense, iAttack));
+		const int iTheirRank = pDefender->getGuardedOdds(getRoughDefenseOdds(iTheirDefense, iAttack));
+		if (iOurRank != iTheirRank)
+		{
+			return iOurRank > iTheirRank;
+		}
+	}
 
 	if (iOurDefense == iTheirDefense)
 	{

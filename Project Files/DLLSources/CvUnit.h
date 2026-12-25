@@ -111,6 +111,10 @@ public:
 
 	bool isActionRecommended(int iAction) const;
 	bool isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker, bool bBreakTies) const;
+	// Menfolk: units that nobody likes to lose fight when they are almost sure to win, otherwise the ordinary ones go first
+	// (the idea is from Lead From Behind by UncutDragon)
+	int getGuardValue() const; // points: led by a general, experience, healer, cannons or horses
+	int getGuardedOdds(int iOdds) const; // iOdds: of 1000
 
 	bool canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bTestVisible = false, bool bTestBusy = true) const;
 	void doCommand(CommandTypes eCommand, int iData1, int iData2);

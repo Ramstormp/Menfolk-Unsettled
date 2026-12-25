@@ -2318,4 +2318,9 @@
 		<DefineName>MENFOLK_TREASURE_PIRATE_GOLD</DefineName>
 		<iDefineIntVal>1000</iDefineIntVal>
 	</Define>
+	<!-- how much stacks hold back generals, veterans, healers, cannons and horses: percent per point of value (0: the strongest always fights) -->
+	<Define>
+		<DefineName>MENFOLK_GUARD_UNITS_PERCENT</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
 </Civ4Defines>

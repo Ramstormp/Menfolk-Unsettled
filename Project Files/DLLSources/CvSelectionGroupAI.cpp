@@ -376,7 +376,7 @@ CvUnit* CvSelectionGroupAI::AI_getBestGroupAttacker(const CvPlot* pPlot, bool bP
 	int iOdds;
 	int iBestOdds;
 
-	iBestValue = 0;
+	iBestValue = MIN_INT; // Menfolk: the value can be below 0
 	iBestOdds = 0;
 	pBestUnit = NULL;
 
@@ -424,11 +424,11 @@ CvUnit* CvSelectionGroupAI::AI_getBestGroupAttacker(const CvPlot* pPlot, bool bP
 					{
 						iOdds = pLoopUnit->AI_attackOdds(pPlot, bPotentialEnemy);
 
-						iValue = iOdds;
-						FAssertMsg(iValue > 0, "iValue is expected to be greater than 0");
+						FAssertMsg(iOdds > 0, "iOdds is expected to be greater than 0");
+						iValue = pLoopUnit->getGuardedOdds(iOdds * 10); // Menfolk
 
 						// if non-human, prefer the last unit that has the best value (so as to avoid splitting the group)
-						if (iValue > iBestValue || (!bIsHuman && iValue > 0 && iValue == iBestValue))
+						if (iOdds > 0 && (iValue > iBestValue || (!bIsHuman && iValue == iBestValue)))
 						{
 							iBestValue = iValue;
 							iBestOdds = iOdds;
