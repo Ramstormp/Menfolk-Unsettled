@@ -106,6 +106,37 @@ namespace
 		return bExisting;
 	}
 
+	// a building one of the victories asks for: without it nobody could win that way
+	bool isVictoryBuilding(const CvBuildingInfo& kBuilding)
+	{
+		const BuildingClassTypes eBuildingClass = (BuildingClassTypes)kBuilding.getBuildingClassType();
+		if (eBuildingClass == NO_BUILDINGCLASS)
+		{
+			return false;
+		}
+		for (int i = 0; i < GC.getNumVictoryInfos(); ++i)
+		{
+			if (GC.getBuildingClassInfo(eBuildingClass).getVictoryThreshold(i) > 0)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	// goods which do not exist are not needed for it, there is more to build instead
+	void setExistingCosts(int* aiCost)
+	{
+		for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
+		{
+			if (eYield != YIELD_HAMMERS && aiCost[eYield] > 0 && !CvContentLimit::isYieldAllowed(eYield))
+			{
+				aiCost[YIELD_HAMMERS] += 2 * aiCost[eYield];
+				aiCost[eYield] = 0;
+			}
+		}
+	}
+
 	const char* getCostType(const char* szBuilding)
 	{
 		for (int i = 0; i < sizeof(CONTENT_SWAP_COSTS) / sizeof(CONTENT_SWAP_COSTS[0]); ++i)
@@ -368,6 +399,14 @@ void CvContentLimit::apply()
 	{
 		CvBuildingInfo& kBuilding = GC.getBuildingInfo((BuildingTypes)i);
 		abBuilding.push_back(isExisting(kBuilding.getType(), isListed(PTSD24_BUILDINGS, kBuilding.getType()), ms_iSwaps));
+		if (!abBuilding[i] && isVictoryBuilding(kBuilding))
+		{
+			abBuilding[i] = true;
+			if (kBuilding.m_aiYieldCost != NULL)
+			{
+				setExistingCosts(kBuilding.m_aiYieldCost);
+			}
+		}
 		setDemand(kBuilding.m_info_YieldDemands, s_aBuildingDemand[i]);
 		if (abBuilding[i] && kBuilding.m_aiYieldCost != NULL)
 		{

@@ -4,6 +4,7 @@
 // PTSD 2.4, with the costs and recipes of that version. The infos themselves are changed when a game is started or loaded (and changed
 // back for a game without the option), so the game and the AI need no other rules.
 // With GAMEOPTION_RANDOM_GOODS too some of the goods are exchanged for others, not the same in every game (CvContentSwapData.h). The lists are in CvContentLimitData.h
+// The buildings of a victory always exist, also those of a nation
 
 class CvContentLimit
 {
