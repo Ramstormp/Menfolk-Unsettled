@@ -386,6 +386,29 @@ void CvGameTextMgr::setMinimizePopupHelp(CvWString& szString, const CvPopupInfo 
 	}
 }
 
+// Menfolk: the ethnicity of a unit or of a colonist who works in a city
+static void appendEthnicity(CvWStringBuffer& szString, const CvUnit& kUnit)
+{
+	CvWString szText;
+	switch (kUnit.getEthnicity())
+	{
+	case ETHNICITY_EUROPEAN:
+		szText = CvHeritage::getEthnicityHelp(kUnit);
+		if (szText.empty())
+		{
+			szText = gDLL->getText("TXT_KEY_ETHNICITY_EUROPEAN");
+		}
+		break;
+	case ETHNICITY_INDIO: szText = gDLL->getText("TXT_KEY_ETHNICITY_INDIO"); break;
+	case ETHNICITY_AFRICAN: szText = gDLL->getText("TXT_KEY_ETHNICITY_AFRICAN"); break;
+	case ETHNICITY_MESTIZZO: szText = gDLL->getText("TXT_KEY_ETHNICITY_MESTIZZO"); break;
+	case ETHNICITY_MULATTO: szText = gDLL->getText("TXT_KEY_ETHNICITY_MULATTO"); break;
+	default: return;
+	}
+	szString.append(NEWLINE);
+	szString.append(szText);
+}
+
 void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, bool bOneLine, bool bShort)
 {
 	CxDesyncMonitor StartAsyncExecution;
@@ -853,33 +876,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		// WTP, ray, Ethnically correct Population Growth - START
 		if (GLOBAL_DEFINE_ENABLE_ETHICALLY_CORRECT_GROWTH)
 		{
-			EthnicityTypes eEthnicity = pUnit->getEthnicity(); // Menfolk
-			if (eEthnicity == ETHNICITY_EUROPEAN)
-			{
-				const CvWString szHeritage = CvHeritage::getEthnicityHelp(*pUnit); // Menfolk
-				szString.append(NEWLINE);
-				szString.append(!szHeritage.empty() ? szHeritage : gDLL->getText("TXT_KEY_ETHNICITY_EUROPEAN"));
-			}
-			if (eEthnicity == ETHNICITY_INDIO)
-			{
-				szString.append(NEWLINE);
-				szString.append(gDLL->getText("TXT_KEY_ETHNICITY_INDIO"));
-			}
-			if (eEthnicity == ETHNICITY_AFRICAN)
-			{
-				szString.append(NEWLINE);
-				szString.append(gDLL->getText("TXT_KEY_ETHNICITY_AFRICAN"));
-			}
-			if (eEthnicity == ETHNICITY_MESTIZZO)
-			{
-				szString.append(NEWLINE);
-				szString.append(gDLL->getText("TXT_KEY_ETHNICITY_MESTIZZO"));
-			}
-			if (eEthnicity == ETHNICITY_MULATTO)
-			{
-				szString.append(NEWLINE);
-				szString.append(gDLL->getText("TXT_KEY_ETHNICITY_MULATTO"));
-			}
+			appendEthnicity(szString, *pUnit); // Menfolk
 
 			CitizenStatusTypes eCitizenStatus = pUnit->getUnitInfo().getCitizenStatus();
 			if (eCitizenStatus == CITIZEN_STATUS_FREE)
@@ -10004,6 +10001,13 @@ void CvGameTextMgr::setCitizenHelp(CvWStringBuffer &szString, const CvCity& kCit
 			szString.append(CvWString::format(L"<img=%S size=16></img>", GC.getPromotionInfo((PromotionTypes)iI).getButton()));
 		}
 	}
+
+	// Menfolk: as for a unit on the map
+	if (GLOBAL_DEFINE_ENABLE_ETHICALLY_CORRECT_GROWTH)
+	{
+		appendEthnicity(szString, kUnit);
+	}
+	CvHeritage::appendUnitHelp(szString, kUnit);
 
 	ProfessionTypes eProfession = kUnit.getProfession();
 	if (NO_PROFESSION != eProfession)
