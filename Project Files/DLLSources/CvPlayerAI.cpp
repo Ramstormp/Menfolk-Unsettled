@@ -19146,6 +19146,10 @@ void CvPlayerAI::AI_doWorkforcePlan()
 		aCities.push_back(kCity);
 	}
 	const int iNumCities = (int)aCities.size();
+	if (iNumCities == 0)
+	{
+		return; // Resettled 0.4.3: every colony is besieged, there is nothing to plan (the first one of the empty list was used below: crash)
+	}
 
 	// travel times over land and by ship (a citizen stands for all colonists: same moves and movement costs)
 	{
