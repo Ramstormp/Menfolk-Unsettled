@@ -5,6 +5,7 @@
 #include "CvContentLimit.h" // Menfolk
 #include "CvBuriedTreasure.h" // Menfolk
 #include "CvNativeScouts.h" // Menfolk
+#include "CvFieldMap.h" // Menfolk
 #include "CvGameCoreUtils.h"
 #include "CvGameCoreUtils.h"
 #include <time.h>
@@ -1567,6 +1568,8 @@ void CvGame::updateColoredPlots()
 		}
 	}
 	// WTP, ray, Game Option Goodies always display coloured circle - END
+
+	CvFieldMap::showPlots(); // Menfolk
 
 	pHeadSelectedCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
 	pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();

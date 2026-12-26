@@ -821,6 +821,8 @@ public:
 	int getPorterCity() const { return m_iPorterCity; }
 	void setPorters(int iTribe, int iCity) { m_iPorterTribe = iTribe; m_iPorterCity = iCity; }
 	EthnicityTypes getEthnicity() const; // Menfolk: of this person (the unit info only knows what is usual)
+	const std::vector<int>& getFieldMap() const { return m_aiFieldMap; } // Menfolk: CvFieldMap
+	std::vector<int>& getFieldMap() { return m_aiFieldMap; }
 	int getBackPay() const { return m_iBackPay; }
 	int getUnpaidTurns() const { return m_iUnpaidTurns; }
 	void setBackPay(int iGold, int iTurns) { m_iBackPay = iGold; m_iUnpaidTurns = iTurns; }
@@ -1044,6 +1046,7 @@ protected:
 	int m_iRunawayFrom; // Menfolk
 	int m_iPorterTribe; // Menfolk
 	int m_iPorterCity; // Menfolk
+	std::vector<int> m_aiFieldMap; // Menfolk: plots, in order (CvFieldMap)
 	int m_iEthnicity; // Menfolk: -1: that of the unit type
 	int m_iBackPay; // Menfolk: gold
 	int m_iUnpaidTurns; // Menfolk

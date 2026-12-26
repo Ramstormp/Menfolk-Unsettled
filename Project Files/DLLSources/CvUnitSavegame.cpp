@@ -1,4 +1,5 @@
 #include "CvGameCoreDLL.h"
+#include "CvFieldMap.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
 
 #include "CvSavegame.h"
@@ -170,6 +171,7 @@ enum SavegameVariableTypes
 	UnitSave_RunawayFrom, // Menfolk
 	UnitSave_PorterTribe, // Menfolk
 	UnitSave_PorterCity, // Menfolk
+	UnitSave_FieldMap, // Menfolk
 
 	NUM_SAVE_ENUM_VALUES,
 };
@@ -215,6 +217,7 @@ const char* getSavedEnumNameUnit(SavegameVariableTypes eType)
 	case UnitSave_Heritage: return "UnitSave_Heritage"; // Menfolk
 	case UnitSave_Ethnicity: return "UnitSave_Ethnicity"; // Menfolk
 	case UnitSave_BackPay: return "UnitSave_BackPay"; // Menfolk
+	case UnitSave_FieldMap: return "UnitSave_FieldMap"; // Menfolk
 	case UnitSave_UnpaidTurns: return "UnitSave_UnpaidTurns"; // Menfolk
 	case UnitSave_TacticPhase: return "UnitSave_TacticPhase"; // Menfolk
 	case UnitSave_LoadedTurn: return "UnitSave_LoadedTurn"; // Menfolk
@@ -321,6 +324,7 @@ void CvUnit::resetSavedData(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool b
 	m_iRunawayFrom = 0; // Menfolk
 	m_iPorterTribe = 0; // Menfolk
 	m_iPorterCity = -1; // Menfolk
+	m_aiFieldMap.clear(); // Menfolk
 	m_iEthnicity = -1; // Menfolk
 	m_iBackPay = 0; // Menfolk
 	m_iUnpaidTurns = 0; // Menfolk
@@ -441,6 +445,7 @@ void CvUnit::read(CvSavegameReader reader)
 		case UnitSave_RunawayFrom: reader.Read(m_iRunawayFrom); break; // Menfolk
 		case UnitSave_PorterTribe: reader.Read(m_iPorterTribe); break; // Menfolk
 		case UnitSave_PorterCity: reader.Read(m_iPorterCity); break; // Menfolk
+		case UnitSave_FieldMap: reader.Read(m_aiFieldMap); CvFieldMap::setDirty(); break; // Menfolk
 		case UnitSave_Heritage: reader.Read(m_iHeritage); m_iHeritage = CvHeritage::fromSave(m_iHeritage); break; // Menfolk
 		case UnitSave_Ethnicity: reader.Read(m_iEthnicity); break; // Menfolk
 		case UnitSave_BackPay: reader.Read(m_iBackPay); break; // Menfolk
@@ -570,6 +575,10 @@ void CvUnit::write(CvSavegameWriter writer)
 	writer.Write(UnitSave_RunawayFrom, m_iRunawayFrom, 0); // Menfolk
 	writer.Write(UnitSave_PorterTribe, m_iPorterTribe, 0); // Menfolk
 	writer.Write(UnitSave_PorterCity, m_iPorterCity, -1); // Menfolk
+	if (!m_aiFieldMap.empty())
+	{
+		writer.Write(UnitSave_FieldMap, m_aiFieldMap); // Menfolk
+	}
 	writer.Write(UnitSave_Heritage, m_iHeritage, -1); // Menfolk
 	writer.Write(UnitSave_Ethnicity, m_iEthnicity, -1); // Menfolk
 	writer.Write(UnitSave_BackPay, m_iBackPay, 0); // Menfolk

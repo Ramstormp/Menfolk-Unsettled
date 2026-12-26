@@ -41,6 +41,7 @@
 #include "CvSoldierPay.h" // Menfolk
 #include "CvInventions.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
+#include "CvFieldMap.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
 #include "CvChurchNames.h" // Menfolk
@@ -749,6 +750,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 	{
 		CvSoldierPay::appendUnitHelp(szString, *pUnit); // Menfolk
 		CvHeritage::appendUnitHelp(szString, *pUnit); // Menfolk
+		CvFieldMap::appendUnitHelp(szString, *pUnit); // Menfolk
 		CvTownVisit::appendUnitHelp(szString, *pUnit); // Menfolk
 		CvRunaways::appendUnitHelp(szString, *pUnit); // Menfolk
 	}

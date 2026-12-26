@@ -32,6 +32,7 @@
 #include "CvHardship.h" // Menfolk
 #include "CvOutpost.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
+#include "CvFieldMap.h" // Menfolk
 
 #define STANDARD_MINIMAP_ALPHA		(0.6f)
 
@@ -250,6 +251,7 @@ void CvPlot::uninit()
 	gDLL->getFeatureIFace()->destroy(m_pSwirlSymbol);
 	gDLL->getFeatureIFace()->destroy(m_pAnchorSymbol);
 	CvRiverCurrent::setDirty();
+	CvFieldMap::setDirty(); // Menfolk
 	gDLL->getPlotBuilderIFace()->destroy(m_pPlotBuilder);
 	gDLL->getRouteIFace()->destroy(m_pRouteSymbol);
 	gDLL->getRiverIFace()->destroy(m_pRiverSymbol);
@@ -1715,6 +1717,8 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, C
 			return;
 		}
 	}
+
+	const CvFieldMap::Look kLook(pUnit, eTeam); // Menfolk
 
 	DirectionTypes eFacingDirection = NO_DIRECTION;
 
@@ -8133,6 +8137,7 @@ void CvPlot::changeVisibilityCount(TeamTypes eTeam, int iChange, InvisibleTypes 
 	if (iChange != 0)
 	{
 		bOldVisible = isVisible(eTeam, false);
+		const bool bOldRevealed = isRevealed(eTeam, false); // Menfolk
 
 		m_em_iVisibilityCount.add(eTeam, iChange);
 		//R&R mod, vetiarvind, bug fix for visibilty going below zero. - start
@@ -8177,6 +8182,12 @@ void CvPlot::changeVisibilityCount(TeamTypes eTeam, int iChange, InvisibleTypes 
 				updateMinimapColor();
 				updateCenterUnit();
 			}
+		}
+
+		// Menfolk
+		if (iChange > 0)
+		{
+			CvFieldMap::see(*this, eTeam, !bOldRevealed);
 		}
 	}
 }
@@ -8492,21 +8503,10 @@ void CvPlot::setRevealed(TeamTypes eTeam, bool bNewValue, bool bTerrainOnly, Tea
 
 		if (isRevealed(eTeam, false))
 		{
-			for (int i = 0; i < GC.getNumFatherPointInfos(); ++i)
+			// Menfolk: else when it is known at home
+			if (!CvFieldMap::isLooking(eTeam))
 			{
-				FatherPointTypes ePointType = (FatherPointTypes) i;
-				int gameSpeedMod =  GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent();
-				int tilePoints = 3; //will change
-				if (isWater())
-				{
-					tilePoints =  GC.getFatherPointInfo(ePointType).getWaterTilePoints();
-				}
-				else
-				{
-					tilePoints = GC.getFatherPointInfo(ePointType).getLandTilePoints();
-				}
-				tilePoints *= gameSpeedMod * GET_TEAM(eTeam).getBestFatherPointMultiplier()  /10000;
-				GET_TEAM(eTeam).changeFatherPoints(ePointType, tilePoints);
+				CvFieldMap::grantFatherPoints(*this, eTeam);
 			}
 
 			// ONEVENT - PlotRevealed

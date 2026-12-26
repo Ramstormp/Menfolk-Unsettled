@@ -342,6 +342,11 @@
 			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_HERITAGE_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
+			<Type>CONCEPT_MENFOLK_FIELD_MAP</Type>
+			<Description>TXT_KEY_CONCEPT_MENFOLK_FIELD_MAP</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_FIELD_MAP_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
 			<Type>CONCEPT_MENFOLK_HARDSHIP_AT_SEA</Type>
 			<Description>TXT_KEY_CONCEPT_MENFOLK_HARDSHIP_AT_SEA</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_HARDSHIP_AT_SEA_PEDIA</Civilopedia>

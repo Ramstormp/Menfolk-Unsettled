@@ -41,6 +41,7 @@
 #include "CvHardship.h" // Menfolk
 #include "CvSoldierPay.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
+#include "CvFieldMap.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
 #include "CvChurchNames.h" // Menfolk
@@ -515,6 +516,7 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 	setTactic(pUnit->getTactic(), pUnit->getTacticPhase()); // Menfolk
 	setBackPay(pUnit->getBackPay(), pUnit->getUnpaidTurns()); // Menfolk
 	CvHeritage::inherit(*this, *pUnit); // Menfolk
+	CvFieldMap::inherit(*this, *pUnit); // Menfolk
 	setCharacter(pUnit->getCharacter()); // Menfolk
 	setCalling(pUnit->getCalling()); // Menfolk
 	// Menfolk: No Losing Your Roots: who learns a trade stays who he is. It was written into the unit info, that is to everybody of that trade
@@ -889,7 +891,9 @@ void CvUnit::kill(bool bDelay, CvUnit* pAttacker)
 	finishMoves();
 	const int iYieldStored = getYieldStored();
 	setYieldStored(0);
+	CvFieldMap::arrive(*this); // Menfolk
 	removeFromMap();
+	CvFieldMap::lose(*this); // Menfolk
 	updateOwnerCache(-1);
 
 	const PlayerTypes eOwner = getOwnerINLINE();
@@ -7520,6 +7524,7 @@ void CvUnit::establishMission()
 		}
 	}
 
+	CvFieldMap::deliver(*this); // Menfolk: the letters of the mission and the post reach home
 	kill(true);
 }
 
@@ -7614,6 +7619,7 @@ void CvUnit::establishTradePost()
 		}
 	}
 
+	CvFieldMap::deliver(*this); // Menfolk: the letters of the mission and the post reach home
 	kill(true);
 }
 // WTP, ray, Native Trade Posts - END
@@ -9685,6 +9691,7 @@ bool CvUnit::build(BuildTypes eBuild)
 		// Super Forts end
 		if (GC.getBuildInfo(eBuild).isKill())
 		{
+			CvFieldMap::deliver(*this); // Menfolk
 			kill(true);
 		}
 	}
@@ -9937,6 +9944,7 @@ bool CvUnit::lead(int iUnitId)
 			NotifyEntity(MISSION_LEAD);
 		}
 
+		CvFieldMap::deliver(*this); // Menfolk
 		kill(true);
 
 		return true;
@@ -13117,6 +13125,7 @@ void CvUnit::jumpTo(Coordinates toCoord, bool bGroup, bool bUpdate, bool bShow, 
 			{
 				pNewCity->updateSlaveWorkerProductionBonus(iSlaveWorkerProductionBonus);
 			}
+			CvFieldMap::arrive(*this); // Menfolk
 		}
 
 		pWorkingCity = pNewPlot->getWorkingCity();
@@ -17099,6 +17108,7 @@ void CvUnit::setUnitTravelState(UnitTravelStates eState, bool bShowEuropeScreen)
 
 		UnitTravelStates eFromState = getUnitTravelState();
 		m_eUnitTravelState = eState;
+		CvFieldMap::arrive(*this); // Menfolk
 
 		// Menfolk: the buttons of the ports light up while ships wait there
 		if (getOwnerINLINE() == GC.getGameINLINE().getActivePlayer() && getDomainType() == DOMAIN_SEA)
@@ -19107,6 +19117,7 @@ void CvUnit::mergeTreasures()
 		if (pLoopUnit != NULL && pLoopUnit->getUnitInfo().isTreasure() && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getYieldStored() < maxTreasureGold)
 		{
 			overallAmount += pLoopUnit->getYieldStored();
+			CvFieldMap::inherit(*this, *pLoopUnit); // Menfolk
 			pLoopUnit->kill(true);
 		}
 	}
