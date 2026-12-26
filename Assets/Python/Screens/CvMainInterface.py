@@ -3966,6 +3966,8 @@ class CvMainInterface:
 				iPeople = max(iPeople, self.dTownPeople[iSpecial])
 		if iPeople == 0:
 			return yResolution
+		if gc.getCityDiameter() <= 3: # (the plots are large there)
+			return iPeople * 140 / 100
 		return iPeople * 120 / 100
 
 	# Menfolk: width of the column with the goods beside a building
