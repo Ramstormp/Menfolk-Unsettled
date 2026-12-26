@@ -35,6 +35,9 @@ INIT_SOUND = 0
 UNIT_SOUND_SELECT = 1
 UNIT_SOUND_ORDER = 2
 
+# Menfolk: the colonists there is a picture of as a student, Art/Interface/Screens/Europe/Menfolk_student_*
+STUDENT_PICTURES = ("CM_free_slave.dds", "Converted_Native.dds", "Convict.dds", "Failed_trader.dds", "Free_Colonist.dds", "Indentured_Servant.dds", "Mestizzo.dds", "Mulatto.dds", "PoW.dds", "emigrant.dds", "experienced_settler.dds")
+
 class CvEuropeScreen:
 
 	def __init__(self):
@@ -646,7 +649,7 @@ class CvEuropeScreen:
 						screen.setImageButton(self.getNextWidgetName(), "Art/Interface/Screens/Europe/Menfolk_study_slot.dds", iX, iY, iW, iH, WidgetTypes.WIDGET_CITY_VIEW, iWidget, -1)
 					else:
 						iUnitArtStyle = gc.getCivilizationInfo(player.getCivilizationType()).getUnitArtStyleType()
-						screen.addDDSGFC(self.getNextWidgetName(), gc.getUnitInfo(pStudent.getUnitType()).getUnitArtStylesArtInfo(0, pStudent.getProfession(), iUnitArtStyle).getFullLengthIcon(), iX, iY, iW, iH, WidgetTypes.WIDGET_CITY_VIEW, iWidget, -1)
+						screen.addDDSGFC(self.getNextWidgetName(), self.getStudentPicture(pStudent, iUnitArtStyle), iX, iY, iW, iH, WidgetTypes.WIDGET_CITY_VIEW, iWidget, -1)
 					iX += iW
 
 		# Units waiting on Docks
@@ -834,6 +837,14 @@ class CvEuropeScreen:
 
 		return 0
 
+
+	# Menfolk: a student stands there faded, with a book; without such a picture as any other unit
+	def getStudentPicture( self, pStudent, iUnitArtStyle ):
+		szPicture = gc.getUnitInfo(pStudent.getUnitType()).getUnitArtStylesArtInfo(0, ProfessionTypes.NO_PROFESSION, iUnitArtStyle).getFullLengthIcon()
+		szName = szPicture[szPicture.rfind("/") + 1:]
+		if szName in STUDENT_PICTURES:
+			return "Art/Interface/Screens/Europe/Menfolk_student_" + szName
+		return szPicture
 
 	def getNextWidgetName(self):
 		szName = self.WIDGET_ID + str(self.nWidgetCount)
