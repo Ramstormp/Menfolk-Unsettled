@@ -1327,6 +1327,10 @@ void CvUnit::doTurn()
 		CvSpoilage::doVoyage(*this, CvSpoilage::VOYAGE_TURN);
 	}
 
+	if (m_iHullWear > 0 && getImmobileTimer() > 0 && isHuman() && getOverhaulPlace() != OVERHAUL_NOWHERE) // Menfolk: in the dock
+	{
+		mendHull((m_iHullWear + getImmobileTimer() - 1) / getImmobileTimer());
+	}
 	changeImmobileTimer(-1);
 	doUnitTravelTimer();
 
@@ -8655,6 +8659,14 @@ bool CvUnit::canOverhaul(bool bTestVisible) const
 	return GET_PLAYER(getOwnerINLINE()).getGold() >= getOverhaulGold() && (iLumber <= 0 || plot()->getPlotCity()->getYieldStored(YIELD_LUMBER) >= iLumber);
 }
 
+// (damage from fights is repaired as always)
+void CvUnit::mendHull(int iWear)
+{
+	const int iOldDamage = getHullDamage();
+	m_iHullWear = std::max(0, m_iHullWear - iWear);
+	changeDamage(getHullDamage() - iOldDamage, NULL);
+}
+
 void CvUnit::overhaul()
 {
 	if (!canOverhaul(false))
@@ -8668,13 +8680,13 @@ void CvUnit::overhaul()
 		plot()->getPlotCity()->changeYieldStored(YIELD_LUMBER, -iLumber);
 	}
 
-	const int iHullDamage = getHullDamage();
-	m_iHullWear = 0;
-	changeDamage(-iHullDamage, NULL); // (damage from fights is repaired as always)
-
-	if (isHuman()) // (the ships of the AI would only be confused)
+	const int iTurns = GC.getDefineINT("MENFOLK_OVERHAUL_TURNS");
+	if (!isHuman() || iTurns <= 0) // (the ships of the AI would only be confused)
 	{
-		const int iTurns = GC.getDefineINT("MENFOLK_OVERHAUL_TURNS");
+		mendHull(m_iHullWear);
+	}
+	else // the hull is mended turn by turn in the dock
+	{
 		setImmobileTimer(iTurns);
 		const CvWString szBuffer = gDLL->getText("TXT_KEY_MENFOLK_OVERHAUL_DONE", getNameKey(), iTurns);
 		gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), COLOR_WHITE, getX_INLINE(), getY_INLINE(), false, false);
@@ -18305,6 +18317,7 @@ bool CvUnit::raidCity(CvCity* pCity)
 
 				UnitTypes SlaveType = kPlayer.getUnitType(UNITCLASS_NATIVE_SLAVE);
 				CvUnit* SlaveUnit = kPlayer.initUnit(SlaveType, GC.getUnitInfo(SlaveType).getDefaultProfession(), pCity->getX_INLINE(), pCity->getY_INLINE(), NO_UNITAI);
+				CvHeritage::setTribe(*SlaveUnit, getOwnerINLINE()); // Menfolk
 
 				CvWString szString = gDLL->getText("TXT_KEY_RAIDING_NATIVE_CAPTURED", GC.getCivilizationInfo(getCivilizationType()).getAdjectiveKey(), pCity->getNameKey());
 				gDLL->UI().addPlayerMessage(pCity->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szString, "AS2D_UNITCAPTURE", MESSAGE_TYPE_INFO, SlaveUnit->getButton(), COLOR_GREEN, pCity->getX_INLINE(), pCity->getY_INLINE());

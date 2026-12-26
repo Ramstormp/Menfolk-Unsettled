@@ -5321,7 +5321,11 @@ void CvPlayer::raze(CvCity* pCity)
 						if (GET_PLAYER(pCity->getPreviousOwner()).isNative())
 						{
 							UnitTypes SlaveType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_NATIVE_SLAVE);
-							initUnit(SlaveType, GC.getUnitInfo(SlaveType).getDefaultProfession(), pCity->coord());
+							CvUnit* const pSlave = initUnit(SlaveType, GC.getUnitInfo(SlaveType).getDefaultProfession(), pCity->coord());
+							if (pSlave != NULL)
+							{
+								CvHeritage::setTribe(*pSlave, pCity->getPreviousOwner()); // Menfolk
+							}
 
 						}
 						else

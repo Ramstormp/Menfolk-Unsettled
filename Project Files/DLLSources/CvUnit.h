@@ -805,6 +805,7 @@ public:
 	int getOverhaulGold() const;
 	int getOverhaulLumber() const;
 	bool canOverhaul(bool bTestVisible) const;
+	void mendHull(int iWear); // tenths of a percent
 	void overhaul();
 	void appendOverhaulHelp(CvWStringBuffer& szBuffer) const;
 	int getDisease() const { return m_iDisease; } // Menfolk: see CvHardship.h

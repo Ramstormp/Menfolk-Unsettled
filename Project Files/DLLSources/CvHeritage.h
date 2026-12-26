@@ -76,7 +76,7 @@ public:
 	static void inherit(CvUnit& kUnit, const CvUnit& kFrom); // kUnit is the same person as kFrom, perhaps now with another nation
 	static void setTribe(CvUnit& kUnit, PlayerTypes eTribe); // of a converted native
 	static PlayerTypes getTribe(const CvUnit& kUnit);
-	static void findTribe(CvUnit& kUnit); // if it is not known
+	static void findTribe(CvUnit& kUnit, const CvPlot* pPlot = NULL); // if it is not known
 	static int getMissionBonus(const CvUnit& kUnit, PlayerTypes eTribe); // percent, of a native priest among the own people
 	static bool isAfrican(int iHeritage);
 	static CvWString getOneName(int iHeritage); // one of the people: Finn

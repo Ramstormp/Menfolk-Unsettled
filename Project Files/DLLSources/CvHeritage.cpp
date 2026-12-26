@@ -540,6 +540,11 @@ static int chooseArrival(PlayerTypes ePlayer)
 // (a new unit is not on the map yet)
 void CvHeritage::assign(CvUnit& kUnit, const CvPlot* pPlot)
 {
+	if (kUnit.getEthnicity() == ETHNICITY_INDIO && hasHeritages(kUnit.getOwnerINLINE()))
+	{
+		findTribe(kUnit, pPlot);
+		return;
+	}
 	const bool bAfrican = kUnit.getEthnicity() == ETHNICITY_AFRICAN;
 	if ((kUnit.getEthnicity() != ETHNICITY_EUROPEAN && !bAfrican) || !hasHeritages(kUnit.getOwnerINLINE()))
 	{
@@ -1647,8 +1652,8 @@ PlayerTypes CvHeritage::getTribe(const CvUnit& kUnit)
 	return NO_PLAYER;
 }
 
-// a convert of a game that began without it: from the tribe where most of our missions are
-void CvHeritage::findTribe(CvUnit& kUnit)
+// if nobody told us: from the nearest village, else from the tribe where most of our missions are
+void CvHeritage::findTribe(CvUnit& kUnit, const CvPlot* pPlot)
 {
 	if (kUnit.getHeritage() != NO_HERITAGE)
 	{
@@ -1656,6 +1661,7 @@ void CvHeritage::findTribe(CvUnit& kUnit)
 	}
 	PlayerTypes eBest = NO_PLAYER;
 	int iMost = 0;
+	int iNearest = MAX_INT;
 	for (int i = 0; i < MAX_PLAYERS; ++i)
 	{
 		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)i);
@@ -1667,7 +1673,16 @@ void CvHeritage::findTribe(CvUnit& kUnit)
 		int iLoop;
 		for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
 		{
-			if (pCity->getMissionaryPlayer() == kUnit.getOwnerINLINE())
+			if (pPlot != NULL)
+			{
+				const int iDistance = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
+				if (iDistance < iNearest)
+				{
+					iNearest = iDistance;
+					eBest = kPlayer.getID();
+				}
+			}
+			else if (pCity->getMissionaryPlayer() == kUnit.getOwnerINLINE())
 			{
 				++iMissions;
 			}
@@ -1692,6 +1707,10 @@ CvWString CvHeritage::getEthnicityHelp(const CvUnit& kUnit)
 	{
 		const int iCivilization = kUnit.getHeritage() - FOREIGN_NATION;
 		return iCivilization < GC.getNumCivilizationInfos() ? gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_ETHNICITY", GC.getCivilizationInfo((CivilizationTypes)iCivilization).getAdjective()) : CvWString();
+	}
+	if (kUnit.getEthnicity() == ETHNICITY_INDIO && GET_PLAYER(kUnit.getOwnerINLINE()).isNative())
+	{
+		return gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_ETHNICITY", GC.getCivilizationInfo(GET_PLAYER(kUnit.getOwnerINLINE()).getCivilizationType()).getAdjective());
 	}
 	if (getInfo(kUnit.getHeritage()).szText.empty())
 	{

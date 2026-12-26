@@ -678,7 +678,7 @@
 		</CommandInfo>
 		<!-- WTP-Resettled port -->
 		<CommandInfo>
-			<Type>COMMAND_GRANT_FREEDOM</Type> <!-- hidden: needed by the DLL, not offered in Menfolk -->
+			<Type>COMMAND_GRANT_FREEDOM</Type>
 			<Description>TXT_KEY_COMMAND_GRANT_FREEDOM</Description>
 			<Help>TXT_KEY_COMMAND_GRANT_FREEDOM_HELP</Help>
 			<HotKey/>
@@ -692,11 +692,11 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bConfirmCommand>1</bConfirmCommand>
-			<bVisible>0</bVisible>
+			<bVisible>1</bVisible>
 			<Button>Art/Interface/Actions/grant_freedom.dds</Button>
 		</CommandInfo>
 		<CommandInfo>
-			<Type>COMMAND_SELL_SLAVE</Type> <!-- hidden: needed by the DLL, not offered in Menfolk -->
+			<Type>COMMAND_SELL_SLAVE</Type>
 			<Description>TXT_KEY_COMMAND_SELL_SLAVE</Description>
 			<Help>TXT_KEY_COMMAND_SELL_SLAVE_HELP</Help>
 			<HotKey/>
@@ -710,7 +710,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bConfirmCommand>1</bConfirmCommand>
-			<bVisible>0</bVisible>
+			<bVisible>1</bVisible>
 			<Button>Art/Interface/Actions/sell_slave.dds</Button>
 		</CommandInfo>
 		<CommandInfo>
