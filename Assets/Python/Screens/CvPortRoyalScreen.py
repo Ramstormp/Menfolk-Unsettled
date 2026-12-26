@@ -14,7 +14,6 @@ import ScreenInput
 import CvScreenEnums
 import sdToolKit
 import CvGoodsSort
-import CvBuyWindow
 import random # R&R, vetiarvind, Navigation sectors
 
 # globals
@@ -38,7 +37,6 @@ UNIT_SOUND_ORDER = 2
 class CvPortRoyalScreen:
 
 	def __init__(self):
-		self.buyWindow = CvBuyWindow.BuyWindow(CvBuyWindow.PORT_ROYAL) # Menfolk
 		self.WIDGET_ID = "PortRoyalScreenWidget"
 		self.nWidgetCount = 0
 
@@ -105,7 +103,6 @@ class CvPortRoyalScreen:
 		screen = self.getScreen()
 		if screen.isActive():
 			return
-		self.buyWindow.reset() # Menfolk
 
 		## Port Royal Screen Configuration START
 		# To disable a feature set value to 0
@@ -704,8 +701,6 @@ class CvPortRoyalScreen:
 			screen.setBarPercentage(szWidget, InfoBarTypes.INFOBAR_RATE, fRatePercent)
 		screen.setLabel(self.getNextWidgetName(), "", u"<font=3>" + localText.getText("TXT_KEY_IMMIGRATION_BAR", (player.getCrossesStored(), player.immigrationThreshold(), gc.getYieldInfo(YieldTypes.YIELD_CROSSES).getChar())) + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + iW / 2, self.STANDARD_MARGIN * 3 / 2, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, self.HELP_CROSS_RATE, -1)
 
-		self.buyWindow.draw(screen, player) # Menfolk: over everything else, if it is open
-
 		return 0
 
 
@@ -738,8 +733,6 @@ class CvPortRoyalScreen:
 		## R&R, vetiarvind, Navigation sectors - END
 		
 		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED):
-			if self.buyWindow.handleClick(screen, player, inputClass): # Menfolk
-				return 0
 			if CvGoodsSort.isSortButton(inputClass):
 				CvGoodsSort.clickSortButton(inputClass)
 				self.drawContents()
@@ -761,7 +754,9 @@ class CvPortRoyalScreen:
 					CyInterface().addPopup(popupInfo, gc.getGame().getActivePlayer(), True, False)
 
 				elif (inputClass.getData1() == self.BUY_UNIT_BUTTON_ID) :
-					self.buyWindow.open(screen, player) # Menfolk: instead of the list of the DLL
+					popupInfo = CyPopupInfo()
+					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PURCHASE_PORT_ROYAL_UNIT)
+					CyInterface().addPopup(popupInfo, gc.getGame().getActivePlayer(), True, False)
 
 				elif (inputClass.getData1() == self.SAIL_TO_NEW_WORLD) :
 					self.sailToNewWorld(inputClass.getData2())
@@ -951,9 +946,6 @@ class CvPortRoyalScreen:
 		player = gc.getPlayer(gc.getGame().getActivePlayer())
 	
 		if eWidgetType == WidgetTypes.WIDGET_GENERAL:
-			szBuyHelp = self.buyWindow.getHelp(player, iData1, iData2) # Menfolk
-			if szBuyHelp is not None:
-				return szBuyHelp
 			if iData1 == self.SAIL_TO_NEW_WORLD:
 				return localText.getText("TXT_KEY_SAIL", ())
 			elif iData1 == self.SELL_ALL:

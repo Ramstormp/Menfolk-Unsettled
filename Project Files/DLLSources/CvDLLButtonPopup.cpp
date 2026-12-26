@@ -3605,44 +3605,154 @@ bool CvDLLButtonPopup::launchFreeColonyPopup(CvPopup* pPopup, CvPopupInfo &info)
 }
 
 
-bool CvDLLButtonPopup::launchPurchaseEuropeUnitPopup(CvPopup* pPopup, CvPopupInfo &info)
+// Menfolk: the lists in which units are bought in Europe, Africa and Port Royal: one click buys. The units stand in groups with a heading
+namespace
 {
-	PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
-	if (ePlayer == NO_PLAYER)
+	enum BuyGroupTypes
 	{
-		return false;
-	}
-	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		BUY_GROUP_SHIPS,
+		BUY_GROUP_SOLDIERS,
+		BUY_GROUP_FIELD,
+		BUY_GROUP_CRAFT,
+		BUY_GROUP_OTHERS,
+		NUM_BUY_GROUPS
+	};
 
-	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_PURCHASE_EUROPE_UNIT"));
-	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_NEVER_MIND"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), GC.getNumUnitInfos(), WIDGET_GENERAL);
-
-	bool bFound = false;
-	for (UnitClassTypes eUnitClass = FIRST_UNITCLASS; eUnitClass < NUM_UNITCLASS_TYPES; ++eUnitClass)
+	const char* const BUY_GROUP_TEXTS[NUM_BUY_GROUPS] =
 	{
-		UnitTypes eUnit = GC.getCivilizationInfo(kPlayer.getCivilizationType()).getCivilizationUnits(eUnitClass);
+		"TXT_KEY_MENFOLK_BUY_SHIPS",
+		"TXT_KEY_MENFOLK_BUY_SOLDIERS",
+		"TXT_KEY_MENFOLK_BUY_FIELD",
+		"TXT_KEY_MENFOLK_BUY_CRAFT",
+		"TXT_KEY_MENFOLK_BUY_OTHERS",
+	};
 
-		if (NO_UNIT != eUnit)
+	BuyGroupTypes getBuyGroup(UnitTypes eUnit)
+	{
+		const CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
+		if (kUnit.getDomainType() == DOMAIN_SEA)
 		{
-			int iCost = kPlayer.getEuropeUnitBuyPrice(eUnit);
-			if (iCost >= 0 && kPlayer.getGameYearAvailable(eUnit, GC.getGame().getTeamRank(kPlayer.getTeam())) <= GC.getGame().getGameTurnYear()) //Ramstormp, PTSD, Game Year Availability
-
+			return BUY_GROUP_SHIPS;
+		}
+		const int iUnitAI = kUnit.getDefaultUnitAIType();
+		if (iUnitAI == UNITAI_OFFENSIVE || iUnitAI == UNITAI_DEFENSIVE || iUnitAI == UNITAI_COUNTER)
+		{
+			return BUY_GROUP_SOLDIERS;
+		}
+		if (iUnitAI != UNITAI_COLONIST) // settlers, pioneers, missionaries, traders, scouts and supplies
+		{
+			return BUY_GROUP_OTHERS;
+		}
+		// the goods he is good at, and whether they are made on the land or in a building
+		BuyGroupTypes eGroup = BUY_GROUP_OTHERS;
+		for (int iProfession = 0; iProfession < GC.getNumProfessionInfos(); ++iProfession)
+		{
+			const CvProfessionInfo& kProfession = GC.getProfessionInfo((ProfessionTypes)iProfession);
+			for (int i = 0; i < kProfession.getNumYieldsProduced(); ++i)
 			{
-				CvWString szText = gDLL->getText("TXT_KEY_EUROPE_UNIT_BUY_PRICE", GC.getUnitInfo(eUnit).getTextKeyWide(), iCost);
-				gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szText, kPlayer.getUnitButton(eUnit), eUnit, WIDGET_PEDIA_JUMP_TO_UNIT, eUnit, 1);
-				bFound = true;
+				const YieldTypes eYield = (YieldTypes)kProfession.getYieldsProduced(i);
+				if (eYield == NO_YIELD)
+				{
+					continue;
+				}
+				if (kProfession.isWorkPlot())
+				{
+					if (kUnit.getYieldModifier(eYield) > 0 || kUnit.getYieldChange(eYield) > 0)
+					{
+						eGroup = BUY_GROUP_FIELD;
+					}
+				}
+				else if (kUnit.getYieldModifier(eYield) > 0 && (GC.getYieldInfo(eYield).isCargo() || eYield == YIELD_HAMMERS))
+				{
+					return BUY_GROUP_CRAFT; // (some craftsmen are also a little better on the land)
+				}
 			}
+		}
+		return eGroup;
+	}
+
+	// the price of the next one, negative if it is not for sale
+	int getBuyPrice(const CvPlayer& kPlayer, UnitTypes eUnit, ButtonPopupTypes ePopup)
+	{
+		switch (ePopup)
+		{
+		case BUTTONPOPUP_PURCHASE_AFRICA_UNIT:
+			return kPlayer.getAfricaUnitBuyPrice(eUnit);
+		case BUTTONPOPUP_PURCHASE_PORT_ROYAL_UNIT:
+			return kPlayer.getPortRoyalUnitBuyPrice(eUnit);
+		default:
+			if (kPlayer.getGameYearAvailable(eUnit, GC.getGame().getTeamRank(kPlayer.getTeam())) > GC.getGame().getGameTurnYear()) //Ramstormp, PTSD, Game Year Availability
+			{
+				return -1;
+			}
+			return kPlayer.getEuropeUnitBuyPrice(eUnit);
 		}
 	}
 
-	if (!bFound)
+	bool launchBuyList(CvPopup* pPopup, ButtonPopupTypes ePopup)
 	{
-		return false;
+		const PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
+		if (ePlayer == NO_PLAYER)
+		{
+			return false;
+		}
+		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+
+		// ships and soldiers by price, the others by name
+		typedef std::pair<std::pair<int, std::wstring>, UnitTypes> BuyEntry;
+		std::vector<BuyEntry> aGroups[NUM_BUY_GROUPS];
+		bool bFound = false;
+		for (UnitClassTypes eUnitClass = FIRST_UNITCLASS; eUnitClass < NUM_UNITCLASS_TYPES; ++eUnitClass)
+		{
+			const UnitTypes eUnit = (UnitTypes)GC.getCivilizationInfo(kPlayer.getCivilizationType()).getCivilizationUnits(eUnitClass);
+			if (eUnit == NO_UNIT)
+			{
+				continue;
+			}
+			const int iPrice = getBuyPrice(kPlayer, eUnit, ePopup);
+			if (iPrice < 0)
+			{
+				continue;
+			}
+			const BuyGroupTypes eGroup = getBuyGroup(eUnit);
+			const bool bByPrice = (eGroup == BUY_GROUP_SHIPS || eGroup == BUY_GROUP_SOLDIERS);
+			aGroups[eGroup].push_back(std::make_pair(std::make_pair(bByPrice ? iPrice : 0, std::wstring(GC.getUnitInfo(eUnit).getDescription())), eUnit));
+			bFound = true;
+		}
+		if (!bFound)
+		{
+			return false;
+		}
+
+		gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_PURCHASE_EUROPE_UNIT"));
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_NEVER_MIND"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), GC.getNumUnitInfos(), WIDGET_GENERAL);
+		for (int iGroup = 0; iGroup < NUM_BUY_GROUPS; ++iGroup)
+		{
+			std::vector<BuyEntry>& aEntries = aGroups[iGroup];
+			if (aEntries.empty())
+			{
+				continue;
+			}
+			std::sort(aEntries.begin(), aEntries.end());
+			gDLL->getInterfaceIFace()->popupAddSeparator(pPopup);
+			CvWString szHeading;
+			szHeading.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), gDLL->getText(BUY_GROUP_TEXTS[iGroup]).GetCString());
+			gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szHeading);
+			for (size_t i = 0; i < aEntries.size(); ++i)
+			{
+				const UnitTypes eUnit = aEntries[i].second;
+				const CvWString szText = gDLL->getText("TXT_KEY_EUROPE_UNIT_BUY_PRICE", GC.getUnitInfo(eUnit).getTextKeyWide(), getBuyPrice(kPlayer, eUnit, ePopup));
+				gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szText, kPlayer.getUnitButton(eUnit), eUnit, WIDGET_PEDIA_JUMP_TO_UNIT, eUnit, 1);
+			}
+		}
+		gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
+		return true;
 	}
+}
 
-	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
-
-	return true;
+bool CvDLLButtonPopup::launchPurchaseEuropeUnitPopup(CvPopup* pPopup, CvPopupInfo &info)
+{
+	return launchBuyList(pPopup, BUTTONPOPUP_PURCHASE_EUROPE_UNIT);
 }
 
 
@@ -4914,80 +5024,14 @@ bool CvDLLButtonPopup::launchTransportToMenuPopup(CvPopup* pPopup, CvPopupInfo &
 /*** TRIANGLETRADE 10/24/08 by DPII ***/
 bool CvDLLButtonPopup::launchPurchaseAfricaUnitPopup(CvPopup* pPopup, CvPopupInfo &info)
 {
-	PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
-	if (ePlayer == NO_PLAYER)
-	{
-		return false;
-	}
-
-	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
-	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_PURCHASE_EUROPE_UNIT"));
-	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_NEVER_MIND"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), GC.getNumUnitInfos(), WIDGET_GENERAL);
-
-	bool bFound = false;
-	for (UnitClassTypes eUnitClass = FIRST_UNITCLASS; eUnitClass < NUM_UNITCLASS_TYPES; ++eUnitClass)
-	{
-		UnitTypes eUnit = GC.getCivilizationInfo(kPlayer.getCivilizationType()).getCivilizationUnits(eUnitClass);
-		if (NO_UNIT != eUnit)
-		{
-			int iCost = kPlayer.getAfricaUnitBuyPrice(eUnit);
-			if (iCost >= 0)
-			{
-				CvWString szText = gDLL->getText("TXT_KEY_EUROPE_UNIT_BUY_PRICE", GC.getUnitInfo(eUnit).getTextKeyWide(), iCost);
-				gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szText, kPlayer.getUnitButton(eUnit), eUnit, WIDGET_PEDIA_JUMP_TO_UNIT, eUnit, 1);
-				bFound = true;
-			}
-		}
-	}
-
-	if (!bFound)
-	{
-		return false;
-	}
-
-	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
-
-	return true;
+	return launchBuyList(pPopup, BUTTONPOPUP_PURCHASE_AFRICA_UNIT);
 }
 /*************************************/
 
 // R&R, ray, Port Royal
 bool CvDLLButtonPopup::launchPurchasePortRoyalUnitPopup(CvPopup* pPopup, CvPopupInfo &info)
 {
-	PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
-	if (ePlayer == NO_PLAYER)
-	{
-		return false;
-	}
-
-	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
-	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_PURCHASE_EUROPE_UNIT"));
-	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_NEVER_MIND"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), GC.getNumUnitInfos(), WIDGET_GENERAL);
-
-	bool bFound = false;
-	for (UnitClassTypes eUnitClass = FIRST_UNITCLASS; eUnitClass < NUM_UNITCLASS_TYPES; ++eUnitClass)
-	{
-		UnitTypes eUnit = GC.getCivilizationInfo(kPlayer.getCivilizationType()).getCivilizationUnits(eUnitClass);
-		if (NO_UNIT != eUnit)
-		{
-			int iCost = kPlayer.getPortRoyalUnitBuyPrice(eUnit);
-			if (iCost >= 0)
-			{
-				CvWString szText = gDLL->getText("TXT_KEY_EUROPE_UNIT_BUY_PRICE", GC.getUnitInfo(eUnit).getTextKeyWide(), iCost);
-				gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szText, kPlayer.getUnitButton(eUnit), eUnit, WIDGET_PEDIA_JUMP_TO_UNIT, eUnit, 1);
-				bFound = true;
-			}
-		}
-	}
-
-	if (!bFound)
-	{
-		return false;
-	}
-
-	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
-
-	return true;
+	return launchBuyList(pPopup, BUTTONPOPUP_PURCHASE_PORT_ROYAL_UNIT);
 }
 // R&R, ray, Port Royal - END
 

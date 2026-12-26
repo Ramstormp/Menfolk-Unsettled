@@ -3318,14 +3318,6 @@
 		<English>Settlers and others</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_BUY_AMOUNT</Tag>
-		<English>Buy %d1: %d2[ICON_GOLD]</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_BUY_NO_GOLD</Tag>
-		<English>The treasury does not hold enough gold.</English>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SKILLS</Tag>
 		<English>Inventions</English>
 	</TEXT>
