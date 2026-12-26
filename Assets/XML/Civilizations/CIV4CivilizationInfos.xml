@@ -1793,6 +1793,34 @@
 						<BuildingClassType>BUILDINGCLASS_CORN_CHAMBER</BuildingClassType>
 					</BuildingWishes>
 				</Heritage>
+				<!-- Jews baptised by force in 1497 and their descendants: merchants and sugar planters; more left once the Inquisition came in 1536 -->
+				<Heritage>
+					<HeritageType>HERITAGE_PORTUGAL_NEW_CHRISTIAN</HeritageType>
+					<Description>TXT_KEY_MENFOLK_HERITAGE_NEW_CHRISTIAN</Description>
+					<iWeight>6</iWeight>
+					<iYear>1497</iYear>
+					<iMoreWeight>8</iMoreWeight>
+					<iMoreYear>1536</iMoreYear>
+					<iTradeModifier>10</iTradeModifier>
+					<YieldModifiers>
+						<YieldModifier>
+							<YieldType>YIELD_SUGAR</YieldType>
+							<iYield>15</iYield>
+						</YieldModifier>
+						<YieldModifier>
+							<YieldType>YIELD_TOBACCO</YieldType>
+							<iYield>10</iYield>
+						</YieldModifier>
+					</YieldModifiers>
+					<BuildingWishes>
+						<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+						<BuildingClassType>BUILDINGCLASS_WAREHOUSE</BuildingClassType>
+						<BuildingClassType>BUILDINGCLASS_SCHOOLHOUSE</BuildingClassType>
+						<BuildingClassType>BUILDINGCLASS_DISTILLERS_HOUSE</BuildingClassType>
+						<BuildingClassType>BUILDINGCLASS_TOWN_MARKET</BuildingClassType>
+						<BuildingClassType>BUILDINGCLASS_CUSTOM_HOUSE</BuildingClassType>
+					</BuildingWishes>
+				</Heritage>
 			</Heritages>
 			<Leaders>
 				<Leader>

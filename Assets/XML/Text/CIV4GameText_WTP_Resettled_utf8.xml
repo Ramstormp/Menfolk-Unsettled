@@ -3262,6 +3262,14 @@
 		<English>Baltic German</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_NEW_CHRISTIAN</Tag>
+		<English>New Christians</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_NEW_CHRISTIAN_ONE</Tag>
+		<English>New Christian</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_ETHNICITY</Tag>
 		<English>[ICON_BULLET]Origin : [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
 	</TEXT>
