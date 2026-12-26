@@ -58,45 +58,45 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_CANNOT_FISH_CITY_RADIUS</Tag>
-		<English>[COLOR_PLAYER_RED]Must be outside city radius[COLOR_REVERT]</English>
-		<French>[COLOR_PLAYER_RED]Doit être hors du rayon de la colonie.[COLOR_REVERT]</French>
-		<German>[COLOR_PLAYER_RED]Muss außerhalb des Stadtradius liegen[COLOR_REVERT]</German>
-		<Russian>[COLOR_PLAYER_RED]Должен быть за пределами радиуса колонии[COLOR_REVERT]</Russian>
+		<English>[COLOR_NEGATIVE_TEXT]Must be outside city radius[COLOR_REVERT]</English>
+		<French>[COLOR_NEGATIVE_TEXT]Doit être hors du rayon de la colonie.[COLOR_REVERT]</French>
+		<German>[COLOR_NEGATIVE_TEXT]Muss außerhalb des Stadtradius liegen[COLOR_REVERT]</German>
+		<Russian>[COLOR_NEGATIVE_TEXT]Должен быть за пределами радиуса колонии[COLOR_REVERT]</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_CANNOT_FISH_CITY_RADIUS_PLOT_WORKED</Tag>
-		<English>[COLOR_PLAYER_RED]This spot is already being worked by the neighboring city[COLOR_REVERT]</English>
-		<French>[COLOR_PLAYER_RED]Cet emplacement est déjà exploité par une colonie environnante.[COLOR_REVERT]</French>
-		<German>[COLOR_PLAYER_RED]Dieser Platz wird bereits durch eine Stadt bewirtschaftet[COLOR_REVERT]</German>
-		<Russian>[COLOR_PLAYER_RED]Это место уже обрабатывается соседним городом[COLOR_REVERT]</Russian>
+		<English>[COLOR_NEGATIVE_TEXT]This spot is already being worked by the neighboring city[COLOR_REVERT]</English>
+		<French>[COLOR_NEGATIVE_TEXT]Cet emplacement est déjà exploité par une colonie environnante.[COLOR_REVERT]</French>
+		<German>[COLOR_NEGATIVE_TEXT]Dieser Platz wird bereits durch eine Stadt bewirtschaftet[COLOR_REVERT]</German>
+		<Russian>[COLOR_NEGATIVE_TEXT]Это место уже обрабатывается соседним городом[COLOR_REVERT]</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_CANNOT_FISH_NO_FISH</Tag>
-		<English>[COLOR_PLAYER_RED]Fish bonus is required[COLOR_REVERT]</English>
-		<French>[COLOR_PLAYER_RED]Nécessite une ressource bonus de Poisson.[COLOR_REVERT]</French>
-		<German>[COLOR_PLAYER_RED]Fischvorkommen wird benötigt[COLOR_REVERT]</German>
-		<Russian>[COLOR_PLAYER_RED]Требуется рыбный бонус[COLOR_REVERT]</Russian>
+		<English>[COLOR_NEGATIVE_TEXT]Fish bonus is required[COLOR_REVERT]</English>
+		<French>[COLOR_NEGATIVE_TEXT]Nécessite une ressource bonus de Poisson.[COLOR_REVERT]</French>
+		<German>[COLOR_NEGATIVE_TEXT]Fischvorkommen wird benötigt[COLOR_REVERT]</German>
+		<Russian>[COLOR_NEGATIVE_TEXT]Требуется рыбный бонус[COLOR_REVERT]</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_CANNOT_FISH_NEEDS_FISHING_BOAT</Tag>
-		<English>[COLOR_PLAYER_RED]Fishing boat required to gather resource[COLOR_REVERT]</English>
-		<French>[COLOR_PLAYER_RED]Un bateau de pêche est nécessaire pour prélever des ressources.[COLOR_REVERT]</French>
-		<German>[COLOR_PLAYER_RED]Fischerboot wird benötigt[COLOR_REVERT]</German>
-		<Russian>[COLOR_PLAYER_RED]Для сбора ресурсов требуется рыбацкая лодка[COLOR_REVERT]</Russian>
+		<English>[COLOR_NEGATIVE_TEXT]Fishing boat required to gather resource[COLOR_REVERT]</English>
+		<French>[COLOR_NEGATIVE_TEXT]Un bateau de pêche est nécessaire pour prélever des ressources.[COLOR_REVERT]</French>
+		<German>[COLOR_NEGATIVE_TEXT]Fischerboot wird benötigt[COLOR_REVERT]</German>
+		<Russian>[COLOR_NEGATIVE_TEXT]Для сбора ресурсов требуется рыбацкая лодка[COLOR_REVERT]</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_CANNOT_FISH_FULL</Tag>
-		<English>[COLOR_PLAYER_RED]No more room in cargo for food[COLOR_REVERT]</English>
-		<French>[COLOR_PLAYER_RED]Il n'y a plus de place pour de la Nourriture.[COLOR_REVERT]</French>
-		<German>[COLOR_PLAYER_RED]Der Frachtraum ist voll![COLOR_REVERT]</German>
-		<Russian>[COLOR_PLAYER_RED]В грузовом отсеке больше нет места для еды[COLOR_REVERT]</Russian>
+		<English>[COLOR_NEGATIVE_TEXT]No more room in cargo for food[COLOR_REVERT]</English>
+		<French>[COLOR_NEGATIVE_TEXT]Il n'y a plus de place pour de la Nourriture.[COLOR_REVERT]</French>
+		<German>[COLOR_NEGATIVE_TEXT]Der Frachtraum ist voll![COLOR_REVERT]</German>
+		<Russian>[COLOR_NEGATIVE_TEXT]В грузовом отсеке больше нет места для еды[COLOR_REVERT]</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_CANNOT_FISH_TAKEN</Tag>
-		<English>[COLOR_PLAYER_RED]This spot is taken, only one fishing boat per resource[COLOR_REVERT]</English>
-		<French>[COLOR_PLAYER_RED]Cet emplacement est occupé : il ne peut y avoir qu'un Navire de pêche par ressource.[COLOR_REVERT]</French>
-		<German>[COLOR_PLAYER_RED]Hier geht bereits ein anderes Schiff auf die Fang![COLOR_REVERT]</German>
-		<Russian>[COLOR_PLAYER_RED]Это место занято, только одна рыбацкая лодка может обрабатывать один ресурс[COLOR_REVERT]</Russian>
+		<English>[COLOR_NEGATIVE_TEXT]This spot is taken, only one fishing boat per resource[COLOR_REVERT]</English>
+		<French>[COLOR_NEGATIVE_TEXT]Cet emplacement est occupé : il ne peut y avoir qu'un Navire de pêche par ressource.[COLOR_REVERT]</French>
+		<German>[COLOR_NEGATIVE_TEXT]Hier geht bereits ein anderes Schiff auf die Fang![COLOR_REVERT]</German>
+		<Russian>[COLOR_NEGATIVE_TEXT]Это место занято, только одна рыбацкая лодка может обрабатывать один ресурс[COLOR_REVERT]</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FISHER_FULL</Tag>

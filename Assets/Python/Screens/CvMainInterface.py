@@ -2592,14 +2592,14 @@ class CvMainInterface:
 												iProduced = pHeadSelectedCity.calculateActualYieldProduced(iGood)
 												iMissing = pHeadSelectedCity.getBaseRawYieldProduced(iGood) - iProduced
 												if len(aiMadeNow) == 1:
-													SzText = u"<color=0,255,0>+%d</color>" % (iProduced + iMissing)
+													SzText = u"<color=76,230,153>+%d</color>" % (iProduced + iMissing)
 													if iMissing > 0:
-														SzText += u"<color=255,0,0> -%d</color>" % iMissing
+														SzText += u"<color=252,145,105> -%d</color>" % iMissing
 												else:
 													# no room beside the goods: what is really made of each, in the order of the goods
 													if SzText != u"":
 														SzText += u"<color=255,255,255>/</color>"
-													SzText += u"<color=0,255,0>%d</color>" % iProduced
+													SzText += u"<color=76,230,153>%d</color>" % iProduced
 											szAmount = "BuildingBarText" + str(iSpecialBuildingType)
 											self.dBarSpecial[szAmount] = iSpecialBuildingType
 											screen.setLabelAt(szAmount, "ProductionBox" + str(iSpecialBuildingType), self.setFontSize(SzText, 0), CvUtil.FONT_RIGHT_JUSTIFY, BUILDING_GRID[iSpecialBuildingType][3] - STACK_BAR_HEIGHT / 2, STACK_BAR_HEIGHT * 2 / 5, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_YIELD, iIconGood, -1)
@@ -2659,16 +2659,16 @@ class CvMainInterface:
 												if (bTwoYields == False):
 													if (ProducedYield > 0):
 														bTwoYields = True
-														SzText += u"<color=0,255,0> +" + str(ProducedYield) + "</color>"
+														SzText += u"<color=76,230,153> +" + str(ProducedYield) + "</color>"
 													if (UnproducedYield > 0):
-														SzText += u"<color=255,0,0> -" + str(UnproducedYield) + "</color>"
+														SzText += u"<color=252,145,105> -" + str(UnproducedYield) + "</color>"
 												else:
 													if (iAmountYield != iYield):
 														if (ProducedYield > 0):
 															SzText += u"<color=255,255,255> /" + "</color>"
-															SzText += u"<color=0,255,0> +" + str(ProducedYield) + "</color>"
+															SzText += u"<color=76,230,153> +" + str(ProducedYield) + "</color>"
 														if (UnproducedYield > 0):
-															SzText += u"<color=255,0,0> -" + str(UnproducedYield) + "</color>"
+															SzText += u"<color=252,145,105> -" + str(UnproducedYield) + "</color>"
 
 								szName = "WorkerOutputText" + str(iYield)
 								self.dBarSpecial[szName] = iSpecialBuildingType
@@ -4937,7 +4937,7 @@ class CvMainInterface:
 										szBuffer = szBuffer + CyGameTextMgr().getNetStats(ePlayer)
 
 									if (gc.getPlayer(ePlayer).isHuman() and CyInterface().isOOSVisible()):
-										szTempBuffer = u" <color=255,0,0>* %s *</color>" %(CyGameTextMgr().getOOSSeeds(ePlayer))
+										szTempBuffer = u" <color=252,145,105>* %s *</color>" %(CyGameTextMgr().getOOSSeeds(ePlayer))
 										szBuffer = szBuffer + szTempBuffer
 
 									szBuffer = szBuffer + "</font>"
@@ -5058,7 +5058,7 @@ class CvMainInterface:
 					szName = "GlobeLayerOption" + str(iOption)
 					szCaption = kLayer.getOptionName(iOption)
 					if(iOption == iCurOption):
-						szBuffer = "  <color=0,255,0>%s</color>  " % (szCaption)
+						szBuffer = "  <color=76,230,153>%s</color>  " % (szCaption)
 					else:
 						szBuffer = "  %s  " % (szCaption)
 					iTextWidth = CyInterface().determineWidth( szBuffer )

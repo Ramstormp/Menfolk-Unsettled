@@ -23,9 +23,9 @@ class HappinessAdvisor(BaseAdvisorWindow.BaseAdvisorWindow):
 		#  0 Total Happiness
 		if (iColumn == 0):
 			if (pCity.getCityHappiness() > pCity.getCityUnHappiness() ):
-				self.tableManager.addText("<color=0,255,0>" + unicode(pCity.getCityHappiness() - pCity.getCityUnHappiness()) + "</font>")
+				self.tableManager.addText("<color=76,230,153>" + unicode(pCity.getCityHappiness() - pCity.getCityUnHappiness()) + "</font>")
 			elif (pCity.getCityHappiness() < pCity.getCityUnHappiness() ):
-				self.tableManager.addText("<color=255,0,0>" + unicode(pCity.getCityHappiness() - pCity.getCityUnHappiness()) + "</font>")
+				self.tableManager.addText("<color=252,145,105>" + unicode(pCity.getCityHappiness() - pCity.getCityUnHappiness()) + "</font>")
 			elif (pCity.getCityHappiness() == pCity.getCityUnHappiness() ):
 				self.tableManager.addText(unicode(pCity.getCityHappiness() - pCity.getCityUnHappiness()))
 		#  1 Happiness from Crosses

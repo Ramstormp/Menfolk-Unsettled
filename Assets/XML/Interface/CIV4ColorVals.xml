@@ -57,16 +57,16 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_RED</Type>
-			<fRed>1.00</fRed>
-			<fGreen>0.00</fGreen>
-			<fBlue>0.00</fBlue>
+			<fRed>0.99</fRed>
+			<fGreen>0.57</fGreen>
+			<fBlue>0.41</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_GREEN</Type>
-			<fRed>0.00</fRed>
-			<fGreen>1.00</fGreen>
-			<fBlue>0.00</fBlue>
+			<fRed>0.30</fRed>
+			<fGreen>0.90</fGreen>
+			<fBlue>0.60</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
@@ -134,16 +134,16 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_FONT_RED</Type>
-			<fRed>1.00</fRed>
-			<fGreen>0.30</fGreen>
-			<fBlue>0.15</fBlue>
+			<fRed>0.90</fRed>
+			<fGreen>0.50</fGreen>
+			<fBlue>0.35</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_FONT_GREEN</Type>
-			<fRed>0.10</fRed>
+			<fRed>0.30</fRed>
 			<fGreen>0.95</fGreen>
-			<fBlue>0.00</fBlue>
+			<fBlue>0.40</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
@@ -246,9 +246,9 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_WARNING_TEXT</Type>
-			<fRed>1.00</fRed>
-			<fGreen>0.30</fGreen>
-			<fBlue>0.30</fBlue>
+			<fRed>0.99</fRed>
+			<fGreen>0.57</fGreen>
+			<fBlue>0.41</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
@@ -260,16 +260,16 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_POSITIVE_TEXT</Type>
-			<fRed>0.50</fRed>
+			<fRed>0.80</fRed>
 			<fGreen>1.00</fGreen>
-			<fBlue>0.10</fBlue>
+			<fBlue>0.70</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_NEGATIVE_TEXT</Type>
-			<fRed>1.00</fRed>
-			<fGreen>0.30</fGreen>
-			<fBlue>0.30</fBlue>
+			<fRed>0.99</fRed>
+			<fGreen>0.57</fGreen>
+			<fBlue>0.41</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>

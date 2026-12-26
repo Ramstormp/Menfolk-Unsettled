@@ -767,7 +767,7 @@ class CvEuropeScreen:
 			szIcons = self.getNextWidgetName()
 			szLocks = self.getNextWidgetName()
 			if not player.isYieldEuropeTradable(iYield) and self.iBoycott > 0:
-				szPrices = u"<color=255,0,0>" + szPrices + u"</color>"
+				szPrices = u"<color=252,145,105>" + szPrices + u"</color>"
 				screen.setImageButton(szIcons, gc.getYieldInfo(iYield).getIcon(), iX + self.ICON_X, iY + self.BOX_H / 8, self.ICON_W, self.ICON_W, WidgetTypes.WIDGET_GENERAL, self.BOYCOTT, iYield)
 				#screen.setImageButton(szIcons, gc.getYieldInfo(iYield).getIcon(), iX + self.BOX_W / 8, self.BOX_Y + self.BOX_H / 3, self.BOX_W * 5 / 6, self.BOX_W * 5 / 6, WidgetTypes.WIDGET_GENERAL, self.BOYCOTT, iYield)
 			elif not player.isYieldEuropeSellable(iYield) and self.iEmbargoDenominator > 0:

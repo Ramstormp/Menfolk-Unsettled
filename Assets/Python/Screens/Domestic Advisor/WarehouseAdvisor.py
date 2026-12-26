@@ -70,7 +70,7 @@ class WarehouseAdvisor(BaseAdvisorWindow.BaseAdvisorWindow):
 		if iNetYield == 0:
 			self.tableManager.skipCell()
 		else:
-			self.tableManager.addTextRight("<color=0,255,0>" + unicode(iNetYield) + u"</color>",
+			self.tableManager.addTextRight("<color=76,230,153>" + unicode(iNetYield) + u"</color>",
 										   iCity, iYield, WidgetTypes.WIDGET_HELP_DOMESTIC_DEMAND_ADVISOR)
 		
 	def createTableHeader(self):

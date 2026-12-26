@@ -26,9 +26,9 @@ class ImportExportAdvisor(BaseAdvisorWindow.BaseAdvisorWindow):
 		if (bExportYield and bImportYield):
 			self.tableManager.addText("<color=255,255,0>" + localText.getText("TXT_KEY_IN_AND_OUT", ()) + u"</color>")
 		elif (not bExportYield and bImportYield):
-			self.tableManager.addText("<color=0,255,0>" + localText.getText("TXT_KEY_IN", ()) + u"</color>")
+			self.tableManager.addText("<color=76,230,153>" + localText.getText("TXT_KEY_IN", ()) + u"</color>")
 		elif (bExportYield and not bImportYield):
-			self.tableManager.addText("<color=255,0,0>" + localText.getText("TXT_KEY_OUT", ()) + u"</color>")
+			self.tableManager.addText("<color=252,145,105>" + localText.getText("TXT_KEY_OUT", ()) + u"</color>")
 		else:
 			self.tableManager.skipCell()
 

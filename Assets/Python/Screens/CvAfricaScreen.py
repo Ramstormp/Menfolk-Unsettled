@@ -676,7 +676,7 @@ class CvAfricaScreen:
 			szStockShadow = u"<color=60,50,50>" + szStockShadow + u"</color>"
 			szIcons = self.getNextWidgetName()
 			if not player.isYieldAfricaTradable(iYield) and self.iBoycott > 0:
-				szPrices = u"<color=255,0,0>" + szPrices + u"</color>"
+				szPrices = u"<color=252,145,105>" + szPrices + u"</color>"
 				screen.setImageButton(szIcons, gc.getYieldInfo(iYield).getIcon(), iX + self.ICON_X, iY + self.BOX_H / 4, self.ICON_W, self.ICON_W, WidgetTypes.WIDGET_GENERAL, self.BOYCOTT, iYield)
 				#screen.setImageButton(szIcons, gc.getYieldInfo(iYield).getIcon(), iX + self.BOX_W / 6, self.BOX_Y + self.BOX_H / 4, self.BOX_W * 4 / 6, self.BOX_W * 4 / 6, WidgetTypes.WIDGET_GENERAL, self.BOYCOTT, iYield)
 			else:

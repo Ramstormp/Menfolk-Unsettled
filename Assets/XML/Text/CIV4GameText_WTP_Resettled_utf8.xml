@@ -1220,14 +1220,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_DAMAGED_HELP</Tag>
-		<English>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</English>
-		<Portuguese>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Portuguese>
-		<French>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</French>
-		<German>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</German>
-		<Italian>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Italian>
-		<Spanish>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Spanish>
-		<Russian>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Russian>
-		<Hungarian>[COLOR_NEGATIVE]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Hungarian>
+		<English>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</English>
+		<Portuguese>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Portuguese>
+		<French>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</French>
+		<German>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</German>
+		<Italian>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Italian>
+		<Spanish>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Spanish>
+		<Russian>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Russian>
+		<Hungarian>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_SPOILAGE</Tag>
@@ -3279,11 +3279,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_DISLIKE</Tag>
-		<English>[COLOR_NEGATIVE]The %s1 dislike us and tell us nothing.[COLOR_REVERT]</English>
+		<English>[COLOR_NEGATIVE_TEXT]The %s1 dislike us and tell us nothing.[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_FRIEND</Tag>
-		<English>[COLOR_NEGATIVE]The %s1 are friends of our enemy, %s2, and tell us nothing.[COLOR_REVERT]</English>
+		<English>[COLOR_NEGATIVE_TEXT]The %s1 are friends of our enemy, %s2, and tell us nothing.[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_DONE</Tag>
@@ -3679,7 +3679,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PORTERS_NO_GOLD</Tag>
-		<English>[COLOR_NEGATIVE]We do not have enough gold.[COLOR_REVERT]</English>
+		<English>[COLOR_NEGATIVE_TEXT]We do not have enough gold.[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_BURY</Tag>
