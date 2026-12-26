@@ -3278,6 +3278,102 @@
 		<English>New Christian</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_WOLOF</Tag>
+		<English>Wolof</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_WOLOF_ONE</Tag>
+		<English>Wolof</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_WOLOF_HOME</Tag>
+		<English>[ICON_BULLET]Carried from the savannas of Senegambia, a land of horsemen and herds.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MANDINKA</Tag>
+		<English>Mandinka</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MANDINKA_ONE</Tag>
+		<English>Mandinka</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MANDINKA_HOME</Tag>
+		<English>[ICON_BULLET]Carried from the Gambia, where the weavers and merchants of old Mali settled.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MENDE</Tag>
+		<English>Mende</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MENDE_ONE</Tag>
+		<English>Mende</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MENDE_HOME</Tag>
+		<English>[ICON_BULLET]Carried from the Rice Coast, where the tidal fields are diked and drained.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_AKAN</Tag>
+		<English>Akan</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_AKAN_ONE</Tag>
+		<English>Akan</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_AKAN_HOME</Tag>
+		<English>[ICON_BULLET]Carried from the Gold Coast, from kingdoms of goldsmiths and warriors.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_YORUBA</Tag>
+		<English>Yoruba</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_YORUBA_ONE</Tag>
+		<English>Yoruba</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_YORUBA_HOME</Tag>
+		<English>[ICON_BULLET]Carried from the walled cities behind the Bight of Benin.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_IGBO</Tag>
+		<English>Igbo</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_IGBO_ONE</Tag>
+		<English>Igbo</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_IGBO_HOME</Tag>
+		<English>[ICON_BULLET]Carried from the farming villages behind the Bight of Biafra.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_KONGO</Tag>
+		<English>Kongo</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_KONGO_ONE</Tag>
+		<English>Kongo</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_KONGO_HOME</Tag>
+		<English>[ICON_BULLET]Carried from the kingdom of Kongo, whose kings were baptised in 1491.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MBUNDU</Tag>
+		<English>Mbundu</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MBUNDU_ONE</Tag>
+		<English>Mbundu</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MBUNDU_HOME</Tag>
+		<English>[ICON_BULLET]Carried from Angola, through the port of Luanda.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_ETHNICITY</Tag>
 		<English>[ICON_BULLET]Heritage : [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
 	</TEXT>
@@ -4427,7 +4523,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_HERITAGE_PEDIA</Tag>
-		<English>[H1]HERITAGE AND CHARACTER[\H1][PARAGRAPH:2]The settlers brought their heritage with them: their speech, their saints and their quarrels. A Finn and a Scanian were subjects of one crown and little else.[PARAGRAPH:2][ICON_BULLET]Every [COLOR_HIGHLIGHT_TEXT]European[COLOR_REVERT] colonist has a heritage: that of a province, of a faith, or of a scattered nation. Those who come to us from the colonies of another nation keep their own. The largest group in a colony leads it if it has 3 people and a third of the population, and the colony then gains from its skills.[PARAGRAPH:1][ICON_BULLET]A group may ask for a building. If we keep our word its people make 15%% more for 30 turns. If we refuse they make 10%% less for 10 turns, and if we break our word 20%% less for 20 turns, and one of them may lay down work and ask for passage to another colony.[PARAGRAPH:1][ICON_BULLET][BOLD]Loyalists[\BOLD] are content in a colony of 10 or more with a church. [BOLD]Patriots[\BOLD] want a town hall. [BOLD]Nonconformists[\BOLD] prefer a colony their own people do not lead. [BOLD]Separatists[\BOLD] want a colony of 5 or fewer without a church. A content colonist makes 1 more.[PARAGRAPH:1][ICON_BULLET]The [BOLD]Clannish[\BOLD] want their own people to lead, and may make the colony a clan town. Its bonus is half as large again, more of its people come from across the sea, and strangers lay down their work and ask for passage elsewhere, unless they are locked to it.</English>
+		<English>[H1]HERITAGE AND CHARACTER[\H1][PARAGRAPH:2]The settlers brought their heritage with them: their speech, their saints and their quarrels. A Finn and a Scanian were subjects of one crown and little else.[PARAGRAPH:2][ICON_BULLET]Every [COLOR_HIGHLIGHT_TEXT]European[COLOR_REVERT] colonist has a heritage: that of a province, of a faith, or of a scattered nation. Those who come to us from the colonies of another nation keep their own. The heritage of those who wait in Europe can be seen before they sail.[PARAGRAPH:1][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Africans[COLOR_REVERT] were torn from peoples with names of their own: Wolof, Mandinka, Mende, Akan, Yoruba, Igbo, Kongo and Mbundu. Which of them a nation carried depended on its forts and on the year. They keep their heritage in bondage, in flight and in freedom, and a colony gains from their skills as from any other. The enslaved are not asked what they want. The freed may ask for a building like anyone else. Where many of one people are held together they flee or rise more often, and when one goes others may follow. The Kongo were Catholics before they were carried away, and a church with an archbishop trains their freed at a lower price.[PARAGRAPH:1][ICON_BULLET]The largest group in a colony leads it if it has 3 people and a third of the population, and the colony then gains from its skills.[PARAGRAPH:1][ICON_BULLET]A group may ask for a building. If we keep our word its people make 15%% more for 30 turns. If we refuse they make 10%% less for 10 turns, and if we break our word 20%% less for 20 turns, and one of them may lay down work and ask for passage to another colony.[PARAGRAPH:1][ICON_BULLET][BOLD]Loyalists[\BOLD] are content in a colony of 10 or more with a church. [BOLD]Patriots[\BOLD] want a town hall. [BOLD]Nonconformists[\BOLD] prefer a colony their own people do not lead. [BOLD]Separatists[\BOLD] want a colony of 5 or fewer without a church. A content colonist makes 1 more.[PARAGRAPH:1][ICON_BULLET]The [BOLD]Clannish[\BOLD] want their own people to lead, and may make the colony a clan town. Its bonus is half as large again, more of its people come from across the sea, and strangers lay down their work and ask for passage elsewhere, unless they are locked to it.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_HARDSHIP_AT_SEA</Tag>

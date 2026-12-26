@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvUniversity.h" // Menfolk
+#include "CvHeritage.h" // Menfolk
 #include "CvInitCore.h"
 #include "CvDLLInterfaceIFaceBase.h"
 
@@ -359,6 +360,8 @@ enum SavegameVariableTypes
 	PlayerSave_Inventions, // Menfolk
 	PlayerSave_InventionPoints, // Menfolk
 	PlayerSave_InventionCity, // Menfolk
+	PlayerSave_DocksHeritage, // Menfolk
+	PlayerSave_BeachHeritage, // Menfolk
 	// WTP, Schmiddie, Trade Post Mestizo - END
 
 	NUM_SAVE_ENUM_VALUES,
@@ -590,6 +593,8 @@ const char* getSavedEnumNamePlayer(SavegameVariableTypes eType)
 	case PlayerSave_ColonyOffer: return "PlayerSave_ColonyOffer"; // Menfolk
 	case PlayerSave_Students: return "PlayerSave_Students"; // Menfolk
 	case PlayerSave_Studies: return "PlayerSave_Studies"; // Menfolk
+	case PlayerSave_DocksHeritage: return "PlayerSave_DocksHeritage"; // Menfolk
+	case PlayerSave_BeachHeritage: return "PlayerSave_BeachHeritage"; // Menfolk
 	case PlayerSave_StudyWish: return "PlayerSave_StudyWish"; // Menfolk
 	case PlayerSave_Skills: return "PlayerSave_Skills"; // Menfolk
 	case PlayerSave_Inventions: return "PlayerSave_Inventions"; // Menfolk
@@ -782,6 +787,8 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 	m_units.reset();
 
 	CvUniversity::clear(*this); // Menfolk
+	m_aiDocksHeritage.clear(); // Menfolk
+	m_aiBeachHeritage.clear(); // Menfolk
 	m_aiSkills.clear(); // Menfolk
 	m_bInventions = false; // Menfolk
 	m_em_iInventionPoints.reset();
@@ -1051,6 +1058,8 @@ void CvPlayer::read(CvSavegameReader reader)
 		case PlayerSave_ColonyOffer: reader.Read(m_aiColonyOffer); break; // Menfolk
 		case PlayerSave_Students: reader.Read(m_aStudents); break; // Menfolk
 		case PlayerSave_Studies: reader.Read(m_aiStudies); break; // Menfolk
+		case PlayerSave_DocksHeritage: reader.Read(m_aiDocksHeritage); CvHeritage::convertSavedPeople(m_aiDocksHeritage); break; // Menfolk
+		case PlayerSave_BeachHeritage: reader.Read(m_aiBeachHeritage); CvHeritage::convertSavedPeople(m_aiBeachHeritage); break; // Menfolk
 		case PlayerSave_StudyWish: reader.Read(m_aiStudyWish); CvUniversity::onLoad(*this); break; // Menfolk
 		case PlayerSave_Skills: reader.Read(m_aiSkills); break; // Menfolk
 		case PlayerSave_Inventions: reader.Read(m_bInventions); break; // Menfolk
@@ -1360,6 +1369,8 @@ void CvPlayer::write(CvSavegameWriter writer)
 	writer.Write(PlayerSave_Students, m_aStudents); // Menfolk
 	writer.Write(PlayerSave_Studies, m_aiStudies); // Menfolk
 	writer.Write(PlayerSave_StudyWish, m_aiStudyWish); // Menfolk
+	writer.Write(PlayerSave_DocksHeritage, m_aiDocksHeritage); // Menfolk
+	writer.Write(PlayerSave_BeachHeritage, m_aiBeachHeritage); // Menfolk
 	writer.Write(PlayerSave_Skills, m_aiSkills); // Menfolk
 	writer.Write(PlayerSave_Inventions, m_bInventions, false); // Menfolk
 	writer.Write(PlayerSave_InventionPoints, m_em_iInventionPoints); // Menfolk

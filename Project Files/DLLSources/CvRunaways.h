@@ -28,5 +28,5 @@ private:
 	static int getCauses(const CvCity& kCity); // percent
 	static int getReturnChance(PlayerTypes eNative, PlayerTypes eMaster, UnitTypes eUnit);
 	static void arrive(CvUnit& kUnit, CvCity& kVillage);
-	static bool sendBack(UnitTypes eUnit, PlayerTypes eMaster, const CvPlot& kFrom);
+	static bool sendBack(UnitTypes eUnit, PlayerTypes eMaster, const CvPlot& kFrom, int iHeritage = -1);
 };

@@ -187,6 +187,10 @@ int CvUniversity::getPrice(const CvPlayer& kPlayer, const CvUnit& kUnit, UnitTyp
 	int iPrice = std::abs(kExpert.getEuropeCost()) * (GC.getDefineINT("MENFOLK_STUDY_PRICE_PERCENT") + 10 * kExpert.NBMOD_GetTeachLevel()) / 100;
 	iPrice = iPrice * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent() / 100;
 	iPrice = iPrice * (isConvert(kUnit) ? PRICE_CONVERT : (kUnit.getUnitInfo().getStudentWeight() >= 1000 ? 100 : PRICE_SLOW)) / 100;
+	if (isClergy(eExpert) && CvChurchNames::getChurch(kPlayer.getID()) == CvChurchNames::CHURCH_MONASTIC)
+	{
+		iPrice = iPrice * (100 - CvHeritage::getClergyDiscount(kUnit)) / 100; // the Kongo had its own bishop
+	}
 	return std::max(10, (iPrice + 5) / 10 * 10);
 }
 

@@ -538,6 +538,15 @@
 	<ElementType name="iTradeModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iForestWorkModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iPayDiscount" content="textOnly" dt:type="int"/>
+	<ElementType name="iClergyDiscount" content="textOnly" dt:type="int"/>
+	<ElementType name="CarrierType" content="textOnly"/>
+	<ElementType name="Carrier" content="eltOnly">
+		<element type="CarrierType"/>
+		<element type="iWeight"/>
+	</ElementType>
+	<ElementType name="Carriers" content="eltOnly">
+		<element type="Carrier" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="HeritageType" content="textOnly"/>
 	<ElementType name="BuildingWishes" content="eltOnly">
 		<element type="BuildingClassType" minOccurs="0" maxOccurs="*"/>
@@ -552,6 +561,8 @@
 		<element type="iTradeModifier" minOccurs="0"/>
 		<element type="iForestWorkModifier" minOccurs="0"/>
 		<element type="iPayDiscount" minOccurs="0"/>
+		<element type="iClergyDiscount" minOccurs="0"/>
+		<element type="Carriers" minOccurs="0"/>
 		<element type="YieldModifiers" minOccurs="0"/>
 		<element type="BuildingWishes" minOccurs="0"/>
 	</ElementType>

@@ -132,6 +132,7 @@ public:
 	void openColonySkills();
 	std::wstring getColonySkillsHelp();
 	CyUnit* getStudent(int iIndex, bool bChurch);
+	bool isBeachPersonForSale(int iPlace);
 	void setSeaPlace(int iX, int iY, std::wstring szName);
 	void setGold(int iNewValue);
 	void changeGold(int iChange);

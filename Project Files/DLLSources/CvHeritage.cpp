@@ -17,7 +17,7 @@
 
 struct HeritageInfo
 {
-	HeritageInfo() : iCivilization(NO_CIVILIZATION), iWeight(0), iYear(0), iMoreWeight(0), iMoreYear(0), iTrade(0), iForestWork(0), iPayDiscount(0) {}
+	HeritageInfo() : iCivilization(NO_CIVILIZATION), iWeight(0), iYear(0), iMoreWeight(0), iMoreYear(0), iTrade(0), iForestWork(0), iPayDiscount(0), iClergyDiscount(0) {}
 
 	CvString szType;
 	CvString szText; // the people, + _ONE: one of them
@@ -30,6 +30,9 @@ struct HeritageInfo
 	int iTrade; // percent, domestic market
 	int iForestWork; // percent
 	int iPayDiscount;
+	int iClergyDiscount;
+	std::vector< std::pair<CvString, int> > aszCarriers; // only of Africans: the weight among those a nation carries, instead of iWeight
+	std::vector< std::pair<int, int> > aiCarriers;
 	std::vector< std::pair<CvString, int> > aszYields;
 	std::vector<CvString> aszWishes;
 	std::vector< std::pair<int, int> > aiYields; // of aszYields and aszWishes what exists
@@ -47,7 +50,12 @@ static const HeritageInfo& getInfo(int iHeritage)
 		for (size_t i = 0; i < s_aHeritages.size(); ++i)
 		{
 			HeritageInfo& kInfo = s_aHeritages[i];
-			kInfo.iCivilization = GC.getInfoTypeForString(kInfo.szCivilization.c_str(), true);
+			kInfo.iCivilization = kInfo.aszCarriers.empty() ? GC.getInfoTypeForString(kInfo.szCivilization.c_str(), true) : NO_CIVILIZATION;
+			kInfo.aiCarriers.clear();
+			for (size_t j = 0; j < kInfo.aszCarriers.size(); ++j)
+			{
+				kInfo.aiCarriers.push_back(std::make_pair(GC.getInfoTypeForString(kInfo.aszCarriers[j].first.c_str(), true), kInfo.aszCarriers[j].second));
+			}
 			kInfo.aiYields.clear();
 			for (size_t j = 0; j < kInfo.aszYields.size(); ++j)
 			{
@@ -107,6 +115,23 @@ void CvHeritage::readXML(CvXMLLoadUtility* pXML, const char* szCivilization)
 			pXML->GetChildXmlValByName(&kInfo.iTrade, "iTradeModifier");
 			pXML->GetChildXmlValByName(&kInfo.iForestWork, "iForestWorkModifier");
 			pXML->GetChildXmlValByName(&kInfo.iPayDiscount, "iPayDiscount");
+			pXML->GetChildXmlValByName(&kInfo.iClergyDiscount, "iClergyDiscount");
+			if (pInterface->SetToChildByTagName(pXML->GetXML(), "Carriers"))
+			{
+				if (pInterface->SetToChildByTagName(pXML->GetXML(), "Carrier"))
+				{
+					do
+					{
+						int iWeight = 0;
+						pXML->GetChildXmlValByName(szVal, "CarrierType");
+						pXML->GetChildXmlValByName(&iWeight, "iWeight");
+						kInfo.aszCarriers.push_back(std::make_pair(CvString(szVal), iWeight));
+					}
+					while (pInterface->LocateNextSiblingNodeByTagName(pXML->GetXML(), "Carrier"));
+					pInterface->SetToParent(pXML->GetXML());
+				}
+				pInterface->SetToParent(pXML->GetXML());
+			}
 			if (pInterface->SetToChildByTagName(pXML->GetXML(), "YieldModifiers"))
 			{
 				if (pInterface->SetToChildByTagName(pXML->GetXML(), "YieldModifier"))
@@ -190,6 +215,14 @@ void CvHeritage::setSaveNames(std::vector<CvWString> aszNames)
 int CvHeritage::fromSave(int iHeritage)
 {
 	return iHeritage < 0 || iHeritage >= FOREIGN_NATION ? iHeritage : iHeritage < static_cast<int>(s_aiSaved.size()) ? s_aiSaved[iHeritage] : NO_HERITAGE;
+}
+
+void CvHeritage::convertSavedPeople(std::vector<int>& aiPeople)
+{
+	for (size_t i = 0; i < aiPeople.size(); ++i)
+	{
+		aiPeople[i] = fromSave(aiPeople[i]);
+	}
 }
 
 // what a colony remembers: moods and turns of all heritages first, then the rest, which has not changed
@@ -303,13 +336,19 @@ static CvWString getHeritageText(int iHeritage, const char* szSuffix, int iData1
 	return gDLL->getText(CvString::format("%s%s", getInfo(iHeritage).szText.c_str(), szSuffix).c_str(), iData1, iData2);
 }
 
-static void countPeople(const CvCity& kCity, int aiCount[CvHeritage::NUM_HERITAGES])
+static bool isEnslaved(const CvUnit& kUnit)
+{
+	return kUnit.getUnitClassType() == GLOBAL_DEFINE_UNITCLASS_AFRICAN_SLAVE || kUnit.getUnitClassType() == GLOBAL_DEFINE_UNITCLASS_NATIVE_SLAVE;
+}
+
+// bFree: only those who may ask for something
+static void countPeople(const CvCity& kCity, int aiCount[CvHeritage::NUM_HERITAGES], bool bFree = false)
 {
 	std::fill(aiCount, aiCount + CvHeritage::NUM_HERITAGES, 0);
 	for (int i = 0; i < kCity.getPopulation(); ++i)
 	{
 		const CvUnit* pUnit = kCity.getPopulationUnitByIndex(i);
-		if (pUnit != NULL && pUnit->getHeritage() >= 0 && pUnit->getHeritage() < CvHeritage::NUM_HERITAGES)
+		if (pUnit != NULL && pUnit->getHeritage() >= 0 && pUnit->getHeritage() < CvHeritage::NUM_HERITAGES && !(bFree && isEnslaved(*pUnit)))
 		{
 			++aiCount[pUnit->getHeritage()];
 		}
@@ -423,14 +462,65 @@ static int getWave(PlayerTypes ePlayer)
 	return pick(aiWeights, uiHash % iTotal);
 }
 
+bool CvHeritage::isAfrican(int iHeritage)
+{
+	return !getInfo(iHeritage).aszCarriers.empty();
+}
+
+// one of those the ships of the player's nation carry these years
+static int chooseAfrican(PlayerTypes ePlayer)
+{
+	const CivilizationTypes eCivilization = GET_PLAYER(ePlayer).getCivilizationType();
+	const int iYear = GC.getGameINLINE().getGameTurnYear();
+	int aiWeights[CvHeritage::NUM_HERITAGES] = { 0 };
+	int iTotal = 0;
+	for (int i = 0; i < CvHeritage::NUM_HERITAGES; ++i)
+	{
+		const HeritageInfo& kInfo = getInfo(i);
+		if (kInfo.aiCarriers.empty() || iYear < kInfo.iYear)
+		{
+			continue;
+		}
+		int iWeight = kInfo.iWeight;
+		for (size_t j = 0; j < kInfo.aiCarriers.size(); ++j)
+		{
+			if (kInfo.aiCarriers[j].first == eCivilization)
+			{
+				iWeight = kInfo.aiCarriers[j].second;
+			}
+		}
+		aiWeights[i] = std::max(0, iWeight + (iYear >= kInfo.iMoreYear ? kInfo.iMoreWeight : 0));
+		iTotal += aiWeights[i];
+	}
+	return iTotal > 0 ? pick(aiWeights, GC.getGameINLINE().getSorenRandNum(iTotal, "Menfolk African heritage")) : CvHeritage::NO_HERITAGE;
+}
+
+// a European from across the sea
+static int chooseArrival(PlayerTypes ePlayer)
+{
+	const int iLetters = getLetters(ePlayer);
+	if (iLetters != CvHeritage::NO_HERITAGE)
+	{
+		return iLetters;
+	}
+	if (GC.getGameINLINE().getSorenRandNum(100, "Menfolk heritage wave") < WAVE_PERCENT)
+	{
+		return getWave(ePlayer);
+	}
+	int aiWeights[CvHeritage::NUM_HERITAGES];
+	const int iTotal = getArrivals(ePlayer, aiWeights);
+	return iTotal > 0 ? pick(aiWeights, GC.getGameINLINE().getSorenRandNum(iTotal, "Menfolk heritage")) : CvHeritage::NO_HERITAGE;
+}
+
 // (a new unit is not on the map yet)
 void CvHeritage::assign(CvUnit& kUnit, const CvPlot* pPlot)
 {
-	if (kUnit.getEthnicity() != ETHNICITY_EUROPEAN || !hasHeritages(kUnit.getOwnerINLINE()))
+	const bool bAfrican = kUnit.getEthnicity() == ETHNICITY_AFRICAN;
+	if ((kUnit.getEthnicity() != ETHNICITY_EUROPEAN && !bAfrican) || !hasHeritages(kUnit.getOwnerINLINE()))
 	{
 		return;
 	}
-	if (kUnit.getCharacter() == CHARACTER_UNKNOWN)
+	if (!bAfrican && kUnit.getCharacter() == CHARACTER_UNKNOWN)
 	{
 		int iRand = GC.getGameINLINE().getSorenRandNum(100, "Menfolk character") - GC.getDefineINT("MENFOLK_CHARACTER_PERCENT");
 		kUnit.setCharacter(CHARACTER_NONE);
@@ -448,32 +538,137 @@ void CvHeritage::assign(CvUnit& kUnit, const CvPlot* pPlot)
 	int aiWeights[NUM_HERITAGES] = { 0 };
 	int iTotal = 0;
 	const CvCity* pCity = pPlot != NULL ? pPlot->getPlotCity() : NULL;
-	if (pCity != NULL && pCity->getOwnerINLINE() == kUnit.getOwnerINLINE())
+	if (pCity != NULL && pCity->getOwnerINLINE() == kUnit.getOwnerINLINE() && !(bAfrican && isEnslaved(kUnit))) // (those are bought, not born there)
 	{
 		countPeople(*pCity, aiWeights);
 		for (int i = 0; i < NUM_HERITAGES; ++i)
 		{
+			if (isAfrican(i) != bAfrican)
+			{
+				aiWeights[i] = 0;
+			}
 			iTotal += aiWeights[i];
 		}
 	}
 	if (iTotal == 0) // from across the sea
 	{
-		kUnit.setHeritage(getLetters(kUnit.getOwnerINLINE()));
-		if (kUnit.getHeritage() != NO_HERITAGE)
-		{
-			return;
-		}
-		if (GC.getGameINLINE().getSorenRandNum(100, "Menfolk heritage wave") < WAVE_PERCENT)
-		{
-			kUnit.setHeritage(getWave(kUnit.getOwnerINLINE()));
-			return;
-		}
-		iTotal = getArrivals(kUnit.getOwnerINLINE(), aiWeights);
+		kUnit.setHeritage(bAfrican ? chooseAfrican(kUnit.getOwnerINLINE()) : chooseArrival(kUnit.getOwnerINLINE()));
+		return;
 	}
-	if (iTotal > 0)
+	kUnit.setHeritage(pick(aiWeights, GC.getGameINLINE().getSorenRandNum(iTotal, "Menfolk heritage")));
+}
+
+// ---- who waits on the dock of Europe and on the beach of Africa ----
+
+static const int BEACH_CHANGE_PERCENT = 8; // each turn, for each of the places
+
+static void fillDock(CvPlayer& kPlayer)
+{
+	if (!kPlayer.isHuman() || !hasHeritages(kPlayer.getID()))
 	{
-		kUnit.setHeritage(pick(aiWeights, GC.getGameINLINE().getSorenRandNum(iTotal, "Menfolk heritage")));
+		return;
 	}
+	kPlayer.m_aiDocksHeritage.resize(kPlayer.CivEffect().getNumUnitsOnDock(), CvHeritage::NO_HERITAGE);
+	for (size_t i = 0; i < kPlayer.m_aiDocksHeritage.size(); ++i)
+	{
+		const UnitTypes eUnit = kPlayer.getDocksNextUnit(i);
+		if (kPlayer.m_aiDocksHeritage[i] == CvHeritage::NO_HERITAGE && eUnit != NO_UNIT && GC.getUnitInfo(eUnit).getEthnicity() == ETHNICITY_EUROPEAN)
+		{
+			kPlayer.m_aiDocksHeritage[i] = chooseArrival(kPlayer.getID());
+		}
+	}
+}
+
+void CvHeritage::removeDock(CvPlayer& kPlayer, int iIndex)
+{
+	if (iIndex >= 0 && iIndex < static_cast<int>(kPlayer.m_aiDocksHeritage.size()))
+	{
+		kPlayer.m_aiDocksHeritage.erase(kPlayer.m_aiDocksHeritage.begin() + iIndex);
+	}
+}
+
+void CvHeritage::leaveDock(CvPlayer& kPlayer, int iIndex, CvUnit* pUnit)
+{
+	if (iIndex >= 0 && iIndex < static_cast<int>(kPlayer.m_aiDocksHeritage.size()))
+	{
+		int& iHeritage = kPlayer.m_aiDocksHeritage[iIndex];
+		if (iHeritage != NO_HERITAGE && pUnit != NULL && pUnit->getEthnicity() == ETHNICITY_EUROPEAN)
+		{
+			pUnit->setHeritage(iHeritage);
+		}
+		iHeritage = NO_HERITAGE;
+		fillDock(kPlayer);
+	}
+}
+
+CvWString CvHeritage::getOneName(int iHeritage)
+{
+	return !getInfo(iHeritage).szText.empty() ? getHeritageText(iHeritage, "_ONE") : CvWString();
+}
+
+CvWString CvHeritage::getDockHelp(const CvPlayer& kPlayer, int iIndex)
+{
+	const int iHeritage = iIndex >= 0 && iIndex < static_cast<int>(kPlayer.m_aiDocksHeritage.size()) ? kPlayer.m_aiDocksHeritage[iIndex] : NO_HERITAGE;
+	const CvWString szName = getOneName(iHeritage);
+	return szName.empty() ? szName : gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_ETHNICITY", szName.GetCString());
+}
+
+static void fillBeach(CvPlayer& kPlayer)
+{
+	if (!kPlayer.isHuman() || !hasHeritages(kPlayer.getID()))
+	{
+		return;
+	}
+	kPlayer.m_aiBeachHeritage.resize(CvHeritage::NUM_BEACH_PLACES, CvHeritage::NO_HERITAGE);
+	for (int i = 0; i < CvHeritage::NUM_BEACH_PLACES; ++i)
+	{
+		if (kPlayer.m_aiBeachHeritage[i] == CvHeritage::NO_HERITAGE)
+		{
+			kPlayer.m_aiBeachHeritage[i] = chooseAfrican(kPlayer.getID());
+		}
+	}
+}
+
+UnitTypes CvHeritage::getBeachUnit(const CvPlayer& kPlayer)
+{
+	return kPlayer.getUnitType(GLOBAL_DEFINE_UNITCLASS_AFRICAN_SLAVE);
+}
+
+bool CvHeritage::isForSale(const CvPlayer& kPlayer, int iPlace)
+{
+	const UnitTypes eUnit = getBeachUnit(kPlayer);
+	return iPlace >= 0 && iPlace < static_cast<int>(kPlayer.m_aiBeachHeritage.size()) && isAfrican(kPlayer.m_aiBeachHeritage[iPlace])
+		&& eUnit != NO_UNIT && kPlayer.canTradeWithAfrica() && kPlayer.getAfricaUnitBuyPrice(eUnit) >= 0;
+}
+
+CvWString CvHeritage::getBeachHelp(const CvPlayer& kPlayer, int iPlace)
+{
+	if (!isForSale(kPlayer, iPlace))
+	{
+		return CvWString();
+	}
+	const UnitTypes eUnit = getBeachUnit(kPlayer);
+	const int iHeritage = kPlayer.m_aiBeachHeritage[iPlace];
+	CvWString szText = GC.getUnitInfo(eUnit).getDescription();
+	szText += L"\n" + gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_ETHNICITY", getOneName(iHeritage).GetCString());
+	szText += L"\n" + getHeritageText(iHeritage, "_HOME");
+	szText += L"\n" + gDLL->getText("TXT_KEY_MISC_HURRY_GOLD", kPlayer.getAfricaUnitBuyPrice(eUnit));
+	return szText;
+}
+
+void CvHeritage::leaveBeach(CvPlayer& kPlayer, int iPlace, CvUnit& kUnit)
+{
+	if (iPlace >= 0 && iPlace < static_cast<int>(kPlayer.m_aiBeachHeritage.size()) && isAfrican(kPlayer.m_aiBeachHeritage[iPlace]))
+	{
+		kUnit.setHeritage(kPlayer.m_aiBeachHeritage[iPlace]);
+		kPlayer.m_aiBeachHeritage[iPlace] = NO_HERITAGE;
+		fillBeach(kPlayer);
+	}
+}
+
+int CvHeritage::getClergyDiscount(const CvUnit& kUnit)
+{
+	return getInfo(kUnit.getHeritage()).iClergyDiscount;
 }
 
 void CvHeritage::inherit(CvUnit& kUnit, const CvUnit& kFrom)
@@ -621,7 +816,7 @@ static int getMoodModifier(const CvCity& kCity, YieldTypes eYield)
 		{
 			continue;
 		}
-		int iMood = bAny ? aiMoods[pUnit->getHeritage()] : 0;
+		int iMood = bAny && !isEnslaved(*pUnit) ? aiMoods[pUnit->getHeritage()] : 0; // (nobody promised them anything)
 		if (iMood < 0 && iMood > MOOD_BROKEN && pUnit->getCharacter() == CvHeritage::CHARACTER_NONCONFORMIST)
 		{
 			iMood = 0; // does not care what the others wanted
@@ -818,7 +1013,7 @@ static void ask(const CvCity& kCity)
 static bool createDemand(CvCity& kCity)
 {
 	int aiCount[CvHeritage::NUM_HERITAGES];
-	countPeople(kCity, aiCount);
+	countPeople(kCity, aiCount, true);
 	int iFound = 0;
 	BuildingTypes eFirst = NO_BUILDING;
 	while (iFound < 2)
@@ -892,7 +1087,7 @@ static void leave(CvCity& kCity, int iHeritage)
 	for (int i = kCity.getPopulation() - 1; i >= 0; --i)
 	{
 		CvUnit* pLoopUnit = kCity.getPopulationUnitByIndex(i);
-		if (pLoopUnit != NULL && pLoopUnit->getHeritage() == iHeritage && pLoopUnit->canHaveProfession(eProfession, false))
+		if (pLoopUnit != NULL && pLoopUnit->getHeritage() == iHeritage && !isEnslaved(*pLoopUnit) && pLoopUnit->canHaveProfession(eProfession, false))
 		{
 			const int iRank = pLoopUnit->getCharacter() == CvHeritage::CHARACTER_SEPARATIST ? 2 : pLoopUnit->getCharacter() == CvHeritage::CHARACTER_LOYALIST ? 0 : 1;
 			if (iRank > iBestRank)
@@ -955,7 +1150,7 @@ static void doDrift(CvCity& kCity)
 	{
 		CvUnit* pUnit = kCity.getPopulationUnitByIndex(i);
 		if (pUnit != NULL && pUnit->getHeritage() >= 0 && pUnit->getHeritage() < CvHeritage::NUM_HERITAGES && apBest[pUnit->getHeritage()] != NULL
-			&& pUnit->getCharacter() != CvHeritage::CHARACTER_NONCONFORMIST && !pUnit->isColonistLocked() && pUnit->canHaveProfession(eProfession, false))
+			&& pUnit->getCharacter() != CvHeritage::CHARACTER_NONCONFORMIST && !isEnslaved(*pUnit) && !pUnit->isColonistLocked() && pUnit->canHaveProfession(eProfession, false))
 		{
 			apUnits.push_back(pUnit);
 		}
@@ -988,7 +1183,7 @@ static void doClan(CvCity& kCity)
 			for (int i = 0; i < kCity.getPopulation() && pLeader == NULL; ++i)
 			{
 				CvUnit* pUnit = kCity.getPopulationUnitByIndex(i);
-				if (pUnit != NULL && pUnit->getHeritage() == iMajority && pUnit->getCharacter() == CvHeritage::CHARACTER_NONE)
+				if (pUnit != NULL && pUnit->getHeritage() == iMajority && !isEnslaved(*pUnit) && (pUnit->getCharacter() == CvHeritage::CHARACTER_NONE || CvHeritage::isAfrican(iMajority)))
 				{
 					pUnit->setCharacter(CvHeritage::CHARACTER_CLANNISH);
 					pLeader = pUnit;
@@ -1081,8 +1276,17 @@ void CvHeritage::doPlayerTurn(PlayerTypes ePlayer)
 			gDLL->UI().addPlayerMessage(ePlayer, true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_WAVE", szName.GetCString()), NULL, MESSAGE_TYPE_MAJOR_EVENT);
 		}
 	}
-	// those of games that began without it
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	fillDock(kPlayer);
+	for (size_t i = 0; i < kPlayer.m_aiBeachHeritage.size() && kPlayer.isHuman(); ++i)
+	{
+		if (GC.getGameINLINE().getSorenRandNum(100, "Menfolk beach") < BEACH_CHANGE_PERCENT)
+		{
+			kPlayer.m_aiBeachHeritage[i] = NO_HERITAGE; // sold to somebody else
+		}
+	}
+	fillBeach(kPlayer);
+	// those of games that began without it
 	int iLoop;
 	for (CvUnit* pUnit = kPlayer.firstUnit(&iLoop); pUnit != NULL; pUnit = kPlayer.nextUnit(&iLoop))
 	{
@@ -1234,7 +1438,7 @@ bool CvHeritage::launchPopup(CvPopup* pPopup, const CvCity* pCity)
 	CvDLLInterfaceIFaceBase* pInterface = gDLL->getInterfaceIFace();
 	CvWString szBody;
 	int aiCount[NUM_HERITAGES];
-	countPeople(*pCity, aiCount);
+	countPeople(*pCity, aiCount, true);
 	int aiHeritages[2];
 	BuildingTypes aeBuildings[2];
 	for (int i = 0; i < 2; ++i)

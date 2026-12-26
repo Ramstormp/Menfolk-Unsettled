@@ -83,6 +83,7 @@ class CvAfricaScreen:
 		self.SectorNames = dict([(0, 'NFrigid'), (1, 'NTemperate'), (2, 'NTropic'), (3, 'STropic'), (4, 'STemperate'), (5, 'SFrigid')])
 		# R&R, vetiarvind, Navigation Sectors - END
 
+		self.BEACH = 102 # Menfolk: CvHeritage::WIDGET_DATA_BEACH
 		self.bBookIntro, self.bBookOutro = False, False
 		self.show_tax_details = -1  # 0 - always hide details, 1 - always show details , -1 show iff No Hidden Variable is set
 	
@@ -602,6 +603,17 @@ class CvAfricaScreen:
 		#		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary END
 		#		iX += self.RECRUIT_W
 				
+		# Menfolk: four people for sale on the beach, each with a heritage (see CvHeritage)
+		iX = self.RECRUIT_X
+		for i in range(4):
+			szPerson = "BeachPerson" + str(i)
+			if player.isBeachPersonForSale(i):
+				iSlave = UnitTypes.UNIT_AFRICAN_SLAVE
+				screen.addUnitGraphicGFC(szPerson, iSlave, gc.getUnitInfo(iSlave).getDefaultProfession(), iX, self.RECRUIT_Y, self.RECRUIT_W, self.RECRUIT_H, WidgetTypes.WIDGET_CITY_VIEW, self.BEACH, i, 0, 0, 1.0, False)
+			else:
+				screen.deleteWidget(szPerson)
+			iX += self.RECRUIT_W
+
 		#Trade messages
 		iLastFailed = -1
 		
@@ -750,7 +762,7 @@ class CvAfricaScreen:
 				self.drawContents()
 				return 0
 
-			if (inputClass.getButtonType() == WidgetTypes.WIDGET_PLAYER_HURRY):
+			if (inputClass.getButtonType() == WidgetTypes.WIDGET_PLAYER_HURRY or inputClass.getButtonType() == WidgetTypes.WIDGET_CITY_VIEW):
 				self.setSound(UNIT_SOUND_SELECT)
 
 			if (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL):

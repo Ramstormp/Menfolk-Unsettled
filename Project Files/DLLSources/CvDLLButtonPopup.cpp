@@ -1180,6 +1180,15 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 		{
 			gDLL->sendPlayerAction(GC.getGameINLINE().getActivePlayer(), PLAYER_ACTION_BUY_AFRICA_UNIT, pPopupReturn->getButtonClicked(), -1, -1);
 		}
+		else if (pPopupReturn->getButtonClicked() > GC.getNumUnitInfos()) // Menfolk: one of the people on the beach
+		{
+			const CvPlayer& kPlayer = GET_PLAYER(GC.getGameINLINE().getActivePlayer());
+			const int iPlace = pPopupReturn->getButtonClicked() - GC.getNumUnitInfos() - 1;
+			if (CvHeritage::isForSale(kPlayer, iPlace))
+			{
+				gDLL->sendPlayerAction(kPlayer.getID(), PLAYER_ACTION_BUY_AFRICA_UNIT, CvHeritage::getBeachUnit(kPlayer), iPlace, -1);
+			}
+		}
 		break;
 	/*************************************/
 
@@ -3741,6 +3750,21 @@ namespace
 			for (size_t i = 0; i < aEntries.size(); ++i)
 			{
 				const UnitTypes eUnit = aEntries[i].second;
+				if (ePopup == BUTTONPOPUP_PURCHASE_AFRICA_UNIT && eUnit == CvHeritage::getBeachUnit(kPlayer) && CvHeritage::isForSale(kPlayer, 0))
+				{
+					// those who stand on the beach, each with the heritage
+					for (int iPlace = 0; iPlace < CvHeritage::NUM_BEACH_PLACES; ++iPlace)
+					{
+						if (CvHeritage::isForSale(kPlayer, iPlace))
+						{
+							CvWString szPerson = GC.getUnitInfo(eUnit).getDescription();
+							szPerson += L", " + CvHeritage::getOneName(kPlayer.m_aiBeachHeritage[iPlace]);
+							gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_EUROPE_UNIT_BUY_PRICE", szPerson.GetCString(), getBuyPrice(kPlayer, eUnit, ePopup)),
+								kPlayer.getUnitButton(eUnit), GC.getNumUnitInfos() + 1 + iPlace, WIDGET_PEDIA_JUMP_TO_UNIT, eUnit, 1);
+						}
+					}
+					continue;
+				}
 				const CvWString szText = gDLL->getText("TXT_KEY_EUROPE_UNIT_BUY_PRICE", GC.getUnitInfo(eUnit).getTextKeyWide(), getBuyPrice(kPlayer, eUnit, ePopup));
 				gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szText, kPlayer.getUnitButton(eUnit), eUnit, WIDGET_PEDIA_JUMP_TO_UNIT, eUnit, 1);
 			}

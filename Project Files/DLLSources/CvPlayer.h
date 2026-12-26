@@ -831,7 +831,9 @@ public:
 	/*** TRIANGLETRADE 10/24/08 by DPII ***/
 	void sellYieldUnitToAfrica(CvUnit* pUnit, int iAmount, int iCommission);
 	int getAfricaUnitBuyPrice(UnitTypes eUnit) const;
-	CvUnit* buyAfricaUnit(UnitTypes eUnit, int iPriceModifier);
+	CvUnit* buyAfricaUnit(UnitTypes eUnit, int iPriceModifier, int iBeachPlace = -1); // Menfolk: one of the people on the beach (CvHeritage)
+	std::vector<int> m_aiDocksHeritage; // of m_aDocksNextUnits (CvHeritage), human players only
+	std::vector<int> m_aiBeachHeritage; // people for sale in Africa
 	/**************************************/
 	// R&R, ray, Africa
 	int getYieldAfricaSellPrice(YieldTypes eYield) const;

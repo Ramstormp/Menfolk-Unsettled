@@ -7,6 +7,8 @@ class CvXMLLoadUtility;
 // Every European colonist has a heritage for life (CvUnit::getHeritage), a child takes after the people of the colony it is born in.
 // The largest group of a colony, if it is a third of it or more, gives it a bonus, and now and then the two largest groups each want a building:
 // the player promises one of them, or refuses both. A pleased group makes more of what it works on, a refused one less, and after a broken promise somebody leaves.
+// The Africans have theirs too: their peoples are listed with the barbarians in that file, and which of them came depends on the nation that carried them
+// and on the year. They keep it in bondage, in flight and in freedom. The enslaved ask for no building and lead no clan, the freed do.
 // If one of the largest group is Clannish the colony is the clan town of that group and he leads it, as long as he lives there: a larger bonus and
 // more of the same people from across the sea, but what they are promised and refused counts more, and the others move away one by one.
 // The other numbers are in GlobalDefinesAlt.xml (MENFOLK_HERITAGE_..., MENFOLK_CLAN_...).
@@ -33,6 +35,12 @@ public:
 		CHARACTER_SEPARATIST, // against both: a small colony without a church
 		CHARACTER_CLANNISH, // his own people before both: a colony where they lead, and he leads them
 		NUM_CHARACTERS,
+	};
+
+	enum
+	{
+		NUM_BEACH_PLACES = 4, // people for sale on the beach of Africa
+		WIDGET_DATA_BEACH = 102, // of WIDGET_CITY_VIEW, with the place (see CvAfricaScreen.py; the others are in CvUniversity)
 	};
 
 	enum MajorityTypes // (other values of CvCity::getHeritageMajority)
@@ -69,6 +77,20 @@ public:
 	static PlayerTypes getTribe(const CvUnit& kUnit);
 	static void findTribe(CvUnit& kUnit); // if it is not known
 	static int getMissionBonus(const CvUnit& kUnit, PlayerTypes eTribe); // percent, of a native priest among the own people
+	static bool isAfrican(int iHeritage);
+	static CvWString getOneName(int iHeritage); // one of the people: Finn
+	static int getClergyDiscount(const CvUnit& kUnit); // percent, of the price of a priest's studies
+
+	// who waits in Europe and in Africa (of human players)
+	static void removeDock(CvPlayer& kPlayer, int iIndex); // CvPlayer::m_aDocksNextUnits lost that one
+	static void leaveDock(CvPlayer& kPlayer, int iIndex, CvUnit* pUnit); // he became pUnit, and another one waits in his place
+	static CvWString getDockHelp(const CvPlayer& kPlayer, int iIndex);
+	static bool isForSale(const CvPlayer& kPlayer, int iPlace);
+	static UnitTypes getBeachUnit(const CvPlayer& kPlayer);
+	static CvWString getBeachHelp(const CvPlayer& kPlayer, int iPlace);
+	static void leaveBeach(CvPlayer& kPlayer, int iPlace, CvUnit& kUnit);
+	static void convertSavedPeople(std::vector<int>& aiPeople);
+
 	static void setNation(CvUnit& kUnit, PlayerTypes eFrom); // came from the colonies of that player
 	static CvWString getName(int iHeritage); // the people: Finns
 	static CvWString getMajorityName(const CvCity& kCity); // empty: no majority

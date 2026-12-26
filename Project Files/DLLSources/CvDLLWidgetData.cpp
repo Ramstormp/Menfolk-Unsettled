@@ -354,6 +354,7 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, const CvWidgetDataStr
 		{
 		case CvUniversity::WIDGET_DATA:
 		case CvUniversity::WIDGET_DATA_CHURCH: szBuffer.append(CvUniversity::getHelp(GET_PLAYER(GC.getGameINLINE().getActivePlayer()), widgetDataStruct.m_iData1 == CvUniversity::WIDGET_DATA_CHURCH)); break;
+		case CvHeritage::WIDGET_DATA_BEACH: szBuffer.append(CvHeritage::getBeachHelp(GET_PLAYER(GC.getGameINLINE().getActivePlayer()), widgetDataStruct.m_iData2)); break;
 		case 0: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_BUILDINGS_HELP")); break;
 		case 1: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_LAND_HELP")); break;
 		case 2: szBuffer.append(gDLL->getText("TXT_KEY_CITY_VIEW_SHIPS_HELP")); break;
@@ -755,6 +756,15 @@ bool CvDLLWidgetData::executeAction(const CvWidgetDataStruct &widgetDataStruct)
 		if (widgetDataStruct.m_iData1 == CvUniversity::WIDGET_DATA || widgetDataStruct.m_iData1 == CvUniversity::WIDGET_DATA_CHURCH)
 		{
 			CvUniversity::openPopup(GC.getGameINLINE().getActivePlayer(), -1, widgetDataStruct.m_iData1 == CvUniversity::WIDGET_DATA_CHURCH);
+			break;
+		}
+		if (widgetDataStruct.m_iData1 == CvHeritage::WIDGET_DATA_BEACH)
+		{
+			const CvPlayer& kPlayer = GET_PLAYER(GC.getGameINLINE().getActivePlayer());
+			if (CvHeritage::isForSale(kPlayer, widgetDataStruct.m_iData2))
+			{
+				gDLL->sendPlayerAction(kPlayer.getID(), PLAYER_ACTION_BUY_AFRICA_UNIT, CvHeritage::getBeachUnit(kPlayer), widgetDataStruct.m_iData2, -1);
+			}
 			break;
 		}
 		if (widgetDataStruct.m_iData1 >= 10)
@@ -2187,6 +2197,17 @@ void CvDLLWidgetData::parsePlayerHurryHelp(const CvWidgetDataStruct &widgetDataS
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HURRY_GOLD", iHurryGold));
+	}
+
+	// Menfolk: where the immigrant comes from
+	if (GC.getHurryInfo(eHurry).getGoldPerCross() > 0)
+	{
+		const CvWString szHeritage = CvHeritage::getDockHelp(kPlayer, widgetDataStruct.m_iData2);
+		if (!szHeritage.empty())
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(szHeritage);
+		}
 	}
 }
 

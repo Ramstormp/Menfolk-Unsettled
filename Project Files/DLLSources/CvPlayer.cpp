@@ -540,6 +540,7 @@ void CvPlayer::verifyImmigration()
 			if (eUnit != NO_UNIT && (!CivEffect().canUseUnit(eUnit) || !CivEffect().canUseImmigrant(eUnit) || !isUnitWithinGameYearWindow(eUnit)))
 			{
 				m_aDocksNextUnits.erase(m_aDocksNextUnits.begin() + i);
+				CvHeritage::removeDock(*this, i); // Menfolk
 				--i; // compensate for ++i as next iteration needs to use the same value for i
 			}
 		}
@@ -4434,6 +4435,10 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 					//victimPlayer.m_aDocksNextUnits[randomUnitSelectOnDock] = victimPlayer.pickBestImmigrant(); // change unit waiting on dock for victim
 
 					CvUnit* pUnit = kPlayer.initEuropeUnit(eBestUnit); // init unit for human player
+					if (pUnit != NULL)
+					{
+						CvHeritage::setNation(*pUnit, victimPlayer.getID()); // Menfolk
+					}
 
 					// add message for human player
 					CvWString szBuffer;
@@ -5781,6 +5786,7 @@ int CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 			{
 				m_aDocksNextUnits[randomUnitSelectOnDock] = pickBestImmigrant();
 				CvUnit* pUnit = initEuropeUnit(eBestUnit);
+				CvHeritage::leaveDock(*this, randomUnitSelectOnDock, pUnit); // Menfolk
 
 				CvWString szBuffer;
 				szBuffer = gDLL->getText("TXT_KEY_NEW_IMMIGRANT_AVAILABLE_SHORT", GC.getCivilizationInfo(GET_PLAYER(getParent()).getCivilizationType()).getShortDescriptionKey(),  GC.getUnitInfo(eBestUnit).getTextKeyWide());
@@ -19590,7 +19596,7 @@ int CvPlayer::getAfricaUnitBuyPrice(UnitTypes eUnit) const
 	return iCost;
 }
 
-CvUnit* CvPlayer::buyAfricaUnit(UnitTypes eUnit, int iPriceModifier)
+CvUnit* CvPlayer::buyAfricaUnit(UnitTypes eUnit, int iPriceModifier, int iBeachPlace)
 {
 	FAssert(canTradeWithAfrica());
 	if (!canTradeWithAfrica())
@@ -19634,6 +19640,11 @@ CvUnit* CvPlayer::buyAfricaUnit(UnitTypes eUnit, int iPriceModifier)
 	else
 	{
 		pUnit = initAfricaUnit(eUnit);
+		if (pUnit != NULL && iBeachPlace >= 0 && eUnit == CvHeritage::getBeachUnit(*this)) // Menfolk
+		{
+			CvHeritage::leaveBeach(*this, iBeachPlace, *pUnit);
+			gDLL->getInterfaceIFace()->setDirty(AfricaScreen_DIRTY_BIT, true);
+		}
 	}
 
 	FAssert(NULL != pUnit);
@@ -20300,7 +20311,7 @@ void CvPlayer::doAction(PlayerActionTypes eAction, int iData1, int iData2, int i
 		break;
 	/*** TRIANGLETRADE 10/23/08 by DPII ***/
 	case PLAYER_ACTION_BUY_AFRICA_UNIT:
-		buyAfricaUnit((UnitTypes) iData1, 100);
+		buyAfricaUnit((UnitTypes) iData1, 100, iData2); // Menfolk: + place on the beach, -1: any
 		break;
 	case PLAYER_ACTION_SELL_YIELD_UNIT_AFRICA:
 		sellYieldUnitToAfrica(getUnit(iData3), iData2, iData1);
@@ -21794,6 +21805,7 @@ void CvPlayer::doImmigrant(int iIndex, bool shortmessage)
 			setImmigrationThresholdMultiplier((getImmigrationThresholdMultiplier() * (100 + GC.getIMMIGRATION_THRESHOLD_INCREASE())) / 100);
 
 			CvUnit* pUnit = initEuropeUnit(eBestUnit);
+			CvHeritage::leaveDock(*this, iIndex, pUnit); // Menfolk
 
 			CvWString szBuffer;
 
@@ -23180,6 +23192,7 @@ void CvPlayer::doAIImmigrant(int iIndex)
 		{
 			m_aDocksNextUnits[iIndex] = pickBestImmigrant();
 			CvUnit* pUnit = initEuropeUnit(eBestUnit);
+			CvHeritage::leaveDock(*this, iIndex, pUnit); // Menfolk
 			CvWString szBuffer = gDLL->getText("TXT_KEY_NEW_IMMIGRANT_AVAILABLE", GC.getCivilizationInfo(GET_PLAYER(getParent()).getCivilizationType()).getShortDescriptionKey(),  GC.getUnitInfo(eBestUnit).getTextKeyWide());
 			gDLL->UI().addPlayerMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_INFO, GC.getUnitInfo(eBestUnit).getButton(), COLOR_UNIT_TEXT);
 			gDLL->getInterfaceIFace()->setDirty(EuropeScreen_DIRTY_BIT, true);
@@ -24647,6 +24660,7 @@ void CvPlayer::checkForStealingImmigrant()
 			{
 				m_aDocksNextUnits[randomUnitSelectOnDock] = pickBestImmigrant();
 				CvUnit* pUnit = initEuropeUnit(eBestUnit);
+				CvHeritage::leaveDock(*this, randomUnitSelectOnDock, pUnit); // Menfolk
 
 				//CvWString szBuffer;
 				//szBuffer = gDLL->getText("TXT_KEY_NEW_IMMIGRANT_AVAILABLE_SHORT", GC.getCivilizationInfo(GET_PLAYER(getParent()).getCivilizationType()).getShortDescriptionKey(),  GC.getUnitInfo(eBestUnit).getTextKeyWide());

@@ -846,7 +846,7 @@ public:
 	int getCustomHouseSellThreshold(YieldTypes eYield) const;
 	void setCustomHouseNeverSell(YieldTypes eYield, bool bNeverSell);
 	bool isCustomHouseNeverSell(YieldTypes eYield) const;
-	void createFleeingUnit(UnitTypes eUnit, bool bDefautAI); // WTP, ray, LbD Slaves Revolt and Free - START - adjusted to also have DefaultAI
+	CvUnit* createFleeingUnit(UnitTypes eUnit, bool bDefautAI); // WTP, ray, LbD Slaves Revolt and Free - START - adjusted to also have DefaultAI
 	// R&R, ray, finishing Custom House Screen END
 	// Teacher List - start - Nightinggale
 	int getOrderedStudents(UnitTypes eUnit);

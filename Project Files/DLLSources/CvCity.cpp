@@ -15011,7 +15011,11 @@ bool CvCity::LbD_try_revolt(CvUnit* convUnit, int base, int mod_crim, int mod_sl
 
 	// with true, we greate Unit with Default AI, otherwise it is AI_Flee
 	// Test um Bug zu finden
-	createFleeingUnit(GeneratedUnitType, true);
+	CvUnit* pRebel = createFleeingUnit(GeneratedUnitType, true);
+	if (pRebel != NULL)
+	{
+		CvHeritage::inherit(*pRebel, *convUnit); // Menfolk
+	}
 
 	//Unit is then simply destroyed
 	bool remove = removePopulationUnit(CREATE_ASSERT_DATA, convUnit, false, GC.getCivilizationInfo(GET_PLAYER(getOwnerINLINE()).getCivilizationType()).getDefaultProfession());
@@ -15716,11 +15720,11 @@ bool CvCity::isCustomHouseNeverSell(YieldTypes eYield) const
 
 // R&R, ray, Fleeing Units - START
 // WTP, ray, LbD Slaves Revolt and Free - START - adjusted to also have DefaultAI
-void CvCity::createFleeingUnit(UnitTypes eUnit, bool bDefaultAI)
+CvUnit* CvCity::createFleeingUnit(UnitTypes eUnit, bool bDefaultAI)
 {
 	if (GC.getGameINLINE().getBarbarianPlayer() == NO_PLAYER)
     {
-        return;
+        return NULL;
     }
 
 	CvPlayer& barbarianPlayer = GET_PLAYER(GC.getGameINLINE().getBarbarianPlayer());
@@ -15754,14 +15758,15 @@ void CvCity::createFleeingUnit(UnitTypes eUnit, bool bDefaultAI)
 		// Fleeing AI
 		if (bDefaultAI == false)
 		{
-			barbarianPlayer.initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), UNITAI_FLEEING);
+			return barbarianPlayer.initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), UNITAI_FLEEING);
 		}
 		//Default AI
 		else
 		{
-			barbarianPlayer.initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), NO_UNITAI);
+			return barbarianPlayer.initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), NO_UNITAI);
 		}
 	}
+	return NULL;
 }
 // R&R, ray, Fleeing Units - END
 

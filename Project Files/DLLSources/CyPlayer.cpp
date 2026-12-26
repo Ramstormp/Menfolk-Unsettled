@@ -3,6 +3,7 @@
 //
 #include "CvGameCoreDLL.h"
 #include "CvUniversity.h" // Menfolk
+#include "CvHeritage.h" // Menfolk
 #include "CvInventions.h" // Menfolk
 #include "CyPlayer.h"
 #include "CvSoldierPay.h" // Menfolk
@@ -408,6 +409,11 @@ void CyPlayer::openColonySkills()
 std::wstring CyPlayer::getColonySkillsHelp()
 {
 	return m_pPlayer ? CvInventions::getOverview(*m_pPlayer) : std::wstring();
+}
+// Menfolk: people for sale on the beach of Africa
+bool CyPlayer::isBeachPersonForSale(int iPlace)
+{
+	return m_pPlayer ? CvHeritage::isForSale(*m_pPlayer, iPlace) : false;
 }
 CyUnit* CyPlayer::getStudent(int iIndex, bool bChurch)
 {

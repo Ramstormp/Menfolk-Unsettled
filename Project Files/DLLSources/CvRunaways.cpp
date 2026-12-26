@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvRunaways.h"
+#include "CvHeritage.h"
 #include "CvUnitAI.h"
 #include "CvPlayerAI.h"
 #include "CvTeamAI.h"
@@ -10,6 +11,10 @@
 static const int VILLAGE_NEAR = 8; // plots: a village that the people of a colony know of
 static const int VILLAGE_RANGE = 15; // how far a runaway goes to a village
 static const int SAFE_DISTANCE = 6; // from the colonies, in wild land
+static const int PEOPLE_PERCENT = 10; // for each other one in bondage of the same heritage
+static const int PEOPLE_MAX = 50;
+static const int FOLLOW_CHANCE = 1500; // of 10000: one of the same people went this turn or the last
+static const int FOLLOW_MAX = 3; // so many go together
 static const int ASK_BONUS = 30; // percent, asked for them back
 
 static void message(PlayerTypes ePlayer, const CvPlot* pPlot, const CvWString& szText, UnitTypes eUnit)
@@ -126,6 +131,41 @@ int CvRunaways::getCauses(const CvCity& kCity)
 	return std::max(25, iPercent);
 }
 
+// in the order: others of the same people in the colony, and has one of them just gone
+static int getPeople(const CvCity& kCity, const CvUnit& kUnit)
+{
+	int iCount = 0;
+	for (int i = 0; i < kCity.getPopulation(); ++i)
+	{
+		const CvUnit* pUnit = kCity.getPopulationUnitByIndex(i);
+		if (pUnit != NULL && pUnit != &kUnit && isBound(*pUnit) && pUnit->getHeritage() == kUnit.getHeritage())
+		{
+			++iCount;
+		}
+	}
+	return iCount;
+}
+
+static int countGone(const CvCity& kCity, const CvUnit& kUnit)
+{
+	const PlayerTypes eWild = GC.getGameINLINE().getBarbarianPlayer();
+	if (eWild == NO_PLAYER)
+	{
+		return 0;
+	}
+	int iCount = 0;
+	int iLoop;
+	for (const CvUnit* pUnit = GET_PLAYER(eWild).firstUnit(&iLoop); pUnit != NULL; pUnit = GET_PLAYER(eWild).nextUnit(&iLoop))
+	{
+		if (pUnit->getHeritage() == kUnit.getHeritage() && pUnit->plot() != NULL && GC.getGameINLINE().getGameTurn() - pUnit->getGameTurnCreated() <= 1
+			&& plotDistance(pUnit->getX_INLINE(), pUnit->getY_INLINE(), kCity.getX_INLINE(), kCity.getY_INLINE()) <= SAFE_DISTANCE)
+		{
+			++iCount;
+		}
+	}
+	return iCount;
+}
+
 int CvRunaways::getChance(const CvCity& kCity, const CvUnit& kUnit, bool bRevolt)
 {
 	const CvPlayer& kPlayer = GET_PLAYER(kCity.getOwnerINLINE());
@@ -152,6 +192,11 @@ int CvRunaways::getChance(const CvCity& kCity, const CvUnit& kUnit, bool bRevolt
 			iTraits += bRevolt ? GC.getTraitInfo(eTrait).getLearningByDoingRevoltModifier() : GC.getTraitInfo(eTrait).getLearningByDoingRunawayModifier();
 		}
 	}
+	const bool bAfrican = CvHeritage::isAfrican(kUnit.getHeritage());
+	if (bAfrican)
+	{
+		iTraits += std::min(PEOPLE_MAX, PEOPLE_PERCENT * getPeople(kCity, kUnit));
+	}
 	int iChance = iBase * 10 * getCauses(kCity) / 100;
 	iChance = iChance * (100 - kCity.getSlaveRevoltReductionBonus()) / 100;
 	iChance = iChance * std::max(0, iTraits) / 100;
@@ -159,7 +204,13 @@ int CvRunaways::getChance(const CvCity& kCity, const CvUnit& kUnit, bool bRevolt
 	{
 		iChance = iChance * GC.getDefineINT("MENFOLK_RUNAWAYS_AI_PERCENT") / 100;
 	}
-	return range(iChance, 0, 1000);
+	iChance = range(iChance, 0, 1000);
+	const int iGone = iChance > 0 && bAfrican ? countGone(kCity, kUnit) : 0;
+	if (iGone > 0 && iGone < FOLLOW_MAX) // they speak one tongue, and go together
+	{
+		iChance = std::max(iChance, FOLLOW_CHANCE * (100 - range(kCity.getSlaveRevoltReductionBonus(), 0, 100)) / 100);
+	}
+	return iChance;
 }
 
 // ---- where to ----
@@ -199,6 +250,7 @@ bool CvRunaways::escape(CvCity& kCity, const CvUnit& kUnit)
 		return false;
 	}
 	pRunaway->setRunawayFrom(kCity.getOwnerINLINE() + 1);
+	CvHeritage::inherit(*pRunaway, kUnit);
 	return true;
 }
 
@@ -307,14 +359,19 @@ int CvRunaways::getReturnChance(PlayerTypes eNative, PlayerTypes eMaster, UnitTy
 	return iChance;
 }
 
-bool CvRunaways::sendBack(UnitTypes eUnit, PlayerTypes eMaster, const CvPlot& kFrom)
+bool CvRunaways::sendBack(UnitTypes eUnit, PlayerTypes eMaster, const CvPlot& kFrom, int iHeritage)
 {
 	CvCity* pCity = GC.getMap().findCity(kFrom.getX_INLINE(), kFrom.getY_INLINE(), eMaster);
 	if (pCity == NULL)
 	{
 		return false;
 	}
-	return GET_PLAYER(eMaster).initUnit(eUnit, static_cast<ProfessionTypes>(GC.getUnitInfo(eUnit).getDefaultProfession()), pCity->getX_INLINE(), pCity->getY_INLINE()) != NULL;
+	CvUnit* pUnit = GET_PLAYER(eMaster).initUnit(eUnit, static_cast<ProfessionTypes>(GC.getUnitInfo(eUnit).getDefaultProfession()), pCity->getX_INLINE(), pCity->getY_INLINE());
+	if (pUnit != NULL && iHeritage != CvHeritage::NO_HERITAGE)
+	{
+		pUnit->setHeritage(iHeritage);
+	}
+	return pUnit != NULL;
 }
 
 void CvRunaways::arrive(CvUnit& kUnit, CvCity& kVillage)
@@ -324,10 +381,11 @@ void CvRunaways::arrive(CvUnit& kUnit, CvCity& kVillage)
 	const PlayerTypes eNative = kVillage.getOwnerINLINE();
 	const bool bAlive = GET_PLAYER(eMaster).isAlive();
 	const CvWString szName = GC.getUnitInfo(eUnit).getDescription();
+	const int iHeritage = kUnit.getHeritage();
 	kUnit.kill(false);
 
 	const int iChance = bAlive ? getReturnChance(eNative, eMaster, eUnit) : 0;
-	if (iChance > 0 && GC.getGameINLINE().getSorenRandNum(100, "Menfolk runaway sent back") < iChance && sendBack(eUnit, eMaster, *kVillage.plot()))
+	if (iChance > 0 && GC.getGameINLINE().getSorenRandNum(100, "Menfolk runaway sent back") < iChance && sendBack(eUnit, eMaster, *kVillage.plot(), iHeritage))
 	{
 		message(eMaster, kVillage.plot(), gDLL->getText("TXT_KEY_MENFOLK_RUNAWAY_RETURNED", szName.GetCString(), kVillage.getNameKey(), GET_PLAYER(eNative).getCivilizationAdjectiveKey()), eUnit);
 		return;

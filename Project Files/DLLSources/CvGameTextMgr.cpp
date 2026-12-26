@@ -423,7 +423,13 @@ static void appendEthnicity(CvWStringBuffer& szString, const CvUnit& kUnit)
 		}
 		break;
 	}
-	case ETHNICITY_AFRICAN: szText = gDLL->getText("TXT_KEY_ETHNICITY_AFRICAN"); break;
+	case ETHNICITY_AFRICAN:
+		szText = CvHeritage::getEthnicityHelp(kUnit);
+		if (szText.empty())
+		{
+			szText = gDLL->getText("TXT_KEY_ETHNICITY_AFRICAN");
+		}
+		break;
 	case ETHNICITY_MESTIZZO: szText = gDLL->getText("TXT_KEY_ETHNICITY_MESTIZZO"); break;
 	case ETHNICITY_MULATTO: szText = gDLL->getText("TXT_KEY_ETHNICITY_MULATTO"); break;
 	default: return;
