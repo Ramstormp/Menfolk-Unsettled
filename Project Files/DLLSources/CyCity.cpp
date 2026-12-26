@@ -1531,6 +1531,12 @@ int CyCity::getHappinessFromEducation() const
 	return m_pCity ? m_pCity->getHappinessFromEducation() : -1;
 }
 
+// Menfolk
+int CyCity::getMarketGold() const
+{
+	return m_pCity ? m_pCity->getMarketGold() : 0;
+}
+
 int CyCity::getHappinessFromDomesticDemandsFulfilled() const
 {
 	return m_pCity ? m_pCity->getHappinessFromDomesticDemandsFulfilled() : -1;

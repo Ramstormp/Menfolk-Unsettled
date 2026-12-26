@@ -320,6 +320,7 @@ class CvMainInterface:
 	iShownShip = -1 # Menfolk: the ship on the transport button
 	dTownAbove = {}
 	dTownPeople = {} # Menfolk: height of the people in front of a building
+	iTownMarket = -1 # Menfolk: the building slot of the market
 	iNextShip = -1
 	aszShipParts = [] # Menfolk: what is drawn for the ships in the transport view
 	iShownCargo = 0
@@ -1236,6 +1237,7 @@ class CvMainInterface:
 		dSpecial = {}
 		for iSpecial in range(gc.getNumSpecialBuildingInfos()):
 			dSpecial[gc.getSpecialBuildingInfo(iSpecial).getType()] = iSpecial
+		self.iTownMarket = dSpecial.get("SPECIALBUILDING_TRADE", -1)
 		for szSpecial in TOWN_ORDER:
 			if ("SPECIALBUILDING_" + szSpecial) in dSpecial:
 				self.aiTownOrder.append(dSpecial["SPECIALBUILDING_" + szSpecial])
@@ -2680,6 +2682,22 @@ class CvMainInterface:
 								CitizenHideList.append(szName)
 								CitizenHideList.append("ProductionBox" + str(iSpecialBuildingType)) # R&R, Robert Surcouf Fix Production box
 								CitizenHideList.append("WtpBarClick" + str(iSpecialBuildingType))
+							elif iSpecialBuildingType == self.iTownMarket and iSpecialBuildingType in self.dTown:
+								# Menfolk: nobody can work in the market (its goods are not in this game): its bar shows what was earned there in the last turn
+								szSpecial = str(iSpecialBuildingType)
+								iBarX = BUILDING_GRID[iSpecialBuildingType][0] + STACK_BAR_HEIGHT
+								iBarY = BUILDING_GRID[iSpecialBuildingType][1] + BUILDING_GRID[iSpecialBuildingType][4]
+								iIconSize = STACK_BAR_HEIGHT * 5 / 4
+								screen.show("ProductionBox" + szSpecial)
+								screen.show("WtpBarClick" + szSpecial)
+								self.dBarSpecial["BuildingBarIcon" + szSpecial] = iSpecialBuildingType
+								screen.addDDSGFC("BuildingBarIcon" + szSpecial, ArtFileMgr.getInterfaceArtInfo("SCREEN_GOLD_PILE").getPath(), iBarX - STACK_BAR_HEIGHT / 4, iBarY + STACK_BAR_HEIGHT * 3 / 8 - iIconSize / 2, iIconSize, iIconSize, WidgetTypes.WIDGET_GENERAL, -1, -1)
+								self.dBarSpecial["BuildingBarText" + szSpecial] = iSpecialBuildingType
+								szGold = u"<color=76,230,153>+%d</color>" % pHeadSelectedCity.getMarketGold()
+								screen.setLabelAt("BuildingBarText" + szSpecial, "ProductionBox" + szSpecial, self.setFontSize(szGold, 0), CvUtil.FONT_RIGHT_JUSTIFY, (BUILDING_GRID[iSpecialBuildingType][3] + STACK_BAR_HEIGHT) * 2 / 3, STACK_BAR_HEIGHT * 2 / 5, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+								screen.show("BuildingBarText" + szSpecial)
+								for szName in ("BuildingBarIcon", "BuildingBarText", "ProductionBox", "WtpBarClick"):
+									CitizenHideList.append(szName + szSpecial)
 							else:
 								screen.hide("ProductionBox" + str(iSpecialBuildingType))
 								screen.hide("WtpBarClick" + str(iSpecialBuildingType))

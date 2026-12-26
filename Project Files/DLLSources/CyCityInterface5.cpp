@@ -82,6 +82,7 @@ void CyCityPythonInterface5(python::class_<CyCity>& x)
 		.def("getHappinessFromLaw", &CyCity::getHappinessFromLaw, "int ()")
 		.def("getHappinessFromEducation", &CyCity::getHappinessFromEducation, "int ()")
 		.def("getHappinessFromDomesticDemandsFulfilled", &CyCity::getHappinessFromDomesticDemandsFulfilled, "int ()")
+		.def("getMarketGold", &CyCity::getMarketGold, "int () - Menfolk: earned on the domestic market in the last turn")
 		.def("getHappinessFromTreaties", &CyCity::getHappinessFromTreaties, "int ()")
 		.def("getHeritageMajorityName", &CyCity::getHeritageMajorityName, "wstring () - Menfolk: empty without a majority")
 

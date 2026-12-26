@@ -6819,6 +6819,11 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 		{
 			// marketplaces enables trading by adding the base 100. However we want the bonus in addition to the 100%
 			iIncrease -= 100;
+			if (pCity != NULL && pCity->isHasBuilding(eBuilding)) // Menfolk
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_MARKET_GOLD", pCity->getMarketGold()));
+			}
 		}
 		if (iIncrease > 0)
 		{

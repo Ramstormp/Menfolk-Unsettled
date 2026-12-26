@@ -8232,6 +8232,7 @@ void CvCity::doYields()
 	// R&R, ray, adjustment Domestic Markets
 
 
+	m_iMarketGold = 0; // Menfolk
 	if (getMarketModifier() > 0)
 	{
 		int iTotalProfitFromDomesticMarket = 0;
@@ -8271,6 +8272,7 @@ void CvCity::doYields()
 				iTotalProfitFromDomesticMarket = iTotalProfitFromDomesticMarket + iProfit;
 			}
 		}
+		m_iMarketGold = iTotalProfitFromDomesticMarket; // Menfolk: shown in the city screen
 		//if (iTotalProfitFromDomesticMarket != 0 && GC.getDOMESTIC_SALES_MESSAGES() == 1)
 		//{
 		//	CvWString szBuffer = gDLL->getText("TXT_KEY_GOODS_DOMESTIC_SOLD", getNameKey(), iTotalProfitFromDomesticMarket);

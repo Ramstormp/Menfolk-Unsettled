@@ -347,6 +347,7 @@ public:
 	int getHappinessFromLaw() const;
 	int getHappinessFromEducation() const;
 	int getHappinessFromDomesticDemandsFulfilled() const;
+	int getMarketGold() const; // Menfolk
 	int getHappinessFromTreaties() const;
 	std::wstring getHeritageMajorityName() const; // Menfolk
 

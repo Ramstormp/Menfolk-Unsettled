@@ -206,6 +206,7 @@ enum SavegameVariableTypes
 	CitySave_TreatWait, // Menfolk
 	CitySave_Fever, // Menfolk
 	CitySave_ScoutTeam, // Menfolk
+	CitySave_MarketGold, // Menfolk
 	NUM_CITYSAVE_ENUM_VALUES,
 };
 
@@ -242,6 +243,7 @@ const char* getSavedEnumNameCity(SavegameVariableTypes eType)
 		case CitySave_TreatWait: return "CitySave_TreatWait"; // Menfolk
 		case CitySave_Fever: return "CitySave_Fever"; // Menfolk
 		case CitySave_ScoutTeam: return "CitySave_ScoutTeam"; // Menfolk
+		case CitySave_MarketGold: return "CitySave_MarketGold"; // Menfolk
 		case CitySave_AbandonedTurns: return "CitySave_AbandonedTurns"; // Menfolk
 		case CitySave_OccupationTimer: return "CitySave_OccupationTimer";
 		case CitySave_CultureUpdateTimer: return "CitySave_CultureUpdateTimer";
@@ -390,6 +392,7 @@ void CvCity::resetSavedData(int iID, PlayerTypes eOwner, Coordinates resetCoord,
 	m_iTreatWait = 0; // Menfolk
 	m_iFever = 0; // Menfolk
 	m_iScoutTeam = NO_TEAM; // Menfolk
+	m_iMarketGold = 0; // Menfolk
 	m_aiHeritageState.clear(); // Menfolk
 	m_iHeritageMajority = CvHeritage::MAJORITY_UNKNOWN; // Menfolk
 	m_iSlaveEmancipationPendingUnrest = defaultSlaveEmancipationPendingUnrest; // WTP, Slave Emancipation
@@ -553,6 +556,7 @@ void CvCity::read(CvSavegameReader reader)
 		case CitySave_TreatWait: reader.Read(m_iTreatWait); break; // Menfolk
 		case CitySave_Fever: reader.Read(m_iFever); break; // Menfolk
 		case CitySave_ScoutTeam: reader.Read(m_iScoutTeam); break; // Menfolk
+		case CitySave_MarketGold: reader.Read(m_iMarketGold); break; // Menfolk
 		case CitySave_AbandonedTurns                             : reader.Read(m_iAbandonedTurns)                           ; break; // Menfolk
 		case CitySave_OccupationTimer                            : reader.Read(m_iOccupationTimer)                          ; break;
 		case CitySave_SlaveEmancipationPendingUnrest             : reader.Read(m_iSlaveEmancipationPendingUnrest)           ; break; // WTP, Slave Emancipation
@@ -729,6 +733,7 @@ void CvCity::write(CvSavegameWriter writer)
 	writer.Write(CitySave_TreatWait, m_iTreatWait, 0); // Menfolk
 	writer.Write(CitySave_Fever, m_iFever, 0); // Menfolk
 	writer.Write(CitySave_ScoutTeam, m_iScoutTeam, static_cast<int>(NO_TEAM)); // Menfolk
+	writer.Write(CitySave_MarketGold, m_iMarketGold, 0); // Menfolk
 	writer.Write(CitySave_SlaveEmancipationPendingUnrest, m_iSlaveEmancipationPendingUnrest, defaultSlaveEmancipationPendingUnrest); // WTP, Slave Emancipation
 	writer.Write(CitySave_ForeignBuildingBurnTimer, m_iForeignBuildingBurnTimer, defaultForeignBuildingBurnTimer);
 	writer.Write(CitySave_AutoAssignTarget, m_bAutoAssignTarget, defaultAutoAssignTarget);

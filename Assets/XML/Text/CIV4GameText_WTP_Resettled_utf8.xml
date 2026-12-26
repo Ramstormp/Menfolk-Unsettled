@@ -3929,4 +3929,8 @@
 		<Tag>TXT_KEY_MENFOLK_IDEA_BAKERY</Tag>
 		<English>a large brick oven that stays hot all day</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_MARKET_GOLD</Tag>
+		<English>[ICON_BULLET]Earned last turn: %d1[ICON_GOLD]</English>
+	</TEXT>
 </Civ4GameText>

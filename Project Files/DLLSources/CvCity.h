@@ -828,6 +828,7 @@ public:
 	void setSermon(int iWait, int iGlow) { m_iSermonWait = iWait; m_iSermonGlow = iGlow; }
 	int getFever() const { return m_iFever; } // CvTownHealth: turns left, or if below 0 the turns until it can come back
 	void setFever(int iTurns) { m_iFever = iTurns; }
+	int getMarketGold() const { return m_iMarketGold; } // what the domestic market earned in the last turn
 	TeamTypes getScoutTeam() const { return static_cast<TeamTypes>(m_iScoutTeam); } // CvNativeScouts: who this village reports to until the turn is over
 	void setScoutTeam(TeamTypes eTeam) { m_iScoutTeam = eTeam; }
 	int getTreatWait() const { return m_iTreatWait; }
@@ -897,6 +898,7 @@ protected:
 	int m_iTreatWait; // Menfolk
 	int m_iFever; // Menfolk
 	int m_iScoutTeam; // Menfolk
+	int m_iMarketGold; // Menfolk
 	std::vector<int> m_aiHeritageState; // Menfolk: CvHeritage::StateTypes, empty: all 0
 	mutable int m_iHeritageMajority; // Menfolk: cache
 	int m_iSlaveEmancipationPendingUnrest; // WTP, Slave Emancipation
