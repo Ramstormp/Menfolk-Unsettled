@@ -18,6 +18,7 @@ public:
 		NO_HERITAGE = -1,
 		NUM_HERITAGES = 32, // places for them, those of all nations together; the numbers follow the XML
 		NUM_OLD_HERITAGES = 9, // in savegames without the names
+		FOREIGN_NATION = 1000, // + civilization: he came from the colonies of another nation, and belongs to none of the groups
 	};
 
 	// what somebody thinks of the church and the king; about one in three thinks of it at all.
@@ -63,6 +64,8 @@ public:
 	static void convertSavedStates(std::vector<int>& aiStates);
 
 	static void assign(CvUnit& kUnit, const CvPlot* pPlot); // gives it a heritage if it should have one
+	static void inherit(CvUnit& kUnit, const CvUnit& kFrom); // kUnit is the same person as kFrom, perhaps now with another nation
+	static void setNation(CvUnit& kUnit, PlayerTypes eFrom); // came from the colonies of that player
 	static CvWString getName(int iHeritage); // the people: Finns
 	static CvWString getMajorityName(const CvCity& kCity); // empty: no majority
 

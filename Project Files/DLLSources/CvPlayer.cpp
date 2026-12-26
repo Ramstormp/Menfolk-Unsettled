@@ -16245,7 +16245,12 @@ void CvPlayer::applyEvent(EventTypes eEvent, const EventTriggeredData& kTriggere
 					for (int i = 0; i < kEvent.getNumUnits(); ++i)
 					{
 						OOS_LOG_3("Event add unit at city", CvString(pUnitCity->getName()).c_str(), getTypeStr(eUnit));
-						initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), pUnitCity->getX_INLINE(), pUnitCity->getY_INLINE());
+						CvUnit* pEventUnit = initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), pUnitCity->getX_INLINE(), pUnitCity->getY_INLINE());
+						// Menfolk: the statesman comes from a colony of our neighbour
+						if (pEventUnit != NULL && strcmp(kEvent.getType(), "EVENT_DIPLOMATIC_CONNECTIONS_1") == 0)
+						{
+							CvHeritage::setNation(*pEventUnit, kTriggeredData.m_eOtherPlayer);
+						}
 					}
 				}
 				else if (GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_SEA)

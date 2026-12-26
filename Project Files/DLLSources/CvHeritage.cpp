@@ -188,7 +188,7 @@ void CvHeritage::setSaveNames(std::vector<CvWString> aszNames)
 
 int CvHeritage::fromSave(int iHeritage)
 {
-	return iHeritage < 0 ? iHeritage : iHeritage < static_cast<int>(s_aiSaved.size()) ? s_aiSaved[iHeritage] : NO_HERITAGE;
+	return iHeritage < 0 || iHeritage >= FOREIGN_NATION ? iHeritage : iHeritage < static_cast<int>(s_aiSaved.size()) ? s_aiSaved[iHeritage] : NO_HERITAGE;
 }
 
 // what a colony remembers: moods and turns of all heritages first, then the rest, which has not changed
@@ -473,6 +473,29 @@ void CvHeritage::assign(CvUnit& kUnit, const CvPlot* pPlot)
 	{
 		kUnit.setHeritage(pick(aiWeights, GC.getGameINLINE().getSorenRandNum(iTotal, "Menfolk heritage")));
 	}
+}
+
+void CvHeritage::inherit(CvUnit& kUnit, const CvUnit& kFrom)
+{
+	kUnit.setHeritage(kFrom.getHeritage());
+	if (kUnit.getHeritage() == NO_HERITAGE && kFrom.getEthnicity() == ETHNICITY_EUROPEAN)
+	{
+		setNation(kUnit, kFrom.getOwnerINLINE());
+	}
+}
+
+void CvHeritage::setNation(CvUnit& kUnit, PlayerTypes eFrom)
+{
+	if (eFrom == NO_PLAYER || kUnit.getEthnicity() != ETHNICITY_EUROPEAN)
+	{
+		return;
+	}
+	const CivilizationTypes eCivilization = GET_PLAYER(eFrom).getCivilizationType();
+	if (eCivilization == NO_CIVILIZATION || eCivilization == GET_PLAYER(kUnit.getOwnerINLINE()).getCivilizationType() || !GC.getCivilizationInfo(eCivilization).isPlayable())
+	{
+		return;
+	}
+	kUnit.setHeritage(FOREIGN_NATION + eCivilization);
 }
 
 // has it one of these buildings (types)
@@ -1234,6 +1257,11 @@ bool CvHeritage::launchPopup(CvPopup* pPopup, const CvCity* pCity)
 
 CvWString CvHeritage::getEthnicityHelp(const CvUnit& kUnit)
 {
+	if (kUnit.getHeritage() >= FOREIGN_NATION)
+	{
+		const int iCivilization = kUnit.getHeritage() - FOREIGN_NATION;
+		return iCivilization < GC.getNumCivilizationInfos() ? gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_ETHNICITY", GC.getCivilizationInfo((CivilizationTypes)iCivilization).getAdjective()) : CvWString();
+	}
 	if (getInfo(kUnit.getHeritage()).szText.empty())
 	{
 		return CvWString();

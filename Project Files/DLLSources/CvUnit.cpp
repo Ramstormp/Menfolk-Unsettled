@@ -514,7 +514,7 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 	setDisease(pUnit->getDisease(), pUnit->getDiseaseTurns()); // Menfolk
 	setTactic(pUnit->getTactic(), pUnit->getTacticPhase()); // Menfolk
 	setBackPay(pUnit->getBackPay(), pUnit->getUnpaidTurns()); // Menfolk
-	setHeritage(pUnit->getHeritage()); // Menfolk
+	CvHeritage::inherit(*this, *pUnit); // Menfolk
 	setCharacter(pUnit->getCharacter()); // Menfolk
 	setCalling(pUnit->getCalling()); // Menfolk
 	// Menfolk: No Losing Your Roots: who learns a trade stays who he is. It was written into the unit info, that is to everybody of that trade
@@ -2255,6 +2255,10 @@ void CvUnit::updateCombat(bool bQuick)
 					// WTP, ray, Prisoners of War should also get some damage and a Negative Promotion
 					if (PrisonerOfWarUnit != NULL)
 					{
+						if (pDefender->getEthnicity() == ETHNICITY_EUROPEAN)
+						{
+							CvHeritage::inherit(*PrisonerOfWarUnit, *pDefender); // Menfolk
+						}
 						PrisonerOfWarUnit->addDamageRandom(60, 80, 5);
 						PrisonerOfWarUnit->acquireAnyNegativePromotion();
 					}
@@ -2304,6 +2308,10 @@ void CvUnit::updateCombat(bool bQuick)
 					// WTP, ray, Prisoners of War should also get some damage and a Negative Promotion
 					if (PrisonerOfWarUnit != NULL)
 					{
+						if (pDefender->getEthnicity() == ETHNICITY_EUROPEAN)
+						{
+							CvHeritage::inherit(*PrisonerOfWarUnit, *pDefender); // Menfolk
+						}
 						PrisonerOfWarUnit->addDamageRandom(60, 80, 5);
 						PrisonerOfWarUnit->acquireAnyNegativePromotion();
 					}
