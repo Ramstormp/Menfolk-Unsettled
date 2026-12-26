@@ -1,44 +1,2092 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by XMLSPY 2004 Professional Ed. Release 2, Installed Multi + SMP for 3 users (Firaxis Games) -->
-<!-- Sid Meier's Civilization 4 -->
-<!-- Copyright Firaxis Games 2005 -->
-<!-- -->
-<!-- Game Text - New -->
+<!-- Menfolk: the wars of the colonial era, see XML/CustomXML/WarNPeace.xml -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
-		<Tag>TXT_KEY_IROQUOIS_WAR_ALGONQUIAN</Tag>
-		<English>The Iroquois nations have declared war on the Algonquin in order to disrupt trade with the Europeans.</English>
+		<Tag>TXT_KEY_WNP_POPUP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]%s1, %d2[COLOR_REVERT][NEWLINE][NEWLINE]%s3</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IROQUOIS_WAR_HURON</Tag>
-		<English>The Iroquis nations have begun killing Huron traders.</English>
+		<Tag>TXT_KEY_WNP_NEWS</Tag>
+		<English>%s1: %s2</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_FRANCE_WAR_IROQUOIS</Tag>
-		<English>The French have had enough of the Iroquois. War has begun.</English>
-	</TEXT>	
-	<TEXT>
-		<Tag>TXT_KEY_ENGLAND_WAR_WITH_FRANCE</Tag>
-		<English>England has declared war on France.</English>
+		<Tag>TXT_KEY_WNP_TAINO</Tag>
+		<English>The Taino Wars</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_EIGHTY_YEARS_WAR</Tag>
-		<English>Eighty Years War, (1568-1648), the war of Netherlands independence from Spain, which led to the separation of the northern and southern Netherlands and to the formation of the United Provinces of the Netherlands (the Dutch Republic).</English>
+		<Tag>TXT_KEY_WNP_TAINO_1493</Tag>
+		<English>Columbus returns to Hispaniola and finds La Navidad in ashes. Of the men he left behind, none is alive.</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_SPAIN_WAR_WITH_INCA</Tag>
-		<English>On November 16, 1532, Francisco Pizarro, the Spanish explorer and conquistador, springs a trap on the Incan emperor, Atahualpa. With fewer than 200 men against several thousand, Pizarro lures Atahualpa to a feast in the emperor's honor and then opens fire on the unarmed Incans.</English>
+		<Tag>TXT_KEY_WNP_TAINO_1495</Tag>
+		<English>On the plain of the Vega Real, Spanish horse and hounds break the host of the caciques. Those who live must pay tribute in gold.</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_SPANISH_ARMADA</Tag>
-		<English>In the late 1580s, Queen Elizabeth's support of the Dutch rebels in the Spanish Netherlands led King Philip II of Spain to plan the conquest of England. A giant Spanish invasion fleet was completed by 1587, but Sir Francis Drake's daring raid on the port of Cadiz delayed the Armada's departure until May 1588. The Invincible Armada consisted of 130 ships and carried 2,500 guns and 30,000 men, two-thirds of them soldiers. Delayed by storms, the Armada did not reach the southern coast of England until late July. By that time the British were ready.</English>
+		<Tag>TXT_KEY_WNP_TAINO_1503</Tag>
+		<English>Governor Ovando is received with dances in Xaragua. He sets fire to the house where the caciques sit, and Queen Anacaona is hanged.</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_KING_PHILIPS_WAR</Tag>
-		<English>In January 1675, Christian Indian John Sassamon warned Plymouth Colony that Philip planned to attack English settlements. The English ignored the warning and soon found Sassamon's murdered body in an icy pond. A jury made up of colonists and Indians found three Wampanoag men guilty for Sassamon's murder and hanged them on June 8, 1675. Their execution incensed Philip, whom the English had accused of plotting Sassamon's murder, and ignited tensions between the Wampanoag and the colonists, setting the stage for war.</English>
-	</TEXT>	
+		<Tag>TXT_KEY_WNP_TAINO_1504</Tag>
+		<English>Higuey is laid waste, and its cacique Cotubanama is carried to Santo Domingo to hang. Hispaniola is quiet.</English>
+	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_PEACE_WITH_FRANCE</Tag>
-		<English>England is now at eternal peace with France.</English>
-	</TEXT>	
+		<Tag>TXT_KEY_WNP_BORIKEN</Tag>
+		<English>The Rising of Boriken</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BORIKEN_1511</Tag>
+		<English>The caciques of Boriken rise under Agueybana and burn the Spanish settlements. Ponce de Leon marches against them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BORIKEN_1513</Tag>
+		<English>The rising in Boriken is broken. Many of the Taino take to their canoes and seek refuge among the Caribs.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ENRIQUILLO</Tag>
+		<English>The War of Enriquillo</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ENRIQUILLO_1519</Tag>
+		<English>The cacique Enriquillo, raised by friars and denied justice in the courts, leads his people into the mountains of Bahoruco.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ENRIQUILLO_1533</Tag>
+		<English>After fourteen years the Emperor writes to Enriquillo himself. A peace is sworn, and his people keep their freedom.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MEXICO</Tag>
+		<English>The Conquest of Mexico</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MEXICO_1519</Tag>
+		<English>Hernan Cortes lands on the coast of Mexico and puts his ships beyond use. In November Moctezuma receives him on the causeway of Tenochtitlan.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MEXICO_1520</Tag>
+		<English>Moctezuma is dead, and the city has risen. On the Night of Sorrows the Spaniards flee along the causeway, and many drown beneath the weight of their gold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MEXICO_1521</Tag>
+		<English>After a siege of three months, hunger and smallpox have done what swords could not. Cuauhtemoc is taken, and Tenochtitlan falls.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GUAYMI</Tag>
+		<English>The War of Urraca</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GUAYMI_1520</Tag>
+		<English>The gold of Veragua draws the Spaniards into the hills of Urraca. He meets them in the passes, and they turn back.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GUAYMI_1531</Tag>
+		<English>Urraca dies among his own people, never conquered. The Spaniards leave the mountains to the Guaymi.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_LIBERATION</Tag>
+		<English>The Swedish War of Liberation</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_LIBERATION_1520</Tag>
+		<English>King Christian is crowned in Stockholm. Three days later bishops, nobles and burghers are beheaded in the Great Square, and the gutters run red.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_LIBERATION_1521</Tag>
+		<English>Gustav Eriksson, whose father died in Stockholm, calls the men of Dalarna to arms against the Danes.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_LIBERATION_1523</Tag>
+		<English>Gustav Vasa is chosen king at Strangnas and enters Stockholm at midsummer. The union of the North is dead.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITALIAN</Tag>
+		<English>The Italian Wars</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITALIAN_1521</Tag>
+		<English>King Francis and the Emperor Charles go to war over Italy. The French corsair Fleury captures the treasure that Cortes sends from Mexico.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITALIAN_1525</Tag>
+		<English>King Francis is taken prisoner at Pavia. All is lost, he writes to his mother, save honour and his life.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITALIAN_1529</Tag>
+		<English>Two ladies, the mother of one king and the aunt of the other, have made the peace at Cambrai.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITALIAN_1536</Tag>
+		<English>Francis claims Milan once more, and marches into Savoy.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITALIAN_1538</Tag>
+		<English>The Pope brings France and Spain to a truce at Nice.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITALIAN_1542</Tag>
+		<English>France goes to war with the Emperor again, this time beside the Turk.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITALIAN_1544</Tag>
+		<English>At Crepy peace is made between France and Spain. Neither treasury has anything left.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITALIAN_1552</Tag>
+		<English>Henry of France seizes Metz, and French corsairs put to sea against the Indies.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITALIAN_1555</Tag>
+		<English>Jacques de Sores sacks Havana and burns it. The King of Spain orders forts of stone.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITALIAN_1559</Tag>
+		<English>France gives up Italy at Cateau-Cambresis. At the tournament held for the peace, King Henry is killed by a splintered lance.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TARASCAN</Tag>
+		<English>The Ruin of Michoacan</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TARASCAN_1522</Tag>
+		<English>Tangaxuan, lord of the Tarascans, has heard of the fall of Mexico. He submits to Cortes without a battle.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TARASCAN_1530</Tag>
+		<English>Nuno de Guzman wants more gold than Michoacan has given. He puts Tangaxuan to the torture and burns him, and the land rises in despair.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TARASCAN_1533</Tag>
+		<English>Vasco de Quiroga comes to Michoacan as judge and stays as father to the people. The villages fill again.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_YUCATAN</Tag>
+		<English>The Conquest of Yucatan</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_YUCATAN_1527</Tag>
+		<English>Francisco de Montejo lands in Yucatan with a royal grant to conquer it. The Maya lords each make their own war upon him.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_YUCATAN_1542</Tag>
+		<English>The younger Montejo founds Merida among the stones of a Maya city.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_YUCATAN_1546</Tag>
+		<English>On a night in November the Maya of the east rise together against the Spaniards. The war is fought again from town to town.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_YUCATAN_1547</Tag>
+		<English>The great rising of the Maya is put down. Many withdraw to the forests of the south, where no Spaniard follows.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PERU</Tag>
+		<English>The Conquest of Peru</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PERU_1531</Tag>
+		<English>Francisco Pizarro sails from Panama for the third time. In Peru two brothers, Huascar and Atahualpa, are at war for the crown.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PERU_1532</Tag>
+		<English>On November 16, Francisco Pizarro springs a trap on the Inca emperor Atahualpa at Cajamarca. With fewer than two hundred men against several thousand, he invites the emperor to a feast and opens fire on his unarmed retinue.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PERU_1533</Tag>
+		<English>Atahualpa has filled a room with gold for his ransom. The Spaniards take the gold and strangle him.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PERU_1536</Tag>
+		<English>Manco Inca, crowned by the Spaniards as their servant, lays siege to Cuzco with all the strength of the empire.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PERU_1537</Tag>
+		<English>The siege of Cuzco is lifted. Manco withdraws to the forests of Vilcabamba, where the Inca will reign for another generation.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MUISCA</Tag>
+		<English>The Conquest of the Muisca</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MUISCA_1536</Tag>
+		<English>Gonzalo Jimenez de Quesada marches up the Magdalena in search of a kingdom of salt and emeralds. Most of his men die on the way.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MUISCA_1537</Tag>
+		<English>Quesada reaches the high plains of the Muisca and sacks Tunja. The zipa of Bacata takes to the hills.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MUISCA_1538</Tag>
+		<English>Santa Fe de Bogota is founded on the plain of the zipa.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MUISCA_1540</Tag>
+		<English>The last zipa has died under torture, and he never told where the gold lay. The Muisca lay down their arms.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MIXTON</Tag>
+		<English>The Mixton War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MIXTON_1540</Tag>
+		<English>The Caxcan of New Galicia throw off their masters and fortify the crags of Mixton. Pedro de Alvarado is crushed beneath a falling horse before their walls.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MIXTON_1542</Tag>
+		<English>Viceroy Mendoza himself has taken the heights of Mixton. The road to the north lies open, and silver lies at the end of it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO</Tag>
+		<English>The War of Arauco</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO_1541</Tag>
+		<English>Pedro de Valdivia founds Santiago in the valley of the Mapocho. Before the year is out it is burned over his head.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO_1553</Tag>
+		<English>Lautaro was once the groom of Pedro de Valdivia, and learned from him how horses tire. At Tucapel he destroys the Spaniards to the last man, and Valdivia is put to death.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO_1557</Tag>
+		<English>Lautaro is surprised in his camp at dawn and killed. The Mapuche choose new captains and fight on.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO_1598</Tag>
+		<English>Governor Onez de Loyola is slain in his camp at Curalaba. The seven cities of the south are lost one after another.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO_1641</Tag>
+		<English>At the Parliament of Quilin the Spaniards own the Biobio as their frontier. No other people in the Americas has won such a treaty.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CHICHIMECA</Tag>
+		<English>The Chichimeca War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CHICHIMECA_1550</Tag>
+		<English>Silver has been found at Zacatecas. The Chichimeca fall upon the wagons that carry it through their country.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CHICHIMECA_1590</Tag>
+		<English>After forty years of blood the viceroy tries another way, and sends the Chichimeca cloth, cattle and friars. The silver road grows quiet.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TAMOIO</Tag>
+		<English>The Tamoio Confederation</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TAMOIO_1554</Tag>
+		<English>The planters of Sao Vicente hunt for slaves along the coast. The Tamoio unite against them under the great chief Cunhambebe.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TAMOIO_1563</Tag>
+		<English>The Jesuits Nobrega and Anchieta go unarmed among the Tamoio at Iperoig and bring back an armistice.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TAMOIO_1565</Tag>
+		<English>The truce has not held. Estacio de Sa lands beneath the Sugarloaf and founds the town of Rio de Janeiro among his enemies.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TAMOIO_1567</Tag>
+		<English>Mem de Sa breaks the villages of the Tamoio in the bay of Guanabara. His nephew Estacio dies of an arrow wound.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANTARCTIQUE</Tag>
+		<English>France Antarctique</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANTARCTIQUE_1555</Tag>
+		<English>The Chevalier de Villegagnon lands in the bay of Guanabara with six hundred Frenchmen and builds Fort Coligny on an island.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANTARCTIQUE_1560</Tag>
+		<English>Governor Mem de Sa takes Fort Coligny. The French who escape find shelter in the villages of their Tamoio friends.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANTARCTIQUE_1567</Tag>
+		<English>The last French are driven from the bay of Guanabara. Nothing remains of France Antarctique.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_LIVONIAN</Tag>
+		<English>The Livonian War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_LIVONIAN_1558</Tag>
+		<English>Tsar Ivan sends his armies into Livonia to win a harbour on the Baltic.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_LIVONIAN_1561</Tag>
+		<English>Reval swears loyalty to the King of Sweden rather than to the Tsar.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_LIVONIAN_1570</Tag>
+		<English>The Tsar and King John of Sweden exchange insults in place of envoys, and Reval is besieged.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_LIVONIAN_1577</Tag>
+		<English>Reval has been besieged a second time, and has held.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_LIVONIAN_1583</Tag>
+		<English>A truce is signed on the river Plussa. Narva is Swedish, and the Tsar has no harbour.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FLORIDA</Tag>
+		<English>The War for Florida</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FLORIDA_1562</Tag>
+		<English>Jean Ribault sets up a column with the arms of France on the coast of Florida.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FLORIDA_1564</Tag>
+		<English>French Huguenots build Fort Caroline beside the River of May, close to the road of the Spanish treasure ships.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FLORIDA_1565</Tag>
+		<English>Pedro Menendez founds Saint Augustine, takes Fort Caroline in the rain and puts the shipwrecked French to the sword at the inlet called Matanzas.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FLORIDA_1568</Tag>
+		<English>Dominique de Gourgues hangs the garrison of Fort Caroline in revenge, and sails home. Florida stays Spanish.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NORTHSEVEN</Tag>
+		<English>The Northern Seven Years' War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NORTHSEVEN_1562</Tag>
+		<English>The kings of Denmark and Sweden each bear the three crowns upon their arms. Neither will take them down.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NORTHSEVEN_1563</Tag>
+		<English>Denmark and Lubeck declare war. Frederick takes Alvsborg, the only Swedish door to the western sea.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NORTHSEVEN_1567</Tag>
+		<English>King Erik of Sweden has murdered the Sture lords with his own hand and wanders in the forest, out of his mind.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NORTHSEVEN_1570</Tag>
+		<English>Peace is made at Stettin. Sweden must buy Alvsborg back for a hundred and fifty thousand dalers.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RELIGION</Tag>
+		<English>The French Wars of Religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RELIGION_1562</Tag>
+		<English>The men of the Duke of Guise kill Huguenots at prayer in a barn at Vassy. France goes to war with itself.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RELIGION_1572</Tag>
+		<English>On the eve of Saint Bartholomew the bells of Paris ring, and the Huguenots are murdered in their beds.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RELIGION_1598</Tag>
+		<English>By the Edict of Nantes King Henry gives the Huguenots leave to live and to pray. The wars of religion are over.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EIGHTY</Tag>
+		<English>The Eighty Years' War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EIGHTY_1566</Tag>
+		<English>Crowds break the images in the churches of the Netherlands. King Philip sends the Duke of Alba with an army.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EIGHTY_1568</Tag>
+		<English>The Eighty Years' War begins, the war of independence of the Netherlands from Spain. William of Orange crosses the border, and his brother falls at Heiligerlee.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EIGHTY_1572</Tag>
+		<English>The Sea Beggars take the Brill. One after another the towns of Holland open their gates to Orange.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EIGHTY_1581</Tag>
+		<English>The northern provinces declare that a king who is a tyrant may be forsaken. They will have Philip no longer.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EIGHTY_1609</Tag>
+		<English>Spain and the Dutch agree on a truce of twelve years. It says nothing of the Indies.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EIGHTY_1621</Tag>
+		<English>The Twelve Years' Truce runs out, and neither side has wished to renew it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EIGHTY_1628</Tag>
+		<English>Piet Hein captures the Spanish silver fleet in the bay of Matanzas. The shareholders are paid half their stake.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EIGHTY_1648</Tag>
+		<English>At Munster Spain acknowledges the Dutch Republic as free. The oath is sworn with hands upon the Gospel.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARMADA</Tag>
+		<English>The War of England and Spain</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARMADA_1568</Tag>
+		<English>At San Juan de Ulua the Spaniards fall upon the ships of John Hawkins under a flag of truce. Young Francis Drake escapes, and remembers.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARMADA_1585</Tag>
+		<English>Queen Elizabeth sends soldiers to the Dutch rebels, and Drake to the Indies. He puts Santo Domingo and Cartagena to ransom.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARMADA_1587</Tag>
+		<English>Drake burns the ships in the harbour of Cadiz. The great Armada of King Philip must wait for another year.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARMADA_1588</Tag>
+		<English>The Invincible Armada, a hundred and thirty ships and thirty thousand men, comes up the Channel. Fire ships break its order at Calais, and storms finish what the English began.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARMADA_1596</Tag>
+		<English>Drake dies of the flux off Porto Bello, and is buried at sea in a coffin of lead.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARMADA_1604</Tag>
+		<English>King James makes peace with Spain in London. Both crowns claim to have won.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_VILCABAMBA</Tag>
+		<English>The Last Inca</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_VILCABAMBA_1572</Tag>
+		<English>Viceroy Toledo declares war on Vilcabamba. Tupac Amaru, the last Inca, is hunted down in the forest and beheaded in the square of Cuzco.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_VILCABAMBA_1573</Tag>
+		<English>The stronghold of the Inca lies empty. Nobody in the Andes speaks aloud of kings.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POTIGUARA</Tag>
+		<English>The Potiguara War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POTIGUARA_1574</Tag>
+		<English>A quarrel over a stolen daughter ends in the slaughter of a whole plantation at Tracunhaem. The king orders the Potiguara subdued.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POTIGUARA_1599</Tag>
+		<English>Smallpox has thinned the Potiguara. They make their peace with the Portuguese in Paraiba and turn their bows against others.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PORTSUCC</Tag>
+		<English>The Portuguese Succession</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PORTSUCC_1578</Tag>
+		<English>King Sebastian of Portugal is lost in the sands of Alcacer Quibir, and leaves no heir.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PORTSUCC_1580</Tag>
+		<English>Philip of Spain claims the crown of Portugal, and the Duke of Alba takes Lisbon.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PORTSUCC_1583</Tag>
+		<English>The last of the Azores has fallen. Philip is king of all the Indies, east and west.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RUSSWE1590</Tag>
+		<English>The War for Ingria</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RUSSWE1590_1590</Tag>
+		<English>Tsar Feodor marches in the depth of winter to win back the fortresses of Ingria from the Swedes.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RUSSWE1590_1595</Tag>
+		<English>At Teusina the Swedes give back Ingria and Kexholm. The border runs through the wilderness, up to the Arctic Sea.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRSP1595</Tag>
+		<English>The War of France and Spain</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRSP1595_1595</Tag>
+		<English>Henry of Navarre, now a Catholic and king of France, declares war on Philip of Spain.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRSP1595_1598</Tag>
+		<English>Peace is made at Vervins. A few months later King Philip dies in the Escorial.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TROUBLES</Tag>
+		<English>The Time of Troubles</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TROUBLES_1598</Tag>
+		<English>Tsar Feodor dies, and with him the house of Rurik. Boris Godunov takes the crown.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TROUBLES_1605</Tag>
+		<English>A man who calls himself the murdered Dmitry enters Moscow as Tsar. Within a year he is dead.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TROUBLES_1613</Tag>
+		<English>The assembly in Moscow chooses the boy Michael Romanov as Tsar. The Time of Troubles is over.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SHUAR</Tag>
+		<English>The Rising of the Shuar</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SHUAR_1599</Tag>
+		<English>The Shuar rise against the gold tax. The chronicles tell that they poured molten gold down the throat of the governor of Logrono.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SHUAR_1601</Tag>
+		<English>The towns of the Spaniards are gone, and the forest has closed over their mines. Nobody comes to take them back.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POWHATAN1</Tag>
+		<English>The First Powhatan War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POWHATAN1_1607</Tag>
+		<English>The English build a fort on the James and call it Jamestown. Powhatan sends them corn, and counts them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POWHATAN1_1609</Tag>
+		<English>Powhatan forbids his people to trade with the English. Behind the walls of Jamestown they eat dogs, then rats, then worse.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POWHATAN1_1614</Tag>
+		<English>Pocahontas, the daughter of Powhatan, is married to John Rolfe in the church at Jamestown. Her father makes peace.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KALMAR</Tag>
+		<English>The Kalmar War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KALMAR_1607</Tag>
+		<English>King Charles of Sweden styles himself king of the Lapps and founds Gothenburg. Christian of Denmark lodges complaint after complaint.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KALMAR_1611</Tag>
+		<English>Christian of Denmark declares war and takes Kalmar. Old King Charles challenges him to a duel, and is told to stay by his stove.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KALMAR_1613</Tag>
+		<English>The peace of Knared costs Sweden a million dalers for Alvsborg. Copper and church plate pay for it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BEAVER</Tag>
+		<English>The Beaver Wars</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BEAVER_1609</Tag>
+		<English>On the shore of a great lake Samuel de Champlain fires his arquebus, and Mohawk chiefs fall. The Iroquois will not forget who stood beside the Algonquin.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BEAVER_1630</Tag>
+		<English>The Iroquois nations go to war with the Algonquin in order to break their trade with the Europeans.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BEAVER_1653</Tag>
+		<English>The Five Nations are weary, and other enemies press them. Belts of wampum are carried to the north.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_INGRIAN</Tag>
+		<English>The Ingrian War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_INGRIAN_1610</Tag>
+		<English>Moscow has chosen a Polish prince for Tsar. Sweden, lately an ally, takes Novgorod for itself.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_INGRIAN_1617</Tag>
+		<English>By the Peace of Stolbovo Russia is shut out from the Baltic. Gustav Adolf tells the Estates that the Russian will not easily leap over that brook.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EQUINOXIALE</Tag>
+		<English>France Equinoxiale</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EQUINOXIALE_1612</Tag>
+		<English>Frenchmen found Saint-Louis on the coast of Maranhao and name it for their young king.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EQUINOXIALE_1614</Tag>
+		<English>At Guaxenduba a small Portuguese camp throws back the landing of the French.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_EQUINOXIALE_1615</Tag>
+		<English>The French give up Saint-Louis and sail home. The Portuguese keep the town, and the name.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POWHATAN2</Tag>
+		<English>The Second Powhatan War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POWHATAN2_1618</Tag>
+		<English>Powhatan is dead. His brother Opechancanough watches the tobacco fields creep up the river.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POWHATAN2_1622</Tag>
+		<English>On the morning of March 22, men who came to breakfast rise from the tables and kill their hosts. A quarter of the English in Virginia are dead by noon.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POWHATAN2_1632</Tag>
+		<English>After ten years of burned corn and burned towns, a peace is made in Virginia. Nobody trusts it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_THIRTY</Tag>
+		<English>The Thirty Years' War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_THIRTY_1618</Tag>
+		<English>In Prague the governors of the Emperor are thrown from a window. They live, but the peace of Germany does not.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_THIRTY_1625</Tag>
+		<English>King Christian of Denmark enters the German war to defend the Protestant cause. The next year he is beaten at Lutter.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_THIRTY_1630</Tag>
+		<English>Gustav Adolf of Sweden lands in Pomerania and kneels upon the shore.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_THIRTY_1632</Tag>
+		<English>In the fog at Lutzen the Swedes win the field and lose their king.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_THIRTY_1635</Tag>
+		<English>France, a Catholic kingdom ruled by a cardinal, takes up arms beside the Protestants.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_THIRTY_1648</Tag>
+		<English>The bells ring for the Peace of Westphalia. A third of Germany lies empty.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUTCHBRAZIL</Tag>
+		<English>The Dutch War in Brazil</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUTCHBRAZIL_1621</Tag>
+		<English>The West India Company receives its charter. Its directors look upon the sugar of Brazil.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUTCHBRAZIL_1624</Tag>
+		<English>A fleet of the West India Company takes Bahia in a day. The next year it is taken back.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUTCHBRAZIL_1630</Tag>
+		<English>The Dutch return and land in Pernambuco. Olinda is burned, and Recife becomes a Dutch town.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUTCHBRAZIL_1645</Tag>
+		<English>Planters, freedmen and natives of Pernambuco take up arms together against the Dutch.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUTCHBRAZIL_1649</Tag>
+		<English>For the second time the Dutch are beaten on the hills of Guararapes.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUTCHBRAZIL_1654</Tag>
+		<English>Recife surrenders. The Dutch are gone from Brazil.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUTCHBRAZIL_1661</Tag>
+		<English>At The Hague Portugal buys its peace with salt, sugar and silver. Brazil is hers.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CADIZ</Tag>
+		<English>The War of 1625</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CADIZ_1625</Tag>
+		<English>King Charles sends a great fleet against Cadiz. The soldiers find the wine stores, and the fleet comes home in shame.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CADIZ_1630</Tag>
+		<English>England and Spain make peace in Madrid.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CARIBS</Tag>
+		<English>The Kalinago War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CARIBS_1626</Tag>
+		<English>On Saint Christopher, the English and the French fall upon the Kalinago by night, saying they have learned of a plot. The place is called Bloody Point ever after.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CARIBS_1635</Tag>
+		<English>The French land on Guadeloupe. When their bread runs out, they take the gardens of the Kalinago.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CARIBS_1660</Tag>
+		<English>The Kalinago have been driven from Martinique. By treaty they are left Dominica and Saint Vincent, for all time.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KIRKE</Tag>
+		<English>The War for Quebec</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KIRKE_1627</Tag>
+		<English>England goes to war with France for the Huguenots of La Rochelle.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KIRKE_1629</Tag>
+		<English>The Kirke brothers starve Champlain out of Quebec and hoist the English flag. The peace had been signed three months before.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KIRKE_1632</Tag>
+		<English>By the treaty of Saint-Germain Quebec is given back to France in return for a queen's unpaid dowry.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BANDEIRAS</Tag>
+		<English>The Slave Hunts of the Bandeirantes</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BANDEIRAS_1628</Tag>
+		<English>Raposo Tavares marches out of Sao Paulo with a great bandeira. The Jesuit missions of Guaira are emptied, and their people are driven to the coast in chains.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BANDEIRAS_1631</Tag>
+		<English>Father Montoya leads twelve thousand Guarani down the Parana on rafts, away from the slave hunters.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BANDEIRAS_1641</Tag>
+		<English>At Mborore the Guarani of the missions meet the slave hunters on the river with cannon made of bamboo and hide. The bandeira is destroyed.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SMOLENSK</Tag>
+		<English>The Smolensk War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SMOLENSK_1632</Tag>
+		<English>The Tsar sends an army to win back Smolensk from the Poles.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SMOLENSK_1634</Tag>
+		<English>The army before Smolensk has laid its banners at the feet of the Polish king. Its general is beheaded in Moscow.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_HURONIA</Tag>
+		<English>The Fall of Huronia</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_HURONIA_1634</Tag>
+		<English>Sickness goes from house to house in the country of the Huron. Half the nation will be dead before it ends.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_HURONIA_1642</Tag>
+		<English>The Iroquois have begun to kill Huron traders. A village on the border is burned, and nobody is left to tell of it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_HURONIA_1649</Tag>
+		<English>A thousand Iroquois come over the snow. The mission of Saint Ignace falls, the Jesuit Brebeuf dies at the stake, and the Huron burn their own towns and flee.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_HURONIA_1653</Tag>
+		<English>Huronia is no more. Those who are left live among the Iroquois, beside Quebec, or far away in the west.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRSP1635</Tag>
+		<English>The War of France and Spain</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRSP1635_1635</Tag>
+		<English>A herald of France rides into Brussels and declares war on Spain in the old manner, with trumpet and tabard.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRSP1635_1643</Tag>
+		<English>At Rocroi the young Duke of Enghien breaks the Spanish infantry, which had been thought unbreakable.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRSP1635_1659</Tag>
+		<English>On an island in the river Bidasoa France and Spain make the Peace of the Pyrenees. The young King Louis will marry the Infanta.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PEQUOT</Tag>
+		<English>The Pequot War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PEQUOT_1636</Tag>
+		<English>The trader John Oldham is found murdered in his boat off Block Island. Massachusetts Bay demands satisfaction of the Pequot.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PEQUOT_1637</Tag>
+		<English>At dawn the English and their native allies set fire to the Pequot fort at Mystic. Hundreds burn, and few who run are spared.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PEQUOT_1638</Tag>
+		<English>The Treaty of Hartford shares out the last Pequot among their enemies. It forbids their very name.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CIVIL</Tag>
+		<English>The English Civil War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CIVIL_1637</Tag>
+		<English>In Edinburgh a stool is flung at the dean who reads from the new prayer book. The King will need an army, and to pay an army he will need a Parliament.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CIVIL_1642</Tag>
+		<English>King Charles raises his standard at Nottingham. The wind blows it down in the night.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CIVIL_1649</Tag>
+		<English>King Charles is beheaded before his own banqueting house. Virginia declares for his son.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CIVIL_1651</Tag>
+		<English>Oliver Cromwell wins his crowning mercy at Worcester. The colonies submit to the Commonwealth.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NEWSWEDEN</Tag>
+		<English>The Fall of New Sweden</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NEWSWEDEN_1638</Tag>
+		<English>Two ships from Gothenburg land upon the Delaware. Peter Minuit buys the bank from five chiefs, and Fort Christina is raised for the young queen.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NEWSWEDEN_1651</Tag>
+		<English>Stuyvesant builds Fort Casimir on the Delaware, below the Swedish guns and in the way of Swedish ships.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NEWSWEDEN_1654</Tag>
+		<English>On Trinity Sunday Governor Risingh takes Fort Casimir. The garrison has no powder, and he names the fort for the holy day.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NEWSWEDEN_1655</Tag>
+		<English>Stuyvesant sails into the Delaware with seven ships and more than three hundred soldiers. After a siege Risingh marches out of Fort Christina with drums beating, and the flag of Sweden is lowered.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NEWSWEDEN_1658</Tag>
+		<English>A Dutch fleet forces the Sound against the Swedes, and two admirals die in the smoke. Copenhagen is saved.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NEWSWEDEN_1660</Tag>
+		<English>King Charles Gustav is dead and the North is weary. No word is said in the treaties of the Swedes on the Delaware.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RESTORATION</Tag>
+		<English>The Portuguese Restoration War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RESTORATION_1640</Tag>
+		<English>In Lisbon the conspirators throw the king's secretary from a window and proclaim the Duke of Braganza King John.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RESTORATION_1665</Tag>
+		<English>The Spanish army is broken at Montes Claros.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RESTORATION_1668</Tag>
+		<English>After twenty-eight years Spain acknowledges that Portugal has a king of its own.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KIEFT</Tag>
+		<English>Kieft's War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KIEFT_1641</Tag>
+		<English>An old wheelwright of New Netherland is murdered to avenge a killing done long ago. Director Kieft wants war, and his council does not.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KIEFT_1643</Tag>
+		<English>By night Kieft's soldiers fall upon the refugees camped at Pavonia and spare neither women nor children. Eleven nations rise against the Dutch.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KIEFT_1645</Tag>
+		<English>Before the fort of New Amsterdam a peace is smoked under the open sky. The colony is all but empty, and Kieft is called home.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_IROQFRANCE</Tag>
+		<English>The First French and Iroquois War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_IROQFRANCE_1641</Tag>
+		<English>The French have had enough of the Iroquois, and the Iroquois of them. War has begun along the Saint Lawrence.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_IROQFRANCE_1653</Tag>
+		<English>An Iroquois embassy comes to Montreal, and peace is made. The farmers dare to go out to their fields.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_IROQFRANCE_1660</Tag>
+		<English>At the Long Sault Dollard des Ormeaux and sixteen comrades hold a broken fort against the Iroquois for a week. None of them comes home.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_IROQFRANCE_1666</Tag>
+		<English>The regiment of Carignan-Salieres marches into the country of the Mohawk and burns their corn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_IROQFRANCE_1667</Tag>
+		<English>The Five Nations make peace at Quebec. For the first time in a generation it is kept.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TORSTENSSON</Tag>
+		<English>Torstensson's War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TORSTENSSON_1643</Tag>
+		<English>Without a declaration Lennart Torstensson marches out of Germany into Jutland. The Danes learn of the war by meeting it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TORSTENSSON_1645</Tag>
+		<English>At Bromsebro Denmark gives up Jamtland, Harjedalen, Gotland and Osel. The balance of the North has turned.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POWHATAN3</Tag>
+		<English>The Third Powhatan War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POWHATAN3_1644</Tag>
+		<English>Opechancanough is so old that he must be carried to war. He strikes the English once more, and some five hundred die.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_POWHATAN3_1646</Tag>
+		<English>Opechancanough is shot in the back by his guard. His successor signs away the land and pays the English twenty beaver skins a year.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRONDE</Tag>
+		<English>The Fronde</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRONDE_1648</Tag>
+		<English>Paris builds barricades against Cardinal Mazarin. The boy king is carried out of the city by night.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRONDE_1653</Tag>
+		<English>Mazarin is back in Paris, and the Fronde is finished. King Louis has forgotten nothing.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO2</Tag>
+		<English>The Great Mapuche Rising</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO2_1651</Tag>
+		<English>At the Parliament of Boroa nearly every article favours the Spaniards. Slave raiders still cross the frontier.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO2_1655</Tag>
+		<English>In a single day the Mapuche rise from the Maule to the south. Farms burn by the hundred, and Concepcion lies under siege.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO2_1656</Tag>
+		<English>The rising is spent, and so is the governor who provoked it. The Biobio is the frontier once more.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANGLODUTCH1</Tag>
+		<English>The First Anglo-Dutch War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANGLODUTCH1_1651</Tag>
+		<English>Parliament decrees that goods may come to England only in English ships, or in those of the land where they were made. In Amsterdam it is read as a challenge.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANGLODUTCH1_1652</Tag>
+		<English>Admiral Tromp will not lower his flag to Blake off Dover, and the guns settle it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANGLODUTCH1_1654</Tag>
+		<English>Cromwell and the Dutch make peace. The Navigation Act remains.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RUSPOL</Tag>
+		<English>The Russo-Polish War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RUSPOL_1654</Tag>
+		<English>The Cossacks of Khmelnytsky swear loyalty to the Tsar, and the Tsar goes to war with Poland for them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RUSPOL_1667</Tag>
+		<English>By the truce of Andrusovo Russia keeps Smolensk, and Kiev for two years. She will not give it back.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_WESTERNDESIGN</Tag>
+		<English>The Western Design</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_WESTERNDESIGN_1654</Tag>
+		<English>Cromwell looks upon the map of the Indies and sees Spanish gold and papist souls.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_WESTERNDESIGN_1655</Tag>
+		<English>Admiral Penn is beaten off from Hispaniola and takes Jamaica so as not to come home with nothing. He is sent to the Tower all the same.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_WESTERNDESIGN_1657</Tag>
+		<English>Blake burns a Spanish treasure fleet at Santa Cruz, under the guns of the castle.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_WESTERNDESIGN_1660</Tag>
+		<English>King Charles is restored, and makes peace with Spain. He does not give Jamaica back.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_WESTERNDESIGN_1670</Tag>
+		<English>By the Treaty of Madrid Spain owns that the English hold lands in America. The news reaches Henry Morgan too late to spare Panama.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PEACH</Tag>
+		<English>The Peach War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PEACH_1655</Tag>
+		<English>A woman is shot for taking a peach from an orchard. With Stuyvesant and his soldiers away, hundreds of warriors land at New Amsterdam, and the farms burn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PEACH_1656</Tag>
+		<English>Stuyvesant has ransomed the captives with powder and lead. The farmers are told to live close together.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NORTHERN2</Tag>
+		<English>The Second Northern War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NORTHERN2_1655</Tag>
+		<English>Charles Gustav of Sweden falls upon Poland, and the kingdom gives way before him like a flood.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NORTHERN2_1657</Tag>
+		<English>Denmark sees Sweden entangled in Poland and declares war.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NORTHERN2_1658</Tag>
+		<English>The sea has frozen. Charles Gustav leads his army over the ice of the Belts, and Denmark gives up Scania, Halland and Blekinge at Roskilde. By summer he is back to take the rest.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NORTHERN2_1660</Tag>
+		<English>Copenhagen has held, and Charles Gustav is dead. Denmark and Sweden make a peace that leaves the Sound with a kingdom on either shore.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RUSSWE1656</Tag>
+		<English>The Tsar's War with Sweden</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RUSSWE1656_1656</Tag>
+		<English>Tsar Alexis leaves the Poles alone and lays siege to Riga.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_RUSSWE1656_1658</Tag>
+		<English>A truce is made at Valiesari, and three years later a peace. All is as it was before.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ESOPUS</Tag>
+		<English>The Esopus Wars</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ESOPUS_1659</Tag>
+		<English>Farmhands of the Esopus are given brandy for their wages. The settlers hear them singing in the dark and open fire.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ESOPUS_1660</Tag>
+		<English>Stuyvesant makes peace with the Esopus, but the captives he sold to Curacao do not come home.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ESOPUS_1663</Tag>
+		<English>The Esopus walk into Wiltwyck as if to trade and set it alight.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ESOPUS_1664</Tag>
+		<English>The Esopus give up the valley. Before the year is out, the Dutch have lost all the rest.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TEHUANTEPEC</Tag>
+		<English>The Tehuantepec Rebellion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TEHUANTEPEC_1660</Tag>
+		<English>The Zapotec of Tehuantepec stone to death the alcalde who flogged their leaders, and govern the town themselves for a year.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TEHUANTEPEC_1661</Tag>
+		<English>The judge from Mexico promises pardon and then sends the leaders to the gallows. Oaxaca is quiet.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANGLODUTCH2</Tag>
+		<English>The Second Anglo-Dutch War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANGLODUTCH2_1664</Tag>
+		<English>Four English frigates lie before New Amsterdam in time of peace. Stuyvesant tears up the summons, and his own townsmen piece it together. The town is now New York.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANGLODUTCH2_1665</Tag>
+		<English>England declares war on the Dutch. The merchants have asked for it for years.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANGLODUTCH2_1666</Tag>
+		<English>Four days the fleets have fought in the narrow seas. In September London burns.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANGLODUTCH2_1667</Tag>
+		<English>De Ruyter has sailed up the Medway and towed away the flagship of the King. At Breda the Dutch keep Surinam, and let New York go.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRENCHENGLISH1666</Tag>
+		<English>The War in the Leeward Islands</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRENCHENGLISH1666_1666</Tag>
+		<English>France and Denmark take the side of the Dutch. The French drive the English from their half of Saint Christopher.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRENCHENGLISH1666_1667</Tag>
+		<English>Peace is made at Breda. Acadia is French again, and Saint Christopher is divided as before.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DEVOLUTION</Tag>
+		<English>The War of Devolution</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DEVOLUTION_1667</Tag>
+		<English>King Louis claims the Spanish Netherlands in the name of his wife, and Turenne marches in to collect them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DEVOLUTION_1668</Tag>
+		<English>At Aix-la-Chapelle Louis keeps the towns he has taken. He blames the Dutch that they are not more.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PHILIP</Tag>
+		<English>King Philip's War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PHILIP_1671</Tag>
+		<English>Metacom of the Wampanoag, whom the English call King Philip, is summoned to Taunton and made to give up his muskets.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PHILIP_1675</Tag>
+		<English>The Christian Indian John Sassamon warned Plymouth that Philip meant to attack, and was found dead beneath the ice of a pond. Three Wampanoag were hanged for it on June 8. Philip takes up arms, and New England burns.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PHILIP_1676</Tag>
+		<English>Philip is shot in a swamp near Mount Hope by a native in English service. His head is set on a pole at Plymouth.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PHILIP_1678</Tag>
+		<English>The Treaty of Casco ends the war in the north. One town in two has been attacked, and the Wampanoag are no more a nation.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DISASTER</Tag>
+		<English>The Year of Disaster</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DISASTER_1672</Tag>
+		<English>King Charles has sold his friendship to Louis, and both kings fall upon the Dutch Republic. The people are said to be without reason, the rulers without counsel, and the land without hope.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DISASTER_1673</Tag>
+		<English>A Dutch squadron takes New York without much trouble, and names it New Orange.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DISASTER_1674</Tag>
+		<English>Parliament will pay for no more war. New Orange is New York again.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRANCODUTCH</Tag>
+		<English>The Franco-Dutch War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRANCODUTCH_1672</Tag>
+		<English>King Louis crosses the Rhine. The Dutch open their dykes, and Holland becomes an island.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRANCODUTCH_1676</Tag>
+		<English>De Ruyter falls in battle off Sicily. King Louis orders the guns on his coasts to salute the ship that bears him home.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRANCODUTCH_1678</Tag>
+		<English>At Nijmegen the Dutch lose not a town. King Louis is called the Great.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRSP1673</Tag>
+		<English>The War of France and Spain</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRSP1673_1673</Tag>
+		<English>Spain comes to the aid of the Dutch, whom she fought for eighty years.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRSP1673_1678</Tag>
+		<English>Spain pays for the peace with Franche-Comte.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PUEBLO</Tag>
+		<English>The Pueblo Revolt</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PUEBLO_1675</Tag>
+		<English>Forty-seven holy men of the Pueblos are seized for sorcery. Some are hanged and the others whipped, among them one named Pope.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PUEBLO_1680</Tag>
+		<English>On a day counted out by knots in a cord, the Pueblos rise as one, and Apache ride with them. The Spaniards flee down the Rio Grande.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PUEBLO_1692</Tag>
+		<English>Diego de Vargas rides into Santa Fe without a shot. The friars return, but they ask for less than before.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SCANIAN</Tag>
+		<English>The Scanian War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SCANIAN_1675</Tag>
+		<English>The Swedes have been beaten at Fehrbellin. Denmark takes heart, and declares war to win back Scania.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SCANIAN_1676</Tag>
+		<English>In the snow outside Lund young King Charles wins the field at sunset. Of those who fought, half lie dead.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SCANIAN_1678</Tag>
+		<English>The snapphanar fight on in the woods of Scania for the Danish king. When they are taken, they are broken on the wheel.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SCANIAN_1679</Tag>
+		<English>King Louis dictates the peace, and Scania stays Swedish. A Danish princess marries the Swedish king.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BACON</Tag>
+		<English>Bacon's Rebellion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BACON_1676</Tag>
+		<English>Nathaniel Bacon marches against the natives without a commission, and then against the governor. Jamestown is burned to the ground.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BACON_1677</Tag>
+		<English>Bacon has died of the flux and his followers hang. King Charles is said to remark that the old fool has taken more lives than he did for the murder of his father.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PALMARES</Tag>
+		<English>The War of Palmares</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PALMARES_1678</Tag>
+		<English>Ganga Zumba, lord of the runaways of Palmares, accepts a peace from the governor. His nephew Zumbi will have none of it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PALMARES_1694</Tag>
+		<English>Cannon are dragged through the forest to the palisades of Palmares. The greatest refuge of runaway slaves in Brazil has fallen.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PALMARES_1695</Tag>
+		<English>Zumbi of Palmares is betrayed and killed. His head is shown in Recife to those who believe him immortal.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SACRAMENTO1</Tag>
+		<English>The First Fight for Sacramento</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SACRAMENTO1_1680</Tag>
+		<English>The Portuguese found Colonia do Sacramento across the river from Buenos Aires. Before the year is out Guarani soldiers storm it for the governor.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SACRAMENTO1_1681</Tag>
+		<English>Spain gives Sacramento back. Smugglers on both shores drink to the treaty.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REUNIONS</Tag>
+		<English>The War of the Reunions</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REUNIONS_1683</Tag>
+		<English>Louis has claimed town after town through his own courts. Spain declares war, and finds herself alone.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REUNIONS_1684</Tag>
+		<English>A truce is made at Regensburg. Louis keeps Luxembourg.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_IROQFRANCE2</Tag>
+		<English>The Second French and Iroquois War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_IROQFRANCE2_1684</Tag>
+		<English>Governor La Barre goes up to make war on the Iroquois, and fever makes it upon him. The orator Garangula mocks him to his face.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_IROQFRANCE2_1687</Tag>
+		<English>Governor Denonville lays waste the towns of the Seneca, and sends the men he has captured to row in the galleys of France.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_IROQFRANCE2_1689</Tag>
+		<English>In a hailstorm at night, fifteen hundred Iroquois surround Lachine. The houses burn within sight of Montreal.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_IROQFRANCE2_1701</Tag>
+		<English>At Montreal the chiefs of nearly forty nations set their marks to the Great Peace. Kondiaronk of the Huron, who made it possible, is buried with the honours of a captain.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NINEYEARS</Tag>
+		<English>King William's War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NINEYEARS_1688</Tag>
+		<English>William of Orange lands at Torbay with a Protestant wind, and King James flees to France.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NINEYEARS_1689</Tag>
+		<English>England, Holland and Spain are at war with France. In America it is called King William's War.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NINEYEARS_1690</Tag>
+		<English>Schenectady is burned in the snow with its gates standing open. Sir William Phips summons Quebec, and Frontenac answers him from the mouths of his cannon.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NINEYEARS_1692</Tag>
+		<English>The French fleet burns at La Hogue. King James will not go home.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NINEYEARS_1697</Tag>
+		<English>By the Peace of Ryswick everyone in America gives back what he has taken.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITZA</Tag>
+		<English>The Fall of the Itza</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITZA_1695</Tag>
+		<English>The Spaniards cut a road through the forest toward Lake Peten, where the last free kingdom of the Maya keeps its gods.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITZA_1697</Tag>
+		<English>Martin de Ursua launches a galley on the lake and storms the island of Nojpeten. In a single morning its temples are thrown down.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ITZA_1699</Tag>
+		<English>Famine and fever empty the shores of Lake Peten. The Itza who remain are gathered into mission towns.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_D</Tag>
+		<English>The Great Northern War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_D_1700</Tag>
+		<English>Denmark, Poland and Russia have agreed to share out Sweden, whose king is eighteen years old. Charles lands on Zealand, and Denmark is out of the war by August.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_D_1701</Tag>
+		<English>Denmark has made peace at Travendal, and King Charles has turned east.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_D_1709</Tag>
+		<English>King Charles is beaten at Poltava. Denmark breaks the peace and lands in Scania.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_D_1710</Tag>
+		<English>Magnus Stenbock has beaten the Danes at Helsingborg with peasants in wooden shoes.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_D_1718</Tag>
+		<English>King Charles is shot dead in the trenches before Fredriksten. Nobody knows from which side the bullet came.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_D_1720</Tag>
+		<English>At Frederiksborg Denmark and Sweden make peace. Sweden will pay the toll in the Sound like all others.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_R</Tag>
+		<English>The Great Northern War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_R_1700</Tag>
+		<English>Tsar Peter lays siege to Narva. King Charles comes through a snowstorm with a quarter of his numbers, and takes his whole camp.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_R_1703</Tag>
+		<English>Tsar Peter founds a city in a marsh at the mouth of the Neva, upon land that is still Swedish.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_R_1709</Tag>
+		<English>At Poltava the army of King Charles is destroyed. He escapes to the Turks with a few hundred men.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_R_1719</Tag>
+		<English>Russian galleys burn the coast of Sweden from Norrtalje to Norrkoping.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GREATNORTH_R_1721</Tag>
+		<English>By the Peace of Nystad Sweden gives up Livonia, Estonia and Ingria. Peter takes the name of Emperor.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPANISHSUCC</Tag>
+		<English>Queen Anne's War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPANISHSUCC_1700</Tag>
+		<English>Charles of Spain is dead, and has left his whole empire to the grandson of King Louis.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPANISHSUCC_1702</Tag>
+		<English>England and Holland will not see France and Spain under one house. In America it is called Queen Anne's War, and Carolina marches on Saint Augustine.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPANISHSUCC_1704</Tag>
+		<English>Deerfield is surprised before daybreak, and more than a hundred of its people are led through the snow to Canada.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPANISHSUCC_1710</Tag>
+		<English>Port Royal in Acadia surrenders to the English, and is named Annapolis for the Queen.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPANISHSUCC_1713</Tag>
+		<English>At Utrecht France gives up Acadia, Newfoundland and Hudson Bay. The English win the right to sell slaves to the Spanish Indies.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PORTSPAN1703</Tag>
+		<English>The War of Portugal and Spain</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PORTSPAN1703_1704</Tag>
+		<English>Portugal has joined the Grand Alliance. The Spaniards lay siege to Sacramento.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PORTSPAN1703_1711</Tag>
+		<English>Duguay-Trouin forces the harbour of Rio de Janeiro and holds the town to ransom.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PORTSPAN1703_1715</Tag>
+		<English>Portugal and Spain make peace. Sacramento is Portuguese once more.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TUSCARORA</Tag>
+		<English>The Tuscarora War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TUSCARORA_1711</Tag>
+		<English>Cheated by traders and robbed of their children, the Tuscarora rise in Carolina. The surveyor John Lawson is the first to die.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TUSCARORA_1715</Tag>
+		<English>The Tuscarora war is over. Most who live go north to their kinsmen the Iroquois, and become the Sixth Nation.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FOX</Tag>
+		<English>The Fox Wars</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FOX_1712</Tag>
+		<English>The Fox camp before Detroit and will not leave. The French and their allies besiege them, and few get away.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FOX_1716</Tag>
+		<English>The Fox yield to French cannon in their fort at Green Bay and promise furs to pay for the war.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FOX_1728</Tag>
+		<English>The French resolve to destroy the Fox altogether. Their corn is burned and their neighbours are paid to hunt them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FOX_1733</Tag>
+		<English>Of the Fox a few hundred remain, hidden among the Sauk. The governor writes that they are no longer to be feared.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_YAMASEE</Tag>
+		<English>The Yamasee War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_YAMASEE_1715</Tag>
+		<English>On Good Friday the Yamasee kill the traders who came to calm them. From the Savannah to the Cape Fear, the nations rise against Carolina.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_YAMASEE_1717</Tag>
+		<English>The Cherokee have taken the side of Carolina, and the Yamasee have gone to Florida. Charles Town still stands, but barely.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_QUADRUPLE</Tag>
+		<English>The War of the Quadruple Alliance</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_QUADRUPLE_1718</Tag>
+		<English>Spain has seized Sardinia and Sicily. England destroys her fleet off Cape Passaro, and France, of all her friends, declares war too.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_QUADRUPLE_1719</Tag>
+		<English>The French take Pensacola, lose it, and take it again. In Texas the Spaniards flee from seven Frenchmen.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_QUADRUPLE_1720</Tag>
+		<English>Spain gives way, and all return to where they were.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUMMER</Tag>
+		<English>Dummer's War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUMMER_1721</Tag>
+		<English>The Abenaki write to the governor at Boston, and their Jesuit holds the pen. They bid the English leave the Kennebec.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUMMER_1722</Tag>
+		<English>The Abenaki burn Brunswick, and Massachusetts declares war.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUMMER_1724</Tag>
+		<English>The English surprise Norridgewock and kill Father Rale beside his mission cross.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUMMER_1725</Tag>
+		<English>At Boston the eastern nations make peace. The English forts remain where they stand.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO3</Tag>
+		<English>The Mapuche Rising of 1723</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO3_1723</Tag>
+		<English>The Mapuche rise against the captains who cheat them at trade. The forts beyond the Biobio are abandoned.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ARAUCO3_1726</Tag>
+		<English>At the Parliament of Negrete peace is sworn anew, and fixed days are set for the fairs.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANGLOSPAN1727</Tag>
+		<English>The War of 1727</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANGLOSPAN1727_1727</Tag>
+		<English>The Spaniards lay siege to Gibraltar. Admiral Hosier lies before Porto Bello under orders not to fight, and buries four thousand men of fever.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ANGLOSPAN1727_1729</Tag>
+		<English>Peace is made at Seville. The merchants are not content.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NATCHEZ</Tag>
+		<English>The Natchez War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NATCHEZ_1729</Tag>
+		<English>The commandant at Fort Rosalie orders the Natchez to leave their chief village, for he wants it as a plantation. They borrow French muskets to go hunting, and the fort falls in a morning.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_NATCHEZ_1731</Tag>
+		<English>The Great Sun of the Natchez is shipped to Saint-Domingue as a slave. His people have scattered among the Chickasaw and the Creek.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MAROONS</Tag>
+		<English>The Maroon War of Jamaica</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MAROONS_1730</Tag>
+		<English>Soldiers climb into the Blue Mountains to destroy the Maroons. Queen Nanny's people hear them coming and are never where they ought to be.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_MAROONS_1739</Tag>
+		<English>Captain Cudjoe signs a treaty with the English in the Cockpit Country. The Maroons are free, on condition that they hunt down those who run away after them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_APACHETEXAS</Tag>
+		<English>The Apache War in Texas</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_APACHETEXAS_1731</Tag>
+		<English>Five hundred Apache fall upon the soldiers of San Antonio. The settlers sleep with their horses indoors.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_APACHETEXAS_1749</Tag>
+		<English>In the plaza of San Antonio a live horse, a lance and a hatchet are buried in one pit. Spaniards and Apache are brothers.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_JENKINS</Tag>
+		<English>The War of Jenkins' Ear</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_JENKINS_1731</Tag>
+		<English>A Spanish coastguard boards the brig Rebecca and cuts off the ear of her captain, Robert Jenkins.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_JENKINS_1739</Tag>
+		<English>Captain Jenkins has told Parliament of his ear, and the merchants will wait no longer. Admiral Vernon takes Porto Bello with six ships.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_JENKINS_1741</Tag>
+		<English>Vernon has brought the greatest fleet ever seen in the Indies before Cartagena. One-legged Blas de Lezo holds the walls, and yellow fever does the rest.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_JENKINS_1742</Tag>
+		<English>The Spaniards land in Georgia, and Oglethorpe throws them back at Bloody Marsh.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_JENKINS_1748</Tag>
+		<English>At Aix-la-Chapelle nobody mentions the ear of Captain Jenkins.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DANISHWEST</Tag>
+		<English>The Insurrection on Saint John</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DANISHWEST_1733</Tag>
+		<English>Drought and hunger lie over Saint John. Slaves bring firewood to the fort at Coral Bay with knives hidden inside, and the island is theirs.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DANISHWEST_1734</Tag>
+		<English>French soldiers from Martinique have retaken Saint John for the Danish crown. Many of the rebels choose death by their own hands.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SACRAMENTO2</Tag>
+		<English>The War for Sacramento</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SACRAMENTO2_1735</Tag>
+		<English>A quarrel over the servants of an ambassador in Madrid is reason enough. The governor of Buenos Aires besieges Sacramento.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SACRAMENTO2_1737</Tag>
+		<English>The siege of Sacramento is lifted after two years. In the meantime the Portuguese have settled Rio Grande.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CHICKASAW</Tag>
+		<English>The Chickasaw Wars</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CHICKASAW_1736</Tag>
+		<English>Bienville marches on the Chickasaw, who have sheltered the Natchez. At Ackia his grenadiers are cut down before the palisades.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CHICKASAW_1740</Tag>
+		<English>A second army against the Chickasaw has rotted in its camp upon the Mississippi. The French ask for peace.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KINGGEORGE</Tag>
+		<English>King George's War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KINGGEORGE_1740</Tag>
+		<English>The Emperor is dead, and Frederick of Prussia marches into Silesia. Europe takes sides over the inheritance of Maria Theresa.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KINGGEORGE_1744</Tag>
+		<English>France declares war on England. The news reaches Louisbourg first, and the French strike at Canso.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KINGGEORGE_1745</Tag>
+		<English>Four thousand farmers and fishermen of New England take the fortress of Louisbourg.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KINGGEORGE_1746</Tag>
+		<English>Prince Charles Edward's clansmen are cut down on the moor of Culloden. Many who live are shipped to the plantations.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KINGGEORGE_1748</Tag>
+		<English>England gives Louisbourg back to France for Madras. New England does not forgive it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_HATS</Tag>
+		<English>The War of the Hats</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_HATS_1741</Tag>
+		<English>The party of the Hats would win back what King Charles lost. Sweden declares war on Russia with an army that is not ready.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_HATS_1743</Tag>
+		<English>The army has surrendered at Helsingfors. Sweden gives up more of Finland, and lets the Empress choose her next king.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRENCHINDIAN</Tag>
+		<English>The French and Indian War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRENCHINDIAN_1749</Tag>
+		<English>Celoron goes down the Ohio and buries plates of lead that claim the river for King Louis.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRENCHINDIAN_1753</Tag>
+		<English>A young major of Virginia, George Washington, rides through the snow to bid the French leave the Ohio. They give him dinner, and say that they will stay.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRENCHINDIAN_1754</Tag>
+		<English>Washington's men fire on a French party in a glen, and Ensign Jumonville is killed. On July 4 Washington surrenders Fort Necessity in the rain.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRENCHINDIAN_1755</Tag>
+		<English>General Braddock marches on Fort Duquesne in fine order, and is shot down in the woods with most of his officers. The Acadians are driven from their farms and put aboard ship.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRENCHINDIAN_1757</Tag>
+		<English>Montcalm takes Fort William Henry. He cannot hold back his allies when the garrison marches out.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRENCHINDIAN_1759</Tag>
+		<English>Wolfe climbs to the Plains of Abraham by night. By noon he and Montcalm are dying, and Quebec is English.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRENCHINDIAN_1760</Tag>
+		<English>Montreal surrenders. New France is no more.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FRENCHINDIAN_1763</Tag>
+		<English>By the Treaty of Paris France gives up Canada, and keeps the sugar islands. She thinks she has the better of the bargain.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REDUCTIONS</Tag>
+		<English>The Guarani War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REDUCTIONS_1750</Tag>
+		<English>By the Treaty of Madrid two kings draw a new border. Seven missions of the Guarani lie on the wrong side of it and must be abandoned.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REDUCTIONS_1754</Tag>
+		<English>The Guarani will not leave the land of their fathers. Sepe Tiaraju turns the boundary surveyors away.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REDUCTIONS_1756</Tag>
+		<English>Sepe Tiaraju has fallen, and three days later some fifteen hundred Guarani die at Caiboate. The missions are given up.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REDUCTIONS_1761</Tag>
+		<English>The two crowns annul the Treaty of Madrid. The border for which the Guarani died is no longer to be found on any map.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SANSABA</Tag>
+		<English>The Comanche War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SANSABA_1757</Tag>
+		<English>The friars build a mission for the Apache on the San Saba. The Comanche, who are enemies of the Apache, take note.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SANSABA_1758</Tag>
+		<English>Two thousand warriors of the north surround the mission of San Saba and burn it. A punitive column fares no better the next year.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SANSABA_1779</Tag>
+		<English>Governor Anza crosses the mountains in secret and kills the chief Cuerno Verde with his foremost warriors.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SANSABA_1786</Tag>
+		<English>Ecueracapa speaks for the Comanche in Santa Fe and is embraced by Governor Anza. It is a peace that will hold for a generation.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CHEROKEE</Tag>
+		<English>The Cherokee War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CHEROKEE_1758</Tag>
+		<English>Cherokee warriors come home from serving the English against the French. On the way Virginians kill some of them over stray horses.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CHEROKEE_1759</Tag>
+		<English>The governor of Carolina takes the Cherokee peace envoys for hostages. The frontier burns from the Long Canes to the Holston.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CHEROKEE_1760</Tag>
+		<English>Fort Loudoun has eaten its horses and surrenders. The Cherokee have beaten the Highlanders in the hills.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CHEROKEE_1761</Tag>
+		<English>Fifteen Cherokee towns lie in ashes. Attakullakulla comes to Charles Town and makes peace.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CANEK</Tag>
+		<English>The Rising of Canek</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CANEK_1761</Tag>
+		<English>At Cisteil a Maya baker is crowned King Canek and calls on Yucatan to throw off its masters.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CANEK_1762</Tag>
+		<English>Canek has been put to death in the square of Merida, and Cisteil is sown with salt.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPAIN1762</Tag>
+		<English>The War for Havana</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPAIN1762_1761</Tag>
+		<English>The Bourbon kings of France and Spain bind themselves by a family compact.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPAIN1762_1762</Tag>
+		<English>Spain enters the war too late. The English take Havana and Manila, and the Spaniards take Sacramento.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPAIN1762_1763</Tag>
+		<English>Spain gives Florida for Havana, and France consoles her with Louisiana.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PONTIAC</Tag>
+		<English>Pontiac's War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PONTIAC_1762</Tag>
+		<English>The English rule the forts of the French and have done away with the presents. A prophet among the Delaware tells the nations to live as their fathers did.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PONTIAC_1763</Tag>
+		<English>Pontiac of the Ottawa lays siege to Detroit. Eight forts fall in a few weeks, one of them during a game of ball.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PONTIAC_1764</Tag>
+		<English>It is known that blankets from the smallpox hospital were given to the besiegers of Fort Pitt.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_PONTIAC_1766</Tag>
+		<English>Pontiac meets the English at Oswego and buries the hatchet. The King forbids settlement beyond the mountains, and nobody obeys.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BERBICE</Tag>
+		<English>The Berbice Rising</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BERBICE_1763</Tag>
+		<English>The slaves of Berbice rise and choose Coffij as their governor. He writes to the Dutch and offers them half of the colony.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_BERBICE_1764</Tag>
+		<English>Coffij is dead by his own hand, and Berbice belongs to the planters again. The executions last for months.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ALEUTIANS</Tag>
+		<English>The War in the Fox Islands</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ALEUTIANS_1763</Tag>
+		<English>The islanders of Umnak and Unalaska fall upon the Russian fur hunters in the winter camps. Four ships are burned.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_ALEUTIANS_1766</Tag>
+		<English>Solovyov the fur hunter has gone from island to island and broken the boats and the bows. Few are left to resist him.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_AMERICAN</Tag>
+		<English>The War of American Independence</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_AMERICAN_1765</Tag>
+		<English>Parliament puts a tax on every sheet of paper in the colonies. In Boston the stamp officer is hanged in effigy.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_AMERICAN_1773</Tag>
+		<English>Men with blackened faces throw the tea of the East India Company into Boston harbour.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_AMERICAN_1775</Tag>
+		<English>Shots are fired at Lexington and Concord. Nobody knows who fired first.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_AMERICAN_1776</Tag>
+		<English>The Continental Congress declares that the colonies are free and independent states.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_AMERICAN_1778</Tag>
+		<English>France sees her hour and allies herself with the rebels.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_AMERICAN_1781</Tag>
+		<English>De Grasse closes the Chesapeake, and Lord Cornwallis surrenders at Yorktown.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_AMERICAN_1783</Tag>
+		<English>In Paris King George acknowledges the independence of the United States.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TURKISH</Tag>
+		<English>The War with the Turk</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TURKISH_1768</Tag>
+		<English>The Sultan declares war on the Empress Catherine.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TURKISH_1770</Tag>
+		<English>A Russian fleet has come round Europe, and burns the Turkish ships at Chesme.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TURKISH_1774</Tag>
+		<English>Russia has won the shore of the Black Sea. On the Volga the Cossack Pugachev claims to be the dead Tsar Peter.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CARIB1</Tag>
+		<English>The First Carib War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CARIB1_1769</Tag>
+		<English>English surveyors measure the windward side of Saint Vincent. The Black Caribs burn their huts and take their chains.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CARIB1_1772</Tag>
+		<English>Soldiers are sent to Saint Vincent to clear the land for sugar. Joseph Chatoyer leads the Caribs against them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CARIB1_1773</Tag>
+		<English>The army is wasted by fever. A treaty divides Saint Vincent between the Crown and the Caribs.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUNMORE</Tag>
+		<English>Lord Dunmore's War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_DUNMORE_1774</Tag>
+		<English>The family of Logan, a friend of the English, is murdered at Yellow Creek. The Shawnee are beaten at Point Pleasant, and give up Kentucky.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPANPORT1776</Tag>
+		<English>The War on the River Plate</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPANPORT1776_1776</Tag>
+		<English>A great Spanish fleet sails for the South, and Buenos Aires becomes the seat of a viceroy.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SPANPORT1776_1777</Tag>
+		<English>Sacramento is Spanish for good. By the treaty of San Ildefonso Portugal keeps nearly all the rest.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TUPAC</Tag>
+		<English>The Rebellion of Tupac Amaru</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TUPAC_1777</Tag>
+		<English>New customs houses and a higher sales tax weigh upon Peru. In the highlands the people are made to buy goods they never asked for.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TUPAC_1780</Tag>
+		<English>Jose Gabriel Condorcanqui takes the name of his forefather, Tupac Amaru, and hangs the corregidor of Tinta. The Andes are aflame.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TUPAC_1781</Tag>
+		<English>Tupac Amaru is betrayed and put to death in Cuzco before the eyes of his family. His kinsmen fight on, and La Paz is besieged.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_TUPAC_1783</Tag>
+		<English>The last leaders of the rebellion are dead. The forced sales are abolished, and so is the name of Inca.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_AMERICAN_S</Tag>
+		<English>Spain and the American War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_AMERICAN_S_1779</Tag>
+		<English>Spain declares war on England, though not for the sake of rebels. She wants Gibraltar and Florida.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_AMERICAN_S_1781</Tag>
+		<English>Bernardo de Galvez forces the bay of Pensacola alone in his brig, and the fleet follows for shame.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_AMERICAN_S_1783</Tag>
+		<English>Spain has Florida and Minorca back, but not Gibraltar.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FOURTHDUTCH</Tag>
+		<English>The Fourth Anglo-Dutch War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FOURTHDUTCH_1780</Tag>
+		<English>The Dutch have traded with the rebels, and England declares war on them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FOURTHDUTCH_1781</Tag>
+		<English>Admiral Rodney plunders Saint Eustatius, the Golden Rock. He leaves the Dutch flag flying for a month to lure in more ships.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_FOURTHDUTCH_1784</Tag>
+		<English>The Dutch buy peace with Negapatam. The Republic will not recover.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KODIAK</Tag>
+		<English>The War on Kodiak</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KODIAK_1784</Tag>
+		<English>Grigory Shelikhov lands on Kodiak and turns his cannon upon the islanders who have fled to a rock in the sea. He builds his harbour at Three Saints Bay.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_KODIAK_1786</Tag>
+		<English>Shelikhov sails home and leaves a settlement behind. The islanders hunt otter for the Russians, and their children are the pledge.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GUSTAVIAN</Tag>
+		<English>King Gustav's War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GUSTAVIAN_1788</Tag>
+		<English>Tailors of the opera in Stockholm have sewn Russian uniforms, and a Swedish outpost is fired upon by men who wear them. King Gustav has his war.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_GUSTAVIAN_1790</Tag>
+		<English>King Gustav wins a great battle of the skerries at Svensksund. The peace that follows changes no border.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_THEATRE</Tag>
+		<English>The Theatre War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_THEATRE_1788</Tag>
+		<English>Denmark keeps her word to Russia and marches from Norway upon Gothenburg. King Gustav rides there alone to save it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_THEATRE_1789</Tag>
+		<English>England and Prussia have bidden the Danes go home. Hardly a shot was fired, but many died of hunger and fever.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REVOLUTIONARY</Tag>
+		<English>The Wars of the French Revolution</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REVOLUTIONARY_1789</Tag>
+		<English>The people of Paris storm the Bastille.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REVOLUTIONARY_1793</Tag>
+		<English>King Louis dies beneath the guillotine. England, Spain and Portugal take up arms against the Republic.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REVOLUTIONARY_1801</Tag>
+		<English>The powers are weary, and the First Consul offers terms.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SAINTDOMINGUE</Tag>
+		<English>The Rising in Saint-Domingue</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SAINTDOMINGUE_1791</Tag>
+		<English>On a stormy night in the Bois Caiman the slaves of Saint-Domingue swear an oath. A week later the richest plain in the world is burning.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SAINTDOMINGUE_1804</Tag>
+		<English>Jean-Jacques Dessalines tears the white from the flag of France. Saint-Domingue is no more, and its name is Haiti.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REVOL_DUTCH</Tag>
+		<English>The Fall of the Dutch Republic</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REVOL_DUTCH_1793</Tag>
+		<English>The French Republic declares war on the Prince of Orange.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_REVOL_DUTCH_1795</Tag>
+		<English>French hussars ride over the ice to the Dutch fleet at Den Helder. The Republic is overthrown, and a new one takes its place.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CARIB2</Tag>
+		<English>The Second Carib War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CARIB2_1795</Tag>
+		<English>Chatoyer rises again on Saint Vincent with the French beside him. He falls in the first days of the war.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_CARIB2_1797</Tag>
+		<English>The Black Caribs are put aboard ship and landed upon an island off Honduras. Saint Vincent belongs to the sugar planters.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SITKA</Tag>
+		<English>The War for Sitka</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SITKA_1802</Tag>
+		<English>The Tlingit, led by Katlian, storm the Russian fort at Sitka and burn it with the furs inside.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WNP_SITKA_1804</Tag>
+		<English>Baranov returns to Sitka with a ship of war. The Tlingit hold their fort for days, run out of powder, and slip away by night.</English>
+	</TEXT>
 </Civ4GameText>

@@ -3997,4 +3997,26 @@
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_BURIED_TREASURE_PEDIA</Tag>
 		<English>[H1]BURIED TREASURE[\H1][PARAGRAPH:2]Few captains truly buried their gold. Those who did gave the taverns something to whisper about for three hundred years.[PARAGRAPH:2][ICON_BULLET]A treasure can be buried on land and is worth more with every turn, up to three times as much.[PARAGRAPH:1][ICON_BULLET]Only a buccaneer can dig it up.[PARAGRAPH:1][ICON_BULLET]After a time a map may come into the hands of others, who will send for it.[PARAGRAPH:1][ICON_BULLET]Maps to the hoards of pirates may also reach us.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_HISTORICAL_WARS</Tag>
+		<English>Historical Wars</English>
+		<Portuguese>Historical Wars</Portuguese>
+		<French>Historical Wars</French>
+		<German>Historical Wars</German>
+		<Italian>Historical Wars</Italian>
+		<Spanish>Historical Wars</Spanish>
+		<Russian>Historical Wars</Russian>
+		<Hungarian>Historical Wars</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_HISTORICAL_WARS_HELP</Tag>
+		<English>The wars of the colonial era break out and end in the years in which they did. Nations and natives at war in history are at war here.</English>
+		<Portuguese>The wars of the colonial era break out and end in the years in which they did. Nations and natives at war in history are at war here.</Portuguese>
+		<French>The wars of the colonial era break out and end in the years in which they did. Nations and natives at war in history are at war here.</French>
+		<German>The wars of the colonial era break out and end in the years in which they did. Nations and natives at war in history are at war here.</German>
+		<Italian>The wars of the colonial era break out and end in the years in which they did. Nations and natives at war in history are at war here.</Italian>
+		<Spanish>The wars of the colonial era break out and end in the years in which they did. Nations and natives at war in history are at war here.</Spanish>
+		<Russian>The wars of the colonial era break out and end in the years in which they did. Nations and natives at war in history are at war here.</Russian>
+		<Hungarian>The wars of the colonial era break out and end in the years in which they did. Nations and natives at war in history are at war here.</Hungarian>
+	</TEXT>
 </Civ4GameText>

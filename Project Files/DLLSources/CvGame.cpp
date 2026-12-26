@@ -1,6 +1,7 @@
 // game.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CvWarNPeace.h"
 #include "CvContentLimit.h" // Menfolk
 #include "CvBuriedTreasure.h" // Menfolk
 #include "CvNativeScouts.h" // Menfolk
@@ -5591,6 +5592,7 @@ void CvGame::doTurn()
 
 	incrementGameTurn();
 	incrementElapsedGameTurns();
+	CvWarNPeace::doTurn(); // Menfolk: the wars of the colonial era
 
 	if (isMPOption(MPOPTION_SIMULTANEOUS_TURNS))
 	{

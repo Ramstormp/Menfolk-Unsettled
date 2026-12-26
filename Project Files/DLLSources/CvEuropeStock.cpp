@@ -179,6 +179,10 @@ void CvEuropeStock::getWar(CivilizationTypes eCivilization, int iYear, int& iPro
 
 void CvEuropeStock::doMessages(const CvPlayer& kKing, int iLastYear, int iYear)
 {
+	if (GC.getGameINLINE().isOption(GAMEOPTION_HISTORICAL_WARS))
+	{
+		return; // (CvWarNPeace tells more about them)
+	}
 	for (int i = 0; i < NUM_WARS; ++i)
 	{
 		const EuropeWar& kWar = aEuropeWars[i];
