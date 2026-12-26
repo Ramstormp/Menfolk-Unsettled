@@ -335,8 +335,11 @@ class CvMainInterface:
 	iZoomSize = -1 # Menfolk: the size of the map the camera is set for, the plot size measured before that, and the frames since then
 	iZoomBefore = -1
 	iZoomWait = 0
+	bBuildWindow = False # Menfolk: the box on the right of the city screen: what can be built, or (False) the plots around the city
+	aiLandCells = [] # Menfolk: the plots drawn in that box: (plot, x, y, size, worker or -1)
+	bHeldLand = False # Menfolk: the colonist being placed goes to a plot, not to a building
 	bPlotIcons = False # Menfolk: the harvest beside the views: the icons the game draws on the map, or (False) boxes with one large icon
-	bCameraFixed = False # Menfolk: the game does not move the camera while a city is open: then it stays at the large map, and the box has pictures
+	bCameraFixed = False # Menfolk: the game does not move the camera while a city is open: then the box has pictures of the terrain
 	bLookAgain = False # Menfolk: the camera has to be told to take the new distance
 	iLookWay = 0 # Menfolk: the way to tell it that worked (see lookAtCity), and the attempts since the size of the map changed
 	iLookTries = 0
@@ -786,18 +789,7 @@ class CvMainInterface:
 		self.addCityBackground(screen, "CityLandBox6", szEdge, (iBoxX, iBottom - 2, iBoxWidth, 2))
 		self.addCityBackground(screen, "CityLandBox7", szEdge, (iBoxX, iBoxY, 2, iBoxHeight))
 		self.addCityBackground(screen, "CityLandBox8", szEdge, (iBoxX + iBoxWidth - 2, iBoxY, 2, iBoxHeight))
-		self.addCityBackground(screen, "CityLandTop", szPlanks, (0, iY, iWidth, CITY["Map"][1] - iY))
-		iX, iY, iWidth, iHeight = CITY["Map"]
-		iRight = iX + iWidth
-		iLowY = CITY["Low"][1]
-		self.addCityBackground(screen, "CityLandLeft", szPlanks, (0, iY, iX, iLowY - iY))
-		self.addCityBackground(screen, "CityLandRight", szPlanks, (iRight, iY, xResolution - iRight, iLowY - iY))
 		self.addCityBackground(screen, "CityLowBackground", szPlanks, CITY["Low"])
-		szEdge = "Art/Interface/Screens/City_Management/Menfolk_edge.dds"
-		self.addCityBackground(screen, "CityLandEdge0", szEdge, (iX, iY, iWidth, 2))
-		self.addCityBackground(screen, "CityLandEdge1", szEdge, (iX, iY + iHeight - 2, iWidth, 2))
-		self.addCityBackground(screen, "CityLandEdge2", szEdge, (iX, iY, 2, iHeight))
-		self.addCityBackground(screen, "CityLandEdge3", szEdge, (iRight - 2, iY, 2, iHeight))
 		for szBox in ("OrdersBox", "ListBox", "WorkBox", "EmphasizeBox", "TradeBox", "ShipsBox", "Strip", "TileR", "TileL", "GarrisonR", "GoodsBox", "BigGoodsBox", "Transport", "BigTransport"):
 			self.addCityBox(screen, "CityFrame" + szBox, CITY[szBox])
 		for szBand in ("GoodsHead", "BigGoodsHead", "ListHead", "WorkHead", "QueueHead", "Picture"):
@@ -837,7 +829,7 @@ class CvMainInterface:
 		iX, iY, iWidth, iHeight = CITY["List"]
 		screen.addTableControlGFC("CityBuildList", 3, iX, iY, iWidth, iHeight, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
 		screen.hide("CityBuildList")
-		# the same list in the box beside the large map
+		# the same list in the box on the right
 		iX, iY, iWidth, iHeight = CITY["LandList"]
 		screen.addTableControlGFC("CityLandBuildList", 3, iX, iY, iWidth, iHeight, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
 		screen.hide("CityLandBuildList")
@@ -1987,7 +1979,7 @@ class CvMainInterface:
 			screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
 			screen.show(szName)
 
-	# Menfolk: the large map shows the plots, so the box beside it has room for what can be built
+	# Menfolk: what can be built, in the box on the right in the place of the plots
 	def drawLandBuildList( self, screen, pCity ):
 		iX, iY, iWidth, iHeight = CITY["LandBox"]
 		iTopY = CITY["TileR"][1] + 2
@@ -2115,7 +2107,7 @@ class CvMainInterface:
 		screen.hide("ExportLabel")
 		screen.hide("CityBuildQueue")
 		screen.hide("EmphasizeTable")
-		if self.iCityView != VIEW_LAND or not CyInterface().isCityScreenUp():
+		if not self.bBuildWindow or not CyInterface().isCityScreenUp():
 			screen.hide("CityLandBuildList")
 			screen.hide("CityLandQueue")
 		for szName in CITY_HEADINGS: # (also when the city is left from the construction list)
@@ -2150,7 +2142,7 @@ class CvMainInterface:
 
 			if self.iCityView == VIEW_ORDERS:
 				self.drawOrderHeadings(screen, pHeadSelectedCity)
-			elif self.iCityView == VIEW_LAND:
+			if self.bBuildWindow:
 				self.drawLandBuildList(screen, pHeadSelectedCity)
 
 		# GOVENOR MANAGMENT PANEL
@@ -2433,70 +2425,6 @@ class CvMainInterface:
 			if (pHeadSelectedCity.getPopulation() == 0): # TAC abandon city
 				return # TAC abandon city- Required to correct graphical bugginess when viewing a pop 0 city
 
-			aiPlotPlaces = []
-			bPlots = False
-			if (self.iCityView == VIEW_LAND and pHeadSelectedCity and CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW):
-				self.tMapDrawn = self.getMapPosition(pHeadSelectedCity)
-				# (not while the camera is still on its way from the box: the colonists would stand on the construction list)
-				iX, iY, iWidth, iHeight = CITY["Map"]
-				bPlots = abs(self.tMapDrawn[0] - iX - iWidth / 2) < iWidth / 6 and abs(self.tMapDrawn[1] - iY - iHeight / 2) < iHeight / 6
-			if bPlots:
-				for iPlotIndex in range(gc.getNUM_CITY_PLOTS()):
-					# removed an if statement. Added a bogus one to avoid touching all lines due to indenting
-					if 1:
-						pUnit = pHeadSelectedCity.getUnitWorkingPlot(iPlotIndex)
-						pPlot = pHeadSelectedCity.getCityIndexPlot(iPlotIndex)
-						if not pPlot.isNone() and self.isPlotShown(pHeadSelectedCity, pPlot):
-							worldPosition = pPlot.getPoint()
-							worldPosition.x -= gc.getPLOT_SIZE() / 2
-							screenPosition = CyEngine().worldPointToScreenPoint(worldPosition)
-
-							# PLOT DRAG ON PANELS
-###=====City Radius 2 (NeverMind)===2/2=====###
-
-							x = int(screenPosition.x)
-							y =	int(screenPosition.y) - iPlotSize / 2
-							size_x = iPlotSize
-							size_y = iPlotSize
-
-							if iPlotIndex != gc.getCITY_HOME_PLOT():
-								iWorker = -1
-								if not pUnit.isNone():
-									iWorker = pUnit.getID()
-								aiPlotPlaces.append((iPlotIndex, x, y, iPlotSize, iWorker))
-							if iPlotIndex == gc.getCITY_HOME_PLOT():
-								screen.setImageButton("PlotDragOn" + str(iPlotIndex), "", x, y, size_x, size_y, WidgetTypes.WIDGET_CITY_CENTER_PLOT, -1, -1)
-								CitizenHideList.append("PlotDragOn" + str(iPlotIndex))
-								continue
-
-							screen.addDDSGFC("PlotDragOn" + str(iPlotIndex), "", x, y, size_x, size_y, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_PLOT, iPlotIndex, -1)
-							CitizenHideList.append("PlotDragOn" + str(iPlotIndex))
-
-							# city plot mouse over help - inaiwae - START
-							screen.addDDSGFC("CityPlotInfo" + str(iPlotIndex), "", x-(size_x/32), y, size_x, (size_y*2/3), WidgetTypes.WIDGET_CITY_PLOT_INFO, iPlotIndex, -1)
-							CitizenHideList.append("CityPlotInfo" + str(iPlotIndex))
-							# city plot mouse over help - inaiwae - END
-
-							if (not pUnit.isNone()):
-								if (pUnit.isColonistLocked()):
-									szName = "CitizenButtonLock" + str(pUnit.getID())
-									#screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_CITIZEN_LOCK").getPath(), int(screenPosition.x) - 5, int(screenPosition.y) - ButtonSize / 2 - 5, STACK_BAR_HEIGHT * 3 / 2, STACK_BAR_HEIGHT * 3 / 2, WidgetTypes.WIDGET_GENERAL, -1, -1)
-									screen.addDDSGFC(szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_CITIZEN_LOCK_GLOW").getPath(), int(screenPosition.x)+ButtonSize/24, int(screenPosition.y)+ButtonSize*2/8, ButtonSize/2, ButtonSize/3, WidgetTypes.WIDGET_GENERAL, -1, -1)
-
-									CitizenHideList.append(szName)
-
-								szName = "WorkerButton" + str(iPlotIndex)
-								screen.addDragableButton(szName, pUnit.getFullLengthIcon(), "", int(screenPosition.x), int(screenPosition.y) - ButtonSize / 2, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_CITIZEN, pUnit.getID(), -1, ButtonStyles.BUTTON_STYLE_IMAGE )
-								CitizenHideList.append(szName)
-								if self.isMarkedUnit(pUnit):
-									self.drawMark(screen, "", int(screenPosition.x), int(screenPosition.y) - ButtonSize / 2, ButtonSize / 2, ButtonSize, CitizenHideList)
-							elif (pPlot.getOwner() == pHeadSelectedCity.getOwner()):
-								szName = "WorkerSlot" + str(iPlotIndex)
-								# Menfolk: the slot is there (a colonist can be dropped on it) but not drawn, the map is calmer without it
-								szSlotArt = ""
-								screen.addDDSGFC(szName, szSlotArt, int(screenPosition.x), int(screenPosition.y) - ButtonSize / 2, ButtonSize / 2, ButtonSize, WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_PLOT, iPlotIndex, -1)
-								CitizenHideList.append(szName)
-
 		# IN CITY WORKERS
 			pHeadSelectedCity = CyInterface().getHeadSelectedCity()
 			pHeadSelectedUnit = CyInterface().getHeadSelectedUnit()
@@ -2704,7 +2632,7 @@ class CvMainInterface:
 				#Androrc End
 
 			self.drawTiles(screen, pHeadSelectedCity, CitizenHideList)
-			self.drawPlaces(screen, pHeadSelectedCity, aiPlotPlaces, CitizenHideList)
+			self.drawPlaces(screen, pHeadSelectedCity, CitizenHideList)
 			self.drawProject(screen, pHeadSelectedCity)
 			CitizenHideList.extend(TOWN_PROJECT_PARTS)
 			screen.registerHideList(CitizenHideList, len(CitizenHideList), CITIZEN_HIDE)
@@ -3996,7 +3924,7 @@ class CvMainInterface:
 				if i >= iGoodsColumns:
 					self.dTownAbove[aiGoods[i]] = aiGoods[i - iGoodsColumns]
 
-	# Menfolk: the largest height of the colonists on the plots of the large map, a little more than that of the people in front of the buildings
+	# Menfolk: the largest height of the colonists on the plots, a little more than that of the people in front of the buildings
 	def getPlotPeople( self ):
 		iPeople = 0
 		for iSpecial in self.dTownPeople.keys():
@@ -4097,12 +4025,12 @@ class CvMainInterface:
 	# Menfolk: the land, the small town that opens the buildings, and the transport button with the first ship that has room
 	def drawTiles( self, screen, pCity, HideList ):
 		iX, iY, iWidth, iHeight = CITY["TileR"]
-		if self.iCityView == VIEW_LAND: # (the large map shows the plots; see drawLandBuildList)
+		self.aiLandCells = []
+		if self.bBuildWindow: # (see drawLandBuildList)
 			self.tShownCenter = None
-			pCity.setYieldIconsShown(True)
 		else:
 			self.drawLandTile(screen, pCity, iX, iY, iWidth, iHeight, HideList)
-		if self.iCityView == VIEW_SHIPS: # (the large map has the tab at its right edge for this)
+		if self.iCityView == VIEW_SHIPS:
 			iX, iY, iWidth, iHeight = CITY["TileL"]
 			self.drawTownTile(screen, iX, iY, iWidth, iHeight, HideList)
 		if self.iCityView != VIEW_ORDERS:
@@ -4134,7 +4062,7 @@ class CvMainInterface:
 		return (iX + 6, iY + iText, iWidth - 12, iHeight - iText - 6)
 
 	# Menfolk: the land around the city as a board of plots. A colonist can be dropped on every plot and dragged away from it; a plot in
-	# use shows what is harvested there. The city in the middle opens the large map, a colonist dropped on it gets the most suitable plot
+	# use shows what is harvested there. A colonist dropped on the city in the middle gets the most suitable plot
 	def drawLandTile( self, screen, pCity, iX, iY, iWidth, iHeight, HideList ):
 		screen.setText("CityViewText1", "Background", self.setFontSize(u"<color=235,222,190>" + localText.getText("TXT_KEY_CITY_VIEW_LAND", ()) + u"</color>", 0), CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth / 2, iY + 4, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_VIEW, VIEW_LAND, -1)
 		screen.show("CityViewText1")
@@ -4186,23 +4114,25 @@ class CvMainInterface:
 
 			if iPlotIndex == gc.getCITY_HOME_PLOT():
 				screen.setImageButton("CityLandHome", szArt, iCellX, iCellY, iCell - 2, iCell - 2, WidgetTypes.WIDGET_CITY_VIEW, VIEW_LAND, -1)
-				# on the left the button of the large map, below it the choice of what the city harvests here; on the right what it harvests
+				# on the left the choice of what the city harvests here, on the right what it harvests
 				iHalf = (iCell - 6) / 2 - 1
-				screen.setImageButton("CityViewTile1", ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_MAP_BUTTON").getPath(), iCellX + 2, iCellY + 2, iHalf, iHalf, WidgetTypes.WIDGET_CITY_VIEW, VIEW_LAND, -1)
-				screen.setImageButton("CityLandChange", "Art/Interface/Game Hud/Actions/Change_profession.dds", iCellX + 2, iCellY + 4 + iHalf, iHalf, iHalf, WidgetTypes.WIDGET_CITY_CENTER_PLOT, -1, -1)
+				screen.setImageButton("CityLandChange", "Art/Interface/Game Hud/Actions/Change_profession.dds", iCellX + 2, iCellY + (iCell - iHalf) / 2, iHalf, iHalf, WidgetTypes.WIDGET_CITY_CENTER_PLOT, -1, -1)
 				HideList.append("CityLandHome")
-				HideList.append("CityViewTile1")
 				HideList.append("CityLandChange")
 				self.tShownCenter = self.getCenterHarvest(pCity)
 				if bBoxes:
 					self.drawPlotGoods(screen, pPlot, szPlot, [iGood for iGood, iAmount in self.tShownCenter][:2], iCellX, iCellY, iCell, HideList)
 				continue
 
-			# (a click works as on the frames of the large map: the colonist being placed goes there)
+			# (a click works as on the frames around the places: the colonist being placed goes there)
 			szName = "CityPlaceLitSmall" + szPlot
-			screen.setImageButton(szName, szArt, iCellX, iCellY, iCell - 2, iCell - 2, WidgetTypes.WIDGET_CITY_PLOT_INFO, iPlotIndex, -1) # (with the help of the plot, as on the large map)
+			screen.setImageButton(szName, szArt, iCellX, iCellY, iCell - 2, iCell - 2, WidgetTypes.WIDGET_CITY_PLOT_INFO, iPlotIndex, -1) # (with the help of the plot)
 			HideList.append(szName)
 			pUnit = pCity.getUnitWorkingPlot(iPlotIndex)
+			iWorker = -1
+			if not pUnit.isNone():
+				iWorker = pUnit.getID()
+			self.aiLandCells.append((iPlotIndex, iCellX, iCellY, iCell, iWorker))
 			if pUnit.isNone():
 				if not pCity.canWork(pPlot):
 					self.addLandPicture(screen, "CityLandShut" + szPlot, szShade, iCellX, iCellY, iCell - 2, iCell - 2, HideList)
@@ -4217,6 +4147,10 @@ class CvMainInterface:
 			iFigure = min(iCell * 46 / 100, iFigureHeight / 2)
 			iFigureX = iCellX + 2 + (iCell * 46 / 100 - iFigure) / 2
 			iFigureY = iCellY + iCell - 4 - iFigureHeight
+			if pUnit.isColonistLocked():
+				screen.addDDSGFC("CityLandLock" + szPlot, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_CITIZEN_LOCK_GLOW").getPath(), iFigureX, iFigureY + iFigureHeight * 2 / 3, iFigure, iFigureHeight / 3, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setHitTest("CityLandLock" + szPlot, HitTestTypes.HITTEST_NOHIT)
+				HideList.append("CityLandLock" + szPlot)
 			szName = "CityLandWorker" + szPlot
 			screen.addDragableButton(szName, pUnit.getFullLengthIcon(), "", iFigureX, iFigureY, iFigure, iFigureHeight, WidgetTypes.WIDGET_CITIZEN, pUnit.getID(), -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 			HideList.append(szName)
@@ -4348,33 +4282,32 @@ class CvMainInterface:
 		screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
 		HideList.append(szName)
 
-	# Menfolk: the tab at the right edge, on the scroll and on the large map in the same place: it opens the other one. A colonist can be
-	# dropped on it as on the other buttons of the views
+	# Menfolk: the tabs at the right edge of the left side. A colonist can be
+	# dropped on them as on the other buttons of the views
 	def drawViewSwitch( self, screen, HideList ):
 		iX, iY, iWidth, iHeight = CITY["Switch"]
-		# two tabs, one above the other: buildings or map, and the ships. In the ship view one that leads back, in the place of the latter
-		iUpper = VIEW_LAND
+		# two tabs, one above the other: the upper one changes the box on the right (plots or what can be built), the lower one this side
+		# (buildings or ships)
+		tUpper = (WidgetTypes.WIDGET_GENERAL, BUILDING_MANAGMENT_TOGGLE, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CITY_BUILD_BUTTON").getPath())
+		if self.bBuildWindow: # (a colonist can be dropped on it)
+			tUpper = (WidgetTypes.WIDGET_CITY_VIEW, VIEW_LAND, self.getViewArt(VIEW_LAND))
 		iLower = VIEW_SHIPS
-		if self.iCityView == VIEW_LAND:
-			iUpper = VIEW_BUILDINGS
-		elif self.iCityView == VIEW_SHIPS:
-			iUpper = -1
-			iLower = self.iBeforeShips
+		if self.iCityView == VIEW_SHIPS:
+			iLower = VIEW_BUILDINGS
 		iIcon = iWidth - 4
 		iStep = (iHeight - iIcon * 2) / 3
-		for szTab, iView, iTabY in (("CitySwitch", iUpper, iY), ("CityShipSwitch", iLower, iY + iHeight + iWidth / 3)):
-			if iView < 0:
-				continue
+		for szTab, tWidget, iTabY in (("CitySwitch", tUpper, iY), ("CityShipSwitch", (WidgetTypes.WIDGET_CITY_VIEW, iLower, self.getViewArt(iLower)), iY + iHeight + iWidth / 3)):
+			eWidget, iView, szArt = tWidget
 			szArrow = "INTERFACE_CITY_RIGHT_ARROW"
-			if self.iCityView == VIEW_SHIPS or iView == VIEW_BUILDINGS:
+			if iView == VIEW_BUILDINGS:
 				szArrow = "INTERFACE_CITY_LEFT_ARROW"
 			screen.addDDSGFC(szTab + "Edge", "Art/Interface/Screens/City_Management/Menfolk_edge.dds", iX, iTabY, iWidth, iHeight, WidgetTypes.WIDGET_GENERAL, -1, -1)
-			screen.setImageButton(szTab, "Art/Interface/Screens/City_Management/Menfolk_panel.dds", iX + 1, iTabY + 1, iWidth - 2, iHeight - 2, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
+			screen.setImageButton(szTab, "Art/Interface/Screens/City_Management/Menfolk_panel.dds", iX + 1, iTabY + 1, iWidth - 2, iHeight - 2, eWidget, iView, -1)
 			iMargin = 0
 			if iView == VIEW_SHIPS:
 				iMargin = iIcon * SHIP_ORDER_MARGIN / 100 # (this picture has an empty edge)
-			screen.setImageButton(szTab + "Icon", self.getViewArt(iView), iX + 2 - iMargin, iTabY + iStep - iMargin, iIcon + iMargin * 2, iIcon + iMargin * 2, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
-			screen.setImageButton(szTab + "Arrow", ArtFileMgr.getInterfaceArtInfo(szArrow).getPath(), iX + 2, iTabY + iStep * 2 + iIcon, iIcon, iIcon, WidgetTypes.WIDGET_CITY_VIEW, iView, -1)
+			screen.setImageButton(szTab + "Icon", szArt, iX + 2 - iMargin, iTabY + iStep - iMargin, iIcon + iMargin * 2, iIcon + iMargin * 2, eWidget, iView, -1)
+			screen.setImageButton(szTab + "Arrow", ArtFileMgr.getInterfaceArtInfo(szArrow).getPath(), iX + 2, iTabY + iStep * 2 + iIcon, iIcon, iIcon, eWidget, iView, -1)
 			for szPart in ("Edge", "", "Icon", "Arrow"):
 				screen.show(szTab + szPart)
 				HideList.append(szTab + szPart)
@@ -4535,19 +4468,10 @@ class CvMainInterface:
 		iMove = (iHoldWidth - iColumns * iCell) / 2 # ship and hold in the middle of the box
 		iHoldX += iMove
 		iHoldWidth = iColumns * iCell
+		iShipX, iShipY = iX + iMove, iY + (iHoldHeight - iIcon) / 2
 		if bWide:
-			aPictures = [("CityTransportShip", pShown.getButton(), iX, iY + iHeight + (iButton - iIcon) / 2, iIcon)]
-		else:
-			aPictures = [("CityTransportShip", pShown.getButton(), iX + iMove, iY + (iHoldHeight - iIcon) / 2, iIcon)]
-		if bWide and iWeight >= 0: # in the place of the small picture, so that the hold stays large
-			aPictures = []
-			iLine = iIcon * 4 / 10
-			for i, szKey, iPercent in ((0, "TXT_KEY_MENFOLK_LOAD_WEIGHT", iWeight), (1, "TXT_KEY_MENFOLK_LOAD_BULK", pShown.getLoadPercent(True))):
-				szName = "CityTransportLimit" + str(i)
-				szLoad = self.setFontSize(self.getLoadColor(iPercent) + localText.getText(szKey, (iPercent, )) + u"</color>", -1)
-				screen.setText(szName, "Background", szLoad, CvUtil.FONT_LEFT_JUSTIFY, iX, iY + iHeight + iButton / 2 - iLine + i * iLine, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
-				screen.show(szName)
-				HideList.append(szName)
+			iShipX, iShipY = iX, iY + iHeight + (iButton - iIcon) / 2
+		aPictures = [("CityTransportShip", pShown.getButton(), iShipX, iShipY, iIcon)]
 		for i in range(iSpace):
 			iCellX = iHoldX + (i % iColumns) * iCell
 			iCellY = iHoldY + (i / iColumns) * (iCell + iCount)
@@ -4555,6 +4479,15 @@ class CvMainInterface:
 		for szName, szArt, iPictureX, iPictureY, iSize in aPictures:
 			screen.setImageButton(szName, szArt, iPictureX, iPictureY, iSize, iSize, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
 			HideList.append(szName)
+		if bWide and iWeight >= 0: # on the lower edge of the picture the limit that is reached first
+			iPercent = max(iWeight, pShown.getLoadPercent(True))
+			iLine = STACK_BAR_HEIGHT * 9 / 10
+			screen.addDDSGFC("CityTransportLimitBack", "Art/Interface/Screens/City_Management/Menfolk_shade.dds", iShipX, iShipY + iIcon - iLine, iIcon, iLine, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.setHitTest("CityTransportLimitBack", HitTestTypes.HITTEST_NOHIT)
+			HideList.append("CityTransportLimitBack")
+			screen.setText("CityTransportLimit", "Background", self.setFontSize(self.getLoadColor(iPercent) + u"%d%%</color>" % iPercent, -1), CvUtil.FONT_CENTER_JUSTIFY, iShipX + iIcon / 2, iShipY + iIcon - iLine, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_VIEW, VIEW_SHIPS, self.iShownShip)
+			screen.show("CityTransportLimit")
+			HideList.append("CityTransportLimit")
 		# what is on board can be dragged ashore, as on the cards of the transport view
 		for i in range(min(iSpace, len(apCargo))):
 			pCargo = apCargo[i]
@@ -5232,8 +5165,6 @@ class CvMainInterface:
 				elif inputClass.getData1() == VIEW_STOP_PLACING:
 					self.stopPlacing()
 				elif inputClass.getData1() == VIEW_SHIPS and self.iCityView == VIEW_SHIPS:
-					self.setCityView(self.iBeforeShips) # back to where the player was
-				elif inputClass.getData1() == VIEW_LAND and self.iCityView == VIEW_LAND:
 					self.setCityView(VIEW_BUILDINGS) # a second click closes it
 				else:
 					self.setCityView(inputClass.getData1())
@@ -5259,12 +5190,8 @@ class CvMainInterface:
 					self.placeHeldUnit(-1, inputClass.getData1())
 
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == BUILDING_MANAGMENT_TOGGLE):
-				iOrders = VIEW_ORDERS
-				if self.iCityView == VIEW_ORDERS and BUILDING_MANAGMENT_PANEL_UP:
-					iOrders = VIEW_BUILDINGS # a second click closes it
-				BUILDING_MANAGMENT_PANEL_UP = True
-				AUTOMATION_MANAGMENT_PANEL_UP, MAP_MANAGMENT_PANEL_UP = False, False
-				self.setCityView(iOrders)
+				self.bBuildWindow = not self.bBuildWindow # the box on the right: what can be built, or the plots
+				self.redrawCityView()
 
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == AUTOMATION_MANAGMENT_TOGGLE):
 				iOrders = VIEW_ORDERS
@@ -5580,7 +5507,6 @@ class CvMainInterface:
 	aszUpgradeWidgets = ()
 	iUpgradeCity = -1
 	tUpgrade = None
-	iBeforeShips = 0
 	TableYields = ()
 	aszGoodsHead = ()
 	abTownWork = ()
@@ -5605,12 +5531,10 @@ class CvMainInterface:
 	# Menfolk: opens a view of the city screen
 	def setCityView( self, iView ):
 		self.hideBuildingUpgradePanel()
-		if iView == VIEW_SHIPS and self.iCityView != VIEW_SHIPS:
-			self.iBeforeShips = VIEW_BUILDINGS
-			if self.iCityView == VIEW_LAND:
-				self.iBeforeShips = VIEW_LAND
-		self.iCityView = iView
-		CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True) # (the camera moves between the large map and the box)
+		if iView == VIEW_LAND: # the plots are in the box on the right, the left side stays as it is
+			self.bBuildWindow = False
+		else:
+			self.iCityView = iView
 		self.redrawCityView()
 
 	def redrawCityView( self ):
@@ -5755,6 +5679,7 @@ class CvMainInterface:
 				if iUnitId >= 0 and iView in (VIEW_BUILDINGS, VIEW_LAND):
 					self.iHeldUnit = iUnitId
 					self.iHeldCity = pCity.getID()
+					self.bHeldLand = (iView == VIEW_LAND)
 					self.placeAutomatically(pCity, iView)
 				self.setCityView(iView)
 		elif self.iRedrawIn > 0:
@@ -5829,9 +5754,9 @@ class CvMainInterface:
 		else:
 			CyInterface().lookAtCityOffset(pCity.getID())
 
-	# Menfolk: is the real map behind the plots beside the views? (the large map needs it for itself)
+	# Menfolk: is the real map behind the plots in the box on the right?
 	def isLandMap( self ):
-		return self.iCityView != VIEW_LAND and not self.bCameraFixed
+		return not self.bCameraFixed
 
 	# Menfolk: the place of the real map on the screen, and the size of all plots of the city on it
 	def getMapArea( self ):
@@ -5864,15 +5789,13 @@ class CvMainInterface:
 		if CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_SHOW:
 			return
 		iView = self.iCityView
-		bLand = iView == VIEW_LAND
-		bMap = self.isLandMap()
+		bMap = self.isLandMap() and not self.bBuildWindow # (else the box and the planks cover the map)
 		for i in range(9):
 			if bMap:
 				screen.show("CityLandBox" + str(i))
 			else:
 				screen.hide("CityLandBox" + str(i))
-		for szName, bVisible in (("CityViewBackground", not bLand and not bMap), ("CityFrameTileR", not bMap), ("CityLandTop", bLand), ("CityLandLeft", bLand), ("CityLandRight", bLand), 
-				("CityLandEdge0", bLand), ("CityLandEdge1", bLand), ("CityLandEdge2", bLand), ("CityLandEdge3", bLand),
+		for szName, bVisible in (("CityViewBackground", not bMap), ("CityFrameTileR", not bMap),
 				("CityFrameTileL", iView == VIEW_SHIPS), ("CityFrameGoodsBox", iView != VIEW_SHIPS), ("CityFrameBigGoodsBox", iView == VIEW_SHIPS), ("CityFrameTransport", iView != VIEW_SHIPS), ("CityFrameBigTransport", iView == VIEW_SHIPS), ("CityBandGoodsHead", iView != VIEW_SHIPS), ("CityBandBigGoodsHead", iView == VIEW_SHIPS),
 				("CityFrameShipsBox", iView == VIEW_SHIPS), ("CityFrameOrdersBox", iView == VIEW_BUILDINGS), ("CityScroll", iView == VIEW_BUILDINGS),
 				("CityFrameListBox", iView == VIEW_ORDERS and not AUTOMATION_MANAGMENT_PANEL_UP), ("CityFrameWorkBox", iView == VIEW_ORDERS and not AUTOMATION_MANAGMENT_PANEL_UP),
@@ -5898,7 +5821,7 @@ class CvMainInterface:
 			for iSpecial in self.dTown.keys():
 				screen.show("CityBuildingGraphic" + str(iSpecial))
 
-		if iView != VIEW_LAND:
+		if not self.bBuildWindow:
 			screen.hide("CityLandBuildList")
 			for szName in ("CityLandQueue", "CityLandHeadList", "CityLandHeadNeeds", "CityLandHeadTurns", "CityLandHeadWork", "CityLandHeadGold", "CityLandHurry"):
 				screen.hide(szName)
@@ -5906,6 +5829,10 @@ class CvMainInterface:
 		if iView != VIEW_ORDERS:
 			for szName in CITY_ORDER_WIDGETS:
 				screen.hide(szName)
+		if self.bBuildWindow:
+			screen.show("BuildHighlightButton")
+		else:
+			screen.hide("BuildHighlightButton")
 
 		pHeld = self.getHeldUnit()
 		if pHeld is None:
@@ -5920,13 +5847,13 @@ class CvMainInterface:
 
 	# Menfolk: while a colonist is being placed (or can still be moved): a frame around the free places with what the colonist would
 	# produce there. A click on it moves the colonist, a drop works as on the place itself; the present place is marked in green
-	def drawPlaces( self, screen, pCity, aiPlotPlaces, HideList ):
+	def drawPlaces( self, screen, pCity, HideList ):
 		pHeld = self.getHeldUnit()
 		if pHeld is None:
 			return
 		aPlaces = []
-		if self.iCityView == VIEW_LAND:
-			for iPlotIndex, iX, iY, iSize, iWorker in aiPlotPlaces:
+		if self.bHeldLand:
+			for iPlotIndex, iX, iY, iSize, iWorker in self.aiLandCells:
 				if iWorker == -1 or iWorker == pHeld.getID():
 					aPlaces.append(("P" + str(iPlotIndex), iX + 2, iY + 2, iSize - 4, iWorker != -1, pCity.getPlacementOutput(pHeld.getID(), iPlotIndex, -1), WidgetTypes.WIDGET_ASSIGN_CITIZEN_TO_PLOT, iPlotIndex, -1))
 		elif self.iCityView == VIEW_BUILDINGS:
@@ -5940,7 +5867,7 @@ class CvMainInterface:
 			if iOutput < 0 and not bHere:
 				continue
 			iHeight = iSize
-			if self.iCityView == VIEW_BUILDINGS:
+			if not self.bHeldLand:
 				iHeight = iSize * 72 / 100 # (the goods below stay free)
 			szName = "CityPlaceLit" + szPlace
 			if bHere: # (does not take the mouse, so that the colonist can be dragged from here)
