@@ -4863,4 +4863,12 @@
 		<Tag>TXT_KEY_MENFOLK_UNIT_REPAIR_GOLD</Tag>
 		<English>Repaired in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_ANCHOR</Tag>
+		<English>At Anchor</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_ANCHOR_PEDIA</Tag>
+		<English>A ship lies at anchor here.</English>
+	</TEXT>
 </Civ4GameText>

@@ -651,6 +651,8 @@ protected:
 	CvFeature* m_pFeatureSymbol;
 	CvFeature* m_pCurrentSymbol; // Menfolk: CvRiverCurrent
 	CvFeature* m_pSwirlSymbol;
+	CvFeature* m_pAnchorSymbol; // Menfolk: updateAnchorSymbol
+	void updateAnchorSymbol();
 	CvRoute* m_pRouteSymbol;
 	CvRiver* m_pRiverSymbol;
 	CvFlagEntity* m_pFlagSymbol;

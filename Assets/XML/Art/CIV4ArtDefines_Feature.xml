@@ -1756,5 +1756,23 @@
 				<VarietyButton>Art/Interface/Buttons/Terrain_Large_River.dds</VarietyButton>
 			</FeatureVariety>
 		</FeatureArtInfo>
+		<FeatureArtInfo>
+			<Type>ART_DEF_FEATURE_SHIP_ANCHOR</Type>
+			<bAnimated>0</bAnimated>
+			<TileArtType>TILE_ART_TYPE_NONE</TileArtType>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<Button>Art/Interface/Buttons/Terrain_Large_River.dds</Button>
+			<FeatureVariety>
+				<FeatureArtPieces>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Menfolk_Anchor/menfolk_anchor.nif</ModelFile>
+						<Connections/>
+					</FeatureArtPiece>
+				</FeatureArtPieces>
+				<iModelCopies>1</iModelCopies>
+				<VarietyButton>Art/Interface/Buttons/Terrain_Large_River.dds</VarietyButton>
+			</FeatureVariety>
+		</FeatureArtInfo>
 	</FeatureArtInfos>
 </Civ4ArtDefines>

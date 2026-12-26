@@ -204,6 +204,7 @@ CvPlot::CvPlot()
 	m_pFeatureSymbol = NULL;
 	m_pCurrentSymbol = NULL;
 	m_pSwirlSymbol = NULL;
+	m_pAnchorSymbol = NULL;
 	m_pPlotBuilder = NULL;
 	m_pRouteSymbol = NULL;
 	m_pRiverSymbol = NULL;
@@ -247,6 +248,7 @@ void CvPlot::uninit()
 	gDLL->getFeatureIFace()->destroy(m_pFeatureSymbol);
 	gDLL->getFeatureIFace()->destroy(m_pCurrentSymbol);
 	gDLL->getFeatureIFace()->destroy(m_pSwirlSymbol);
+	gDLL->getFeatureIFace()->destroy(m_pAnchorSymbol);
 	CvRiverCurrent::setDirty();
 	gDLL->getPlotBuilderIFace()->destroy(m_pPlotBuilder);
 	gDLL->getRouteIFace()->destroy(m_pRouteSymbol);
@@ -8978,6 +8980,23 @@ CvFlagEntity* CvPlot::getFlagSymbolOffset() const
 	return m_pFlagSymbolOffset;
 }
 
+// Menfolk: an anchor above one of our ships that sleeps, keeps watch or is repaired on the water. Like the current of the rivers it is a symbol
+// made of a feature which no plot really has
+void CvPlot::updateAnchorSymbol()
+{
+	int iAnchor = -1;
+	const CvUnit* const pUnit = getCenterUnit();
+	if (pUnit != NULL && isWater() && !isCity() && pUnit->getDomainType() == DOMAIN_SEA && pUnit->getTeam() == GC.getGameINLINE().getActiveTeam() && pUnit->getGroup() != NULL)
+	{
+		const ActivityTypes eActivity = pUnit->getGroup()->getActivityType();
+		if (eActivity == ACTIVITY_SLEEP || eActivity == ACTIVITY_HEAL || eActivity == ACTIVITY_SENTRY)
+		{
+			iAnchor = GC.getInfoTypeForString("FEATURE_SHIP_ANCHOR", true);
+		}
+	}
+	CvRiverCurrent::setSymbol(m_pAnchorSymbol, iAnchor, *this);
+}
+
 void CvPlot::updateFlagSymbol()
 {
 	PROFILE_FUNC();
@@ -8986,6 +9005,8 @@ void CvPlot::updateFlagSymbol()
 	{
 		return;
 	}
+
+	updateAnchorSymbol(); // Menfolk
 
 	PlayerTypes ePlayer = NO_PLAYER;
 	PlayerTypes ePlayerOffset = NO_PLAYER;

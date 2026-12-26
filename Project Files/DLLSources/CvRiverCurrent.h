@@ -14,8 +14,9 @@ public:
 	static void setDirty(); // the rivers have changed (also for each new map)
 	static void update(const CvPlot& kPlot, CvFeature*& pCurrent, CvFeature*& pSwirl); // makes, changes or removes the symbols
 
+	static void setSymbol(CvFeature*& pSymbol, int iFeature, const CvPlot& kPlot); // makes, changes or (with -1) removes one symbol
+
 private:
 	static void findWays();
 	static void findWaysFrom(std::vector<int>& aiOpen, std::vector<int>& aiCost);
-	static void setSymbol(CvFeature*& pSymbol, int iFeature, const CvPlot& kPlot);
 };
