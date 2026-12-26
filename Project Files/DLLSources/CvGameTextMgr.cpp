@@ -776,7 +776,14 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		if (iHealGold > 0)
 		{
 			szString.append(NEWLINE);
-			szString.append(gDLL->getText("TXT_KEY_MENFOLK_UNIT_HEAL_GOLD", iHealGold, pUnit->getHealCost(), pUnit->healTurns(pUnit->plot())));
+			if (pUnit->getDomainType() == DOMAIN_SEA)
+			{
+				szString.append(gDLL->getText("TXT_KEY_MENFOLK_UNIT_REPAIR_GOLD", iHealGold, pUnit->getHealCost(), pUnit->healTurns(pUnit->plot())));
+			}
+			else
+			{
+				szString.append(gDLL->getText("TXT_KEY_MENFOLK_UNIT_HEAL_GOLD", iHealGold, pUnit->getHealCost(), pUnit->healTurns(pUnit->plot())));
+			}
 		}
 	}
 

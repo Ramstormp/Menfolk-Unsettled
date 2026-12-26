@@ -2232,6 +2232,10 @@ static void appendActionGoldCost(const CvUnit& kUnit, int iAction, CvWStringBuff
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_PROMOTION_GOLD", iGold));
 		}
+		else if (kUnit.getDomainType() == DOMAIN_SEA)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_REPAIR_GOLD", iGold, kUnit.getHealCost()));
+		}
 		else
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HEAL_GOLD", iGold, kUnit.getHealCost()));
@@ -2285,11 +2289,19 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 	bAlt = gDLL->altKey();
 	bShift = gDLL->shiftKey();
 
-	CvWString szTemp;
-	szTemp.Format(SETCOLR L"%s" ENDCOLR , TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), CvChurchNames::getAction(widgetDataStruct.m_iData1).GetCString());
-	szBuffer.assign(szTemp);
-
 	pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
+
+	// Menfolk: a ship is repaired
+	const bool bRepair = pHeadSelectedUnit != NULL && pHeadSelectedUnit->getDomainType() == DOMAIN_SEA && GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_HEAL;
+	CvWString szName = CvChurchNames::getAction(widgetDataStruct.m_iData1);
+	if (bRepair)
+	{
+		szName = gDLL->getText("TXT_KEY_MENFOLK_REPAIR");
+	}
+
+	CvWString szTemp;
+	szTemp.Format(SETCOLR L"%s" ENDCOLR , TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), szName.GetCString());
+	szBuffer.assign(szTemp);
 
 	if (pHeadSelectedUnit != NULL)
 	{
@@ -2904,7 +2916,12 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 			}
 			// R&R, ray, High Sea Fishing - END
 
-			if (!isEmpty(GC.getMissionInfo(GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType()).getHelp()))
+			if (bRepair) // Menfolk
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_REPAIR_HELP"));
+			}
+			else if (!isEmpty(GC.getMissionInfo(GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType()).getHelp()))
 			{
 				szBuffer.append(CvWString::format(L"%s%s", NEWLINE, GC.getMissionInfo(GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType()).getHelp()).c_str());
 			}

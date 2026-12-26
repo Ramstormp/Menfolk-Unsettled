@@ -4847,4 +4847,20 @@
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_NEW_CHRISTIAN_HOME</Tag>
 		<English>[ICON_BULLET]Of the families baptised by force in Portugal in 1497, and never trusted since.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_REPAIR</Tag>
+		<English>Repair the ship</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_REPAIR_HELP</Tag>
+		<English>She lies at anchor until she is seaworthy.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_REPAIR_GOLD</Tag>
+		<English>Repairs and care of the crew: %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn each)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_UNIT_REPAIR_GOLD</Tag>
+		<English>Repaired in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</English>
+	</TEXT>
 </Civ4GameText>

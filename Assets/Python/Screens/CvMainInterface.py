@@ -2332,7 +2332,10 @@ class CvMainInterface:
 							Xcord = ACTION_BUTTON_X_BEGIN - iCount * ACTION_BUTTON_X_STEP - LARGE_BUTTON_SIZE
 							Ycord = yResolution - SADDLE_HEIGHT / 8
 							szName = "ActionButton" + str(iCount)
-							screen.setImageButton(szName, gc.getActionInfo(i).getButton(), int(Xcord) - LARGE_BUTTON_SIZE, int(Ycord) - LARGE_BUTTON_SIZE, LARGE_BUTTON_SIZE * 2, LARGE_BUTTON_SIZE * 2, WidgetTypes.WIDGET_ACTION, i, -1)
+							szActionArt = gc.getActionInfo(i).getButton()
+							if gc.getActionInfo(i).getMissionType() == MissionTypes.MISSION_HEAL and pHeadSelectedUnit.getDomainType() == DomainTypes.DOMAIN_SEA: # Menfolk: a ship is repaired
+								szActionArt = "Art/Interface/Game Hud/Actions/Menfolk_repair.dds"
+							screen.setImageButton(szName, szActionArt, int(Xcord) - LARGE_BUTTON_SIZE, int(Ycord) - LARGE_BUTTON_SIZE, LARGE_BUTTON_SIZE * 2, LARGE_BUTTON_SIZE * 2, WidgetTypes.WIDGET_ACTION, i, -1)
 							screen.setImageShape(szName, ImageShapes.IMAGE_SHAPE_ELLIPSE, -1)
 							screen.setHitMargins(szName, 18, 18)
 							if not CyInterface().canHandleAction(i, False):
