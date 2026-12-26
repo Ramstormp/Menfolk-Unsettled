@@ -57,7 +57,7 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_RED</Type>
-			<fRed>0.99</fRed>
+			<fRed>.99</fRed>
 			<fGreen>0.57</fGreen>
 			<fBlue>0.41</fBlue>
 			<fAlpha>1.00</fAlpha>
@@ -78,8 +78,8 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_CYAN</Type>
-			<fRed>0.00</fRed>
-			<fGreen>1.00</fGreen>
+			<fRed>0.20</fRed>
+			<fGreen>0.60</fGreen>
 			<fBlue>1.00</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
@@ -148,16 +148,16 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_FONT_GOLD</Type>
-			<fRed>1.00</fRed>
-			<fGreen>0.91</fGreen>
-			<fBlue>0.39</fBlue>
+			<fRed>0.70</fRed>
+			<fGreen>0.71</fGreen>
+			<fBlue>0.79</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_FONT_CREAM</Type>
-			<fRed>1.00</fRed>
-			<fGreen>0.96</fGreen>
-			<fBlue>0.77</fBlue>
+			<fRed>0.70</fRed>
+			<fGreen>0.76</fGreen>
+			<fBlue>0.90</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
@@ -232,23 +232,23 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_HIGHLIGHT_TEXT</Type>
-			<fRed>1.00</fRed>
-			<fGreen>1.00</fGreen>
-			<fBlue>0.00</fBlue>
+			<fRed>0.49</fRed>
+			<fGreen>0.84</fGreen>
+			<fBlue>0.85</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_ALT_HIGHLIGHT_TEXT</Type>
 			<fRed>0.50</fRed>
 			<fGreen>1.00</fGreen>
-			<fBlue>0.10</fBlue>
+			<fBlue>1.00</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_WARNING_TEXT</Type>
-			<fRed>0.99</fRed>
-			<fGreen>0.57</fGreen>
-			<fBlue>0.41</fBlue>
+			<fRed>1.00</fRed>
+			<fGreen>0.85</fGreen>
+			<fBlue>0.20</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
@@ -267,9 +267,9 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_NEGATIVE_TEXT</Type>
-			<fRed>0.99</fRed>
-			<fGreen>0.57</fGreen>
-			<fBlue>0.41</fBlue>
+			<fRed>1.00</fRed>
+			<fGreen>0.80</fGreen>
+			<fBlue>0.20</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
@@ -283,7 +283,7 @@
 			<Type>COLOR_SELECTED_TEXT</Type>
 			<fRed>1.00</fRed>
 			<fGreen>0.82</fGreen>
-			<fBlue>0.49</fBlue>
+			<fBlue>0.70</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
