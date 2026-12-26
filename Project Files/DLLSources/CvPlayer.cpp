@@ -22448,8 +22448,7 @@ void CvPlayer::changeProfessionEurope(int iUnitId, ProfessionTypes eProfession)
 		return;
 	}
 
-	FAssert(pUnit->canHaveProfession(eProfession, false));
-	if (isHuman() && !pUnit->canHaveProfession(eProfession, false)) // Menfolk: before anything is paid
+	if (!pUnit->canHaveProfession(eProfession, false)) // Menfolk: before anything is paid
 	{
 		return;
 	}
@@ -22494,7 +22493,8 @@ void CvPlayer::changeProfessionEurope(int iUnitId, ProfessionTypes eProfession)
 
 			}
 		}
-		pUnit->setProfession(eProfession);
+		// Menfolk: checked above. A second check would count the stock again without the goods just bought for this unit, and refuse what is already paid
+		pUnit->setProfession(eProfession, true);
 		OOS_LOG_3("change profession Europe", getTypeStr(eProfession), iCost);
 		changeGold(-iCost);
 		switch (eLocation)
