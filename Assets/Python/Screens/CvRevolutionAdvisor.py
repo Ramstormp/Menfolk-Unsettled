@@ -129,6 +129,8 @@ class CvRevolutionAdvisor:
 		screen.addDDSGFC( "Medalion",ArtFileMgr.getInterfaceArtInfo("INTERFACE_REVOLUTION_BROWN_BUTTON").getPath(), self.BAR_SIDE_MARGIN + self.BAR_END_ICON_SIZE + int(RebelPercentage * BarWidth) - (self.BAR_END_ICON_SIZE / 2), self.Y_REBEL_BAR, self.BAR_END_ICON_SIZE, self.BAR_END_ICON_SIZE, WidgetTypes.WIDGET_HELP_REBEL, 0, -1)
 
 		screen.setLabelAt( "RebelBarText", "Medalion", "<font=3>" + str(gc.getTeam(self.player.getTeam()).getRebelPercent()) + " %</font>", CvUtil.FONT_CENTER_JUSTIFY, self.BAR_END_ICON_SIZE / 2, self.BAR_END_ICON_SIZE / 2, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		# Menfolk: how many colonists that is, those outside the cities count too
+		screen.setLabel("RebelCountText", "Background", u"<font=3>" + gc.getTeam(self.player.getTeam()).getRebelHelp() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.XResolution / 2, self.Y_REBEL_BAR + self.BAR_END_ICON_SIZE + 4, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_HELP_REBEL, 0, -1)
 		
 		return 0
 

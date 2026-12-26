@@ -198,6 +198,7 @@ public:
 	bool isTurnActive() const;
 
 	int getRebelPercent() const;
+	CvWString getRebelHelp() const; // Menfolk: how many colonists that is, and how many live outside the colonies
 	bool canDoRevolution() const;
 	bool isInRevolution() const;
 	void doRevolution();

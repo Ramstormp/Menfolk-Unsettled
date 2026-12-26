@@ -3070,6 +3070,26 @@ bool CvTeam::isTurnActive() const
 	return false;
 }
 
+// Menfolk
+CvWString CvTeam::getRebelHelp() const
+{
+	const int iTotal = getTotalPopulation();
+	int iInCities = 0;
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes) iPlayer);
+		if (kPlayer.isAlive() && kPlayer.getTeam() == getID())
+		{
+			int iLoop;
+			for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
+			{
+				iInCities += pCity->getPopulation();
+			}
+		}
+	}
+	return gDLL->getText("TXT_KEY_MENFOLK_REBEL_COUNT", getRebelPercent() * iTotal / 100, iTotal, std::max(0, iTotal - iInCities));
+}
+
 int CvTeam::getRebelPercent() const
 {
 	PROFILE_FUNC();

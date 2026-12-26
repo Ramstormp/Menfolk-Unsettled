@@ -4595,4 +4595,8 @@
 		<Russian>The wars of the colonial era break out and end in the years in which they did. Nations and natives at war in history are at war here.</Russian>
 		<Hungarian>The wars of the colonial era break out and end in the years in which they did. Nations and natives at war in history are at war here.</Hungarian>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_REBEL_COUNT</Tag>
+		<English>%d1 of our %d2 colonists stand for liberty; %d3 [NUM3:is:are] stationed outside our settlements.</English>
+	</TEXT>
 </Civ4GameText>

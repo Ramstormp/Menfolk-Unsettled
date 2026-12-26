@@ -372,6 +372,11 @@ int CyTeam::AI_getWarSuccess(int /*TeamTypes*/ eIndex) const
 {
 	return m_pTeam ? m_pTeam->AI_getWarSuccess((TeamTypes)eIndex) : -1;
 }
+std::wstring CyTeam::getRebelHelp() const
+{
+	return m_pTeam ? m_pTeam->getRebelHelp() : std::wstring();
+}
+
 int CyTeam::getRebelPercent() const
 {
 	return m_pTeam ? m_pTeam->getRebelPercent() : -1;

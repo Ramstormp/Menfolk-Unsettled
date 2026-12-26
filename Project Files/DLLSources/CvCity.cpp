@@ -1459,6 +1459,10 @@ int CvCity::getNumProfessionBuildingSlots(ProfessionTypes eProfession) const
 
 bool CvCity::isAvailableProfessionSlot(ProfessionTypes eProfession, const CvUnit* pUnit) const
 {
+	if (eProfession == NO_PROFESSION)
+	{
+		return true; // Menfolk: being idle takes no place
+	}
 	if (GC.getProfessionInfo(eProfession).isCitizen())
 	{
 		if (GC.getProfessionInfo(eProfession).isWorkPlot())
@@ -6823,7 +6827,8 @@ void CvCity::replaceCitizen(int iUnitId, int iReplacedUnitId, bool bAskProfessio
 	else
 	{
 		ProfessionTypes eProfession = pReplacedUnit->getProfession();
-		if (pUnit->canHaveProfession(eProfession, true))
+		// Menfolk: an idle citizen has no work to hand over (crash when the AI cleared the specialty of an idle expert)
+		if (eProfession != NO_PROFESSION && pUnit->canHaveProfession(eProfession, true))
 		{
 			if (!isAvailableProfessionSlot(eProfession, pUnit))
 			{
@@ -6842,7 +6847,7 @@ void CvCity::replaceCitizen(int iUnitId, int iReplacedUnitId, bool bAskProfessio
 		//Androrc Multiple Professions per Building
 //		CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_CHOOSE_PROFESSION, getID(), pUnit->getID(), 1);
 //		gDLL->getInterfaceIFace()->addPopup(pInfo, getOwnerINLINE(), true, true);
-		if (GC.getProfessionInfo(pUnit->getProfession()).getSpecialBuilding() == NO_SPECIALBUILDING)
+		if (pUnit->getProfession() == NO_PROFESSION || GC.getProfessionInfo(pUnit->getProfession()).getSpecialBuilding() == NO_SPECIALBUILDING)
 		{
 			CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_CHOOSE_PROFESSION, getID(), pUnit->getID(), 1);
 			gDLL->getInterfaceIFace()->addPopup(pInfo, getOwnerINLINE(), true, true);

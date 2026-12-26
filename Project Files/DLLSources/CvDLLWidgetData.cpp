@@ -3771,6 +3771,8 @@ void CvDLLWidgetData::parseRebelHelp(const CvWidgetDataStruct &widgetDataStruct,
 	else
 	{
 		szBuffer.assign(gDLL->getText("TXT_KEY_MISC_REBEL_HELP", GET_TEAM(GC.getGameINLINE().getActiveTeam()).getRebelPercent()));
+		szBuffer.append(NEWLINE);
+		szBuffer.append(GET_TEAM(GC.getGameINLINE().getActiveTeam()).getRebelHelp()); // Menfolk
 	}
 }
 

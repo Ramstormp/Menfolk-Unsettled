@@ -108,6 +108,7 @@ public:
 	int AI_getAtPeaceCounter(int /*TeamTypes*/ eTeam) const;
 	int AI_getWarSuccess(int /*TeamTypes*/ eIndex) const;
 	int getRebelPercent() const;
+	std::wstring getRebelHelp() const; // Menfolk
 	void doRevolution();
 	bool canDoRevolution() const;
 	bool isParentOf(int /*TeamTypes*/ eChildTeam);

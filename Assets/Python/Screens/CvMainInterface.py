@@ -5928,6 +5928,7 @@ class CvMainInterface:
 		szMessage += localText.getText("TXT_KEY_TIMETEXT_IMMIGRATION", (player.getCrossesStored(), player.immigrationThreshold(), gc.getYieldInfo(YieldTypes.YIELD_CROSSES).getChar(), player.getYieldRate(YieldTypes.YIELD_CROSSES)))
 		szMessage += localText.getText("TXT_KEY_TIMETEXT_REBELS_TITLE", ())
 		szMessage += localText.getText("TXT_KEY_TIMETEXT_REBELS", (team.getRebelPercent(),))
+		szMessage += u"   " + team.getRebelHelp() + u"\n" # Menfolk
 		szMessage += localText.getText("TXT_KEY_TIMETEXT_GENERALS_TITLE", ())
 		szMessage += localText.getText("TXT_KEY_TIMETEXT_GENERALS", (player.getCombatExperience(), player.greatGeneralThreshold()))
 
