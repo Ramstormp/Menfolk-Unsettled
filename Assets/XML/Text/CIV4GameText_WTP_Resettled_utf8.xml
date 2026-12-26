@@ -9,7 +9,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUTO_ASSIGN_DISPLACED</Tag>
-		<English>%s1 makes room in %s2 for %s3 and stands on the colony plot.</English>
+		<English>%s1 yields the place in %s2 to %s3 and awaits new duties.</English>
 		<Portuguese>%s1 dá lugar em %s2 a %s3 e fica no terreno da colônia.</Portuguese>
 		<French>%s1 cède sa place à %s3 dans %s2 et attend sur la case de la colonie.</French>
 		<German>%s1 macht in %s2 Platz für %s3 und steht auf dem Stadtfeld.</German>
@@ -20,7 +20,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUTO_ASSIGN_JOINED</Tag>
-		<English>%s1 now works as %s2 in %s3.</English>
+		<English>%s1 has taken up the work of %s2 in %s3.</English>
 		<Portuguese>%s1 agora trabalha como %s2 em %s3.</Portuguese>
 		<French>%s1 travaille maintenant comme %s2 à %s3.</French>
 		<German>%s1 arbeitet jetzt als %s2 in %s3.</German>
@@ -31,7 +31,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUTO_ASSIGN_MENU_FOOD_SHORTAGE</Tag>
-		<English> - food short</English>
+		<English> - in want of food</English>
 		<Portuguese> - comida escassa</Portuguese>
 		<French> - nourriture rare</French>
 		<German> - Knappe Nahrung</German>
@@ -42,7 +42,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUTO_ASSIGN_MENU_HAPPINESS</Tag>
-		<English> - happiness with those on their way %d1</English>
+		<English> - contentment, with those under way: %d1</English>
 		<Portuguese> - felicidade com os a caminho %d1</Portuguese>
 		<French> - bonheur avec ceux en route %d1</French>
 		<German> - Zufriedenheit mit den Geplanten %d1</German>
@@ -53,7 +53,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUTO_ASSIGN_MENU_LOW_FOOD</Tag>
-		<English> - little [ICON_FOOD]</English>
+		<English> - scant [ICON_FOOD]</English>
 		<Portuguese> - pouca [ICON_FOOD]</Portuguese>
 		<French> - peu de [ICON_FOOD]</French>
 		<German> - wenig [ICON_FOOD]</German>
@@ -108,7 +108,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUTO_ASSIGN_MENU_TITLE</Tag>
-		<English>Which job for %s1?</English>
+		<English>To what work shall we put %s1?</English>
 		<Portuguese>Qual trabalho para %s1?</Portuguese>
 		<French>Quel emploi pour %s1 ?</French>
 		<German>Welcher Job für %s1?</German>
@@ -119,7 +119,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUTO_ASSIGN_NONE</Tag>
-		<English>%s1 finds no work in our colonies.</English>
+		<English>%s1 has found no employment in our colonies.</English>
 		<Portuguese>%s1 não encontra nenhum trabalho adequado nas suas colônias. Só as colônias ativadas para isso na tela da cidade recebem colonos.</Portuguese>
 		<French>%s1 ne trouve aucun emploi convenable dans vos colonies. Seules les colonies activées pour cela dans l'écran de la ville reçoivent des colons.</French>
 		<German>%s1 findet keine passende Arbeit in deinen Kolonien. Nur im Stadtbildschirm dafür eingeschaltete Kolonien bekommen Kolonisten.</German>
@@ -130,7 +130,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUTO_ASSIGN_TARGET</Tag>
-		<English>%s1 goes to %s2 to work as %s3 (%d4 turns, about %d5 gold per turn).</English>
+		<English>%s1 departs for %s2, there to serve as %s3 (%d4 turns, some %d5 gold per turn).</English>
 		<Portuguese>%s1 vai para %s2 para trabalhar como %s3 (%d4 turnos, cerca de %d5 de ouro por turno).</Portuguese>
 		<French>%s1 se rend à %s2 pour travailler comme %s3 (%d4 tours, environ %d5 pièces d'or par tour).</French>
 		<German>%s1 geht nach %s2 und arbeitet dort als %s3 (%d4 Runden, etwa %d5 Gold pro Runde).</German>
@@ -152,7 +152,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMMAND_TRANSPORT_TO_MENU_SELECTION</Tag>
-		<English>%s1 (%d2) - Happiness %d3</English>
+		<English>%s1 (%d2) - contentment %d3</English>
 		<Portuguese>%s1 (%d2) - Felicidade %d3</Portuguese>
 		<French>%s1 (%d2) - Bonheur %d3</French>
 		<German>%s1 (%d2) - Zufriedenheit %d3</German>
@@ -163,7 +163,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMMAND_TRANSPORT_TO_MENU_SELECTION_PLANNED</Tag>
-		<English>%s1 (%d2) - Happiness %d3, with %d5 on their way %d4</English>
+		<English>%s1 (%d2) - contentment %d3, with %d5 under way %d4</English>
 		<Portuguese>%s1 (%d2) - Felicidade %d3, com %d5 a caminho %d4</Portuguese>
 		<French>%s1 (%d2) - Bonheur %d3, avec %d5 en route %d4</French>
 		<German>%s1 (%d2) - Zufriedenheit %d3, mit %d5 unterwegs %d4</German>
@@ -174,7 +174,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMMAND_TRANSPORT_TO_MENU_TITLE</Tag>
-		<English>Transport to which colony?</English>
+		<English>To which colony shall we convey them?</English>
 		<Portuguese>Transportar para qual colônia?</Portuguese>
 		<French>Transporter vers quelle colonie ?</French>
 		<German>In welche Kolonie transportieren?</German>
@@ -192,32 +192,32 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FEATURE_DAMAGE</Tag>
-		<English>[ICON_BULLET]Units takes [COLOR_RED]%d1%% damage[COLOR_REVERT] each turn</English>
+		<English>[ICON_BULLET]Units suffer [COLOR_RED]%d1%% damage[COLOR_REVERT] each turn</English>
 		<Portuguese>[ICON_BULLET]As unidades sofrem [COLOR_RED]%d1%% de dano[COLOR_REVERT] a cada turno</Portuguese>
 		<Russian>[ICON_BULLET]Каждый ход получает [COLOR_RED]урон[COLOR_REVERT] в [COLOR_RED]%d1%%[COLOR_REVERT] от общего здоровья</Russian>
 		<Hungarian>[ICON_BULLET]Az egység [COLOR_RED]%d1%% sebzést szenved[COLOR_REVERT] minden körben</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GRANT_FREEDOM_CONFIRM</Tag>
-		<English>Do you want to grant this slave freedom?</English>
+		<English>Shall we grant this slave freedom?</English>
 		<German>Möchtest du diesen Sklaven in die Freiheit entlassen?</German>
 		<Russian>Желаете даровать этому рабу свободу?</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GRANT_FREEDOM_INDENTURED_CONFIRM</Tag>
-		<English>Do you really want to release this Indentured Servant from service for %d1 gold?</English>
+		<English>Shall we release this indentured servant from service for %d1 gold?</English>
 		<German>Möchtet Ihr diesen Fronarbeiter wirklich für %d1 Gold aus seinem Dienst freikaufen?</German>
 		<Russian>Вы действительно хотите освободить этого кабального слугу за %d1 золота?</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GRANT_FREEDOM_POW_CONFIRM</Tag>
-		<English>Do you really want to release this Prisoner of War into indentured service?</English>
+		<English>Shall we release this prisoner of war into indentured service?</English>
 		<German>Möchtet Ihr diesen Kriegsgefangenen wirklich als Fronarbeiter in ein Dienstverhältnis entlassen?</German>
 		<Russian>Вы действительно хотите отдать этого военнопленного на кабальную службу?</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LBD_GRANT_FREEDOM</Tag>
-		<English>This slave has earned freedom through years of hard labor. Grant freedom now?</English>
+		<English>This slave has earned freedom through years of hard labour. Shall we grant it?</English>
 		<German>Dieser Sklave hat sich durch jahrelange harte Arbeit seine Freiheit verdient. Soll ihm nun die Freiheit gewährt werden?</German>
 		<Russian>Этот раб заслужил свободу годами тяжелого труда. Хотите освободить его?</Russian>
 	</TEXT>
@@ -363,7 +363,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SELL_SLAVE_CONFIRM</Tag>
-		<English>Do you want to sell this slave for %d1 gold?</English>
+		<English>Shall we sell this slave for %d1 gold?</English>
 		<German>Möchtet Ihr diesen Sklaven für %d1 Gold verkaufen?</German>
 		<Russian>Вы готовы продать этого раба за %d1 золота?</Russian>
 	</TEXT>
@@ -430,7 +430,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAVEL_BOARDED</Tag>
-		<English>%s1 boards %s2 in %s3 (about %d4 turns to its destination).</English>
+		<English>%s1 has embarked upon %s2 in %s3 (some %d4 turns to the destination).</English>
 		<Portuguese>%s1 embarca no %s2 em %s3 (cerca de %d4 turnos até o destino).</Portuguese>
 		<French>%s1 embarque sur le %s2 à %s3 (environ %d4 tours jusqu'à destination).</French>
 		<German>%s1 geht in %s3 an Bord der %s2 (etwa %d4 Runden bis zum Ziel).</German>
@@ -441,7 +441,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAVEL_BOARDED_FOR</Tag>
-		<English>%s1 boards %s2 in %s3 for %s5 (about %d4 turns).</English>
+		<English>%s1 has embarked upon %s2 in %s3, bound for %s5 (some %d4 turns).</English>
 		<Portuguese>%s1 embarca no %s2 em %s3 rumo a %s5 (cerca de %d4 turnos).</Portuguese>
 		<French>%s1 embarque sur le %s2 à %s3 pour %s5 (environ %d4 tours).</French>
 		<German>%s1 geht in %s3 an Bord der %s2, Ziel %s5 (etwa %d4 Runden).</German>
@@ -452,7 +452,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAVEL_BOARDED_NEAR</Tag>
-		<English>%s1 boards %s2 in %s3 for a plot near %s5 (about %d4 turns).</English>
+		<English>%s1 has embarked upon %s2 in %s3, bound for the shores near %s5 (some %d4 turns).</English>
 		<Portuguese>%s1 embarca no %s2 em %s3 rumo a uma casa perto de %s5 (cerca de %d4 turnos).</Portuguese>
 		<French>%s1 embarque sur le %s2 à %s3 pour une case près de %s5 (environ %d4 tours).</French>
 		<German>%s1 geht in %s3 an Bord der %s2, Ziel ein Feld nahe %s5 (etwa %d4 Runden).</German>
@@ -463,7 +463,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAVEL_NO_WAY</Tag>
-		<English>%s1 finds no way there.</English>
+		<English>%s1 can find no passage there.</English>
 		<Portuguese>%s1 não encontra caminho até o destino, nem a pé nem com um transporte automatizado.</Portuguese>
 		<French>%s1 ne trouve aucun chemin vers sa destination, ni à pied ni avec un transport automatique.</French>
 		<German>%s1 findet keinen Weg zum Ziel, weder zu Fuß noch mit einem automatisierten Transport.</German>
@@ -474,7 +474,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAVEL_WALK</Tag>
-		<English>%s1 walks to its destination (about %d2 turns).</English>
+		<English>%s1 sets out on foot (some %d2 turns).</English>
 		<Portuguese>%s1 vai a pé até o destino (cerca de %d2 turnos).</Portuguese>
 		<French>%s1 se rend à pied à sa destination (environ %d2 tours).</French>
 		<German>%s1 geht zu Fuß zum Ziel (etwa %d2 Runden).</German>
@@ -510,13 +510,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WTP_TRADE_ORDER_STOP</Tag>
-		<English>[COLOR_CYAN]Stop on the way: %s1_city[NEWLINE]loads%s2_yields[COLOR_REVERT]</English>
+		<English>[COLOR_CYAN]Calls on the way at %s1_city[NEWLINE]and takes aboard%s2_yields[COLOR_REVERT]</English>
 		<German>[COLOR_CYAN]Zwischenstopp: %s1_city[NEWLINE]lädt%s2_yields[COLOR_REVERT]</German>
 		<Russian>[COLOR_CYAN]Остановка в пути: %s1_city[NEWLINE]загружает%s2_yields[COLOR_REVERT]</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WTP_TRADE_ORDER_WAIT</Tag>
-		<English>[COLOR_CYAN]Waits in %s1_city[NEWLINE]for the production of%s2_yields[COLOR_REVERT]</English>
+		<English>[COLOR_CYAN]Lies in %s1_city[NEWLINE]awaiting%s2_yields[COLOR_REVERT]</English>
 		<German>[COLOR_CYAN]Wartet in %s1_city[NEWLINE]auf die Produktion von%s2_yields[COLOR_REVERT]</German>
 		<Russian>[COLOR_CYAN]Ждёт в %s1_city[NEWLINE]производства:%s2_yields[COLOR_REVERT]</Russian>
 	</TEXT>
@@ -812,7 +812,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACE_AUTO_ASSIGN_TARGET_OFF</Tag>
-		<English>This colony takes in no one seeking work.</English>
+		<English>This colony is closed to those who seek work.</English>
 		<Portuguese>Esta colônia não recebe colonos da atribuição automática. Clique para ativar.</Portuguese>
 		<French>Cette colonie ne reçoit aucun colon de l'affectation automatique. Cliquer pour l'activer.</French>
 		<German>Diese Kolonie bekommt keine Kolonisten von „Automatisch zuweisen“. Anklicken zum Einschalten.</German>
@@ -845,7 +845,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACE_AUTO_ASSIGN_TARGET_ON</Tag>
-		<English>This colony takes in those seeking work.</English>
+		<English>This colony welcomes those who seek work.</English>
 		<Portuguese>Esta colônia recebe colonos da atribuição automática (os seus trabalhos aparecem no menu). Clique para desativar.</Portuguese>
 		<French>Cette colonie reçoit des colons de l'affectation automatique (ses emplois apparaissent dans le menu). Cliquer pour la désactiver.</French>
 		<German>Diese Kolonie bekommt Kolonisten von „Automatisch zuweisen“ (ihre Jobs erscheinen im Job-Menü). Anklicken zum Ausschalten.</German>
@@ -1055,7 +1055,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_PLACING</Tag>
-		<English>Where shall %s1 work?</English>
+		<English>Where shall %s1 labour?</English>
 		<Portuguese>Placing %s1: click a lit place. (Click here to stop.)</Portuguese>
 		<French>Placer %s1 : cliquez sur un lieu éclairé. (Cliquer ici pour arrêter.)</French>
 		<German>%s1 einsetzen: einen hellen Platz anklicken. (Hier klicken zum Abbrechen.)</German>
@@ -1176,7 +1176,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_CURRENT</Tag>
-		<English>Being built</English>
+		<English>Under construction</English>
 		<Portuguese>Being built</Portuguese>
 		<French>En cours</French>
 		<German>Im Bau</German>
@@ -1253,7 +1253,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SPOILED</Tag>
-		<English>Lost at sea on your %s1:%s2</English>
+		<English>Spoiled at sea aboard our %s1:%s2</English>
 		<Portuguese>Lost at sea on your %s1:%s2</Portuguese>
 		<French>Lost at sea on your %s1:%s2</French>
 		<German>Lost at sea on your %s1:%s2</German>
@@ -1506,7 +1506,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROSSING_HUNGRY</Tag>
-		<English>Those aboard our %s1 went hungry, and the voyage has weakened them.</English>
+		<English>Those aboard our %s1 suffered hunger, and the voyage has weakened them.</English>
 		<Portuguese>Those aboard our %s1 went hungry, and the voyage has weakened them.</Portuguese>
 		<French>Those aboard our %s1 went hungry, and the voyage has weakened them.</French>
 		<German>Those aboard our %s1 went hungry, and the voyage has weakened them.</German>
@@ -1528,7 +1528,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_DIED_OUTSIDE</Tag>
-		<English>%s1 has died.</English>
+		<English>%s1 has departed this life.</English>
 		<Portuguese>%s1 has died.</Portuguese>
 		<French>%s1 has died.</French>
 		<German>%s1 has died.</German>
@@ -1561,7 +1561,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FELL_ILL</Tag>
-		<English>%s1 has fallen ill in %s2.</English>
+		<English>%s1 has been taken ill in %s2.</English>
 		<Portuguese>%s1 has fallen ill in %s2.</Portuguese>
 		<French>%s1 has fallen ill in %s2.</French>
 		<German>%s1 has fallen ill in %s2.</German>
@@ -1572,7 +1572,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FELL_ILL_OUTSIDE</Tag>
-		<English>%s1 has fallen ill.</English>
+		<English>%s1 has been taken ill.</English>
 		<Portuguese>%s1 has fallen ill.</Portuguese>
 		<French>%s1 has fallen ill.</French>
 		<German>%s1 has fallen ill.</German>
@@ -1583,7 +1583,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RECOVERED</Tag>
-		<English>%s1 has survived the disease.</English>
+		<English>%s1 has recovered from the sickness.</English>
 		<Portuguese>%s1 has survived the disease.</Portuguese>
 		<French>%s1 has survived the disease.</French>
 		<German>%s1 has survived the disease.</German>
@@ -1594,7 +1594,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HEALTH_HELP</Tag>
-		<English>Health %d1%%, works at %d2%%</English>
+		<English>Health %d1%%, labours at %d2%%</English>
 		<Portuguese>Health %d1%%, works at %d2%%</Portuguese>
 		<French>Health %d1%%, works at %d2%%</French>
 		<German>Health %d1%%, works at %d2%%</German>
@@ -1616,7 +1616,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IMMUNE_HELP</Tag>
-		<English>Has survived disease</English>
+		<English>Has withstood the sickness</English>
 		<Portuguese>Has survived disease</Portuguese>
 		<French>Has survived disease</French>
 		<German>Has survived disease</German>
@@ -1627,7 +1627,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EXPOSED_HELP</Tag>
-		<English>Prone to disease</English>
+		<English>Prone to sickness</English>
 		<Portuguese>Prone to disease</Portuguese>
 		<French>Prone to disease</French>
 		<German>Prone to disease</German>
@@ -1715,7 +1715,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_COLONY_EMPTY</Tag>
-		<English>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] stands deserted. %d2 turns until it falls to ruin.</English>
+		<English>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] stands deserted, and will fall to ruin in %d2 turns.</English>
 		<Portuguese>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] está vazia. Turnos até cair em ruínas: %d2</Portuguese>
 		<French>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] est vide. Tours avant la ruine : %d2</French>
 		<German>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] steht leer. Runden bis zum Verfall: %d2</German>
@@ -1726,7 +1726,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_COLONY_EMPTY_SHORT</Tag>
-		<English>[COLOR_WARNING_TEXT]Deserted[COLOR_REVERT], ruins in %d1 turns</English>
+		<English>[COLOR_WARNING_TEXT]Deserted[COLOR_REVERT], ruin in %d1 turns</English>
 		<Portuguese>[COLOR_WARNING_TEXT]Abandonada[COLOR_REVERT], turnos até a ruína: %d1</Portuguese>
 		<French>[COLOR_WARNING_TEXT]Abandonnée[COLOR_REVERT], tours avant la ruine : %d1</French>
 		<German>[COLOR_WARNING_TEXT]Verlassen[COLOR_REVERT], Runden bis zur Ruine: %d1</German>
@@ -1792,7 +1792,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_END</Tag>
-		<English>End the tactic</English>
+		<English>Break formation</English>
 		<Portuguese>Encerrar a tática</Portuguese>
 		<French>Mettre fin à la tactique</French>
 		<German>Taktik beenden</German>
@@ -1814,7 +1814,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_PEACE</Tag>
-		<English>%s1: at rest until war comes</English>
+		<English>%s1: at rest until war is declared</English>
 		<Portuguese>%s1: recomeça na próxima guerra</Portuguese>
 		<French>%s1 : reprend à la prochaine guerre</French>
 		<German>%s1: beginnt im nächsten Krieg wieder</German>
@@ -1847,7 +1847,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_AMBUSH_OURS</Tag>
-		<English>Our %s1_Unit ambushed a %s2_Unit (-%d3%% health).</English>
+		<English>Our %s1_Unit fell upon a %s2_Unit from ambush (-%d3%% health).</English>
 		<Portuguese>Seu %s1_Unit emboscou um %s2_Unit: perdeu %d3%% de saúde</Portuguese>
 		<French>Votre %s1_Unit a tendu une embuscade à un %s2_Unit : il a perdu %d3%% de santé</French>
 		<German>Euer %s1_Unit hat einen %s2_Unit überfallen: Verlust %d3%% Gesundheit</German>
@@ -1858,7 +1858,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_AMBUSH_THEIRS</Tag>
-		<English>Our %s1_Unit walked into an ambush (-%d2%% health).</English>
+		<English>Our %s1_Unit has fallen into an ambush (-%d2%% health).</English>
 		<Portuguese>Seu %s1_Unit caiu numa emboscada e perdeu %d2%% de saúde</Portuguese>
 		<French>Votre %s1_Unit est tombé dans une embuscade et a perdu %d2%% de santé</French>
 		<German>Euer %s1_Unit geriet in einen Hinterhalt und verlor %d2%% Gesundheit</German>
@@ -1902,7 +1902,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_TITLE</Tag>
-		<English>Can be built</English>
+		<English>May be built</English>
 		<Portuguese>Can be built</Portuguese>
 		<French>Constructions possibles</French>
 		<German>Kann gebaut werden</German>
@@ -1946,7 +1946,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_NOTHING</Tag>
-		<English>Nothing is being built</English>
+		<English>The builders stand idle</English>
 		<Portuguese>Nothing is being built</Portuguese>
 		<French>Aucune construction en cours</French>
 		<German>Es wird nichts gebaut</German>
@@ -1979,7 +1979,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_NOT_ENOUGH_GOLD</Tag>
-		<English>Not enough gold</English>
+		<English>The treasury does not suffice</English>
 		<Portuguese>Not enough gold</Portuguese>
 		<French>Not enough gold</French>
 		<German>Not enough gold</German>
@@ -2012,7 +2012,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_GOTO</Tag>
-		<English>Go to...</English>
+		<English>Set a course</English>
 		<Portuguese>Go to...</Portuguese>
 		<French>Aller à...</French>
 		<German>Gehe zu...</German>
@@ -2089,7 +2089,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_LEAVING</Tag>
-		<English>Leaving next turn</English>
+		<English>Departs next turn</English>
 		<Portuguese>Leaving next turn</Portuguese>
 		<French>Départ au prochain tour</French>
 		<German>Abfahrt nächste Runde</German>
@@ -2100,7 +2100,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_AUTOMATED</Tag>
-		<English>Automated</English>
+		<English>Sails by standing orders</English>
 		<Portuguese>Automated</Portuguese>
 		<French>Automatisé</French>
 		<German>Automatisiert</German>
@@ -2122,7 +2122,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_SURVIVED</Tag>
-		<English>Our %s1_Unit was beaten by a %s2_Unit and barely escaped.</English>
+		<English>Our %s1_Unit was bested by a %s2_Unit and escaped with great difficulty.</English>
 		<French>Votre %s1_Unit a été battu par un %s2_Unit et s'en est sorti de justesse. Il doit être réparé</French>
 		<German>Deine Einheit %s1_Unit wurde von %s2_Unit geschlagen und ist nur knapp entkommen. Sie muss repariert werden</German>
 		<Italian>La tua unità %s1_Unit è stata battuta da %s2_Unit ed è sfuggita per un soffio. Deve essere riparata</Italian>
@@ -2133,7 +2133,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CARGO_TAKEN</Tag>
-		<English>Our %s1_Unit took %d2 %s3 from a %s4_Unit.</English>
+		<English>Our %s1_Unit has seized %d2 %s3 from a %s4_Unit.</English>
 		<French>Votre %s1_Unit a pris %d2 %s3 à un %s4_Unit</French>
 		<German>Deine Einheit %s1_Unit hat %d2 %s3 von %s4_Unit erbeutet</German>
 		<Italian>La tua unità %s1_Unit ha preso %d2 %s3 da %s4_Unit</Italian>
@@ -2144,7 +2144,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CARGO_LOST</Tag>
-		<English>A %s1_Unit took %d2 %s3 from our %s4_Unit.</English>
+		<English>A %s1_Unit has seized %d2 %s3 from our %s4_Unit.</English>
 		<French>Un %s1_Unit a pris %d2 %s3 à votre %s4_Unit</French>
 		<German>%s1_Unit hat %d2 %s3 von deiner Einheit %s4_Unit erbeutet</German>
 		<Italian>%s1_Unit ha preso %d2 %s3 dalla tua unità %s4_Unit</Italian>
@@ -2187,7 +2187,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_SKIRMISHERS_OUT</Tag>
-		<English>Skirmishers step out</English>
+		<English>Skirmishers advance</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_MARCHING_SQUARE</Tag>
@@ -2215,7 +2215,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_HIDE</Tag>
-		<English>Hidden</English>
+		<English>Concealed</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_SNIPERS</Tag>
@@ -2231,7 +2231,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_STRIKE</Tag>
-		<English>Out of the trees</English>
+		<English>Fall upon them</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_TROT</Tag>
@@ -2251,7 +2251,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_SWORDS</Tag>
-		<English>Swords out</English>
+		<English>Swords drawn</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_LOWER_PIKES</Tag>
@@ -2263,7 +2263,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_SHOT_STEPS_OUT</Tag>
-		<English>The shot steps out</English>
+		<English>The shot advances</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_PUSH_OF_PIKE</Tag>
@@ -2283,7 +2283,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_PLUG_BAYONETS</Tag>
-		<English>Bayonets plugged in</English>
+		<English>Bayonets plugged</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_BAYONET_CHARGE</Tag>
@@ -2291,7 +2291,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_PULL_BAYONETS</Tag>
-		<English>Pulling the bayonets out</English>
+		<English>Bayonets unplugged</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_FIX_BAYONETS</Tag>
@@ -2307,7 +2307,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_HIT_AND_FADE</Tag>
-		<English>Hit and fade</English>
+		<English>Strike and withdraw</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_WALK</Tag>
@@ -2323,7 +2323,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_BLOWN_HORSES</Tag>
-		<English>Blown horses</English>
+		<English>Horses spent</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_RAID</Tag>
@@ -2351,7 +2351,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_BREAK_IN</Tag>
-		<English>Break in</English>
+		<English>Break their line</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PHASE_BREAKTHROUGH</Tag>
@@ -2471,7 +2471,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_OUTDATED</Tag>
-		<English>[COLOR_WARNING_TEXT]Outdated: %d1%% strength[COLOR_REVERT]</English>
+		<English>[COLOR_WARNING_TEXT]Of a bygone age: %d1%% strength[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_STOPPED</Tag>
@@ -2491,55 +2491,55 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_DIG_IN</Tag>
-		<English>The spade was a weapon of its own: sieges and frontier forts were won by those who dug fastest.</English>
+		<English>The spade was a weapon in its own right. Many a siege and frontier fort was won by those who dug the fastest.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_SQUARE</Tag>
-		<English>Bayonets on all four sides: horses will not run onto them. But a crowd of men is the best target a cannon can wish for.</English>
+		<English>Bayonets on all four sides, upon which no horse will charge. Yet to the gunner there is no finer mark than men so closely gathered.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_VOLLEY</Tag>
-		<English>Maurice of Nassau drilled his ranks to fire in turn, and Gustavus Adolphus made them fire together. Thin lines took the place of the deep blocks.</English>
+		<English>Maurice of Nassau drilled his ranks to fire in turn, and Gustavus Adolphus bade them fire as one. Thin lines took the place of the deep blocks.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_AMBUSH</Tag>
-		<English>The way of war in the American forests. European columns learned it the hard way.</English>
+		<English>The way of war in the American forests, which European columns learned at a bitter price.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_CARACOLE</Tag>
-		<English>The German reiters rode up rank by rank, fired their wheellock pistols and wheeled away to load again.</English>
+		<English>The German reiters rode up rank by rank, discharged their wheellock pistols and wheeled away to load anew.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_PIKE_BLOCK</Tag>
-		<English>The Spanish tercios ruled the battlefields this way: the pikes held the horsemen off while the shot loaded behind them.</English>
+		<English>Thus did the Spanish tercios rule the battlefields: the pikes held the horsemen at bay while the shot loaded behind them.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_SHOT_VOLLEY</Tag>
-		<English>Loading a matchlock could take a minute, with a burning match next to the powder. One volley, then you were on your own.</English>
+		<English>To load a matchlock might take a minute, with a burning match beside the powder. After the one volley, a man had only his sword and his Maker.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_PLUG_BAYONET</Tag>
-		<English>It was stuck into the muzzle, so nobody could fire with it. At Killiecrankie in 1689 the Highlanders were upon the soldiers before they had it in.</English>
+		<English>It was set in the muzzle, and the musket was silent while it stood there. At Killiecrankie in 1689 the Highlanders were upon the soldiers before their bayonets were fixed.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_SOCKET_BAYONET</Tag>
-		<English>It sits around the muzzle, so the musket still fires. Every musketeer was now his own pikeman, and the pike disappeared.</English>
+		<English>Set about the muzzle, it left the musket free to fire. Every musketeer became his own pikeman, and the pike passed into history.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_RANGER</Tag>
-		<English>Benjamin Church and later Robert Rogers taught colonists to fight as their native allies did: small, quiet and always moving.</English>
+		<English>Benjamin Church, and after him Robert Rogers, taught the colonists to fight as their native allies did: few in number, silent and ever on the move.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_CUIRASSIER</Tag>
-		<English>Breastplate, sword and no stopping to shoot. All depends on the moment: a horse can only gallop so far.</English>
+		<English>Breastplate and sword, and no halt to fire. All hung upon the moment, for a horse can gallop only so far.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_HUSSAR</Tag>
-		<English>Light horsemen from Hungary, soon copied everywhere. They raided, scouted and ran away on purpose.</English>
+		<English>Light horsemen of Hungary, soon imitated in every army. They raided, they scouted, and they fled only to draw their pursuers on.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_DEEP_COLUMN</Tag>
-		<English>Squadron behind squadron on a narrow front: hard to stop, and hard to miss for a cannon.</English>
+		<English>Squadron behind squadron on a narrow front: hard to withstand, yet a fair mark for cannon.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OVERHAUL</Tag>
@@ -2563,11 +2563,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HULL_MESSAGE</Tag>
-		<English>The hull of our %s1_unit is rotting (%d2%%). She is due for an overhaul.</English>
+		<English>The timbers of our %s1_unit are rotting (%d2%%). She is in need of an overhaul.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OVERHAUL_DONE</Tag>
-		<English>Our %s1_unit lies in the dock for %d2 turns.</English>
+		<English>Our %s1_unit will lie in dock for %d2 turns.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FATHER_RIVALS_ON</Tag>
@@ -2579,7 +2579,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FATHER_RIVALS_HELP</Tag>
-		<English>The standing of the nations we have met</English>
+		<English>The standing of the nations known to us</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_BUTTON</Tag>
@@ -2591,11 +2591,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_DONE</Tag>
-		<English>%d1 soldiers received their pay: %d2[ICON_GOLD].</English>
+		<English>%d1 soldiers have received their pay: %d2[ICON_GOLD].</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_PARTLY</Tag>
-		<English>%d1 soldiers received their pay: %d2[ICON_GOLD]. The rest are still owed %d3[ICON_GOLD].</English>
+		<English>%d1 soldiers have received their pay: %d2[ICON_GOLD]. The others are still owed %d3[ICON_GOLD].</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_NO_GOLD</Tag>
@@ -2603,7 +2603,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_WARNING</Tag>
-		<English>The soldiers grumble over their pay: %d1[ICON_GOLD].</English>
+		<English>The soldiers murmur for want of pay: %d1[ICON_GOLD].</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_NO_HEAL</Tag>
@@ -2611,7 +2611,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_WEAK</Tag>
-		<English>The unpaid soldiers are losing heart. We owe them %d1[ICON_GOLD].</English>
+		<English>The unpaid soldiers lose heart. We owe them %d1[ICON_GOLD].</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_UNIT</Tag>
@@ -2651,7 +2651,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_NO_MAJORITY</Tag>
-		<English>No people leads here</English>
+		<English>No one people leads here</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_PROMISED</Tag>
@@ -2663,11 +2663,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_WANTS</Tag>
-		<English>The %s1 among us wish for this building: %s2</English>
+		<English>The %s1 among us petition for this building: %s2</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_RULES</Tag>
-		<English>[ICON_BULLET]Granted: +%d1%% work for %d2 turns[NEWLINE][ICON_BULLET]Refused: -%d3%% for %d4 turns[NEWLINE][ICON_BULLET]Word broken: -%d5%% for %d6 turns</English>
+		<English>[ICON_BULLET]Granted: +%d1%% labour for %d2 turns[NEWLINE][ICON_BULLET]Refused: -%d3%% for %d4 turns[NEWLINE][ICON_BULLET]Our word broken: -%d5%% for %d6 turns</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_PROMISE</Tag>
@@ -2679,19 +2679,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_LOG_PROMISED</Tag>
-		<English>The %s1 of %s2 asked for this building: %s3. We gave them our word.</English>
+		<English>The %s1 of %s2 petitioned for this building: %s3. We gave them our word.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_LOG_REFUSED</Tag>
-		<English>The %s1 of %s2 asked for this building: %s3. We refused them.</English>
+		<English>The %s1 of %s2 petitioned for this building: %s3. We refused them.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_KEPT</Tag>
-		<English>We kept our word to the %s1 of %s2 (%s3). They work with a will.</English>
+		<English>We have kept our word to the %s1 of %s2 (%s3), and they labour with a will.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_BROKEN</Tag>
-		<English>We broke our word to the %s1 of %s2 (%s3). They are furious.</English>
+		<English>We have broken our word to the %s1 of %s2 (%s3), and their anger is great.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_WAITING</Tag>
@@ -2699,7 +2699,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_LEFT</Tag>
-		<English>%s1 will work no longer in %s2 and asks for passage to %s3.</English>
+		<English>%s1 will labour no longer in %s2, and asks for passage to %s3.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_YIELD</Tag>
@@ -2763,7 +2763,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CLAN_DRIFT</Tag>
-		<English>%s1 feels a stranger among the %s2 of %s3 and asks for passage to %s4.</English>
+		<English>%s1 is a stranger among the %s2 of %s3, and asks for passage to %s4.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CLAN_RULES</Tag>
@@ -2787,7 +2787,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_OUTGROWN</Tag>
-		<English>%s1 has grown too large for its Separatists (%d2).</English>
+		<English>%s1 has grown too great for its Separatists (%d2).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_SVEALANNING</Tag>
@@ -3427,11 +3427,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROWN_NO_GOLD</Tag>
-		<English>We lack %d1[ICON_GOLD] to pay the King, who will wait %d2 [NUM2:turn:turns] more.</English>
+		<English>We lack %d1[ICON_GOLD] to satisfy the King, who will wait %d2 [NUM2:turn:turns] more.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROWN_WARNING</Tag>
-		<English>In %d2 turns the King expects the %d1[ICON_GOLD] we promised.</English>
+		<English>In %d2 turns the King will collect the %d1[ICON_GOLD] we promised.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROWN_BROKEN</Tag>
@@ -3443,11 +3443,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EXPEDITION_SUPPLIES_USED</Tag>
-		<English>The expedition is supplied: +%d1, %d2 in all.</English>
+		<English>The expedition is provisioned: +%d1, %d2 in all.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMMAND_USE_EXPEDITION_SUPPLIES_HELP</Tag>
-		<English>Supply an expedition into the unknown.</English>
+		<English>Provision an expedition into the unknown.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SERMON</Tag>
@@ -3455,11 +3455,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SERMON_HELP</Tag>
-		<English>[ICON_BULLET]%d1%F2 at once[NEWLINE][ICON_BULLET]+%d3%%%F2 for %d4 turns[NEWLINE][ICON_BULLET]No building this day</English>
+		<English>[ICON_BULLET]%d1%F2 at once[NEWLINE][ICON_BULLET]+%d3%%%F2 for %d4 turns[NEWLINE][ICON_BULLET]The builders rest this day</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SERMON_DONE</Tag>
-		<English>Our %s1_unit holds an inspired sermon in %s2_city: %d3%F4. All work rests.</English>
+		<English>Our %s1_unit has preached an inspired sermon in %s2_city: %d3%F4. All labour rests.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SERMON_YIELD</Tag>
@@ -3467,7 +3467,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FIREBRAND</Tag>
-		<English>The preaching of our %s1_unit in %s2_city has caught fire! For %d3 turns the towns will flock to hear it.</English>
+		<English>The preaching of our %s1_unit in %s2_city has kindled the hearts of the people! For %d3 turns the towns will gather to hear it.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FIREBRAND_HELP</Tag>
@@ -3475,11 +3475,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FIREBRAND_OVER</Tag>
-		<English>The fire of our %s1_unit has burned out.</English>
+		<English>The fervour of our %s1_unit is spent.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREAT</Tag>
-		<English>Treat the Colony</English>
+		<English>Tend the Colony</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREAT_HELP</Tag>
@@ -3491,11 +3491,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREAT_NO_GOLD</Tag>
-		<English>[COLOR_WARNING_TEXT]Not enough gold[COLOR_REVERT]</English>
+		<English>[COLOR_WARNING_TEXT]The treasury does not suffice[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_DOCTOR_RESTS</Tag>
-		<English>The doctor rests for %d1 turns</English>
+		<English>The doctor must rest for %d1 turns</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_VISIT_WAIT</Tag>
@@ -3507,7 +3507,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FOUGHT_THIS_TURN</Tag>
-		<English>[COLOR_WARNING_TEXT]Has fought this turn[COLOR_REVERT]</English>
+		<English>[COLOR_WARNING_TEXT]Has given battle this turn[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_NO_MOVES_TO_JOIN</Tag>
@@ -3523,15 +3523,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STOCK_SCARCE</Tag>
-		<English>In stock in Europe: %d1, usually %d2. [COLOR_NEGATIVE_TEXT]Scarce, the price goes up[COLOR_REVERT]</English>
+		<English>In the warehouses of Europe: %d1, commonly %d2. [COLOR_NEGATIVE_TEXT]Scarce, and growing dearer[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STOCK_PLENTY</Tag>
-		<English>In stock in Europe: %d1, usually %d2. [COLOR_POSITIVE_TEXT]Plentiful, the price goes down[COLOR_REVERT]</English>
+		<English>In the warehouses of Europe: %d1, commonly %d2. [COLOR_POSITIVE_TEXT]Plentiful, and growing cheaper[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STOCK_USUAL</Tag>
-		<English>In stock in Europe: %d1, usually %d2</English>
+		<English>In the warehouses of Europe: %d1, commonly %d2</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OFFER_SELLS</Tag>
@@ -3591,11 +3591,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_FULL</Tag>
-		<English>Every place is taken.</English>
+		<English>Every place is filled.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_NOBODY</Tag>
-		<English>No one on the dock can study.</English>
+		<English>There is no one upon the dock fit for study.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_WHO</Tag>
@@ -3615,7 +3615,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_DONE</Tag>
-		<English>%s1 has finished the studies and waits in Europe as %s2.</English>
+		<English>%s1 has completed the studies and awaits passage from Europe as %s2.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_KING</Tag>
@@ -3627,11 +3627,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_BEGUN</Tag>
-		<English>A convert has gone to study, as was asked of us.</English>
+		<English>A convert has entered upon the studies, as was asked of us.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_OVER</Tag>
-		<English>The wish to see a convert schooled is forgotten.</English>
+		<English>The wish to see a convert schooled has been forgotten.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_THANKS_KING</Tag>
@@ -3639,7 +3639,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_THANKS_TOWN</Tag>
-		<English>The %s1 of %s2 are proud of the schooled native. They give %d3[ICON_GOLD] and work with a will.</English>
+		<English>The %s1 of %s2 take pride in the schooled native. They give %d3[ICON_GOLD] and labour with a will.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_NAME_0</Tag>
@@ -3683,7 +3683,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_DIED</Tag>
-		<English>Our convert fell ill in Europe and died far from home.</English>
+		<English>Our convert was taken ill in Europe and died far from home.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_MOURN</Tag>
@@ -3707,11 +3707,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FREED_NATIVE_PEDIA</Tag>
-		<English>Natives were enslaved in every part of the New World: taken in war, sold by rival nations or carried off from their villages. Spain forbade it by the New Laws of 1542, but the trade went on for a long time.[NEWLINE]Some won their freedom through long service or in the courts, or were released by their owners. Many had no village left to return to and stayed near the colonies as field hands, herders and servants. Quite a few of them kept their own beliefs.</English>
+		<English>Natives were enslaved in every part of the New World: taken in war, sold by rival nations or carried off from their villages. Spain forbade it by the New Laws of 1542, yet the trade endured for generations.[NEWLINE]Some won their freedom through long service or before the courts, or were released by their masters. Many had no village left to which they might return, and remained near the colonies as field hands, herders and servants. Not a few held to the beliefs of their fathers.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FREED_NATIVE_STRATEGY</Tag>
-		<English>A [LINK=UNIT_NATIVE_SLAVE]Native slave[\LINK] who is freed, by you or for his long service, becomes a [COLOR_UNIT_TEXT]Freed Native[COLOR_REVERT].[NEWLINE]He works like a [LINK=UNIT_CONVERTED_NATIVE]converted Native[\LINK]: well in the fields, less well in buildings. He no longer tries to flee, and he can learn a trade.[NEWLINE]As he does not belong to a mission, he pays the full price at the school in Europe.</English>
+		<English>A [LINK=UNIT_NATIVE_SLAVE]Native slave[\LINK] who is set free, by our grace or for long service, becomes a [COLOR_UNIT_TEXT]Freed Native[COLOR_REVERT].[NEWLINE]He labours as a [LINK=UNIT_CONVERTED_NATIVE]converted Native[\LINK] does: well in the fields, less ably indoors. He no longer seeks to flee, and he may learn a trade.[NEWLINE]As he belongs to no mission, he pays the full price of schooling in Europe.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_DIET</Tag>
@@ -3743,7 +3743,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FEVER_OVER</Tag>
-		<English>The swamp fever has left %s1.</English>
+		<English>The swamp fever has departed from %s1.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FEVER_CURED</Tag>
@@ -3779,7 +3779,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_OUTPOST_PEDIA</Tag>
-		<English>[BOLD]Strategy :[\BOLD][PARAGRAPH:1]An outpost gathers the main good of a resource that lies outside the reach of your colonies. A [COLOR_HIGHLIGHT_TEXT]colonist has to stay there[COLOR_REVERT], asleep, fortified or on watch, and holds the land for you. An expert for the good gathers more. It gives less than the same land would in a colony with farms and mines.[PARAGRAPH:1]As soon as a cart is full it sets out for your nearest colony by itself, unloads there and is gone. Enemies can capture the cart on its way, or pillage the outpost and take what lies there. While enemies are near, the goods wait in the outpost.[PARAGRAPH:2][BOLD]Background :[\BOLD][PARAGRAPH:1]Long before there were towns, a few people in a log house were often all there was of a colony: trappers, loggers and herders who lived by themselves for months and sent out their goods whenever there was enough to fill a cart.</English>
+		<English>[BOLD]Strategy :[\BOLD][PARAGRAPH:1]An outpost gathers the chief good of a resource that lies beyond the reach of our colonies. A [COLOR_HIGHLIGHT_TEXT]colonist must remain there[COLOR_REVERT], at rest, fortified or on watch, and holds the land in our name. A master of the trade gathers more. It yields less than the same land would to a colony with farms and mines.[PARAGRAPH:1]Once a cart is laden it sets out for the nearest colony, and is dismissed when its load is delivered. Enemies may seize the cart upon the road, or pillage the outpost and carry off its stores. While enemies are near, the goods remain in the outpost.[PARAGRAPH:2][BOLD]Background :[\BOLD][PARAGRAPH:1]Long before there were towns, a few souls in a log house were often all there was of a colony: trappers, loggers and herders who lived alone for months and sent their goods down the trail whenever there was enough to fill a cart.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_OUTPOST</Tag>
@@ -3787,7 +3787,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_OUTPOST_HELP</Tag>
-		<English>Gathers the goods of a far-off resource</English>
+		<English>Gathers the goods of a distant resource</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNITCLASS_OUTPOST_CART</Tag>
@@ -3803,11 +3803,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_OUTPOST_CART_STRATEGY</Tag>
-		<English>[COLOR_UNIT_TEXT]Outpost Carts[COLOR_REVERT] set out by themselves as soon as they are full, unload in your nearest colony and are gone after that. You can send them elsewhere on the way. They cannot defend themselves well, so an escort is wise when enemies are about.</English>
+		<English>[COLOR_UNIT_TEXT]Outpost Carts[COLOR_REVERT] set out once they are laden, deliver their goods to the nearest colony and are then dismissed. They may be sent elsewhere upon the way. They are poorly defended, and an escort is prudent when enemies are abroad.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OUTPOST_NO_WAY</Tag>
-		<English>A cart with %d1%F2 stands ready at an outpost, but no road leads home.</English>
+		<English>A cart laden with %d1%F2 stands ready at an outpost, but no road leads home.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OUTPOST_ARRIVED</Tag>
@@ -3831,7 +3831,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OUTPOST_HELD</Tag>
-		<English>The cart cannot leave yet</English>
+		<English>The cart cannot depart</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OUTPOST_BUILD</Tag>
@@ -3839,11 +3839,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS</Tag>
-		<English>Ask for tidings</English>
+		<English>Seek tidings</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_HELP</Tag>
-		<English>The people of %s1 tell what goes on within %d2 plots of their village.</English>
+		<English>The people of %s1 will scout the surrounding area for us, as far as %d2 plots from their village.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_PRICE</Tag>
@@ -3851,7 +3851,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_FREE</Tag>
-		<English>[COLOR_POSITIVE_TEXT]One of our own lives among them[COLOR_REVERT]</English>
+		<English>[COLOR_POSITIVE_TEXT]One of our own dwells among them[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_DISLIKE</Tag>
@@ -3863,15 +3863,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_DONE</Tag>
-		<English>They have already spoken this turn.</English>
+		<English>They have already brought us tidings this turn.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_ENEMIES</Tag>
-		<English>The people of %s1 have seen our enemies: %d2.</English>
+		<English>The scouts of %s1 have sighted our enemies: %d2.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_QUIET</Tag>
-		<English>The people of %s1 have seen no enemies.</English>
+		<English>The scouts of %s1 have sighted no enemies.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_BUY_SHIPS</Tag>
@@ -3883,7 +3883,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_BUY_FIELD</Tag>
-		<English>Field workers</English>
+		<English>Husbandmen and labourers</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_BUY_CRAFT</Tag>
@@ -3915,7 +3915,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SKILL_CRAFTS_HELP</Tag>
-		<English>Grows with the goods of your workshops and every building finished.</English>
+		<English>Grows with the goods of our workshops and every building completed.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SKILL_PROGRESS</Tag>
@@ -4055,11 +4055,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_WAR_BEGINS</Tag>
-		<English>War in Europe: %s1. The armies empty the warehouses.</English>
+		<English>War in Europe: %s1. The armies lay claim to the stores of every port.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_WAR_ENDS</Tag>
-		<English>Peace in Europe: %s1 is over. The warehouses fill once more.</English>
+		<English>Peace in Europe: %s1 is at an end, and the warehouses fill once more.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_WAR_THIRTY_YEARS</Tag>
@@ -4159,15 +4159,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_STOCK</Tag>
-		<English>%d1 %s2, only %d3 to be had</English>
+		<English>%d1 %s2, of which only %d3 may be had</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_HELP</Tag>
-		<English>Change the profession</English>
+		<English>Appoint to another profession</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_BUTTON</Tag>
-		<English>Change the profession</English>
+		<English>Appoint to another profession</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_FREE</Tag>
@@ -4183,7 +4183,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_REFUSED</Tag>
-		<English>The %s3 of %s2 will not give up the %s1. Our asking has offended them.</English>
+		<English>The %s3 of %s2 will not give up the %s1. Our demand has offended them.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_TITLE</Tag>
@@ -4255,11 +4255,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_DIG</Tag>
-		<English>Dig up the treasure</English>
+		<English>Unearth the treasure</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_BURY_HELP</Tag>
-		<English>Hide it in the earth until a buccaneer digs it up.[NEWLINE][ICON_BULLET]+%d1%% a turn, up to %d2%%</English>
+		<English>Consign it to the earth until a buccaneer unearths it.[NEWLINE][ICON_BULLET]+%d1%% a turn, up to %d2%%</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_BURIED</Tag>
@@ -4267,7 +4267,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_DUG</Tag>
-		<English>Our buccaneer has dug up a treasure of %d1[ICON_GOLD]!</English>
+		<English>Our buccaneer has unearthed a treasure of %d1[ICON_GOLD]!</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_GONE</Tag>
@@ -4311,7 +4311,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LAND_IF_RAZED</Tag>
-		<English>[NEWLINE][ICON_BULLET]Burn it, and they will thank us.</English>
+		<English>[NEWLINE][ICON_BULLET]Burn it, and they will be grateful.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LAND_IF_KEPT</Tag>
@@ -4359,15 +4359,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_DONE</Tag>
-		<English>News from %s1: our %s2 has thought of %s3.[NEWLINE][NEWLINE]We can now build: %s4.</English>
+		<English>News from %s1: our %s2 has devised %s3.[NEWLINE][NEWLINE]We may now build: %s4.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_RIVAL</Tag>
-		<English>Word has reached us from %s1: they have thought of %s2 (%s3).</English>
+		<English>Word has reached us from %s1, where they have devised %s2 (%s3).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_INTRO</Tag>
-		<English>Where many hands work at a trade, new ways are found.</English>
+		<English>Where many hands labour at a trade, new ways are found.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_LINE</Tag>
@@ -4427,7 +4427,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IDEA_FUR_FACTORY</Tag>
-		<English>a way for many hands to work on one coat, each at their own step</English>
+		<English>a manner of dividing the making of a coat among many hands</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IDEA_LEATHER_FACTORY</Tag>
@@ -4443,11 +4443,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IDEA_WINE_FACTORY</Tag>
-		<English>a great screw press that wastes hardly a grape</English>
+		<English>a great screw press that wastes scarcely a grape</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IDEA_CIGAR_FACTORY</Tag>
-		<English>long tables where many hands roll leaves side by side</English>
+		<English>long tables where many hands roll the leaf side by side</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IDEA_FURNITURE_FACTORY</Tag>
@@ -4459,7 +4459,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IDEA_FIREWORKERS_FACTORY</Tag>
-		<English>a stamp mill that grinds powder without a man near it</English>
+		<English>a stamp mill that grinds powder with no man near it</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IDEA_HORSE_MARKET</Tag>
@@ -4475,7 +4475,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IDEA_LEATHER_PADDER_FACTORY</Tag>
-		<English>cutting patterns, so that every coat and boot fits the next</English>
+		<English>cutting patterns, that every coat and boot may match the next</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IDEA_OIL_TRADER_FACTORY</Tag>
@@ -4491,11 +4491,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IDEA_TAILOR_FACTORY</Tag>
-		<English>clothes cut in a few common sizes instead of one by one</English>
+		<English>garments cut to a few common measures</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IDEA_BAKERY</Tag>
-		<English>a large brick oven that stays hot all day</English>
+		<English>a great brick oven that keeps its heat from dawn to dusk</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_MARKET_GOLD</Tag>
@@ -4507,7 +4507,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_SOLDIERS_PAY_PEDIA</Tag>
-		<English>[H1]SOLDIERS' PAY[\H1][PARAGRAPH:2]A soldier far from home fights for his bread as much as for his king. Many a colony learned how quickly an unpaid garrison forgets its oath.[PARAGRAPH:2][ICON_BULLET]Each soldier earns pay every turn. The sum gathers until it is worth settling, and only then does the bill appear on the main screen.[PARAGRAPH:1][ICON_BULLET]Foot soldiers earn 2[ICON_GOLD] a turn, horsemen and gunners 3, and the finest regiments 4. Colonists under arms earn 1. Town guards and scouts serve without pay.[PARAGRAPH:1][ICON_BULLET]Once the bill has waited 10 turns, wounded soldiers no longer heal. After 15 turns all unpaid soldiers fight worse, down to 40%% below their strength.[PARAGRAPH:1][ICON_BULLET]If the treasury cannot pay everyone, those who have waited longest are paid first.</English>
+		<English>[H1]SOLDIERS' PAY[\H1][PARAGRAPH:2]A soldier far from home fights for his bread as much as for his king. Many a colony learned how swiftly an unpaid garrison forgets its oath.[PARAGRAPH:2][ICON_BULLET]Each soldier earns pay every turn. The sum gathers until it is worthy of settlement, and only then is it laid before us.[PARAGRAPH:1][ICON_BULLET]Foot soldiers earn 2[ICON_GOLD] a turn, horsemen and gunners 3, and the finest regiments 4. Colonists under arms earn 1. Town guards and scouts serve without pay.[PARAGRAPH:1][ICON_BULLET]When payment is 10 turns overdue, wounded soldiers no longer heal. After 15 turns all unpaid soldiers lose heart, until their strength has fallen by 40%%.[PARAGRAPH:1][ICON_BULLET]Should the treasury not suffice for all, those who have waited longest are paid first.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_NATIVE_CLERGY</Tag>
@@ -4515,7 +4515,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_NATIVE_CLERGY_PEDIA</Tag>
-		<English>[H1]NATIVE CLERGY[\H1][PARAGRAPH:2]Few natives were ever ordained. The Spanish opened a college for the sons of Aztec nobles at Tlatelolco in 1536, but the Church soon closed the priesthood to them. The son of the king of Kongo came home from Portugal a bishop, and the Mohegan preacher Samson Occom drew great crowds in England.[PARAGRAPH:2][ICON_BULLET]Now and then the Church asks for a convert to be schooled at the [BOLD]Seminary[\BOLD] in Europe. It pays for the studies and gives gold for the passage.[PARAGRAPH:1][ICON_BULLET]Some fall ill and die there, and their tribe will think less of us.[PARAGRAPH:1][ICON_BULLET]Those who come home are better missionaries among their own people, both in founding a mission and in winning converts.[PARAGRAPH:1][ICON_BULLET]If nobody comes, the Church is a little disappointed.</English>
+		<English>[H1]NATIVE CLERGY[\H1][PARAGRAPH:2]Few natives were ever ordained. The Spanish opened a college for the sons of Aztec nobles at Tlatelolco in 1536, but the Church soon closed the priesthood to them. The son of the king of Kongo came home from Portugal a bishop, and the Mohegan preacher Samson Occom drew great crowds in England.[PARAGRAPH:2][ICON_BULLET]From time to time the Church asks for a convert to be schooled at the [BOLD]Seminary[\BOLD] in Europe. It bears the cost of the studies and gives gold for the passage.[PARAGRAPH:1][ICON_BULLET]Some fall ill and die there, and their tribe will think less of us.[PARAGRAPH:1][ICON_BULLET]Those who come home are better missionaries among their own people, both in founding a mission and in winning converts.[PARAGRAPH:1][ICON_BULLET]If none is sent, the Church will think less of us.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_HERITAGE</Tag>
