@@ -7,7 +7,7 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
 		<Tag>TXT_KEY_ETHNICITY_EUROPEAN</Tag>
-		<English>[ICON_BULLET]Origin : [COLOR_HIGHLIGHT_TEXT]European[COLOR_REVERT]</English>
+		<English>[ICON_BULLET]Folk : [COLOR_HIGHLIGHT_TEXT]European[COLOR_REVERT]</English>
 		<French>[ICON_BULLET]Origine : [COLOR_HIGHLIGHT_TEXT]Européenne[COLOR_REVERT]</French>
 		<German>[ICON_BULLET]Abstammung : [COLOR_HIGHLIGHT_TEXT]Europäisch[COLOR_REVERT]</German>
 		<Italian>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Europea[COLOR_REVERT]</Italian>
@@ -16,7 +16,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ETHNICITY_INDIO</Tag>
-		<English>[ICON_BULLET]Origin : [COLOR_HIGHLIGHT_TEXT]Native[COLOR_REVERT]</English>
+		<English>[ICON_BULLET]Folk : [COLOR_HIGHLIGHT_TEXT]Native[COLOR_REVERT]</English>
 		<French>[ICON_BULLET]Origine : [COLOR_HIGHLIGHT_TEXT]Indigène[COLOR_REVERT]</French>
 		<German>[ICON_BULLET]Abstammung : [COLOR_HIGHLIGHT_TEXT]Indio[COLOR_REVERT]</German>
 		<Italian>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Nativo[COLOR_REVERT]</Italian>
@@ -25,7 +25,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ETHNICITY_AFRICAN</Tag>
-		<English>[ICON_BULLET]Origin : [COLOR_HIGHLIGHT_TEXT]African[COLOR_REVERT]</English>
+		<English>[ICON_BULLET]Folk : [COLOR_HIGHLIGHT_TEXT]African[COLOR_REVERT]</English>
 		<French>[ICON_BULLET]Origine : [COLOR_HIGHLIGHT_TEXT]Africaine[COLOR_REVERT]</French>
 		<German>[ICON_BULLET]Abstammung : [COLOR_HIGHLIGHT_TEXT]Afrikanisch[COLOR_REVERT]</German>
 		<Italian>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Africano[COLOR_REVERT]</Italian>
@@ -34,7 +34,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ETHNICITY_MESTIZZO</Tag>
-		<English>[ICON_BULLET]Origin : [COLOR_HIGHLIGHT_TEXT]Mestizo[COLOR_REVERT]</English>
+		<English>[ICON_BULLET]Folk : [COLOR_HIGHLIGHT_TEXT]Mestizo[COLOR_REVERT]</English>
 		<French>[ICON_BULLET]Origine : [COLOR_HIGHLIGHT_TEXT]Métis[COLOR_REVERT]</French>
 		<German>[ICON_BULLET]Abstammung : [COLOR_HIGHLIGHT_TEXT]Mestize[COLOR_REVERT]</German>
 		<Italian>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Mestizo[COLOR_REVERT]</Italian>
@@ -43,7 +43,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ETHNICITY_MULATTO</Tag>
-		<English>[ICON_BULLET]Origin : [COLOR_HIGHLIGHT_TEXT]Mulatto[COLOR_REVERT]</English>
+		<English>[ICON_BULLET]Folk : [COLOR_HIGHLIGHT_TEXT]Mulatto[COLOR_REVERT]</English>
 		<French>[ICON_BULLET]Origine : [COLOR_HIGHLIGHT_TEXT]Mulâtre[COLOR_REVERT]</French>
 		<German>[ICON_BULLET]Abstammung : [COLOR_HIGHLIGHT_TEXT]Mulatte[COLOR_REVERT]</German>
 		<Italian>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Mulatto[COLOR_REVERT]</Italian>
