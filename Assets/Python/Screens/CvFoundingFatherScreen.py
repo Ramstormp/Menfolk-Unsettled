@@ -25,6 +25,18 @@ localText = CyTranslator()
 class CvFoundingFatherScreen:
 	"Founding Father Screen"
 
+	# Menfolk: the round flags of the rivals
+	RIVAL_COINS = {
+		"CIVILIZATION_ENGLAND" : "Art/Interface/Screens/Founding_Fathers/Menfolk_flag_england.dds",
+		"CIVILIZATION_FRANCE" : "Art/Interface/Screens/Founding_Fathers/Menfolk_flag_france.dds",
+		"CIVILIZATION_SPAIN" : "Art/Interface/Screens/Founding_Fathers/Menfolk_flag_spain.dds",
+		"CIVILIZATION_DUTCH" : "Art/Interface/Screens/Founding_Fathers/Menfolk_flag_dutch.dds",
+		"CIVILIZATION_PORTUGAL" : "Art/Interface/Screens/Founding_Fathers/Menfolk_flag_portugal.dds",
+		"CIVILIZATION_DENMARK" : "Art/Interface/Screens/Founding_Fathers/Menfolk_flag_denmark.dds",
+		"CIVILIZATION_SWEDEN" : "Art/Interface/Screens/Founding_Fathers/Menfolk_flag_sweden.dds",
+		"CIVILIZATION_RUSSIA" : "Art/Interface/Screens/Founding_Fathers/Menfolk_flag_russia.dds",
+	}
+
 	def __init__(self):
 		self.SCREEN_NAME = "FatherAdvisor"
 
@@ -521,7 +533,7 @@ class CvFoundingFatherScreen:
 			screen.setTextAt(szName, "FoundingFatherList" + str(self.TypeSelection), u"<font=3>" + szText + u"</font>", eJustify, iX, iY, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, 1130, i)
 			self.aszPostponed.append(szName)
 
-	# Menfolk: how far the other nations are: their flags at the point lines. Only nations we have met
+	# Menfolk: how far the other nations are: their flags as small coins on the bars. Only nations we have met
 	def placeRivals (self):
 		screen = self.getScreen()
 		if gc.getPlayer(gc.getGame().getActivePlayer()).getColonySkillsHelp(): # (the button of the skills of the colony)
@@ -541,12 +553,13 @@ class CvFoundingFatherScreen:
 
 		iTopBarPointType, iBottomBarPointType = self.FatherBars[self.TypeSelection]
 		aFathers = self.Fathers[self.TypeSelection]
-		iSize = max(14, self.BarAreaHeight / 10)
+		iSize = max(20, self.BarAreaHeight * 3 / 20)
+		iMedallion = self.BarAreaHeight * 17 / 100 # (half the width of the medallion with our own points)
 		iMiddle = self.FATHERLIST_HEIGHT / 2
 		if iTopBarPointType != -1:
-			aBars = ((iTopBarPointType, iMiddle - self.BarAreaHeight / 2 - iSize), (iBottomBarPointType, iMiddle + self.BarAreaHeight / 2 - iSize))
+			aBars = ((iTopBarPointType, iMiddle - self.BarAreaHeight / 4 - iSize / 2), (iBottomBarPointType, iMiddle + self.BarAreaHeight / 4 - iSize / 2))
 		else:
-			aBars = ((iBottomBarPointType, iMiddle - self.BarAreaHeight / 4 - iSize), )
+			aBars = ((iBottomBarPointType, iMiddle - iSize / 2), )
 
 		iActiveTeam = gc.getPlayer(self.iCivSelected).getTeam()
 		for iPointType, iY in aBars:
@@ -565,12 +578,27 @@ class CvFoundingFatherScreen:
 				aiTeams.append(player.getTeam())
 				aFlags.append((self.getPointX(gc.getTeam(player.getTeam()), aFathers, iPointType) - iSize / 2, iPlayer))
 			aFlags.sort()
-			iFree = 0
+			# side by side if they are equally far, and never over the number in our own medallion
+			iOwnX = self.getPointX(gc.getTeam(iActiveTeam), aFathers, iPointType)
+			aPlaces = []
+			iFree = iOwnX - iMedallion
+			for index in range(len(aFlags) - 1, -1, -1):
+				iX, iPlayer = aFlags[index]
+				if iX + iSize / 2 < iOwnX:
+					iX = min(iX, iFree - iSize)
+					iFree = iX - 1
+					aPlaces.append((iX, iPlayer))
+			iFree = iOwnX + iMedallion
 			for iX, iPlayer in aFlags:
-				iX = max(iX, iFree) # (side by side if they are equally far)
-				iFree = iX + iSize + 1
+				if iX + iSize / 2 >= iOwnX:
+					iX = max(iX, iFree)
+					iFree = iX + iSize + 1
+					aPlaces.append((iX, iPlayer))
+			for iX, iPlayer in aPlaces:
 				szName = "FatherRival" + str(iPointType) + "-" + str(iPlayer)
-				szButton = ArtFileMgr.getCivilizationArtInfo(gc.getCivilizationInfo(gc.getPlayer(iPlayer).getCivilizationType()).getArtDefineTag()).getButton()
+				szButton = self.RIVAL_COINS.get(gc.getCivilizationInfo(gc.getPlayer(iPlayer).getCivilizationType()).getType())
+				if szButton is None: # (a nation without a coin of its own: the plain flag)
+					szButton = ArtFileMgr.getCivilizationArtInfo(gc.getCivilizationInfo(gc.getPlayer(iPlayer).getCivilizationType()).getArtDefineTag()).getButton()
 				screen.setImageButtonAt(szName, "FoundingFatherList" + str(self.TypeSelection), szButton, iX, iY, iSize, iSize, WidgetTypes.WIDGET_GENERAL, 1113 + iPointType, iPlayer)
 				screen.moveToFront(szName)
 				self.aszRivals.append(szName)
