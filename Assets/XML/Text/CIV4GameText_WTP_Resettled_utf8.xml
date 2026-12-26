@@ -2627,7 +2627,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_HEADER</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Folk[COLOR_REVERT]</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Heritage[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_COUNT</Tag>
@@ -2695,7 +2695,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_YIELD</Tag>
-		<English>[ICON_BULLET]%D1%%%F2 from folk and character</English>
+		<English>[ICON_BULLET]%D1%%%F2 from heritage and character</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_NO_WORK</Tag>
@@ -3271,7 +3271,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_ETHNICITY</Tag>
-		<English>[ICON_BULLET]Folk : [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
+		<English>[ICON_BULLET]Heritage : [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_FORESTS</Tag>
@@ -4351,11 +4351,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_HERITAGE</Tag>
-		<English>Folk and Character</English>
+		<English>Heritage and Character</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_HERITAGE_PEDIA</Tag>
-		<English>[H1]FOLK AND CHARACTER[\H1][PARAGRAPH:2]The settlers brought their own folk with them: their speech, their saints and their quarrels. A Finn and a Scanian were subjects of one crown and little else.[PARAGRAPH:2][ICON_BULLET]Every [COLOR_HIGHLIGHT_TEXT]European[COLOR_REVERT] colonist belongs to a folk: the people of a province, of a faith, or of a scattered nation. Those who come to us from the colonies of another nation keep their own. The largest group in a colony leads it if it has 3 people and a third of the population, and the colony then gains from its skills.[PARAGRAPH:1][ICON_BULLET]A group may ask for a building. If we keep our word its people make 15%% more for 30 turns. If we refuse they make 10%% less for 10 turns, and if we break our word 20%% less for 20 turns, and one of them may leave.[PARAGRAPH:1][ICON_BULLET][BOLD]Loyalists[\BOLD] are content in a colony of 10 or more with a church. [BOLD]Patriots[\BOLD] want a town hall. [BOLD]Nonconformists[\BOLD] prefer a colony their own people do not lead. [BOLD]Separatists[\BOLD] want a colony of 5 or fewer without a church. A content colonist makes 1 more.[PARAGRAPH:1][ICON_BULLET]The [BOLD]Clannish[\BOLD] want their own people to lead, and may make the colony a clan town. Its bonus is half as large again, more of its people come from across the sea, and strangers drift away unless they are locked to their work.</English>
+		<English>[H1]HERITAGE AND CHARACTER[\H1][PARAGRAPH:2]The settlers brought their heritage with them: their speech, their saints and their quarrels. A Finn and a Scanian were subjects of one crown and little else.[PARAGRAPH:2][ICON_BULLET]Every [COLOR_HIGHLIGHT_TEXT]European[COLOR_REVERT] colonist has a heritage: that of a province, of a faith, or of a scattered nation. Those who come to us from the colonies of another nation keep their own. The largest group in a colony leads it if it has 3 people and a third of the population, and the colony then gains from its skills.[PARAGRAPH:1][ICON_BULLET]A group may ask for a building. If we keep our word its people make 15%% more for 30 turns. If we refuse they make 10%% less for 10 turns, and if we break our word 20%% less for 20 turns, and one of them may leave.[PARAGRAPH:1][ICON_BULLET][BOLD]Loyalists[\BOLD] are content in a colony of 10 or more with a church. [BOLD]Patriots[\BOLD] want a town hall. [BOLD]Nonconformists[\BOLD] prefer a colony their own people do not lead. [BOLD]Separatists[\BOLD] want a colony of 5 or fewer without a church. A content colonist makes 1 more.[PARAGRAPH:1][ICON_BULLET]The [BOLD]Clannish[\BOLD] want their own people to lead, and may make the colony a clan town. Its bonus is half as large again, more of its people come from across the sea, and strangers drift away unless they are locked to their work.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_HARDSHIP_AT_SEA</Tag>
