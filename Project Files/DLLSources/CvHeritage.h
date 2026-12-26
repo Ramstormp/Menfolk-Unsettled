@@ -3,7 +3,7 @@
 class CvPopup;
 class CvXMLLoadUtility;
 
-// Menfolk: where in the mother country the colonists come from (the lists <Heritages> of the nations in CIV4CivilizationInfos.xml, a trial: Sweden only).
+// Menfolk: where in the mother country the colonists come from (the lists <Heritages> of the nations in CIV4CivilizationInfos.xml).
 // Every European colonist has a heritage for life (CvUnit::getHeritage), a child takes after the people of the colony it is born in.
 // The largest group of a colony, if it is a third of it or more, gives it a bonus, and now and then the two largest groups each want a building:
 // the player promises one of them, or refuses both. A pleased group makes more of what it works on, a refused one less, and after a broken promise somebody leaves.
@@ -16,7 +16,7 @@ public:
 	enum HeritageTypes
 	{
 		NO_HERITAGE = -1,
-		NUM_HERITAGES = 32, // places for them, those of all nations together; the numbers follow the XML
+		NUM_HERITAGES = 96, // places for them, those of all nations together; the numbers follow the XML
 		NUM_OLD_HERITAGES = 9, // in savegames without the names
 		FOREIGN_NATION = 1000, // + civilization: he came from the colonies of another nation, and belongs to none of the groups
 	};

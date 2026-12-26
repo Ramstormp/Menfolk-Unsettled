@@ -206,11 +206,11 @@ void CvHeritage::convertSavedStates(std::vector<int>& aiStates)
 		iPlaces = NUM_OLD_HERITAGES;
 		aiStates.push_back(0);
 	}
-	else if (aiStates.size() == 2 * NUM_OLD_HERITAGES + iRest)
+	else if (static_cast<int>(aiStates.size()) > iRest && (aiStates.size() - iRest) % 2 == 0) // (NUM_HERITAGES was smaller)
 	{
-		iPlaces = NUM_OLD_HERITAGES;
+		iPlaces = std::min<int>(NUM_HERITAGES, (aiStates.size() - iRest) / 2);
 	}
-	else if (aiStates.size() != NUM_STATES)
+	else
 	{
 		aiStates.clear();
 		return;
