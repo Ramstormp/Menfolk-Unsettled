@@ -4603,4 +4603,248 @@
 		<Tag>TXT_KEY_MENFOLK_GENERAL_FALLEN</Tag>
 		<English>A [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] of %s2 has fallen in battle.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SVEALANNING_HOME</Tag>
+		<English>[ICON_BULLET]From the shores of Lake Mälaren, the old heart of the Swedish realm.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_FINN_HOME</Tag>
+		<English>[ICON_BULLET]From the deep forests beyond the Gulf of Bothnia, where rye is sown in the ashes of the trees.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SCANIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the rich fields of Scania, long contested by two crowns.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_POMERANIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the Baltic shore, where the old towns of the Hansa brew and trade.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_VASTGOTE_HOME</Tag>
+		<English>[ICON_BULLET]From Västergötland, whose pedlars carry their cloth to every corner of the North.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SMALANNING_HOME</Tag>
+		<English>[ICON_BULLET]From a land of stones and forests, where little grows and nothing is wasted.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_DALECARLIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the copper country of Dalarna, whose miners have made and unmade kings.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_NORRLANNING_HOME</Tag>
+		<English>[ICON_BULLET]From the great rivers of the North, a land of furs, long winters and few churches.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_WALLOON_HOME</Tag>
+		<English>[ICON_BULLET]From the valleys of the Meuse, where the forges are never cold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_EAST_ANGLIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the weaving towns and flat shores of the east, the cradle of the Puritans.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_WEST_COUNTRYMAN_HOME</Tag>
+		<English>[ICON_BULLET]From the harbours of Devon and Somerset, which bred Drake and Raleigh.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_CORNISHMAN_HOME</Tag>
+		<English>[ICON_BULLET]From the tin mines and wrecking shores of Cornwall, at the end of England.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_LONDONER_HOME</Tag>
+		<English>[ICON_BULLET]From the crowded lanes by the Thames, where fortunes are made and lost before noon.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_YORKSHIREMAN_HOME</Tag>
+		<English>[ICON_BULLET]From the moors and dales of the North, a country of sheep and plain speech.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_WELSHMAN_HOME</Tag>
+		<English>[ICON_BULLET]From the hills of Wales, with a language older than England.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_IRISHMAN_HOME</Tag>
+		<English>[ICON_BULLET]From the green pastures of Ireland, where the land has passed to other masters.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SCOT_HOME</Tag>
+		<English>[ICON_BULLET]From a poor and learned country, whose sons seek their fortune under every flag.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_ULSTERMAN_HOME</Tag>
+		<English>[ICON_BULLET]From the plantations of Ulster, to which King James sent their Scottish forefathers.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_NORMAN_HOME</Tag>
+		<English>[ICON_BULLET]From the orchards of Normandy, whose sailors sought Brazil in defiance of the Pope.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_BRETON_HOME</Tag>
+		<English>[ICON_BULLET]From the rocky coast of Brittany, whose fishermen know the banks of Newfoundland.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_POITEVIN_HOME</Tag>
+		<English>[ICON_BULLET]From the salt marshes of Poitou, where the land itself was won from the sea.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_PARISIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the great city on the Seine, where the fashions of Europe are cut.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_BASQUE_HOME</Tag>
+		<English>[ICON_BULLET]From the Bay of Biscay, whose whalers followed their prey as far as Labrador.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_HUGUENOT_HOME</Tag>
+		<English>[ICON_BULLET]Of the Protestants of France, who would not yield their faith to their king.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_GASCON_HOME</Tag>
+		<English>[ICON_BULLET]From the vineyards and poor manors of Gascony, rich in swords and boasts.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_ALSATIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the banks of the Rhine, a fair land crossed by too many armies.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_ANDALUSIAN_HOME</Tag>
+		<English>[ICON_BULLET]From Seville and the olive groves of the south, whence the fleets of the Indies sail.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_EXTREMADURAN_HOME</Tag>
+		<English>[ICON_BULLET]From a hard land of herds and oaks, the birthplace of Cortes and Pizarro.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_CASTILIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the high plains of Castile, a land of castles, sheep and saints.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_GALICIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the rainy shores of Galicia, where the pilgrims' road comes to its end.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_CANARIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the Fortunate Isles, the last harbour before the open ocean.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_CATALAN_HOME</Tag>
+		<English>[ICON_BULLET]From Barcelona and its coast, whose merchants once ruled the western Mediterranean.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_HOLLANDER_HOME</Tag>
+		<English>[ICON_BULLET]From the canals and counting houses of Holland, the warehouse of the world.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_ZEELANDER_HOME</Tag>
+		<English>[ICON_BULLET]From islands wrested from the sea, the nursery of privateers.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_FRISIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the wet pastures of the north, whose people boast that they never knelt to a lord.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_BRABANTER_HOME</Tag>
+		<English>[ICON_BULLET]From the old duchy of Brabant, its tall churches and its fields of flax.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_FLEMING_HOME</Tag>
+		<English>[ICON_BULLET]From the cloth towns of Flanders, whose weavers dressed half of Europe.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_WESTPHALIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the oak woods of Westphalia, whose sons go to Holland each summer to mow the hay.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SEPHARDI_HOME</Tag>
+		<English>[ICON_BULLET]Of the Jews driven from Spain in 1492, whose children found shelter in Amsterdam.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MINHOTO_HOME</Tag>
+		<English>[ICON_BULLET]From the green north of Portugal, where the farms are small and the families large.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_LISBONER_HOME</Tag>
+		<English>[ICON_BULLET]From the quays of the Tagus, where the spices of India are brought ashore.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_ALENTEJAN_HOME</Tag>
+		<English>[ICON_BULLET]From the wide plains beyond the Tagus, a land of cork oaks and great estates.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_ALGARVIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the southern shore of Portugal, whence Prince Henry's captains sailed for Africa.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_BEIRAO_HOME</Tag>
+		<English>[ICON_BULLET]From the mountains of Beira, where the shepherds winter among the granite.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MADEIRAN_HOME</Tag>
+		<English>[ICON_BULLET]From the island of Madeira, whose sugar and wine were known before the New World was.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_AZOREAN_HOME</Tag>
+		<English>[ICON_BULLET]From nine green islands in mid-ocean, where homeward ships take on water.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_ZEALANDER_HOME</Tag>
+		<English>[ICON_BULLET]From the Sound and its toll, by which every ship of the Baltic must pass.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_JUTLANDER_HOME</Tag>
+		<English>[ICON_BULLET]From the heaths of Jutland, whence the oxen are driven south in their thousands.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_FUNEN_HOME</Tag>
+		<English>[ICON_BULLET]From the orchards of Funen, the garden of Denmark.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_NORWEGIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the fjords of Norway, whose timber stands in half the ships of Europe.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_HOLSTEINER_HOME</Tag>
+		<English>[ICON_BULLET]From the marshes between two seas, whose peasants once drowned a king's army.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_ICELANDER_HOME</Tag>
+		<English>[ICON_BULLET]From a poor island rich in sagas, whose forefathers had set eyes on Vinland.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_POMOR_HOME</Tag>
+		<English>[ICON_BULLET]From the White Sea, whose sailors hunt the walrus among the ice.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_MUSCOVITE_HOME</Tag>
+		<English>[ICON_BULLET]From Moscow of the golden domes, which calls itself the third Rome.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_NOVGORODIAN_HOME</Tag>
+		<English>[ICON_BULLET]From Novgorod, once a proud republic that traded furs with the Hansa.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_COSSACK_HOME</Tag>
+		<English>[ICON_BULLET]From the open steppe, free horsemen who suffer no lord.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_SIBERIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the forts beyond the Urals, where tribute is paid in sable.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_OLD_BELIEVER_HOME</Tag>
+		<English>[ICON_BULLET]Of those who would sooner face the stake than cross themselves with three fingers.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_UKRAINIAN_HOME</Tag>
+		<English>[ICON_BULLET]From the black earth of the Dnieper, a land of plenty and many masters.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_BALTIC_GERMAN_HOME</Tag>
+		<English>[ICON_BULLET]From the manors and guildhalls of Livonia, heirs of the knights of the Cross.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HERITAGE_NEW_CHRISTIAN_HOME</Tag>
+		<English>[ICON_BULLET]Of the families baptised by force in Portugal in 1497, and never trusted since.</English>
+	</TEXT>
 </Civ4GameText>

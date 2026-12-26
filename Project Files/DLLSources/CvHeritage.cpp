@@ -610,7 +610,13 @@ CvWString CvHeritage::getDockHelp(const CvPlayer& kPlayer, int iIndex)
 {
 	const int iHeritage = iIndex >= 0 && iIndex < static_cast<int>(kPlayer.m_aiDocksHeritage.size()) ? kPlayer.m_aiDocksHeritage[iIndex] : NO_HERITAGE;
 	const CvWString szName = getOneName(iHeritage);
-	return szName.empty() ? szName : gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_ETHNICITY", szName.GetCString());
+	if (szName.empty())
+	{
+		return szName;
+	}
+	CvWString szText = gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_ETHNICITY", szName.GetCString());
+	szText += L"\n" + getHeritageText(iHeritage, "_HOME");
+	return szText;
 }
 
 static void fillBeach(CvPlayer& kPlayer)
