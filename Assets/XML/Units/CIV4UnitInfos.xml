@@ -256,8 +256,8 @@
         <iEuropeCost>-1</iEuropeCost>
 		<iGameYearAvailable>1402</iGameYearAvailable>
         <iEuropeCostIncrease>0</iEuropeCostIncrease>
-        <iAfricaCost>150</iAfricaCost>
-        <iAfricaCostIncrease>30</iAfricaCostIncrease>
+        <iAfricaCost>300</iAfricaCost>
+        <iAfricaCostIncrease>50</iAfricaCostIncrease>
         <iImmigrationWeight>0</iImmigrationWeight>
         <iImmigrationWeightDecay>0</iImmigrationWeightDecay>
         <iMinAreaSize>-1</iMinAreaSize>

@@ -735,7 +735,7 @@
 	</Define>
 	<Define>
 		<DefineName>PRICE_CONQUISTADORS</DefineName>
-		<iDefineIntVal>1800</iDefineIntVal>
+		<iDefineIntVal>2400</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>IMMIGRATION_THRESHOLD_INCREASE</DefineName>
@@ -811,7 +811,7 @@
 	</Define>
 	<Define>
 		<DefineName>BASE_AFRICAN_SLAVES_PRICE</DefineName>
-		<iDefineIntVal>200</iDefineIntVal>
+		<iDefineIntVal>350</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_BISHOP</DefineName>
