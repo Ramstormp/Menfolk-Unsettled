@@ -1221,7 +1221,11 @@ class CvEventManager:
 			if (len(szOld) > 0):
 				CyEngine().removeSign(pPlot, playerID)
 			if (len(szNew) > 0):
-				CyEngine().addSign(pPlot, playerID, szNew.encode("latin_1", "replace"))
+				# in capitals, short names also spaced, like the seas in an old atlas (only on the sign, the lists keep the name as it was written)
+				szSign = szNew.upper()
+				if (len(szSign) <= 14):
+					szSign = u" ".join(list(szSign))
+				CyEngine().addSign(pPlot, playerID, szSign.encode("latin_1", "replace"))
 
 	def __eventWBAllPlotsPopupBegin(self, argsList):
 		CvScreensInterface.getWorldBuilderScreen().allPlotsCB()
