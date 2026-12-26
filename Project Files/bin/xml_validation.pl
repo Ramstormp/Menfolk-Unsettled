@@ -36,6 +36,30 @@ $ignored_strings{"TXT_KEY_MISC_CTRL_SHIFT"} = 1;
 $ignored_strings{"TXT_KEY_ERROR_XML_WRONG_TYPE_STRING"} = 1;
 $ignored_strings{"TXT_KEY_EVENT_TRIGGER_ERROR"} = 1;
 $ignored_strings{"TXT_KEY_EUROPE_WAR_KING_DECREASED_MAX_TAX"} = 1; # french not updated
+# Menfolk: short texts that leave out some of the arguments on purpose
+$ignored_strings{"TXT_KEY_MENFOLK_CHARACTER_LOYALIST"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_CHARACTER_SEPARATIST"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_EUROPE_PROFESSION_GOLD"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_FEVER_BEGINS"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_HERITAGE_NO_MAJORITY"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_HERITAGE_PROMISE"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_HERITAGE_WANTS"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_INVENTION_DONE"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_OFFER_BUYS"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_OFFER_BUYS_SHORT"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_OFFER_SELLS"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_OFFER_SELLS_SHORT"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_OUTPOST_BUILD"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_PAY_HELP"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_PAY_WARNING"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_RUNAWAY_HELP"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_SHIP_DAMAGED_HELP"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_SLAVE_SLOTS_HELP"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_SPOIL_CARGO_HELP"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_TACTIC_RULE_MARCH"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_TACTIC_RULE_MOVING"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_TACTIC_RULE_STANDING"} = 1;
+$ignored_strings{"TXT_KEY_MENFOLK_TREAT_DONE"} = 1;
 
 $dir_path = "DLLSources/";
 

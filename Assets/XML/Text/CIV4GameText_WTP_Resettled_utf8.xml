@@ -119,7 +119,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUTO_ASSIGN_NONE</Tag>
-		<English>%s1 finds no suitable job in your colonies. Only colonies switched on for it in the city screen take colonists.</English>
+		<English>%s1 finds no work in our colonies.</English>
 		<Portuguese>%s1 não encontra nenhum trabalho adequado nas suas colônias. Só as colônias ativadas para isso na tela da cidade recebem colonos.</Portuguese>
 		<French>%s1 ne trouve aucun emploi convenable dans vos colonies. Seules les colonies activées pour cela dans l'écran de la ville reçoivent des colons.</French>
 		<German>%s1 findet keine passende Arbeit in deinen Kolonien. Nur im Stadtbildschirm dafür eingeschaltete Kolonien bekommen Kolonisten.</German>
@@ -141,7 +141,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUTO_ASSIGN_UNREACHABLE</Tag>
-		<English>%s1 cannot reach %s2 and looks for another job.</English>
+		<English>%s1 cannot reach %s2.</English>
 		<Portuguese>%s1 não consegue chegar a %s2 e procura outro trabalho.</Portuguese>
 		<French>%s1 ne peut pas atteindre %s2 et cherche un autre emploi.</French>
 		<German>%s1 kann %s2 nicht erreichen und sucht eine andere Arbeit.</German>
@@ -463,7 +463,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAVEL_NO_WAY</Tag>
-		<English>%s1 finds no way to its destination, neither on foot nor with an automated transport.</English>
+		<English>%s1 finds no way there.</English>
 		<Portuguese>%s1 não encontra caminho até o destino, nem a pé nem com um transporte automatizado.</Portuguese>
 		<French>%s1 ne trouve aucun chemin vers sa destination, ni à pied ni avec un transport automatique.</French>
 		<German>%s1 findet keinen Weg zum Ziel, weder zu Fuß noch mit einem automatisierten Transport.</German>
@@ -577,7 +577,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_AUTOMATE_ASSIGN_JOB_HELP</Tag>
-		<English>You pick one of the 12 best free jobs in your colonies for the colonist (an expert also the job of a regular colonist in his trade), it goes there on foot or by an automated transport and joins the colony in that job. Regular colonists go at most 12 turns far; the colony must keep 2 food to spare unless the job produces food.</English>
+		<English>Seek work in one of our colonies.</English>
 		<Portuguese>Você escolhe para o colono um dos 12 melhores trabalhos livres nas suas colônias (um especialista também o trabalho de um colono comum no seu ofício), ele vai até lá a pé ou num transporte automatizado e junta-se à colônia nesse trabalho. Colonos comuns vão no máximo a 12 turnos de distância; a colônia deve manter 2 de comida de sobra, a menos que o trabalho produza comida.</Portuguese>
 		<French>Vous choisissez pour le colon l'un des 12 meilleurs emplois libres dans vos colonies (un expert aussi l'emploi d'un colon ordinaire de son métier), il s'y rend à pied ou par un transport automatisé et rejoint la colonie à cet emploi. Les colons ordinaires vont à 12 tours au plus ; la colonie doit garder 2 de nourriture en surplus, sauf si l'emploi produit de la nourriture.</French>
 		<German>Du wählst für den Kolonisten eine der 12 besten freien Stellen in deinen Kolonien (für einen Experten auch die Stelle eines regulären Kolonisten in seinem Beruf), er geht zu Fuß oder mit einem automatischen Transporter dorthin und tritt der Kolonie mit dieser Arbeit bei. Reguläre Kolonisten gehen höchstens 12 Runden weit; die Kolonie muss 2 Nahrung übrig behalten, außer die Arbeit erzeugt Nahrung.</German>
@@ -599,7 +599,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_AUTOMATE_NATIVE_SUPPLY_HELP</Tag>
-		<English>The coastal ship buys goods in the native villages within 35 plots of the nearest colony and brings them to that colony, then starts again. It sails home when all cargo slots are taken, no village is worth a visit or 20 turns after it left. It sells nothing and never sails to Europe.</English>
+		<English>Fetch goods from the villages along the coast for our nearest colony.</English>
 		<Portuguese>O navio costeiro compra mercadorias nas aldeias indígenas em torno da colônia mais próxima e leva-as para essa colônia; depois recomeça. Volta para casa quando todos os espaços de carga estão ocupados, nenhuma aldeia vale a visita ou 20 turnos depois de partir. Não vende nada e nunca navega para a Europa.</Portuguese>
 		<French>Le navire côtier achète des marchandises dans les villages indigènes autour de la colonie la plus proche et les rapporte à cette colonie, puis recommence. Il rentre quand toutes ses cales sont occupées, quand aucun village ne vaut la visite ou 20 tours après son départ. Il ne vend rien et ne va jamais en Europe.</French>
 		<German>Das Küstenschiff kauft in den Indianerdörfern im Umkreis von 35 Feldern um die nächste Kolonie Waren und bringt sie in diese Kolonie, dann beginnt es von vorn. Es fährt heim, wenn alle Laderäume belegt sind, kein Dorf einen Besuch lohnt oder 20 Runden nach der Abfahrt. Es verkauft nichts und fährt nie nach Europa.</German>
@@ -621,7 +621,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_AUTOMATE_NATIVE_TRADE_HELP</Tag>
-		<English>The ship trades with the native villages around the nearest colony: it buys their goods and sells them in Europe, where it buys Trade Goods for the natives (at most 1000 gold per trip, 500 gold stay in the treasury) and comes back to that colony. It sells no weapons or horses to the natives and takes no passengers.</English>
+		<English>Buy from the villages, sell in Europe, and return with Trade Goods.</English>
 		<Portuguese>O navio comercia com as aldeias indígenas em torno da colônia mais próxima: compra os seus produtos e vende-os na Europa, onde compra Bugigangas para os indígenas (no máximo 1000 de ouro por viagem, 500 de ouro ficam no tesouro) e volta para essa colônia. Não vende armas nem cavalos aos indígenas e não leva passageiros.</Portuguese>
 		<French>Le navire commerce avec les villages indigènes autour de la colonie la plus proche : il achète leurs marchandises et les vend en Europe, où il achète des marchandises de traite pour les indigènes (au plus 1000 pièces d'or par voyage, 500 pièces d'or restent dans le trésor) et revient à cette colonie. Il ne vend ni armes ni chevaux aux indigènes et ne prend pas de passagers.</French>
 		<German>Das Schiff handelt mit den Indianerdörfern rund um die nächste Kolonie: Es kauft ihre Waren und verkauft sie in Europa, kauft dort Handelswaren für die Indianer (höchstens 1000 Gold pro Fahrt, 500 Gold bleiben in der Kasse) und kehrt zu dieser Kolonie zurück. Es verkauft keine Waffen oder Pferde an Indianer und nimmt keine Passagiere mit.</German>
@@ -643,7 +643,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_AUTOMATE_TRAVEL_HELP</Tag>
-		<English>Choose a plot on the map: the unit travels there on foot, or to a port (a coastal colony or a coastal native village at peace), there aboard a ship with [COLOR_HIGHLIGHT_TEXT]Automate Transport[COLOR_REVERT], ashore near the destination and on foot for the rest. Long voyages are made by the fastest ship, never by a coastal ship. On arrival the unit waits for orders.</English>
+		<English>Travel by land and sea to a chosen place.</English>
 		<Portuguese>Escolha uma casa no mapa: a unidade vai até lá a pé, ou até um porto (uma colônia costeira ou uma aldeia nativa costeira em paz), lá embarca num navio com [COLOR_HIGHLIGHT_TEXT]Automatizar transporte[COLOR_REVERT], desembarca perto do destino e segue a pé. Viagens longas são feitas pelo navio mais rápido, nunca por um navio costeiro. Ao chegar, a unidade aguarda ordens.</Portuguese>
 		<French>Choisissez une case sur la carte : l'unité s'y rend à pied, ou jusqu'à un port (une colonie côtière ou un village indigène côtier en paix), où elle embarque sur un navire en [COLOR_HIGHLIGHT_TEXT]Automatiser le transport[COLOR_REVERT], débarque près de la destination et finit à pied. Les longs voyages sont faits par le navire le plus rapide, jamais par un navire côtier. À l'arrivée, l'unité attend des ordres.</French>
 		<German>Wähle ein Feld auf der Karte: die Einheit reist dorthin zu Fuß, oder zu einem Hafen (Küstenkolonie oder Ureinwohnerdorf an der Küste, mit dem Frieden herrscht), dort an Bord eines Schiffs mit [COLOR_HIGHLIGHT_TEXT]Transporteinheit komplett automatisieren[COLOR_REVERT], an Land nahe dem Ziel und den Rest zu Fuß. Lange Fahrten übernimmt das schnellste Schiff, nie ein Küstenschiff. Am Ziel wartet die Einheit auf Befehle.</German>
@@ -665,7 +665,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_AUTOMATE_TREASURE_HELP</Tag>
-		<English>The treasure is handled like those of the computer players: it goes to the nearest own colony with a deep water harbour (merging with other treasures there) and waits for a ship with the automation Fetch Treasures. If you have no such ship that can carry it, the king transports it from a coastal colony with a harbour, for his commission.</English>
+		<English>Bring the treasure to a harbour and await passage to Europe.</English>
 		<Portuguese>O tesouro é tratado como os dos jogadores do computador: vai para a colônia própria mais próxima com porto de águas profundas (juntando-se aos outros tesouros de lá) e espera por um navio com a automação Buscar tesouros. Se você não tiver um navio assim que possa levá-lo, o rei o transporta a partir de uma colônia costeira com porto, pela comissão dele.</Portuguese>
 		<French>Le trésor est géré comme ceux des joueurs ordinateur : il se rend dans la colonie la plus proche dotée d'un port en eau profonde (où il fusionne avec les autres trésors) et y attend un navire avec l'automatisation Récupérer les trésors. Si vous n'avez aucun navire de ce type capable de le transporter, le roi le transporte depuis une colonie côtière dotée d'un port, contre sa commission.</French>
 		<German>Der Schatz wird wie die der Computerspieler behandelt: Er geht in die nächste eigene Kolonie mit Tiefwasserhafen (und vereinigt sich dort mit anderen Schätzen) und wartet auf ein Schiff mit der Automatik Schätze abholen. Habt Ihr kein solches Schiff, das ihn tragen kann, transportiert ihn der König aus einer Küstenkolonie mit Hafen, gegen seine Provision.</German>
@@ -687,7 +687,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_AUTOMATE_TREASURE_SHIP_HELP</Tag>
-		<English>The ship fetches the treasures waiting for a ship (treasures with the automation Automate Treasure) like the transports of the computer players and takes them to Europe, where they are sold. From Europe it sails straight to the next waiting treasure; with none it waits in Europe. On the map with nothing to fetch it waits in the nearest own colony.</English>
+		<English>Carry waiting treasures to Europe.</English>
 		<Portuguese>O navio busca os tesouros que esperam por um navio (tesouros com a automação Automatizar tesouro) como os transportes dos jogadores do computador e os leva para a Europa, onde são vendidos. Da Europa navega direto para o próximo tesouro à espera; sem nenhum, espera na Europa. No mapa, sem nada para buscar, espera na colônia própria mais próxima.</Portuguese>
 		<French>Le navire récupère les trésors qui attendent un navire (trésors avec l'automatisation Automatiser le trésor) comme les transports des joueurs ordinateur et les emmène en Europe, où ils sont vendus. Depuis l'Europe, il fait route directement vers le prochain trésor en attente ; s'il n'y en a aucun, il attend en Europe. Sur la carte, sans rien à récupérer, il attend dans la colonie la plus proche.</French>
 		<German>Das Schiff holt die Schätze, die auf ein Schiff warten (Schätze mit der Automatik Schatz automatisieren), wie die Transporter der Computerspieler ab und bringt sie nach Europa, wo sie verkauft werden. Von Europa fährt es direkt zum nächsten wartenden Schatz; gibt es keinen, wartet es in Europa. Auf der Karte wartet es ohne Schatz in der nächsten eigenen Kolonie.</German>
@@ -745,7 +745,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMMAND_TRANSPORT_TO_CITY_HELP</Tag>
-		<English>The unit travels to one of your colonies: on foot, or to a port (a coastal colony or a coastal native village at peace), there aboard a ship with [COLOR_HIGHLIGHT_TEXT]Automate Transport[COLOR_REVERT], ashore near the destination and on foot for the rest. Long voyages are made by the fastest ship, never by a coastal ship. On arrival the unit waits for orders.</English>
+		<English>Travel by land and sea to one of our colonies.</English>
 		<Portuguese>A unidade viaja para uma de suas colônias: a pé, ou até um porto (uma colônia costeira ou uma aldeia nativa costeira em paz), lá embarca num navio com [COLOR_HIGHLIGHT_TEXT]Automatizar transporte[COLOR_REVERT], desembarca perto do destino e segue a pé. Viagens longas são feitas pelo navio mais rápido, nunca por um navio costeiro. Ao chegar, a unidade aguarda ordens.</Portuguese>
 		<French>L'unité se rend dans l'une de vos colonies : à pied, ou jusqu'à un port (une colonie côtière ou un village indigène côtier en paix), où elle embarque sur un navire en [COLOR_HIGHLIGHT_TEXT]Automatiser le transport[COLOR_REVERT], débarque près de la destination et finit à pied. Les longs voyages sont faits par le navire le plus rapide, jamais par un navire côtier. À l'arrivée, l'unité attend des ordres.</French>
 		<German>Die Einheit reist in eine deiner Kolonien: zu Fuß, oder zu einem Hafen (Küstenkolonie oder Ureinwohnerdorf an der Küste, mit dem Frieden herrscht), dort an Bord eines Schiffs mit [COLOR_HIGHLIGHT_TEXT]Transporteinheit komplett automatisieren[COLOR_REVERT], an Land nahe dem Ziel und den Rest zu Fuß. Lange Fahrten übernimmt das schnellste Schiff, nie ein Küstenschiff. Am Ziel wartet die Einheit auf Befehle.</German>
@@ -779,7 +779,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_TRANSPORT_TO_HELP</Tag>
-		<English>Choose a plot on the map: the unit travels there on foot, or to a port (a coastal colony or a coastal native village at peace), there aboard a ship with [COLOR_HIGHLIGHT_TEXT]Automate Transport[COLOR_REVERT], ashore near the destination and on foot for the rest. Long voyages are made by the fastest ship, never by a coastal ship. On arrival the unit waits for orders.</English>
+		<English>Travel by land and sea to a chosen place.</English>
 		<Portuguese>Escolha uma casa no mapa: a unidade vai até lá a pé, ou até um porto (uma colônia costeira ou uma aldeia nativa costeira em paz), lá embarca num navio com [COLOR_HIGHLIGHT_TEXT]Automatizar transporte[COLOR_REVERT], desembarca perto do destino e segue a pé. Viagens longas são feitas pelo navio mais rápido, nunca por um navio costeiro. Ao chegar, a unidade aguarda ordens.</Portuguese>
 		<French>Choisissez une case sur la carte : l'unité s'y rend à pied, ou jusqu'à un port (une colonie côtière ou un village indigène côtier en paix), où elle embarque sur un navire en [COLOR_HIGHLIGHT_TEXT]Automatiser le transport[COLOR_REVERT], débarque près de la destination et finit à pied. Les longs voyages sont faits par le navire le plus rapide, jamais par un navire côtier. À l'arrivée, l'unité attend des ordres.</French>
 		<German>Wähle ein Feld auf der Karte: die Einheit reist dorthin zu Fuß, oder zu einem Hafen (Küstenkolonie oder Ureinwohnerdorf an der Küste, mit dem Frieden herrscht), dort an Bord eines Schiffs mit [COLOR_HIGHLIGHT_TEXT]Transporteinheit komplett automatisieren[COLOR_REVERT], an Land nahe dem Ziel und den Rest zu Fuß. Lange Fahrten übernimmt das schnellste Schiff, nie ein Küstenschiff. Am Ziel wartet die Einheit auf Befehle.</German>
@@ -801,7 +801,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_TRANSPORT_TO_HELP</Tag>
-		<English>Choose a plot on the map: the unit travels there on foot, or to a port (a coastal colony or a coastal native village at peace), there aboard a ship with [COLOR_HIGHLIGHT_TEXT]Automate Transport[COLOR_REVERT], ashore near the destination and on foot for the rest. Long voyages are made by the fastest ship, never by a coastal ship. On arrival the unit waits for orders.</English>
+		<English>Travel by land and sea to a chosen place.</English>
 		<Portuguese>Escolha uma casa no mapa: a unidade vai até lá a pé, ou até um porto (uma colônia costeira ou uma aldeia nativa costeira em paz), lá embarca num navio com [COLOR_HIGHLIGHT_TEXT]Automatizar transporte[COLOR_REVERT], desembarca perto do destino e segue a pé. Viagens longas são feitas pelo navio mais rápido, nunca por um navio costeiro. Ao chegar, a unidade aguarda ordens.</Portuguese>
 		<French>Choisissez une case sur la carte : l'unité s'y rend à pied, ou jusqu'à un port (une colonie côtière ou un village indigène côtier en paix), où elle embarque sur un navire en [COLOR_HIGHLIGHT_TEXT]Automatiser le transport[COLOR_REVERT], débarque près de la destination et finit à pied. Les longs voyages sont faits par le navire le plus rapide, jamais par un navire côtier. À l'arrivée, l'unité attend des ordres.</French>
 		<German>Wähle ein Feld auf der Karte: die Einheit reist dorthin zu Fuß, oder zu einem Hafen (Küstenkolonie oder Ureinwohnerdorf an der Küste, mit dem Frieden herrscht), dort an Bord eines Schiffs mit [COLOR_HIGHLIGHT_TEXT]Transporteinheit komplett automatisieren[COLOR_REVERT], an Land nahe dem Ziel und den Rest zu Fuß. Lange Fahrten übernimmt das schnellste Schiff, nie ein Küstenschiff. Am Ziel wartet die Einheit auf Befehle.</German>
@@ -812,7 +812,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACE_AUTO_ASSIGN_TARGET_OFF</Tag>
-		<English>This colony takes no colonists of Auto Assign Job. Click to switch it on.</English>
+		<English>This colony takes in no one seeking work.</English>
 		<Portuguese>Esta colônia não recebe colonos da atribuição automática. Clique para ativar.</Portuguese>
 		<French>Cette colonie ne reçoit aucun colon de l'affectation automatique. Cliquer pour l'activer.</French>
 		<German>Diese Kolonie bekommt keine Kolonisten von „Automatisch zuweisen“. Anklicken zum Einschalten.</German>
@@ -823,29 +823,29 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACE_WORKERS_VIEW_ON</Tag>
-		<English>Empty worker slots are shown on the colony map. Click to hide them.</English>
-		<Portuguese>Empty worker slots are shown on the colony map. Click to hide them.</Portuguese>
-		<French>Empty worker slots are shown on the colony map. Click to hide them.</French>
-		<German>Empty worker slots are shown on the colony map. Click to hide them.</German>
-		<Italian>Empty worker slots are shown on the colony map. Click to hide them.</Italian>
-		<Spanish>Empty worker slots are shown on the colony map. Click to hide them.</Spanish>
-		<Russian>Empty worker slots are shown on the colony map. Click to hide them.</Russian>
-		<Hungarian>Empty worker slots are shown on the colony map. Click to hide them.</Hungarian>
+		<English>Hide empty places</English>
+		<Portuguese>Hide empty places</Portuguese>
+		<French>Hide empty places</French>
+		<German>Hide empty places</German>
+		<Italian>Hide empty places</Italian>
+		<Spanish>Hide empty places</Spanish>
+		<Russian>Hide empty places</Russian>
+		<Hungarian>Hide empty places</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACE_WORKERS_VIEW_OFF</Tag>
-		<English>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</English>
-		<Portuguese>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</Portuguese>
-		<French>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</French>
-		<German>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</German>
-		<Italian>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</Italian>
-		<Spanish>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</Spanish>
-		<Russian>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</Russian>
-		<Hungarian>Empty worker slots are hidden on the colony map. Colonists can still be dropped there. Click to show them.</Hungarian>
+		<English>Show empty places</English>
+		<Portuguese>Show empty places</Portuguese>
+		<French>Show empty places</French>
+		<German>Show empty places</German>
+		<Italian>Show empty places</Italian>
+		<Spanish>Show empty places</Spanish>
+		<Russian>Show empty places</Russian>
+		<Hungarian>Show empty places</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACE_AUTO_ASSIGN_TARGET_ON</Tag>
-		<English>This colony takes colonists of Auto Assign Job (its jobs appear in the job menu). Click to switch it off.</English>
+		<English>This colony takes in those seeking work.</English>
 		<Portuguese>Esta colônia recebe colonos da atribuição automática (os seus trabalhos aparecem no menu). Clique para desativar.</Portuguese>
 		<French>Cette colonie reçoit des colons de l'affectation automatique (ses emplois apparaissent dans le menu). Cliquer pour la désactiver.</French>
 		<German>Diese Kolonie bekommt Kolonisten von „Automatisch zuweisen“ (ihre Jobs erscheinen im Job-Menü). Anklicken zum Ausschalten.</German>
@@ -1022,7 +1022,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_BUILDINGS_HELP</Tag>
-		<English>Click: show the buildings. Drop a colonist here: they get the most suitable work in a building, and the buildings open so that you can still change it.</English>
+		<English>The buildings of the colony</English>
 		<Portuguese>Click: show the buildings. Drop a colonist here to choose a building for them.</Portuguese>
 		<French>Cliquer : montrer les bâtiments. Déposez ici un colon : il reçoit le travail le plus adapté dans un bâtiment, et la vue s'ouvre pour que vous puissiez encore changer.</French>
 		<German>Anklicken: Gebäude zeigen. Einen Kolonisten hier ablegen: Er bekommt die passendste Arbeit in einem Gebäude, und die Gebäude werden gezeigt, damit du es noch ändern kannst.</German>
@@ -1033,7 +1033,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_LAND_HELP</Tag>
-		<English>Click: show the land and water plots around the colony. Drop a colonist here: they get the most suitable plot, and the map opens so that you can still change it.</English>
+		<English>The land and waters of the colony</English>
 		<Portuguese>Click: show the land and water plots around the colony. Drop a colonist here to choose a plot for them.</Portuguese>
 		<French>Cliquer : montrer les terres de la colonie. Déposez ici un colon : il reçoit la case la plus adaptée, et la carte s'ouvre pour que vous puissiez encore changer.</French>
 		<German>Anklicken: das Land um die Kolonie zeigen. Einen Kolonisten hier ablegen: Er bekommt das passendste Feld, und die Karte wird gezeigt, damit du es noch ändern kannst.</German>
@@ -1044,7 +1044,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_SHIPS_HELP</Tag>
-		<English>Click: show ships, wagons and all goods. Drop goods or a colonist here: they go on board of the transport shown (or the next one with room).</English>
+		<English>Ships, wagons and stores</English>
 		<Portuguese>Click: show ships and wagons, with large goods next to them for loading. Drop goods here to load them; if several ships have room, you choose the ship.</Portuguese>
 		<French>Cliquer : montrer les navires, les chariots et toutes les marchandises. Déposez ici des marchandises ou un colon : ils embarquent sur le transport affiché (ou le suivant qui a de la place).</French>
 		<German>Anklicken: Schiffe, Wagen und alle Waren zeigen. Waren oder einen Kolonisten hier ablegen: Sie kommen an Bord des gezeigten Transports (oder des nächsten mit freiem Platz).</German>
@@ -1055,7 +1055,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_PLACING</Tag>
-		<English>Placing %s1: click a marked place. (Click here to stop.)</English>
+		<English>Where shall %s1 work?</English>
 		<Portuguese>Placing %s1: click a lit place. (Click here to stop.)</Portuguese>
 		<French>Placer %s1 : cliquez sur un lieu éclairé. (Cliquer ici pour arrêter.)</French>
 		<German>%s1 einsetzen: einen hellen Platz anklicken. (Hier klicken zum Abbrechen.)</German>
@@ -1066,7 +1066,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_VIEW_PLACED</Tag>
-		<English>%s1 has been placed. Click a marked place to move them, or here when done.</English>
+		<English>%s1 has taken up the work.</English>
 		<Portuguese>Placing %s1: click a lit place. (Click here to stop.)</Portuguese>
 		<French>%s1 est en place. Cliquez sur un lieu marqué pour changer, ou ici pour terminer.</French>
 		<German>%s1 ist eingesetzt. Zum Ändern einen markierten Platz anklicken, sonst hier.</German>
@@ -1165,14 +1165,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_PLOT_ICONS_HELP</Tag>
-		<English>Shows the harvest with the small icons on the map, or with one large icon per plot</English>
-		<Portuguese>Shows the harvest with the small icons on the map, or with one large icon per plot</Portuguese>
+		<English>Show the harvest in small or large</English>
+		<Portuguese>Show the harvest in small or large</Portuguese>
 		<French>Affiche la récolte avec les petites icônes de la carte, ou avec une grande icône par case</French>
 		<German>Zeigt die Ernte mit den kleinen Symbolen auf der Karte oder mit einem großen Symbol pro Feld</German>
-		<Italian>Shows the harvest with the small icons on the map, or with one large icon per plot</Italian>
-		<Spanish>Shows the harvest with the small icons on the map, or with one large icon per plot</Spanish>
-		<Russian>Shows the harvest with the small icons on the map, or with one large icon per plot</Russian>
-		<Hungarian>Shows the harvest with the small icons on the map, or with one large icon per plot</Hungarian>
+		<Italian>Show the harvest in small or large</Italian>
+		<Spanish>Show the harvest in small or large</Spanish>
+		<Russian>Show the harvest in small or large</Russian>
+		<Hungarian>Show the harvest in small or large</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_BUILD_CURRENT</Tag>
@@ -1198,14 +1198,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_PTSD24_CONTENT_HELP</Tag>
-		<English>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</English>
-		<Portuguese>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</Portuguese>
-		<French>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</French>
-		<German>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</German>
-		<Italian>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</Italian>
-		<Spanish>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</Spanish>
-		<Russian>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</Russian>
-		<Hungarian>Only the 56 goods of PTSD 2.4, with the buildings, units, professions, improvements and resources of that version and its costs and recipes</Hungarian>
+		<English>Only the 56 goods of PTSD 2.4, with the buildings, units and professions that belong to them.</English>
+		<Portuguese>Only the 56 goods of PTSD 2.4, with the buildings, units and professions that belong to them.</Portuguese>
+		<French>Only the 56 goods of PTSD 2.4, with the buildings, units and professions that belong to them.</French>
+		<German>Only the 56 goods of PTSD 2.4, with the buildings, units and professions that belong to them.</German>
+		<Italian>Only the 56 goods of PTSD 2.4, with the buildings, units and professions that belong to them.</Italian>
+		<Spanish>Only the 56 goods of PTSD 2.4, with the buildings, units and professions that belong to them.</Spanish>
+		<Russian>Only the 56 goods of PTSD 2.4, with the buildings, units and professions that belong to them.</Russian>
+		<Hungarian>Only the 56 goods of PTSD 2.4, with the buildings, units and professions that belong to them.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_DOMESTIC_KEEP</Tag>
@@ -1220,14 +1220,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_DAMAGED_HELP</Tag>
-		<English>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</English>
-		<Portuguese>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Portuguese>
-		<French>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</French>
-		<German>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</German>
-		<Italian>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Italian>
-		<Spanish>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Spanish>
-		<Russian>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Russian>
-		<Hungarian>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean (needs %d1%% health).[COLOR_REVERT] If you order it to sail, it is repaired in a settlement first.</Hungarian>
+		<English>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean[COLOR_REVERT]</English>
+		<Portuguese>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean[COLOR_REVERT]</Portuguese>
+		<French>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean[COLOR_REVERT]</French>
+		<German>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean[COLOR_REVERT]</German>
+		<Italian>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean[COLOR_REVERT]</Spanish>
+		<Russian>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean[COLOR_REVERT]</Russian>
+		<Hungarian>[COLOR_NEGATIVE_TEXT]Too damaged to cross the ocean[COLOR_REVERT]</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_SPOILAGE</Tag>
@@ -1242,14 +1242,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_SPOILAGE_HELP</Tag>
-		<English>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</English>
-		<Portuguese>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</Portuguese>
-		<French>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</French>
-		<German>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</German>
-		<Italian>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</Italian>
-		<Spanish>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</Spanish>
-		<Russian>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</Russian>
-		<Hungarian>Fresh goods and animals on your ships are partly lost on long voyages. Milk does not survive an ocean crossing, while cheese, rum and ore arrive whole. AI ships are not affected</Hungarian>
+		<English>Fresh goods and animals perish on long voyages. Milk does not survive the ocean. The ships of rival nations are spared.</English>
+		<Portuguese>Fresh goods and animals perish on long voyages. Milk does not survive the ocean. The ships of rival nations are spared.</Portuguese>
+		<French>Fresh goods and animals perish on long voyages. Milk does not survive the ocean. The ships of rival nations are spared.</French>
+		<German>Fresh goods and animals perish on long voyages. Milk does not survive the ocean. The ships of rival nations are spared.</German>
+		<Italian>Fresh goods and animals perish on long voyages. Milk does not survive the ocean. The ships of rival nations are spared.</Italian>
+		<Spanish>Fresh goods and animals perish on long voyages. Milk does not survive the ocean. The ships of rival nations are spared.</Spanish>
+		<Russian>Fresh goods and animals perish on long voyages. Milk does not survive the ocean. The ships of rival nations are spared.</Russian>
+		<Hungarian>Fresh goods and animals perish on long voyages. Milk does not survive the ocean. The ships of rival nations are spared.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SPOILED</Tag>
@@ -1264,47 +1264,47 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SPOIL_ALL_HELP</Tag>
-		<English>Does not survive an ocean crossing</English>
-		<Portuguese>Does not survive an ocean crossing</Portuguese>
-		<French>Does not survive an ocean crossing</French>
-		<German>Does not survive an ocean crossing</German>
-		<Italian>Does not survive an ocean crossing</Italian>
-		<Spanish>Does not survive an ocean crossing</Spanish>
-		<Russian>Does not survive an ocean crossing</Russian>
-		<Hungarian>Does not survive an ocean crossing</Hungarian>
+		<English>Perishes at sea</English>
+		<Portuguese>Perishes at sea</Portuguese>
+		<French>Perishes at sea</French>
+		<German>Perishes at sea</German>
+		<Italian>Perishes at sea</Italian>
+		<Spanish>Perishes at sea</Spanish>
+		<Russian>Perishes at sea</Russian>
+		<Hungarian>Perishes at sea</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SPOIL_YIELD_HELP</Tag>
-		<English>An ocean crossing costs %d1%% of it</English>
-		<Portuguese>An ocean crossing costs %d1%% of it</Portuguese>
-		<French>An ocean crossing costs %d1%% of it</French>
-		<German>An ocean crossing costs %d1%% of it</German>
-		<Italian>An ocean crossing costs %d1%% of it</Italian>
-		<Spanish>An ocean crossing costs %d1%% of it</Spanish>
-		<Russian>An ocean crossing costs %d1%% of it</Russian>
-		<Hungarian>An ocean crossing costs %d1%% of it</Hungarian>
+		<English>Lost in an ocean crossing: %d1%%</English>
+		<Portuguese>Lost in an ocean crossing: %d1%%</Portuguese>
+		<French>Lost in an ocean crossing: %d1%%</French>
+		<German>Lost in an ocean crossing: %d1%%</German>
+		<Italian>Lost in an ocean crossing: %d1%%</Italian>
+		<Spanish>Lost in an ocean crossing: %d1%%</Spanish>
+		<Russian>Lost in an ocean crossing: %d1%%</Russian>
+		<Hungarian>Lost in an ocean crossing: %d1%%</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SPOIL_CARGO_HELP</Tag>
-		<English>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</English>
-		<Portuguese>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</Portuguese>
-		<French>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</French>
-		<German>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</German>
-		<Italian>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</Italian>
-		<Spanish>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</Spanish>
-		<Russian>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</Russian>
-		<Hungarian>Ocean crossing: %d1 of %d2%c3 arrive (at sea on the map: -%d4 per turn)</Hungarian>
+		<English>After an ocean crossing: %d1%c3</English>
+		<Portuguese>After an ocean crossing: %d1%c3</Portuguese>
+		<French>After an ocean crossing: %d1%c3</French>
+		<German>After an ocean crossing: %d1%c3</German>
+		<Italian>After an ocean crossing: %d1%c3</Italian>
+		<Spanish>After an ocean crossing: %d1%c3</Spanish>
+		<Russian>After an ocean crossing: %d1%c3</Russian>
+		<Hungarian>After an ocean crossing: %d1%c3</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SPOIL_SHIP_HELP</Tag>
-		<English>Left after an ocean crossing:%s1</English>
-		<Portuguese>Left after an ocean crossing:%s1</Portuguese>
-		<French>Left after an ocean crossing:%s1</French>
-		<German>Left after an ocean crossing:%s1</German>
-		<Italian>Left after an ocean crossing:%s1</Italian>
-		<Spanish>Left after an ocean crossing:%s1</Spanish>
-		<Russian>Left after an ocean crossing:%s1</Russian>
-		<Hungarian>Left after an ocean crossing:%s1</Hungarian>
+		<English>After an ocean crossing:%s1</English>
+		<Portuguese>After an ocean crossing:%s1</Portuguese>
+		<French>After an ocean crossing:%s1</French>
+		<German>After an ocean crossing:%s1</German>
+		<Italian>After an ocean crossing:%s1</Italian>
+		<Spanish>After an ocean crossing:%s1</Spanish>
+		<Russian>After an ocean crossing:%s1</Russian>
+		<Hungarian>After an ocean crossing:%s1</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SPOIL_LESS_HELP</Tag>
@@ -1341,14 +1341,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_ABUNDANT_RESOURCES_HELP</Tag>
-		<English>Every plot gives 1 more of each good it produces, for all players</English>
-		<Portuguese>Every plot gives 1 more of each good it produces, for all players</Portuguese>
-		<French>Every plot gives 1 more of each good it produces, for all players</French>
-		<German>Every plot gives 1 more of each good it produces, for all players</German>
-		<Italian>Every plot gives 1 more of each good it produces, for all players</Italian>
-		<Spanish>Every plot gives 1 more of each good it produces, for all players</Spanish>
-		<Russian>Every plot gives 1 more of each good it produces, for all players</Russian>
-		<Hungarian>Every plot gives 1 more of each good it produces, for all players</Hungarian>
+		<English>Every plot yields 1 more of each good it gives.</English>
+		<Portuguese>Every plot yields 1 more of each good it gives.</Portuguese>
+		<French>Every plot yields 1 more of each good it gives.</French>
+		<German>Every plot yields 1 more of each good it gives.</German>
+		<Italian>Every plot yields 1 more of each good it gives.</Italian>
+		<Spanish>Every plot yields 1 more of each good it gives.</Spanish>
+		<Russian>Every plot yields 1 more of each good it gives.</Russian>
+		<Hungarian>Every plot yields 1 more of each good it gives.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_RANDOM_GOODS</Tag>
@@ -1363,14 +1363,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_RANDOM_GOODS_HELP</Tag>
-		<English>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</English>
-		<Portuguese>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</Portuguese>
-		<French>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</French>
-		<German>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</German>
-		<Italian>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</Italian>
-		<Spanish>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</Spanish>
-		<Russian>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</Russian>
-		<Hungarian>Only works together with Fewer Goods (56). In every new game two to five kinds of goods make way for others, with their workshops and experts: milk and cheese for poultry, cocoa for peanuts, coffee for vanilla, tobacco for yerba tea, wine for olive oil, beer for rapeseed oil, fruit and hooch for cassava and provisions. There are still 56 goods.</Hungarian>
+		<English>Requires Fewer Goods. In each new game two to five goods give way to others, such as cheese to poultry or coffee to vanilla.</English>
+		<Portuguese>Requires Fewer Goods. In each new game two to five goods give way to others, such as cheese to poultry or coffee to vanilla.</Portuguese>
+		<French>Requires Fewer Goods. In each new game two to five goods give way to others, such as cheese to poultry or coffee to vanilla.</French>
+		<German>Requires Fewer Goods. In each new game two to five goods give way to others, such as cheese to poultry or coffee to vanilla.</German>
+		<Italian>Requires Fewer Goods. In each new game two to five goods give way to others, such as cheese to poultry or coffee to vanilla.</Italian>
+		<Spanish>Requires Fewer Goods. In each new game two to five goods give way to others, such as cheese to poultry or coffee to vanilla.</Spanish>
+		<Russian>Requires Fewer Goods. In each new game two to five goods give way to others, such as cheese to poultry or coffee to vanilla.</Russian>
+		<Hungarian>Requires Fewer Goods. In each new game two to five goods give way to others, such as cheese to poultry or coffee to vanilla.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_WEIGHT_AND_BULK</Tag>
@@ -1385,25 +1385,25 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_WEIGHT_AND_BULK_HELP</Tag>
-		<English>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</English>
-		<Portuguese>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</Portuguese>
-		<French>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</French>
-		<German>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</German>
-		<Italian>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</Italian>
-		<Spanish>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</Spanish>
-		<Russian>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</Russian>
-		<Hungarian>Every good has a weight and a bulk, and every type of ship has a limit for each. Heavy goods together with bulky ones make the fullest load. Native villages and Africa have no proper dock, so less can be loaded there in one turn. Wagons and AI ships are not affected</Hungarian>
+		<English>Every good has a weight and a bulk, and every ship a limit to both. Less can be loaded where there is no proper dock.</English>
+		<Portuguese>Every good has a weight and a bulk, and every ship a limit to both. Less can be loaded where there is no proper dock.</Portuguese>
+		<French>Every good has a weight and a bulk, and every ship a limit to both. Less can be loaded where there is no proper dock.</French>
+		<German>Every good has a weight and a bulk, and every ship a limit to both. Less can be loaded where there is no proper dock.</German>
+		<Italian>Every good has a weight and a bulk, and every ship a limit to both. Less can be loaded where there is no proper dock.</Italian>
+		<Spanish>Every good has a weight and a bulk, and every ship a limit to both. Less can be loaded where there is no proper dock.</Spanish>
+		<Russian>Every good has a weight and a bulk, and every ship a limit to both. Less can be loaded where there is no proper dock.</Russian>
+		<Hungarian>Every good has a weight and a bulk, and every ship a limit to both. Less can be loaded where there is no proper dock.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LOAD_YIELD_HELP</Tag>
-		<English>Weight %d1, bulk %d2 (per 100)</English>
-		<Portuguese>Weight %d1, bulk %d2 (per 100)</Portuguese>
-		<French>Weight %d1, bulk %d2 (per 100)</French>
-		<German>Weight %d1, bulk %d2 (per 100)</German>
-		<Italian>Weight %d1, bulk %d2 (per 100)</Italian>
-		<Spanish>Weight %d1, bulk %d2 (per 100)</Spanish>
-		<Russian>Weight %d1, bulk %d2 (per 100)</Russian>
-		<Hungarian>Weight %d1, bulk %d2 (per 100)</Hungarian>
+		<English>Weight %d1, bulk %d2</English>
+		<Portuguese>Weight %d1, bulk %d2</Portuguese>
+		<French>Weight %d1, bulk %d2</French>
+		<German>Weight %d1, bulk %d2</German>
+		<Italian>Weight %d1, bulk %d2</Italian>
+		<Spanish>Weight %d1, bulk %d2</Spanish>
+		<Russian>Weight %d1, bulk %d2</Russian>
+		<Hungarian>Weight %d1, bulk %d2</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LOAD_SHIP_HELP</Tag>
@@ -1418,14 +1418,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LOAD_PLACE_HELP</Tag>
-		<English>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</English>
-		<Portuguese>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</Portuguese>
-		<French>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</French>
-		<German>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</German>
-		<Italian>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</Italian>
-		<Spanish>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</Spanish>
-		<Russian>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</Russian>
-		<Hungarian>No proper dock: weight %d1 and bulk %d2 can still be loaded this turn</Hungarian>
+		<English>No proper dock: weight %d1 and bulk %d2 left this turn</English>
+		<Portuguese>No proper dock: weight %d1 and bulk %d2 left this turn</Portuguese>
+		<French>No proper dock: weight %d1 and bulk %d2 left this turn</French>
+		<German>No proper dock: weight %d1 and bulk %d2 left this turn</German>
+		<Italian>No proper dock: weight %d1 and bulk %d2 left this turn</Italian>
+		<Spanish>No proper dock: weight %d1 and bulk %d2 left this turn</Spanish>
+		<Russian>No proper dock: weight %d1 and bulk %d2 left this turn</Russian>
+		<Hungarian>No proper dock: weight %d1 and bulk %d2 left this turn</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LOAD_TYPE_HELP</Tag>
@@ -1484,201 +1484,201 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_DISEASE_AND_HARDSHIP_HELP</Tag>
-		<English>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</English>
-		<Portuguese>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</Portuguese>
-		<French>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</French>
-		<German>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</German>
-		<Italian>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</Italian>
-		<Spanish>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</Spanish>
-		<Russian>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</Russian>
-		<Hungarian>An ocean crossing weakens the people on your ships, slaves most of all. Food or provisions on board halve the loss. Weak people work less and recover slowly, faster with a hospital and a Healer. The Slave Barque has 3 more slots for slaves. Native slaves and converted natives easily catch diseases and often die, those of the AI too</Hungarian>
+		<English>The ocean crossing weakens those on board, slaves most of all. Natives in our service easily catch our diseases, and many die.</English>
+		<Portuguese>The ocean crossing weakens those on board, slaves most of all. Natives in our service easily catch our diseases, and many die.</Portuguese>
+		<French>The ocean crossing weakens those on board, slaves most of all. Natives in our service easily catch our diseases, and many die.</French>
+		<German>The ocean crossing weakens those on board, slaves most of all. Natives in our service easily catch our diseases, and many die.</German>
+		<Italian>The ocean crossing weakens those on board, slaves most of all. Natives in our service easily catch our diseases, and many die.</Italian>
+		<Spanish>The ocean crossing weakens those on board, slaves most of all. Natives in our service easily catch our diseases, and many die.</Spanish>
+		<Russian>The ocean crossing weakens those on board, slaves most of all. Natives in our service easily catch our diseases, and many die.</Russian>
+		<Hungarian>The ocean crossing weakens those on board, slaves most of all. Natives in our service easily catch our diseases, and many die.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROSSING_FED</Tag>
-		<English>The voyage on your %s1 has weakened the people on board a little: there was enough food</English>
-		<Portuguese>The voyage on your %s1 has weakened the people on board a little: there was enough food</Portuguese>
-		<French>The voyage on your %s1 has weakened the people on board a little: there was enough food</French>
-		<German>The voyage on your %s1 has weakened the people on board a little: there was enough food</German>
-		<Italian>The voyage on your %s1 has weakened the people on board a little: there was enough food</Italian>
-		<Spanish>The voyage on your %s1 has weakened the people on board a little: there was enough food</Spanish>
-		<Russian>The voyage on your %s1 has weakened the people on board a little: there was enough food</Russian>
-		<Hungarian>The voyage on your %s1 has weakened the people on board a little: there was enough food</Hungarian>
+		<English>The voyage has wearied those aboard our %s1.</English>
+		<Portuguese>The voyage has wearied those aboard our %s1.</Portuguese>
+		<French>The voyage has wearied those aboard our %s1.</French>
+		<German>The voyage has wearied those aboard our %s1.</German>
+		<Italian>The voyage has wearied those aboard our %s1.</Italian>
+		<Spanish>The voyage has wearied those aboard our %s1.</Spanish>
+		<Russian>The voyage has wearied those aboard our %s1.</Russian>
+		<Hungarian>The voyage has wearied those aboard our %s1.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROSSING_HUNGRY</Tag>
-		<English>The voyage on your %s1 has weakened the people on board: there was not enough food for them</English>
-		<Portuguese>The voyage on your %s1 has weakened the people on board: there was not enough food for them</Portuguese>
-		<French>The voyage on your %s1 has weakened the people on board: there was not enough food for them</French>
-		<German>The voyage on your %s1 has weakened the people on board: there was not enough food for them</German>
-		<Italian>The voyage on your %s1 has weakened the people on board: there was not enough food for them</Italian>
-		<Spanish>The voyage on your %s1 has weakened the people on board: there was not enough food for them</Spanish>
-		<Russian>The voyage on your %s1 has weakened the people on board: there was not enough food for them</Russian>
-		<Hungarian>The voyage on your %s1 has weakened the people on board: there was not enough food for them</Hungarian>
+		<English>Those aboard our %s1 went hungry, and the voyage has weakened them.</English>
+		<Portuguese>Those aboard our %s1 went hungry, and the voyage has weakened them.</Portuguese>
+		<French>Those aboard our %s1 went hungry, and the voyage has weakened them.</French>
+		<German>Those aboard our %s1 went hungry, and the voyage has weakened them.</German>
+		<Italian>Those aboard our %s1 went hungry, and the voyage has weakened them.</Italian>
+		<Spanish>Those aboard our %s1 went hungry, and the voyage has weakened them.</Spanish>
+		<Russian>Those aboard our %s1 went hungry, and the voyage has weakened them.</Russian>
+		<Hungarian>Those aboard our %s1 went hungry, and the voyage has weakened them.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_DIED_AT_SEA</Tag>
-		<English>%s1 has died on the voyage on your %s2</English>
-		<Portuguese>%s1 has died on the voyage on your %s2</Portuguese>
-		<French>%s1 has died on the voyage on your %s2</French>
-		<German>%s1 has died on the voyage on your %s2</German>
-		<Italian>%s1 has died on the voyage on your %s2</Italian>
-		<Spanish>%s1 has died on the voyage on your %s2</Spanish>
-		<Russian>%s1 has died on the voyage on your %s2</Russian>
-		<Hungarian>%s1 has died on the voyage on your %s2</Hungarian>
+		<English>%s1 died at sea aboard our %s2.</English>
+		<Portuguese>%s1 died at sea aboard our %s2.</Portuguese>
+		<French>%s1 died at sea aboard our %s2.</French>
+		<German>%s1 died at sea aboard our %s2.</German>
+		<Italian>%s1 died at sea aboard our %s2.</Italian>
+		<Spanish>%s1 died at sea aboard our %s2.</Spanish>
+		<Russian>%s1 died at sea aboard our %s2.</Russian>
+		<Hungarian>%s1 died at sea aboard our %s2.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_DIED_OUTSIDE</Tag>
-		<English>%s1 has died</English>
-		<Portuguese>%s1 has died</Portuguese>
-		<French>%s1 has died</French>
-		<German>%s1 has died</German>
-		<Italian>%s1 has died</Italian>
-		<Spanish>%s1 has died</Spanish>
-		<Russian>%s1 has died</Russian>
-		<Hungarian>%s1 has died</Hungarian>
+		<English>%s1 has died.</English>
+		<Portuguese>%s1 has died.</Portuguese>
+		<French>%s1 has died.</French>
+		<German>%s1 has died.</German>
+		<Italian>%s1 has died.</Italian>
+		<Spanish>%s1 has died.</Spanish>
+		<Russian>%s1 has died.</Russian>
+		<Hungarian>%s1 has died.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_DIED_OF_DISEASE</Tag>
-		<English>%s1 has died of disease in %s2</English>
-		<Portuguese>%s1 has died of disease in %s2</Portuguese>
-		<French>%s1 has died of disease in %s2</French>
-		<German>%s1 has died of disease in %s2</German>
-		<Italian>%s1 has died of disease in %s2</Italian>
-		<Spanish>%s1 has died of disease in %s2</Spanish>
-		<Russian>%s1 has died of disease in %s2</Russian>
-		<Hungarian>%s1 has died of disease in %s2</Hungarian>
+		<English>%s1 has died of disease in %s2.</English>
+		<Portuguese>%s1 has died of disease in %s2.</Portuguese>
+		<French>%s1 has died of disease in %s2.</French>
+		<German>%s1 has died of disease in %s2.</German>
+		<Italian>%s1 has died of disease in %s2.</Italian>
+		<Spanish>%s1 has died of disease in %s2.</Spanish>
+		<Russian>%s1 has died of disease in %s2.</Russian>
+		<Hungarian>%s1 has died of disease in %s2.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_DIED_OF_WEAKNESS</Tag>
-		<English>%s1 has died of exhaustion in %s2</English>
-		<Portuguese>%s1 has died of exhaustion in %s2</Portuguese>
-		<French>%s1 has died of exhaustion in %s2</French>
-		<German>%s1 has died of exhaustion in %s2</German>
-		<Italian>%s1 has died of exhaustion in %s2</Italian>
-		<Spanish>%s1 has died of exhaustion in %s2</Spanish>
-		<Russian>%s1 has died of exhaustion in %s2</Russian>
-		<Hungarian>%s1 has died of exhaustion in %s2</Hungarian>
+		<English>%s1 has died of exhaustion in %s2.</English>
+		<Portuguese>%s1 has died of exhaustion in %s2.</Portuguese>
+		<French>%s1 has died of exhaustion in %s2.</French>
+		<German>%s1 has died of exhaustion in %s2.</German>
+		<Italian>%s1 has died of exhaustion in %s2.</Italian>
+		<Spanish>%s1 has died of exhaustion in %s2.</Spanish>
+		<Russian>%s1 has died of exhaustion in %s2.</Russian>
+		<Hungarian>%s1 has died of exhaustion in %s2.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FELL_ILL</Tag>
-		<English>%s1 has caught a disease in %s2</English>
-		<Portuguese>%s1 has caught a disease in %s2</Portuguese>
-		<French>%s1 has caught a disease in %s2</French>
-		<German>%s1 has caught a disease in %s2</German>
-		<Italian>%s1 has caught a disease in %s2</Italian>
-		<Spanish>%s1 has caught a disease in %s2</Spanish>
-		<Russian>%s1 has caught a disease in %s2</Russian>
-		<Hungarian>%s1 has caught a disease in %s2</Hungarian>
+		<English>%s1 has fallen ill in %s2.</English>
+		<Portuguese>%s1 has fallen ill in %s2.</Portuguese>
+		<French>%s1 has fallen ill in %s2.</French>
+		<German>%s1 has fallen ill in %s2.</German>
+		<Italian>%s1 has fallen ill in %s2.</Italian>
+		<Spanish>%s1 has fallen ill in %s2.</Spanish>
+		<Russian>%s1 has fallen ill in %s2.</Russian>
+		<Hungarian>%s1 has fallen ill in %s2.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FELL_ILL_OUTSIDE</Tag>
-		<English>%s1 has caught a disease</English>
-		<Portuguese>%s1 has caught a disease</Portuguese>
-		<French>%s1 has caught a disease</French>
-		<German>%s1 has caught a disease</German>
-		<Italian>%s1 has caught a disease</Italian>
-		<Spanish>%s1 has caught a disease</Spanish>
-		<Russian>%s1 has caught a disease</Russian>
-		<Hungarian>%s1 has caught a disease</Hungarian>
+		<English>%s1 has fallen ill.</English>
+		<Portuguese>%s1 has fallen ill.</Portuguese>
+		<French>%s1 has fallen ill.</French>
+		<German>%s1 has fallen ill.</German>
+		<Italian>%s1 has fallen ill.</Italian>
+		<Spanish>%s1 has fallen ill.</Spanish>
+		<Russian>%s1 has fallen ill.</Russian>
+		<Hungarian>%s1 has fallen ill.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RECOVERED</Tag>
-		<English>%s1 has survived the disease and is now immune</English>
-		<Portuguese>%s1 has survived the disease and is now immune</Portuguese>
-		<French>%s1 has survived the disease and is now immune</French>
-		<German>%s1 has survived the disease and is now immune</German>
-		<Italian>%s1 has survived the disease and is now immune</Italian>
-		<Spanish>%s1 has survived the disease and is now immune</Spanish>
-		<Russian>%s1 has survived the disease and is now immune</Russian>
-		<Hungarian>%s1 has survived the disease and is now immune</Hungarian>
+		<English>%s1 has survived the disease.</English>
+		<Portuguese>%s1 has survived the disease.</Portuguese>
+		<French>%s1 has survived the disease.</French>
+		<German>%s1 has survived the disease.</German>
+		<Italian>%s1 has survived the disease.</Italian>
+		<Spanish>%s1 has survived the disease.</Spanish>
+		<Russian>%s1 has survived the disease.</Russian>
+		<Hungarian>%s1 has survived the disease.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HEALTH_HELP</Tag>
-		<English>Health %d1%%: produces %d2%% of the normal amount</English>
-		<Portuguese>Health %d1%%: produces %d2%% of the normal amount</Portuguese>
-		<French>Health %d1%%: produces %d2%% of the normal amount</French>
-		<German>Health %d1%%: produces %d2%% of the normal amount</German>
-		<Italian>Health %d1%%: produces %d2%% of the normal amount</Italian>
-		<Spanish>Health %d1%%: produces %d2%% of the normal amount</Spanish>
-		<Russian>Health %d1%%: produces %d2%% of the normal amount</Russian>
-		<Hungarian>Health %d1%%: produces %d2%% of the normal amount</Hungarian>
+		<English>Health %d1%%, works at %d2%%</English>
+		<Portuguese>Health %d1%%, works at %d2%%</Portuguese>
+		<French>Health %d1%%, works at %d2%%</French>
+		<German>Health %d1%%, works at %d2%%</German>
+		<Italian>Health %d1%%, works at %d2%%</Italian>
+		<Spanish>Health %d1%%, works at %d2%%</Spanish>
+		<Russian>Health %d1%%, works at %d2%%</Russian>
+		<Hungarian>Health %d1%%, works at %d2%%</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_ILL_HELP</Tag>
-		<English>Ill: may die, a Healer in the settlement halves the risk</English>
-		<Portuguese>Ill: may die, a Healer in the settlement halves the risk</Portuguese>
-		<French>Ill: may die, a Healer in the settlement halves the risk</French>
-		<German>Ill: may die, a Healer in the settlement halves the risk</German>
-		<Italian>Ill: may die, a Healer in the settlement halves the risk</Italian>
-		<Spanish>Ill: may die, a Healer in the settlement halves the risk</Spanish>
-		<Russian>Ill: may die, a Healer in the settlement halves the risk</Russian>
-		<Hungarian>Ill: may die, a Healer in the settlement halves the risk</Hungarian>
+		<English>Gravely ill</English>
+		<Portuguese>Gravely ill</Portuguese>
+		<French>Gravely ill</French>
+		<German>Gravely ill</German>
+		<Italian>Gravely ill</Italian>
+		<Spanish>Gravely ill</Spanish>
+		<Russian>Gravely ill</Russian>
+		<Hungarian>Gravely ill</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IMMUNE_HELP</Tag>
-		<English>Immune to diseases</English>
-		<Portuguese>Immune to diseases</Portuguese>
-		<French>Immune to diseases</French>
-		<German>Immune to diseases</German>
-		<Italian>Immune to diseases</Italian>
-		<Spanish>Immune to diseases</Spanish>
-		<Russian>Immune to diseases</Russian>
-		<Hungarian>Immune to diseases</Hungarian>
+		<English>Has survived disease</English>
+		<Portuguese>Has survived disease</Portuguese>
+		<French>Has survived disease</French>
+		<German>Has survived disease</German>
+		<Italian>Has survived disease</Italian>
+		<Spanish>Has survived disease</Spanish>
+		<Russian>Has survived disease</Russian>
+		<Hungarian>Has survived disease</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EXPOSED_HELP</Tag>
-		<English>Can easily catch a disease</English>
-		<Portuguese>Can easily catch a disease</Portuguese>
-		<French>Can easily catch a disease</French>
-		<German>Can easily catch a disease</German>
-		<Italian>Can easily catch a disease</Italian>
-		<Spanish>Can easily catch a disease</Spanish>
-		<Russian>Can easily catch a disease</Russian>
-		<Hungarian>Can easily catch a disease</Hungarian>
+		<English>Prone to disease</English>
+		<Portuguese>Prone to disease</Portuguese>
+		<French>Prone to disease</French>
+		<German>Prone to disease</German>
+		<Italian>Prone to disease</Italian>
+		<Spanish>Prone to disease</Spanish>
+		<Russian>Prone to disease</Russian>
+		<Hungarian>Prone to disease</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SLAVE_SLOTS_HELP</Tag>
-		<English>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</English>
-		<Portuguese>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</Portuguese>
-		<French>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</French>
-		<German>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</German>
-		<Italian>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</Italian>
-		<Spanish>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</Spanish>
-		<Russian>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</Russian>
-		<Hungarian>%d1 more slots for slaves (more than %d2 slaves suffer from the crowding)</Hungarian>
+		<English>%d1 more slots for slaves</English>
+		<Portuguese>%d1 more slots for slaves</Portuguese>
+		<French>%d1 more slots for slaves</French>
+		<German>%d1 more slots for slaves</German>
+		<Italian>%d1 more slots for slaves</Italian>
+		<Spanish>%d1 more slots for slaves</Spanish>
+		<Russian>%d1 more slots for slaves</Russian>
+		<Hungarian>%d1 more slots for slaves</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROSSING_COLONIST_HELP</Tag>
-		<English>Ocean crossing: people lose %d1%% health</English>
-		<Portuguese>Ocean crossing: people lose %d1%% health</Portuguese>
-		<French>Ocean crossing: people lose %d1%% health</French>
-		<German>Ocean crossing: people lose %d1%% health</German>
-		<Italian>Ocean crossing: people lose %d1%% health</Italian>
-		<Spanish>Ocean crossing: people lose %d1%% health</Spanish>
-		<Russian>Ocean crossing: people lose %d1%% health</Russian>
-		<Hungarian>Ocean crossing: people lose %d1%% health</Hungarian>
+		<English>Ocean crossing: -%d1%% health</English>
+		<Portuguese>Ocean crossing: -%d1%% health</Portuguese>
+		<French>Ocean crossing: -%d1%% health</French>
+		<German>Ocean crossing: -%d1%% health</German>
+		<Italian>Ocean crossing: -%d1%% health</Italian>
+		<Spanish>Ocean crossing: -%d1%% health</Spanish>
+		<Russian>Ocean crossing: -%d1%% health</Russian>
+		<Hungarian>Ocean crossing: -%d1%% health</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROSSING_SLAVE_HELP</Tag>
-		<English>Ocean crossing: slaves lose %d1%% health</English>
-		<Portuguese>Ocean crossing: slaves lose %d1%% health</Portuguese>
-		<French>Ocean crossing: slaves lose %d1%% health</French>
-		<German>Ocean crossing: slaves lose %d1%% health</German>
-		<Italian>Ocean crossing: slaves lose %d1%% health</Italian>
-		<Spanish>Ocean crossing: slaves lose %d1%% health</Spanish>
-		<Russian>Ocean crossing: slaves lose %d1%% health</Russian>
-		<Hungarian>Ocean crossing: slaves lose %d1%% health</Hungarian>
+		<English>Ocean crossing: -%d1%% health for slaves</English>
+		<Portuguese>Ocean crossing: -%d1%% health for slaves</Portuguese>
+		<French>Ocean crossing: -%d1%% health for slaves</French>
+		<German>Ocean crossing: -%d1%% health for slaves</German>
+		<Italian>Ocean crossing: -%d1%% health for slaves</Italian>
+		<Spanish>Ocean crossing: -%d1%% health for slaves</Spanish>
+		<Russian>Ocean crossing: -%d1%% health for slaves</Russian>
+		<Hungarian>Ocean crossing: -%d1%% health for slaves</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROSSING_FOOD_HELP</Tag>
-		<English>%d1 food on board (or half as many provisions) would halve the loss</English>
-		<Portuguese>%d1 food on board (or half as many provisions) would halve the loss</Portuguese>
-		<French>%d1 food on board (or half as many provisions) would halve the loss</French>
-		<German>%d1 food on board (or half as many provisions) would halve the loss</German>
-		<Italian>%d1 food on board (or half as many provisions) would halve the loss</Italian>
-		<Spanish>%d1 food on board (or half as many provisions) would halve the loss</Spanish>
-		<Russian>%d1 food on board (or half as many provisions) would halve the loss</Russian>
-		<Hungarian>%d1 food on board (or half as many provisions) would halve the loss</Hungarian>
+		<English>Food needed for the crossing: %d1</English>
+		<Portuguese>Food needed for the crossing: %d1</Portuguese>
+		<French>Food needed for the crossing: %d1</French>
+		<German>Food needed for the crossing: %d1</German>
+		<Italian>Food needed for the crossing: %d1</Italian>
+		<Spanish>Food needed for the crossing: %d1</Spanish>
+		<Russian>Food needed for the crossing: %d1</Russian>
+		<Hungarian>Food needed for the crossing: %d1</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_UNIT_BUILDS</Tag>
@@ -1704,7 +1704,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_COLONY_LEAVING</Tag>
-		<English>Nobody is left in [COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT]. The colony will stand empty for %d2 turns. If no colonist moves back in by then, it will fall to ruins.</English>
+		<English>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] stands deserted. In %d2 turns it will fall to ruin.</English>
 		<Portuguese>Não resta ninguém em [COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT]. A colônia ficará vazia por %d2 turnos. Se nenhum colono voltar até lá, ela cairá em ruínas.</Portuguese>
 		<French>Il ne reste personne à [COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT]. La colonie restera vide pendant %d2 tours. Si aucun colon ne s'y réinstalle d'ici là, elle tombera en ruine.</French>
 		<German>In [COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] ist niemand mehr. Die Kolonie steht %d2 Runden lang leer. Zieht bis dahin kein Kolonist wieder ein, verfällt sie zur Ruine.</German>
@@ -1715,7 +1715,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_COLONY_EMPTY</Tag>
-		<English>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] stands empty. Turns until it falls to ruins: %d2</English>
+		<English>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] stands deserted. %d2 turns until it falls to ruin.</English>
 		<Portuguese>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] está vazia. Turnos até cair em ruínas: %d2</Portuguese>
 		<French>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] est vide. Tours avant la ruine : %d2</French>
 		<German>[COLOR_WARNING_TEXT]%s1_city[COLOR_REVERT] steht leer. Runden bis zum Verfall: %d2</German>
@@ -1726,7 +1726,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_COLONY_EMPTY_SHORT</Tag>
-		<English>[COLOR_WARNING_TEXT]Abandoned[COLOR_REVERT], turns until ruins: %d1</English>
+		<English>[COLOR_WARNING_TEXT]Deserted[COLOR_REVERT], ruins in %d1 turns</English>
 		<Portuguese>[COLOR_WARNING_TEXT]Abandonada[COLOR_REVERT], turnos até a ruína: %d1</Portuguese>
 		<French>[COLOR_WARNING_TEXT]Abandonnée[COLOR_REVERT], tours avant la ruine : %d1</French>
 		<German>[COLOR_WARNING_TEXT]Verlassen[COLOR_REVERT], Runden bis zur Ruine: %d1</German>
@@ -1814,7 +1814,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_PEACE</Tag>
-		<English>%s1: starts again in the next war</English>
+		<English>%s1: at rest until war comes</English>
 		<Portuguese>%s1: recomeça na próxima guerra</Portuguese>
 		<French>%s1 : reprend à la prochaine guerre</French>
 		<German>%s1: beginnt im nächsten Krieg wieder</German>
@@ -1836,7 +1836,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_COMBAT_VOLLEY</Tag>
-		<English>Volley before the fight: attacker loses %d1%% health</English>
+		<English>Volley: attacker loses %d1%% health</English>
 		<Portuguese>Salva antes da luta: o atacante perde %d1%% de saúde</Portuguese>
 		<French>Salve avant le combat : l'attaquant perd %d1%% de santé</French>
 		<German>Salve vor dem Kampf: Angreifer verliert %d1%% Gesundheit</German>
@@ -1847,7 +1847,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_AMBUSH_OURS</Tag>
-		<English>Your %s1_Unit ambushed a %s2_Unit: it lost %d3%% health</English>
+		<English>Our %s1_Unit ambushed a %s2_Unit (-%d3%% health).</English>
 		<Portuguese>Seu %s1_Unit emboscou um %s2_Unit: perdeu %d3%% de saúde</Portuguese>
 		<French>Votre %s1_Unit a tendu une embuscade à un %s2_Unit : il a perdu %d3%% de santé</French>
 		<German>Euer %s1_Unit hat einen %s2_Unit überfallen: Verlust %d3%% Gesundheit</German>
@@ -1858,7 +1858,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_AMBUSH_THEIRS</Tag>
-		<English>Your %s1_Unit walked into an ambush and lost %d2%% health</English>
+		<English>Our %s1_Unit walked into an ambush (-%d2%% health).</English>
 		<Portuguese>Seu %s1_Unit caiu numa emboscada e perdeu %d2%% de saúde</Portuguese>
 		<French>Votre %s1_Unit est tombé dans une embuscade et a perdu %d2%% de santé</French>
 		<German>Euer %s1_Unit geriet in einen Hinterhalt und verlor %d2%% Gesundheit</German>
@@ -1869,7 +1869,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_STANDING</Tag>
-		<English>[ICON_BULLET]Builds up by itself while standing, up to phase %d1. Moving or attacking starts it over.</English>
+		<English>[ICON_BULLET]Gathers strength while holding ground</English>
 		<Portuguese>[ICON_BULLET]Aumenta sozinho parado, até a fase %d1. Mover ou atacar recomeça.</Portuguese>
 		<French>[ICON_BULLET]Progresse seul à l'arrêt, jusqu'à la phase %d1. Bouger ou attaquer remet au début.</French>
 		<German>[ICON_BULLET]Baut sich im Stehen von selbst auf, bis Phase %d1. Bewegung oder Angriff beginnt von vorn.</German>
@@ -1880,7 +1880,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_MARCH</Tag>
-		<English>[ICON_BULLET]Builds up by itself, up to phase %d1. Up to phase %d2 also on the move. Attacking starts it over.</English>
+		<English>[ICON_BULLET]Gathers strength, at first even on the march</English>
 		<Portuguese>[ICON_BULLET]Aumenta sozinho, até a fase %d1. Até a fase %d2, também em movimento. Atacar recomeça.</Portuguese>
 		<French>[ICON_BULLET]Progresse seul, jusqu'à la phase %d1. Jusqu'à la phase %d2, aussi en marche. Attaquer remet au début.</French>
 		<German>[ICON_BULLET]Baut sich von selbst auf, bis Phase %d1. Bis Phase %d2 auch auf dem Marsch. Ein Angriff beginnt von vorn.</German>
@@ -1891,7 +1891,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_MOVING</Tag>
-		<English>[ICON_BULLET]Builds up by moving, up to phase %d1; standing still costs a phase. Attacking starts it over.</English>
+		<English>[ICON_BULLET]Gathers strength on the move</English>
 		<Portuguese>[ICON_BULLET]Aumenta ao se mover, até a fase %d1; ficar parado custa uma fase. Atacar recomeça.</Portuguese>
 		<French>[ICON_BULLET]Progresse en se déplaçant, jusqu'à la phase %d1 ; rester immobile coûte une phase. Attaquer remet au début.</French>
 		<German>[ICON_BULLET]Baut sich durch Bewegung auf, bis Phase %d1; Stillstand kostet eine Phase. Ein Angriff beginnt von vorn.</German>
@@ -1957,25 +1957,25 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HEAL_GOLD</Tag>
-		<English>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</English>
-		<Portuguese>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</Portuguese>
-		<French>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</French>
-		<German>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</German>
-		<Italian>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</Italian>
-		<Spanish>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</Spanish>
-		<Russian>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</Russian>
-		<Hungarian>Healing costs %d1[ICON_GOLD] in total (%d2[ICON_GOLD] per hurt unit and turn)</Hungarian>
+		<English>Care of the wounded: %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn each)</English>
+		<Portuguese>Care of the wounded: %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn each)</Portuguese>
+		<French>Care of the wounded: %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn each)</French>
+		<German>Care of the wounded: %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn each)</German>
+		<Italian>Care of the wounded: %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn each)</Italian>
+		<Spanish>Care of the wounded: %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn each)</Spanish>
+		<Russian>Care of the wounded: %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn each)</Russian>
+		<Hungarian>Care of the wounded: %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn each)</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PROMOTION_GOLD</Tag>
-		<English>Promoting while hurt costs %d1[ICON_GOLD]</English>
-		<Portuguese>Promoting while hurt costs %d1[ICON_GOLD]</Portuguese>
-		<French>Promoting while hurt costs %d1[ICON_GOLD]</French>
-		<German>Promoting while hurt costs %d1[ICON_GOLD]</German>
-		<Italian>Promoting while hurt costs %d1[ICON_GOLD]</Italian>
-		<Spanish>Promoting while hurt costs %d1[ICON_GOLD]</Spanish>
-		<Russian>Promoting while hurt costs %d1[ICON_GOLD]</Russian>
-		<Hungarian>Promoting while hurt costs %d1[ICON_GOLD]</Hungarian>
+		<English>Care of the wounded: %d1[ICON_GOLD]</English>
+		<Portuguese>Care of the wounded: %d1[ICON_GOLD]</Portuguese>
+		<French>Care of the wounded: %d1[ICON_GOLD]</French>
+		<German>Care of the wounded: %d1[ICON_GOLD]</German>
+		<Italian>Care of the wounded: %d1[ICON_GOLD]</Italian>
+		<Spanish>Care of the wounded: %d1[ICON_GOLD]</Spanish>
+		<Russian>Care of the wounded: %d1[ICON_GOLD]</Russian>
+		<Hungarian>Care of the wounded: %d1[ICON_GOLD]</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_NOT_ENOUGH_GOLD</Tag>
@@ -1990,25 +1990,25 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PROMOTION_CANNOT_HEAL</Tag>
-		<English>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</English>
-		<Portuguese>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</Portuguese>
-		<French>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</French>
-		<German>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</German>
-		<Italian>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</Italian>
-		<Spanish>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</Spanish>
-		<Russian>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</Russian>
-		<Hungarian>[COLOR_WARNING_TEXT]A hurt unit cannot be promoted where it cannot heal[COLOR_REVERT]</Hungarian>
+		<English>[COLOR_WARNING_TEXT]The wounded cannot be tended here[COLOR_REVERT]</English>
+		<Portuguese>[COLOR_WARNING_TEXT]The wounded cannot be tended here[COLOR_REVERT]</Portuguese>
+		<French>[COLOR_WARNING_TEXT]The wounded cannot be tended here[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]The wounded cannot be tended here[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]The wounded cannot be tended here[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]The wounded cannot be tended here[COLOR_REVERT]</Spanish>
+		<Russian>[COLOR_WARNING_TEXT]The wounded cannot be tended here[COLOR_REVERT]</Russian>
+		<Hungarian>[COLOR_WARNING_TEXT]The wounded cannot be tended here[COLOR_REVERT]</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_UNIT_HEAL_GOLD</Tag>
-		<English>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</English>
-		<Portuguese>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</Portuguese>
-		<French>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</French>
-		<German>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</German>
-		<Italian>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</Italian>
-		<Spanish>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</Spanish>
-		<Russian>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</Russian>
-		<Hungarian>Healing here: %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] per turn)</Hungarian>
+		<English>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</English>
+		<Portuguese>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Portuguese>
+		<French>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</French>
+		<German>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</German>
+		<Italian>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Italian>
+		<Spanish>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Spanish>
+		<Russian>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Russian>
+		<Hungarian>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_GOTO</Tag>
@@ -2023,69 +2023,69 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_GOTO_HELP</Tag>
-		<English>Choose a destination from a list.</English>
-		<Portuguese>Choose a destination from a list.</Portuguese>
+		<English>Choose a destination</English>
+		<Portuguese>Choose a destination</Portuguese>
 		<French>Choisir une destination dans une liste.</French>
 		<German>Ein Ziel aus einer Liste wählen.</German>
-		<Italian>Choose a destination from a list.</Italian>
-		<Spanish>Choose a destination from a list.</Spanish>
-		<Russian>Choose a destination from a list.</Russian>
-		<Hungarian>Choose a destination from a list.</Hungarian>
+		<Italian>Choose a destination</Italian>
+		<Spanish>Choose a destination</Spanish>
+		<Russian>Choose a destination</Russian>
+		<Hungarian>Choose a destination</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_UNLOAD_HELP</Tag>
-		<English>Unloads all goods and passengers here.</English>
-		<Portuguese>Unloads all goods and passengers here.</Portuguese>
+		<English>Unload goods and passengers</English>
+		<Portuguese>Unload goods and passengers</Portuguese>
 		<French>Décharge ici toutes les marchandises et tous les passagers.</French>
 		<German>Lädt hier alle Waren und Passagiere aus.</German>
-		<Italian>Unloads all goods and passengers here.</Italian>
-		<Spanish>Unloads all goods and passengers here.</Spanish>
-		<Russian>Unloads all goods and passengers here.</Russian>
-		<Hungarian>Unloads all goods and passengers here.</Hungarian>
+		<Italian>Unload goods and passengers</Italian>
+		<Spanish>Unload goods and passengers</Spanish>
+		<Russian>Unload goods and passengers</Russian>
+		<Hungarian>Unload goods and passengers</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_EMPTY_HELP</Tag>
-		<English>There is nothing to unload.</English>
-		<Portuguese>There is nothing to unload.</Portuguese>
+		<English>The hold is empty</English>
+		<Portuguese>The hold is empty</Portuguese>
 		<French>Il n'y a rien à décharger.</French>
 		<German>Es gibt nichts auszuladen.</German>
-		<Italian>There is nothing to unload.</Italian>
-		<Spanish>There is nothing to unload.</Spanish>
-		<Russian>There is nothing to unload.</Russian>
-		<Hungarian>There is nothing to unload.</Hungarian>
+		<Italian>The hold is empty</Italian>
+		<Spanish>The hold is empty</Spanish>
+		<Russian>The hold is empty</Russian>
+		<Hungarian>The hold is empty</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_AUTOMATE_HELP</Tag>
-		<English>Moves goods between your colonies by itself, along its transport routes if it has any. It sets off at once if it has moves left.</English>
-		<Portuguese>Moves goods between your colonies by itself, along its transport routes if it has any. It sets off at once if it has moves left.</Portuguese>
+		<English>Carry goods between our colonies</English>
+		<Portuguese>Carry goods between our colonies</Portuguese>
 		<French>Transporte seul les marchandises entre vos colonies, selon ses routes de transport s'il en a. Il part aussitôt s'il lui reste des mouvements.</French>
 		<German>Bringt selbstständig Waren zwischen den Kolonien, auf seinen Transportrouten, falls es welche hat. Es bricht sofort auf, wenn es noch Bewegungspunkte hat.</German>
-		<Italian>Moves goods between your colonies by itself, along its transport routes if it has any. It sets off at once if it has moves left.</Italian>
-		<Spanish>Moves goods between your colonies by itself, along its transport routes if it has any. It sets off at once if it has moves left.</Spanish>
-		<Russian>Moves goods between your colonies by itself, along its transport routes if it has any. It sets off at once if it has moves left.</Russian>
-		<Hungarian>Moves goods between your colonies by itself, along its transport routes if it has any. It sets off at once if it has moves left.</Hungarian>
+		<Italian>Carry goods between our colonies</Italian>
+		<Spanish>Carry goods between our colonies</Spanish>
+		<Russian>Carry goods between our colonies</Russian>
+		<Hungarian>Carry goods between our colonies</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_SAIL_HELP</Tag>
-		<English>Sets sail at once if it has moves left, otherwise next turn.</English>
-		<Portuguese>Sets sail at once if it has moves left, otherwise next turn.</Portuguese>
+		<English>Set sail</English>
+		<Portuguese>Set sail</Portuguese>
 		<French>Prend la mer aussitôt s'il lui reste des mouvements, sinon au prochain tour.</French>
 		<German>Sticht sofort in See, wenn es noch Bewegungspunkte hat, sonst in der nächsten Runde.</German>
-		<Italian>Sets sail at once if it has moves left, otherwise next turn.</Italian>
-		<Spanish>Sets sail at once if it has moves left, otherwise next turn.</Spanish>
-		<Russian>Sets sail at once if it has moves left, otherwise next turn.</Russian>
-		<Hungarian>Sets sail at once if it has moves left, otherwise next turn.</Hungarian>
+		<Italian>Set sail</Italian>
+		<Spanish>Set sail</Spanish>
+		<Russian>Set sail</Russian>
+		<Hungarian>Set sail</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_ACTIVE_HELP</Tag>
-		<English>[COLOR_YELLOW]This order is active.[COLOR_REVERT] Click again to cancel it.</English>
-		<Portuguese>[COLOR_YELLOW]This order is active.[COLOR_REVERT] Click again to cancel it.</Portuguese>
+		<English>[COLOR_YELLOW]Under orders[COLOR_REVERT]</English>
+		<Portuguese>[COLOR_YELLOW]Under orders[COLOR_REVERT]</Portuguese>
 		<French>[COLOR_YELLOW]Cet ordre est actif.[COLOR_REVERT] Cliquez encore pour l'annuler.</French>
 		<German>[COLOR_YELLOW]Dieser Befehl ist aktiv.[COLOR_REVERT] Nochmals klicken, um ihn aufzuheben.</German>
-		<Italian>[COLOR_YELLOW]This order is active.[COLOR_REVERT] Click again to cancel it.</Italian>
-		<Spanish>[COLOR_YELLOW]This order is active.[COLOR_REVERT] Click again to cancel it.</Spanish>
-		<Russian>[COLOR_YELLOW]This order is active.[COLOR_REVERT] Click again to cancel it.</Russian>
-		<Hungarian>[COLOR_YELLOW]This order is active.[COLOR_REVERT] Click again to cancel it.</Hungarian>
+		<Italian>[COLOR_YELLOW]Under orders[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_YELLOW]Under orders[COLOR_REVERT]</Spanish>
+		<Russian>[COLOR_YELLOW]Under orders[COLOR_REVERT]</Russian>
+		<Hungarian>[COLOR_YELLOW]Under orders[COLOR_REVERT]</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_LEAVING</Tag>
@@ -2111,18 +2111,18 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_NONE</Tag>
-		<English>No ships or wagons are here.</English>
-		<Portuguese>No ships or wagons are here.</Portuguese>
+		<English>No ship or wagon lies here.</English>
+		<Portuguese>No ship or wagon lies here.</Portuguese>
 		<French>Aucun navire ni chariot ici.</French>
 		<German>Hier sind keine Schiffe oder Wagen.</German>
-		<Italian>No ships or wagons are here.</Italian>
-		<Spanish>No ships or wagons are here.</Spanish>
-		<Russian>No ships or wagons are here.</Russian>
-		<Hungarian>No ships or wagons are here.</Hungarian>
+		<Italian>No ship or wagon lies here.</Italian>
+		<Spanish>No ship or wagon lies here.</Spanish>
+		<Russian>No ship or wagon lies here.</Russian>
+		<Hungarian>No ship or wagon lies here.</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_SURVIVED</Tag>
-		<English>Your %s1_Unit was beaten by a %s2_Unit and only just got away. It needs repairs</English>
+		<English>Our %s1_Unit was beaten by a %s2_Unit and barely escaped.</English>
 		<French>Votre %s1_Unit a été battu par un %s2_Unit et s'en est sorti de justesse. Il doit être réparé</French>
 		<German>Deine Einheit %s1_Unit wurde von %s2_Unit geschlagen und ist nur knapp entkommen. Sie muss repariert werden</German>
 		<Italian>La tua unità %s1_Unit è stata battuta da %s2_Unit ed è sfuggita per un soffio. Deve essere riparata</Italian>
@@ -2133,7 +2133,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CARGO_TAKEN</Tag>
-		<English>Your %s1_Unit took %d2 %s3 from a %s4_Unit</English>
+		<English>Our %s1_Unit took %d2 %s3 from a %s4_Unit.</English>
 		<French>Votre %s1_Unit a pris %d2 %s3 à un %s4_Unit</French>
 		<German>Deine Einheit %s1_Unit hat %d2 %s3 von %s4_Unit erbeutet</German>
 		<Italian>La tua unità %s1_Unit ha preso %d2 %s3 da %s4_Unit</Italian>
@@ -2144,7 +2144,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CARGO_LOST</Tag>
-		<English>A %s1_Unit took %d2 %s3 from your %s4_Unit</English>
+		<English>A %s1_Unit took %d2 %s3 from our %s4_Unit.</English>
 		<French>Un %s1_Unit a pris %d2 %s3 à votre %s4_Unit</French>
 		<German>%s1_Unit hat %d2 %s3 von deiner Einheit %s4_Unit erbeutet</German>
 		<Italian>%s1_Unit ha preso %d2 %s3 dalla tua unità %s4_Unit</Italian>
@@ -2395,35 +2395,35 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_ATTACK</Tag>
-		<English>%D1%% when it attacks</English>
+		<English>%D1%% attack</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_SHOT</Tag>
-		<English>the enemy loses %d1%% health before its attack</English>
+		<English>enemy loses %d1%% health before the attack</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_ESCAPE</Tag>
-		<English>%d1%% chance to get away when its attack fails</English>
+		<English>%d1%% chance to withdraw</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_VOLLEY</Tag>
-		<English>attackers lose %d1%% health before the fight</English>
+		<English>attackers lose %d1%% health</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_VOLLEY_CAVALRY</Tag>
-		<English>attacking cavalry loses %d1%% health before the fight</English>
+		<English>attacking cavalry loses %d1%% health</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_RELOAD</Tag>
-		<English>then it has to reload</English>
+		<English>then reloads</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_TRAP</Tag>
-		<English>an enemy who comes next to it loses %d1%% health</English>
+		<English>passing enemies lose %d1%% health</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_STOP</Tag>
-		<English>and cannot move on</English>
+		<English>and are halted</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_CAVALRY</Tag>
@@ -2439,7 +2439,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_SHARE</Tag>
-		<English>for everybody on the plot</English>
+		<English>for the whole stack</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_HEAL</Tag>
@@ -2447,7 +2447,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_FX_NONE</Tag>
-		<English>no effect yet</English>
+		<English>none yet</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_NOW</Tag>
@@ -2463,31 +2463,31 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_LOOP</Tag>
-		<English>[ICON_BULLET]After phase %d1 it goes on with phase %d2.</English>
+		<English>[ICON_BULLET]From phase %d1 back to phase %d2</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_COVER</Tag>
-		<English>[ICON_BULLET]Only works in forest, jungle or swamp.</English>
+		<English>[ICON_BULLET]Only in forest, jungle or swamp</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_OUTDATED</Tag>
-		<English>[COLOR_WARNING_TEXT]Outdated: only %d1%% of its strength is left[COLOR_REVERT]</English>
+		<English>[COLOR_WARNING_TEXT]Outdated: %d1%% strength[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_STOPPED</Tag>
-		<English>It is surrounded and cannot move on this turn.</English>
+		<English>Surrounded</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_INVENTED</Tag>
-		<English>A new tactic is known: %s1</English>
+		<English>A new way of war: %s1</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_INVENTED_OLD</Tag>
-		<English>A new tactic is known: %s1. Getting outdated: %s2</English>
+		<English>A new way of war: %s1. The day of the %s2 is passing.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_COMBAT_SHOT</Tag>
-		<English>Shots before the attack: defender loses %d1%% health</English>
+		<English>First shots: defender loses %d1%% health</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_DIG_IN</Tag>
@@ -2547,11 +2547,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OVERHAUL_HELP</Tag>
-		<English>[ICON_BULLET]The hull is at %d1%%, and repairs cannot bring the health above that. An overhaul brings it back to 100%%.[NEWLINE][ICON_BULLET]Costs %d2 gold and %d3 lumber[NEWLINE][ICON_BULLET]The ship cannot leave for %d4 turns</English>
+		<English>[ICON_BULLET]Hull: %d1%%[NEWLINE][ICON_BULLET]%d2[ICON_GOLD] and %d3 lumber[NEWLINE][ICON_BULLET]%d4 turns in the dock</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OVERHAUL_EUROPE_HELP</Tag>
-		<English>[ICON_BULLET]The hull is at %d1%%, and repairs cannot bring the health above that. An overhaul brings it back to 100%%.[NEWLINE][ICON_BULLET]Costs %d2 gold[NEWLINE][ICON_BULLET]The ship cannot leave for %d3 turns</English>
+		<English>[ICON_BULLET]Hull: %d1%%[NEWLINE][ICON_BULLET]%d2[ICON_GOLD][NEWLINE][ICON_BULLET]%d3 turns in the dock</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HULL</Tag>
@@ -2559,15 +2559,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HULL_WORN</Tag>
-		<English>[COLOR_WARNING_TEXT]Too worn to cross the ocean: needs an overhaul[COLOR_REVERT] (in a settlement with a drydock or shipyard)</English>
+		<English>[COLOR_WARNING_TEXT]Too worn to cross the ocean[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HULL_MESSAGE</Tag>
-		<English>The hull of your %s1_unit is down to %d2%%. Have it overhauled in Europe or in a settlement with a drydock or shipyard, before it can no longer cross the ocean.</English>
+		<English>The hull of our %s1_unit is rotting (%d2%%). She is due for an overhaul.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OVERHAUL_DONE</Tag>
-		<English>Your %s1_unit is being overhauled. It can leave in %d2 turns.</English>
+		<English>Our %s1_unit lies in the dock for %d2 turns.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FATHER_RIVALS_ON</Tag>
@@ -2579,7 +2579,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FATHER_RIVALS_HELP</Tag>
-		<English>Shows how many points the other nations have, as flags on the point lines. Only nations you have met.</English>
+		<English>The standing of the nations we have met</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_BUTTON</Tag>
@@ -2587,43 +2587,43 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_HELP</Tag>
-		<English>Click to pay your soldiers.[NEWLINE]%d1 soldiers cost %d2[ICON_GOLD] a turn. This bill only comes up when a larger sum is owed. It has been waiting for %d3 turns.[NEWLINE]After %d4 turns without pay wounded soldiers no longer heal, after %d5 turns they all fight worse, up to 40%% weaker.[NEWLINE]If the gold is not enough for all, those who have waited longest are paid first. Armed colonists and militia cost less than professional soldiers. Town guards and scouts cost nothing.</English>
+		<English>[ICON_BULLET]Soldiers: %d1, %d2[ICON_GOLD] a turn[NEWLINE][ICON_BULLET]Unpaid for %d3 turns</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_DONE</Tag>
-		<English>%d1 soldiers got their pay: %d2[ICON_GOLD].</English>
+		<English>%d1 soldiers received their pay: %d2[ICON_GOLD].</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_PARTLY</Tag>
-		<English>%d1 soldiers got their pay: %d2[ICON_GOLD]. There was not enough gold for the others, who are still owed %d3[ICON_GOLD].</English>
+		<English>%d1 soldiers received their pay: %d2[ICON_GOLD]. The rest are still owed %d3[ICON_GOLD].</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_NO_GOLD</Tag>
-		<English>There is not enough gold to pay a single soldier.</English>
+		<English>The treasury cannot pay a single soldier.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_WARNING</Tag>
-		<English>Your soldiers are grumbling: they are owed %d1[ICON_GOLD]. In %d2 turns the wounded will no longer heal.</English>
+		<English>The soldiers grumble over their pay: %d1[ICON_GOLD].</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_NO_HEAL</Tag>
-		<English>Your soldiers have waited too long for their pay, and their wounds no longer heal. They are owed %d1[ICON_GOLD].</English>
+		<English>The unpaid wounded go untended. We owe the soldiers %d1[ICON_GOLD].</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_WEAK</Tag>
-		<English>Your unpaid soldiers have lost heart and fight worse every turn. They are owed %d1[ICON_GOLD].</English>
+		<English>The unpaid soldiers are losing heart. We owe them %d1[ICON_GOLD].</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_UNIT</Tag>
-		<English>Soldier's pay: %d1[ICON_GOLD] a turn</English>
+		<English>Pay: %d1[ICON_GOLD]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_UNIT_OWED</Tag>
-		<English>Soldier's pay: %d1[ICON_GOLD] a turn, owed %d2[ICON_GOLD]</English>
+		<English>Pay: %d1[ICON_GOLD], owed %d2[ICON_GOLD]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PAY_UNIT_NO_HEAL</Tag>
-		<English>[COLOR_WARNING_TEXT]Does not heal until paid[COLOR_REVERT]</English>
+		<English>[COLOR_WARNING_TEXT]Untended until paid[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_HEADER</Tag>
@@ -2635,27 +2635,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_MOOD_GOOD</Tag>
-		<English> [COLOR_POSITIVE_TEXT]pleased: +%d1%% of what they make, %d2 more turns[COLOR_REVERT]</English>
+		<English> [COLOR_POSITIVE_TEXT]content: +%d1%%, %d2 turns[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_MOOD_BAD</Tag>
-		<English> [COLOR_WARNING_TEXT]sulking: -%d1%% of what they make, %d2 more turns[COLOR_REVERT]</English>
+		<English> [COLOR_WARNING_TEXT]sullen: -%d1%%, %d2 turns[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_MOOD_ANGRY</Tag>
-		<English> [COLOR_NEGATIVE_TEXT]furious: -%d1%% of what they make, %d2 more turns[COLOR_REVERT]</English>
+		<English> [COLOR_NEGATIVE_TEXT]furious: -%d1%%, %d2 turns[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_MIXED</Tag>
-		<English>A mixed colony without a leading group: +%d1%% culture</English>
+		<English>A colony of many peoples: +%d1%% culture</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_NO_MAJORITY</Tag>
-		<English>No bonus: a group needs %d1 people, a third of the colony, and to be the largest</English>
+		<English>No people leads here</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_PROMISED</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Promised to the %s1: %s2, %d3 turns left[COLOR_REVERT]</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Promised to the %s1: %s2, %d3 turns[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_TITLE</Tag>
@@ -2663,39 +2663,39 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_WANTS</Tag>
-		<English>The %s1 want this building: %s2[NEWLINE]They are %d3 people. Main work: %s4</English>
+		<English>The %s1 among us wish for this building: %s2</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_RULES</Tag>
-		<English>This changes only what the people of that group make themselves:[NEWLINE][ICON_BULLET]Promise kept: +%d1%% for %d2 turns[NEWLINE][ICON_BULLET]Refused: -%d3%% for %d4 turns[NEWLINE][ICON_BULLET]Promise broken: -%d5%% for %d6 turns, and somebody may leave</English>
+		<English>[ICON_BULLET]Granted: +%d1%% work for %d2 turns[NEWLINE][ICON_BULLET]Refused: -%d3%% for %d4 turns[NEWLINE][ICON_BULLET]Word broken: -%d5%% for %d6 turns</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_PROMISE</Tag>
-		<English>Promise the %s1: %s2 (about %d3 turns to build)</English>
+		<English>Give the %s1 our word (%d3 turns)</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_REFUSE</Tag>
-		<English>Promise nothing</English>
+		<English>We can promise nothing</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_KEPT</Tag>
-		<English>The %s1 of %s2 got what you promised (%s3). They are pleased and work harder.</English>
+		<English>We kept our word to the %s1 of %s2 (%s3). They work with a will.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_BROKEN</Tag>
-		<English>You broke your promise to the %s1 of %s2 (%s3). They are furious and work less.</English>
+		<English>We broke our word to the %s1 of %s2 (%s3). They are furious.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_WAITING</Tag>
-		<English>The %s1 of %s2 are still waiting for what you promised: %s3. %d4 turns are left.</English>
+		<English>The %s1 of %s2 await what we promised: %s3 (%d4 turns).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_LEFT</Tag>
-		<English>%s1 has had enough of %s2 and moved to %s3.</English>
+		<English>%s1 has forsaken %s2 for %s3.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_YIELD</Tag>
-		<English>[ICON_BULLET]%D1%%%F2 from the heritage and character of the people</English>
+		<English>[ICON_BULLET]%D1%%%F2 from heritage and character</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_NO_WORK</Tag>
@@ -2703,19 +2703,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_LOYALIST</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Loyalist[COLOR_REVERT] (for church and king): likes a colony of %d1 or more with a church</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Loyalist[COLOR_REVERT], for church and king</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_PATRIOT</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Patriot[COLOR_REVERT] (for the church, against the king): likes a colony with a town hall</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Patriot[COLOR_REVERT], for the church, against the king</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_NONCONFORMIST</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Nonconformist[COLOR_REVERT] (against the church, for the king): likes a colony where another group leads, or none does</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Nonconformist[COLOR_REVERT], for the king, against the church</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_SEPARATIST</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Separatist[COLOR_REVERT] (against church and king): likes a colony of %d1 or fewer without a church</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Separatist[COLOR_REVERT], against church and king</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_LOYALISTS</Tag>
@@ -2735,7 +2735,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_CONTENT</Tag>
-		<English> [COLOR_POSITIVE_TEXT](content here: makes 1 more)[COLOR_REVERT]</English>
+		<English> [COLOR_POSITIVE_TEXT](content: +1)[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_COUNT</Tag>
@@ -2747,31 +2747,31 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CLAN_BEGINS</Tag>
-		<English>%s1 is now the clan town of the %s2. Their leader: %s3</English>
+		<English>%s1 has become a clan town of the %s2, led by %s3.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CLAN_ENDS</Tag>
-		<English>%s1 is no longer a clan town of the %s2: nobody leads them there any more, or they are no longer the leading group.</English>
+		<English>%s1 is no longer a clan town of the %s2.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CLAN_DRIFT</Tag>
-		<English>%s1 does not feel at home among the %s2 of %s3 and moved to %s4. (Colonists locked to their work stay.)</English>
+		<English>%s1 felt a stranger among the %s2 of %s3 and has left for %s4.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CLAN_RULES</Tag>
-		<English>[ICON_BULLET]The %s1 are a clan here: for them all of this counts %d2%% more</English>
+		<English>[ICON_BULLET]Clan of the %s1: +%d2%%</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CLAN_LEADS</Tag>
-		<English>[COLOR_POSITIVE_TEXT]Leads the clan of the %s1 here[COLOR_REVERT]</English>
+		<English>[COLOR_POSITIVE_TEXT]Leader of the %s1 here[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CLAN_CITY</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Clan town[COLOR_REVERT] led by %s2: their bonus is %d3%% larger and more %s1 come from across the sea. Others move away to colonies with more of their own people, unless they are locked to their work.</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Clan town[COLOR_REVERT] of the %s1, led by %s2: +%d3%%</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_CLANNISH</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Clannish[COLOR_REVERT] (own people before church and king): likes a colony where their own people are the leading group, and makes it a clan town</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Clannish[COLOR_REVERT], own people before church and king</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_CLANNISHS</Tag>
@@ -2779,7 +2779,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CHARACTER_OUTGROWN</Tag>
-		<English>%s1 has grown too large for its Separatists (%d2). They would like a new, small colony.</English>
+		<English>%s1 has grown too large for its Separatists (%d2).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_SVEALANNING</Tag>
@@ -2863,19 +2863,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_CHEAP</Tag>
-		<English>[ICON_BULLET]As a soldier %d1[ICON_GOLD] less pay</English>
+		<English>[ICON_BULLET]%d1[ICON_GOLD] less pay as a soldier</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_TRADE</Tag>
-		<English>+%d1%% gold from the domestic market</English>
+		<English>+%d1%% gold from the market</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_LEADING</Tag>
-		<English>The %s1 are the leading group: %s2</English>
+		<English>The %s1 lead here: %s2</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_WAVE</Tag>
-		<English>These years most of those who leave for the colonies are %s1.</English>
+		<English>Many %s1 are leaving the old country for the colonies.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>USER_DIPLO_KING_DELAY_GOLD_1</Tag>
@@ -2895,27 +2895,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROWN_HELP</Tag>
-		<English>Click to send the King the %d1[ICON_GOLD] you promised.[NEWLINE]After %d2 more [NUM2:turn:turns] he takes it himself, and that counts as paying: your maximum tax rate decreases.[NEWLINE]If you do not have enough then, he takes all the gold you have, your maximum tax rate rises by %d3, and he is angrier than if you had refused.[NEWLINE]He asks for no more gold until this is settled.</English>
+		<English>Send the King the %d1[ICON_GOLD] we promised.[NEWLINE][ICON_BULLET]He collects in %d2 [NUM2:turn:turns][NEWLINE][ICON_BULLET]If we fail him: maximum tax rate +%d3</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROWN_PAID</Tag>
-		<English>You sent the King the %d1[ICON_GOLD] you promised. Your maximum tax rate decreases.</English>
+		<English>We have sent the King the %d1[ICON_GOLD] we promised. He lowers our maximum tax rate.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROWN_TAKEN</Tag>
-		<English>The King collected the %d1[ICON_GOLD] you promised. Your maximum tax rate decreases.</English>
+		<English>The King has collected the %d1[ICON_GOLD] we promised. He lowers our maximum tax rate.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROWN_NO_GOLD</Tag>
-		<English>You need %d1[ICON_GOLD] more to pay the King. You have %d2 [NUM2:turn:turns] left.</English>
+		<English>We lack %d1[ICON_GOLD] to pay the King, who will wait %d2 [NUM2:turn:turns] more.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROWN_WARNING</Tag>
-		<English>The King expects the %d1[ICON_GOLD] you promised in %d2 turns.</English>
+		<English>In %d2 turns the King expects the %d1[ICON_GOLD] we promised.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_CROWN_BROKEN</Tag>
-		<English>You promised the King %d1[ICON_GOLD] and did not have it. He took the %d2[ICON_GOLD] you had, your maximum tax rate rises by %d3, and he is furious.</English>
+		<English>We promised the King %d1[ICON_GOLD] and failed him. He has seized %d2[ICON_GOLD] and raised our maximum tax rate by %d3.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SUPPLIES_USED</Tag>
@@ -2923,11 +2923,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EXPEDITION_SUPPLIES_USED</Tag>
-		<English>Expedition supplies handed out: %d1 more expedition points, %d2 in all.</English>
+		<English>The expedition is supplied: +%d1, %d2 in all.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMMAND_USE_EXPEDITION_SUPPLIES_HELP</Tag>
-		<English>Hand out the supplies: your nation gets expedition points for exploring at once. Works anywhere in the New World, also aboard a ship. No colony is needed.</English>
+		<English>Supply an expedition into the unknown.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SERMON</Tag>
@@ -2935,11 +2935,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SERMON_HELP</Tag>
-		<English>The whole colony comes to listen: %d1%F2 at once, and %d3%% more%F2 for %d4 turns after. Nobody builds anything today.</English>
+		<English>[ICON_BULLET]%d1%F2 at once[NEWLINE][ICON_BULLET]+%d3%%%F2 for %d4 turns[NEWLINE][ICON_BULLET]No building this day</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SERMON_DONE</Tag>
-		<English>%s1_unit holds an inspired sermon in %s2_city: %d3%F4! Nobody builds anything there today.</English>
+		<English>Our %s1_unit holds an inspired sermon in %s2_city: %d3%F4. All work rests.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SERMON_YIELD</Tag>
@@ -2947,15 +2947,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FIREBRAND</Tag>
-		<English>The preaching of our %s1_unit in %s2_city has caught fire! Take them out of the colony and send them from town to town: for %d3 turns they can hold an Inspired Sermon in each one.</English>
+		<English>The preaching of our %s1_unit in %s2_city has caught fire! For %d3 turns the towns will flock to hear it.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FIREBRAND_HELP</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Firebrand[COLOR_REVERT]: %d1 more turns to hold an Inspired Sermon in every colony, +1 movement</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Firebrand[COLOR_REVERT]: %d1 turns</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FIREBRAND_OVER</Tag>
-		<English>The fire of our %s1_unit has burned out. They are an ordinary preacher again.</English>
+		<English>The fire of our %s1_unit has burned out.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREAT</Tag>
@@ -2963,11 +2963,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREAT_HELP</Tag>
-		<English>The health of the colony goes from %d1 to %d2. People who are ill or weak: %d3 (the ill are cured, the weak get better). Costs %d4 gold.</English>
+		<English>[ICON_BULLET]Health: %d1 to %d2[NEWLINE][ICON_BULLET]Sick and weak: %d3[NEWLINE][ICON_BULLET]%d4[ICON_GOLD]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREAT_DONE</Tag>
-		<English>%s1_unit treated %s2_city: health +%d3, now %d4. People who got help: %d5</English>
+		<English>Our %s1_unit has tended the sick of %s2_city: health +%d3, now %d4.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREAT_NO_GOLD</Tag>
@@ -2975,11 +2975,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_DOCTOR_RESTS</Tag>
-		<English>The doctor has to rest for %d1 more turns before treating a colony again</English>
+		<English>The doctor rests for %d1 turns</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_VISIT_WAIT</Tag>
-		<English>[COLOR_WARNING_TEXT]%s1_city has to wait %d2 more turns[COLOR_REVERT]</English>
+		<English>[COLOR_WARNING_TEXT]Too soon for %s1_city: %d2 turns[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_ACO_Unresolved</Tag>
@@ -2987,11 +2987,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FOUGHT_THIS_TURN</Tag>
-		<English>[COLOR_WARNING_TEXT]Attacked this turn: keeps this profession until the next turn[COLOR_REVERT]</English>
+		<English>[COLOR_WARNING_TEXT]Has fought this turn[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_NO_MOVES_TO_JOIN</Tag>
-		<English>[COLOR_WARNING_TEXT]Needs movement left to join the colony[COLOR_REVERT]</English>
+		<English>[COLOR_WARNING_TEXT]Too weary to join the colony this turn[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RIVER_CURRENT</Tag>
@@ -3015,27 +3015,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OFFER_SELLS</Tag>
-		<English>%s1 has more %s2 than it can use. A ship that comes to %s3 within %d4 turns can buy %d5 for about %d6 gold. Europe pays %d7 for that.</English>
+		<English>%s1 has %s2 to spare in %s3: %d5 for %d6[ICON_GOLD], within %d4 turns.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OFFER_BUYS</Tag>
-		<English>%s1 is short of %s2. A ship that brings %d5 to %s3 within %d4 turns gets about %d6 gold for it. Europe pays %d7.</English>
+		<English>%s1 is in want of %s2 in %s3: %d6[ICON_GOLD] for %d5, within %d4 turns.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OFFER_SELLS_SHORT</Tag>
-		<English>[COLOR_POSITIVE_TEXT]%s1 sells %d5 %s2 in %s3 for about %d6 gold[COLOR_REVERT] (Europe pays %d7, %d4 turns left)</English>
+		<English>[COLOR_POSITIVE_TEXT]For sale in %s3 (%s1): %d5 for %d6[ICON_GOLD][COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OFFER_BUYS_SHORT</Tag>
-		<English>[COLOR_POSITIVE_TEXT]%s1 buys %d5 %s2 in %s3 for about %d6 gold[COLOR_REVERT] (Europe pays %d7, %d4 turns left)</English>
+		<English>[COLOR_POSITIVE_TEXT]Wanted in %s3 (%s1): %d6[ICON_GOLD] for %d5[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OFFER_SELLS_OVER</Tag>
-		<English>%s1 no longer sells its %s2 cheaply in %s3.</English>
+		<English>%s1 has no more %s2 to spare in %s3.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OFFER_BUYS_OVER</Tag>
-		<English>%s1 no longer pays extra for %s2 in %s3.</English>
+		<English>%s1 is no longer in want of %s2 in %s3.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_GUILD</Tag>
@@ -3051,7 +3051,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_HELP</Tag>
-		<English>Drag a colonist from the dock here to learn a trade for some gold. Some turns later an expert waits on the dock. Converted natives pay half.[NEWLINE]%d1 of %d2 places taken</English>
+		<English>Here a colonist may learn a trade.[NEWLINE]%d1 of %d2 places taken</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH</Tag>
@@ -3059,11 +3059,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_HELP</Tag>
-		<English>Drag a colonist from the dock here to be trained for the church for some gold. Some turns later a clergyman or a missionary waits on the dock. Converted natives pay half.[NEWLINE]%d1 of %d2 places taken</English>
+		<English>Here a colonist may enter the service of the church.[NEWLINE]%d1 of %d2 places taken</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_PLACES</Tag>
-		<English>%d1 of %d2 places are taken.</English>
+		<English>%d1 of %d2 places taken</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_STUDENT</Tag>
@@ -3071,11 +3071,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_FULL</Tag>
-		<English>There is no free place now.</English>
+		<English>Every place is taken.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_NOBODY</Tag>
-		<English>Nobody on the dock can study. Free colonists, servants, criminals and converted natives can.</English>
+		<English>No one on the dock can study.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_WHO</Tag>
@@ -3087,7 +3087,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_EXPENSIVE</Tag>
-		<English>%d1 more [NUM1:subject costs:subjects cost] more gold than you have (%d2 or more).</English>
+		<English>Beyond our means: %d1 more, from %d2[ICON_GOLD]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_SUBJECT</Tag>
@@ -3099,23 +3099,23 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_KING</Tag>
-		<English>The king wants to see the natives civilized: send a converted native to the %s1 or the Seminary in Europe within %d2 [NUM2:turn:turns]. He gives %d3 to %d4[ICON_GOLD] and his goodwill when the studies are done.</English>
+		<English>The King wishes to see the natives schooled. Send a convert to the %s1 or the Seminary within %d2 [NUM2:turn:turns], and he will reward us with %d3 to %d4[ICON_GOLD].</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_TOWN</Tag>
-		<English>The %s1 of %s2 want to see the natives civilized: send a converted native to the %s3 or the Seminary in Europe within %d4 [NUM4:turn:turns]. They give %d5 to %d6[ICON_GOLD] and work with a will for a while when the studies are done.</English>
+		<English>The %s1 of %s2 wish to see the natives schooled. Send a convert to the %s3 or the Seminary within %d4 [NUM4:turn:turns], and they will give %d5 to %d6[ICON_GOLD].</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_BEGUN</Tag>
-		<English>A converted native is studying, as you were asked.</English>
+		<English>A convert has gone to study, as was asked of us.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_WISH_OVER</Tag>
-		<English>Nobody asks any more for a converted native to be sent to school in Europe.</English>
+		<English>The wish to see a convert schooled is forgotten.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_THANKS_KING</Tag>
-		<English>The king is pleased with the schooled native. He gives you %d1[ICON_GOLD] and thinks better of you.</English>
+		<English>The King is pleased with the schooled native and sends us %d1[ICON_GOLD].</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_THANKS_TOWN</Tag>
@@ -3147,15 +3147,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_DIET_MISSING</Tag>
-		<English>Too little of: %s1 (%d2 needed; every 2 kinds give 1 health)</English>
+		<English>Wanting: %s1 (%d2 each)</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FEVER</Tag>
-		<English>[COLOR_WARNING_TEXT]Swamp fever = %d1%F2[COLOR_REVERT] (%d3 more [NUM3:turn:turns]). A Healer at work halves the time, a visiting Doctor ends it at once</English>
+		<English>[COLOR_WARNING_TEXT]Swamp fever = %d1%F2[COLOR_REVERT] (%d3 [NUM3:turn:turns])</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FEVER_RISK</Tag>
-		<English>Marsh and swamp plots around: %d1. Fever can break out; a varied diet makes it rarer, and so does draining them</English>
+		<English>Unwholesome marshes nearby: %d1</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FEVER_MAP</Tag>
@@ -3163,19 +3163,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FEVER_BEGINS</Tag>
-		<English>Swamp fever has broken out in %s1! It costs %d2 health each turn. A Healer at work there halves the time, and a Doctor who treats the colony ends it at once.</English>
+		<English>Swamp fever has broken out in %s1!</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FEVER_OVER</Tag>
-		<English>The swamp fever in %s1 is over.</English>
+		<English>The swamp fever has left %s1.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FEVER_CURED</Tag>
-		<English>The swamp fever is over.</English>
+		<English>The swamp fever is broken.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FEVER_TREAT</Tag>
-		<English>Ends the swamp fever.</English>
+		<English>Breaks the swamp fever</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SEPARATIST_COMMUNITY</Tag>
@@ -3231,7 +3231,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OUTPOST_NO_WAY</Tag>
-		<English>A cart with %d1%F2 is ready in an outpost, but there is no way by land to any of our colonies. It waits for your orders.</English>
+		<English>A cart with %d1%F2 stands ready at an outpost, but no road leads home.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OUTPOST_ARRIVED</Tag>
@@ -3239,63 +3239,63 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OUTPOST_IN_TOWN</Tag>
-		<English>Worked by a colony now, so the outpost rests</English>
+		<English>At rest: the land is worked by a colony</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OUTPOST_EMPTY</Tag>
-		<English>Nobody lives here. With a colonist who stays: +%d1%F2 each turn</English>
+		<English>Deserted. With a colonist: +%d1%F2</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OUTPOST_RATE</Tag>
-		<English>Gathers %d1%F2 each turn</English>
+		<English>Gathers %d1%F2 a turn</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OUTPOST_STOCK</Tag>
-		<English>In stock: %d1%F3 (a cart leaves with %d2)</English>
+		<English>In store: %d1 of %d2%F3</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OUTPOST_HELD</Tag>
-		<English>The cart waits: enemies are near, or another cart is still here</English>
+		<English>The cart cannot leave yet</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_OUTPOST_BUILD</Tag>
-		<English>A colonist who stays here gathers %d1%F2 each turn, an expert more. Every %d3%F2 a cart sets out for your nearest colony.</English>
+		<English>[ICON_BULLET]+%d1%F2 a turn with a colonist</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS</Tag>
-		<English>Ask what the villagers see</English>
+		<English>Ask for tidings</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_HELP</Tag>
-		<English>The people of %s1 tell us what goes on within %d2 plots of their village until the turn is over.</English>
+		<English>The people of %s1 tell what goes on within %d2 plots of their village.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_PRICE</Tag>
-		<English>Costs %d1[ICON_GOLD]</English>
+		<English>%d1[ICON_GOLD]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_FREE</Tag>
-		<English>[COLOR_POSITIVE_TEXT]Free: our missionary or trader lives there[COLOR_REVERT]</English>
+		<English>[COLOR_POSITIVE_TEXT]One of our own lives among them[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_DISLIKE</Tag>
-		<English>[COLOR_NEGATIVE_TEXT]The %s1 dislike us and tell us nothing.[COLOR_REVERT]</English>
+		<English>[COLOR_NEGATIVE_TEXT]The %s1 turn their backs on us.[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_FRIEND</Tag>
-		<English>[COLOR_NEGATIVE_TEXT]The %s1 are friends of our enemy, %s2, and tell us nothing.[COLOR_REVERT]</English>
+		<English>[COLOR_NEGATIVE_TEXT]The %s1 are friends of our enemy, %s2.[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_DONE</Tag>
-		<English>They have told somebody already this turn.</English>
+		<English>They have already spoken this turn.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_ENEMIES</Tag>
-		<English>The people of %s1 have seen enemies near their village: %d2.</English>
+		<English>The people of %s1 have seen our enemies: %d2.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SCOUTS_QUIET</Tag>
-		<English>The people of %s1 have seen no enemies near their village.</English>
+		<English>The people of %s1 have seen no enemies.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_BUY_SHIPS</Tag>
@@ -3323,7 +3323,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_BUY_NO_GOLD</Tag>
-		<English>You do not have enough gold for this.</English>
+		<English>The treasury does not hold enough gold.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SKILLS</Tag>
@@ -3487,11 +3487,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_WAR_BEGINS</Tag>
-		<English>War in Europe: %s1. Less is produced, and the armies take weapons, horses and provisions.</English>
+		<English>War in Europe: %s1. The armies empty the warehouses.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_WAR_ENDS</Tag>
-		<English>Peace in Europe: %s1. The warehouses fill up again.</English>
+		<English>Peace in Europe: %s1 is over. The warehouses fill once more.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_WAR_THIRTY_YEARS</Tag>
@@ -3583,39 +3583,39 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_MISSING</Tag>
-		<English>You can't choose these right now:</English>
+		<English>Not within our means:</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_GOLD</Tag>
-		<English>costs %d1[ICON_GOLD], you have %d2</English>
+		<English>%d1[ICON_GOLD]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_STOCK</Tag>
-		<English>needs %d1 %s2, only %d3 for sale here</English>
+		<English>%d1 %s2, only %d3 to be had</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_HELP</Tag>
-		<English>Double click: change the profession</English>
+		<English>Change the profession</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_EUROPE_PROFESSION_BUTTON</Tag>
-		<English>Change the profession. The equipment is bought from the stock of this port, and what is given back is sold there.</English>
+		<English>Change the profession</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_FREE</Tag>
-		<English>A runaway %s1 was never found. After all these turns in the wild we must count this one as free.</English>
+		<English>A runaway %s1 was never found, and lives free in the wild.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_RETURNED</Tag>
-		<English>The %s3 of %s2 sent a runaway %s1 back to us.</English>
+		<English>The %s3 of %s2 have sent a runaway %s1 back to us.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_ADOPTED</Tag>
-		<English>A runaway %s1 reached %s2, and the %s3 have taken this one in.</English>
+		<English>A runaway %s1 has found refuge with the %s3 of %s2.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_REFUSED</Tag>
-		<English>The %s3 of %s2 will not give up the %s1. They did not like the question.</English>
+		<English>The %s3 of %s2 will not give up the %s1. Our asking has offended them.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_TITLE</Tag>
@@ -3623,27 +3623,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_BODY</Tag>
-		<English>A %s1 who ran away from us has reached %s2, and the %s3 have taken this one in. What do we do?</English>
+		<English>A %s1 who fled from us has found refuge with the %s3 of %s2.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_LET_STAY</Tag>
-		<English>Let this one live there in peace (+1 relations)</English>
+		<English>Let them live in peace (+1 relations)</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_ASK</Tag>
-		<English>Ask for this one back (%d1%% chance, -1 relations)</English>
+		<English>Demand their return (%d1%%, -1 relations)</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_HELP</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Runaway[COLOR_REVERT] from a %s1 colony (%d2 [NUM2:turn:turns] ago)</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Runaway[COLOR_REVERT] from a %s1 colony</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_CITY</Tag>
-		<English>Slaves and convicts, each turn: %s1%% run away, %s2%% revolt</English>
+		<English>Slaves and convicts: %s1%% flee, %s2%% revolt</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_RUNAWAY_CAUSES</Tag>
-		<English>[ICON_BULLET]%d1%% of the people are not free[NEWLINE][ICON_BULLET]Crime above the law: %d2[NEWLINE][ICON_BULLET]Soldiers here: %d3 (each makes it less likely)</English>
+		<English>[ICON_BULLET]In bondage: %d1%%[NEWLINE][ICON_BULLET]Lawlessness: %d2[NEWLINE][ICON_BULLET]Soldiers: %d3</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PORTERS</Tag>
@@ -3651,35 +3651,35 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PORTERS_LEAVE</Tag>
-		<English>The %s1 have set off with our %s2. They should reach %s3 in %d4 [NUM4:turn:turns].</English>
+		<English>The %s1 have set off with our %s2 for %s3 (%d4 [NUM4:turn:turns]).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PORTERS_ARRIVE</Tag>
-		<English>The %s1 porters brought our %s2 safely to %s3.</English>
+		<English>The %s1 porters have brought our %s2 safely to %s3.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PORTERS_STOLEN</Tag>
-		<English>The %s1 porters have betrayed us! Our %s2 never arrived, and they kept it.</English>
+		<English>The %s1 porters have betrayed us and carried off our %s2!</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PORTERS_KILLED</Tag>
-		<English>The %s1 porters have betrayed us! Our %s2 was killed on the way.</English>
+		<English>The %s1 porters have betrayed us! Our %s2 is dead.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PORTERS_NEAR</Tag>
-		<English>%s1 is so near that nobody needs porters.</English>
+		<English>%s1 is close at hand.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PORTERS_HELP</Tag>
-		<English>The %s1 take this unit to %s2, our settlement nearest to their border, for %d3[ICON_GOLD]. It is off the map for %d4 [NUM4:turn:turns] (to walk: %d5).</English>
+		<English>The %s1 will guide us to %s2: %d3[ICON_GOLD], %d4 [NUM4:turn:turns] (on foot %d5).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PORTERS_RISK</Tag>
-		<English>[COLOR_WARNING_TEXT]Risk that they rob or kill it: %d1%%[COLOR_REVERT] (the better our relations, the smaller)</English>
+		<English>[COLOR_WARNING_TEXT]Danger of betrayal: %d1%%[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_PORTERS_NO_GOLD</Tag>
-		<English>[COLOR_NEGATIVE_TEXT]We do not have enough gold.[COLOR_REVERT]</English>
+		<English>[COLOR_NEGATIVE_TEXT]The treasury does not hold enough gold.[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_BURY</Tag>
@@ -3691,39 +3691,39 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_BURY_HELP</Tag>
-		<English>It is worth %d1%% more every turn (at most %d2%% more). Only a buccaneer can dig it up, and a treasure map can show the place to others.</English>
+		<English>Hide it in the earth until a buccaneer digs it up.[NEWLINE][ICON_BULLET]+%d1%% a turn, up to %d2%%</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_BURIED</Tag>
-		<English>A treasure of %d1[ICON_GOLD] was buried here. Only a buccaneer can dig it up.</English>
+		<English>A treasure of %d1[ICON_GOLD] lies buried here.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_DUG</Tag>
-		<English>Our buccaneer dug up a treasure of %d1[ICON_GOLD]!</English>
+		<English>Our buccaneer has dug up a treasure of %d1[ICON_GOLD]!</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_GONE</Tag>
-		<English>Somebody was here before us: the buried treasure is gone!</English>
+		<English>An empty pit. The treasure is gone!</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_RUMOUR</Tag>
-		<English>They say in the taverns that somebody else has a map of a buried treasure that we know of.</English>
+		<English>In the taverns they whisper of a map to a treasure we know of.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_MAP</Tag>
-		<English>We have got hold of a treasure map! A treasure of about %d1[ICON_GOLD] is buried at the place marked on the map. Send a buccaneer to dig it up.</English>
+		<English>A treasure map has come into our hands! It tells of %d1[ICON_GOLD], buried where a buccaneer may find it.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SEA_PLACE</Tag>
-		<English>Name this place at sea</English>
+		<English>Name these waters</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SEA_PLACE_HELP</Tag>
-		<English>Gives the tile a name and a sign on the map. All your ships can then choose it in their list of destinations, also when they leave Europe, Africa or Port Royal.</English>
+		<English>Enter these waters on our charts, that our ships may find them.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SEA_PLACE_ASK</Tag>
-		<English>What is the name of this place at sea? Leave it empty to have no name here.</English>
+		<English>What shall these waters be called?</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SEA_PLACE_DEFAULT</Tag>
@@ -3735,27 +3735,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TREASURE_PLOT</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Buried treasure: %d1[ICON_GOLD][COLOR_REVERT] (+%d2%% since it was buried)</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Buried treasure: %d1[ICON_GOLD][COLOR_REVERT] (+%d2%%)</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LAND_CLAIM</Tag>
-		<English>[NEWLINE][NEWLINE]This town stands on land that was taken from the [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]. They are %s2 towards us, and they are waiting to see what we do.</English>
+		<English>[NEWLINE][NEWLINE]This town stands on land taken from the [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] (%s2).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LAND_IF_RAZED</Tag>
-		<English>[NEWLINE][ICON_BULLET]If we burn it, they get their land back and will like us better.</English>
+		<English>[NEWLINE][ICON_BULLET]Burn it, and they will thank us.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LAND_IF_KEPT</Tag>
-		<English>[NEWLINE][ICON_BULLET]If we keep it, they will hold it against us, though less than if we had taken the land ourselves. If they already hate us, it can mean war.</English>
+		<English>[NEWLINE][ICON_BULLET]Keep it, and they will hold it against us. It may come to war.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LAND_IF_KEPT_ALLY</Tag>
-		<English>[NEWLINE][ICON_BULLET]If we keep it, they will be disappointed, but as our allies they will not go to war over it.</English>
+		<English>[NEWLINE][ICON_BULLET]Keep it, and our allies will be disappointed.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LAND_TOO_EXPENSIVE</Tag>
-		<English>[NEWLINE][ICON_BULLET]They would accept %d1[ICON_GOLD] for the land, but we do not have that much.</English>
+		<English>[NEWLINE][ICON_BULLET]They ask %d1[ICON_GOLD] for the land, more than we have.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LAND_PAY</Tag>
@@ -3763,19 +3763,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LAND_FREED</Tag>
-		<English>The %s1 are glad that %s2 is gone and that their land is free again.</English>
+		<English>%s2 is gone, and the %s1 rejoice in the return of their land.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LAND_PAID</Tag>
-		<English>The %s1 accept %d3[ICON_GOLD] for the land of %s2. It is ours by right now.</English>
+		<English>The %s1 accept %d3[ICON_GOLD]. The land of %s2 is ours by right.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LAND_KEPT</Tag>
-		<English>The %s1 had hoped to get the land of %s2 back. They will remember that we kept it.</English>
+		<English>The %s1 will remember that we kept the land of %s2.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FATHER_LATER</Tag>
-		<English>Perhaps later. Ask again when we reach this point on the line the next time.</English>
+		<English>Perhaps later.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FATHER_NEVER</Tag>
@@ -3783,23 +3783,23 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FATHER_POSTPONED</Tag>
-		<English>Perhaps later (click to ask now)</English>
+		<English>Perhaps later</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FATHER_POSTPONED_HELP</Tag>
-		<English>You told this father "perhaps later". When you spend points on another father and then reach this point on the line again, you are asked again. Until then another nation can win this father over.[NEWLINE]Click to get the offer again right away.</English>
+		<English>The offer still stands.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_DONE</Tag>
-		<English>News from %s1: your %s2 there has thought of %s3.[NEWLINE][NEWLINE]Your colonies can now build: %s4. In the town where it was invented this goes %d5%% faster.</English>
+		<English>News from %s1: our %s2 has thought of %s3.[NEWLINE][NEWLINE]We can now build: %s4.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_RIVAL</Tag>
-		<English>News from another colony (%s1): they have thought of %s2 (%s3). Now that you know of it, your own people are more likely to find it too.</English>
+		<English>Word has reached us from %s1: they have thought of %s2 (%s3).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_INTRO</Tag>
-		<English>Your people invent better workshops by doing. The more of them work in a trade, the more they make and sell, the sooner it happens. Masters, workshops and schools in the same town help, and so do other nations who already know it. Before 1600 inventions are rare.</English>
+		<English>Where many hands work at a trade, new ways are found.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_LINE</Tag>
@@ -3807,15 +3807,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_REASONS</Tag>
-		<English>At work: %d1, of them masters: %d2, towns with a good workshop: %d3</English>
+		<English>At work: %d1, masters: %d2, workshops: %d3</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_NATIONS</Tag>
-		<English>Nations you have met who have it: %d1</English>
+		<English>Known to other nations: %d1</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_HARDLY</Tag>
-		<English>not likely yet</English>
+		<English>distant</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_POSSIBLE</Tag>
@@ -3827,23 +3827,23 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_SOON</Tag>
-		<English>very likely soon</English>
+		<English>close at hand</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_NOBODY</Tag>
-		<English>nobody works in this trade now</English>
+		<English>no one at work</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_NO_TRADE</Tag>
-		<English>No trade of yours has made a start yet. Put colonists to work in your workshops.</English>
+		<English>No trade has yet taken root among us.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_KNOWN</Tag>
-		<English>Already invented: %s1</English>
+		<English>Known: %s1</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_INVENTION_MISSING</Tag>
-		<English>[NEWLINE]Not invented yet: %s1</English>
+		<English>[NEWLINE]Not yet known: %s1</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_IDEA_SPICE_TRADERS_HALL</Tag>
@@ -3932,5 +3932,69 @@
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_MARKET_GOLD</Tag>
 		<English>[ICON_BULLET]Earned last turn: %d1[ICON_GOLD]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_SOLDIERS_PAY</Tag>
+		<English>Soldiers' Pay</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_SOLDIERS_PAY_PEDIA</Tag>
+		<English>[H1]SOLDIERS' PAY[\H1][PARAGRAPH:2]A soldier far from home fights for his bread as much as for his king. Many a colony learned how quickly an unpaid garrison forgets its oath.[PARAGRAPH:2][ICON_BULLET]Each soldier earns pay every turn. The sum gathers until it is worth settling, and only then does the bill appear on the main screen.[PARAGRAPH:1][ICON_BULLET]Foot soldiers earn 2[ICON_GOLD] a turn, horsemen and gunners 3, and the finest regiments 4. Colonists under arms earn 1. Town guards and scouts serve without pay.[PARAGRAPH:1][ICON_BULLET]Once the bill has waited 10 turns, wounded soldiers no longer heal. After 15 turns all unpaid soldiers fight worse, down to 40%% below their strength.[PARAGRAPH:1][ICON_BULLET]If the treasury cannot pay everyone, those who have waited longest are paid first.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_HERITAGE</Tag>
+		<English>Heritage and Character</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_HERITAGE_PEDIA</Tag>
+		<English>[H1]HERITAGE AND CHARACTER[\H1][PARAGRAPH:2]The settlers brought their home provinces with them: their speech, their saints and their quarrels. A Finn and a Scanian were subjects of one crown and little else.[PARAGRAPH:2][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Swedish[COLOR_REVERT] colonists carry the heritage of their province. The largest group in a colony leads it if it has 3 people and a third of the population, and the colony then gains from its skills.[PARAGRAPH:1][ICON_BULLET]A group may ask for a building. If we keep our word its people make 15%% more for 30 turns. If we refuse they make 10%% less for 10 turns, and if we break our word 20%% less for 20 turns, and one of them may leave.[PARAGRAPH:1][ICON_BULLET][BOLD]Loyalists[\BOLD] are content in a colony of 10 or more with a church. [BOLD]Patriots[\BOLD] want a town hall. [BOLD]Nonconformists[\BOLD] prefer a colony their own people do not lead. [BOLD]Separatists[\BOLD] want a colony of 5 or fewer without a church. A content colonist makes 1 more.[PARAGRAPH:1][ICON_BULLET]The [BOLD]Clannish[\BOLD] want their own people to lead, and may make the colony a clan town. Its bonus is half as large again, more of its people come from across the sea, and strangers drift away unless they are locked to their work.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_HARDSHIP_AT_SEA</Tag>
+		<English>Hardship at Sea</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_HARDSHIP_AT_SEA_PEDIA</Tag>
+		<English>[H1]HARDSHIP AT SEA[\H1][PARAGRAPH:2]The crossing took two months, or three, or was never finished. Ships leaked, water turned foul, and what was fresh in the harbour was thrown overboard before land was seen.[PARAGRAPH:2][ICON_BULLET][BOLD]Hulls:[\BOLD] every crossing, storm and lost battle wears the hull, and repairs cannot mend a ship beyond it. An overhaul in Europe, or in a colony with a drydock or shipyard, makes the hull whole again.[PARAGRAPH:1][ICON_BULLET]A ship too damaged or too worn cannot cross the ocean.[PARAGRAPH:1][ICON_BULLET][BOLD]Goods Spoil at Sea[\BOLD] (game option): fresh goods and animals are lost on the way, milk entirely. Cheese, rum and ore arrive whole.[PARAGRAPH:1][ICON_BULLET][BOLD]Weight and Bulk of Goods[\BOLD] (game option): each ship has a limit to both, so heavy goods are best stowed with bulky ones. Less can be loaded in a turn at native villages and in Africa, which have no proper dock.[PARAGRAPH:1][ICON_BULLET][BOLD]Disease and Hardship[\BOLD] (game option): the crossing weakens those on board, slaves most of all. Food or provisions in the hold halve the loss. The weak work less until they recover, sooner with a hospital and a healer.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_DIET_AND_FEVER</Tag>
+		<English>Diet and Fever</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_DIET_AND_FEVER_PEDIA</Tag>
+		<English>[H1]DIET AND FEVER[\H1][PARAGRAPH:2]Low ground by the water made good harbours and early graves. The colonists blamed the air of the marshes, and they were not far wrong.[PARAGRAPH:2][ICON_BULLET]A [BOLD]varied diet[\BOLD] keeps a colony healthy. There are six kinds of food and drink: fruit, dairy, livestock, baked goods, drinks, and salt or spices. Every 2 kinds held in stock give 1 health.[PARAGRAPH:1][ICON_BULLET][BOLD]Swamp fever[\BOLD] may break out where marsh and swamp lie around a colony, and costs health each turn until it passes. Draining the land and a varied diet make it rarer.[PARAGRAPH:1][ICON_BULLET]A healer at work halves its time. A travelling doctor who treats the colony ends it at once.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_INVENTIONS</Tag>
+		<English>Inventions</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_INVENTIONS_PEDIA</Tag>
+		<English>[H1]INVENTIONS[\H1][PARAGRAPH:2]The great workshops were not drawn up by scholars. They grew from the hands of weavers, smiths and distillers who had done the same work ten thousand times and saw a better way.[PARAGRAPH:2][ICON_BULLET]The largest workshops must be invented before they can be built.[PARAGRAPH:1][ICON_BULLET]An invention comes sooner the more people work at the trade, and the more they make and sell. Masters, good workshops and schools in the same town help.[PARAGRAPH:1][ICON_BULLET]News of what other nations have invented helps as well.[PARAGRAPH:1][ICON_BULLET]Such ideas are rare before 1600.[PARAGRAPH:1][ICON_BULLET]The town where a thing was invented builds it faster.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_WAYS_OF_WAR</Tag>
+		<English>Ways of War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_WAYS_OF_WAR_PEDIA</Tag>
+		<English>[H1]WAYS OF WAR[\H1][PARAGRAPH:2]From the pike blocks of the Spanish to the rangers of the northern woods, each age found its way to fight, and the next age found the answer.[PARAGRAPH:2][ICON_BULLET]A tactic passes through several phases, and each has its own strength. Some gather strength while the soldiers hold their ground, others on the march. An attack begins it anew.[PARAGRAPH:1][ICON_BULLET]Some tactics serve only in forest, jungle or swamp.[PARAGRAPH:1][ICON_BULLET]New ways of war appear as the years pass, and the old lose most of their strength.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_RUNAWAYS</Tag>
+		<English>Runaways and Porters</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_RUNAWAYS_PEDIA</Tag>
+		<English>[H1]RUNAWAYS AND PORTERS[\H1][PARAGRAPH:2]Those held in bondage looked to the forest, and to the villages beyond it. Some were sent back, some were taken in, and some were never seen again.[PARAGRAPH:2][ICON_BULLET]The more people of a colony are held in bondage, the more of them flee or revolt. Lawlessness makes it worse and soldiers make it rarer.[PARAGRAPH:1][ICON_BULLET]A runaway may find refuge in a native village. To demand them back harms our relations, and may fail. To let them stay improves them.[PARAGRAPH:1][ICON_BULLET][BOLD]Native porters[\BOLD] will guide a unit from their land to our nearest settlement for gold. Where relations are poor they may rob or kill it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_BURIED_TREASURE</Tag>
+		<English>Buried Treasure</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_BURIED_TREASURE_PEDIA</Tag>
+		<English>[H1]BURIED TREASURE[\H1][PARAGRAPH:2]Few captains truly buried their gold. Those who did gave the taverns something to whisper about for three hundred years.[PARAGRAPH:2][ICON_BULLET]A treasure can be buried on land and is worth more with every turn, up to three times as much.[PARAGRAPH:1][ICON_BULLET]Only a buccaneer can dig it up.[PARAGRAPH:1][ICON_BULLET]After a time a map may come into the hands of others, who will send for it.[PARAGRAPH:1][ICON_BULLET]Maps to the hoards of pirates may also reach us.</English>
 	</TEXT>
 </Civ4GameText>

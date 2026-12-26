@@ -331,5 +331,45 @@
 			<Description>TXT_KEY_CONCEPT_TERRITORIAL_INFLUENCE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_TERRITORIAL_INFLUENCE_PEDIA</Civilopedia>
 		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_MENFOLK_SOLDIERS_PAY</Type>
+			<Description>TXT_KEY_CONCEPT_MENFOLK_SOLDIERS_PAY</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_SOLDIERS_PAY_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_MENFOLK_HERITAGE</Type>
+			<Description>TXT_KEY_CONCEPT_MENFOLK_HERITAGE</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_HERITAGE_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_MENFOLK_HARDSHIP_AT_SEA</Type>
+			<Description>TXT_KEY_CONCEPT_MENFOLK_HARDSHIP_AT_SEA</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_HARDSHIP_AT_SEA_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_MENFOLK_DIET_AND_FEVER</Type>
+			<Description>TXT_KEY_CONCEPT_MENFOLK_DIET_AND_FEVER</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_DIET_AND_FEVER_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_MENFOLK_INVENTIONS</Type>
+			<Description>TXT_KEY_CONCEPT_MENFOLK_INVENTIONS</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_INVENTIONS_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_MENFOLK_WAYS_OF_WAR</Type>
+			<Description>TXT_KEY_CONCEPT_MENFOLK_WAYS_OF_WAR</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_WAYS_OF_WAR_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_MENFOLK_RUNAWAYS</Type>
+			<Description>TXT_KEY_CONCEPT_MENFOLK_RUNAWAYS</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_RUNAWAYS_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_MENFOLK_BURIED_TREASURE</Type>
+			<Description>TXT_KEY_CONCEPT_MENFOLK_BURIED_TREASURE</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_BURIED_TREASURE_PEDIA</Civilopedia>
+		</ConceptInfo>
 	</ConceptInfos>
 </Civ4BasicInfos>

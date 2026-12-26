@@ -8705,7 +8705,6 @@ void CvGameTextMgr::setYieldPriceHelp(CvWStringBuffer &szBuffer, PlayerTypes ePl
 		CvPlayer& kParent = GET_PLAYER(kPlayer.getParent());
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_BUY_AND_SELL_YIELD", kParent.getYieldBuyPrice(eYield), kParent.getYieldSellPrice(eYield)));
-		CvEuropeStock::appendYieldHelp(szBuffer, kParent, eYield); // Menfolk
 	}
 	// R&R, ray, Africa
 	if (info.isCargo() && kPlayer.isYieldAfricaTradable(eYield))
