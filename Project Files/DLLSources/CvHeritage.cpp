@@ -636,6 +636,11 @@ CvWString CvHeritage::getOneName(int iHeritage)
 	return !getInfo(iHeritage).szText.empty() ? getHeritageText(iHeritage, "_ONE") : CvWString();
 }
 
+CvWString CvHeritage::getHomeText(const CvUnit& kUnit)
+{
+	return getInfo(kUnit.getHeritage()).szText.empty() ? CvWString() : getHeritageText(kUnit.getHeritage(), "_HOME");
+}
+
 CvWString CvHeritage::getDockHelp(const CvPlayer& kPlayer, int iIndex)
 {
 	const int iHeritage = iIndex >= 0 && iIndex < static_cast<int>(kPlayer.m_aiDocksHeritage.size()) ? kPlayer.m_aiDocksHeritage[iIndex] : NO_HERITAGE;

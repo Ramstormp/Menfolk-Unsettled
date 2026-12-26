@@ -3914,6 +3914,17 @@ void CvDLLWidgetData::parseShipCargoUnitHelp(const CvWidgetDataStruct &widgetDat
 
 
 // Europe
+// Menfolk: those who wait in a port, like those who can be hired there
+static void appendHomeText(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
+{
+	const CvWString szHome = CvHeritage::getHomeText(kUnit);
+	if (!szHome.empty())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(szHome);
+	}
+}
+
 void CvDLLWidgetData::parseEuropeUnitHelp(const CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {
 	CvPlayer& kPlayer = GET_PLAYER(GC.getGameINLINE().getActivePlayer());
@@ -3921,6 +3932,7 @@ void CvDLLWidgetData::parseEuropeUnitHelp(const CvWidgetDataStruct &widgetDataSt
 	if (pUnit != NULL)
 	{
 		GAMETEXT.setUnitHelp(szBuffer, pUnit, false, true);
+		appendHomeText(szBuffer, *pUnit); // Menfolk
 		if (pUnit->getProfession() != NO_PROFESSION)
 		{
 			szBuffer.append(NEWLINE);
@@ -3937,6 +3949,7 @@ void CvDLLWidgetData::parseAfricaUnitHelp(const CvWidgetDataStruct &widgetDataSt
 	if (pUnit != NULL)
 	{
 		GAMETEXT.setUnitHelp(szBuffer, pUnit, false, true);
+		appendHomeText(szBuffer, *pUnit); // Menfolk
 		if (pUnit->getProfession() != NO_PROFESSION)
 		{
 			szBuffer.append(NEWLINE);
@@ -3953,6 +3966,7 @@ void CvDLLWidgetData::parsePortRoyalUnitHelp(const CvWidgetDataStruct &widgetDat
 	if (pUnit != NULL)
 	{
 		GAMETEXT.setUnitHelp(szBuffer, pUnit, false, true);
+		appendHomeText(szBuffer, *pUnit); // Menfolk
 		if (pUnit->getProfession() != NO_PROFESSION)
 		{
 			szBuffer.append(NEWLINE);

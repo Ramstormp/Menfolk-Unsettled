@@ -86,6 +86,7 @@ public:
 	static void removeDock(CvPlayer& kPlayer, int iIndex); // CvPlayer::m_aDocksNextUnits lost that one
 	static void leaveDock(CvPlayer& kPlayer, int iIndex, CvUnit* pUnit); // he became pUnit, and another one waits in his place
 	static CvWString getDockHelp(const CvPlayer& kPlayer, int iIndex);
+	static CvWString getHomeText(const CvUnit& kUnit); // the story of the land it comes from
 	static bool isForSale(const CvPlayer& kPlayer, int iPlace);
 	static UnitTypes getBeachUnit(const CvPlayer& kPlayer);
 	static CvWString getBeachHelp(const CvPlayer& kPlayer, int iPlace);
