@@ -864,14 +864,16 @@ void CvUnit::kill(bool bDelay, CvUnit* pAttacker)
 	{
 		gDLL->getEventReporterIFace()->unitKilled(this, pAttacker->getOwnerINLINE());
 
-		if (NO_UNIT != getLeaderUnitType())
+		// Menfolk: only the great generals and admirals, not the lieutenants and captains, and only for those who know the nation
+		static const int MIN_GREAT_LEADER_EXPERIENCE = 20;
+		if (NO_UNIT != getLeaderUnitType() && GC.getUnitInfo(getLeaderUnitType()).getLeaderExperience() >= MIN_GREAT_LEADER_EXPERIENCE)
 		{
+			const CvWString szBuffer = gDLL->getText("TXT_KEY_MENFOLK_GENERAL_FALLEN", GC.getUnitInfo(getLeaderUnitType()).getTextKeyWide(), GET_PLAYER(getOwnerINLINE()).getCivilizationShortDescriptionKey());
 			for (int iI = 0; iI < MAX_PLAYERS; iI++)
 			{
-				if (GET_PLAYER((PlayerTypes)iI).isAlive())
+				const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+				if (kLoopPlayer.isAlive() && (kLoopPlayer.getTeam() == getTeam() || GET_TEAM(kLoopPlayer.getTeam()).isHasMet(getTeam())))
 				{
-					CvWString szBuffer;
-					szBuffer = gDLL->getText("TXT_KEY_MISC_GENERAL_KILLED", getNameKey());
 					gDLL->UI().addPlayerMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_MAJOR_EVENT);
 				}
 			}

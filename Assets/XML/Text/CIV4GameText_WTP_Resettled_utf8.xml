@@ -4599,4 +4599,8 @@
 		<Tag>TXT_KEY_MENFOLK_REBEL_COUNT</Tag>
 		<English>%d1 of our %d2 colonists stand for liberty; %d3 [NUM3:is:are] stationed outside our settlements.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GENERAL_FALLEN</Tag>
+		<English>A [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] of %s2 has fallen in battle.</English>
+	</TEXT>
 </Civ4GameText>
