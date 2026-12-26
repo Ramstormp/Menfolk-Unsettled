@@ -7,41 +7,26 @@
 
 static const int RANGE = 4; // fixed, because the sight has to be taken back from the same plots
 
+// the village in which the unit stands. Slaves, servants and prisoners do not speak for us, as with the chief (CvUnit::canSpeakWithChief)
 CvCity* CvNativeScouts::findVillage(const CvUnit& kUnit)
 {
-	const PlayerTypes eOwner = kUnit.getOwnerINLINE();
-	if (!kUnit.isOnMap() || kUnit.isCargo() || kUnit.plot() == NULL || kUnit.isGoods() || GET_PLAYER(eOwner).isNative() || GET_PLAYER(eOwner).getParent() == NO_PLAYER)
+	const CvPlayer& kOwner = GET_PLAYER(kUnit.getOwnerINLINE());
+	if (!kUnit.isOnMap() || kUnit.isCargo() || kUnit.plot() == NULL || kOwner.isNative() || kOwner.getParent() == NO_PLAYER)
 	{
 		return NULL;
 	}
-	CvCity* pBest = NULL;
-	for (int iDX = -1; iDX <= 1; ++iDX)
+	const CvUnitInfo& kInfo = kUnit.getUnitInfo();
+	if (kUnit.isGoods() || kInfo.isTreasure() || kInfo.isAnimal() || kInfo.LbD_canGetFree())
 	{
-		for (int iDY = -1; iDY <= 1; ++iDY)
-		{
-			const CvPlot* const pPlot = plotXY(kUnit.getX_INLINE(), kUnit.getY_INLINE(), iDX, iDY);
-			CvCity* const pCity = pPlot != NULL ? pPlot->getPlotCity() : NULL;
-			if (pCity == NULL || !pCity->isNative() || !pPlot->isRevealed(kUnit.getTeam(), false))
-			{
-				continue;
-			}
-			const CvTeam& kTribe = GET_TEAM(pCity->getTeam());
-			if (!kTribe.isHasMet(kUnit.getTeam()) || kTribe.isAtWar(kUnit.getTeam()))
-			{
-				continue;
-			}
-			if (iDX == 0 && iDY == 0)
-			{
-				return pCity;
-			}
-			// the one that has not been asked yet
-			if (pBest == NULL || (pBest->getScoutTeam() != NO_TEAM && pCity->getScoutTeam() == NO_TEAM))
-			{
-				pBest = pCity;
-			}
-		}
+		return NULL;
 	}
-	return pBest;
+	CvCity* const pCity = kUnit.plot()->getPlotCity();
+	if (pCity == NULL || !pCity->isNative())
+	{
+		return NULL;
+	}
+	const CvTeam& kTribe = GET_TEAM(pCity->getTeam());
+	return kTribe.isHasMet(kUnit.getTeam()) && !kTribe.isAtWar(kUnit.getTeam()) ? pCity : NULL;
 }
 
 bool CvNativeScouts::isOwnPeopleThere(const CvCity& kVillage, PlayerTypes ePlayer)
