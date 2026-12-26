@@ -2316,6 +2316,19 @@
 		<DefineName>MENFOLK_STUDY_WISH_TOWN_GOLD</DefineName>
 		<iDefineIntVal>200</iDefineIntVal>
 	</Define>
+	<!-- the church asks for a convert to become a priest: gold for the passage (the studies are free), percent who die in Europe; what a native priest is better at among the own people, in percent -->
+	<Define>
+		<DefineName>MENFOLK_STUDY_WISH_CHURCH_GOLD</DefineName>
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_STUDY_WISH_CHURCH_DEATH</DefineName>
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_NATIVE_PRIEST_BONUS</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
 	<!-- swamp fever: chance each turn in 1/1000 for each marsh or swamp around a colony (at most 5), its turns, health lost each turn, turns until it can come back -->
 	<Define>
 		<DefineName>MENFOLK_OUTPOST_CART</DefineName>

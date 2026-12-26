@@ -65,6 +65,10 @@ public:
 
 	static void assign(CvUnit& kUnit, const CvPlot* pPlot); // gives it a heritage if it should have one
 	static void inherit(CvUnit& kUnit, const CvUnit& kFrom); // kUnit is the same person as kFrom, perhaps now with another nation
+	static void setTribe(CvUnit& kUnit, PlayerTypes eTribe); // of a converted native
+	static PlayerTypes getTribe(const CvUnit& kUnit);
+	static void findTribe(CvUnit& kUnit); // if it is not known
+	static int getMissionBonus(const CvUnit& kUnit, PlayerTypes eTribe); // percent, of a native priest among the own people
 	static void setNation(CvUnit& kUnit, PlayerTypes eFrom); // came from the colonies of that player
 	static CvWString getName(int iHeritage); // the people: Finns
 	static CvWString getMajorityName(const CvCity& kCity); // empty: no majority

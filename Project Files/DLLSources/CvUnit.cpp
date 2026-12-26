@@ -7453,6 +7453,7 @@ void CvUnit::establishMission()
 		}
 		// R&R, ray, Rebuild Missioning End
 
+		iMissionaryRate = iMissionaryRate * (100 + CvHeritage::getMissionBonus(*this, pCity->getOwnerINLINE())) / 100; // Menfolk
 		pCity->setMissionaryPlayer(getOwnerINLINE());
 		pCity->setMissionaryRate(iMissionaryRate);
 
@@ -7623,6 +7624,7 @@ int CvUnit::getMissionarySuccessPercent() const
 
 	//expert starts with higher value
 	int totalChance = 50 + expertModifier / 2;
+	totalChance += CvHeritage::getMissionBonus(*this, pCity->getOwnerINLINE()); // Menfolk
 	//the more missions exist, the harder it gets
 	totalChance = totalChance - 100 * numCitiesMissioned / numCitiesTotal;
 	//now take a look at attitudes

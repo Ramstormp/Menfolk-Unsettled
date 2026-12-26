@@ -20688,6 +20688,7 @@ void CvPlayer::applyMissionaryPoints(CvCity* pCity)
 					if(pUnit != NULL)
 					{
 						bUnitCreated = true;
+						CvHeritage::setTribe(*pUnit, getID()); // Menfolk
 						gDLL->getEventReporterIFace()->missionaryConvertedUnit(pUnit);
 
 						CvWString szBuffer = gDLL->getText("TXT_KEY_NATIVES_CONVERTED", pCity->getNameKey());

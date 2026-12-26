@@ -408,7 +408,21 @@ static void appendEthnicity(CvWStringBuffer& szString, const CvUnit& kUnit)
 			szText = gDLL->getText("TXT_KEY_ETHNICITY_EUROPEAN");
 		}
 		break;
-	case ETHNICITY_INDIO: szText = gDLL->getText("TXT_KEY_ETHNICITY_INDIO"); break;
+	case ETHNICITY_INDIO:
+	{
+		szText = CvHeritage::getEthnicityHelp(kUnit); // the tribe, if it is known
+		if (szText.empty())
+		{
+			szText = gDLL->getText("TXT_KEY_ETHNICITY_INDIO");
+		}
+		const PlayerTypes eTribe = CvHeritage::getTribe(kUnit);
+		const int iBonus = CvHeritage::getMissionBonus(kUnit, eTribe);
+		if (iBonus > 0)
+		{
+			szText += L"\n" + gDLL->getText("TXT_KEY_MENFOLK_NATIVE_PRIEST", GET_PLAYER(eTribe).getCivilizationShortDescriptionKey(), iBonus);
+		}
+		break;
+	}
 	case ETHNICITY_AFRICAN: szText = gDLL->getText("TXT_KEY_ETHNICITY_AFRICAN"); break;
 	case ETHNICITY_MESTIZZO: szText = gDLL->getText("TXT_KEY_ETHNICITY_MESTIZZO"); break;
 	case ETHNICITY_MULATTO: szText = gDLL->getText("TXT_KEY_ETHNICITY_MULATTO"); break;

@@ -31,6 +31,7 @@
 #include "EXE/EXE_Plot.h"
 #include "CvHardship.h" // Menfolk
 #include "CvOutpost.h" // Menfolk
+#include "CvHeritage.h" // Menfolk
 
 #define STANDARD_MINIMAP_ALPHA		(0.6f)
 
@@ -10895,6 +10896,10 @@ void CvPlot::doMonastery()
 								{
 									OOS_LOG("doMonastery", getTypeStr(eUnit));
 									CvUnit* pUnit = GET_PLAYER(MonasteryOwner).initUnit(eUnit, GC.getUnitInfo(eUnit).getDefaultProfession(), getX_INLINE(), getY_INLINE());
+									if (pUnit != NULL)
+									{
+										CvHeritage::setTribe(*pUnit, pLoopUnit2->getOwnerINLINE()); // Menfolk
+									}
 									szBuffer = gDLL->getText("TXT_KEY_MONASTERY_IMPROVEMENT_CONVERTED_NATIVE");
 									gDLL->UI().addPlayerMessage(MonasteryOwner, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, COLOR_GREEN, getX_INLINE(), getY_INLINE(), true, true);
 								}

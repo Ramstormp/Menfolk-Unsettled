@@ -371,5 +371,10 @@
 			<Description>TXT_KEY_CONCEPT_MENFOLK_BURIED_TREASURE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_BURIED_TREASURE_PEDIA</Civilopedia>
 		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_MENFOLK_NATIVE_CLERGY</Type>
+			<Description>TXT_KEY_CONCEPT_MENFOLK_NATIVE_CLERGY</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_MENFOLK_NATIVE_CLERGY_PEDIA</Civilopedia>
+		</ConceptInfo>
 	</ConceptInfos>
 </Civ4BasicInfos>

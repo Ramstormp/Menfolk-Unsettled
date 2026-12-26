@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvHeritage.h"
+#include "CvUniversity.h"
 #include "CvUnitAI.h"
 #include "CvCityAI.h"
 #include "CvPlayerAI.h"
@@ -1274,6 +1275,68 @@ bool CvHeritage::launchPopup(CvPopup* pPopup, const CvCity* pCity)
 	pInterface->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_REFUSE"), NULL, 2);
 	pInterface->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
 	return true;
+}
+
+// ---- the tribe of a converted native, stored like the nation of a foreigner ----
+
+void CvHeritage::setTribe(CvUnit& kUnit, PlayerTypes eTribe)
+{
+	if (eTribe != NO_PLAYER && kUnit.getEthnicity() == ETHNICITY_INDIO && GET_PLAYER(eTribe).isNative())
+	{
+		kUnit.setHeritage(FOREIGN_NATION + GET_PLAYER(eTribe).getCivilizationType());
+	}
+}
+
+PlayerTypes CvHeritage::getTribe(const CvUnit& kUnit)
+{
+	for (int i = 0; i < MAX_PLAYERS && kUnit.getHeritage() >= FOREIGN_NATION; ++i)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)i);
+		if (kPlayer.isAlive() && kPlayer.isNative() && FOREIGN_NATION + kPlayer.getCivilizationType() == kUnit.getHeritage())
+		{
+			return kPlayer.getID();
+		}
+	}
+	return NO_PLAYER;
+}
+
+// a convert of a game that began without it: from the tribe where most of our missions are
+void CvHeritage::findTribe(CvUnit& kUnit)
+{
+	if (kUnit.getHeritage() != NO_HERITAGE)
+	{
+		return;
+	}
+	PlayerTypes eBest = NO_PLAYER;
+	int iMost = 0;
+	for (int i = 0; i < MAX_PLAYERS; ++i)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)i);
+		if (!kPlayer.isAlive() || !kPlayer.isNative())
+		{
+			continue;
+		}
+		int iMissions = 0;
+		int iLoop;
+		for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
+		{
+			if (pCity->getMissionaryPlayer() == kUnit.getOwnerINLINE())
+			{
+				++iMissions;
+			}
+		}
+		if (iMissions > iMost)
+		{
+			iMost = iMissions;
+			eBest = kPlayer.getID();
+		}
+	}
+	setTribe(kUnit, eBest);
+}
+
+int CvHeritage::getMissionBonus(const CvUnit& kUnit, PlayerTypes eTribe)
+{
+	return eTribe != NO_PLAYER && CvUniversity::isClergy(kUnit.getUnitType()) && getTribe(kUnit) == eTribe ? GC.getDefineINT("MENFOLK_NATIVE_PRIEST_BONUS") : 0;
 }
 
 CvWString CvHeritage::getEthnicityHelp(const CvUnit& kUnit)

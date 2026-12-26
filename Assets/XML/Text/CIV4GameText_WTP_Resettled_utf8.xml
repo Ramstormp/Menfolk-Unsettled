@@ -3546,6 +3546,62 @@
 		<English>The %s1 of %s2 are proud of the schooled native. They give %d3[ICON_GOLD] and work with a will.</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_NAME_0</Tag>
+		<English>The Archbishop</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_NAME_1</Tag>
+		<English>The Missionary Society</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_NAME_2</Tag>
+		<English>The Bishop</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_LETTER_0</Tag>
+		<English>The Archbishop writes: "Send us one of your converts, to be schooled for the altar."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_LETTER_1</Tag>
+		<English>The Missionary Society writes: "Send us one of your converts, to be taught to preach the Word to their own people."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_LETTER_2</Tag>
+		<English>The Bishop writes: "Send us one of your converts, to be taught Scripture and carry it home."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_TERMS</Tag>
+		<English>The Church awaits a convert at the Seminary within %d1 [NUM1:turn:turns]. It will bear the cost of the studies and give %d2[ICON_GOLD] for the passage.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_PAID</Tag>
+		<English>%s1 receives our convert and sends us %d2[ICON_GOLD] for the passage.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_THANKS</Tag>
+		<English>%s1 gives thanks. Our convert has taken holy orders and awaits passage home.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_OVER</Tag>
+		<English>%s1 has waited in vain for our convert.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_DIED</Tag>
+		<English>Our convert fell ill in Europe and died far from home.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_CHURCH_MOURN</Tag>
+		<English>The %s1 mourn, and blame us.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_STUDY_SUBJECT_FREE</Tag>
+		<English>%s1: at the cost of the Church, %d2 [NUM2:turn:turns]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_NATIVE_PRIEST</Tag>
+		<English>[ICON_BULLET]Missions among the %s1: +%d2%%</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_STUDY_CANNOT</Tag>
 		<English>%s1 cannot study here.</English>
 	</TEXT>
@@ -4356,6 +4412,14 @@
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_SOLDIERS_PAY_PEDIA</Tag>
 		<English>[H1]SOLDIERS' PAY[\H1][PARAGRAPH:2]A soldier far from home fights for his bread as much as for his king. Many a colony learned how quickly an unpaid garrison forgets its oath.[PARAGRAPH:2][ICON_BULLET]Each soldier earns pay every turn. The sum gathers until it is worth settling, and only then does the bill appear on the main screen.[PARAGRAPH:1][ICON_BULLET]Foot soldiers earn 2[ICON_GOLD] a turn, horsemen and gunners 3, and the finest regiments 4. Colonists under arms earn 1. Town guards and scouts serve without pay.[PARAGRAPH:1][ICON_BULLET]Once the bill has waited 10 turns, wounded soldiers no longer heal. After 15 turns all unpaid soldiers fight worse, down to 40%% below their strength.[PARAGRAPH:1][ICON_BULLET]If the treasury cannot pay everyone, those who have waited longest are paid first.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_NATIVE_CLERGY</Tag>
+		<English>Native Clergy</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_MENFOLK_NATIVE_CLERGY_PEDIA</Tag>
+		<English>[H1]NATIVE CLERGY[\H1][PARAGRAPH:2]Few natives were ever ordained. The Spanish opened a college for the sons of Aztec nobles at Tlatelolco in 1536, but the Church soon closed the priesthood to them. The son of the king of Kongo came home from Portugal a bishop, and the Mohegan preacher Samson Occom drew great crowds in England.[PARAGRAPH:2][ICON_BULLET]Now and then the Church asks for a convert to be schooled at the [BOLD]Seminary[\BOLD] in Europe. It pays for the studies and gives gold for the passage.[PARAGRAPH:1][ICON_BULLET]Some fall ill and die there, and their tribe will think less of us.[PARAGRAPH:1][ICON_BULLET]Those who come home are better missionaries among their own people, both in founding a mission and in winning converts.[PARAGRAPH:1][ICON_BULLET]If nobody comes, the Church is a little disappointed.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_HERITAGE</Tag>

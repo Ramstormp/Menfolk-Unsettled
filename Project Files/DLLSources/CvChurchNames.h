@@ -9,7 +9,6 @@ public:
 	static CvWString getBuild(BuildTypes eBuild, PlayerTypes ePlayer);
 	static CvWString getAction(int iAction); // of the active player, with its key
 
-private:
 	enum ChurchTypes
 	{
 		CHURCH_MONASTIC,
