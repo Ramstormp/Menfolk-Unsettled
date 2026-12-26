@@ -2671,7 +2671,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_PROMISE</Tag>
-		<English>Give the %s1 our word (%d3 turns)</English>
+		<English>Give the %s1 our word (within %d3 turns)</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HERITAGE_REFUSE</Tag>

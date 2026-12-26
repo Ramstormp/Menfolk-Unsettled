@@ -6322,7 +6322,7 @@ void CvUnit::crossOcean(UnitTravelStates eNewState)
 /*** TRIANGLETRADE 10/28/08 by DPII ***/
 bool CvUnit::canSailToAfrica(const CvPlot* pPlot, UnitTravelStates eNewState) const
 {
-	if (!isSeaworthy(*this, UNIT_TRAVEL_STATE_TO_AFRICA)) // Menfolk
+	if (getUnitTravelState() != UNIT_TRAVEL_STATE_IN_AFRICA && !isSeaworthy(*this, UNIT_TRAVEL_STATE_TO_AFRICA)) // Menfolk (a worn ship may always sail home)
 	{
 		return false;
 	}
@@ -17341,6 +17341,9 @@ CvPlot* CvUnit::findEuropeArrivalPlot(const CvPlot& kTarget) const
 	std::vector<int> aiDist(kMap.numPlotsINLINE(), -1);
 	std::vector<int> aiQueue;
 	aiQueue.reserve(1024);
+	// Menfolk: a ship in Africa or Port Royal can only leave from there (no arrival plot was found for it)
+	const UnitTravelStates eReturn = getUnitTravelState() == UNIT_TRAVEL_STATE_IN_AFRICA ? UNIT_TRAVEL_STATE_FROM_AFRICA
+		: getUnitTravelState() == UNIT_TRAVEL_STATE_IN_PORT_ROYAL ? UNIT_TRAVEL_STATE_FROM_PORT_ROYAL : UNIT_TRAVEL_STATE_FROM_EUROPE;
 	const int iStart = kMap.plotNumINLINE(kTarget.getX_INLINE(), kTarget.getY_INLINE());
 	aiDist[iStart] = 0;
 	aiQueue.push_back(iStart);
@@ -17357,7 +17360,7 @@ CvPlot* CvUnit::findEuropeArrivalPlot(const CvPlot& kTarget) const
 			break;
 		}
 		if ((iDist > 0 || kTarget.isWater()) && pPlot->isEurope() && pPlot->isRevealed(getTeam(), false) && pPlot->getTurnDamage() <= 0
-			&& canCrossOcean(pPlot, UNIT_TRAVEL_STATE_FROM_EUROPE) && !pPlot->isVisibleEnemyDefender(this))
+			&& canCrossOcean(pPlot, eReturn) && !pPlot->isVisibleEnemyDefender(this))
 		{
 			const int iAir = plotDistance(kTarget.getX_INLINE(), kTarget.getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			if (iAir < iBestAir)

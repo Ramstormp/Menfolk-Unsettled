@@ -2158,7 +2158,7 @@
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_HERITAGE_PROMISE</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
+		<iDefineIntVal>40</iDefineIntVal>
 	</Define>
 	<!-- Menfolk: the windows and popups look like the theme in Assets/Resource of the mod (0: like that of the game) -->
 	<Define>

@@ -1222,6 +1222,13 @@ static void logAnswer(const CvCity& kCity, const char* szKey, int iHeritage, Bui
 	}
 }
 
+// the turns we have to keep our word (a poor colony gets the time it needs)
+static int getPromiseTurns(const CvCity& kCity, BuildingTypes eBuilding)
+{
+	const int iTurns = std::max(GC.getDefineINT("MENFOLK_HERITAGE_PROMISE"), kCity.getProductionTurnsLeft(eBuilding, 0) * 3);
+	return std::min(iTurns, MAX_BUILD_TURNS * 3);
+}
+
 void CvHeritage::answer(CvCity& kCity, int iChoice)
 {
 	if (kCity.getHeritageState(STATE_DEMAND_HERITAGE) == 0)
@@ -1249,11 +1256,9 @@ void CvHeritage::answer(CvCity& kCity, int iChoice)
 	{
 		const BuildingTypes eBuilding = aeBuildings[iChoice];
 		logAnswer(kCity, "TXT_KEY_MENFOLK_HERITAGE_LOG_PROMISED", aiHeritages[iChoice], eBuilding);
-		// (a poor colony gets the time it needs)
-		const int iTurns = std::max(GC.getDefineINT("MENFOLK_HERITAGE_PROMISE"), kCity.getProductionTurnsLeft(eBuilding, 0) * 3 / 2);
 		kCity.setHeritageState(STATE_PROMISE_HERITAGE, aiHeritages[iChoice] + 1);
 		kCity.setHeritageState(STATE_PROMISE_BUILDING, eBuilding + 1);
-		kCity.setHeritageState(STATE_PROMISE_TURNS, std::min(iTurns, MAX_BUILD_TURNS * 3 / 2));
+		kCity.setHeritageState(STATE_PROMISE_TURNS, getPromiseTurns(kCity, eBuilding));
 		if (kCity.getFirstBuildingOrder(eBuilding) == -1 && kCity.canConstruct(eBuilding))
 		{
 			kCity.pushOrder(ORDER_CONSTRUCT, eBuilding, -1, false, false, kCity.isHuman()); // a human: last in the queue
@@ -1405,7 +1410,7 @@ void CvHeritage::doTurn(CvCity& kCity)
 		{
 			// the AI takes what is built sooner, and promises nothing it cannot keep
 			int iBest = 2;
-			int iBestTurns = GC.getDefineINT("MENFOLK_HERITAGE_PROMISE");
+			int iBestTurns = GC.getDefineINT("MENFOLK_HERITAGE_PROMISE") / 2;
 			for (int i = 0; i < 2; ++i)
 			{
 				const BuildingTypes eBuilding = getStateBuilding(kCity, STATE_DEMAND_BUILDING + i);
@@ -1473,7 +1478,7 @@ bool CvHeritage::launchPopup(CvPopup* pPopup, const CvCity* pCity)
 		if (aiHeritages[i] >= 0 && aeBuildings[i] != NO_BUILDING)
 		{
 			const CvBuildingInfo& kBuilding = GC.getBuildingInfo(aeBuildings[i]);
-			pInterface->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_PROMISE", getName(aiHeritages[i]).GetCString(), kBuilding.getTextKeyWide(), pCity->getProductionTurnsLeft(aeBuildings[i], 0)), kBuilding.getButton(), i);
+			pInterface->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_PROMISE", getName(aiHeritages[i]).GetCString(), kBuilding.getTextKeyWide(), getPromiseTurns(*pCity, aeBuildings[i])), kBuilding.getButton(), i);
 		}
 	}
 	pInterface->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_REFUSE"), NULL, 2);
