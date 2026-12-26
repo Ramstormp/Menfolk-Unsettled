@@ -3574,6 +3574,15 @@ void CvSelectionGroup::setActivityType(ActivityTypes eNewValue)
 
 				if (pLoopUnit != NULL)
 				{
+					// Menfolk: the bow towards the village
+					if (isHuman() && pLoopUnit->isAtAnchor())
+					{
+						const DirectionTypes eMooring = pLoopUnit->findMooring();
+						if (eMooring != NO_DIRECTION)
+						{
+							pLoopUnit->setFacingDirection(eMooring);
+						}
+					}
 					pLoopUnit->NotifyEntity(MISSION_IDLE);
 				}
 			}

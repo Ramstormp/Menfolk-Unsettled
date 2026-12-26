@@ -8985,13 +8985,16 @@ CvFlagEntity* CvPlot::getFlagSymbolOffset() const
 void CvPlot::updateAnchorSymbol()
 {
 	int iAnchor = -1;
-	const CvUnit* const pUnit = getCenterUnit();
-	if (pUnit != NULL && isWater() && !isCity() && pUnit->getDomainType() == DOMAIN_SEA && pUnit->getTeam() == GC.getGameINLINE().getActiveTeam() && pUnit->getGroup() != NULL)
+	CvUnit* const pUnit = getCenterUnit();
+	if (pUnit != NULL && pUnit->getTeam() == GC.getGameINLINE().getActiveTeam() && pUnit->isAtAnchor())
 	{
-		const ActivityTypes eActivity = pUnit->getGroup()->getActivityType();
-		if (eActivity == ACTIVITY_SLEEP || eActivity == ACTIVITY_HEAL || eActivity == ACTIVITY_SENTRY)
+		// the anchor goes along with a ship that is drawn in to a village
+		const char* aszWays[NUM_DIRECTION_TYPES] = { "_N", "_NE", "_E", "_SE", "_S", "_SW", "_W", "_NW" };
+		const bool bDrawnIn = pUnit->isDrawnIn();
+		iAnchor = GC.getInfoTypeForString(CvString::format("FEATURE_SHIP_ANCHOR%s", bDrawnIn ? aszWays[pUnit->getFacingDirection(false)] : "").c_str(), true);
+		if (bDrawnIn && (m_pAnchorSymbol == NULL || gDLL->getFeatureIFace()->getFeature(m_pAnchorSymbol) != iAnchor))
 		{
-			iAnchor = GC.getInfoTypeForString("FEATURE_SHIP_ANCHOR", true);
+			pUnit->NotifyEntity(MISSION_SLEEP); // also in a game just loaded
 		}
 	}
 	CvRiverCurrent::setSymbol(m_pAnchorSymbol, iAnchor, *this);

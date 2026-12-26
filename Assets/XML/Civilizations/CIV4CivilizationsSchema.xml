@@ -551,6 +551,9 @@
 	<ElementType name="BuildingWishes" content="eltOnly">
 		<element type="BuildingClassType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="PeopleWishes" content="eltOnly">
+		<element type="UnitClassType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="Heritage" content="eltOnly">
 		<element type="HeritageType"/>
 		<element type="Description"/>
@@ -565,6 +568,7 @@
 		<element type="Carriers" minOccurs="0"/>
 		<element type="YieldModifiers" minOccurs="0"/>
 		<element type="BuildingWishes" minOccurs="0"/>
+		<element type="PeopleWishes" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="Heritages" content="eltOnly">
 		<element type="Heritage" minOccurs="0" maxOccurs="*"/>

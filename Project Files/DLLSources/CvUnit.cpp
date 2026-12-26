@@ -1106,8 +1106,61 @@ void CvUnit::updateOwnerCache(int iChange)
 }
 
 
+// Menfolk: a ship that sleeps, keeps watch or is repaired on the water
+bool CvUnit::isAtAnchor() const
+{
+	if (getDomainType() != DOMAIN_SEA || plot() == NULL || !plot()->isWater() || plot()->isCity() || getGroup() == NULL)
+	{
+		return false;
+	}
+	const ActivityTypes eActivity = getGroup()->getActivityType();
+	return eActivity == ACTIVITY_SLEEP || eActivity == ACTIVITY_HEAL || eActivity == ACTIVITY_SENTRY;
+}
+
+DirectionTypes CvUnit::findMooring() const
+{
+	if (getDomainType() != DOMAIN_SEA || plot() == NULL || !plot()->isWater() || plot()->isCity())
+	{
+		return NO_DIRECTION;
+	}
+	// first the way she lies already, then the straight ways, then the others
+	for (int i = -1; i < NUM_DIRECTION_TYPES; ++i)
+	{
+		const int iWay = i < 0 ? getFacingDirection(false) : (i * 2) % NUM_DIRECTION_TYPES + (i * 2) / NUM_DIRECTION_TYPES;
+		if (iWay < 0 || iWay >= NUM_DIRECTION_TYPES)
+		{
+			continue;
+		}
+		const CvPlot* const pPlot = plotDirection(getX_INLINE(), getY_INLINE(), static_cast<DirectionTypes>(iWay));
+		if (pPlot != NULL && pPlot->isCity() && pPlot->isRevealed(getTeam(), false) && GET_PLAYER(pPlot->getOwnerINLINE()).isNative())
+		{
+			return static_cast<DirectionTypes>(iWay);
+		}
+	}
+	return NO_DIRECTION;
+}
+
+// only a picture: she is still on her own plot
+bool CvUnit::isDrawnIn() const
+{
+	static const bool bDrawIn = GC.getDefineINT("MENFOLK_SHIP_DRAW_IN") != 0;
+	return bDrawIn && getTeam() == GC.getGameINLINE().getActiveTeam() && isAtAnchor() && findMooring() != NO_DIRECTION && findMooring() == getFacingDirection(false);
+}
+
 void CvUnit::NotifyEntity(MissionTypes eMission)
 {
+	// Menfolk: the formation of ships for ENTITY_EVENT_SLEEP lies at the edge of the plot (CIV4FormationInfos.xml), so only those drawn in sleep
+	if (eMission == MISSION_SLEEP || eMission == MISSION_SENTRY || eMission == MISSION_HEAL || eMission == MISSION_IDLE || eMission == NO_MISSION)
+	{
+		if (isDrawnIn())
+		{
+			eMission = MISSION_SLEEP;
+		}
+		else if (eMission == MISSION_SLEEP && strcmp(m_pUnitInfo->getFormationType(), "FORMATION_TYPE_MACHINE") == 0)
+		{
+			eMission = MISSION_SENTRY;
+		}
+	}
 	gDLL->getEntityIFace()->NotifyEntity(getUnitEntity(), eMission);
 }
 

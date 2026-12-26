@@ -5,7 +5,8 @@ class CvXMLLoadUtility;
 
 // Menfolk: where in the mother country the colonists come from (the lists <Heritages> of the nations in CIV4CivilizationInfos.xml).
 // Every European colonist has a heritage for life (CvUnit::getHeritage), a child takes after the people of the colony it is born in.
-// The largest group of a colony, if it is a third of it or more, gives it a bonus, and now and then the two largest groups each want a building:
+// The largest group of a colony, if it is a third of it or more, gives it a bonus, and now and then the two largest groups each want a building,
+// or a master of some trade to live among them (only of a human player, <PeopleWishes>):
 // the player promises one of them, or refuses both. A pleased group makes more of what it works on, a refused one less, and after a broken promise somebody leaves.
 // The Africans have theirs too: their peoples are listed with the barbarians in that file, and which of them came depends on the nation that carried them
 // and on the year. They keep it in bondage, in flight and in freedom. The enslaved ask for no building and lead no clan, the freed do.
@@ -54,7 +55,7 @@ public:
 		STATE_MOOD, // NUM_HERITAGES of them
 		STATE_MOOD_TURNS = STATE_MOOD + NUM_HERITAGES,
 		STATE_DEMAND_HERITAGE = STATE_MOOD_TURNS + NUM_HERITAGES, // 2
-		STATE_DEMAND_BUILDING = STATE_DEMAND_HERITAGE + 2, // 2
+		STATE_DEMAND_BUILDING = STATE_DEMAND_HERITAGE + 2, // 2 (or a person, see PERSON_WISH)
 		STATE_PROMISE_HERITAGE = STATE_DEMAND_BUILDING + 2,
 		STATE_PROMISE_BUILDING,
 		STATE_PROMISE_TURNS,

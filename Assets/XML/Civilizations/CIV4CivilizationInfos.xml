@@ -146,6 +146,11 @@
 						<BuildingClassType>BUILDINGCLASS_COLLEGE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_PRINTING_PRESS</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Devon, Dorset and Somerset: the ports and fishing towns of the first voyages -->
 				<Heritage>
@@ -175,6 +180,11 @@
 						<BuildingClassType>BUILDINGCLASS_CHURCH</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_DISTILLERS_HOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_ROPES_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- tin and copper miners -->
 				<Heritage>
@@ -203,6 +213,11 @@
 						<BuildingClassType>BUILDINGCLASS_TAVERN</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_VILLAGE_WELL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the city: merchants, apprentices and tradesmen -->
 				<Heritage>
@@ -230,6 +245,12 @@
 						<BuildingClassType>BUILDINGCLASS_NEWSPAPER</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_WAREHOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_CLOTH_TAYLOR</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- wool and cutlery of the north; many Quakers from 1675 on -->
 				<Heritage>
@@ -260,6 +281,11 @@
 						<BuildingClassType>BUILDINGCLASS_CHAPEL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- drovers and colliers; the Welsh Tract in Pennsylvania from 1682 -->
 				<Heritage>
@@ -290,6 +316,11 @@
 						<BuildingClassType>BUILDINGCLASS_BLACKSMITH_HOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CHURCH</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_CHEESE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- servants and the banished, most of them after the wars of Cromwell -->
 				<Heritage>
@@ -321,6 +352,11 @@
 						<BuildingClassType>BUILDINGCLASS_SALOON</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CATHEDRAL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_DISTILLER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- few before the Union of 1707; Highland regiments later -->
 				<Heritage>
@@ -353,6 +389,11 @@
 						<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_DISTILLER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Scots of the north of Ireland, on the frontier from 1717 on -->
 				<Heritage>
@@ -383,6 +424,11 @@
 						<BuildingClassType>BUILDINGCLASS_FORT</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_VILLAGE_COURT</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_GUNSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 			</Heritages>
 			<Leaders>
@@ -541,6 +587,11 @@
 						<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_TAVERN</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_CHEESE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_BAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- fishermen and sailors of Saint-Malo; hemp and canvas -->
 				<Heritage>
@@ -574,6 +625,11 @@
 						<BuildingClassType>BUILDINGCLASS_CHURCH</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_TAVERN</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_ROPES_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Poitou, Aunis and Saintonge: salt marshes and dikes, the people of Acadia -->
 				<Heritage>
@@ -605,6 +661,11 @@
 						<BuildingClassType>BUILDINGCLASS_VILLAGE_WELL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_DOCK</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_SPICE_TRADER</UnitClassType>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the capital and its craftsmen; the King's Daughters from 1663 -->
 				<Heritage>
@@ -636,6 +697,12 @@
 						<BuildingClassType>BUILDINGCLASS_NEWSPAPER</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_OPERA</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_CLOTH_TAYLOR</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+						<UnitClassType>UNITCLASS_STATESMAN</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- whalers of Bayonne and Saint-Jean-de-Luz -->
 				<Heritage>
@@ -664,6 +731,11 @@
 						<BuildingClassType>BUILDINGCLASS_DRYDOCK</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CHAPEL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BUTCHER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Protestants of La Rochelle and the south; fewer to French colonies after the Edict of Nantes was revoked -->
 				<Heritage>
@@ -696,6 +768,11 @@
 						<BuildingClassType>BUILDINGCLASS_DYERS_HOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_VILLAGEHALL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- vineyards, and younger sons who took service; the Carignan regiment of 1665 -->
 				<Heritage>
@@ -728,6 +805,11 @@
 						<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CHURCH</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WINE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+						<UnitClassType>UNITCLASS_GUNSMITH</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- French since 1648; to Louisiana from about 1720 -->
 				<Heritage>
@@ -757,6 +839,11 @@
 						<BuildingClassType>BUILDINGCLASS_CHURCH</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+						<UnitClassType>UNITCLASS_FURNITURE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_BAKER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 			</Heritages>
 			<Leaders>
@@ -921,6 +1008,11 @@
 						<BuildingClassType>BUILDINGCLASS_DOCK</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CATHEDRAL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_OIL_TRADER</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- herdsmen of a poor land, and the men of Cortes and Pizarro -->
 				<Heritage>
@@ -953,6 +1045,11 @@
 						<BuildingClassType>BUILDINGCLASS_TANNERS_HOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_BUTCHERS_HOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BUTCHER</UnitClassType>
+						<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- clerks, clergy and gentlemen of the crown -->
 				<Heritage>
@@ -982,6 +1079,11 @@
 						<BuildingClassType>BUILDINGCLASS_CATHEDRAL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_TOWN_COURT</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+						<UnitClassType>UNITCLASS_STATESMAN</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- iron, ships and the silver mines of the north; the Caracas company later -->
 				<Heritage>
@@ -1013,6 +1115,11 @@
 						<BuildingClassType>BUILDINGCLASS_CHURCH</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_WAREHOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_GUNSMITH</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the green and crowded north-west; most of them in the last century of the empire -->
 				<Heritage>
@@ -1044,6 +1151,11 @@
 						<BuildingClassType>BUILDINGCLASS_CORN_CHAMBER</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_TAVERN</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_ROPES_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_BAKER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the Islenos: families sent to Cuba, Venezuela and Texas from about 1680 -->
 				<Heritage>
@@ -1075,6 +1187,11 @@
 						<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_DISTILLER</UnitClassType>
+						<UnitClassType>UNITCLASS_CHEESE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- kept from the trade until the middle of the 18th century -->
 				<Heritage>
@@ -1107,6 +1224,11 @@
 						<BuildingClassType>BUILDINGCLASS_TOWN_MARKET</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_DISTILLERY</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_WINE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_LEATHER_TAYLOR</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 			</Heritages>
 			<Leaders>
@@ -1259,6 +1381,11 @@
 						<BuildingClassType>BUILDINGCLASS_CUSTOM_HOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_NEWSPAPER</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- sailors and privateers of Middelburg and Flushing -->
 				<Heritage>
@@ -1288,6 +1415,11 @@
 						<BuildingClassType>BUILDINGCLASS_CHURCH</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_TAVERN</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_ROPES_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+						<UnitClassType>UNITCLASS_CARPENTER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- dairy farmers of the north -->
 				<Heritage>
@@ -1317,6 +1449,11 @@
 						<BuildingClassType>BUILDINGCLASS_RANCH</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_VILLAGE_COURT</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_CHEESE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_MILK_MAID</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- farmers and craftsmen of the south -->
 				<Heritage>
@@ -1346,6 +1483,11 @@
 						<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_TAVERN</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_TANNER</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- weavers who fled north during the war with Spain -->
 				<Heritage>
@@ -1377,6 +1519,11 @@
 						<BuildingClassType>BUILDINGCLASS_PRINTING_PRESS</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CHURCH</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the first families of New Netherland, 1624 -->
 				<Heritage>
@@ -1406,6 +1553,11 @@
 						<BuildingClassType>BUILDINGCLASS_MAGAZINE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_GUNSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Germans from across the border, seasonal hands and soldiers of the company -->
 				<Heritage>
@@ -1438,6 +1590,11 @@
 						<BuildingClassType>BUILDINGCLASS_CHURCH</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_BUTCHERS_HOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BUTCHER</UnitClassType>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+						<UnitClassType>UNITCLASS_CARPENTER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Jews of Portuguese descent in Amsterdam; Brazil, Curacao and Surinam -->
 				<Heritage>
@@ -1468,6 +1625,11 @@
 						<BuildingClassType>BUILDINGCLASS_MEDICAL_OFFICE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CUSTOM_HOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+						<UnitClassType>UNITCLASS_SPICE_TRADER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 			</Heritages>
 			<Leaders>
@@ -1619,6 +1781,11 @@
 						<BuildingClassType>BUILDINGCLASS_WINERY</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_VILLAGE_WELL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WINE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the capital and its merchants -->
 				<Heritage>
@@ -1645,6 +1812,11 @@
 						<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CATHEDRAL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the plains: herds, olives and large estates -->
 				<Heritage>
@@ -1674,6 +1846,11 @@
 						<BuildingClassType>BUILDINGCLASS_OIL_TRADER_HOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_RANCH</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_OIL_TRADER</UnitClassType>
+						<UnitClassType>UNITCLASS_BUTCHER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the sailors of Lagos and Sagres; salt and figs -->
 				<Heritage>
@@ -1703,6 +1880,11 @@
 						<BuildingClassType>BUILDINGCLASS_TAVERN</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_ROPES_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_SPICE_TRADER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- shepherds and weavers of the hills, and Coimbra with its university -->
 				<Heritage>
@@ -1732,6 +1914,11 @@
 						<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_CHEESE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the island where the sugar mills of Brazil were learned -->
 				<Heritage>
@@ -1761,6 +1948,11 @@
 						<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_DOCK</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WINE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_DISTILLER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- families of the islands, sent to the south of Brazil from 1748 on -->
 				<Heritage>
@@ -1792,6 +1984,11 @@
 						<BuildingClassType>BUILDINGCLASS_DOCK</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CORN_CHAMBER</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_MILK_MAID</UnitClassType>
+						<UnitClassType>UNITCLASS_BAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Jews baptised by force in 1497 and their descendants: merchants and sugar planters; more left once the Inquisition came in 1536 -->
 				<Heritage>
@@ -1820,6 +2017,11 @@
 						<BuildingClassType>BUILDINGCLASS_TOWN_MARKET</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CUSTOM_HOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 			</Heritages>
 			<Leaders>
@@ -1972,6 +2174,11 @@
 						<BuildingClassType>BUILDINGCLASS_COLLEGE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CUSTOM_HOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+						<UnitClassType>UNITCLASS_STATESMAN</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- oxen and horses for the markets of the south, and knitted wool of the heath -->
 				<Heritage>
@@ -2001,6 +2208,11 @@
 						<BuildingClassType>BUILDINGCLASS_WEAVERS_HOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_RANCH</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_BUTCHER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the garden of the kingdom -->
 				<Heritage>
@@ -2030,6 +2242,11 @@
 						<BuildingClassType>BUILDINGCLASS_BAKER_HOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_DOCK</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- under the Danish crown until 1814: timber, fish and sailors -->
 				<Heritage>
@@ -2060,6 +2277,11 @@
 						<BuildingClassType>BUILDINGCLASS_CARPENTER_SHOP</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_LANDING_STAGE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_CARPENTER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_DISTILLER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Danish until the peace of 1658, Swedish afterwards -->
 				<Heritage>
@@ -2095,6 +2317,11 @@
 						<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_SALOON</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+						<UnitClassType>UNITCLASS_BUTCHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- dairies of the duchies, and German regiments -->
 				<Heritage>
@@ -2125,6 +2352,11 @@
 						<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_SCHOOLHOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_CHEESE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_MILK_MAID</UnitClassType>
+						<UnitClassType>UNITCLASS_GUNSMITH</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- sheep, down, and the old books -->
 				<Heritage>
@@ -2154,6 +2386,11 @@
 						<BuildingClassType>BUILDINGCLASS_PRINTING_PRESS</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_VILLAGE_WELL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 			</Heritages>
 			<Leaders>
@@ -2332,6 +2569,11 @@
 						<BuildingClassType>BUILDINGCLASS_CATHEDRAL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_COLLEGE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_STATESMAN</UnitClassType>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Finland was a part of the kingdom until 1809; many lived by slash and burn -->
 				<Heritage>
@@ -2366,6 +2608,11 @@
 						<BuildingClassType>BUILDINGCLASS_VILLAGE_WELL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CHAPEL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_CARPENTER</UnitClassType>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Danish until 1658 -->
 				<Heritage>
@@ -2400,6 +2647,11 @@
 						<BuildingClassType>BUILDINGCLASS_BUTCHERS_HOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+						<UnitClassType>UNITCLASS_BUTCHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Swedish from 1630, by treaty from 1648: the brewers and craftsmen of Stralsund, and many soldiers -->
 				<Heritage>
@@ -2432,6 +2684,11 @@
 						<BuildingClassType>BUILDINGCLASS_DRYDOCK</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+						<UnitClassType>UNITCLASS_FURNITURE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Vastergotland: weavers and peddlers -->
 				<Heritage>
@@ -2459,6 +2716,11 @@
 						<BuildingClassType>BUILDINGCLASS_CHURCH</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_TEXTILE_MILL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the mines of Falun and the ironworks around, Varmland too -->
 				<Heritage>
@@ -2488,6 +2750,11 @@
 						<BuildingClassType>BUILDINGCLASS_SCHOOLHOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_BLACKSMITH_SHOP</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_DISTILLER</UnitClassType>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the forests, the coast and the mountain farms of the north, Jamtland too -->
 				<Heritage>
@@ -2521,6 +2788,11 @@
 						<BuildingClassType>BUILDINGCLASS_CHAPEL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_NEW_WORLD_RECREATION</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_CHEESE_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_FUR_TRADER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- smiths brought in from about 1620 -->
 				<Heritage>
@@ -2553,6 +2825,11 @@
 						<BuildingClassType>BUILDINGCLASS_MAGAZINE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CHAPEL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_GUNSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Smaland: oxen and timber from poor and stony forest farms, few at first -->
 				<Heritage>
@@ -2589,6 +2866,11 @@
 						<BuildingClassType>BUILDINGCLASS_SCHOOLHOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CHAPEL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_CARPENTER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_FURNITURE_MAKER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 			</Heritages>
 			<Leaders>
@@ -2755,6 +3037,11 @@
 						<BuildingClassType>BUILDINGCLASS_WHALE_OIL_HOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_FUR_TRADERS_HOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_ROPES_MAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the tsar's own city and its craftsmen -->
 				<Heritage>
@@ -2784,6 +3071,11 @@
 						<BuildingClassType>BUILDINGCLASS_TAVERN</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_STATESMAN</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_CLOTH_TAYLOR</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- merchants of an old free city -->
 				<Heritage>
@@ -2810,6 +3102,11 @@
 						<BuildingClassType>BUILDINGCLASS_FUR_TRADING_POST</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_DOCK</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_FUR_TRADER</UnitClassType>
+						<UnitClassType>UNITCLASS_CARPENTER</UnitClassType>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the hosts of the Don and the Yaik, first across Siberia -->
 				<Heritage>
@@ -2840,6 +3137,11 @@
 						<BuildingClassType>BUILDINGCLASS_RANCH</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_FORT</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_DISTILLER</UnitClassType>
+						<UnitClassType>UNITCLASS_GUNSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_HARLOT</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- hunters of sable and sea otter; to Alaska after the voyage of Bering -->
 				<Heritage>
@@ -2872,6 +3174,11 @@
 						<BuildingClassType>BUILDINGCLASS_NEW_WORLD_RECREATION</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CROSS_CULTURAL_FELLOWSHIP</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_FUR_TRADER</UnitClassType>
+						<UnitClassType>UNITCLASS_DISTILLER</UnitClassType>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- they kept the old rites after the schism of 1667 and withdrew into the forests -->
 				<Heritage>
@@ -2901,6 +3208,10 @@
 						<BuildingClassType>BUILDINGCLASS_VILLAGE_WELL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_CARPENTER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- grain of the black earth, under the tsar since 1654 -->
 				<Heritage>
@@ -2930,6 +3241,11 @@
 						<BuildingClassType>BUILDINGCLASS_DISTILLERS_HOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BAKER</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- officers, doctors and scholars of Riga and Reval, Russian since 1710 -->
 				<Heritage>
@@ -2959,6 +3275,11 @@
 						<BuildingClassType>BUILDINGCLASS_TOWNHALL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+						<UnitClassType>UNITCLASS_BREWER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 			</Heritages>
 			<Leaders>
@@ -41173,6 +41494,11 @@
 						<BuildingClassType>BUILDINGCLASS_RANCH</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_VILLAGE_WELL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_LEATHER_TAYLOR</UnitClassType>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the Gambia and the upper Niger: cotton, weavers and traders -->
 				<Heritage>
@@ -41216,6 +41542,11 @@
 						<BuildingClassType>BUILDINGCLASS_TOWN_MARKET</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_WAREHOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+						<UnitClassType>UNITCLASS_JUDGE</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the Rice Coast -->
 				<Heritage>
@@ -41247,6 +41578,10 @@
 						<BuildingClassType>BUILDINGCLASS_VILLAGE_WELL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_CARPENTER</UnitClassType>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the Gold Coast: goldsmiths and warriors -->
 				<Heritage>
@@ -41288,6 +41623,10 @@
 						<BuildingClassType>BUILDINGCLASS_FORT</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_BLACKSMITH_HOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the Bight of Benin: cities, cloth and iron -->
 				<Heritage>
@@ -41332,6 +41671,11 @@
 						<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_TOWNHALL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_WEAVER</UnitClassType>
+						<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_ENTERTAINER</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the Bight of Biafra: farmers -->
 				<Heritage>
@@ -41372,6 +41716,10 @@
 						<BuildingClassType>BUILDINGCLASS_OIL_TRADER_HOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_VILLAGE_WELL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+						<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- the kingdom of Kongo, Catholic since 1491 -->
 				<Heritage>
@@ -41419,6 +41767,11 @@
 						<BuildingClassType>BUILDINGCLASS_BLACKSMITH_HOUSE</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_CATHEDRAL</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
+						<UnitClassType>UNITCLASS_POTTER</UnitClassType>
+						<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 				<!-- Angola: herds and fields -->
 				<Heritage>
@@ -41457,6 +41810,10 @@
 						<BuildingClassType>BUILDINGCLASS_VILLAGE_WELL</BuildingClassType>
 						<BuildingClassType>BUILDINGCLASS_BUTCHERS_HOUSE</BuildingClassType>
 					</BuildingWishes>
+					<PeopleWishes>
+						<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
+						<UnitClassType>UNITCLASS_DOCTOR</UnitClassType>
+					</PeopleWishes>
 				</Heritage>
 			</Heritages>
 			<Leaders>

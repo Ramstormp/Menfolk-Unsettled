@@ -612,6 +612,9 @@ public:
 	void changeExperiencePercent(int iChange);
 	DllExport DirectionTypes getFacingDirection(bool checkLineOfSightProperty) const;
 	void setFacingDirection(DirectionTypes facingDirection);
+	bool isAtAnchor() const; // Menfolk
+	DirectionTypes findMooring() const; // Menfolk: the direction of the village a ship lies off, NO_DIRECTION if there is none
+	bool isDrawnIn() const; // Menfolk: is drawn close to that village
 	void rotateFacingDirectionClockwise();
 	void rotateFacingDirectionCounterClockwise();
 	DllExport ProfessionTypes getProfession() const;

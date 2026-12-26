@@ -35,8 +35,10 @@ struct HeritageInfo
 	std::vector< std::pair<int, int> > aiCarriers;
 	std::vector< std::pair<CvString, int> > aszYields;
 	std::vector<CvString> aszWishes;
+	std::vector<CvString> aszPeopleWishes;
 	std::vector< std::pair<int, int> > aiYields; // of aszYields and aszWishes what exists
 	std::vector<int> aiWishes; // building classes
+	std::vector<int> aiPeopleWishes; // unit classes
 };
 
 // (as read from the XML; the other infos they name may be read later)
@@ -72,6 +74,15 @@ static const HeritageInfo& getInfo(int iHeritage)
 				if (iClass >= 0)
 				{
 					kInfo.aiWishes.push_back(iClass);
+				}
+			}
+			kInfo.aiPeopleWishes.clear();
+			for (size_t j = 0; j < kInfo.aszPeopleWishes.size(); ++j)
+			{
+				const int iClass = GC.getInfoTypeForString(kInfo.aszPeopleWishes[j].c_str(), true);
+				if (iClass >= 0)
+				{
+					kInfo.aiPeopleWishes.push_back(iClass);
 				}
 			}
 		}
@@ -158,6 +169,20 @@ void CvHeritage::readXML(CvXMLLoadUtility* pXML, const char* szCivilization)
 						kInfo.aszWishes.push_back(CvString(szVal));
 					}
 					while (pInterface->LocateNextSiblingNodeByTagName(pXML->GetXML(), "BuildingClassType"));
+					pInterface->SetToParent(pXML->GetXML());
+				}
+				pInterface->SetToParent(pXML->GetXML());
+			}
+			if (pInterface->SetToChildByTagName(pXML->GetXML(), "PeopleWishes"))
+			{
+				if (pInterface->SetToChildByTagName(pXML->GetXML(), "UnitClassType"))
+				{
+					do
+					{
+						pXML->GetXmlVal(szVal);
+						kInfo.aszPeopleWishes.push_back(CvString(szVal));
+					}
+					while (pInterface->LocateNextSiblingNodeByTagName(pXML->GetXML(), "UnitClassType"));
 					pInterface->SetToParent(pXML->GetXML());
 				}
 				pInterface->SetToParent(pXML->GetXML());
@@ -979,9 +1004,9 @@ static void clearPromise(CvCity& kCity)
 	kCity.setHeritageState(CvHeritage::STATE_PAUSE, GC.getDefineINT("MENFOLK_HERITAGE_PAUSE"));
 }
 
-static BuildingTypes getStateBuilding(const CvCity& kCity, int iState)
+static BuildingTypes getWishBuilding(int iWish)
 {
-	const int iBuilding = kCity.getHeritageState(iState) - 1;
+	const int iBuilding = iWish - 1;
 	return iBuilding >= 0 && iBuilding < GC.getNumBuildingInfos() ? (BuildingTypes)iBuilding : NO_BUILDING;
 }
 
@@ -991,7 +1016,87 @@ static bool isBuilt(const CvCity& kCity, BuildingTypes eBuilding)
 	return kCity.isHasBuilding(eBuilding) || kCity.isHasConceptualBuilding(eBuilding);
 }
 
-static BuildingTypes findWish(const CvCity& kCity, int iHeritage, BuildingTypes eNotThis)
+// A wish is a building + 1, or a master of some trade: PERSON_WISH + his unit class. 0: none
+static const int PERSON_WISH = 1000;
+
+static UnitTypes getWishUnit(const CvCity& kCity, int iWish)
+{
+	const int iClass = iWish - PERSON_WISH;
+	return iClass >= 0 && iClass < GC.getNumUnitClassInfos() ? (UnitTypes)GC.getCivilizationInfo(kCity.getCivilizationType()).getCivilizationUnits((UnitClassTypes)iClass) : NO_UNIT;
+}
+
+static bool isWish(const CvCity& kCity, int iWish)
+{
+	return getWishBuilding(iWish) != NO_BUILDING || getWishUnit(kCity, iWish) != NO_UNIT;
+}
+
+static const wchar* getWishText(const CvCity& kCity, int iWish)
+{
+	const UnitTypes eUnit = getWishUnit(kCity, iWish);
+	return eUnit != NO_UNIT ? GC.getUnitInfo(eUnit).getTextKeyWide() : GC.getBuildingInfo(getWishBuilding(iWish)).getTextKeyWide();
+}
+
+// is one of that trade among the people of the colony
+static bool isLivingHere(const CvCity& kCity, int iUnitClass)
+{
+	for (int i = 0; i < kCity.getPopulation(); ++i)
+	{
+		const CvUnit* const pUnit = kCity.getPopulationUnitByIndex(i);
+		if (pUnit != NULL && pUnit->getUnitClassType() == iUnitClass)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+static bool isGranted(const CvCity& kCity, int iWish)
+{
+	const BuildingTypes eBuilding = getWishBuilding(iWish);
+	return eBuilding != NO_BUILDING ? isBuilt(kCity, eBuilding) : isLivingHere(kCity, iWish - PERSON_WISH);
+}
+
+// is there a house in the colony where he can follow his trade
+static bool hasWorkplace(const CvCity& kCity, UnitTypes eUnit)
+{
+	const CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
+	for (int i = 0; i < GC.getNumProfessionInfos(); ++i)
+	{
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo((ProfessionTypes)i);
+		if (!kProfession.isCitizen() || kProfession.isWorkPlot())
+		{
+			continue;
+		}
+		for (int j = 0; j < kProfession.getNumYieldsProduced(); ++j)
+		{
+			const int iYield = kProfession.getYieldsProduced(j);
+			if (iYield >= 0 && kUnit.getYieldModifier(iYield) > 0 && kCity.getNumProfessionBuildingSlots((ProfessionTypes)i) > 0)
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+// only those who can be hired in Europe
+static int findPersonWish(const CvCity& kCity, int iHeritage, int iNotThis)
+{
+	std::vector<int> aiWishes;
+	const std::vector<int>& aiClasses = getInfo(iHeritage).aiPeopleWishes;
+	for (size_t i = 0; i < aiClasses.size(); ++i)
+	{
+		const int iWish = PERSON_WISH + aiClasses[i];
+		const UnitTypes eUnit = getWishUnit(kCity, iWish);
+		if (eUnit != NO_UNIT && iWish != iNotThis && GC.getUnitInfo(eUnit).getEuropeCost() > 0 && !isGranted(kCity, iWish) && hasWorkplace(kCity, eUnit))
+		{
+			aiWishes.push_back(iWish);
+		}
+	}
+	return aiWishes.empty() ? 0 : aiWishes[GC.getGameINLINE().getSorenRandNum(aiWishes.size(), "Menfolk heritage person")];
+}
+
+static int findBuildingWish(const CvCity& kCity, int iHeritage, BuildingTypes eNotThis)
 {
 	std::vector<BuildingTypes> aeWishes;
 	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(kCity.getCivilizationType());
@@ -1008,7 +1113,27 @@ static BuildingTypes findWish(const CvCity& kCity, int iHeritage, BuildingTypes 
 			aeWishes.push_back(eBuilding);
 		}
 	}
-	return aeWishes.empty() ? NO_BUILDING : aeWishes[GC.getGameINLINE().getSorenRandNum(aeWishes.size(), "Menfolk heritage wish")];
+	return aeWishes.empty() ? 0 : aeWishes[GC.getGameINLINE().getSorenRandNum(aeWishes.size(), "Menfolk heritage wish")] + 1;
+}
+
+// the AI is asked for buildings only, it would not send for anybody
+static int findWish(const CvCity& kCity, int iHeritage, int iNotThis)
+{
+	int iWish = 0;
+	const bool bPerson = kCity.isHuman() && GC.getGameINLINE().getSorenRandNum(100, "Menfolk heritage kind") < GC.getDefineINT("MENFOLK_HERITAGE_PEOPLE_PERCENT");
+	if (bPerson)
+	{
+		iWish = findPersonWish(kCity, iHeritage, iNotThis);
+	}
+	if (iWish == 0)
+	{
+		iWish = findBuildingWish(kCity, iHeritage, getWishBuilding(iNotThis));
+	}
+	if (iWish == 0 && !bPerson && kCity.isHuman())
+	{
+		iWish = findPersonWish(kCity, iHeritage, iNotThis);
+	}
+	return iWish;
 }
 
 static void ask(const CvCity& kCity)
@@ -1021,7 +1146,7 @@ static bool createDemand(CvCity& kCity)
 	int aiCount[CvHeritage::NUM_HERITAGES];
 	countPeople(kCity, aiCount, true);
 	int iFound = 0;
-	BuildingTypes eFirst = NO_BUILDING;
+	int iFirst = 0;
 	while (iFound < 2)
 	{
 		int iBest = -1;
@@ -1037,12 +1162,12 @@ static bool createDemand(CvCity& kCity)
 			break;
 		}
 		aiCount[iBest] = 0;
-		const BuildingTypes eWish = findWish(kCity, iBest, eFirst);
-		if (eWish != NO_BUILDING)
+		const int iWish = findWish(kCity, iBest, iFirst);
+		if (iWish != 0)
 		{
 			kCity.setHeritageState(CvHeritage::STATE_DEMAND_HERITAGE + iFound, iBest + 1);
-			kCity.setHeritageState(CvHeritage::STATE_DEMAND_BUILDING + iFound, eWish + 1);
-			eFirst = eWish;
+			kCity.setHeritageState(CvHeritage::STATE_DEMAND_BUILDING + iFound, iWish);
+			iFirst = iWish;
 			++iFound;
 		}
 	}
@@ -1219,18 +1344,23 @@ static void doClan(CvCity& kCity)
 }
 
 // what was asked and what we answered, for the event log (major events stay in it for good)
-static void logAnswer(const CvCity& kCity, const char* szKey, int iHeritage, BuildingTypes eBuilding)
+static void logAnswer(const CvCity& kCity, const char* szKey, int iHeritage, int iWish)
 {
-	if (kCity.isHuman() && iHeritage >= 0 && eBuilding != NO_BUILDING)
+	if (kCity.isHuman() && iHeritage >= 0 && isWish(kCity, iWish))
 	{
-		gDLL->UI().addPlayerMessage(kCity.getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText(szKey, CvHeritage::getName(iHeritage).GetCString(), kCity.getNameKey(),
-			GC.getBuildingInfo(eBuilding).getTextKeyWide()), kCity.coord(), NULL, MESSAGE_TYPE_MAJOR_EVENT);
+		gDLL->UI().addPlayerMessage(kCity.getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText(CvString::format("%s%s", szKey, iWish >= PERSON_WISH ? "_PERSON" : "").c_str(), CvHeritage::getName(iHeritage).GetCString(),
+			kCity.getNameKey(), getWishText(kCity, iWish)), kCity.coord(), NULL, MESSAGE_TYPE_MAJOR_EVENT);
 	}
 }
 
 // the turns we have to keep our word (a poor colony gets the time it needs)
-static int getPromiseTurns(const CvCity& kCity, BuildingTypes eBuilding)
+static int getPromiseTurns(const CvCity& kCity, int iWish)
 {
+	const BuildingTypes eBuilding = getWishBuilding(iWish);
+	if (eBuilding == NO_BUILDING)
+	{
+		return GC.getDefineINT("MENFOLK_HERITAGE_PROMISE");
+	}
 	const int iTurns = std::max(GC.getDefineINT("MENFOLK_HERITAGE_PROMISE"), kCity.getProductionTurnsLeft(eBuilding, 0) * 3);
 	return std::min(iTurns, MAX_BUILD_TURNS * 3);
 }
@@ -1242,30 +1372,31 @@ void CvHeritage::answer(CvCity& kCity, int iChoice)
 		return; // (answered already)
 	}
 	int aiHeritages[2];
-	BuildingTypes aeBuildings[2];
+	int aiWishes[2];
 	for (int i = 0; i < 2; ++i)
 	{
 		aiHeritages[i] = kCity.getHeritageState(STATE_DEMAND_HERITAGE + i) - 1;
-		aeBuildings[i] = getStateBuilding(kCity, STATE_DEMAND_BUILDING + i);
+		aiWishes[i] = kCity.getHeritageState(STATE_DEMAND_BUILDING + i);
 	}
-	const bool bPromise = (iChoice == 0 || iChoice == 1) && aiHeritages[iChoice] >= 0 && aeBuildings[iChoice] != NO_BUILDING;
+	const bool bPromise = (iChoice == 0 || iChoice == 1) && aiHeritages[iChoice] >= 0 && isWish(kCity, aiWishes[iChoice]);
 	clearDemand(kCity);
 	for (int i = 0; i < 2; ++i)
 	{
 		if (!bPromise || i != iChoice)
 		{
 			setMood(kCity, aiHeritages[i], getMood(kCity, aiHeritages[i], MOOD_REFUSED), MOOD_REFUSED_TURNS);
-			logAnswer(kCity, "TXT_KEY_MENFOLK_HERITAGE_LOG_REFUSED", aiHeritages[i], aeBuildings[i]);
+			logAnswer(kCity, "TXT_KEY_MENFOLK_HERITAGE_LOG_REFUSED", aiHeritages[i], aiWishes[i]);
 		}
 	}
 	if (bPromise)
 	{
-		const BuildingTypes eBuilding = aeBuildings[iChoice];
-		logAnswer(kCity, "TXT_KEY_MENFOLK_HERITAGE_LOG_PROMISED", aiHeritages[iChoice], eBuilding);
+		const int iWish = aiWishes[iChoice];
+		const BuildingTypes eBuilding = getWishBuilding(iWish);
+		logAnswer(kCity, "TXT_KEY_MENFOLK_HERITAGE_LOG_PROMISED", aiHeritages[iChoice], iWish);
 		kCity.setHeritageState(STATE_PROMISE_HERITAGE, aiHeritages[iChoice] + 1);
-		kCity.setHeritageState(STATE_PROMISE_BUILDING, eBuilding + 1);
-		kCity.setHeritageState(STATE_PROMISE_TURNS, getPromiseTurns(kCity, eBuilding));
-		if (kCity.getFirstBuildingOrder(eBuilding) == -1 && kCity.canConstruct(eBuilding))
+		kCity.setHeritageState(STATE_PROMISE_BUILDING, iWish);
+		kCity.setHeritageState(STATE_PROMISE_TURNS, getPromiseTurns(kCity, iWish));
+		if (eBuilding != NO_BUILDING && kCity.getFirstBuildingOrder(eBuilding) == -1 && kCity.canConstruct(eBuilding))
 		{
 			kCity.pushOrder(ORDER_CONSTRUCT, eBuilding, -1, false, false, kCity.isHuman()); // a human: last in the queue
 		}
@@ -1366,23 +1497,23 @@ void CvHeritage::doTurn(CvCity& kCity)
 	const int iPromised = kCity.getHeritageState(STATE_PROMISE_HERITAGE) - 1;
 	if (iPromised >= 0 && iPromised < NUM_HERITAGES)
 	{
-		const BuildingTypes eBuilding = getStateBuilding(kCity, STATE_PROMISE_BUILDING);
+		const int iWish = kCity.getHeritageState(STATE_PROMISE_BUILDING);
 		const int iTurns = kCity.getHeritageState(STATE_PROMISE_TURNS) - 1;
-		if (eBuilding == NO_BUILDING)
+		if (!isWish(kCity, iWish))
 		{
 			clearPromise(kCity);
 		}
-		else if (isBuilt(kCity, eBuilding))
+		else if (isGranted(kCity, iWish))
 		{
 			clearPromise(kCity);
 			setMood(kCity, iPromised, getMood(kCity, iPromised, MOOD_KEPT), MOOD_KEPT_TURNS);
-			sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_KEPT", getName(iPromised).GetCString(), kCity.getNameKey(), GC.getBuildingInfo(eBuilding).getTextKeyWide()), true);
+			sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_KEPT", getName(iPromised).GetCString(), kCity.getNameKey(), getWishText(kCity, iWish)), true);
 		}
 		else if (iTurns <= 0)
 		{
 			clearPromise(kCity);
 			setMood(kCity, iPromised, getMood(kCity, iPromised, MOOD_BROKEN), MOOD_BROKEN_TURNS);
-			sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_BROKEN", getName(iPromised).GetCString(), kCity.getNameKey(), GC.getBuildingInfo(eBuilding).getTextKeyWide()), false);
+			sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_BROKEN", getName(iPromised).GetCString(), kCity.getNameKey(), getWishText(kCity, iWish)), false);
 			leave(kCity, iPromised);
 		}
 		else
@@ -1390,7 +1521,7 @@ void CvHeritage::doTurn(CvCity& kCity)
 			kCity.setHeritageState(STATE_PROMISE_TURNS, iTurns);
 			if (iTurns == 5)
 			{
-				sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_WAITING", getName(iPromised).GetCString(), kCity.getNameKey(), GC.getBuildingInfo(eBuilding).getTextKeyWide(), iTurns), false);
+				sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_WAITING", getName(iPromised).GetCString(), kCity.getNameKey(), getWishText(kCity, iWish), iTurns), false);
 			}
 		}
 	}
@@ -1419,7 +1550,7 @@ void CvHeritage::doTurn(CvCity& kCity)
 			int iBestTurns = GC.getDefineINT("MENFOLK_HERITAGE_PROMISE") / 2;
 			for (int i = 0; i < 2; ++i)
 			{
-				const BuildingTypes eBuilding = getStateBuilding(kCity, STATE_DEMAND_BUILDING + i);
+				const BuildingTypes eBuilding = getWishBuilding(kCity.getHeritageState(STATE_DEMAND_BUILDING + i));
 				if (eBuilding != NO_BUILDING && kCity.getProductionTurnsLeft(eBuilding, 0) < iBestTurns)
 				{
 					iBestTurns = kCity.getProductionTurnsLeft(eBuilding, 0);
@@ -1451,18 +1582,18 @@ bool CvHeritage::launchPopup(CvPopup* pPopup, const CvCity* pCity)
 	int aiCount[NUM_HERITAGES];
 	countPeople(*pCity, aiCount, true);
 	int aiHeritages[2];
-	BuildingTypes aeBuildings[2];
+	int aiWishes[2];
 	for (int i = 0; i < 2; ++i)
 	{
 		aiHeritages[i] = pCity->getHeritageState(STATE_DEMAND_HERITAGE + i) - 1;
-		aeBuildings[i] = getStateBuilding(*pCity, STATE_DEMAND_BUILDING + i);
-		if (aiHeritages[i] >= 0 && aeBuildings[i] != NO_BUILDING)
+		aiWishes[i] = pCity->getHeritageState(STATE_DEMAND_BUILDING + i);
+		if (aiHeritages[i] >= 0 && isWish(*pCity, aiWishes[i]))
 		{
 			if (!szBody.empty())
 			{
 				szBody += L"\n";
 			}
-			szBody += gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_WANTS", getName(aiHeritages[i]).GetCString(), GC.getBuildingInfo(aeBuildings[i]).getTextKeyWide(), aiCount[aiHeritages[i]], getWork(*pCity, aiHeritages[i]).GetCString());
+			szBody += gDLL->getText(aiWishes[i] >= PERSON_WISH ? "TXT_KEY_MENFOLK_HERITAGE_WANTS_PERSON" : "TXT_KEY_MENFOLK_HERITAGE_WANTS", getName(aiHeritages[i]).GetCString(), getWishText(*pCity, aiWishes[i]), aiCount[aiHeritages[i]], getWork(*pCity, aiHeritages[i]).GetCString());
 		}
 	}
 	if (szBody.empty())
@@ -1481,10 +1612,11 @@ bool CvHeritage::launchPopup(CvPopup* pPopup, const CvCity* pCity)
 	pInterface->popupSetBodyString(pPopup, szBody);
 	for (int i = 0; i < 2; ++i)
 	{
-		if (aiHeritages[i] >= 0 && aeBuildings[i] != NO_BUILDING)
+		if (aiHeritages[i] >= 0 && isWish(*pCity, aiWishes[i]))
 		{
-			const CvBuildingInfo& kBuilding = GC.getBuildingInfo(aeBuildings[i]);
-			pInterface->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_PROMISE", getName(aiHeritages[i]).GetCString(), kBuilding.getTextKeyWide(), getPromiseTurns(*pCity, aeBuildings[i])), kBuilding.getButton(), i);
+			const UnitTypes eUnit = getWishUnit(*pCity, aiWishes[i]);
+			const char* const szButton = eUnit != NO_UNIT ? GC.getUnitInfo(eUnit).getButton() : GC.getBuildingInfo(getWishBuilding(aiWishes[i])).getButton();
+			pInterface->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_PROMISE", getName(aiHeritages[i]).GetCString(), getWishText(*pCity, aiWishes[i]), getPromiseTurns(*pCity, aiWishes[i])), szButton, i);
 		}
 	}
 	pInterface->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_REFUSE"), NULL, 2);
@@ -1675,10 +1807,10 @@ void CvHeritage::appendCityHelp(CvWStringBuffer& szBuffer, const CvCity& kCity)
 		}
 	}
 	const int iPromised = kCity.getHeritageState(STATE_PROMISE_HERITAGE) - 1;
-	const BuildingTypes ePromised = getStateBuilding(kCity, STATE_PROMISE_BUILDING);
-	if (iPromised >= 0 && ePromised != NO_BUILDING)
+	const int iWish = kCity.getHeritageState(STATE_PROMISE_BUILDING);
+	if (iPromised >= 0 && isWish(kCity, iWish))
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_PROMISED", getName(iPromised).GetCString(), GC.getBuildingInfo(ePromised).getTextKeyWide(), kCity.getHeritageState(STATE_PROMISE_TURNS)));
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_PROMISED", getName(iPromised).GetCString(), getWishText(kCity, iWish), kCity.getHeritageState(STATE_PROMISE_TURNS)));
 	}
 }

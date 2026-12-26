@@ -2160,6 +2160,11 @@
 		<DefineName>MENFOLK_HERITAGE_PROMISE</DefineName>
 		<iDefineIntVal>40</iDefineIntVal>
 	</Define>
+	<!-- of 100 wishes so many are for a master of some trade (PeopleWishes), the others for a building -->
+	<Define>
+		<DefineName>MENFOLK_HERITAGE_PEOPLE_PERCENT</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
 	<!-- Menfolk: the windows and popups look like the theme in Assets/Resource of the mod (0: like that of the game) -->
 	<Define>
 		<DefineName>MENFOLK_THEME</DefineName>
@@ -2224,6 +2229,11 @@
 	<Define>
 		<DefineName>MENFOLK_PAY_WEAK_TURNS</DefineName>
 		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<!-- Menfolk: 1 = our ships at anchor off a village are drawn close to it, 0 = not -->
+	<Define>
+		<DefineName>MENFOLK_SHIP_DRAW_IN</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<!-- the current of large rivers: 1 on, 0 off, -1 the other way round -->
 	<Define>
