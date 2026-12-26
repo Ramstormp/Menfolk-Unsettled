@@ -848,6 +848,15 @@ static bool createDemand(CvCity& kCity)
 }
 
 // somebody of the group whose promise was broken moves to another colony, best to one with many of the same people
+// a human takes them there himself: they only leave their work and wait in the town. Those of the AI are there at once, it would put them to work again
+static void goTo(CvUnit& kUnit, const CvCity& kFrom, const CvCity& kTo)
+{
+	if (!kFrom.isHuman())
+	{
+		kUnit.jumpTo(kTo.coord());
+	}
+}
+
 static void leave(CvCity& kCity, int iHeritage)
 {
 	if (kCity.getPopulation() < MIN_TO_LEAVE)
@@ -898,7 +907,7 @@ static void leave(CvCity& kCity, int iHeritage)
 			if (kCity.removePopulationUnit(CREATE_ASSERT_DATA, pUnit, false, eProfession))
 			{
 				const CvWString szUnit = pUnit->getName();
-				pUnit->jumpTo(pBestCity->coord());
+				goTo(*pUnit, kCity, *pBestCity);
 				sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_LEFT", szUnit.GetCString(), kCity.getNameKey(), pBestCity->getNameKey()), false);
 			}
 			return;
@@ -959,7 +968,7 @@ static void doDrift(CvCity& kCity)
 	if (kCity.removePopulationUnit(CREATE_ASSERT_DATA, pUnit, false, eProfession))
 	{
 		const CvWString szUnit = pUnit->getName();
-		pUnit->jumpTo(kNewHome.coord());
+		goTo(*pUnit, kCity, kNewHome);
 		sendMessage(kCity, gDLL->getText("TXT_KEY_MENFOLK_CLAN_DRIFT", szUnit.GetCString(), CvHeritage::getName(iClan).GetCString(), kCity.getNameKey(), kNewHome.getNameKey()), false);
 	}
 }
