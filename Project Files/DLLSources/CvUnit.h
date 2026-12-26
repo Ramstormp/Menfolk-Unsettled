@@ -615,6 +615,8 @@ public:
 	bool isAtAnchor() const; // Menfolk
 	DirectionTypes findMooring() const; // Menfolk: the direction of the village a ship lies off, NO_DIRECTION if there is none
 	bool isDrawnIn() const; // Menfolk: is drawn close to that village
+	bool isInVillageHarbour() const; // Menfolk: a ship inside a village
+	bool isDrawnOut() const; // Menfolk: is drawn half out of that village, to the water
 	void rotateFacingDirectionClockwise();
 	void rotateFacingDirectionCounterClockwise();
 	DllExport ProfessionTypes getProfession() const;

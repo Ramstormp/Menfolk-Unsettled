@@ -3575,7 +3575,7 @@ void CvSelectionGroup::setActivityType(ActivityTypes eNewValue)
 				if (pLoopUnit != NULL)
 				{
 					// Menfolk: the bow towards the village
-					if (isHuman() && pLoopUnit->isAtAnchor())
+					if (isHuman() && (pLoopUnit->isAtAnchor() || (pLoopUnit->isInVillageHarbour() && eNewValue != ACTIVITY_MISSION)))
 					{
 						const DirectionTypes eMooring = pLoopUnit->findMooring();
 						if (eMooring != NO_DIRECTION)

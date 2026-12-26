@@ -1121,9 +1121,15 @@ bool CvUnit::isAtAnchor() const
 	return eActivity == ACTIVITY_SLEEP || eActivity == ACTIVITY_HEAL || eActivity == ACTIVITY_SENTRY;
 }
 
+bool CvUnit::isInVillageHarbour() const
+{
+	return getDomainType() == DOMAIN_SEA && plot() != NULL && plot()->isCity() && GET_PLAYER(plot()->getOwnerINLINE()).isNative();
+}
+
 DirectionTypes CvUnit::findMooring() const
 {
-	if (getDomainType() != DOMAIN_SEA || plot() == NULL || !plot()->isWater() || plot()->isCity())
+	const bool bHarbour = isInVillageHarbour(); // then the bow to the village and the water astern
+	if (!bHarbour && (getDomainType() != DOMAIN_SEA || plot() == NULL || !plot()->isWater() || plot()->isCity()))
 	{
 		return NO_DIRECTION;
 	}
@@ -1133,6 +1139,15 @@ DirectionTypes CvUnit::findMooring() const
 		const int iWay = i < 0 ? getFacingDirection(false) : (i * 2) % NUM_DIRECTION_TYPES + (i * 2) / NUM_DIRECTION_TYPES;
 		if (iWay < 0 || iWay >= NUM_DIRECTION_TYPES)
 		{
+			continue;
+		}
+		if (bHarbour)
+		{
+			const CvPlot* const pAstern = plotDirection(getX_INLINE(), getY_INLINE(), static_cast<DirectionTypes>((iWay + NUM_DIRECTION_TYPES / 2) % NUM_DIRECTION_TYPES));
+			if (pAstern != NULL && pAstern->isWater())
+			{
+				return static_cast<DirectionTypes>(iWay);
+			}
 			continue;
 		}
 		const CvPlot* const pPlot = plotDirection(getX_INLINE(), getY_INLINE(), static_cast<DirectionTypes>(iWay));
@@ -1151,16 +1166,29 @@ bool CvUnit::isDrawnIn() const
 	return bDrawIn && getTeam() == GC.getGameINLINE().getActiveTeam() && isAtAnchor() && findMooring() != NO_DIRECTION && findMooring() == getFacingDirection(false);
 }
 
+// only a picture too: for all rules she is in the village
+bool CvUnit::isDrawnOut() const
+{
+	static const bool bDrawOut = GC.getDefineINT("MENFOLK_SHIP_DRAW_IN") != 0;
+	return bDrawOut && isInVillageHarbour() && getTeam() == GC.getGameINLINE().getActiveTeam() && getGroup() != NULL && getGroup()->getActivityType() != ACTIVITY_MISSION
+		&& findMooring() != NO_DIRECTION && findMooring() == getFacingDirection(false);
+}
+
 void CvUnit::NotifyEntity(MissionTypes eMission)
 {
-	// Menfolk: the formation of ships for ENTITY_EVENT_SLEEP lies at the edge of the plot (CIV4FormationInfos.xml), so only those drawn in sleep
+	// Menfolk: the formations of ships for ENTITY_EVENT_SLEEP and _HEAL lie at the edge of the plot, ahead and astern (CIV4FormationInfos.xml),
+	// so only those drawn in or out get these events
 	if (eMission == MISSION_SLEEP || eMission == MISSION_SENTRY || eMission == MISSION_HEAL || eMission == MISSION_IDLE || eMission == NO_MISSION)
 	{
 		if (isDrawnIn())
 		{
 			eMission = MISSION_SLEEP;
 		}
-		else if (eMission == MISSION_SLEEP && strcmp(m_pUnitInfo->getFormationType(), "FORMATION_TYPE_MACHINE") == 0)
+		else if (isDrawnOut())
+		{
+			eMission = MISSION_HEAL;
+		}
+		else if ((eMission == MISSION_SLEEP || eMission == MISSION_HEAL) && strcmp(m_pUnitInfo->getFormationType(), "FORMATION_TYPE_MACHINE") == 0)
 		{
 			eMission = MISSION_SENTRY;
 		}

@@ -8997,6 +8997,10 @@ void CvPlot::updateAnchorSymbol()
 			pUnit->NotifyEntity(MISSION_SLEEP); // also in a game just loaded
 		}
 	}
+	else if (pUnit != NULL && pUnit->isDrawnOut())
+	{
+		pUnit->NotifyEntity(MISSION_HEAL); // also in a game just loaded
+	}
 	CvRiverCurrent::setSymbol(m_pAnchorSymbol, iAnchor, *this);
 }
 

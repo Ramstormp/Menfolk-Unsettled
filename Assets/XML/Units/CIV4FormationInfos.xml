@@ -1251,7 +1251,6 @@
 			<EventType>ENTITY_EVENT_FOUND</EventType>
 			<EventType>ENTITY_EVENT_FORTIFY</EventType>
 			<EventType>ENTITY_EVENT_SENTRY</EventType>
-			<EventType>ENTITY_EVENT_HEAL</EventType>
 			<EventType>ENTITY_EVENT_SHOVEL</EventType>
 			<EventType>ENTITY_EVENT_BUILD</EventType>
 			<EventType>ENTITY_EVENT_IRRIGATE</EventType>
@@ -1292,6 +1291,34 @@
 			<Position>
 				<x>0.0</x>
 				<y>-0.95</y>
+			</Position>
+			<PositionRadius>0.0</PositionRadius>
+			<Direction>3.14159265359</Direction>
+			<DirVariation>0.0</DirVariation>
+		</UnitEntry>
+		<UnitEntry>
+			<UnitEntryType>GENERAL</UnitEntryType>
+			<Position>
+				<x>0.332214765101</x>
+				<y>0.694630872483</y>
+			</Position>
+			<PositionRadius>22.0</PositionRadius>
+			<Direction>3.11129889367</Direction>
+			<DirVariation>0.440454310911</DirVariation>
+		</UnitEntry>
+	</UnitFormation>
+	<!-- Menfolk: and a ship inside a village lies half out in the harbour -->
+	<UnitFormation>
+		<Name>1 Unit drawn out</Name>
+		<FormationType>FORMATION_TYPE_MACHINE</FormationType>
+		<EventMaskList>
+			<EventType>ENTITY_EVENT_HEAL</EventType>
+		</EventMaskList>
+		<UnitEntry>
+			<UnitEntryType>UNIT</UnitEntryType>
+			<Position>
+				<x>0.0</x>
+				<y>0.95</y>
 			</Position>
 			<PositionRadius>0.0</PositionRadius>
 			<Direction>3.14159265359</Direction>
