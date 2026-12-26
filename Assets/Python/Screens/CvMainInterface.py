@@ -2421,7 +2421,7 @@ class CvMainInterface:
 
 		# ON PLOT WORKERS
 ###=====City Radius 2 (NeverMind)===1/2=====###
-			city_radius = gc.getCityDiameter()
+			city_radius = self.getShownDiameter()
 			pHeadSelectedCity = CyInterface().getHeadSelectedCity()
 			iPlotSize = CITY["MapSize"] / city_radius
 			if pHeadSelectedCity:
@@ -2446,7 +2446,7 @@ class CvMainInterface:
 					if 1:
 						pUnit = pHeadSelectedCity.getUnitWorkingPlot(iPlotIndex)
 						pPlot = pHeadSelectedCity.getCityIndexPlot(iPlotIndex)
-						if not pPlot.isNone():
+						if not pPlot.isNone() and self.isPlotShown(pHeadSelectedCity, pPlot):
 							worldPosition = pPlot.getPoint()
 							worldPosition.x -= gc.getPLOT_SIZE() / 2
 							screenPosition = CyEngine().worldPointToScreenPoint(worldPosition)
@@ -3775,9 +3775,29 @@ class CvMainInterface:
 				screen.hide("YieldNetlabel" + str(iYield))
 		screen.registerHideList(ResourceHideList, len(ResourceHideList), RESOURCE_TABLE_HIDE)
 
+	# Menfolk: how many plots of the city are shown side by side. With a radius of 2 the outer ring is left out as long as the nation
+	# owns nothing of it, so that the plots in use are larger
+	def getShownDiameter( self ):
+		iDiameter = gc.getCityDiameter()
+		pCity = CyInterface().getHeadSelectedCity()
+		if iDiameter <= 3 or pCity is None or pCity.isNone():
+			return iDiameter
+		for iPlotIndex in range(gc.getNUM_CITY_PLOTS()):
+			pPlot = pCity.getCityIndexPlot(iPlotIndex)
+			if not pPlot.isNone() and pPlot.getOwner() == pCity.getOwner() and plotDistance(pPlot.getX(), pPlot.getY(), pCity.getX(), pCity.getY()) > 1:
+				return iDiameter
+		return 3
+
+	def isPlotShown( self, pCity, pPlot ):
+		return plotDistance(pPlot.getX(), pPlot.getY(), pCity.getX(), pCity.getY()) <= 1 or self.getShownDiameter() > 3
+
+	# Menfolk: the camera distance depends on the space for the map and on the number of plots in it
+	def getZoomKey( self ):
+		return (self.getMapSize(), self.getShownDiameter())
+
 	# Menfolk: the size of a plot of the colony map on the screen, measured between the plots east and west of the city
 	def getCityPlotSize( self, pCity ):
-		iDefault = self.getMapSize() / gc.getCityDiameter()
+		iDefault = self.getMapSize() / self.getShownDiameter()
 		pEast = plotDirection(pCity.getX(), pCity.getY(), DirectionTypes.DIRECTION_EAST)
 		pWest = plotDirection(pCity.getX(), pCity.getY(), DirectionTypes.DIRECTION_WEST)
 		if pEast.isNone() or pWest.isNone():
@@ -3984,7 +4004,7 @@ class CvMainInterface:
 				iPeople = max(iPeople, self.dTownPeople[iSpecial])
 		if iPeople == 0:
 			return yResolution
-		if gc.getCityDiameter() <= 3: # (the plots are large there)
+		if self.getShownDiameter() <= 3: # (the plots are large there)
 			return iPeople * 140 / 100
 		return iPeople * 120 / 100
 
@@ -4120,7 +4140,7 @@ class CvMainInterface:
 		screen.show("CityViewText1")
 		HideList.append("CityViewText1")
 		iText = STACK_BAR_HEIGHT * 9 / 10
-		iDiameter = gc.getCityDiameter()
+		iDiameter = self.getShownDiameter()
 		iBoxX, iBoxY = iX, iY
 		iCell = CITY["LandMapSize"] / iDiameter
 		iX += (iWidth - iCell * iDiameter) / 2
@@ -4143,7 +4163,7 @@ class CvMainInterface:
 		aiLandGoods = self.getLandGoods(pCity)
 		for iPlotIndex in range(gc.getNUM_CITY_PLOTS()):
 			pPlot = pCity.getCityIndexPlot(iPlotIndex)
-			if pPlot.isNone():
+			if pPlot.isNone() or not self.isPlotShown(pCity, pPlot):
 				continue
 			iDX = pPlot.getX() - pCity.getX()
 			if iDX > iDiameter:
@@ -4290,7 +4310,7 @@ class CvMainInterface:
 		aPrices = [(-self.getGoodsPrice(iGood), iGood, iAmount) for iGood, iAmount in aBest]
 		aPrices.sort()
 		iRoom = 5
-		if gc.getCityDiameter() > 3:
+		if self.getShownDiameter() > 3:
 			iRoom = 3
 		elif pPlot.getBonusType() >= 0:
 			iRoom = 4
@@ -5775,8 +5795,8 @@ class CvMainInterface:
 		iX, iY, iWidth, iHeight = self.getMapArea()
 		iOffX = tNow[0] - iX - iWidth / 2
 		iOffY = tNow[1] - iY - iHeight / 2
-		fRatio = float(iPlotSize * gc.getCityDiameter()) / iMapSize
-		print "Menfolk city map: way %d try %d, plots %d of %d, off the middle %d %d, distance %d" % (self.iLookWay, self.iLookTries, iPlotSize * gc.getCityDiameter(), iMapSize, iOffX, iOffY, int(gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE")))
+		fRatio = float(iPlotSize * self.getShownDiameter()) / iMapSize
+		print "Menfolk city map: way %d try %d, plots %d of %d, off the middle %d %d, distance %d" % (self.iLookWay, self.iLookTries, iPlotSize * self.getShownDiameter(), iMapSize, iOffX, iOffY, int(gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE")))
 
 		if (iPlotSize == self.iZoomBefore and (fRatio > 1.08 or fRatio < 0.85)) or abs(iOffX) > iMapSize / 6 or abs(iOffY) > iMapSize / 6:
 			# the game has not taken the new distance or place: the next way to tell it
@@ -5793,7 +5813,7 @@ class CvMainInterface:
 		CyInterface().setDirty(InterfaceDirtyBits.CitizenButtons_DIRTY_BIT, True)
 		if (fRatio > 1.03 or fRatio < 0.9) and self.iZoomTries < 4:
 			self.iZoomTries += 1
-			self.dZoomFactor[iMapSize] = min(3.0, max(0.4, self.dZoomFactor.get(iMapSize, 1.0) * fRatio * 1.01))
+			self.dZoomFactor[self.getZoomKey()] = min(3.0, max(0.4, self.dZoomFactor.get(self.getZoomKey(), 1.0) * fRatio * 1.01))
 			self.setCityZoom()
 			CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
 			self.bLookAgain = True
@@ -5830,7 +5850,7 @@ class CvMainInterface:
 			return False
 		iCityX, iCityY, iSize = self.getMapPosition(pCity)
 		iX, iY, iWidth, iHeight = CITY["LandMap"]
-		iAll = iSize * gc.getCityDiameter()
+		iAll = iSize * self.getShownDiameter()
 		return iAll * 100 >= CITY["LandMapSize"] * 60 and abs(iCityX - iX - iWidth / 2) + iAll / 2 <= iWidth / 2 + 20 and abs(iCityY - iY - iHeight / 2) + iAll / 2 <= iHeight / 2 + 20
 
 	# Menfolk: where the city plot is on the screen, and the size of a plot
@@ -5964,10 +5984,10 @@ class CvMainInterface:
 	# Menfolk: the camera distance of the city screen, so that the plots of the city fill the colony map (the DLL sets the value for
 	# the old, smaller map when a game starts)
 	def setCityZoom( self ):
-		if self.iZoomSize != self.getMapSize():
+		if self.iZoomSize != self.getZoomKey():
 			# the camera has to move: measure again when it has had time for it
-			self.bLookAgain = self.iZoomSize != -1
-			self.iZoomSize = self.getMapSize()
+			self.bLookAgain = self.iZoomSize != -1 or self.getShownDiameter() != gc.getCityDiameter()
+			self.iZoomSize = self.getZoomKey()
 			self.iZoomWait = 40
 			self.iLookTries = 0
 			self.iZoomTries = 0
@@ -5977,9 +5997,9 @@ class CvMainInterface:
 			if pCity and self.tMapSeen is not None:
 				self.iZoomBefore = self.tMapSeen[2]
 		szName = "CAMERA_CITY_ZOOM_IN_DISTANCE_ONE_PLOT"
-		if gc.getCityDiameter() == 5:
+		if self.getShownDiameter() == 5:
 			szName = "CAMERA_CITY_ZOOM_IN_DISTANCE_TWO_PLOT"
-		fDistance = gc.getDefineFLOAT(szName) * CITY_VIEW_BOX_HEIGHT_AND_WIDTH / self.getMapSize() * self.dZoomFactor.get(self.getMapSize(), 1.0)
+		fDistance = gc.getDefineFLOAT(szName) * CITY_VIEW_BOX_HEIGHT_AND_WIDTH / self.getMapSize() * self.dZoomFactor.get(self.getZoomKey(), 1.0)
 		if abs(gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE") - fDistance) > 1.0:
 			gc.setDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE", fDistance)
 
