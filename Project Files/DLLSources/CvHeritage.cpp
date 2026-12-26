@@ -1007,6 +1007,16 @@ static void doClan(CvCity& kCity)
 	}
 }
 
+// what was asked and what we answered, for the event log (major events stay in it for good)
+static void logAnswer(const CvCity& kCity, const char* szKey, int iHeritage, BuildingTypes eBuilding)
+{
+	if (kCity.isHuman() && iHeritage >= 0 && eBuilding != NO_BUILDING)
+	{
+		gDLL->UI().addPlayerMessage(kCity.getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText(szKey, CvHeritage::getName(iHeritage).GetCString(), kCity.getNameKey(),
+			GC.getBuildingInfo(eBuilding).getTextKeyWide()), kCity.coord(), NULL, MESSAGE_TYPE_MAJOR_EVENT);
+	}
+}
+
 void CvHeritage::answer(CvCity& kCity, int iChoice)
 {
 	if (kCity.getHeritageState(STATE_DEMAND_HERITAGE) == 0)
@@ -1027,11 +1037,13 @@ void CvHeritage::answer(CvCity& kCity, int iChoice)
 		if (!bPromise || i != iChoice)
 		{
 			setMood(kCity, aiHeritages[i], getMood(kCity, aiHeritages[i], MOOD_REFUSED), MOOD_REFUSED_TURNS);
+			logAnswer(kCity, "TXT_KEY_MENFOLK_HERITAGE_LOG_REFUSED", aiHeritages[i], aeBuildings[i]);
 		}
 	}
 	if (bPromise)
 	{
 		const BuildingTypes eBuilding = aeBuildings[iChoice];
+		logAnswer(kCity, "TXT_KEY_MENFOLK_HERITAGE_LOG_PROMISED", aiHeritages[iChoice], eBuilding);
 		// (a poor colony gets the time it needs)
 		const int iTurns = std::max(GC.getDefineINT("MENFOLK_HERITAGE_PROMISE"), kCity.getProductionTurnsLeft(eBuilding, 0) * 3 / 2);
 		kCity.setHeritageState(STATE_PROMISE_HERITAGE, aiHeritages[iChoice] + 1);
@@ -1056,7 +1068,7 @@ void CvHeritage::doPlayerTurn(PlayerTypes ePlayer)
 		const CvWString szName = getName(getWave(ePlayer));
 		if (!szName.empty())
 		{
-			gDLL->UI().addPlayerMessage(ePlayer, true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_WAVE", szName.GetCString()), NULL, MESSAGE_TYPE_MINOR_EVENT);
+			gDLL->UI().addPlayerMessage(ePlayer, true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MENFOLK_HERITAGE_WAVE", szName.GetCString()), NULL, MESSAGE_TYPE_MAJOR_EVENT);
 		}
 	}
 	// those of games that began without it
