@@ -2899,6 +2899,7 @@ class CvMainInterface:
 				pLoopUnit = CyInterface().getCachedInterfacePlotUnit(i)
 				if (pLoopUnit and pLoopUnit.getOwner() == pHeadSelectedCity.getOwner() and pLoopUnit.cargoSpace() > 0 and not pLoopUnit.isCargo()):
 					apShips.append(pLoopUnit)
+			apShips = self.dockedLast(apShips)
 			self.drawShips(screen, apShips, iNumUnits)
 
 	# GARISSON MANAGMENT PANEL
@@ -4375,6 +4376,10 @@ class CvMainInterface:
 			screen.setImageButton(szName, gc.getBuildingInfo(self.dTown[aiShown[i]]).getArtInfo().getCityTexture(), iX + (i % iColumns) * iSize, iY + (i / iColumns) * iSize, iSize, iSize, WidgetTypes.WIDGET_CITY_VIEW, VIEW_BUILDINGS, -1)
 			HideList.append(szName)
 
+	# Menfolk: the ships in the dock (overhaul) come after those that can sail
+	def dockedLast( self, apShips ):
+		return [pShip for pShip in apShips if pShip.getImmobileTimer() <= 0] + [pShip for pShip in apShips if pShip.getImmobileTimer() > 0]
+
 	def drawTransportTile( self, screen, pCity, HideList ):
 		pShown = None
 		apShips = []
@@ -4383,6 +4388,7 @@ class CvMainInterface:
 			pUnit = CyInterface().getCachedInterfacePlotUnit(i)
 			if pUnit and pUnit.getOwner() == pCity.getOwner() and pUnit.cargoSpace() > 0 and not pUnit.isCargo():
 				apShips.append(pUnit)
+		apShips = self.dockedLast(apShips)
 		iShips = len(apShips)
 		# it stays with its ship, so that the orders below always go to the one the player has seen there (the arrow shows the next one)
 		iPosition = 0

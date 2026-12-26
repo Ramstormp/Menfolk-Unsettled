@@ -443,7 +443,11 @@ class CvEuropeScreen:
 		#in port
 		iX = (self.INPORT_W - self.INPORT_SHIP_W) / 2
 
-		for iUnit in self.EuropeUnitsList:
+		# Menfolk: the ships in the dock (overhaul) are last in the row; when they are ready they get their old place back
+		aiShips = [iUnit for iUnit in self.EuropeUnitsList if player.getUnit(iUnit).getImmobileTimer() <= 0]
+		aiShips += [iUnit for iUnit in self.EuropeUnitsList if player.getUnit(iUnit).getImmobileTimer() > 0]
+
+		for iUnit in aiShips:
 			unit = player.getUnit(iUnit)
 			plot = unit.plot()
 			YieldOnBoard = False
