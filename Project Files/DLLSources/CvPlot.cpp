@@ -7830,12 +7830,27 @@ bool CvPlot::canSetNotCulture(PlayerTypes eIndex) const
 
 			if (pCity != NULL && !pCity->isNative())
 			{
-				return false;
+				// Menfolk: the player may return land next to a town too, if a tribe has a claim to it
+				return GET_PLAYER(eIndex).isHuman() && isClaimedByNatives();
 			}
 		}
 	}
 
 	return true;
+}
+
+// Menfolk
+bool CvPlot::isClaimedByNatives() const
+{
+	for (int iI = 0; iI < MAX_PLAYERS; ++iI)
+	{
+		const PlayerTypes ePlayer = static_cast<PlayerTypes>(iI);
+		if (GET_PLAYER(ePlayer).isAlive() && GET_PLAYER(ePlayer).isNative() && getCulture(ePlayer) > 0 && isWithinCultureRange(ePlayer))
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 void CvPlot::setNotCulture(PlayerTypes eIndex, bool bNewValue)

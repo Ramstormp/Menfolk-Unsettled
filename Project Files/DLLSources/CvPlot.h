@@ -441,6 +441,7 @@ public:
 	DllExport int getCulture(PlayerTypes eIndex) const;
 	bool isNotCulture(PlayerTypes eIndex) const;
 	bool canSetNotCulture(PlayerTypes eIndex) const;
+	bool isClaimedByNatives() const; // Menfolk
 	void setNotCulture(PlayerTypes eIndex, bool bNewValue);
 	DllExport int countTotalCulture() const;
 	int countFriendlyCulture(TeamTypes eTeam) const;
