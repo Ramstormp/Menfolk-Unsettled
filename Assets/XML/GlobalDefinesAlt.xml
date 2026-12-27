@@ -2184,7 +2184,7 @@
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_FIELD_MAP_LINE</DefineName>
-		<iDefineIntVal>70</iDefineIntVal>
+		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<!-- the current of large rivers: 1 on, 0 off, -1 the other way round -->
 	<Define>
