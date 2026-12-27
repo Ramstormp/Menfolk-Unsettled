@@ -1046,7 +1046,7 @@ static const wchar* getWishText(const CvCity& kCity, int iWish)
 	return eUnit != NO_UNIT ? GC.getUnitInfo(eUnit).getTextKeyWide() : GC.getBuildingInfo(getWishBuilding(iWish)).getTextKeyWide();
 }
 
-int CvHeritage::getPromiseTurns(const CvCity& kCity)
+int CvHeritage::getPromiseTurnsLeft(const CvCity& kCity)
 {
 	const int iPromised = kCity.getHeritageState(STATE_PROMISE_HERITAGE) - 1;
 	if (iPromised < 0 || iPromised >= NUM_HERITAGES || !isWish(kCity, kCity.getHeritageState(STATE_PROMISE_BUILDING)))
@@ -1058,7 +1058,7 @@ int CvHeritage::getPromiseTurns(const CvCity& kCity)
 
 CvWString CvHeritage::getPromiseText(const CvCity& kCity, int iForm)
 {
-	const int iTurns = getPromiseTurns(kCity);
+	const int iTurns = getPromiseTurnsLeft(kCity);
 	if (iTurns <= 0)
 	{
 		return CvWString();

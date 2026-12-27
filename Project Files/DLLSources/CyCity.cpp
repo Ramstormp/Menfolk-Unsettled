@@ -1550,7 +1550,7 @@ std::wstring CyCity::getHeritageMajorityName() const
 
 int CyCity::getPromiseTurns() const
 {
-	return m_pCity ? CvHeritage::getPromiseTurns(*m_pCity) : 0;
+	return m_pCity ? CvHeritage::getPromiseTurnsLeft(*m_pCity) : 0;
 }
 
 std::wstring CyCity::getPromiseText(int iForm) const

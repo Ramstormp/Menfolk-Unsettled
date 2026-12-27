@@ -96,7 +96,7 @@ public:
 	static void setNation(CvUnit& kUnit, PlayerTypes eFrom); // came from the colonies of that player
 	static CvWString getName(int iHeritage); // the people: Finns
 	static CvWString getMajorityName(const CvCity& kCity); // empty: no majority
-	static int getPromiseTurns(const CvCity& kCity); // turns left to keep our word, 0: nothing is promised
+	static int getPromiseTurnsLeft(const CvCity& kCity); // turns left to keep our word, 0: nothing is promised
 	static CvWString getPromiseText(const CvCity& kCity, int iForm); // 0: with the people, 1: short, 2: for the tooltip
 
 	static bool isContent(const CvCity& kCity, const CvUnit& kUnit);
