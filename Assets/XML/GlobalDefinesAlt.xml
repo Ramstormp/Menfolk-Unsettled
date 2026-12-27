@@ -2168,10 +2168,10 @@
 		<DefineName>MENFOLK_PAY_WEAK_TURNS</DefineName>
 		<iDefineIntVal>15</iDefineIntVal>
 	</Define>
-	<!-- Menfolk: 1 = our ships at anchor off a village are drawn close to it, 0 = not -->
+	<!-- Menfolk: 1 = our ships at anchor off a village are drawn a little towards it, 2 = and those inside a village half out of it, 0 = neither -->
 	<Define>
 		<DefineName>MENFOLK_SHIP_DRAW_IN</DefineName>
-		<iDefineIntVal>0</iDefineIntVal>
+		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<!-- Menfolk: maps have to be brought home (CvFieldMap): 1 = also in games without the option; the strength of the line around land not known at home and of the shade on every plot of it, percent, 0 = none -->
 	<Define>

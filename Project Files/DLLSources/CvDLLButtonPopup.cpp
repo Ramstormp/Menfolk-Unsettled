@@ -4699,7 +4699,7 @@ bool CvDLLButtonPopup::launchSelectYieldTradeMaxAmountPopup(CvPopup* pPopup, CvP
 	{
 		return false;
 	}
-	CvCity* pCity = pPlot->getPlotCity();
+	CvCity* pCity = pUnit->getTradeCity(); // Menfolk: also from the water beside the village
 	if (pCity == NULL)
 	{
 		return false;

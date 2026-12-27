@@ -1290,7 +1290,7 @@
 			<UnitEntryType>UNIT</UnitEntryType>
 			<Position>
 				<x>0.0</x>
-				<y>-0.95</y>
+				<y>-0.45</y>
 			</Position>
 			<PositionRadius>0.0</PositionRadius>
 			<Direction>3.14159265359</Direction>

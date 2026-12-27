@@ -1218,7 +1218,7 @@ bool CvUnit::isDrawnIn() const
 // only a picture too: for all rules she is in the village
 bool CvUnit::isDrawnOut() const
 {
-	static const bool bDrawOut = GC.getDefineINT("MENFOLK_SHIP_DRAW_IN") != 0;
+	static const bool bDrawOut = GC.getDefineINT("MENFOLK_SHIP_DRAW_IN") == 2;
 	return bDrawOut && isInVillageHarbour() && getTeam() == GC.getGameINLINE().getActiveTeam() && getGroup() != NULL && getGroup()->getActivityType() != ACTIVITY_MISSION
 		&& findMooring() != NO_DIRECTION && findMooring() == getFacingDirection(false);
 }
