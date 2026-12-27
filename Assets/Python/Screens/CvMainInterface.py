@@ -3640,41 +3640,34 @@ class CvMainInterface:
 
 		iCount = max(1, len(aiGoods))
 		iLine = STACK_BAR_HEIGHT * 3 / 4
-		# the numbers on the right of the icon; as many rows as give the largest icons
 		iAreaX, iAreaY, iAreaWidth, iAreaHeight = CITY["Goods"]
-		iMostRows = 4
-		iLargest = yResolution * 42 / 1000
 		iFont = 0
+		# one size of the icons for all goods and for those in use: the largest that has room for all of them
+		iAll = max(1, len(self.TableYields))
 		iIcon = 0
+		iBestValue = 0
+		for iTry in range(2, 5):
+			iTryColumns = max(8, (iAll + iTry - 1) / iTry)
+			iSize = max(8, min(iAreaWidth / iTryColumns - 1, iAreaHeight / iTry - 1, yResolution * 48 / 1000))
+			iValue = iSize * 100
+			if iAll % iTry == 0:
+				iValue = iSize * 110 # rows of the same length look better
+			if iValue > iBestValue:
+				iBestValue = iValue
+				iIcon = iSize
+				iRows = iTry
+		iMostRows = iRows
+		# the numbers stand on the right of the icons if there is room for that, else on their right edge
+		bOver = True
 		for iTry in range(2, iMostRows + 1):
 			iTryColumns = max(8, (iCount + iTry - 1) / iTry)
 			iTryWidth = min(iAreaWidth / iTryColumns, yResolution * 14 / 100)
-			iSize = max(8, min(iTryWidth * 52 / 100, max(iTryWidth * 40 / 100, iTryWidth - STACK_BAR_HEIGHT * 17 / 10), iAreaHeight / iTry - 4, iLargest))
-			if iSize > iIcon:
-				iIcon = iSize
+			if iTryWidth >= iIcon + STACK_BAR_HEIGHT * 17 / 10:
+				bOver = False
 				iRows = iTry
-				iColumns = iTryColumns
-				iCellWidth = iTryWidth
-		# many goods: larger icons, and the numbers lie on their right edge
-		bOver = (iIcon < yResolution * 36 / 1000) or (SHOW_ALL_YIELDS and iCount > 40)
-		if bOver:
-			if SHOW_ALL_YIELDS:
-				iLargest = yResolution * 56 / 1000 # (all goods: the icons fill the box; with fewer goods in the game they are larger)
-			iIcon = 0
-			iBestValue = 0
-			for iTry in range(2, iMostRows + 1):
-				iTryColumns = max(8, (iCount + iTry - 1) / iTry)
-				iTryWidth = min(iAreaWidth / iTryColumns, yResolution * 14 / 100)
-				iSize = max(8, min(iTryWidth - 1, iAreaHeight / iTry - 1, iLargest))
-				iValue = iSize * 100
-				if iCount % iTry == 0:
-					iValue = iSize * 110 # rows of the same length look better
-				if iValue > iBestValue:
-					iBestValue = iValue
-					iIcon = iSize
-					iRows = iTry
-					iColumns = iTryColumns
-					iCellWidth = iTryWidth
+				break
+		iColumns = max(8, (iCount + iRows - 1) / iRows)
+		iCellWidth = min(iAreaWidth / iColumns, yResolution * 14 / 100)
 		iCellHeight = iAreaHeight / iRows
 		iIconX = 0
 		iIconY = (iCellHeight - iIcon) / 2
@@ -3801,13 +3794,18 @@ class CvMainInterface:
 	def isPlotShown( self, pCity, pPlot ):
 		return plotDistance(pPlot.getX(), pPlot.getY(), pCity.getX(), pCity.getY()) <= 1 or self.getShownDiameter() > 3
 
+	# Menfolk: how many plots the map is wide on the screen. While only the inner plots are in use the view stands halfway between
+	# them and all plots, or they would be too large
+	def getZoomDiameter( self ):
+		return (self.getShownDiameter() + gc.getCityDiameter()) / 2
+
 	# Menfolk: the camera distance depends on the space for the map and on the number of plots in it
 	def getZoomKey( self ):
 		return (self.getMapSize(), self.getShownDiameter())
 
 	# Menfolk: the size of a plot of the colony map on the screen, measured between the plots east and west of the city
 	def getCityPlotSize( self, pCity ):
-		iDefault = self.getMapSize() / self.getShownDiameter()
+		iDefault = self.getMapSize() / self.getZoomDiameter()
 		pEast = plotDirection(pCity.getX(), pCity.getY(), DirectionTypes.DIRECTION_EAST)
 		pWest = plotDirection(pCity.getX(), pCity.getY(), DirectionTypes.DIRECTION_WEST)
 		if pEast.isNone() or pWest.isNone():
@@ -4153,7 +4151,7 @@ class CvMainInterface:
 		iText = STACK_BAR_HEIGHT * 9 / 10
 		iDiameter = self.getShownDiameter()
 		iBoxX, iBoxY = iX, iY
-		iCell = CITY["LandMapSize"] / iDiameter
+		iCell = CITY["LandMapSize"] / self.getZoomDiameter()
 		iX += (iWidth - iCell * iDiameter) / 2
 		iY += iText + (iHeight - iText - iCell * iDiameter) / 2
 		bMap = self.isLandMapFitting(pCity)
@@ -5739,8 +5737,8 @@ class CvMainInterface:
 		iX, iY, iWidth, iHeight = self.getMapArea()
 		iOffX = tNow[0] - iX - iWidth / 2
 		iOffY = tNow[1] - iY - iHeight / 2
-		fRatio = float(iPlotSize * self.getShownDiameter()) / iMapSize
-		print "Menfolk city map: way %d try %d, plots %d of %d, off the middle %d %d, distance %d" % (self.iLookWay, self.iLookTries, iPlotSize * self.getShownDiameter(), iMapSize, iOffX, iOffY, int(gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE")))
+		fRatio = float(iPlotSize * self.getZoomDiameter()) / iMapSize
+		print "Menfolk city map: way %d try %d, plots %d of %d, off the middle %d %d, distance %d" % (self.iLookWay, self.iLookTries, iPlotSize * self.getZoomDiameter(), iMapSize, iOffX, iOffY, int(gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE")))
 
 		if (iPlotSize == self.iZoomBefore and (fRatio > 1.08 or fRatio < 0.85)) or abs(iOffX) > iMapSize / 6 or abs(iOffY) > iMapSize / 6:
 			# the game has not taken the new distance or place: the next way to tell it
@@ -5795,7 +5793,7 @@ class CvMainInterface:
 		iCityX, iCityY, iSize = self.getMapPosition(pCity)
 		iX, iY, iWidth, iHeight = CITY["LandMap"]
 		iAll = iSize * self.getShownDiameter()
-		return iAll * 100 >= CITY["LandMapSize"] * 60 and abs(iCityX - iX - iWidth / 2) + iAll / 2 <= iWidth / 2 + 20 and abs(iCityY - iY - iHeight / 2) + iAll / 2 <= iHeight / 2 + 20
+		return iSize * self.getZoomDiameter() * 100 >= CITY["LandMapSize"] * 60 and abs(iCityX - iX - iWidth / 2) + iAll / 2 <= iWidth / 2 + 20 and abs(iCityY - iY - iHeight / 2) + iAll / 2 <= iHeight / 2 + 20
 
 	# Menfolk: where the city plot is on the screen, and the size of a plot
 	def getMapPosition( self, pCity ):
@@ -5946,10 +5944,10 @@ class CvMainInterface:
 			pCity = CyInterface().getHeadSelectedCity()
 			if pCity and self.tMapSeen is not None:
 				self.iZoomBefore = self.tMapSeen[2]
-		szName = "CAMERA_CITY_ZOOM_IN_DISTANCE_ONE_PLOT"
-		if self.getShownDiameter() == 5:
-			szName = "CAMERA_CITY_ZOOM_IN_DISTANCE_TWO_PLOT"
-		fDistance = gc.getDefineFLOAT(szName) * CITY_VIEW_BOX_HEIGHT_AND_WIDTH / self.getMapSize() * self.dZoomFactor.get(self.getZoomKey(), 1.0)
+		fDistance = gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE_ONE_PLOT")
+		if gc.getCityDiameter() == 5:
+			fDistance = gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE_TWO_PLOT") * self.getZoomDiameter() / 5
+		fDistance = fDistance * CITY_VIEW_BOX_HEIGHT_AND_WIDTH / self.getMapSize() * self.dZoomFactor.get(self.getZoomKey(), 1.0)
 		if abs(gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE") - fDistance) > 1.0:
 			gc.setDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE", fDistance)
 
