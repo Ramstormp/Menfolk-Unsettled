@@ -184,7 +184,8 @@ int CvUniversity::getPrice(const CvPlayer& kPlayer, const CvUnit& kUnit, UnitTyp
 		return 0;
 	}
 	const CvUnitInfo& kExpert = GC.getUnitInfo(eExpert);
-	int iPrice = std::abs(kExpert.getEuropeCost()) * (GC.getDefineINT("MENFOLK_STUDY_PRICE_PERCENT") + 10 * kExpert.NBMOD_GetTeachLevel()) / 100;
+	// (the Church bears most of the cost for its own)
+	int iPrice = std::abs(kExpert.getEuropeCost()) * (isClergy(eExpert) ? GC.getDefineINT("MENFOLK_STUDY_PRICE_PERCENT_CHURCH") : GC.getDefineINT("MENFOLK_STUDY_PRICE_PERCENT") + 10 * kExpert.NBMOD_GetTeachLevel()) / 100;
 	iPrice = iPrice * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent() / 100;
 	iPrice = iPrice * (isConvert(kUnit) ? PRICE_CONVERT : (kUnit.getUnitInfo().getStudentWeight() >= 1000 ? 100 : PRICE_SLOW)) / 100;
 	if (isClergy(eExpert) && CvChurchNames::getChurch(kPlayer.getID()) == CvChurchNames::CHURCH_MONASTIC)

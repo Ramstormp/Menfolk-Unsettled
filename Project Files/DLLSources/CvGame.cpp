@@ -2214,6 +2214,40 @@ void CvGame::selectionListMove(CvPlot* pPlot, bool bAlt, bool bShift, bool bCtrl
 	{
 		return;
 	}
+	// Menfolk: a ship sent to a village goes to the water beside it. There already: she drops anchor
+	if (pHeadSelectedUnit->getDomainType() == DOMAIN_SEA && !pHeadSelectedUnit->isAutomated() && pPlot->isCity() && pPlot->isRevealed(pHeadSelectedUnit->getTeam(), false) && pPlot->getPlotCity()->isNative()
+		&& !::atWar(pHeadSelectedUnit->getTeam(), pPlot->getTeam()))
+	{
+		if (!pHeadSelectedUnit->isInVillageHarbour() && plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pHeadSelectedUnit->getX_INLINE(), pHeadSelectedUnit->getY_INLINE()) == 1)
+		{
+			if (pHeadSelectedUnit->canDropAnchor())
+			{
+				gDLL->sendDoCommand(pHeadSelectedUnit->getID(), COMMAND_DROP_ANCHOR, -1, -1, false);
+			}
+			return;
+		}
+		CvPlot* pBest = NULL;
+		int iBestValue = MAX_INT;
+		for (int i = 0; i < NUM_DIRECTION_TYPES; ++i)
+		{
+			CvPlot* const pWater = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), static_cast<DirectionTypes>(i));
+			int iTurns = 0;
+			if (pWater != NULL && pWater->isWater() && pWater->isRevealed(pHeadSelectedUnit->getTeam(), false) && pHeadSelectedUnit->generatePath(pWater, 0, false, &iTurns))
+			{
+				const int iValue = iTurns * 100 + plotDistance(pWater->getX_INLINE(), pWater->getY_INLINE(), pHeadSelectedUnit->getX_INLINE(), pHeadSelectedUnit->getY_INLINE());
+				if (iValue < iBestValue)
+				{
+					iBestValue = iValue;
+					pBest = pWater;
+				}
+			}
+		}
+		if (pBest == NULL)
+		{
+			return;
+		}
+		pPlot = pBest;
+	}
 	// Ramstorm, PTSD, Claude, Expeditions: explain why a move into unexplored territory is refused - start
 	if (pHeadSelectedUnit->isExpeditionBlocked(*pPlot))
 	{

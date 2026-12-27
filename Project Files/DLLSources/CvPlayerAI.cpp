@@ -5256,7 +5256,7 @@ int CvPlayerAI::AI_yieldTradeVal(YieldTypes eYield, const IDInfo& kTransport, Pl
 				iMaxStored *= 2;
 			}
 			int iBuyPrice = GC.getYieldInfo(eYield).getNativeBuyPrice();
-			CvCity* pCity = pTransport->plot()->getPlotCity();
+			CvCity* pCity = pTransport->getTradeCity();
 			if (pCity != NULL)
 			{
 				if (eYield == pCity->AI_getDesiredYield() || eYield == YIELD_MUSKETS || eYield == YIELD_HORSES)
@@ -5303,7 +5303,7 @@ int CvPlayerAI::AI_yieldTradeVal(YieldTypes eYield, const IDInfo& kTransport, Pl
 		}
 		else
 		{
-			CvCity* pCity = pTransport->plot()->getPlotCity();
+			CvCity* pCity = pTransport->getTradeCity();
 			if (pCity != NULL)
 			{
 				/// Ist die Stadt vom Verk�ufer?
@@ -5353,7 +5353,7 @@ DenialTypes CvPlayerAI::AI_yieldTrade(YieldTypes eYield, const IDInfo& kTranspor
 		FAssert(pTransport != NULL);
 		return NO_DENIAL;
 	}
-	CvCity* pCity = pTransport->plot()->getPlotCity();
+	CvCity* pCity = pTransport->getTradeCity();
 	if (pCity != NULL)
 	{
 		CvPlayer& kPlayer = GET_PLAYER(pCity->getOwnerINLINE());

@@ -20422,7 +20422,7 @@ int CvPlayer::getTradeYieldCargoAmount(YieldTypes eYield, CvUnit* pTransport) co
 	CvPlot *pPlot = pTransport->plot();
 	FAssert(pPlot != NULL);
 	// Ramstormp, PTSD, Trade in Smaller Chunks - start
-	CvCity* pCity = pPlot->getPlotCity();
+	CvCity* pCity = pTransport->getTradeCity(); // Menfolk
 	FAssert(pCity != NULL);
 	if (pCity == NULL)
 	{
@@ -22341,11 +22341,7 @@ int CvPlayer::getMaxGoldTrade(PlayerTypes eOtherPlayer, const IDInfo& kTransport
 	CvUnit* pTransport = ::getUnit(kTransport);
 	if (pTransport != NULL)
 	{
-		CvPlot* pPlot = pTransport->plot();
-		if (pPlot != NULL)
-		{
-			pTradeCity = pPlot->getPlotCity();
-		}
+		pTradeCity = pTransport->getTradeCity(); // Menfolk
 	}
 
 	if (pTradeCity != NULL && pTradeCity->getOwnerINLINE() == getID())

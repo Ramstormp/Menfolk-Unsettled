@@ -2171,7 +2171,7 @@
 	<!-- Menfolk: 1 = our ships at anchor off a village are drawn close to it, 0 = not -->
 	<Define>
 		<DefineName>MENFOLK_SHIP_DRAW_IN</DefineName>
-		<iDefineIntVal>1</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<!-- Menfolk: maps have to be brought home (CvFieldMap): 1 = also in games without the option; the strength of the line around land not known at home and of the shade on every plot of it, percent, 0 = none -->
 	<Define>
@@ -2254,6 +2254,11 @@
 	<Define>
 		<DefineName>MENFOLK_STUDY_PRICE_PERCENT</DefineName>
 		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<!-- of the price of a priest or missionary in Europe (nothing is added for the level) -->
+	<Define>
+		<DefineName>MENFOLK_STUDY_PRICE_PERCENT_CHURCH</DefineName>
+		<iDefineIntVal>15</iDefineIntVal>
 	</Define>
 	<!-- at normal speed, times the level + 1 -->
 	<Define>

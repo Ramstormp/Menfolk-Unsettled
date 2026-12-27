@@ -1126,6 +1126,54 @@ bool CvUnit::isInVillageHarbour() const
 	return getDomainType() == DOMAIN_SEA && plot() != NULL && plot()->isCity() && GET_PLAYER(plot()->getOwnerINLINE()).isNative();
 }
 
+// ships of a human do not enter villages: they trade from the water beside them
+CvCity* CvUnit::getTradeCity() const
+{
+	if (plot() == NULL)
+	{
+		return NULL;
+	}
+	if (plot()->isCity())
+	{
+		return plot()->getPlotCity();
+	}
+	if (!isHuman() || !isAtAnchor())
+	{
+		return NULL;
+	}
+	const DirectionTypes eMooring = findMooring();
+	const CvPlot* const pVillage = eMooring != NO_DIRECTION ? plotDirection(getX_INLINE(), getY_INLINE(), eMooring) : NULL;
+	return pVillage != NULL && !::atWar(getTeam(), pVillage->getTeam()) ? pVillage->getPlotCity() : NULL;
+}
+
+bool CvUnit::canDropAnchor() const
+{
+	if (!isHuman() || isCargo() || isAtAnchor() || isInVillageHarbour())
+	{
+		return false;
+	}
+	const DirectionTypes eMooring = findMooring();
+	const CvPlot* const pVillage = eMooring != NO_DIRECTION ? plotDirection(getX_INLINE(), getY_INLINE(), eMooring) : NULL;
+	return pVillage != NULL && !::atWar(getTeam(), pVillage->getTeam());
+}
+
+void CvUnit::dropAnchor()
+{
+	if (!canDropAnchor())
+	{
+		return;
+	}
+	getGroup()->setAutomateType(NO_AUTOMATE);
+	getGroup()->clearMissionQueue();
+	getGroup()->setActivityType(ACTIVITY_SLEEP);
+	plot()->setFlagDirty(true); // the anchor above her
+	if (getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
+	{
+		gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
+		gDLL->getInterfaceIFace()->addPopup(new CvPopupInfo(BUTTONPOPUP_TALK_NATIVES, getID()), getOwnerINLINE(), true); // (closes by itself if there is nothing to say)
+	}
+}
+
 DirectionTypes CvUnit::findMooring() const
 {
 	const bool bHarbour = isInVillageHarbour(); // then the bow to the village and the water astern
@@ -3550,6 +3598,9 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 	case COMMAND_ASK_NATIVE_SCOUTS: // Menfolk
 		return CvNativeScouts::canAsk(*this, bTestVisible);
 
+	case COMMAND_DROP_ANCHOR: // Menfolk
+		return canDropAnchor();
+
 	case COMMAND_HIRE_PORTERS: // Menfolk
 		return CvPorters::canHire(*this, bTestVisible);
 
@@ -4177,6 +4228,10 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 			CvNativeScouts::ask(*this);
 			break;
 
+		case COMMAND_DROP_ANCHOR: // Menfolk
+			dropAnchor();
+			break;
+
 		case COMMAND_HIRE_PORTERS: // Menfolk
 			CvPorters::hire(*this);
 			bCycle = true;
@@ -4459,6 +4514,12 @@ bool CvUnit::canMoveInto(CvPlot const& kPlot, bool bAttack, bool bDeclareWar, bo
 		}
 	}
 	// R&R, ray, changes to Wild Animals - END
+
+	// Menfolk: the ships of a human lie off a village and do not enter it (those that trade by themselves still do)
+	if (!bAttack && getDomainType() == DOMAIN_SEA && kPlot.isCity() && isHuman() && !isAutomated() && kPlot.getPlotCity()->isNative())
+	{
+		return false;
+	}
 
 	if (kPlot.isImpassable())
 	{
@@ -5989,7 +6050,9 @@ int CvUnit::loadYield(YieldTypes eYield, bool bTrade)
 int CvUnit::loadYieldAmount(YieldTypes eYield, int iAmount, bool bTrade)
 ////R&R mod, vetiarvind, max yield import limit - end
 {
-	if (!canLoadYield(plot(), eYield, bTrade))
+	CvCity* const pTradeCity = getTradeCity(); // Menfolk
+	const bool bOffVillage = pTradeCity != NULL && !atPlot(pTradeCity->plot());
+	if (!canLoadYield(pTradeCity != NULL ? pTradeCity->plot() : plot(), eYield, bTrade))
 	{
 		return 0;
 	}
@@ -6030,14 +6093,18 @@ int CvUnit::loadYieldAmount(YieldTypes eYield, int iAmount, bool bTrade)
 	}*/
 
 	// Ramstormp - END
-	CvUnit* const pUnit = plot()->getPlotCity()->createYieldUnit(eYield, getOwnerINLINE(), iAmount);
+	CvUnit* const pUnit = pTradeCity->createYieldUnit(eYield, getOwnerINLINE(), iAmount);
 	FAssert(pUnit != NULL);
 	if(pUnit != NULL)
 	{
-		pUnit->setTransportUnit(this);
+		pUnit->setTransportUnit(this); // (this also brings the goods from the village to the ship)
 	}
 
 	groupTransportedYieldUnits(pUnit);
+	if (bOffVillage)
+	{
+		getGroup()->setActivityType(ACTIVITY_SLEEP); // still at anchor
+	}
 	CvShipLoad::onLoaded(*this, eYield, iAmount); // Menfolk
 
 	return iAmount; //R&R mod, vetiarvind, max yield import limit
@@ -6049,7 +6116,7 @@ int CvUnit::getMaxLoadYieldAmount(YieldTypes eYield) const
 	// How much this unit can take at all (remaining space)
 	int iMaxAmount = getLoadYieldAmount(eYield);
 
-	const CvCity* const pCity = plot()->getPlotCity();
+	const CvCity* const pCity = getTradeCity(); // Menfolk
 	if (pCity != NULL)
 	{
 		int iMaxAvailable;
@@ -6083,7 +6150,7 @@ bool CvUnit::canTradeYield(const CvPlot* pPlot) const
 {
 	FAssert(pPlot != NULL);
 
-	CvCity* pCity = pPlot->getPlotCity();
+	CvCity* pCity = atPlot(pPlot) ? getTradeCity() : pPlot->getPlotCity(); // Menfolk
 	if (pCity == NULL)
 	{
 		return false;
@@ -6160,7 +6227,8 @@ void CvUnit::tradeYield()
 		return;
 	}
 
-	PlayerTypes eOtherPlayer = plot()->getOwnerINLINE();
+	CvCity* const pTradeCity = getTradeCity(); // Menfolk
+	PlayerTypes eOtherPlayer = pTradeCity->getOwnerINLINE();
 
 	//both human
 	if (GET_PLAYER(getOwnerINLINE()).isHuman() && GET_PLAYER(eOtherPlayer).isHuman())
@@ -6183,7 +6251,7 @@ void CvUnit::tradeYield()
 		CvDiploParameters* pDiplo = new CvDiploParameters(eOtherPlayer);
 		pDiplo->setDiploComment((DiploCommentTypes) GC.getInfoTypeForString("AI_DIPLOCOMMENT_TRADING"));
 		pDiplo->setTransport(getIDInfo());
-		pDiplo->setCity(plot()->getPlotCity()->getIDInfo());
+		pDiplo->setCity(pTradeCity->getIDInfo());
 		// R&R, ray, Bargaining - Start
 		if (GET_PLAYER(getOwnerINLINE()).isHuman() && GET_PLAYER(eOtherPlayer).getTimeNoTrade(getOwnerINLINE()) > 0)
 		{
@@ -6218,7 +6286,7 @@ void CvUnit::changeMaxTradeYieldAmount()
 	{
 		return;
 	}
-	if (GET_PLAYER(pPlot->getOwnerINLINE()).isNative())
+	if (getTradeCity()->isNative()) // Menfolk
 	{
 		CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_SELECT_YIELD_TRADE_MAX_AMOUNT, getID(), GC.getGameINLINE().getCargoYieldCapacity(), -1);
 		pInfo->setOption1(false);
@@ -6897,7 +6965,7 @@ void CvUnit::unloadStoredAmount(int iAmount)
 	doUnloadYield(iAmount);
 }
 
-void CvUnit::unloadStoredAmountIntoCity(int iAmount)
+void CvUnit::unloadStoredAmountIntoCity(int iAmount, CvCity* pTarget)
 {
 	// Native villages fail canUnload() (different team). Diplomacy still has to
 	// drop a partial cargo stack into that city the same way a full stack does.
@@ -6909,10 +6977,10 @@ void CvUnit::unloadStoredAmountIntoCity(int iAmount)
 	}
 
 	FAssert(isGoods());
-	doUnloadYield(iAmount);
+	doUnloadYield(iAmount, pTarget);
 }
 
-void CvUnit::doUnloadYield(int iAmount)
+void CvUnit::doUnloadYield(int iAmount, CvCity* pTarget)
 {
 	YieldTypes eYield = getYield();
 	FAssert(eYield != NO_YIELD);
@@ -6927,7 +6995,13 @@ void CvUnit::doUnloadYield(int iAmount)
 	}
 
 	CvUnit* pUnloadingUnit = this;
-	if (iAmount < getYieldStored())
+	if (pTarget != NULL) // Menfolk: from a ship off the village, what is left stays on board
+	{
+		setYieldStored(getYieldStored() - iAmount);
+		pUnloadingUnit = NULL;
+		gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
+	}
+	else if (iAmount < getYieldStored())
 	{
 		UnitTypes eUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(GC.getYieldInfo(eYield).getUnitClass());
 		if (NO_UNIT != eUnit)
@@ -6942,7 +7016,7 @@ void CvUnit::doUnloadYield(int iAmount)
 	}
 
 
-	CvCity* pCity = plot()->getPlotCity();
+	CvCity* pCity = pTarget != NULL ? pTarget : plot()->getPlotCity();
 	if (pCity != NULL)
 	{
 		// R&R mod, vetiarvind, max yield import limit - start (bug fix of native code)
@@ -6969,7 +7043,10 @@ void CvUnit::doUnloadYield(int iAmount)
 		}
 			// Ramstormp - end
 		}
-		pUnloadingUnit->setYieldStored(0);
+		if (pUnloadingUnit != NULL)
+		{
+			pUnloadingUnit->setYieldStored(0);
+		}
 	}
 
 }
@@ -8082,7 +8159,7 @@ bool CvUnit::canSpeakWithChief(CvPlot* pPlot) const
 
 	if (pPlot != NULL)
 	{
-		CvCity* pCity = pPlot->getPlotCity();
+		CvCity* pCity = atPlot(pPlot) ? getTradeCity() : pPlot->getPlotCity(); // Menfolk
 		if (pCity == NULL)
 		{
 			return false;
@@ -8147,7 +8224,7 @@ void CvUnit::speakWithChief()
 		return;
 	}
 
-	CvCity* pCity = plot()->getPlotCity();
+	CvCity* pCity = getTradeCity(); // Menfolk
 	GoodyTypes eGoody = pCity->getGoodyType(this);
 	PlayerTypes eNativePlayer = pCity->getOwnerINLINE();
 

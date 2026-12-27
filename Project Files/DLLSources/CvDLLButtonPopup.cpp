@@ -4742,7 +4742,7 @@ bool CvDLLButtonPopup::launchTalkNativesPopup(CvPopup* pPopup, CvPopupInfo& info
 	{
 		return false;
 	}
-	CvCity* pCity = pPlot->getPlotCity();
+	CvCity* pCity = pUnit->getTradeCity(); // Menfolk
 	if (pCity == NULL)
 	{
 		return false;

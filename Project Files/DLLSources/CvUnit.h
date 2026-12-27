@@ -183,7 +183,7 @@ public:
 	bool canUnload() const;
 	void unload();
 	void unloadStoredAmount(int iAmount);
-	void unloadStoredAmountIntoCity(int iAmount);
+	void unloadStoredAmountIntoCity(int iAmount, CvCity* pTarget = NULL);
 	bool canUnloadAll() const;
 	void unloadAll();
 
@@ -616,6 +616,9 @@ public:
 	DirectionTypes findMooring() const; // Menfolk: the direction of the village a ship lies off, NO_DIRECTION if there is none
 	bool isDrawnIn() const; // Menfolk: is drawn close to that village
 	bool isInVillageHarbour() const; // Menfolk: a ship inside a village
+	CvCity* getTradeCity() const; // Menfolk: the city it is in, or the village off which our ship lies at anchor. NULL = none
+	bool canDropAnchor() const; // Menfolk
+	void dropAnchor(); // Menfolk
 	bool isDrawnOut() const; // Menfolk: is drawn half out of that village, to the water
 	void rotateFacingDirectionClockwise();
 	void rotateFacingDirectionCounterClockwise();
@@ -1198,7 +1201,7 @@ protected:
 	void processPromotion(PromotionTypes ePromotion, int iChange);
 	UnitCombatTypes getProfessionUnitCombatType(ProfessionTypes eProfession) const;
 	void processUnitCombatType(UnitCombatTypes eUnitCombat, int iChange);
-	void doUnloadYield(int iAmount);
+	void doUnloadYield(int iAmount, CvCity* pTarget = NULL);
 	bool raidWeapons(std::vector<int>& aYields);
 	bool isPrisonerOrSlave() const;
 	// ------ BEGIN InfluenceDrivenWar -------------------------------

@@ -589,7 +589,7 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 				
 				CvPlot* pPlot = pTransport->plot();
 				FAssert(pPlot != NULL);
-				CvCity *pCity = pPlot->getPlotCity();
+				CvCity *pCity = pTransport->getTradeCity(); // Menfolk
 				FAssert(pCity != NULL);
 				if (pCity != NULL)
 				{
@@ -626,7 +626,15 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 						{
 							const int iStored = aUnits[i]->getYieldStored();
 							const int iUnload = std::min(iStored, iRemaining);
-							if (iUnload == iStored)
+							if (pCity->plot() != pPlot) // Menfolk: the ship lies off the village
+							{
+								if (iUnload == iStored)
+								{
+									aUnits[i]->setTransportUnit(NULL, false);
+								}
+								aUnits[i]->unloadStoredAmountIntoCity(iUnload, pCity);
+							}
+							else if (iUnload == iStored)
 							{
 								aUnits[i]->setTransportUnit(NULL);  // unloads goods into city and kills the unit
 							}
