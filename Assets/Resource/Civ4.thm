@@ -1,12 +1,5 @@
+// Menfolk: written by the DLL at the start (CvModTheme), with the folder the mod is in now
 
-// *** Control Bitmap Theme file
+resource_path "Mods/Menfolk Unsettled/Assets/Resource";
 
-// Set the resource 
-
-resource_path "Mods/Ween 3.0.1/Assets/Resource";
-
-// Setup common properties
-include	"Mods/Ween 3.0.1/Assets/Resource/Themes/Civ4/Civ4Theme.thm";
-// Setup common properties
-
-
+include "Mods/Menfolk Unsettled/Assets/Resource/Themes/Civ4/Civ4Theme.thm";
