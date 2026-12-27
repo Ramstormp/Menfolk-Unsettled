@@ -6246,6 +6246,12 @@ void CvGame::updateTurnTimer()
 
 void CvGame::testAlive()
 {
+	// Menfolk: while a scenario is still being set up a nation has no units yet, and that is not its end
+	if (!isFinalInitialized())
+	{
+		return;
+	}
+
 	for (int iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 	    // < JAnimals Mod Start > AND // R&R, ray, the Church - START

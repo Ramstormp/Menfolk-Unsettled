@@ -19,6 +19,8 @@ fileencoding = "cp1252"	# aka "iso-8859-1"
 #############
 def getPlayer(idx):
 	"helper function which wraps get player in case of bad index"
+	if (idx is None or idx < 0 or idx >= gc.getMAX_PLAYERS()):
+		return None
 	if (gc.getPlayer(idx).isAlive()):
 		return gc.getPlayer(idx)
 	return None
@@ -755,6 +757,10 @@ class CvCityDesc:
 		player = getPlayer(self.owner)
 		if (player):
 			self.city = player.initCity(self.plotX, self.plotY)
+
+		# Menfolk: a town whose owner is not in the game is left out; without this the loading of the whole map broke off here
+		if (not player or not self.city):
+			return
 
 		if (self.name != None):
 			self.city.setName(self.name, False)

@@ -19869,6 +19869,7 @@ void CvPlayer::wipeRoyalYieldScore()
 {
 	FAssert(isEurope());
 	FAssert(getColonyPlayer() != NULL);
+	if (getColonyPlayer() == NULL) return; // Menfolk: a scenario that did not load to the end
 	for (YieldTypes eYieldCargo = FIRST_YIELD; eYieldCargo < NUM_CARGO_YIELD_TYPES; eYieldCargo++)
 	{
 		if (!getColonyPlayer()->isYieldEuropeTradable(eYieldCargo)) continue; //skip whatever is on embargo
@@ -19889,6 +19890,7 @@ const int CvPlayer::getFullYieldScore(bool fullCalculation)
 	FAssert(isEurope());
 	FAssert(getColonyPlayer() != NULL);
 	int iGrandTotal = 0;
+	if (getColonyPlayer() == NULL) return iGrandTotal; // Menfolk
 	for (YieldTypes eYieldCargo = FIRST_YIELD; eYieldCargo < NUM_CARGO_YIELD_TYPES; eYieldCargo++)
 	{
 		if (!getColonyPlayer()->isYieldEuropeTradable(eYieldCargo)) continue; //skip whatever is on embargo
