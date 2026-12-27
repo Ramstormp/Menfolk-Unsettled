@@ -1310,7 +1310,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Game Hud/Actions/Menfolk_sea_place.dds</Button>
+			<Button>Art/Interface/Game Hud/Actions/Pen_high_res.dds</Button>
 		</CommandInfo>
 		<CommandInfo>
 			<Type>COMMAND_ASK_NATIVE_SCOUTS</Type>

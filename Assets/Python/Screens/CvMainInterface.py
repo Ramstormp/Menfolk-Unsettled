@@ -255,8 +255,7 @@ PLOT_ICONS_TOGGLE = 9050 # data 1 of the button (WIDGET_GENERAL): the harvest be
 CITY_HEADINGS = ("CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "CityLandHeadList", "CityLandHeadNeeds", "CityLandHeadTurns", "CityLandHeadWork") # Menfolk
 CITY_ORDER_WIDGETS = ("CityBuildList", "CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "AutomateProduction", "HurryGold", "EmphasizeTable", "CityBuildQueue", "InterfaceUnitModel", "CityList", "TradeRouteText", "ImportTradeRouteText", "ExportTradeRouteText", "ImportButton", "ExportButton", "ImportLabel", "ExportLabel", "TeacherListButton", "CustomHouseButton", "DomesticMarketButton", "MapHighlightButton", "BuildHighlightButton", "GovernorHighlightButton", "_FXS_Screen_Bogus_Minimap_Name")
 
-# Menfolk: these tables are made anew when their contents change. The hide lists of the game keep the widget and not its name,
-# so they must not be in one (hiding the deleted table is a C++ exception); updateMiscButtons hides them by name
+# Menfolk: these tables are made anew when their contents change; updateMiscButtons hides them
 CITY_REMADE_TABLES = ("CityBuildList", "CityLandBuildList", "CityLandQueue")
 
 # Menfolk: layout of the city screen: name -> (x, y, width, height), see setCityLayout
@@ -346,6 +345,7 @@ class CvMainInterface:
 	iZoomTries = 0
 	iZoomMeasured = -1
 	tDropped = None # Menfolk: what was dropped on the button of a view: (view, unit or -1)
+	dHideNames = {} # Menfolk: what updateCitizenButtons, updateSelectionButtons and the goods table hide before they draw anew
 	tTownKey = None # Menfolk: the buildings the town is laid out for
 	tGoodsKey = None # Menfolk: the goods the table is laid out for
 	dGoodsBack = {} # Menfolk: shadow of a number in the goods bar -> its text
@@ -362,32 +362,28 @@ class CvMainInterface:
 		screen.hide(Name)
 		MasterHideList[Type][Level].append(Name)
 
+	# Menfolk: the hide lists of the game keep the widget and not its name. When a widget is made anew (a table, a bar with another width)
+	# the list still has the old one, and that is a C++ exception. So everything is hidden and shown by its name
+	def hideNames( self, screen, aszNames ):
+		for szName in aszNames:
+			screen.hide(szName)
+
 	# Shows Widgets of the specified Type at and above a particular Hiding level
 	def SetHideState( self, screen, Type, Level ):
 
 		for T in range(NUM_HIDE_TYPES):
 			if T != Type:
 				for L in range(NUM_HIDE_LEVELS):
-					List = (T * NUM_HIDE_LEVELS) +  L
-					screen.hideList(List)
+					self.hideNames(screen, MasterHideList[T][L])
 
 		for T in range(NUM_HIDE_TYPES):
 			if T == Type:
 				for L in range(NUM_HIDE_LEVELS):
 					if (L > Level):
-						List = (T * NUM_HIDE_LEVELS) +  L
-						screen.hideList(List)
+						self.hideNames(screen, MasterHideList[T][L])
 					else:
-						List = (T * NUM_HIDE_LEVELS) +  L
-						screen.showList(List)
-
-	def SetHideLists( self, screen ):
-		for T in range(NUM_HIDE_TYPES):
-			for L in range(NUM_HIDE_TYPES):
-				HideIndex = (T * NUM_HIDE_LEVELS) + L
-				screen.registerHideList(MasterHideList[T][L], len(MasterHideList[T][L]), HideIndex)
-
-		screen.registerHideList([], 0, NUM_HIDE_TYPES * NUM_HIDE_LEVELS)
+						for szName in MasterHideList[T][L]:
+							screen.show(szName)
 
 	# Sets Global screen construct values based on our Resolution
 	def SetGlobals ( self, screen ):
@@ -1304,7 +1300,6 @@ class CvMainInterface:
 
 		# This should be a forced redraw screen
 		screen.setForcedRedraw(True)
-		self.SetHideLists(screen)
 
 		# This should show the screen immidiately and pass input to the game
 		screen.showScreen(PopupStates.POPUPSTATE_IMMEDIATE, True)
@@ -2130,7 +2125,7 @@ class CvMainInterface:
 			screen.hide(szName)
 
 		self.setMinimapButtonVisibility(False)
-		screen.hideList(ACTION_BUTTON_HIDE)
+		self.hideNames(screen, self.dHideNames.get(ACTION_BUTTON_HIDE, []))
 
 		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
 			screen.hide("YieldCost" + str(iYield))
@@ -2408,7 +2403,7 @@ class CvMainInterface:
 
 						iCount += 1
 
-					screen.registerHideList(ActionButtonList, len(ActionButtonList), ACTION_BUTTON_HIDE)
+					self.dHideNames[ACTION_BUTTON_HIDE] = ActionButtonList
 
 		elif (CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_MINIMAP_ONLY):
 			screen.hide("CityBuildList")
@@ -2425,7 +2420,7 @@ class CvMainInterface:
 		xResolution = screen.getXResolution()
 		yResolution = screen.getYResolution()
 
-		screen.hideList(CITIZEN_HIDE)
+		self.hideNames(screen, self.dHideNames.get(CITIZEN_HIDE, []))
 
 		if (CyInterface().isCityScreenUp()):
 			CitizenHideList = []
@@ -2652,7 +2647,7 @@ class CvMainInterface:
 			self.drawPlaces(screen, pHeadSelectedCity, CitizenHideList)
 			self.drawProject(screen, pHeadSelectedCity)
 			CitizenHideList.extend(TOWN_PROJECT_PARTS)
-			screen.registerHideList(CitizenHideList, len(CitizenHideList), CITIZEN_HIDE)
+			self.dHideNames[CITIZEN_HIDE] = CitizenHideList
 			self.updateGarrisonAndTransports()
 			self.updateResourceTable()
 
@@ -3504,7 +3499,7 @@ class CvMainInterface:
 				screen.hide("ProductionBox" + str(iSpecial))
 				screen.hide("WtpBarClick" + str(iSpecial))
 
-			screen.hideList(RESOURCE_TABLE_HIDE)
+			self.hideNames(screen, self.dHideNames.get(RESOURCE_TABLE_HIDE, []))
 			screen.hide("CityList")
 
 		if CyInterface().isCityScreenUp():
@@ -3519,7 +3514,7 @@ class CvMainInterface:
 		ResourceHideList = []
 
 		if not CyInterface().isCityScreenUp():
-			screen.hideList(RESOURCE_TABLE_HIDE)
+			self.hideNames(screen, self.dHideNames.get(RESOURCE_TABLE_HIDE, []))
 			return
 
 		pCity = CyInterface().getHeadSelectedCity()
@@ -3713,7 +3708,7 @@ class CvMainInterface:
 			if iYield not in aiGoods:
 				screen.hide("YieldStoredlabel" + str(iYield))
 				screen.hide("YieldNetlabel" + str(iYield))
-		screen.registerHideList(ResourceHideList, len(ResourceHideList), RESOURCE_TABLE_HIDE)
+		self.dHideNames[RESOURCE_TABLE_HIDE] = ResourceHideList
 
 	# Menfolk: how many plots of the city are shown side by side. With a radius of 2 the outer ring is left out as long as the nation
 	# owns nothing of it, so that the plots in use are larger
