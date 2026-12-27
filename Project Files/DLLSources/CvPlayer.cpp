@@ -21227,14 +21227,30 @@ bool CvPlayer::isProfessionValid(ProfessionTypes eProfession, UnitTypes eUnit) c
 
 
 
-// Menfolk: the prices of a market swing around a middle price, once at the end of each turn. The middle price starts where the prices of the good
+// Menfolk: the prices of a market move around a middle price at the end of each turn, a little in most of them and now and then a lot. The middle price starts where the prices of the good
 // start (iBuyLowInit, iBuyHighInit) and slowly falls during the game. Much sold there presses it down for some turns, much bought raises it.
-// MENFOLK_PRICE_SWING_PERCENT, MENFOLK_PRICE_RETURN_PERCENT, MENFOLK_PRICE_FALL_PERCENT, TRADE_DECAY_TURN. iPriceCorrectionPercent 0: a fixed price
+// MENFOLK_PRICE_CALM_PERCENT, MENFOLK_PRICE_SWING_PERCENT, MENFOLK_PRICE_SWING_TURNS, MENFOLK_PRICE_RETURN_PERCENT, MENFOLK_PRICE_FALL_PERCENT, TRADE_DECAY_TURN. iPriceCorrectionPercent 0: a fixed price
 int CvPlayer::getMarketPriceMax(TradeLocationTypes eLocation, YieldTypes eYield) const
 {
 	const CvYieldInfo& kYield = GC.getYieldInfo(eYield);
 	const int iStartPrice2 = kYield.price(eLocation).buyLowInit + kYield.price(eLocation).buyHighInit;
 	return std::max(static_cast<int>(kYield.price(eLocation).buyHigh), (iStartPrice2 * 7 + 5) / 10); // room for the swings above the start
+}
+
+// is this the turn in which the price of the good leaps? Once in each span of turns, at a turn of its own for every good and market, at least
+// half a span after the last one
+static bool isPriceSwingTurn(PlayerTypes ePlayer, TradeLocationTypes eLocation, YieldTypes eYield, int iTurn, int iSpan)
+{
+	const int iNumbers[] = { iTurn / iSpan, eYield, eLocation, ePlayer, static_cast<int>(GC.getInitCore().getSyncRandSeed()) };
+	unsigned int uiHash = 2166136261u;
+	for (int i = 0; i < 5; ++i)
+	{
+		uiHash = (uiHash ^ static_cast<unsigned int>(iNumbers[i])) * 16777619u;
+		uiHash ^= uiHash >> 13;
+	}
+	uiHash *= 0x5bd1e995u;
+	uiHash ^= uiHash >> 15;
+	return iTurn % iSpan == static_cast<int>(uiHash % (iSpan / 2 + 1));
 }
 
 void CvPlayer::doMarketPrices(TradeLocationTypes eLocation)
@@ -21244,7 +21260,9 @@ void CvPlayer::doMarketPrices(TradeLocationTypes eLocation)
 		return;
 	}
 
+	static const int iCalm = GC.getDefineINT("MENFOLK_PRICE_CALM_PERCENT");
 	static const int iSwing = GC.getDefineINT("MENFOLK_PRICE_SWING_PERCENT");
+	static const int iSwingTurns = GC.getDefineINT("MENFOLK_PRICE_SWING_TURNS");
 	static const int iReturn = GC.getDefineINT("MENFOLK_PRICE_RETURN_PERCENT");
 	static const int iFall = GC.getDefineINT("MENFOLK_PRICE_FALL_PERCENT");
 
@@ -21252,6 +21270,7 @@ void CvPlayer::doMarketPrices(TradeLocationTypes eLocation)
 	const int iSpeedModifier = GC.getHandicapInfo(getHandicapType()).getEuropePriceThresholdMultiplier() * GC.getGameSpeedInfo(kGame.getGameSpeedType()).getGrowthPercent();
 	const int iLength = std::max(1, kGame.getEstimateEndTurn());
 	const int iTurn = range(kGame.getGameTurn(), 0, iLength);
+	const int iSwingSpan = std::max(1, iSwingTurns * GC.getGameSpeedInfo(kGame.getGameSpeedType()).getGrowthPercent() / 100);
 
 	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_CARGO_YIELD_TYPES; ++eYield)
 	{
@@ -21288,7 +21307,13 @@ void CvPlayer::doMarketPrices(TradeLocationTypes eLocation)
 
 		int iNewPrice = iPrice * 100;
 		iNewPrice += (iMiddle - iNewPrice) * iReturn / 100;
-		iNewPrice += iMiddle * iSwing / 100 * (kGame.getSorenRandNum(201, "Market price swing") - 100) / 100;
+		iNewPrice += iMiddle * iCalm / 100 * (kGame.getSorenRandNum(201, "Market price") - 100) / 100;
+		if (iSwing > 0 && isPriceSwingTurn(getID(), eLocation, eYield, std::max(0, kGame.getGameTurn()), iSwingSpan))
+		{
+			// (from 5/9 of the greatest swing to all of it)
+			const int iPercent = iSwing - kGame.getSorenRandNum(iSwing * 4 / 9 + 1, "Market price swing");
+			iNewPrice += iMiddle * (kGame.getSorenRandNum(2, "Market price rise or fall") == 0 ? iPercent : -iPercent) / 100;
+		}
 
 		// the hundredths are the chance of one more
 		iNewPrice = (std::max(0, iNewPrice) + kGame.getSorenRandNum(100, "Market price rounding")) / 100;

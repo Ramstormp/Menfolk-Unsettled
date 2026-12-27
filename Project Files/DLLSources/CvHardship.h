@@ -23,6 +23,7 @@ public:
 
 	static bool isActive();
 
+	static bool isBoundByWounds(const CvUnit& kUnit); // a wounded soldier of the player keeps the arms until healed, or the healing would be free
 	static bool isPatient(const CvUnit& kUnit); // heals by the rules here, and for free
 	static int getHealRate(const CvUnit& kUnit, const CvPlot* pPlot);
 	static int getOutput(const CvUnit* pUnit, int iOutput); // what is left of the production of a weak worker
@@ -41,7 +42,6 @@ public:
 
 private:
 	static bool isPerson(const CvUnit& kUnit);
-	static bool isBoundByWounds(const CvUnit& kUnit); // a wounded soldier of the player keeps the arms until healed, or the healing would be free
 	static bool isSlave(const CvUnit& kUnit);
 	static bool isHealerIn(const CvCity* pCity);
 	static int getOutputPercent(const CvUnit& kUnit);

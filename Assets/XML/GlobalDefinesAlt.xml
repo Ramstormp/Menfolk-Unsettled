@@ -2196,14 +2196,22 @@
 		<DefineName>MENFOLK_RIVER_CURRENT</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
-	<!-- market prices, changed once per turn: how far one turn can move them, how fast they come back to the middle price, how far that falls during the whole game -->
+	<!-- market prices, changed once per turn: how far an ordinary turn can move them, how far a sudden swing goes and how many turns (normal speed) lie between two of them, how fast they come back to the middle price, how far that falls during the whole game -->
+	<Define>
+		<DefineName>MENFOLK_PRICE_CALM_PERCENT</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>MENFOLK_PRICE_SWING_PERCENT</DefineName>
+		<iDefineIntVal>45</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_PRICE_SWING_TURNS</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_PRICE_RETURN_PERCENT</DefineName>
-		<iDefineIntVal>12</iDefineIntVal>
+		<iDefineIntVal>8</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_PRICE_FALL_PERCENT</DefineName>
