@@ -526,6 +526,7 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 	}
 	setDamage(pUnit->getDamage());
 	setMoves(pUnit->getMoves());
+	setMadeAttack(pUnit->isMadeAttack()); // Menfolk: or the equipment could be handed on after an attack
 	setYieldStored(pUnit->getYieldStored());
 	setFacingDirection(pUnit->getFacingDirection(false));
 
