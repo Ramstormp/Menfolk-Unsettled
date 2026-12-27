@@ -34,20 +34,20 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ETHNICITY_MESTIZZO</Tag>
-		<English>[ICON_BULLET]Heritage : [COLOR_HIGHLIGHT_TEXT]Mestizo[COLOR_REVERT]</English>
-		<French>[ICON_BULLET]Origine : [COLOR_HIGHLIGHT_TEXT]Métis[COLOR_REVERT]</French>
-		<German>[ICON_BULLET]Abstammung : [COLOR_HIGHLIGHT_TEXT]Mestize[COLOR_REVERT]</German>
-		<Italian>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Mestizo[COLOR_REVERT]</Italian>
-		<Spanish>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Mestizo[COLOR_REVERT]</Spanish>
+		<English>[ICON_BULLET]Heritage : [COLOR_HIGHLIGHT_TEXT]American[COLOR_REVERT]</English>
+		<French>[ICON_BULLET]Origine : [COLOR_HIGHLIGHT_TEXT]Américain[COLOR_REVERT]</French>
+		<German>[ICON_BULLET]Abstammung : [COLOR_HIGHLIGHT_TEXT]Amerikaner[COLOR_REVERT]</German>
+		<Italian>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Americano[COLOR_REVERT]</Italian>
+		<Spanish>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Americano[COLOR_REVERT]</Spanish>
 		<Russian>[ICON_BULLET]Этнос : [COLOR_HIGHLIGHT_TEXT]Метис[COLOR_REVERT]</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ETHNICITY_MULATTO</Tag>
-		<English>[ICON_BULLET]Heritage : [COLOR_HIGHLIGHT_TEXT]Mulatto[COLOR_REVERT]</English>
-		<French>[ICON_BULLET]Origine : [COLOR_HIGHLIGHT_TEXT]Mulâtre[COLOR_REVERT]</French>
-		<German>[ICON_BULLET]Abstammung : [COLOR_HIGHLIGHT_TEXT]Mulatte[COLOR_REVERT]</German>
-		<Italian>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Mulatto[COLOR_REVERT]</Italian>
-		<Spanish>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Mulato[COLOR_REVERT]</Spanish>
+		<English>[ICON_BULLET]Heritage : [COLOR_HIGHLIGHT_TEXT]American[COLOR_REVERT]</English>
+		<French>[ICON_BULLET]Origine : [COLOR_HIGHLIGHT_TEXT]Américain[COLOR_REVERT]</French>
+		<German>[ICON_BULLET]Abstammung : [COLOR_HIGHLIGHT_TEXT]Amerikaner[COLOR_REVERT]</German>
+		<Italian>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Americano[COLOR_REVERT]</Italian>
+		<Spanish>[ICON_BULLET]Etnia : [COLOR_HIGHLIGHT_TEXT]Americano[COLOR_REVERT]</Spanish>
 		<Russian>[ICON_BULLET]Этнос : [COLOR_HIGHLIGHT_TEXT]Мулат[COLOR_REVERT]</Russian>
 	</TEXT>
 	<TEXT>
