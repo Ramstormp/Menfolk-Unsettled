@@ -2233,7 +2233,7 @@ void CvPlayer::doTurn()
 
 	doEra();
 
-	CvTactics::announce(getID()); // Menfolk
+	CvTactics::doPlayerTurn(getID()); // Menfolk
 	CvSoldierPay::doTurn(getID()); // Menfolk
 	doCrownDebt(); // Menfolk
 	CvHeritage::doPlayerTurn(getID()); // Menfolk

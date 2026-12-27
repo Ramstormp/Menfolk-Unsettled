@@ -357,6 +357,7 @@ enum SavegameVariableTypes
 	PlayerSave_Studies, // Menfolk
 	PlayerSave_StudyWish, // Menfolk
 	PlayerSave_Skills, // Menfolk
+	PlayerSave_Tactics, // Menfolk
 	PlayerSave_Inventions, // Menfolk
 	PlayerSave_InventionPoints, // Menfolk
 	PlayerSave_InventionCity, // Menfolk
@@ -597,6 +598,7 @@ const char* getSavedEnumNamePlayer(SavegameVariableTypes eType)
 	case PlayerSave_BeachHeritage: return "PlayerSave_BeachHeritage"; // Menfolk
 	case PlayerSave_StudyWish: return "PlayerSave_StudyWish"; // Menfolk
 	case PlayerSave_Skills: return "PlayerSave_Skills"; // Menfolk
+	case PlayerSave_Tactics: return "PlayerSave_Tactics"; // Menfolk
 	case PlayerSave_Inventions: return "PlayerSave_Inventions"; // Menfolk
 	case PlayerSave_InventionPoints: return "PlayerSave_InventionPoints"; // Menfolk
 	case PlayerSave_InventionCity: return "PlayerSave_InventionCity"; // Menfolk
@@ -791,6 +793,7 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 	m_aiBeachHeritage.clear(); // Menfolk
 	m_aiSkills.clear(); // Menfolk
 	m_bInventions = false; // Menfolk
+	m_aiTactics.clear();
 	m_em_iInventionPoints.reset();
 	m_em_iInventionCity.reset();
 	freeEuropeUnits();
@@ -1062,6 +1065,7 @@ void CvPlayer::read(CvSavegameReader reader)
 		case PlayerSave_BeachHeritage: reader.Read(m_aiBeachHeritage); CvHeritage::convertSavedPeople(m_aiBeachHeritage); break; // Menfolk
 		case PlayerSave_StudyWish: reader.Read(m_aiStudyWish); CvUniversity::onLoad(*this); break; // Menfolk
 		case PlayerSave_Skills: reader.Read(m_aiSkills); break; // Menfolk
+		case PlayerSave_Tactics: reader.Read(m_aiTactics); break; // Menfolk
 		case PlayerSave_Inventions: reader.Read(m_bInventions); break; // Menfolk
 		case PlayerSave_InventionPoints: reader.Read(m_em_iInventionPoints); break; // Menfolk
 		case PlayerSave_InventionCity: reader.Read(m_em_iInventionCity); break; // Menfolk
@@ -1372,6 +1376,7 @@ void CvPlayer::write(CvSavegameWriter writer)
 	writer.Write(PlayerSave_DocksHeritage, m_aiDocksHeritage); // Menfolk
 	writer.Write(PlayerSave_BeachHeritage, m_aiBeachHeritage); // Menfolk
 	writer.Write(PlayerSave_Skills, m_aiSkills); // Menfolk
+	writer.Write(PlayerSave_Tactics, m_aiTactics); // Menfolk
 	writer.Write(PlayerSave_Inventions, m_bInventions, false); // Menfolk
 	writer.Write(PlayerSave_InventionPoints, m_em_iInventionPoints); // Menfolk
 	writer.Write(PlayerSave_InventionCity, m_em_iInventionCity); // Menfolk

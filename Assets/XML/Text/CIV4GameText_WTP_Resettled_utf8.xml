@@ -1759,7 +1759,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_VOLLEY</Tag>
-		<English>Volley fire</English>
+		<English>Countermarch</English>
 		<Portuguese>Salva</Portuguese>
 		<French>Salve</French>
 		<German>Salve</German>
@@ -2367,7 +2367,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_SHOT_VOLLEY</Tag>
-		<English>Shot volley</English>
+		<English>Arquebus volley</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_PLUG_BAYONET</Tag>
@@ -2470,20 +2470,12 @@
 		<English>[ICON_BULLET]Only in forest, jungle or swamp</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_TACTIC_OUTDATED</Tag>
-		<English>[COLOR_WARNING_TEXT]Of a bygone age: %d1%% strength[COLOR_REVERT]</English>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_STOPPED</Tag>
 		<English>Surrounded</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_INVENTED</Tag>
-		<English>A new way of war: %s1</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_TACTIC_INVENTED_OLD</Tag>
-		<English>A new way of war: %s1. The day of the %s2 is passing.</English>
+		<English>Our officers have devised a new way of war: %s1.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_COMBAT_SHOT</Tag>
@@ -2499,7 +2491,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_VOLLEY</Tag>
-		<English>Maurice of Nassau drilled his ranks to fire in turn, and Gustavus Adolphus bade them fire as one. Thin lines took the place of the deep blocks.</English>
+		<English>The counts of Nassau found it in the books of the ancients: the first rank fires, then marches to the rear to load, and the next steps up in its place.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_AMBUSH</Tag>
@@ -2507,7 +2499,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_CARACOLE</Tag>
-		<English>The German reiters rode up rank by rank, discharged their wheellock pistols and wheeled away to load anew.</English>
+		<English>The German reiters rode up rank by rank, discharged their wheellock pistols into the pikes and wheeled away to load anew.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_PIKE_BLOCK</Tag>
@@ -2515,7 +2507,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_SHOT_VOLLEY</Tag>
-		<English>To load a matchlock might take a minute, with a burning match beside the powder. After the one volley, a man had only his sword and his Maker.</English>
+		<English>At Bicocca in 1522 the arquebusiers of Spain shot down the Swiss pikes before they came within reach. But loading was slow, and the match burned close to the powder.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_PLUG_BAYONET</Tag>
@@ -4555,7 +4547,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_WAYS_OF_WAR_PEDIA</Tag>
-		<English>[H1]WAYS OF WAR[\H1][PARAGRAPH:2]From the pike blocks of the Spanish to the rangers of the northern woods, each age found its way to fight, and the next age found the answer.[PARAGRAPH:2][ICON_BULLET]A tactic passes through several phases, and each has its own strength. Some gather strength while the soldiers hold their ground, others on the march. An attack begins it anew.[PARAGRAPH:1][ICON_BULLET]Some tactics serve only in forest, jungle or swamp.[PARAGRAPH:1][ICON_BULLET]New ways of war appear as the years pass, and the old lose most of their strength.</English>
+		<English>[H1]WAYS OF WAR[\H1][PARAGRAPH:2]From the pikes of Spain to the open order of the American woods, each age found its way to fight, and the next age found the answer.[PARAGRAPH:2][BOLD]Drill[\BOLD][PARAGRAPH:1][ICON_BULLET]A tactic is chosen in time of war and kept until another is chosen. It passes through five phases, and each has its own strength. Some gather strength while the soldiers hold their ground, others on the march. An attack begins it anew.[PARAGRAPH:1][ICON_BULLET]Some tactics serve only in forest, jungle or swamp.[PARAGRAPH:2][BOLD]Outmaneuvered[\BOLD][PARAGRAPH:1][ICON_BULLET]Every tactic has others it was made to defeat, and all those that came before it in its own line. Soldiers who are outmaneuvered keep only a quarter of their tactic's strength, and all of its weaknesses. The enemy fights the better for it.[PARAGRAPH:1][ICON_BULLET]A unit must have reached the second phase before it can outmaneuver another.[PARAGRAPH:2][BOLD]New Ways of War[\BOLD][PARAGRAPH:1][ICON_BULLET]No nation receives a new tactic by the calendar. The officers must devise it, and the more they have seen of war the sooner they will: defeat is a stern teacher, and nothing teaches like the enemy's own new tactic.[PARAGRAPH:1][ICON_BULLET]What our neighbours have learned spreads to us in time.[PARAGRAPH:1][ICON_BULLET]Great soldiers among the Founding Fathers bring forth certain tactics before their day, and each nation has its own bent.[PARAGRAPH:1][ICON_BULLET]Soldiers are drilled in the new tactic at once where it takes the place of their old one.[PARAGRAPH:2][BOLD]The Ages[\BOLD][PARAGRAPH:1][ICON_BULLET][BOLD]Pike and lance[\BOLD], from 1492: pikes stop the lancers, and lancers ride down slow-loading shot.[PARAGRAPH:1][ICON_BULLET][BOLD]Shot[\BOLD], from 1515: the arquebus and the pistol of the caracole undo the pike block.[PARAGRAPH:1][ICON_BULLET][BOLD]Salvo and sword[\BOLD], from 1594: countermarch and Swedish salvo drive off the pistoleers, while cuirassiers charge home and light guns follow the foot.[PARAGRAPH:1][ICON_BULLET][BOLD]Bayonet[\BOLD], from 1671: every musketeer his own pikeman. Vauban's parallels make trenches vain, and the rangers learn the ways of the forest.[PARAGRAPH:1][ICON_BULLET][BOLD]Line[\BOLD], from 1700: platoon fire, the square against horsemen, and the Swedish attack, Gå På.[PARAGRAPH:1][ICON_BULLET][BOLD]Open order[\BOLD], from 1745: light infantry unravels the line, hussars and deep columns hunt light infantry, the square defies the horsemen, and horse artillery shatters the square.[PARAGRAPH:2][BOLD]The Natives[\BOLD][PARAGRAPH:1][ICON_BULLET]Theirs is the ambush, later the half-moon, before which close-ordered columns fall. With the horse comes the mounted raid.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_RUNAWAYS</Tag>
@@ -4924,5 +4916,321 @@
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_FIELD_MAP_PEDIA</Tag>
 		<English>[H1]MAPS BROUGHT HOME[\H1][PARAGRAPH:2]A river found by a man who never returned was a river nobody had found. Many a journal lay in the wilderness beside its author, and the next traveller began again from the last known hill.[PARAGRAPH:2][ICON_BULLET]In a game with this option, land that our people discover on foot or on horseback is shaded until they come back to one of our settlements, or to Europe, Africa or Port Royal.[PARAGRAPH:1][ICON_BULLET]If they die first, the land is dark again, except what others of our people have seen as well.[PARAGRAPH:1][ICON_BULLET]The points for the Founding Fathers are given when the map comes home.[PARAGRAPH:1][ICON_BULLET]What is seen from a ship, or told us by the natives, is known at home at once. So is everything before our first settlement stands.[PARAGRAPH:1][ICON_BULLET]Those who found a mission, a trade post or an outpost send their map home.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_ADOPTED</Tag>
+		<English>Our officers have taken up a way of war now common to all armies: %s1.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_DRILLED</Tag>
+		<English>%d1 [NUM1:company has:companies have] been drilled in the new manner.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_RIVAL</Tag>
+		<English>Word reaches us that the %s1 have devised a new way of war: %s2.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_BEATS</Tag>
+		<English>[ICON_BULLET]Outmaneuvers: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_BEATEN_BY</Tag>
+		<English>[ICON_BULLET]Outmaneuvered by: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_COMBAT_BEATS</Tag>
+		<English>[COLOR_POSITIVE_TEXT]%s1 outmaneuvers the enemy's %s2[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_COMBAT_BEATEN</Tag>
+		<English>[COLOR_WARNING_TEXT]The enemy's %s1 outmaneuvers our %s2[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_FATHER</Tag>
+		<English>[ICON_BULLET]Inspires new ways of war: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_OVERVIEW</Tag>
+		<English>[NEWLINE][NEWLINE][COLOR_HIGHLIGHT_TEXT]Ways of War[COLOR_REVERT][NEWLINE][ICON_BULLET]Our soldiers are drilled in: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_OVERVIEW_CLOSE</Tag>
+		<English>[ICON_BULLET]Our officers debate: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_PANEL</Tag>
+		<English>%s1 (%d2/%d3)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_LANCE</Tag>
+		<English>Lance charge</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_SWEDISH_SALVO</Tag>
+		<English>Swedish salvo</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_PLATOON_FIRE</Tag>
+		<English>Platoon fire</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_GA_PA</Tag>
+		<English>Gå På</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_OPEN_ORDER</Tag>
+		<English>Open order</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_SIEGE_BATTERY</Tag>
+		<English>Siege battery</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_REGIMENTAL_GUNS</Tag>
+		<English>Regimental guns</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_PARALLELS</Tag>
+		<English>Parallels</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HORSE_ARTILLERY</Tag>
+		<English>Horse artillery</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HALF_MOON</Tag>
+		<English>Half-moon</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HORSE_RAID</Tag>
+		<English>Mounted raid</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_LANCE</Tag>
+		<English>With lowered lances the horsemen of Spain rode down whole armies in the New World. Against a wall of pikes they learned caution.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_SWEDISH_SALVO</Tag>
+		<English>Gustavus Adolphus bade three ranks fire as one, that heaven and earth might seem to meet, and sent the pikes in behind the smoke.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_PLATOON_FIRE</Tag>
+		<English>The battalion was told off into platoons, each firing in its turn, so that some part of the line had always its muskets loaded. So fought Marlborough's foot.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_GA_PA</Tag>
+		<English>The soldiers of Charles XII knelt in prayer, then marched upon the enemy in silence. They fired once, at forty paces, and went in with sword, pike and bayonet.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_OPEN_ORDER</Tag>
+		<English>After Braddock's ruin the British army taught its light infantry to fight apart from one another, to use tree and wall, and to choose their mark.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_SIEGE_BATTERY</Tag>
+		<English>Heavy pieces behind baskets of earth, dragged up by oxen and served without haste. Few walls could withstand them for long.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_REGIMENTAL_GUNS</Tag>
+		<English>Light pieces, drawn by one horse or three men, which kept pace with the foot and swept the field with canister.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_PARALLELS</Tag>
+		<English>Before Maastricht in 1673 Vauban dug his trenches abreast of the walls, each nearer than the last. A fortress besieged by him, it was said, was a fortress taken.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_HORSE_ARTILLERY</Tag>
+		<English>Frederick of Prussia set his gunners on horseback. They galloped up, fired, and were gone before the enemy could lay a gun on them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_HALF_MOON</Tag>
+		<English>The warriors of the woodlands spread out in a crescent, and its horns closed about the enemy. On the Monongahela in 1755 it swallowed Braddock's column.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_HISTORY_HORSE_RAID</Tag>
+		<English>The horse came with the Spaniards, and within two generations the peoples of the plains and the pampas rode better than they. The Mapuche called such a raid a malón.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_LANCES_DOWN</Tag>
+		<English>Lances lowered</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_LANCE_SHOCK</Tag>
+		<English>The shock</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_HAND_TO_HAND</Tag>
+		<English>Hand to hand</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_DOUBLE_RANKS</Tag>
+		<English>Ranks doubled</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_ONE_SALVO</Tag>
+		<English>One salvo</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SALVO_CHARGE</Tag>
+		<English>Through the smoke</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_RALLY_COLOURS</Tag>
+		<English>Rally to the colours</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_DRESS_LINE</Tag>
+		<English>Dress the line</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FIRST_FIRING</Tag>
+		<English>First firing</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SECOND_FIRING</Tag>
+		<English>Second firing</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_HOLD_FIRE</Tag>
+		<English>Fire held</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_ADVANCE_FIRING_18</Tag>
+		<English>Advance by platoons</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_PRAYER</Tag>
+		<English>Prayer</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_MARCH_ON</Tag>
+		<English>The silent march</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FORTY_PACES</Tag>
+		<English>Fire at forty paces</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_COLD_STEEL</Tag>
+		<English>Cold steel</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_CLOSE_RANKS</Tag>
+		<English>Close the ranks</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_EXTEND_LINE</Tag>
+		<English>Extend the line</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_GO_TO_GROUND</Tag>
+		<English>Every man to cover</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_AIMED_FIRE</Tag>
+		<English>Aimed fire</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_TURN_FLANK</Tag>
+		<English>Turn their flank</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FALL_BACK</Tag>
+		<English>Fall back in turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_EMPLACE</Tag>
+		<English>Guns emplaced</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FIND_RANGE</Tag>
+		<English>Find the range</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_BOMBARD</Tag>
+		<English>Bombardment</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_BREACH</Tag>
+		<English>Breach the wall</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_COOL_GUNS</Tag>
+		<English>Guns cooled</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_LIMBER</Tag>
+		<English>On the march</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_UNLIMBER</Tag>
+		<English>Unlimber</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_ROUND_SHOT</Tag>
+		<English>Round shot</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_CANISTER</Tag>
+		<English>Canister</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_WITH_THE_FOOT</Tag>
+		<English>Forward with the foot</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_FIRST_PARALLEL</Tag>
+		<English>First parallel</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_ZIGZAG</Tag>
+		<English>The approaches</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SECOND_PARALLEL</Tag>
+		<English>Second parallel</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_RICOCHET</Tag>
+		<English>Ricochet fire</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_PRACTICABLE_BREACH</Tag>
+		<English>Practicable breach</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_GALLOP_UP</Tag>
+		<English>Guns at the gallop</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_INTO_ACTION</Tag>
+		<English>Into action</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_MASSED_FIRE</Tag>
+		<English>Massed fire</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SHIFT_GROUND</Tag>
+		<English>Shift ground</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_HORNS_SPREAD</Tag>
+		<English>The horns spread</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_HORNS_CLOSE</Tag>
+		<English>The horns close</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_CROSSFIRE</Tag>
+		<English>Fire from all sides</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_SWOOP</Tag>
+		<English>The swoop</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PHASE_RIDE_ROUND</Tag>
+		<English>Ride round them</English>
 	</TEXT>
 </Civ4GameText>

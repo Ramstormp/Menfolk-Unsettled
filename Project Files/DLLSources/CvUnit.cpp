@@ -1439,10 +1439,10 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 		int iRemainingHP = iMaxHP - iNewAttackerDamage;
 
 		// Menfolk: tactics: riding away instead of falling (tried once)
-		if (!bEscapeTested && iRemainingHP <= 0 && CvTactics::getEscapeChance(*this) > 0)
+		if (!bEscapeTested && iRemainingHP <= 0 && CvTactics::getEscapeChance(*this, *pDefender) > 0)
 		{
 			bEscapeTested = true;
-			if (GC.getGameINLINE().getSorenRandNum(100, "Caracole") < CvTactics::getEscapeChance(*this))
+			if (GC.getGameINLINE().getSorenRandNum(100, "Caracole") < CvTactics::getEscapeChance(*this, *pDefender))
 			{
 				changeExperience(GLOBAL_DEFINE_EXPERIENCE_FROM_WITHDRAWL, pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), true);
 				bCombatEndedUnresolved = false;
@@ -3525,6 +3525,17 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 	case COMMAND_TACTIC_CUIRASSIER:
 	case COMMAND_TACTIC_HUSSAR:
 	case COMMAND_TACTIC_DEEP_COLUMN:
+	case COMMAND_TACTIC_LANCE:
+	case COMMAND_TACTIC_SWEDISH_SALVO:
+	case COMMAND_TACTIC_PLATOON_FIRE:
+	case COMMAND_TACTIC_GA_PA:
+	case COMMAND_TACTIC_OPEN_ORDER:
+	case COMMAND_TACTIC_SIEGE_BATTERY:
+	case COMMAND_TACTIC_REGIMENTAL_GUNS:
+	case COMMAND_TACTIC_PARALLELS:
+	case COMMAND_TACTIC_HORSE_ARTILLERY:
+	case COMMAND_TACTIC_HALF_MOON:
+	case COMMAND_TACTIC_HORSE_RAID:
 		return CvTactics::canChoose(*this, CvTactics::getCommandTactic(eCommand));
 
 	case COMMAND_OVERHAUL: // Menfolk
@@ -4136,6 +4147,17 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 		case COMMAND_TACTIC_CUIRASSIER:
 		case COMMAND_TACTIC_HUSSAR:
 		case COMMAND_TACTIC_DEEP_COLUMN:
+		case COMMAND_TACTIC_LANCE:
+		case COMMAND_TACTIC_SWEDISH_SALVO:
+		case COMMAND_TACTIC_PLATOON_FIRE:
+		case COMMAND_TACTIC_GA_PA:
+		case COMMAND_TACTIC_OPEN_ORDER:
+		case COMMAND_TACTIC_SIEGE_BATTERY:
+		case COMMAND_TACTIC_REGIMENTAL_GUNS:
+		case COMMAND_TACTIC_PARALLELS:
+		case COMMAND_TACTIC_HORSE_ARTILLERY:
+		case COMMAND_TACTIC_HALF_MOON:
+		case COMMAND_TACTIC_HORSE_RAID:
 			CvTactics::choose(*this, CvTactics::getCommandTactic(eCommand));
 			break;
 

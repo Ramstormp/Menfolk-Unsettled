@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvInventions.h"
+#include "CvTactics.h"
 #include "CvPlayerAI.h"
 #include "CvTeamAI.h"
 #include "CvCity.h"
@@ -459,7 +460,7 @@ CvWString CvInventions::getOverview(const CvPlayer& kPlayer)
 void CvInventions::openOverview(PlayerTypes ePlayer)
 {
 	CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_TEXT);
-	pInfo->setText(getOverview(GET_PLAYER(ePlayer)));
+	pInfo->setText(getOverview(GET_PLAYER(ePlayer)) + CvTactics::getOverview(GET_PLAYER(ePlayer)));
 	gDLL->getInterfaceIFace()->addPopup(pInfo, ePlayer, true);
 }
 

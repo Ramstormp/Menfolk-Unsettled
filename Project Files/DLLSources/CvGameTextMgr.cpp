@@ -11160,6 +11160,8 @@ void CvGameTextMgr::setFatherHelp(CvWStringBuffer &szBuffer, FatherTypes eFather
 
 		parseTraits(szBuffer, (TraitTypes) kFatherInfo.getTrait(), eCivilization, false, false);
 	}
+
+	CvTactics::appendFatherHelp(szBuffer, eFather); // Menfolk
 }
 
 // CivEffects - Nightinggale - start

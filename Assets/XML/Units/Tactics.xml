@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Menfolk: the tactics of land units at war, read by the DLL (CvTactics.cpp) once, when the game starts.
+
+	<Type>          TACTIC_X. Its button and hotkey are in CIV4CommandInfos.xml under COMMAND_TACTIC_X, its texts are
+	                TXT_KEY_MENFOLK_TACTIC_X and TXT_KEY_MENFOLK_TACTIC_HISTORY_X.
+	                The order counts for saved games: new tactics at the end. A new one needs a new command, and with it a new DLL.
+	<iYear>         nobody has it before this year (0: known from the start). From then on each nation may devise it, the longer
+	                it waits the more likely. Battles, other nations who have it and those in Inspiration make it more likely still.
+	<iCommonYear>   by this year every nation has it
+	<Who>           EUROPEAN, NATIVE or ALL
+	<Combats>       which soldiers: GUN, MELEE, MOUNTED, SIEGE
+	<ReplacedBy>    a unit that can have one of these forgets this one. The newer one outmaneuvers all before it in the line.
+	<Outmaneuvers>  other tactics which are no match for it. Nothing here: only those of its own line
+	<Inspiration>   fathers and nations, with the percent they add to the chance. A father who is named here lets his nation devise the
+	                tactic iFatherYears before its year.
+	<iMarchPhases>  up to this phase it also gathers strength on the move; a unit that moves later falls back to it
+	<iMovedPhase>   where a unit in the last phase falls back to when it moves (iMarchPhases if missing)
+	<iLoopPhase>    the phase after the fifth one (5: it stays there)
+	<bCover>        1: only in forest, jungle or swamp
+	<bRiding>       1: loses a phase when it stands still
+	<bFirm>         1: artillery does not break it up
+	<Phase>         five of them, a turn for each. What is missing is 0:
+		<Name>          TXT_KEY_MENFOLK_PHASE_...
+		<iCavalry> <iFoot> <iArtillery>   defense against them (percent)
+		<iAttack>       strength when it attacks (percent)
+		<iVolley>       health an attacker loses before the fight (half for cavalry, nothing for artillery)
+		<iShot>         health the enemy loses before this unit attacks
+		<iEscape>       chance to get away when its attack fails
+		<iTrap>         health an enemy loses who comes to a plot next to it
+		<bReload>       1: back to the first phase after its volley
+		<bShare>        1: its defense protects everybody on the plot
+		<bStop>         1: who walks into the trap cannot move on
+		<bHeal>         1: heals while it stands still
+		<bVolleyCavalry> 1: the volley is only for cavalry
+-->
+<Tactics>
+	<Rules>
+		<!-- 0: no tactics at all -->
+		<bTactics>1</bTactics>
+		<!-- what is left of the strong points of an outmaneuvered unit (percent); its weak points stay -->
+		<iOutmaneuveredPercent>25</iOutmaneuveredPercent>
+		<!-- strength of the one who outmaneuvers (percent) -->
+		<iOutmaneuverBonus>15</iOutmaneuverBonus>
+		<!-- health in a phase with bHeal -->
+		<iHealPercent>5</iHealPercent>
+		<!-- so many years ahead of its time a father can bring a tactic -->
+		<iFatherYears>20</iFatherYears>
+		<!-- what every military father adds to the chance of every tactic (percent) -->
+		<iMilitaryFather>10</iMilitaryFather>
+		<!-- the chance of each turn, of 10000: from the start, for each year after iYear, for each point of experience from battles, the most from experience, for each nation we have met that has it (three at most) -->
+		<iBaseChance>15</iBaseChance>
+		<iChancePerYear>4</iChancePerYear>
+		<iChancePerExperience>6</iChancePerExperience>
+		<iMostFromExperience>300</iMostFromExperience>
+		<iSpread>60</iSpread>
+	</Rules>
+	<Tactic>
+		<Type>TACTIC_DIG_IN</Type>
+		<iYear>0</iYear>
+		<iCommonYear>0</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>GUN, MELEE, SIEGE</Combats>
+		<iMarchPhases>1</iMarchPhases>
+		<iLoopPhase>5</iLoopPhase>
+		<bFirm>1</bFirm>
+		<Phase><Name>TAKE_COVER</Name><iArtillery>15</iArtillery></Phase>
+		<Phase><Name>RIFLE_PITS</Name><iFoot>15</iFoot><iArtillery>20</iArtillery></Phase>
+		<Phase><Name>TRENCH</Name><iFoot>15</iFoot><iArtillery>40</iArtillery><bShare>1</bShare></Phase>
+		<Phase><Name>STAKES</Name><iCavalry>40</iCavalry><iFoot>15</iFoot><iArtillery>40</iArtillery><bShare>1</bShare></Phase>
+		<Phase><Name>REDOUBT</Name><iCavalry>40</iCavalry><iFoot>15</iFoot><iArtillery>60</iArtillery><bShare>1</bShare><bHeal>1</bHeal></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_SQUARE</Type>
+		<iYear>1700</iYear>
+		<iCommonYear>1740</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>GUN, MELEE</Combats>
+		<Outmaneuvers>TACTIC_LANCE, TACTIC_CARACOLE, TACTIC_CUIRASSIER, TACTIC_HUSSAR, TACTIC_DEEP_COLUMN, TACTIC_HORSE_RAID</Outmaneuvers>
+		<Inspiration>FATHER_FRIEDRICH_WILHELM_VON_STEUBEN:100</Inspiration>
+		<iMarchPhases>1</iMarchPhases>
+		<iMovedPhase>3</iMovedPhase>
+		<iLoopPhase>5</iLoopPhase>
+		<Phase><Name>FORM_UP</Name><iCavalry>15</iCavalry></Phase>
+		<Phase><Name>CLOSE_SQUARE</Name><iCavalry>70</iCavalry><iFoot>-10</iFoot><iArtillery>-30</iArtillery></Phase>
+		<Phase><Name>FRONT_KNEELS</Name><iCavalry>70</iCavalry><iFoot>-10</iFoot><iArtillery>-30</iArtillery><iVolley>20</iVolley><bVolleyCavalry>1</bVolleyCavalry></Phase>
+		<Phase><Name>SKIRMISHERS_OUT</Name><iCavalry>40</iCavalry><iFoot>10</iFoot><iArtillery>-10</iArtillery></Phase>
+		<Phase><Name>MARCHING_SQUARE</Name><iCavalry>50</iCavalry><iArtillery>-20</iArtillery><iVolley>15</iVolley><bVolleyCavalry>1</bVolleyCavalry></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_VOLLEY</Type>
+		<iYear>1594</iYear>
+		<iCommonYear>1635</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>GUN</Combats>
+		<ReplacedBy>TACTIC_SWEDISH_SALVO</ReplacedBy>
+		<Outmaneuvers>TACTIC_CARACOLE</Outmaneuvers>
+		<Inspiration>CIVILIZATION_DUTCH:100, FATHER_JOHN_MAURICE:100, FATHER_WALTER_RALEIGH:50</Inspiration>
+		<iMarchPhases>2</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<Phase><Name>LOAD</Name><iFoot>-5</iFoot></Phase>
+		<Phase><Name>FIRST_VOLLEY</Name><iVolley>20</iVolley><bReload>1</bReload></Phase>
+		<Phase><Name>ROLLING_FIRE</Name><iVolley>15</iVolley></Phase>
+		<Phase><Name>SMOKE</Name><iCavalry>15</iCavalry><iFoot>25</iFoot><iArtillery>10</iArtillery></Phase>
+		<Phase><Name>ADVANCE_FIRING</Name><iAttack>15</iAttack><iShot>15</iShot></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_AMBUSH</Type>
+		<iYear>0</iYear>
+		<iCommonYear>0</iCommonYear>
+		<Who>ALL</Who>
+		<Combats>GUN, MELEE, MOUNTED</Combats>
+		<ReplacedBy>TACTIC_RANGER, TACTIC_HALF_MOON</ReplacedBy>
+		<iMarchPhases>3</iMarchPhases>
+		<iLoopPhase>5</iLoopPhase>
+		<bCover>1</bCover>
+		<Phase><Name>HIDE</Name><iFoot>15</iFoot></Phase>
+		<Phase><Name>SNIPERS</Name><iFoot>10</iFoot><iTrap>10</iTrap></Phase>
+		<Phase><Name>LIE_IN_WAIT</Name><iTrap>25</iTrap></Phase>
+		<Phase><Name>ENCIRCLE</Name><iTrap>20</iTrap><bStop>1</bStop></Phase>
+		<Phase><Name>STRIKE</Name><iAttack>45</iAttack><iTrap>20</iTrap></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_CARACOLE</Type>
+		<iYear>1540</iYear>
+		<iCommonYear>1585</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>MOUNTED</Combats>
+		<ReplacedBy>TACTIC_CUIRASSIER</ReplacedBy>
+		<Outmaneuvers>TACTIC_PIKE_BLOCK</Outmaneuvers>
+		<Inspiration>FATHER_PEDRO_DE_VALDIVIA:100, FATHER_FRANCISCO_DE_CORONADO:100, FATHER_FRANCISCO_PIZARRO:50</Inspiration>
+		<iMarchPhases>5</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<bRiding>1</bRiding>
+		<Phase><Name>TROT</Name><iEscape>20</iEscape></Phase>
+		<Phase><Name>FIRST_PISTOL</Name><iFoot>-10</iFoot><iShot>12</iShot><iEscape>20</iEscape></Phase>
+		<Phase><Name>WHEEL_AWAY</Name><iFoot>-15</iFoot><iEscape>75</iEscape></Phase>
+		<Phase><Name>SECOND_PISTOL</Name><iFoot>-10</iFoot><iShot>20</iShot></Phase>
+		<Phase><Name>SWORDS</Name><iFoot>-15</iFoot><iAttack>25</iAttack></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_PIKE_BLOCK</Type>
+		<iYear>0</iYear>
+		<iCommonYear>0</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>GUN, MELEE</Combats>
+		<ReplacedBy>TACTIC_SQUARE</ReplacedBy>
+		<Outmaneuvers>TACTIC_LANCE, TACTIC_HORSE_RAID</Outmaneuvers>
+		<iMarchPhases>1</iMarchPhases>
+		<iLoopPhase>5</iLoopPhase>
+		<Phase><Name>FORM_UP</Name><iCavalry>10</iCavalry></Phase>
+		<Phase><Name>LOWER_PIKES</Name><iCavalry>50</iCavalry><iArtillery>-10</iArtillery></Phase>
+		<Phase><Name>HEDGEHOG</Name><iCavalry>80</iCavalry><iFoot>-15</iFoot><iArtillery>-30</iArtillery></Phase>
+		<Phase><Name>SHOT_STEPS_OUT</Name><iCavalry>30</iCavalry><iFoot>10</iFoot><iArtillery>-10</iArtillery><iVolley>10</iVolley></Phase>
+		<Phase><Name>PUSH_OF_PIKE</Name><iCavalry>30</iCavalry><iArtillery>-20</iArtillery><iAttack>30</iAttack></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_SHOT_VOLLEY</Type>
+		<iYear>1515</iYear>
+		<iCommonYear>1560</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>GUN</Combats>
+		<ReplacedBy>TACTIC_VOLLEY</ReplacedBy>
+		<Outmaneuvers>TACTIC_PIKE_BLOCK</Outmaneuvers>
+		<Inspiration>CIVILIZATION_SPAIN:100, FATHER_FRANCISCO_PIZARRO:100, FATHER_DEIGO_VELAZQUEZ_DE_CUELLAR:50</Inspiration>
+		<iMarchPhases>1</iMarchPhases>
+		<iLoopPhase>1</iLoopPhase>
+		<Phase><Name>LOAD</Name><iFoot>-10</iFoot></Phase>
+		<Phase><Name>LIGHT_MATCHES</Name><iFoot>-5</iFoot><iVolley>10</iVolley><bReload>1</bReload></Phase>
+		<Phase><Name>FULL_VOLLEY</Name><iVolley>25</iVolley><bReload>1</bReload></Phase>
+		<Phase><Name>SMOKE</Name><iCavalry>15</iCavalry><iFoot>20</iFoot><iArtillery>10</iArtillery></Phase>
+		<Phase><Name>CLUBBED_MUSKETS</Name><iFoot>-10</iFoot><iAttack>20</iAttack></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_PLUG_BAYONET</Type>
+		<iYear>1671</iYear>
+		<iCommonYear>1692</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>GUN</Combats>
+		<ReplacedBy>TACTIC_SOCKET_BAYONET</ReplacedBy>
+		<Outmaneuvers>TACTIC_CUIRASSIER</Outmaneuvers>
+		<Inspiration>CIVILIZATION_FRANCE:50, FATHER_OTTO_FRIEDRICH_VON_DER_GROEBEN:100</Inspiration>
+		<iMarchPhases>2</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<Phase><Name>LOAD</Name><iFoot>-5</iFoot></Phase>
+		<Phase><Name>FIRST_VOLLEY</Name><iVolley>25</iVolley><bReload>1</bReload></Phase>
+		<Phase><Name>PLUG_BAYONETS</Name><iCavalry>50</iCavalry></Phase>
+		<Phase><Name>BAYONET_CHARGE</Name><iAttack>45</iAttack></Phase>
+		<Phase><Name>PULL_BAYONETS</Name><iFoot>-20</iFoot></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_SOCKET_BAYONET</Type>
+		<iYear>1690</iYear>
+		<iCommonYear>1715</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>GUN</Combats>
+		<ReplacedBy>TACTIC_PLATOON_FIRE</ReplacedBy>
+		<Outmaneuvers>TACTIC_CUIRASSIER</Outmaneuvers>
+		<Inspiration>CIVILIZATION_FRANCE:50, FATHER_OTTO_FRIEDRICH_VON_DER_GROEBEN:50, FATHER_FRIEDRICH_WILHELM_VON_STEUBEN:50</Inspiration>
+		<iMarchPhases>3</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<Phase><Name>LOAD</Name></Phase>
+		<Phase><Name>FIRST_VOLLEY</Name><iVolley>25</iVolley><bReload>1</bReload></Phase>
+		<Phase><Name>FIX_BAYONETS</Name><iCavalry>40</iCavalry><iVolley>10</iVolley></Phase>
+		<Phase><Name>STEADY_LINE</Name><iCavalry>20</iCavalry><iFoot>30</iFoot></Phase>
+		<Phase><Name>BAYONET_CHARGE</Name><iAttack>45</iAttack><iShot>10</iShot></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_RANGER</Type>
+		<iYear>1676</iYear>
+		<iCommonYear>1730</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>GUN, MELEE</Combats>
+		<Outmaneuvers>TACTIC_AMBUSH</Outmaneuvers>
+		<Inspiration>CIVILIZATION_ENGLAND:50, FATHER_CHIEF_POWHATAN:100, FATHER_PAUL_CHOMEDEY_DE_MAISONNEUVE:100, FATHER_ETHAN_ALLEN:100</Inspiration>
+		<iMarchPhases>5</iMarchPhases>
+		<iLoopPhase>5</iLoopPhase>
+		<bCover>1</bCover>
+		<Phase><Name>SCOUT_AHEAD</Name><iFoot>20</iFoot></Phase>
+		<Phase><Name>SNIPERS</Name><iFoot>10</iFoot><iTrap>15</iTrap></Phase>
+		<Phase><Name>HIT_AND_FADE</Name><iAttack>20</iAttack><iEscape>60</iEscape></Phase>
+		<Phase><Name>ENCIRCLE</Name><iTrap>25</iTrap><bStop>1</bStop></Phase>
+		<Phase><Name>STRIKE</Name><iAttack>45</iAttack><iEscape>25</iEscape><iTrap>20</iTrap></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_CUIRASSIER</Type>
+		<iYear>1625</iYear>
+		<iCommonYear>1665</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>MOUNTED</Combats>
+		<ReplacedBy>TACTIC_DEEP_COLUMN</ReplacedBy>
+		<Outmaneuvers>TACTIC_SHOT_VOLLEY, TACTIC_VOLLEY</Outmaneuvers>
+		<Inspiration>CIVILIZATION_SWEDEN:50, FATHER_HERNADO_DE_SOTO:100, FATHER_PEDRO_DE_VALDIVIA:50</Inspiration>
+		<iMarchPhases>5</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<bRiding>1</bRiding>
+		<Phase><Name>WALK</Name><iFoot>10</iFoot></Phase>
+		<Phase><Name>TROT</Name><iAttack>10</iAttack></Phase>
+		<Phase><Name>GALLOP</Name><iFoot>-10</iFoot><iAttack>25</iAttack></Phase>
+		<Phase><Name>CHARGE_HOME</Name><iFoot>-20</iFoot><iAttack>55</iAttack></Phase>
+		<Phase><Name>BLOWN_HORSES</Name><iFoot>-20</iFoot><iAttack>-15</iAttack></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_HUSSAR</Type>
+		<iYear>1690</iYear>
+		<iCommonYear>1735</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>MOUNTED</Combats>
+		<Outmaneuvers>TACTIC_LANCE, TACTIC_CARACOLE, TACTIC_HORSE_RAID, TACTIC_SIEGE_BATTERY, TACTIC_PARALLELS, TACTIC_OPEN_ORDER</Outmaneuvers>
+		<Inspiration>FATHER_JOSE_DE_SAN_MARTIN:100, FATHER_FRANCISCO_DE_CORONADO:50</Inspiration>
+		<iMarchPhases>5</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<bRiding>1</bRiding>
+		<Phase><Name>SCOUT_AHEAD</Name><iEscape>35</iEscape></Phase>
+		<Phase><Name>RAID</Name><iShot>15</iShot><iEscape>35</iEscape></Phase>
+		<Phase><Name>FEIGNED_RETREAT</Name><iVolley>20</iVolley></Phase>
+		<Phase><Name>SHADOW</Name><iTrap>10</iTrap><bStop>1</bStop></Phase>
+		<Phase><Name>PURSUIT</Name><iFoot>-10</iFoot><iAttack>30</iAttack><iEscape>50</iEscape></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_DEEP_COLUMN</Type>
+		<iYear>1745</iYear>
+		<iCommonYear>1785</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>MOUNTED</Combats>
+		<Outmaneuvers>TACTIC_PLUG_BAYONET, TACTIC_SOCKET_BAYONET, TACTIC_OPEN_ORDER</Outmaneuvers>
+		<Inspiration>FATHER_JOSE_DE_SAN_MARTIN:100, FATHER_DOM_PEDRO_I:100</Inspiration>
+		<iMarchPhases>5</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<bRiding>1</bRiding>
+		<Phase><Name>FORM_COLUMN</Name><iFoot>10</iFoot></Phase>
+		<Phase><Name>ADVANCE</Name><iArtillery>-15</iArtillery><iAttack>20</iAttack></Phase>
+		<Phase><Name>BREAK_IN</Name><iFoot>-10</iFoot><iArtillery>-25</iArtillery><iAttack>40</iAttack></Phase>
+		<Phase><Name>BREAKTHROUGH</Name><iFoot>-25</iFoot><iArtillery>-35</iArtillery><iAttack>65</iAttack></Phase>
+		<Phase><Name>RALLY</Name><iCavalry>10</iCavalry><iFoot>20</iFoot><bHeal>1</bHeal></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_LANCE</Type>
+		<iYear>0</iYear>
+		<iCommonYear>0</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>MOUNTED</Combats>
+		<ReplacedBy>TACTIC_CARACOLE</ReplacedBy>
+		<Outmaneuvers>TACTIC_SHOT_VOLLEY</Outmaneuvers>
+		<iMarchPhases>5</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<bRiding>1</bRiding>
+		<Phase><Name>TROT</Name><iEscape>15</iEscape></Phase>
+		<Phase><Name>LANCES_DOWN</Name><iFoot>-5</iFoot><iAttack>20</iAttack></Phase>
+		<Phase><Name>LANCE_SHOCK</Name><iFoot>-15</iFoot><iAttack>40</iAttack></Phase>
+		<Phase><Name>HAND_TO_HAND</Name><iFoot>-5</iFoot><iAttack>15</iAttack></Phase>
+		<Phase><Name>BLOWN_HORSES</Name><iFoot>-15</iFoot><iAttack>-10</iAttack></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_SWEDISH_SALVO</Type>
+		<iYear>1627</iYear>
+		<iCommonYear>1665</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>GUN</Combats>
+		<ReplacedBy>TACTIC_PLUG_BAYONET</ReplacedBy>
+		<Outmaneuvers>TACTIC_CARACOLE, TACTIC_LANCE</Outmaneuvers>
+		<Inspiration>CIVILIZATION_SWEDEN:150, FATHER_JOHN_MAURICE:50, FATHER_SIR_JOHN_HARVEY:50</Inspiration>
+		<iMarchPhases>2</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<Phase><Name>LOAD</Name><iFoot>-5</iFoot></Phase>
+		<Phase><Name>DOUBLE_RANKS</Name><iFoot>10</iFoot></Phase>
+		<Phase><Name>ONE_SALVO</Name><iVolley>35</iVolley><bReload>1</bReload></Phase>
+		<Phase><Name>SALVO_CHARGE</Name><iAttack>30</iAttack><iShot>15</iShot></Phase>
+		<Phase><Name>RALLY_COLOURS</Name><iCavalry>10</iCavalry><iFoot>20</iFoot></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_PLATOON_FIRE</Type>
+		<iYear>1709</iYear>
+		<iCommonYear>1750</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>GUN</Combats>
+		<Outmaneuvers>TACTIC_GA_PA, TACTIC_CUIRASSIER</Outmaneuvers>
+		<Inspiration>CIVILIZATION_ENGLAND:100, CIVILIZATION_DUTCH:50, FATHER_FRIEDRICH_WILHELM_VON_STEUBEN:100, FATHER_SAMUEL_NICHOLAS:50</Inspiration>
+		<iMarchPhases>2</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<Phase><Name>DRESS_LINE</Name><iFoot>10</iFoot></Phase>
+		<Phase><Name>FIRST_FIRING</Name><iVolley>20</iVolley></Phase>
+		<Phase><Name>SECOND_FIRING</Name><iVolley>25</iVolley></Phase>
+		<Phase><Name>HOLD_FIRE</Name><iCavalry>25</iCavalry><iFoot>20</iFoot></Phase>
+		<Phase><Name>ADVANCE_FIRING_18</Name><iAttack>20</iAttack><iShot>20</iShot></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_GA_PA</Type>
+		<iYear>1700</iYear>
+		<iCommonYear>1745</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>GUN</Combats>
+		<Outmaneuvers>TACTIC_SWEDISH_SALVO, TACTIC_PLUG_BAYONET, TACTIC_SOCKET_BAYONET</Outmaneuvers>
+		<Inspiration>CIVILIZATION_SWEDEN:150, FATHER_SAMUEL_NICHOLAS:100</Inspiration>
+		<iMarchPhases>4</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<Phase><Name>PRAYER</Name><iFoot>10</iFoot></Phase>
+		<Phase><Name>MARCH_ON</Name><iFoot>5</iFoot><iArtillery>-10</iArtillery><iAttack>10</iAttack></Phase>
+		<Phase><Name>FORTY_PACES</Name><iAttack>10</iAttack><iShot>25</iShot></Phase>
+		<Phase><Name>COLD_STEEL</Name><iFoot>-15</iFoot><iAttack>55</iAttack></Phase>
+		<Phase><Name>CLOSE_RANKS</Name><iFoot>-10</iFoot></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_OPEN_ORDER</Type>
+		<iYear>1757</iYear>
+		<iCommonYear>1790</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>GUN</Combats>
+		<Outmaneuvers>TACTIC_PLATOON_FIRE, TACTIC_GA_PA, TACTIC_HALF_MOON, TACTIC_HORSE_ARTILLERY, TACTIC_REGIMENTAL_GUNS</Outmaneuvers>
+		<Inspiration>FATHER_MAQUIS_DE_LA_FAYETTE:100, FATHER_ETHAN_ALLEN:100, FATHER_FRIEDRICH_WILHELM_VON_STEUBEN:50</Inspiration>
+		<iMarchPhases>5</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<Phase><Name>EXTEND_LINE</Name><iCavalry>-20</iCavalry><iFoot>5</iFoot><iArtillery>30</iArtillery></Phase>
+		<Phase><Name>GO_TO_GROUND</Name><iCavalry>-20</iCavalry><iFoot>20</iFoot><iArtillery>40</iArtillery></Phase>
+		<Phase><Name>AIMED_FIRE</Name><iCavalry>-20</iCavalry><iVolley>20</iVolley><iTrap>10</iTrap></Phase>
+		<Phase><Name>TURN_FLANK</Name><iCavalry>-20</iCavalry><iAttack>35</iAttack><iShot>15</iShot></Phase>
+		<Phase><Name>FALL_BACK</Name><iCavalry>-10</iCavalry><iFoot>20</iFoot><iArtillery>20</iArtillery><iEscape>50</iEscape></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_SIEGE_BATTERY</Type>
+		<iYear>0</iYear>
+		<iCommonYear>0</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>SIEGE</Combats>
+		<ReplacedBy>TACTIC_PARALLELS</ReplacedBy>
+		<iMarchPhases>1</iMarchPhases>
+		<iLoopPhase>3</iLoopPhase>
+		<Phase><Name>EMPLACE</Name><iFoot>-10</iFoot></Phase>
+		<Phase><Name>FIND_RANGE</Name><iFoot>-5</iFoot><iShot>5</iShot></Phase>
+		<Phase><Name>BOMBARD</Name><iAttack>20</iAttack><iShot>10</iShot></Phase>
+		<Phase><Name>BREACH</Name><iAttack>35</iAttack><iShot>10</iShot></Phase>
+		<Phase><Name>COOL_GUNS</Name><iFoot>5</iFoot><iArtillery>10</iArtillery></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_REGIMENTAL_GUNS</Type>
+		<iYear>1629</iYear>
+		<iCommonYear>1680</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>SIEGE</Combats>
+		<ReplacedBy>TACTIC_HORSE_ARTILLERY</ReplacedBy>
+		<Outmaneuvers>TACTIC_PIKE_BLOCK, TACTIC_SHOT_VOLLEY, TACTIC_VOLLEY, TACTIC_CUIRASSIER</Outmaneuvers>
+		<Inspiration>CIVILIZATION_SWEDEN:150, FATHER_PAUL_REVERE:50, FATHER_HENRY_SHRAPNEL:100</Inspiration>
+		<iMarchPhases>4</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<Phase><Name>LIMBER</Name><iEscape>20</iEscape></Phase>
+		<Phase><Name>UNLIMBER</Name><iFoot>10</iFoot><iArtillery>10</iArtillery></Phase>
+		<Phase><Name>ROUND_SHOT</Name><iAttack>20</iAttack><iShot>5</iShot></Phase>
+		<Phase><Name>CANISTER</Name><iCavalry>10</iCavalry><iFoot>10</iFoot><iVolley>25</iVolley></Phase>
+		<Phase><Name>WITH_THE_FOOT</Name><iFoot>15</iFoot><iAttack>20</iAttack><bShare>1</bShare></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_PARALLELS</Type>
+		<iYear>1673</iYear>
+		<iCommonYear>1715</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>SIEGE</Combats>
+		<Outmaneuvers>TACTIC_DIG_IN, TACTIC_SIEGE_BATTERY</Outmaneuvers>
+		<Inspiration>CIVILIZATION_FRANCE:150, FATHER_OTTO_FRIEDRICH_VON_DER_GROEBEN:50, FATHER_BENJAMIN_LINCOLN:100</Inspiration>
+		<iMarchPhases>1</iMarchPhases>
+		<iLoopPhase>5</iLoopPhase>
+		<bFirm>1</bFirm>
+		<Phase><Name>FIRST_PARALLEL</Name><iArtillery>30</iArtillery></Phase>
+		<Phase><Name>ZIGZAG</Name><iArtillery>40</iArtillery><iAttack>10</iAttack></Phase>
+		<Phase><Name>SECOND_PARALLEL</Name><iFoot>10</iFoot><iArtillery>40</iArtillery><iAttack>25</iAttack></Phase>
+		<Phase><Name>RICOCHET</Name><iFoot>10</iFoot><iArtillery>40</iArtillery><iAttack>30</iAttack><iShot>10</iShot></Phase>
+		<Phase><Name>PRACTICABLE_BREACH</Name><iFoot>5</iFoot><iArtillery>40</iArtillery><iAttack>50</iAttack><iShot>15</iShot></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_HORSE_ARTILLERY</Type>
+		<iYear>1759</iYear>
+		<iCommonYear>1790</iCommonYear>
+		<Who>EUROPEAN</Who>
+		<Combats>SIEGE</Combats>
+		<Outmaneuvers>TACTIC_SQUARE, TACTIC_PLATOON_FIRE, TACTIC_GA_PA</Outmaneuvers>
+		<Inspiration>FATHER_HENRY_SHRAPNEL:150, FATHER_PAUL_REVERE:100, FATHER_MAQUIS_DE_LA_FAYETTE:50</Inspiration>
+		<iMarchPhases>5</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<Phase><Name>GALLOP_UP</Name><iEscape>40</iEscape></Phase>
+		<Phase><Name>INTO_ACTION</Name><iFoot>10</iFoot><iAttack>15</iAttack></Phase>
+		<Phase><Name>CANISTER</Name><iCavalry>10</iCavalry><iFoot>10</iFoot><iVolley>25</iVolley></Phase>
+		<Phase><Name>MASSED_FIRE</Name><iAttack>40</iAttack><iShot>10</iShot></Phase>
+		<Phase><Name>SHIFT_GROUND</Name><iFoot>10</iFoot><iEscape>60</iEscape></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_HALF_MOON</Type>
+		<iYear>1675</iYear>
+		<iCommonYear>1750</iCommonYear>
+		<Who>NATIVE</Who>
+		<Combats>GUN, MELEE</Combats>
+		<Outmaneuvers>TACTIC_VOLLEY, TACTIC_SWEDISH_SALVO, TACTIC_PLUG_BAYONET, TACTIC_SOCKET_BAYONET, TACTIC_PLATOON_FIRE, TACTIC_GA_PA</Outmaneuvers>
+		<iMarchPhases>4</iMarchPhases>
+		<iLoopPhase>5</iLoopPhase>
+		<bCover>1</bCover>
+		<Phase><Name>HIDE</Name><iFoot>15</iFoot></Phase>
+		<Phase><Name>HORNS_SPREAD</Name><iFoot>10</iFoot><iTrap>15</iTrap></Phase>
+		<Phase><Name>HORNS_CLOSE</Name><iTrap>25</iTrap><bStop>1</bStop></Phase>
+		<Phase><Name>CROSSFIRE</Name><iFoot>10</iFoot><iVolley>15</iVolley><iTrap>20</iTrap></Phase>
+		<Phase><Name>STRIKE</Name><iAttack>50</iAttack><iTrap>20</iTrap></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_HORSE_RAID</Type>
+		<iYear>1560</iYear>
+		<iCommonYear>1680</iCommonYear>
+		<Who>NATIVE</Who>
+		<Combats>MOUNTED</Combats>
+		<Outmaneuvers>TACTIC_LANCE, TACTIC_SHOT_VOLLEY, TACTIC_CUIRASSIER, TACTIC_SIEGE_BATTERY</Outmaneuvers>
+		<iMarchPhases>5</iMarchPhases>
+		<iLoopPhase>2</iLoopPhase>
+		<bRiding>1</bRiding>
+		<Phase><Name>SCOUT_AHEAD</Name><iEscape>25</iEscape></Phase>
+		<Phase><Name>SWOOP</Name><iShot>10</iShot><iEscape>50</iEscape></Phase>
+		<Phase><Name>RIDE_ROUND</Name><iFoot>20</iFoot><iVolley>10</iVolley></Phase>
+		<Phase><Name>FEIGNED_RETREAT</Name><iVolley>15</iVolley><iTrap>10</iTrap><bStop>1</bStop></Phase>
+		<Phase><Name>PURSUIT</Name><iFoot>-10</iFoot><iAttack>30</iAttack><iEscape>50</iEscape></Phase>
+	</Tactic>
+</Tactics>

@@ -17,6 +17,7 @@
 #include "DesyncMonitor.h"
 #include "CvShipLoad.h" // Menfolk
 #include "CvHardship.h" // Menfolk
+#include "CvTactics.h" // Menfolk
 
 CvUnit* CyUnit::pointer(AssertCallerData data)
 {
@@ -156,6 +157,11 @@ bool CyUnit::canFortify(CyPlot* pPlot)
 int CyUnit::getCityOrderState(int iOrder)
 {
 	return m_pUnit && m_pUnit->getGroup() ? m_pUnit->getCityOrderState(iOrder) : 0;
+}
+// Menfolk: the tactic of the unit and how far it has come, for the panel of the selected unit
+std::wstring CyUnit::getTacticText()
+{
+	return m_pUnit ? CvTactics::getPanelText(*m_pUnit) : std::wstring();
 }
 // Menfolk: gold for healing or promoting the group of the unit, 0 if the action costs nothing
 int CyUnit::getActionGoldCost(int iAction)

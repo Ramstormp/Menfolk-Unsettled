@@ -1107,6 +1107,8 @@ protected:
 	std::vector<CvUnit*> m_aStudents; // neither on the map nor on the dock
 	std::vector<int> m_aiStudies; // of each student: unit type to become, turn when it is done
 	std::vector<int> m_aiStudyWish;
+	friend class CvTactics; // Menfolk
+	std::vector<int> m_aiTactics; // of each tactic: -1 known, otherwise the experience with it
 	friend class CvInventions; // Menfolk
 	bool m_bInventions; // the first turn is done
 	EnumMap<BuildingTypes, int> m_em_iInventionPoints; // tenths

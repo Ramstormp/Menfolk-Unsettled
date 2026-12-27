@@ -4688,6 +4688,12 @@ class CvMainInterface:
 					screen.show("SelectedUnitText")
 					screen.show("SelectedUnitPanel")
 
+					# Menfolk: the tactic
+					szTactic = pHeadSelectedUnit.getTacticText()
+					if szTactic:
+						iRow = screen.appendTableRow("SelectedUnitText")
+						screen.setTableText("SelectedUnitText", 0, iRow, szTactic, "", WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+
 					szLeftBuffer = ""
 					iMaxWidthPromotions = LOWER_RIGHT_CORNER_BACKGROUND_WIDTH * 105 / 100 - self.SELECTION_PALEL_LEFT_COLUMN_WIDTH
 					iCurrentWidthPromotions = 0
