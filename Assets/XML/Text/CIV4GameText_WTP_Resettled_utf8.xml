@@ -5233,4 +5233,16 @@
 		<Tag>TXT_KEY_MENFOLK_PHASE_RIDE_ROUND</Tag>
 		<English>Ride round them</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PROMISE_LINE</Tag>
+		<English>%s1: %s2, %d3 [NUM3:turn:turns]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PROMISE_SHORT</Tag>
+		<English>%s2, %d3 [NUM3:turn:turns]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_PROMISE_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Our word to the %s1[COLOR_REVERT][NEWLINE]%s2 was promised to the %s1 of %s4. %d3 [NUM3:turn remains:turns remain] to honour it. Should the word be broken, some of them may leave the settlement.</English>
+	</TEXT>
 </Civ4GameText>

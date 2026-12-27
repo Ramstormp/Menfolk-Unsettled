@@ -242,6 +242,7 @@ SHIP_ORDER_FIRST = 10
 SHIP_ORDER_MARGIN = 15 # (percent: the round buttons have an empty margin, which may lie over the next one)
 SOLDIER_PAY = 40121 # Menfolk: data 1 of the text that pays the soldiers
 CROWN_DEBT = 40122 # Menfolk: and of the one that pays the king
+HERITAGE_PROMISE = 40129 # Menfolk: the promise to a people, on the city screen
 SHIP_NEXT = 40120 # (the arrow on the transport button)
 SHIP_ORDERS_LEFT = ((0, "unload_all_high_res.dds"), (1, "go_to_city_high_res.dds"), (2, "automate_transport_high_res.dds"))
 SHIP_ORDERS_RIGHT = ((3, "sail_to_mother_high_res.dds"), (4, "sail_to_africa_high_res.dds"), (5, "sail_to_portroyal_high_res.dds"), (6, "Menfolk_overhaul.dds"))
@@ -596,6 +597,44 @@ class CvMainInterface:
 			HELPTEXT_AREA_Y_MARGIN = 10
 		else:
 			HELPTEXT_AREA_Y_MARGIN = 0
+
+	# Menfolk: the bar of the rebels ends at the same place, but is shorter while the promise to a people stands before it
+	def drawRebelBar( self, screen, iWidth ):
+		if iWidth == self.iRebelWidth:
+			return
+		self.iRebelWidth = iWidth
+		iX, iY, iFull, iHeight = CITY["Rebel"]
+		iX += iFull - iWidth
+		screen.addStackedBarGFC("RebelBar", iX, iY, iWidth, iHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_REBEL, 1, -1 )
+		screen.setStackedBarColors("RebelBar", InfoBarTypes.INFOBAR_STORED, ColorTypes.COLOR_BLUE)
+		screen.setStackedBarColors("RebelBar", InfoBarTypes.INFOBAR_RATE, ColorTypes.COLOR_BLUE)
+		screen.setStackedBarColors("RebelBar", InfoBarTypes.INFOBAR_RATE_EXTRA, ColorTypes.COLOR_EMPTY)
+		screen.setStackedBarColors("RebelBar", InfoBarTypes.INFOBAR_EMPTY, ColorTypes.COLOR_EMPTY)
+
+		screen.addPanel("RebelBarFrame", u"", u"", True, False, iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_HELP_REBEL, 1, -1 )
+		screen.addDrawControl("RebelBarFrame", ArtFileMgr.getInterfaceArtInfo("INTERFACE_REBEL_PROGRESS_BAR").getPath(), iX, iY, iWidth, iHeight, WidgetTypes.WIDGET_HELP_REBEL, 1, -1 )
+
+		screen.setLabelAt("RebelText", "RebelBar", "", CvUtil.FONT_CENTER_JUSTIFY, iWidth / 2, 0, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+
+	# Menfolk: what was promised to a people of the settlement and the turns left, in the strip between the two bars
+	def drawPromise( self, screen, pCity ):
+		iTurns = pCity.getPromiseTurns()
+		iX, iY, iFull, iHeight = CITY["Rebel"]
+		if iTurns <= 0:
+			self.drawRebelBar(screen, iFull)
+			screen.hide("PromiseText")
+			return
+		iSlot = iFull * 55 / 100
+		self.drawRebelBar(screen, iFull - iSlot)
+		szColor = "255,225,140"
+		if iTurns <= 5:
+			szColor = "255,110,90"
+		for iForm, iSize in ((0, 0), (0, -1), (1, 0), (1, -1)): # the longest that has room
+			szText = self.setFontSize(u"<color=" + szColor + u">" + pCity.getPromiseText(iForm) + u"</color>", iSize)
+			if CyInterface().determineWidth(szText) <= iSlot - 12:
+				break
+		screen.setText("PromiseText", "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, iX + iSlot / 2 - 3, iY + iHeight / 8, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, HERITAGE_PROMISE, -1)
+		screen.show("PromiseText")
 
 	# Wraps <Font> tags around text
 	def setFontSize( self, Text, relativeSize ):
@@ -1183,19 +1222,10 @@ class CvMainInterface:
 		screen.setLabelAt("ProductionText", "CityProductionBar", "", CvUtil.FONT_CENTER_JUSTIFY, iWidth / 2, 0, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1 )
 
 	# CITY REBEL BAR
-		iX, iY, iWidth, iHeight = CITY["Rebel"]
-		screen.addStackedBarGFC("RebelBar", iX, iY, iWidth, iHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_REBEL, 1, -1 )
-		screen.setStackedBarColors("RebelBar", InfoBarTypes.INFOBAR_STORED, ColorTypes.COLOR_BLUE)
-		screen.setStackedBarColors("RebelBar", InfoBarTypes.INFOBAR_RATE, ColorTypes.COLOR_BLUE)
-		screen.setStackedBarColors("RebelBar", InfoBarTypes.INFOBAR_RATE_EXTRA, ColorTypes.COLOR_EMPTY)
-		screen.setStackedBarColors("RebelBar", InfoBarTypes.INFOBAR_EMPTY, ColorTypes.COLOR_EMPTY)
-		self.appendtoHideState(screen, "RebelBar", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
-
-		screen.addPanel("RebelBarFrame", u"", u"", True, False, iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_STANDARD, WidgetTypes.WIDGET_HELP_REBEL, 1, -1 )
-		screen.addDrawControl("RebelBarFrame", ArtFileMgr.getInterfaceArtInfo("INTERFACE_REBEL_PROGRESS_BAR").getPath(), iX, iY, iWidth, iHeight, WidgetTypes.WIDGET_HELP_REBEL, 1, -1 )
-		self.appendtoHideState(screen, "RebelBarFrame", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
-
-		screen.setLabelAt("RebelText", "RebelBar", "", CvUtil.FONT_CENTER_JUSTIFY, iWidth / 2, 0, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		self.iRebelWidth = 0
+		self.drawRebelBar(screen, CITY["Rebel"][2])
+		for szName in ("RebelBar", "RebelBarFrame"):
+			self.appendtoHideState(screen, szName, HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 	# CITY BUILDING GRID
 		# Menfolk: which building slots have work for colonists, and the first building of each slot (drawTown creates the buttons)
@@ -3042,6 +3072,7 @@ class CvMainInterface:
 		screen.hide("BarracksText")
 		screen.hide("CityNameText")
 		screen.hide("PopulationText")
+		screen.hide("PromiseText")
 		screen.hide("ProductionInputText")
 
 		for iProfession in range(gc.getNumProfessionInfos()):
@@ -3359,13 +3390,14 @@ class CvMainInterface:
 						screen.setLabel("BarracksText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, xResolution * 83 / 100 -iXmodifier, CITY_TITLE_BAR_HEIGHT / 12, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_BARRACKS_SYSTEM, NEW_BARRACKS_SYSTEM, -1 )
 
 			# REBEL BAR FILL PERCENTAGE
+				self.drawPromise(screen, pHeadSelectedCity) # Menfolk
 				fPercentage = float(pHeadSelectedCity.getRebelPercent() / 100.0)
 				screen.setBarPercentage("RebelBar", InfoBarTypes.INFOBAR_STORED, fPercentage)
 
 			# REBEL BAR TEXT
 				iRebel = pHeadSelectedCity.getRebelPercent()
 				szBuffer = localText.getText("TXT_KEY_MISC_REBEL", (iRebel, ))
-				screen.setLabelAt("RebelText", "RebelBar", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, CITY["Rebel"][2] / 2, STACK_BAR_HEIGHT / 2, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+				screen.setLabelAt("RebelText", "RebelBar", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, self.iRebelWidth / 2, STACK_BAR_HEIGHT / 2, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 				screen.setHitTest("RebelText", HitTestTypes.HITTEST_NOHIT)
 				screen.show("RebelText")
 
@@ -3500,7 +3532,7 @@ class CvMainInterface:
 			# REBEL BAR TEXT
 			iRebel = pCity.getRebelPercent()
 			szBuffer = localText.getText("TXT_KEY_MISC_REBEL", (iRebel, ))
-			screen.setLabelAt("RebelText", "RebelBar", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, CITY["Rebel"][2] / 2, STACK_BAR_HEIGHT / 2, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setLabelAt("RebelText", "RebelBar", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, self.iRebelWidth / 2, STACK_BAR_HEIGHT / 2, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 			screen.setHitTest("RebelText", HitTestTypes.HITTEST_NOHIT)
 			screen.show("RebelText")
 
@@ -5756,6 +5788,11 @@ class CvMainInterface:
 				screen.show(szName)
 			else:
 				screen.hide(szName)
+		pPromiseCity = CyInterface().getHeadSelectedCity()
+		if pHeld is None and pPromiseCity and pPromiseCity.getPromiseTurns() > 0:
+			screen.show("PromiseText")
+		else:
+			screen.hide("PromiseText")
 
 	# Menfolk: while a colonist is being placed (or can still be moved): a frame around the free places with what the colonist would
 	# produce there. A click on it moves the colonist, a drop works as on the place itself; the present place is marked in green
@@ -5867,6 +5904,11 @@ class CvMainInterface:
 			elif iData1 == SOLDIER_PAY:
 				pPlayer = gc.getActivePlayer()
 				return localText.getText("TXT_KEY_MENFOLK_PAY_HELP", (pPlayer.getSoldierPayInfo(2), pPlayer.getSoldierPayInfo(1), pPlayer.getSoldierPayInfo(3), pPlayer.getSoldierPayInfo(4), pPlayer.getSoldierPayInfo(5)))
+			elif iData1 == HERITAGE_PROMISE:
+				pCity = CyInterface().getHeadSelectedCity()
+				if pCity:
+					return pCity.getPromiseText(2)
+				return u""
 			elif iData1 == CROWN_DEBT:
 				pPlayer = gc.getActivePlayer()
 				return localText.getText("TXT_KEY_MENFOLK_CROWN_HELP", (pPlayer.getCrownDebtInfo(0), pPlayer.getCrownDebtInfo(1), pPlayer.getCrownDebtInfo(4)))

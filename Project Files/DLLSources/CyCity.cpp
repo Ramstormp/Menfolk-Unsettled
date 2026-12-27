@@ -1547,6 +1547,17 @@ std::wstring CyCity::getHeritageMajorityName() const
 {
 	return m_pCity ? CvHeritage::getMajorityName(*m_pCity) : std::wstring();
 }
+
+int CyCity::getPromiseTurns() const
+{
+	return m_pCity ? CvHeritage::getPromiseTurns(*m_pCity) : 0;
+}
+
+std::wstring CyCity::getPromiseText(int iForm) const
+{
+	return m_pCity ? CvHeritage::getPromiseText(*m_pCity, iForm) : std::wstring();
+}
+
 int CyCity::getHappinessFromTreaties() const
 {
 	return m_pCity ? m_pCity->getHappinessFromTreaties() : -1;

@@ -350,6 +350,8 @@ public:
 	int getMarketGold() const; // Menfolk
 	int getHappinessFromTreaties() const;
 	std::wstring getHeritageMajorityName() const; // Menfolk
+	int getPromiseTurns() const;
+	std::wstring getPromiseText(int iForm) const;
 
 	int getUnhappinessFromPopulation() const;
 	int getUnhappinessFromCrime() const;

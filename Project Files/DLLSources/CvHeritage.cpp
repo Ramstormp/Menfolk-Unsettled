@@ -1046,6 +1046,28 @@ static const wchar* getWishText(const CvCity& kCity, int iWish)
 	return eUnit != NO_UNIT ? GC.getUnitInfo(eUnit).getTextKeyWide() : GC.getBuildingInfo(getWishBuilding(iWish)).getTextKeyWide();
 }
 
+int CvHeritage::getPromiseTurns(const CvCity& kCity)
+{
+	const int iPromised = kCity.getHeritageState(STATE_PROMISE_HERITAGE) - 1;
+	if (iPromised < 0 || iPromised >= NUM_HERITAGES || !isWish(kCity, kCity.getHeritageState(STATE_PROMISE_BUILDING)))
+	{
+		return 0;
+	}
+	return std::max(1, kCity.getHeritageState(STATE_PROMISE_TURNS));
+}
+
+CvWString CvHeritage::getPromiseText(const CvCity& kCity, int iForm)
+{
+	const int iTurns = getPromiseTurns(kCity);
+	if (iTurns <= 0)
+	{
+		return CvWString();
+	}
+	const char* const szKey = iForm == 0 ? "TXT_KEY_MENFOLK_PROMISE_LINE" : iForm == 1 ? "TXT_KEY_MENFOLK_PROMISE_SHORT" : "TXT_KEY_MENFOLK_PROMISE_HELP";
+	return gDLL->getText(szKey, getName(kCity.getHeritageState(STATE_PROMISE_HERITAGE) - 1).GetCString(),
+		getWishText(kCity, kCity.getHeritageState(STATE_PROMISE_BUILDING)), iTurns, kCity.getNameKey());
+}
+
 // is one of that trade among the people of the colony
 static bool isLivingHere(const CvCity& kCity, int iUnitClass)
 {
