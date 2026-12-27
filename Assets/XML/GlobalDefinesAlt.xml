@@ -2173,14 +2173,18 @@
 		<DefineName>MENFOLK_SHIP_DRAW_IN</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
-	<!-- Menfolk: maps have to be brought home (CvFieldMap): 1 = also in games without the option; the shade on land not known at home, percent, 0 = none -->
+	<!-- Menfolk: maps have to be brought home (CvFieldMap): 1 = also in games without the option; the strength of the line around land not known at home and of the shade on every plot of it, percent, 0 = none -->
 	<Define>
 		<DefineName>MENFOLK_FIELD_MAP_ALWAYS</DefineName>
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MENFOLK_FIELD_MAP_SHADE</DefineName>
-		<iDefineIntVal>25</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MENFOLK_FIELD_MAP_LINE</DefineName>
+		<iDefineIntVal>70</iDefineIntVal>
 	</Define>
 	<!-- the current of large rivers: 1 on, 0 off, -1 the other way round -->
 	<Define>
