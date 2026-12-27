@@ -1,6 +1,7 @@
 #include "CvGameCoreDLL.h"
 #include "CvRiverCurrent.h"
 #include "CvDLLSymbolIFaceBase.h"
+#include <algorithm>
 
 namespace
 {
@@ -8,6 +9,11 @@ namespace
 
 	bool s_bDirty = true;
 	std::vector<char> s_acWay; // of each plot: the direction the water leaves it, -1 if it has no current
+	std::vector<char> s_acFrom; // the direction from which most of the water comes, -1 if it begins here
+	std::vector<char> s_acFlow; // the direction in which the current is drawn
+	std::vector<char> s_abMeet; // do waters meet here
+	const int aiStepX[NUM_DIRECTION_TYPES] = { 0, 1, 1, 1, 0, -1, -1, -1 };
+	const int aiStepY[NUM_DIRECTION_TYPES] = { 1, 1, 0, -1, -1, -1, 0, 1 };
 	int s_aiCurrent[NUM_DIRECTION_TYPES];
 	int s_aiSwirl[2];
 
@@ -31,27 +37,74 @@ namespace
 		return (iWay + NUM_DIRECTION_TYPES / 2) % NUM_DIRECTION_TYPES;
 	}
 
-	// the straight ways first
-	int getStepCost(int iWay)
+	bool isRiverAt(const CvPlot& kPlot, int iWay)
 	{
-		return iWay % 2 == 0 ? 2 : 3;
+		return isLargeRiver(getNext(kPlot, (iWay + NUM_DIRECTION_TYPES) % NUM_DIRECTION_TYPES));
 	}
 
-	// the direction to the sea or a lake next to the plot, -1 if there is none
-	int getMouth(const CvPlot& kPlot, bool bLake)
+	// a slanting way only where the river has no other: it would cut the corners of its bed
+	int getStepCost(const CvPlot& kPlot, int iWay)
 	{
-		for (int iPass = 0; iPass < 2; ++iPass)
+		if (iWay % 2 == 0)
 		{
-			for (int iWay = iPass; iWay < NUM_DIRECTION_TYPES; iWay += 2)
+			return 2;
+		}
+		return isRiverAt(kPlot, iWay - 1) || isRiverAt(kPlot, iWay + 1) ? MAX_COST : 5;
+	}
+
+	bool isMouth(const CvPlot& kPlot, int iWay, bool bLake)
+	{
+		const CvPlot* pNext = getNext(kPlot, iWay);
+		return pNext != NULL && pNext->isWater() && !isLargeRiver(pNext) && pNext->isLakeTerrain() == bLake;
+	}
+
+	// the best direction to the sea or a lake next to the plot, -1 if there is none. A river that runs along the coast does not
+	// turn aside to it at once
+	int getMouth(const CvPlot& kPlot, bool bLake, int& iBestCost)
+	{
+		int iBest = -1;
+		iBestCost = MAX_COST;
+		for (int iWay = 0; iWay < NUM_DIRECTION_TYPES; ++iWay)
+		{
+			if (isMouth(kPlot, iWay, bLake))
 			{
-				const CvPlot* pNext = getNext(kPlot, iWay);
-				if (pNext != NULL && pNext->isWater() && !isLargeRiver(pNext) && pNext->isLakeTerrain() == bLake)
+				const int iCost = (iWay % 2 == 0 ? 0 : 8) + (isRiverAt(kPlot, iWay + 2) && isRiverAt(kPlot, iWay + 6) && !isRiverAt(kPlot, iWay + 4) ? 8 : 0);
+				if (iCost < iBestCost)
 				{
-					return iWay;
+					iBestCost = iCost;
+					iBest = iWay;
 				}
 			}
 		}
-		return -1;
+		return iBest;
+	}
+
+	// how far the main stream has come in its last steps before the plot
+	void addStepsBefore(int iIndex, int iSteps, int& iX, int& iY)
+	{
+		for (int i = 0; i < iSteps && s_acFrom[iIndex] != -1; ++i)
+		{
+			const int iFrom = s_acFrom[iIndex];
+			iX -= aiStepX[iFrom];
+			iY -= aiStepY[iFrom];
+			iIndex = getIndex(*getNext(*GC.getMap().plotByIndexINLINE(iIndex), iFrom));
+		}
+	}
+
+	int getNearestWay(int iX, int iY)
+	{
+		int iBest = -1;
+		float fBest = 0.0f;
+		for (int iWay = 0; iWay < NUM_DIRECTION_TYPES; ++iWay)
+		{
+			const float fValue = (iX * aiStepX[iWay] + iY * aiStepY[iWay]) * (iWay % 2 == 0 ? 1.0f : 0.70710678f);
+			if (fValue > fBest + 0.001f)
+			{
+				fBest = fValue;
+				iBest = iWay;
+			}
+		}
+		return iBest;
 	}
 }
 
@@ -73,7 +126,8 @@ void CvRiverCurrent::findWaysFrom(std::vector<int>& aiOpen, std::vector<int>& ai
 			if (isLargeRiver(pNext))
 			{
 				const int iNext = getIndex(*pNext);
-				const int iCost = aiCost[iIndex] + getStepCost(iWay);
+				const int iStep = getStepCost(kPlot, iWay);
+				const int iCost = iStep == MAX_COST ? MAX_COST : aiCost[iIndex] + iStep;
 				if (iCost < aiCost[iNext])
 				{
 					aiCost[iNext] = iCost;
@@ -102,6 +156,8 @@ void CvRiverCurrent::findWays()
 	s_acWay.assign(iNumPlots, -1);
 	std::vector<int> aiCost(iNumPlots, MAX_COST);
 	std::vector<int> aiOpen;
+	std::vector<int> aiSea(iNumPlots, -1);
+	std::vector<int> aiSeaCost(iNumPlots, MAX_COST);
 
 	// to the sea, else to a lake
 	for (int iLake = 0; iLake < 2; ++iLake)
@@ -111,14 +167,20 @@ void CvRiverCurrent::findWays()
 			const CvPlot& kPlot = *GC.getMap().plotByIndexINLINE(i);
 			if (isLargeRiver(&kPlot) && aiCost[i] == MAX_COST)
 			{
-				const int iMouth = getMouth(kPlot, iLake == 1);
+				int iMouthCost;
+				const int iMouth = getMouth(kPlot, iLake == 1, iMouthCost);
 				if (iMouth != -1)
 				{
-					aiCost[i] = 0;
-					s_acWay[i] = static_cast<char>(iMouth);
+					aiSeaCost[i] = iMouthCost;
+					aiSea[i] = iMouth;
 					aiOpen.push_back(i);
 				}
 			}
+		}
+		for (size_t i = 0; i < aiOpen.size(); ++i)
+		{
+			aiCost[aiOpen[i]] = aiSeaCost[aiOpen[i]];
+			s_acWay[aiOpen[i]] = static_cast<char>(aiSea[aiOpen[i]]);
 		}
 		findWaysFrom(aiOpen, aiCost);
 	}
@@ -150,6 +212,84 @@ void CvRiverCurrent::findWays()
 				}
 			}
 		}
+	}
+
+	// the main stream: from the springs to the sea, each plot hands its water on
+	std::vector<std::pair<int, int> > aOrder;
+	for (int i = 0; i < iNumPlots; ++i)
+	{
+		if (s_acWay[i] != -1)
+		{
+			aOrder.push_back(std::make_pair(-aiCost[i], i));
+		}
+	}
+	std::sort(aOrder.begin(), aOrder.end());
+	s_acFrom.assign(iNumPlots, -1);
+	s_acFlow.assign(iNumPlots, -1);
+	s_abMeet.assign(iNumPlots, 0);
+	std::vector<int> aiWater(iNumPlots, 1);
+	std::vector<int> aiMost(iNumPlots, 0);
+	for (size_t i = 0; i < aOrder.size(); ++i)
+	{
+		const int iIndex = aOrder[i].second;
+		const CvPlot* pNext = getNext(*GC.getMap().plotByIndexINLINE(iIndex), s_acWay[iIndex]);
+		if (isLargeRiver(pNext))
+		{
+			const int iNext = getIndex(*pNext);
+			s_abMeet[iNext] = s_acFrom[iNext] != -1;
+			aiWater[iNext] += aiWater[iIndex];
+			if (aiWater[iIndex] > aiMost[iNext])
+			{
+				aiMost[iNext] = aiWater[iIndex];
+				s_acFrom[iNext] = static_cast<char>(getOpposite(s_acWay[iIndex]));
+			}
+		}
+	}
+
+	// at the mouth: to the sea that lies ahead of the stream
+	for (size_t i = 0; i < aOrder.size(); ++i)
+	{
+		const int iIndex = aOrder[i].second;
+		const CvPlot& kPlot = *GC.getMap().plotByIndexINLINE(iIndex);
+		for (int iLake = 0; iLake < 2; ++iLake)
+		{
+			if (isMouth(kPlot, s_acWay[iIndex], iLake == 1))
+			{
+				int iX = 0;
+				int iY = 0;
+				addStepsBefore(iIndex, 3, iX, iY);
+				float fBest = 0.0f;
+				for (int iWay = 0; iWay < NUM_DIRECTION_TYPES; ++iWay)
+				{
+					const float fValue = (iX * aiStepX[iWay] + iY * aiStepY[iWay]) * (iWay % 2 == 0 ? 1.0f : 0.7f);
+					if (fValue > fBest && isMouth(kPlot, iWay, iLake == 1))
+					{
+						fBest = fValue;
+						s_acWay[iIndex] = static_cast<char>(iWay);
+					}
+				}
+				break;
+			}
+		}
+	}
+
+	// the current is drawn as the river runs from two plots before to two plots behind, so it does not waver
+	for (size_t i = 0; i < aOrder.size(); ++i)
+	{
+		const int iIndex = aOrder[i].second;
+		int iX = 0;
+		int iY = 0;
+		addStepsBefore(iIndex, 2, iX, iY);
+		const CvPlot* pPlot = GC.getMap().plotByIndexINLINE(iIndex);
+		for (int iStep = 0; iStep < 2 && isLargeRiver(pPlot) && s_acWay[getIndex(*pPlot)] != -1; ++iStep)
+		{
+			const int iWay = s_acWay[getIndex(*pPlot)];
+			iX += aiStepX[iWay];
+			iY += aiStepY[iWay];
+			pPlot = getNext(*pPlot, iWay);
+		}
+		const int iFlow = getNearestWay(iX, iY);
+		s_acFlow[iIndex] = static_cast<char>(iFlow != -1 ? iFlow : s_acWay[iIndex]);
 	}
 }
 
@@ -197,30 +337,20 @@ void CvRiverCurrent::update(const CvPlot& kPlot, CvFeature*& pCurrent, CvFeature
 			{
 				findWays();
 			}
-			const int iOut = s_acWay[getIndex(kPlot)];
+			const int iIndex = getIndex(kPlot);
+			const int iOut = s_acWay[iIndex];
 			if (iOut != -1)
 			{
-				// in a bend the current goes the way between where the water comes from and where it leaves
-				int iTurn = 0;
-				int iNumFrom = 0;
-				for (int iWay = 0; iWay < NUM_DIRECTION_TYPES; ++iWay)
+				int iTurn = 0; // to the right if positive
+				if (s_acFrom[iIndex] != -1)
 				{
-					const CvPlot* pNext = getNext(kPlot, iWay);
-					if (isLargeRiver(pNext) && s_acWay[getIndex(*pNext)] == getOpposite(iWay))
+					iTurn = (iOut - getOpposite(s_acFrom[iIndex]) + NUM_DIRECTION_TYPES) % NUM_DIRECTION_TYPES;
+					if (iTurn > NUM_DIRECTION_TYPES / 2)
 					{
-						int iThisTurn = (iOut - getOpposite(iWay) + NUM_DIRECTION_TYPES) % NUM_DIRECTION_TYPES;
-						if (iThisTurn > NUM_DIRECTION_TYPES / 2)
-						{
-							iThisTurn -= NUM_DIRECTION_TYPES;
-						}
-						if (iNumFrom == 0 || abs(iThisTurn) < abs(iTurn)) // the straightest one is the main river
-						{
-							iTurn = iThisTurn;
-						}
-						++iNumFrom;
+						iTurn -= NUM_DIRECTION_TYPES;
 					}
 				}
-				int iWay = (iOut - iTurn / 2 + NUM_DIRECTION_TYPES) % NUM_DIRECTION_TYPES;
+				int iWay = s_acFlow[iIndex];
 				if (iMode < 0)
 				{
 					iWay = getOpposite(iWay);
@@ -229,7 +359,7 @@ void CvRiverCurrent::update(const CvPlot& kPlot, CvFeature*& pCurrent, CvFeature
 
 				// always the same plots, more often in bends and where rivers meet
 				const unsigned int uiHash = (kPlot.getX_INLINE() * 73856093u) ^ (kPlot.getY_INLINE() * 19349663u);
-				if ((uiHash >> 4) % (abs(iTurn) >= 2 || iNumFrom > 1 ? 2 : 6) == 0)
+				if ((uiHash >> 4) % (abs(iTurn) >= 2 || s_abMeet[iIndex] != 0 ? 2 : 6) == 0)
 				{
 					iSwirl = s_aiSwirl[iTurn != 0 ? (iTurn > 0 ? 1 : 0) : (uiHash >> 9) % 2];
 				}
