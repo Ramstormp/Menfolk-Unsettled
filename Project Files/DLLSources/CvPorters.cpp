@@ -20,26 +20,57 @@ static bool isTreasure(const CvUnit& kUnit)
 	return kUnit.getUnitInfo().isTreasure() && kUnit.getYieldStored() > 0;
 }
 
+static bool isDealing(PlayerTypes eTribe, const CvUnit& kUnit)
+{
+	const CvTeam& kTribeTeam = GET_TEAM(GET_PLAYER(eTribe).getTeam());
+	return kTribeTeam.isHasMet(kUnit.getTeam()) && !kTribeTeam.isAtWar(kUnit.getTeam()) && GET_PLAYER(eTribe).AI_getAttitude(kUnit.getOwnerINLINE()) != ATTITUDE_FURIOUS;
+}
+
+// a treasure is mostly found on land of nobody (a ruin, a burnt village): then the tribe with the nearest village comes for it
+static PlayerTypes findTribeNearby(const CvUnit& kUnit)
+{
+	PlayerTypes eBest = NO_PLAYER;
+	int iBestDistance = GC.getDefineINT("MENFOLK_PORTERS_TREASURE_RANGE") + 1;
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+	{
+		const PlayerTypes eTribe = static_cast<PlayerTypes>(iPlayer);
+		if (!GET_PLAYER(eTribe).isAlive() || !GET_PLAYER(eTribe).isNative() || !isDealing(eTribe, kUnit))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pCity = GET_PLAYER(eTribe).firstCity(&iLoop); pCity != NULL; pCity = GET_PLAYER(eTribe).nextCity(&iLoop))
+		{
+			const int iDistance = plotDistance(kUnit.getX_INLINE(), kUnit.getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
+			if (iDistance < iBestDistance && pCity->plot()->getArea() == kUnit.plot()->getArea())
+			{
+				iBestDistance = iDistance;
+				eBest = eTribe;
+			}
+		}
+	}
+	return eBest;
+}
+
 // the tribe whose land it stands on, if they deal with us
 PlayerTypes CvPorters::getTribe(const CvUnit& kUnit)
 {
 	const CvPlot* pPlot = kUnit.plot();
-	if (pPlot == NULL || pPlot->getOwnerINLINE() == NO_PLAYER || kUnit.getDomainType() != DOMAIN_LAND || !kUnit.isOnMap_() || kUnit.isCargo())
+	if (pPlot == NULL || kUnit.getDomainType() != DOMAIN_LAND || !kUnit.isOnMap_() || kUnit.isCargo())
 	{
 		return NO_PLAYER;
 	}
 	const PlayerTypes eTribe = pPlot->getOwnerINLINE();
 	const PlayerTypes eOwner = kUnit.getOwnerINLINE();
-	if (!GET_PLAYER(eTribe).isNative() || GET_PLAYER(eOwner).isNative() || GET_PLAYER(eOwner).getParent() == NO_PLAYER)
+	if (GET_PLAYER(eOwner).isNative() || GET_PLAYER(eOwner).getParent() == NO_PLAYER)
 	{
 		return NO_PLAYER;
 	}
-	const CvTeam& kTribeTeam = GET_TEAM(GET_PLAYER(eTribe).getTeam());
-	if (!kTribeTeam.isHasMet(kUnit.getTeam()) || kTribeTeam.isAtWar(kUnit.getTeam()) || GET_PLAYER(eTribe).AI_getAttitude(eOwner) == ATTITUDE_FURIOUS)
+	if (eTribe == NO_PLAYER)
 	{
-		return NO_PLAYER;
+		return isTreasure(kUnit) ? findTribeNearby(kUnit) : NO_PLAYER;
 	}
-	return eTribe;
+	return GET_PLAYER(eTribe).isNative() && isDealing(eTribe, kUnit) ? eTribe : NO_PLAYER;
 }
 
 // our settlement nearest to the border of the tribe

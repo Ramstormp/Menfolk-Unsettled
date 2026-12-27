@@ -2364,6 +2364,11 @@
 		<DefineName>MENFOLK_PORTERS_TURNS_PERCENT</DefineName>
 		<iDefineIntVal>60</iDefineIntVal>
 	</Define>
+	<!-- how far from a village a treasure on land of nobody still finds porters -->
+	<Define>
+		<DefineName>MENFOLK_PORTERS_TREASURE_RANGE</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
 	<!-- buried treasures: growth per turn, chances of 1000 per turn (at normal speed) of a map for each of them and of a new one of the pirates, and its usual gold -->
 	<Define>
 		<DefineName>MENFOLK_BURIED_TREASURE</DefineName>
