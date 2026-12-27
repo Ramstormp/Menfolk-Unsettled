@@ -12,9 +12,11 @@ namespace
 	std::vector<char> s_acFrom; // the direction from which most of the water comes, -1 if it begins here
 	std::vector<char> s_acFlow; // the direction in which the current is drawn
 	std::vector<char> s_abMeet; // do waters meet here
+	std::vector<char> s_abBend; // does the river curve here
 	const int aiStepX[NUM_DIRECTION_TYPES] = { 0, 1, 1, 1, 0, -1, -1, -1 };
 	const int aiStepY[NUM_DIRECTION_TYPES] = { 1, 1, 0, -1, -1, -1, 0, 1 };
 	int s_aiCurrent[NUM_DIRECTION_TYPES];
+	int s_aiBend[NUM_DIRECTION_TYPES];
 	int s_aiSwirl[2];
 
 	bool isLargeRiver(const CvPlot* pPlot)
@@ -148,6 +150,7 @@ void CvRiverCurrent::findWays()
 	for (int iWay = 0; iWay < NUM_DIRECTION_TYPES; ++iWay)
 	{
 		s_aiCurrent[iWay] = GC.getInfoTypeForString(CvString::format("FEATURE_RIVER_CURRENT_%s", aszWays[iWay]).c_str(), true);
+		s_aiBend[iWay] = GC.getInfoTypeForString(CvString::format("FEATURE_RIVER_BEND_%s", aszWays[iWay]).c_str(), true);
 	}
 	s_aiSwirl[0] = GC.getInfoTypeForString("FEATURE_RIVER_SWIRL_LEFT", true);
 	s_aiSwirl[1] = GC.getInfoTypeForString("FEATURE_RIVER_SWIRL_RIGHT", true);
@@ -291,6 +294,25 @@ void CvRiverCurrent::findWays()
 		const int iFlow = getNearestWay(iX, iY);
 		s_acFlow[iIndex] = static_cast<char>(iFlow != -1 ? iFlow : s_acWay[iIndex]);
 	}
+
+	// a bend: the water before the plot and that behind it do not flow the same way
+	s_abBend.assign(iNumPlots, 0);
+	for (size_t i = 0; i < aOrder.size(); ++i)
+	{
+		const int iIndex = aOrder[i].second;
+		const int iFlow = s_acFlow[iIndex];
+		const CvPlot& kPlot = *GC.getMap().plotByIndexINLINE(iIndex);
+		int aiFlow[2] = { iFlow, iFlow };
+		for (int iSide = 0; iSide < 2; ++iSide)
+		{
+			const CvPlot* pNext = getNext(kPlot, iSide == 0 ? iFlow : getOpposite(iFlow));
+			if (isLargeRiver(pNext) && s_acFlow[getIndex(*pNext)] != -1)
+			{
+				aiFlow[iSide] = s_acFlow[getIndex(*pNext)];
+			}
+		}
+		s_abBend[iIndex] = aiFlow[0] != aiFlow[1];
+	}
 }
 
 void CvRiverCurrent::setSymbol(CvFeature*& pSymbol, int iFeature, const CvPlot& kPlot)
@@ -338,30 +360,27 @@ void CvRiverCurrent::update(const CvPlot& kPlot, CvFeature*& pCurrent, CvFeature
 				findWays();
 			}
 			const int iIndex = getIndex(kPlot);
-			const int iOut = s_acWay[iIndex];
-			if (iOut != -1)
+			if (s_acWay[iIndex] != -1)
 			{
-				int iTurn = 0; // to the right if positive
-				if (s_acFrom[iIndex] != -1)
-				{
-					iTurn = (iOut - getOpposite(s_acFrom[iIndex]) + NUM_DIRECTION_TYPES) % NUM_DIRECTION_TYPES;
-					if (iTurn > NUM_DIRECTION_TYPES / 2)
-					{
-						iTurn -= NUM_DIRECTION_TYPES;
-					}
-				}
 				int iWay = s_acFlow[iIndex];
 				if (iMode < 0)
 				{
 					iWay = getOpposite(iWay);
 				}
-				iCurrent = s_aiCurrent[iWay];
-
-				// always the same plots, more often in bends and where rivers meet
-				const unsigned int uiHash = (kPlot.getX_INLINE() * 73856093u) ^ (kPlot.getY_INLINE() * 19349663u);
-				if ((uiHash >> 4) % (abs(iTurn) >= 2 || s_abMeet[iIndex] != 0 ? 2 : 6) == 0)
+				if (s_aiBend[iWay] != -1 && (s_abBend[iIndex] != 0 || s_abMeet[iIndex] != 0))
 				{
-					iSwirl = s_aiSwirl[iTurn != 0 ? (iTurn > 0 ? 1 : 0) : (uiHash >> 9) % 2];
+					iCurrent = s_aiBend[iWay]; // full of eddies
+				}
+				else
+				{
+					iCurrent = s_aiCurrent[iWay];
+
+					// a single eddy here and there, always at the same plots
+					const unsigned int uiHash = (kPlot.getX_INLINE() * 73856093u) ^ (kPlot.getY_INLINE() * 19349663u);
+					if ((uiHash >> 4) % 7 == 0)
+					{
+						iSwirl = s_aiSwirl[(uiHash >> 9) % 2];
+					}
 				}
 			}
 		}

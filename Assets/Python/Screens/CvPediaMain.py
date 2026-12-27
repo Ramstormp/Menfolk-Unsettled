@@ -612,7 +612,7 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		screen = self.getScreen()
 		# Create and place a features pane
 		list = self.getSortedList( gc.getNumFeatureInfos(), gc.getFeatureInfo )
-		list = [item for item in list if gc.getFeatureInfo(item[1]).getType().find("RIVER_CURRENT") == -1 and gc.getFeatureInfo(item[1]).getType().find("RIVER_SWIRL") == -1 and gc.getFeatureInfo(item[1]).getType().find("SHIP_ANCHOR") == -1] # Menfolk: only pictures
+		list = [item for item in list if gc.getFeatureInfo(item[1]).getType().find("RIVER_CURRENT") == -1 and gc.getFeatureInfo(item[1]).getType().find("RIVER_SWIRL") == -1 and gc.getFeatureInfo(item[1]).getType().find("RIVER_BEND") == -1 and gc.getFeatureInfo(item[1]).getType().find("SHIP_ANCHOR") == -1] # Menfolk: only pictures
 
 		ButtonSize = 24
 		nColumns = 2
