@@ -63,6 +63,18 @@ bool CvHardship::isPatient(const CvUnit& kUnit)
 	return eProfession == NO_PROFESSION || GC.getProfessionInfo(eProfession).isCitizen() || GC.getProfessionInfo(eProfession).isUnarmed();
 }
 
+// (a little below full health is no wound: the ocean takes that much of everybody)
+bool CvHardship::isBoundByWounds(const CvUnit& kUnit)
+{
+	static const int iMinHealth = GC.getDefineINT("MENFOLK_WOUNDED_KEEP_ARMS_HEALTH");
+	if (iMinHealth <= 0 || !kUnit.isHurt() || !kUnit.isHuman() || !isPerson(kUnit) || getHealthPercent(kUnit) >= iMinHealth)
+	{
+		return false;
+	}
+	const ProfessionTypes eProfession = kUnit.getProfession();
+	return eProfession != NO_PROFESSION && !GC.getProfessionInfo(eProfession).isCitizen() && !GC.getProfessionInfo(eProfession).isUnarmed();
+}
+
 bool CvHardship::isHealerIn(const CvCity* pCity)
 {
 	if (pCity != NULL)

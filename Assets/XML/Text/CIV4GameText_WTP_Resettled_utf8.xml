@@ -2550,6 +2550,10 @@
 		<English>Hull: %d1%%</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_BOUND_BY_WOUNDS</Tag>
+		<English>[COLOR_WARNING_TEXT]Must recover from wounds before taking up another calling[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HULL_WORN</Tag>
 		<English>[COLOR_WARNING_TEXT]Too worn to cross the ocean[COLOR_REVERT]</English>
 	</TEXT>

@@ -41,6 +41,7 @@ public:
 
 private:
 	static bool isPerson(const CvUnit& kUnit);
+	static bool isBoundByWounds(const CvUnit& kUnit); // a wounded soldier of the player keeps the arms until healed, or the healing would be free
 	static bool isSlave(const CvUnit& kUnit);
 	static bool isHealerIn(const CvCity* pCity);
 	static int getOutputPercent(const CvUnit& kUnit);

@@ -766,6 +766,13 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		}
 	}
 
+	// Menfolk
+	if (!bOneLine && pUnit->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer() && CvHardship::isBoundByWounds(*pUnit))
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_MENFOLK_BOUND_BY_WOUNDS"));
+	}
+
 	// Menfolk: what healing costs the player
 	if (!bOneLine && pUnit->isHurt() && pUnit->getHealCost() > 0 && pUnit->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer() && pUnit->plot() != NULL)
 	{

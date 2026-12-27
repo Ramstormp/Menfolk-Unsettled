@@ -9621,7 +9621,7 @@ bool CvUnit::canJoinCity(const CvPlot* pPlot, bool bTestVisible, bool bIgnoreFoo
 
 		// Menfolk: armed units too as long as they have movement left (they had to stand still the whole turn), but not after an attack: the
 		// weapons would go to the next one, who could attack with them in the same turn
-		if (movesLeft() <= 0 || isMadeAttack())
+		if (movesLeft() <= 0 || isMadeAttack() || CvHardship::isBoundByWounds(*this))
 		{
 			return false;
 		}
@@ -14518,6 +14518,11 @@ bool CvUnit::canHaveProfession(ProfessionTypes eProfession, bool bBumpOther, con
 
 	// Menfolk: who attacked this turn keeps the weapons until the next one, nobody else can use them in the same turn
 	if (isMadeAttack() && eProfession != getProfession() && !gDLL->GetWorldBuilderMode())
+	{
+		return false;
+	}
+	// Menfolk: nor may the wounded lay down their arms, or hand them to somebody healthy
+	if (eProfession != getProfession() && CvHardship::isBoundByWounds(*this) && !gDLL->GetWorldBuilderMode())
 	{
 		return false;
 	}
