@@ -111,7 +111,7 @@ public:
 	bool isHuman() const;
 	bool hasNativePlayer() const;
 	bool hasColonialPlayer() const;
-	bool isNativeWarTooEarly(TeamTypes eTeam) const; // WTP: AI colonies plan no war against natives before turn 80
+	bool isNativeWarTooEarly(TeamTypes eTeam) const; // WTP: AI colonies plan no war against natives before the turn MENFOLK_NATIVE_WAR_FIRST_TURN
 	bool hasEuropePlayer() const;
 	bool isBarbarian() const;
 	PlayerTypes getLeaderID() const;

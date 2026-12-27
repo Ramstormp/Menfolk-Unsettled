@@ -174,7 +174,8 @@ namespace
 			return;
 		}
 		const bool bNatives = GET_PLAYER(eFirst).isNative() && GET_PLAYER(eSecond).isNative();
-		if ((!bNatives && !GET_TEAM(eAttacker).isHasMet(eDefender)) || GET_TEAM(eAttacker).isNativeWarTooEarly(eDefender) || GET_TEAM(eDefender).isNativeWarTooEarly(eAttacker))
+		// (isNativeWarTooEarly does not count here: these wars come when history has them)
+		if (!bNatives && !GET_TEAM(eAttacker).isHasMet(eDefender))
 		{
 			return;
 		}

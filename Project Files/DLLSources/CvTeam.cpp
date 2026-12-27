@@ -624,8 +624,7 @@ bool CvTeam::canChangeWarPeace(TeamTypes eTeam) const
 // declare themselves is not affected
 bool CvTeam::isNativeWarTooEarly(TeamTypes eTeam) const
 {
-	static const int NATIVE_WAR_FIRST_TURN = 80;
-	return GC.getGameINLINE().getGameTurn() < NATIVE_WAR_FIRST_TURN && !isHuman() && hasColonialPlayer() && GET_TEAM(eTeam).hasNativePlayer();
+	return GC.getGameINLINE().getGameTurn() < GC.getDefineINT("MENFOLK_NATIVE_WAR_FIRST_TURN") && !isHuman() && hasColonialPlayer() && GET_TEAM(eTeam).hasNativePlayer();
 }
 
 bool CvTeam::canDeclareWar(TeamTypes eTeam) const

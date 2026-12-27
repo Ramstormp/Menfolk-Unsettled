@@ -2255,6 +2255,11 @@
 		<DefineName>MENFOLK_STUDY_PRICE_PERCENT</DefineName>
 		<iDefineIntVal>30</iDefineIntVal>
 	</Define>
+	<!-- the AI colonies start no war against natives before this turn (0: whenever they like). Historical wars are not affected -->
+	<Define>
+		<DefineName>MENFOLK_NATIVE_WAR_FIRST_TURN</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
 	<!-- of the price of a priest or missionary in Europe (nothing is added for the level) -->
 	<Define>
 		<DefineName>MENFOLK_STUDY_PRICE_PERCENT_CHURCH</DefineName>
