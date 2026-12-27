@@ -428,6 +428,7 @@ public:
 	int getYieldBuyPrice(YieldTypes eYield) const;
 	int getYieldDemand(YieldTypes eYield) const;
 	void getYieldDemands(YieldCargoArray<int> &aYields) const;
+	int getDomesticMarketProfitModifier() const; // Menfolk: percent added to the price
 	//Androrc End
 
 	bool isEverOwned(PlayerTypes eIndex) const;

@@ -5253,4 +5253,28 @@
 		<Tag>TXT_KEY_MENFOLK_PROMISE_HELP</Tag>
 		<English>[COLOR_HIGHLIGHT_TEXT]Our word to the %s1[COLOR_REVERT][NEWLINE]%s2 was promised to the %s1 of %s4. %d3 [NUM3:turn remains:turns remain] to honour it. Should the word be broken, some of them may leave the settlement.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DOMESTIC_KEPT</Tag>
+		<English>Kept</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DOMESTIC_SOLD</Tag>
+		<English>Consumed</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DOMESTIC_INCOME</Tag>
+		<English>Income</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DOMESTIC_MARKET_KEPT_NOTE</Tag>
+		<English>[COLOR_YELLOW]Kept from domestic consumption[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DOMESTIC_MARKET_WITHHOLD</Tag>
+		<English>Keep %s1 from domestic consumption</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DOMESTIC_MARKET_RELEASE</Tag>
+		<English>Release %s1 for domestic consumption</English>
+	</TEXT>
 </Civ4GameText>

@@ -38,6 +38,7 @@
 #define MOVE_NO_PEAK										(0x00020000) // WTP: no way over peaks without a road (units that may climb them: colonists going to their job)
 // R&R, ray, Natives raiding party - END
 #define MOVE_ANY_AREA										(0x00040000) // WTP: the way from a plot of another landmass (where a ship puts the unit ashore), also for AI controlled groups
+#define MOVE_DROP_ANCHOR									(0x00080000) // Menfolk: a ship on her way to a village drops anchor when she is there
 
 #define RANDPLOT_LAND										(0x00000001)
 #define RANDPLOT_UNOWNED									(0x00000002)

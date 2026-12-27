@@ -1189,6 +1189,11 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 
 	case TASK_DOMESTIC_MARKET_KEEP: // Menfolk
 		m_em_bDomesticMarketKeep.set((YieldTypes)iData1, bOption);
+		if (getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
+		{
+			gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
+			gDLL->getInterfaceIFace()->setDirty(ResourceTable_DIRTY_BIT, true);
+		}
 		break;
 
 	case TASK_CHOOSE_CITY_PLOT_YIELD:
@@ -8230,8 +8235,7 @@ void CvCity::doYields()
 	// WTP, ray, Crime and Law - END
 
 	// WTP, ray, Domestic Market Profit Modifier - START
-	int iDomesticMarketProfitModifierInPercent = GET_PLAYER(getOwnerINLINE()).getTotalPlayerDomesticMarketProfitModifierInPercent();
-	iDomesticMarketProfitModifierInPercent += CvHeritage::getTradeModifier(*this); // Menfolk
+	const int iDomesticMarketProfitModifierInPercent = getDomesticMarketProfitModifier();
 	// WTP, ray, Domestic Market Profit Modifier - END
 
 	// R&R, ray, adjustment Domestic Markets
@@ -15661,6 +15665,12 @@ void CvCity::getYieldDemands(YieldCargoArray<int> &aYields) const
 			aYields.set(iDemand, eYield);
 		}
 	}
+}
+
+// Menfolk
+int CvCity::getDomesticMarketProfitModifier() const
+{
+	return GET_PLAYER(getOwnerINLINE()).getTotalPlayerDomesticMarketProfitModifierInPercent() + CvHeritage::getTradeModifier(*this);
 }
 
 int CvCity::getYieldDemand(YieldTypes eYield) const

@@ -252,11 +252,11 @@ VIEW_STOP_PLACING = 9
 PLOT_ICONS_TOGGLE = 9050 # data 1 of the button (WIDGET_GENERAL): the harvest beside the views as boxes or as the icons of the game
 
 # Menfolk: what is only shown in the view of the construction list, the governor and the city list
-CITY_HEADINGS = ("CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "CityLandHeadList", "CityLandHeadNeeds", "CityLandHeadTurns", "CityLandHeadWork") # Menfolk
-CITY_ORDER_WIDGETS = ("CityBuildList", "CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "AutomateProduction", "HurryGold", "EmphasizeTable", "CityBuildQueue", "InterfaceUnitModel", "CityList", "TradeRouteText", "ImportTradeRouteText", "ExportTradeRouteText", "ImportButton", "ExportButton", "ImportLabel", "ExportLabel", "TeacherListButton", "CustomHouseButton", "DomesticMarketButton", "MapHighlightButton", "BuildHighlightButton", "GovernorHighlightButton", "_FXS_Screen_Bogus_Minimap_Name")
+CITY_HEADINGS = ("CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "CityLandHeadList", "CityLandHeadNeeds", "CityLandHeadTurns", "CityLandHeadWork", "CityMarketHeadGood", "CityMarketHeadStored", "CityMarketHeadRate", "CityMarketHeadDemand", "CityMarketHeadSold", "CityMarketHeadPrice", "CityMarketHeadIncome", "CityMarketHeadKeep") # Menfolk
+CITY_ORDER_WIDGETS = ("CityMarketTable", "CityMarketHeadGood", "CityMarketHeadStored", "CityMarketHeadRate", "CityMarketHeadDemand", "CityMarketHeadSold", "CityMarketHeadPrice", "CityMarketHeadIncome", "CityMarketHeadKeep", "CityBuildList", "CityHeadList", "CityHeadNeeds", "CityHeadTurns", "CityHeadWork", "CityHeadWorkTurns", "CityHeadQueue", "AutomateProduction", "HurryGold", "EmphasizeTable", "CityBuildQueue", "InterfaceUnitModel", "CityList", "TradeRouteText", "ImportTradeRouteText", "ExportTradeRouteText", "ImportButton", "ExportButton", "ImportLabel", "ExportLabel", "TeacherListButton", "CustomHouseButton", "DomesticMarketButton", "MapHighlightButton", "BuildHighlightButton", "GovernorHighlightButton", "_FXS_Screen_Bogus_Minimap_Name")
 
 # Menfolk: these tables are made anew when their contents change; updateMiscButtons hides them
-CITY_REMADE_TABLES = ("CityBuildList", "CityLandBuildList", "CityLandQueue")
+CITY_REMADE_TABLES = ("CityMarketTable", "CityBuildList", "CityLandBuildList", "CityLandQueue")
 
 # Menfolk: layout of the city screen: name -> (x, y, width, height), see setCityLayout
 CITY = {}
@@ -1990,6 +1990,67 @@ class CvMainInterface:
 			screen.setHitTest(szName, HitTestTypes.HITTEST_NOHIT)
 			screen.show(szName)
 
+	# Menfolk: the domestic market, in the place of the imports and exports. The table is only made anew when it changes, so that it
+	# stays where the player has scrolled it
+	bMarket = False
+	def drawMarket( self, screen, pCity ):
+		iX, iY, iWidth, iHeight = CITY["Trade"]
+		iWidth -= CITY["Buttons"][2] + MAP_EDGE_MARGIN_WIDTH
+		iHead = STACK_BAR_HEIGHT * 3 / 2
+		aMarket = pCity.getDomesticMarketList()
+		aiNet = pCity.calculateNetYieldList()
+		iInner = iWidth - SMALL_BUTTON_SIZE # (without the scrollbar)
+		aiColumns = [iInner * iPart / 100 for iPart in (28, 11, 11, 11, 11, 9, 9, 10)]
+		aRows = []
+		iTotal = 0
+		for iYield, iDemand, iSold, iPrice, iIncome, bKept in aMarket:
+			iTotal += iIncome
+			szRate = u""
+			if aiNet[iYield] != 0:
+				szRate = u"%+d" % aiNet[iYield]
+			szSold = u""
+			szIncome = u""
+			if iSold > 0:
+				szSold = u"%d" % iSold
+				szIncome = u"%d" % iIncome
+			aRows.append((iYield, bKept, iDemand > 0, (u"%d" % pCity.getYieldStored(iYield), szRate, u"%d" % iDemand, szSold, u"%d" % iPrice, szIncome)))
+		tKey = (pCity.getID(), iX, iY, iWidth, iHeight, repr(aRows))
+		if tKey != self.dBuildList.get("CityMarketTable"):
+			tOld = self.dBuildList.get("CityMarketTable")
+			self.dBuildList["CityMarketTable"] = tKey
+			if tOld is None or tOld[:5] != tKey[:5]:
+				screen.addTableControlGFC("CityMarketTable", 8, iX, iY + iHead, iWidth, iHeight - iHead, False, True, SMALL_BUTTON_SIZE, SMALL_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
+				screen.setStyle("CityMarketTable", "Table_EmptyScroll_Style")
+				for i in range(8):
+					screen.setTableColumnHeader("CityMarketTable", i, u"", aiColumns[i])
+				for i in range(len(aRows)):
+					screen.appendTableRow("CityMarketTable")
+			for iRow in range(len(aRows)):
+				iYield, bKept, bWanted, aszValues = aRows[iRow]
+				szColor = u"<color=235,225,205>"
+				if bKept or not bWanted:
+					szColor = u"<color=150,145,135>"
+				szName = u"%c %s%s</color>" % (gc.getYieldInfo(iYield).getChar(), szColor, gc.getYieldInfo(iYield).getDescription())
+				screen.setTableText("CityMarketTable", 0, iRow, u"<font=3>" + szName + u"</font>", "", WidgetTypes.WIDGET_HELP_YIELD, iYield, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				for i in range(len(aszValues)):
+					screen.setTableText("CityMarketTable", i + 1, iRow, u"<font=3>" + szColor + aszValues[i] + u"</color></font>", "", WidgetTypes.WIDGET_HELP_YIELD, iYield, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+				szKeep = u"<color=150,145,135>" + localText.getText("TXT_KEY_DOMESTIC_KEEP", ()) + u"</color>"
+				if bKept:
+					szKeep = u"<color=240,205,110>" + localText.getText("TXT_KEY_DOMESTIC_KEPT", ()) + u"</color>"
+				screen.setTableText("CityMarketTable", 7, iRow, u"<font=3>" + szKeep + u"</font>", "", WidgetTypes.WIDGET_DOMESTIC_MARKET, iYield, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+		screen.show("CityMarketTable")
+		szIncome = localText.getText("TXT_KEY_DOMESTIC_INCOME", ())
+		if iTotal > 0:
+			szIncome = u"%s %d" % (szIncome, iTotal)
+		aTexts = [("CityMarketHeadGood", localText.getText("TXT_KEY_DOMESTIC_MARKET", ()), CvUtil.FONT_LEFT_JUSTIFY, iX + 4, iY)]
+		iRight = iX + aiColumns[0]
+		aszHeads = ("Stored", "Rate", "Demand", "Sold", "Price", "Income", "Keep")
+		aszTexts = (localText.getText("TXT_KEY_STORED", ()), localText.getText("TXT_KEY_GOODS_SORT_CHANGE", ()), localText.getText("TXT_KEY_DOMESTIC_DEMAND", ()), localText.getText("TXT_KEY_DOMESTIC_SOLD", ()), localText.getText("TXT_KEY_DOMESTIC_PRICE", ()), szIncome, "")
+		for i in range(len(aszHeads)):
+			iRight += aiColumns[i + 1]
+			aTexts.append(("CityMarketHead" + aszHeads[i], aszTexts[i], CvUtil.FONT_RIGHT_JUSTIFY, iRight, iY))
+		self.drawHeadings(screen, aTexts)
+
 	# Menfolk: what can be built, in the box on the right in the place of the plots
 	def drawLandBuildList( self, screen, pCity ):
 		iX, iY, iWidth, iHeight = CITY["LandBox"]
@@ -2105,6 +2166,7 @@ class CvMainInterface:
 		screen.hide("TradeRouteText")
 		screen.hide("ImportTradeRouteText")
 		screen.hide("ExportTradeRouteText")
+		screen.hide("CityMarketTable")
 		screen.hide("ImportButton")
 		screen.hide("ExportButton")
 		# teacher list - start - Nightinggale
@@ -2189,60 +2251,63 @@ class CvMainInterface:
 				iIcon = CITY["Buttons"][2]
 				iTable = (iWidth - iIcon - MAP_EDGE_MARGIN_WIDTH * 2) / 2
 				iHeader = 3 * STACK_BAR_HEIGHT / 2
-				screen.setButtonGFC("ImportButton", self.setFontSize(localText.getText("TXT_KEY_DEMO_SCREEN_IMPORTS_TEXT", ()), 1), "", iX, iY, iTable, iHeader, WidgetTypes.WIDGET_YIELD_IMPORT_EXPORT, True, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
+				if self.bMarket: # Menfolk: the market takes the place of the imports and exports
+					self.drawMarket(screen, pHeadSelectedCity)
+				else:
+					screen.setButtonGFC("ImportButton", self.setFontSize(localText.getText("TXT_KEY_DEMO_SCREEN_IMPORTS_TEXT", ()), 1), "", iX, iY, iTable, iHeader, WidgetTypes.WIDGET_YIELD_IMPORT_EXPORT, True, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
 
-				# R&R, Robert Surcouf, Custom House Popup-Screen END
-				screen.addTableControlGFC("ImportTradeRouteText", 1, iX, iY + iHeader, iTable, iHeight - iHeader, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
-				screen.setStyle("ImportTradeRouteText", "Table_EmptyScroll_Style")
+					# R&R, Robert Surcouf, Custom House Popup-Screen END
+					screen.addTableControlGFC("ImportTradeRouteText", 1, iX, iY + iHeader, iTable, iHeight - iHeader, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
+					screen.setStyle("ImportTradeRouteText", "Table_EmptyScroll_Style")
 
-				# R&R, Robert Surcouf, Custom House Popup-Screen START
-				# R&R mod, vetiarvind, max yield import limit - start
-				screen.setButtonGFC("ExportButton", self.setFontSize(localText.getText("TXT_KEY_DEMO_SCREEN_EXPORTS_TEXT", ()), 1), "", iX + iTable + MAP_EDGE_MARGIN_WIDTH, iY, iTable, iHeader, WidgetTypes.WIDGET_CONDENSED_YIELD_IMPORT_EXPORT, False, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
-				# R&R mod, vetiarvind, max yield import limit - end
-				# R&R, Robert Surcouf, Custom House Popup-Screen END
-				screen.addTableControlGFC("ExportTradeRouteText", 1, iX + iTable + MAP_EDGE_MARGIN_WIDTH, iY + iHeader, iTable, iHeight - iHeader, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
-				screen.setStyle("ExportTradeRouteText", "Table_EmptyScroll_Style")
+					# R&R, Robert Surcouf, Custom House Popup-Screen START
+					# R&R mod, vetiarvind, max yield import limit - start
+					screen.setButtonGFC("ExportButton", self.setFontSize(localText.getText("TXT_KEY_DEMO_SCREEN_EXPORTS_TEXT", ()), 1), "", iX + iTable + MAP_EDGE_MARGIN_WIDTH, iY, iTable, iHeader, WidgetTypes.WIDGET_CONDENSED_YIELD_IMPORT_EXPORT, False, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
+					# R&R mod, vetiarvind, max yield import limit - end
+					# R&R, Robert Surcouf, Custom House Popup-Screen END
+					screen.addTableControlGFC("ExportTradeRouteText", 1, iX + iTable + MAP_EDGE_MARGIN_WIDTH, iY + iHeader, iTable, iHeight - iHeader, False, False, MEDIUM_BUTTON_SIZE, MEDIUM_BUTTON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
+					screen.setStyle("ExportTradeRouteText", "Table_EmptyScroll_Style")
 
-				for iYield in range(YieldTypes.NUM_YIELD_TYPES):
-					# transport feeder - start - Nightinggale
-					iAutoThreshold = pHeadSelectedCity.getAutoMaintainThreshold(iYield)
-					iThreshold     = pHeadSelectedCity.getMaintainLevel(iYield)
-					szThreshold = ""
-					if (iAutoThreshold > 0):
-						szThreshold += " ("
-						if (iThreshold < iAutoThreshold):
-							szThreshold += unicode(iAutoThreshold) + "/"
-						szThreshold += unicode(iThreshold) + ")"
-					# transport feeder - end - Nightinggale
-
-					if (pHeadSelectedCity.isExport(iYield)):
-						iExportRow = screen.appendTableRow("ExportTradeRouteText")
-						szExportText = u"<font=3>%c %s</font>" % (gc.getYieldInfo(iYield).getChar(), gc.getYieldInfo(iYield).getDescription())
+					for iYield in range(YieldTypes.NUM_YIELD_TYPES):
 						# transport feeder - start - Nightinggale
-						#if pHeadSelectedCity.getMaintainLevel(iYield) > 0:
-						#	szExportText += " (%s %d)" % (localText.getText("TXT_KEY_TRADE_ROUTE_MAINTAIN", ()), pHeadSelectedCity.getMaintainLevel(iYield))
-						szExportText += szThreshold
+						iAutoThreshold = pHeadSelectedCity.getAutoMaintainThreshold(iYield)
+						iThreshold     = pHeadSelectedCity.getMaintainLevel(iYield)
+						szThreshold = ""
+						if (iAutoThreshold > 0):
+							szThreshold += " ("
+							if (iThreshold < iAutoThreshold):
+								szThreshold += unicode(iAutoThreshold) + "/"
+							szThreshold += unicode(iThreshold) + ")"
 						# transport feeder - end - Nightinggale
-						screen.setTableText("ExportTradeRouteText", 0, iExportRow, u"<font=3>%s</font>" % szExportText, "", WidgetTypes.WIDGET_YIELD_IMPORT_EXPORT, False, -1, CvUtil.FONT_LEFT_JUSTIFY )
 
-					if (pHeadSelectedCity.isImport(iYield)):
-						iImportRow = screen.appendTableRow("ImportTradeRouteText")
-						szImportText = u"<font=3>%c %s</font>" % (gc.getYieldInfo(iYield).getChar(), gc.getYieldInfo(iYield).getDescription())
-						# R&R mod, vetiarvind, max yield import limit - start
-						if pHeadSelectedCity.getImportsLimit(iYield) > 0:
-							szImportText += " (%s %d)" % (localText.getText("TXT_KEY_TRADE_ROUTE_LIMIT", ()), pHeadSelectedCity.getImportsLimit(iYield))
-						# R&R mod, vetiarvind, max yield import limit - end
-						# transport feeder - start - Nightinggale
-						# turn text green or red for feeder serviced yields
-						if (pHeadSelectedCity.isImportFeeder(iYield)):
-							if (pHeadSelectedCity.isAutoImportStopped(iYield)):
-								szImportText = localText.getText("TXT_KEY_COLOR_NEGATIVE", ()) + szImportText
-							else:
-								szImportText = localText.getText("TXT_KEY_COLOR_POSITIVE", ()) + szImportText
-							szImportText += szThreshold
-							szImportText += localText.getText("TXT_KEY_COLOR_REVERT", ())
-						# transport feeder - end - Nightinggale
-						screen.setTableText("ImportTradeRouteText", 0, iImportRow, szImportText, "", WidgetTypes.WIDGET_YIELD_IMPORT_EXPORT, True, -1, CvUtil.FONT_LEFT_JUSTIFY )
+						if (pHeadSelectedCity.isExport(iYield)):
+							iExportRow = screen.appendTableRow("ExportTradeRouteText")
+							szExportText = u"<font=3>%c %s</font>" % (gc.getYieldInfo(iYield).getChar(), gc.getYieldInfo(iYield).getDescription())
+							# transport feeder - start - Nightinggale
+							#if pHeadSelectedCity.getMaintainLevel(iYield) > 0:
+							#	szExportText += " (%s %d)" % (localText.getText("TXT_KEY_TRADE_ROUTE_MAINTAIN", ()), pHeadSelectedCity.getMaintainLevel(iYield))
+							szExportText += szThreshold
+							# transport feeder - end - Nightinggale
+							screen.setTableText("ExportTradeRouteText", 0, iExportRow, u"<font=3>%s</font>" % szExportText, "", WidgetTypes.WIDGET_YIELD_IMPORT_EXPORT, False, -1, CvUtil.FONT_LEFT_JUSTIFY )
+
+						if (pHeadSelectedCity.isImport(iYield)):
+							iImportRow = screen.appendTableRow("ImportTradeRouteText")
+							szImportText = u"<font=3>%c %s</font>" % (gc.getYieldInfo(iYield).getChar(), gc.getYieldInfo(iYield).getDescription())
+							# R&R mod, vetiarvind, max yield import limit - start
+							if pHeadSelectedCity.getImportsLimit(iYield) > 0:
+								szImportText += " (%s %d)" % (localText.getText("TXT_KEY_TRADE_ROUTE_LIMIT", ()), pHeadSelectedCity.getImportsLimit(iYield))
+							# R&R mod, vetiarvind, max yield import limit - end
+							# transport feeder - start - Nightinggale
+							# turn text green or red for feeder serviced yields
+							if (pHeadSelectedCity.isImportFeeder(iYield)):
+								if (pHeadSelectedCity.isAutoImportStopped(iYield)):
+									szImportText = localText.getText("TXT_KEY_COLOR_NEGATIVE", ()) + szImportText
+								else:
+									szImportText = localText.getText("TXT_KEY_COLOR_POSITIVE", ()) + szImportText
+								szImportText += szThreshold
+								szImportText += localText.getText("TXT_KEY_COLOR_REVERT", ())
+							# transport feeder - end - Nightinggale
+							screen.setTableText("ImportTradeRouteText", 0, iImportRow, szImportText, "", WidgetTypes.WIDGET_YIELD_IMPORT_EXPORT, True, -1, CvUtil.FONT_LEFT_JUSTIFY )
 
 				# teacher list - start - Nightinggale
 				screen.setImageButton("TeacherListButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_TEACHER_LIST").getPath(), iX + iWidth - iIcon, iY + 0 * CITY["Buttons"][3], iIcon, iIcon, WidgetTypes.WIDGET_TEACHER_LIST, -1, -1)
@@ -3553,6 +3618,11 @@ class CvMainInterface:
 	# when other goods are shown, else a good could get lost while it is dragged.
 	def drawGoods( self, screen, pCity ):
 		self.updateTableYields()
+		aiNet = pCity.calculateNetYieldList() # (all at once: each single question counts the whole city again)
+		dSold = {} # what the town itself will buy this turn
+		for tMarket in pCity.getDomesticMarketList():
+			if tMarket[2] > 0:
+				dSold[tMarket[0]] = tMarket[2]
 		aiGoods = []
 		aiEmphasize = []
 		aiAtBuildings = [] # these are shown at the buildings that make them
@@ -3562,9 +3632,9 @@ class CvMainInterface:
 		for iYield in self.TableYields:
 			if iYield in aiAtBuildings:
 				continue
-			if SHOW_ALL_YIELDS or pCity.getYieldStored(iYield) != 0 or pCity.calculateNetYield(iYield) != 0:
+			if SHOW_ALL_YIELDS or pCity.getYieldStored(iYield) != 0 or aiNet[iYield] != 0:
 				aiGoods.append(iYield)
-		aiGoods = CvGoodsSort.sortGoods(aiGoods, pCity.getYieldStored, self.getGoodsPrice, pCity.calculateNetYield)
+		aiGoods = CvGoodsSort.sortGoods(aiGoods, pCity.getYieldStored, self.getGoodsPrice, aiNet.__getitem__)
 		for iYield in aiGoods:
 			aiEmphasize.append(pCity.AI_getEmphasizeYieldCount(iYield))
 
@@ -3615,7 +3685,6 @@ class CvMainInterface:
 			iTextX = min(iCellWidth - 3, iIcon + STACK_BAR_HEIGHT)
 			iJustify = CvUtil.FONT_RIGHT_JUSTIFY
 			eHitTest = HitTestTypes.HITTEST_NOHIT # the icon below the number can be dragged there too
-		aiTextX = (iTextX, iTextX)
 		aiTextY = (max(0, iCellHeight / 2 - iLine - 1), iCellHeight / 2 - 1)
 		if bOver:
 			aiTextY = (max(0, iCellHeight - iLine * 2 - 2), max(iLine, iCellHeight - iLine - 2))
@@ -3670,7 +3739,7 @@ class CvMainInterface:
 			ResourceHideList.append(szIcon)
 
 			iStored = pCity.getYieldStored(iYield)
-			iRate = pCity.calculateNetYield(iYield)
+			iRate = aiNet[iYield]
 			szStored = u""
 			if iStored > pCity.getMaxYieldCapacity() and not gc.getYieldInfo(iYield).isIgnoredForStorageCapacity():
 				szStored = u"<color=240,110,90>%d</color>" %(iStored)
@@ -3683,29 +3752,35 @@ class CvMainInterface:
 				szRate = u"<color=150,205,130>+%d</color>" %(iRate)
 			elif iRate < 0:
 				szRate = u"<color=235,185,95>%d</color>" %(iRate)
+			# what the town buys, on the upper left of the picture, with a coin
+			szSold = u""
+			if iYield in dSold:
+				szSold = u"<color=255,215,105>-%d%c</color>" %(dSold[iYield], CyGame().getSymbolID(FontSymbols.GOLD_CHAR))
+			iSoldY = iY + max(0, iIconY - 2)
 			# a shadow behind the numbers, as in the Europe screen; on two sides where they lie on the picture
-			for szPart, szText, iTextLine in (("S", szStored, 0), ("R", szRate, 1)):
+			for szPart, szText, iTextJustify, iLabelX, iLabelY in (("S", szStored, iJustify, iX + iTextX, iY + aiTextY[0]), ("R", szRate, iJustify, iX + iTextX, iY + aiTextY[1]), ("M", szSold, CvUtil.FONT_LEFT_JUSTIFY, iX + 1, iSoldY)):
 				for iShift in (1, -1):
 					szBack = "GoodsShadow" + szPart + str(iShift) + "-" + str(iYield)
-					if szText == u"" or (iShift < 0 and not bOver):
+					if szText == u"" or (iShift < 0 and not bOver and szPart != "M"):
 						if self.dGoodsBack.get(szBack, None) is not None:
 							screen.hide(szBack)
 						continue
 					szPlain = u"<color=8,8,8>" + szText[szText.find(u">") + 1:]
 					if self.dGoodsBack.get(szBack, None) != szPlain:
-						screen.setLabel(szBack, "", self.setFontSize(szPlain, iFont), iJustify, iX + aiTextX[iTextLine] + iShift, iY + aiTextY[iTextLine] + iShift, -0.2, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+						screen.setLabel(szBack, "", self.setFontSize(szPlain, iFont), iTextJustify, iLabelX + iShift, iLabelY + iShift, -0.2, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
 						screen.setHitTest(szBack, HitTestTypes.HITTEST_NOHIT)
 						self.dGoodsBack[szBack] = szPlain
 					screen.show(szBack)
 					ResourceHideList.append(szBack)
-			for szLabel, szText, iTextLine in (("YieldStoredlabel" + str(iYield), szStored, 0), ("YieldNetlabel" + str(iYield), szRate, 1)):
-				screen.setLabel(szLabel, "", self.setFontSize(szText, iFont), iJustify, iX + aiTextX[iTextLine], iY + aiTextY[iTextLine], -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-				screen.setHitTest(szLabel, eHitTest)
+			for szLabel, szText, iTextJustify, iLabelX, iLabelY, eHit in (("YieldStoredlabel" + str(iYield), szStored, iJustify, iX + iTextX, iY + aiTextY[0], eHitTest), ("YieldNetlabel" + str(iYield), szRate, iJustify, iX + iTextX, iY + aiTextY[1], eHitTest), ("YieldSoldlabel" + str(iYield), szSold, CvUtil.FONT_LEFT_JUSTIFY, iX + 1, iSoldY, HitTestTypes.HITTEST_NOHIT)):
+				screen.setLabel(szLabel, "", self.setFontSize(szText, iFont), iTextJustify, iLabelX, iLabelY, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+				screen.setHitTest(szLabel, eHit)
 				ResourceHideList.append(szLabel)
 
 		# labels of goods that are no longer shown
 		for iYield in self.TableYields:
 			if iYield not in aiGoods:
+				screen.hide("YieldSoldlabel" + str(iYield))
 				screen.hide("YieldStoredlabel" + str(iYield))
 				screen.hide("YieldNetlabel" + str(iYield))
 		self.dHideNames[RESOURCE_TABLE_HIDE] = ResourceHideList
@@ -5175,6 +5250,10 @@ class CvMainInterface:
 				MAP_MANAGMENT_PANEL_UP = True
 				AUTOMATION_MANAGMENT_PANEL_UP, BUILDING_MANAGMENT_PANEL_UP = False, False
 				self.setCityView(iOrders)
+
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_DOMESTIC_MARKET and inputClass.getData1() < 0): # (a good in the list: see the DLL)
+				self.bMarket = not self.bMarket
+				self.redrawCityView()
 
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_CLOSE_SCREEN):
 				CyInterface().clearSelectedCities()

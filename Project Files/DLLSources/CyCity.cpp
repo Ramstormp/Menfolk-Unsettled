@@ -905,6 +905,35 @@ int CyCity::calculateNetYield(int /*YieldTypes*/ eYield) const
 	return m_pCity ? m_pCity->calculateNetYield((YieldTypes)eYield) : -1;
 }
 
+// Menfolk: all goods of the domestic market at once, since each single question would count the whole city again
+boost::python::list CyCity::getDomesticMarketList() const
+{
+	boost::python::list result;
+
+	if (m_pCity == NULL)
+	{
+		return result;
+	}
+
+	int aiYields[NUM_YIELD_TYPES];
+	m_pCity->calculateNetYields(aiYields);
+	YieldCargoArray<int> aDemands;
+	m_pCity->getYieldDemands(aDemands);
+	const int iModifier = m_pCity->getDomesticMarketProfitModifier();
+	const InfoArray<YieldTypes>& kYieldArray = GC.getDomesticDemandYieldTypes();
+	for (int i = 0; i < kYieldArray.getLength(); ++i)
+	{
+		const YieldTypes eYield = kYieldArray.get(i);
+		const int iDemand = aDemands.get(eYield);
+		const bool bKept = m_pCity->isDomesticMarketKept(eYield);
+		const int iPrice = m_pCity->getYieldBuyPrice(eYield);
+		const int iSold = bKept ? 0 : std::max(0, std::min(iDemand, m_pCity->getYieldStored(eYield) + aiYields[eYield]));
+		result.append(python::make_tuple((int)eYield, iDemand, iSold, iPrice, iSold * iPrice * (100 + iModifier) / 100, bKept));
+	}
+
+	return result;
+}
+
 boost::python::list CyCity::calculateNetYieldList() const
 {
 	boost::python::list result;

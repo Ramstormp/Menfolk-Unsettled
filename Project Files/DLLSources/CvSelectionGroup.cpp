@@ -1454,7 +1454,16 @@ void CvSelectionGroup::continueMission(int iSteps)
 					}
 				}
 
+				// Menfolk: the ship has come to the village
+				const MissionData& kMission = headMissionQueueNode()->m_data;
+				const bool bDropAnchor = kMission.eMissionType == MISSION_MOVE_TO && (kMission.iFlags & MOVE_DROP_ANCHOR) && at(kMission.iData1, kMission.iData2);
+
 				deleteMissionQueueNode(headMissionQueueNode());
+
+				if (bDropAnchor && headMissionQueueNode() == NULL && getHeadUnit() != NULL)
+				{
+					getHeadUnit()->dropAnchor();
+				}
 			}
 		}
 		else

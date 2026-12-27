@@ -8825,6 +8825,11 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_DOMESTIC_INFO_YIELD", iYieldDomesticDemand, iYieldDomesticPrice));
 	}
+	if (city.isDomesticMarketKept(eYieldType)) // Menfolk
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_DOMESTIC_MARKET_KEPT_NOTE"));
+	}
 
 	if (GC.getGameINLINE().isDebugMode())
 	{

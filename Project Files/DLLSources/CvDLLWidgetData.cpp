@@ -34,6 +34,8 @@
 #include "CvNativeScouts.h" // Menfolk
 #include "CvBuriedTreasure.h" // Menfolk
 
+static bool isYieldIndexValid(YieldTypes eYield); // (used before it is defined)
+
 
 class WidgetData
 {
@@ -405,6 +407,16 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, const CvWidgetDataStr
 		szBuffer.append(gDLL->getText("TXT_KEY_EDIT_CUSTOM_HOUSE"));
 		break;
 	case WIDGET_DOMESTIC_MARKET:
+		if (widgetDataStruct.m_iData1 >= 0) // Menfolk: a good in the list of the market
+		{
+			const CvCity* pCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
+			if (pCity != NULL && isYieldIndexValid(static_cast<YieldTypes>(widgetDataStruct.m_iData1)))
+			{
+				const YieldTypes eYield = static_cast<YieldTypes>(widgetDataStruct.m_iData1);
+				szBuffer.append(gDLL->getText(pCity->isDomesticMarketKept(eYield) ? "TXT_KEY_DOMESTIC_MARKET_RELEASE" : "TXT_KEY_DOMESTIC_MARKET_WITHHOLD", GC.getYieldInfo(eYield).getTextKeyWide()));
+			}
+			break;
+		}
 		szBuffer.append(gDLL->getText("TXT_KEY_DOMESTIC_MARKET"));
 		break;
 	// R&R, Robert Surcouf, Custom House Popup-Screen END
@@ -5413,8 +5425,12 @@ void CvDLLWidgetData::doDomesticMarket(const CvWidgetDataStruct& widgetDataStruc
 	CvCity* pHeadSelectedCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
 	if (pHeadSelectedCity != NULL && pHeadSelectedCity->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
 	{
-		CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_DOMESTIC_MARKET, gDLL->getInterfaceIFace()->getHeadSelectedCity()->getID());
-		gDLL->getInterfaceIFace()->addPopup(pInfo, NO_PLAYER, true);
+		// Menfolk: the market is shown in the city screen itself (see drawMarket); here a good is kept or released
+		const YieldTypes eYield = static_cast<YieldTypes>(widgetDataStruct.m_iData1);
+		if (isYieldIndexValid(eYield))
+		{
+			gDLL->sendDoTask(pHeadSelectedCity->getID(), TASK_DOMESTIC_MARKET_KEEP, eYield, -1, !pHeadSelectedCity->isDomesticMarketKept(eYield), false, false, false);
+		}
 	}
 }
 // R&R, Robert Surcouf, Custom House Popup-Screen END

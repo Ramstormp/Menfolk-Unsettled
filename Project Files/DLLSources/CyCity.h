@@ -212,6 +212,7 @@ public:
 	int getYieldRushed(int /*YieldTypes*/ eYield) const;
 	int calculateNetYield(int /*YieldTypes*/ eYield) const;
 	python::list calculateNetYieldList() const;
+	python::list getDomesticMarketList() const;
 	int calculateActualYieldProduced(int /*YieldTypes*/ eYield) const;
 	int calculateActualYieldConsumed(int /*YieldTypes*/ eYield) const;
 

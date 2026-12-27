@@ -2214,7 +2214,8 @@ void CvGame::selectionListMove(CvPlot* pPlot, bool bAlt, bool bShift, bool bCtrl
 	{
 		return;
 	}
-	// Menfolk: a ship sent to a village goes to the water beside it. There already: she drops anchor
+	// Menfolk: a ship sent to a village goes to the water beside it and drops anchor there
+	int iMoveFlags = 0;
 	if (pHeadSelectedUnit->getDomainType() == DOMAIN_SEA && !pHeadSelectedUnit->isAutomated() && pPlot->isCity() && pPlot->isRevealed(pHeadSelectedUnit->getTeam(), false) && pPlot->getPlotCity()->isNative()
 		&& !::atWar(pHeadSelectedUnit->getTeam(), pPlot->getTeam()))
 	{
@@ -2247,6 +2248,7 @@ void CvGame::selectionListMove(CvPlot* pPlot, bool bAlt, bool bShift, bool bCtrl
 			return;
 		}
 		pPlot = pBest;
+		iMoveFlags = MOVE_DROP_ANCHOR;
 	}
 	// Ramstorm, PTSD, Claude, Expeditions: explain why a move into unexplored territory is refused - start
 	if (pHeadSelectedUnit->isExpeditionBlocked(*pPlot))
@@ -2312,7 +2314,7 @@ void CvGame::selectionListMove(CvPlot* pPlot, bool bAlt, bool bShift, bool bCtrl
 		}
 	}
 
-	selectionListGameNetMessage(GAMEMESSAGE_PUSH_MISSION, MISSION_MOVE_TO, pPlot->getX(), pPlot->getY(), 0, false, bShift);
+	selectionListGameNetMessage(GAMEMESSAGE_PUSH_MISSION, MISSION_MOVE_TO, pPlot->getX(), pPlot->getY(), iMoveFlags, false, bShift);
 }
 
 
