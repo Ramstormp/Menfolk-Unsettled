@@ -4602,7 +4602,7 @@ class CvMainInterface:
 				if szButton and gc.getCommandInfo(i).getButton() == szButton:
 					iCommand = i
 				elif not szButton and not bCanChoose:
-					bCanChoose = pUnit.canDoCommand(i, -1, -1, True)
+					bCanChoose = pUnit.canDoCommand(CommandTypes(i), -1, -1, False)
 
 		if len(lTactics) > 1:
 			szButton = ""
