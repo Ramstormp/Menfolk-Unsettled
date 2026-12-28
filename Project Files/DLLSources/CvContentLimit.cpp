@@ -596,9 +596,9 @@ void CvContentLimit::setNames(CvInfoBase& kInfo, const CvWString& szDescription,
 
 void CvContentLimit::saveBlades()
 {
-	for (int i = 0; i < NUM_TRADELOCATION_TYPES; ++i)
+	for (TradeLocationTypes eLocation = FIRST_TRADELOCATION; eLocation < NUM_TRADELOCATION_TYPES; ++eLocation)
 	{
-		s_aBladesPrices.push_back(GC.getYieldInfo(YIELD_BLADES).price((TradeLocationTypes)i));
+		s_aBladesPrices.push_back(GC.getYieldInfo(YIELD_BLADES).price(eLocation));
 	}
 	const CvInfoBase* apInfos[] = { &GC.getYieldInfo(YIELD_BLADES), &getBladesUnit(), &GC.getProfessionInfo(PROFESSION_BLADESMITH) };
 	for (int i = 0; i < 3; ++i)
@@ -613,10 +613,9 @@ void CvContentLimit::saveBlades()
 void CvContentLimit::setBlades(bool bBlades)
 {
 	CvYieldInfo& kYield = GC.getYieldInfo(YIELD_BLADES);
-	for (int i = 0; i < NUM_TRADELOCATION_TYPES; ++i)
+	for (TradeLocationTypes eLocation = FIRST_TRADELOCATION; eLocation < NUM_TRADELOCATION_TYPES; ++eLocation)
 	{
-		const TradeLocationTypes eLocation = (TradeLocationTypes)i;
-		CvYieldInfo::YieldPriceTable kPrice = s_aBladesPrices[i];
+		CvYieldInfo::YieldPriceTable kPrice = s_aBladesPrices[eLocation];
 		if (bBlades)
 		{
 			const bool bEurope = eLocation == TRADE_LOCATION_EUROPE;
