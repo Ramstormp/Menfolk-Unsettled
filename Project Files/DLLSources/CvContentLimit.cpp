@@ -32,6 +32,8 @@ namespace
 	std::vector<int> s_aiUpgrade;
 	std::vector<CvYieldInfo::YieldPriceTable> s_aBladesPrices;
 	std::vector<CvWString> s_aszBladesNames;
+	std::vector<CvYieldInfo::YieldPriceTable> s_aPotteryPrices;
+	int s_iPotteryNativePrice = 0;
 
 	template <int N>
 	bool isListed(const char* const (&aszList)[N], const char* szType)
@@ -173,6 +175,11 @@ namespace
 			{
 				em.set(eYield, aiDemand[eYield]);
 			}
+		}
+		// pottery in place of beer: who asked for the one asks for the other
+		if (CvContentLimit::isYieldAllowed(YIELD_POTTERY) && !CvContentLimit::isYieldAllowed(YIELD_BEER))
+		{
+			em.set(YIELD_POTTERY, std::max(aiDemand[YIELD_POTTERY], aiDemand[YIELD_BEER]));
 		}
 		kDemand.assignFrom(em);
 	}
@@ -599,7 +606,9 @@ void CvContentLimit::saveBlades()
 	for (TradeLocationTypes eLocation = FIRST_TRADELOCATION; eLocation < NUM_TRADELOCATION_TYPES; ++eLocation)
 	{
 		s_aBladesPrices.push_back(GC.getYieldInfo(YIELD_BLADES).price(eLocation));
+		s_aPotteryPrices.push_back(GC.getYieldInfo(YIELD_POTTERY).price(eLocation));
 	}
+	s_iPotteryNativePrice = GC.getYieldInfo(YIELD_POTTERY).m_iNativeBuyPrice;
 	const CvInfoBase* apInfos[] = { &GC.getYieldInfo(YIELD_BLADES), &getBladesUnit(), &GC.getProfessionInfo(PROFESSION_BLADESMITH) };
 	for (int i = 0; i < 3; ++i)
 	{
@@ -625,7 +634,21 @@ void CvContentLimit::setBlades(bool bBlades)
 			kPrice.buyHighInit = bEurope ? 7 : 8;
 		}
 		kYield.m_prices[eLocation] = kPrice;
+
+		// the pottery too has the prices of WTP Resettled
+		kPrice = s_aPotteryPrices[eLocation];
+		if (bBlades)
+		{
+			const bool bEurope = eLocation == TRADE_LOCATION_EUROPE;
+			kPrice.buyLow = bEurope ? 6 : 14;
+			kPrice.buyHigh = bEurope ? 14 : 15;
+			kPrice.buyLowInit = bEurope ? 13 : 14;
+			kPrice.buyHighInit = bEurope ? 14 : 15;
+			kPrice.sellPriceDifference = 2;
+		}
+		GC.getYieldInfo(YIELD_POTTERY).m_prices[eLocation] = kPrice;
 	}
+	GC.getYieldInfo(YIELD_POTTERY).m_iNativeBuyPrice = bBlades ? 10 : s_iPotteryNativePrice;
 	CvInfoBase* apInfos[] = { &kYield, &getBladesUnit(), &GC.getProfessionInfo(PROFESSION_BLADESMITH) };
 	const wchar* const aszNames[] = { L"TXT_KEY_CONTENT56_BLADES", L"TXT_KEY_CONTENT56_BLADES", L"TXT_KEY_CONTENT56_BLADESMITH" };
 	for (int i = 0; i < 3; ++i)
