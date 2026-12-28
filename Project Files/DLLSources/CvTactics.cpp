@@ -389,7 +389,11 @@ bool CvTactics::isKnown(const CvPlayer& kPlayer, int iTactic)
 	{
 		return GC.getGameINLINE().getGameTurnYear() >= aTactics[iTactic].iYear;
 	}
-	return aTactics[iTactic].iYear <= 0 || (iTactic < static_cast<int>(kPlayer.m_aiTactics.size()) && kPlayer.m_aiTactics[iTactic] < 0);
+	if (iTactic >= static_cast<int>(kPlayer.m_aiTactics.size())) // the first turn of a game which starts late, see start()
+	{
+		return GC.getGameINLINE().getGameTurnYear() >= aTactics[iTactic].iYear;
+	}
+	return aTactics[iTactic].iYear <= 0 || kPlayer.m_aiTactics[iTactic] < 0;
 }
 
 bool CvTactics::isFatherIn(const CvPlayer& kPlayer, int iTactic)
