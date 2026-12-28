@@ -517,11 +517,12 @@ int CvTactics::getChance(const CvPlayer& kPlayer, int iTactic)
 
 void CvTactics::start(CvPlayer& kPlayer)
 {
-	// a game which starts late, or a save from before: what was there by year stays
+	// a game which starts late, or a save from before: what is halfway from its first year to the year when everybody has it is known,
+	// what is newer still has to be devised
 	const int iYear = GC.getGameINLINE().getGameTurnYear();
 	for (int iTactic = kPlayer.m_aiTactics.size(); iTactic < getNumTactics(); ++iTactic)
 	{
-		kPlayer.m_aiTactics.push_back(iYear >= aTactics[iTactic].iYear ? -1 : 0);
+		kPlayer.m_aiTactics.push_back(2 * iYear >= aTactics[iTactic].iYear + aTactics[iTactic].iCommonYear ? -1 : 0);
 	}
 }
 

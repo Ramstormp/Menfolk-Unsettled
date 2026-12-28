@@ -7,7 +7,7 @@
 	                The order counts for saved games: new tactics at the end. A new one needs a new command, and with it a new DLL.
 	<iYear>         nobody has it before this year (0: known from the start). From then on each nation may devise it, the longer
 	                it waits the more likely. Battles, other nations who have it and those in Inspiration make it more likely still.
-	<iCommonYear>   by this year every nation has it
+	<iCommonYear>   by this year every nation has it. A game that starts late: they have it from the start if it is halfway there
 	<Who>           EUROPEAN, NATIVE or ALL
 	<Combats>       which soldiers: GUN, MELEE, MOUNTED, SIEGE
 	<From>          a follow-up: it can only be chosen by a unit in one of these tactics, TACTIC_X:first phase:last phase, and then begins one
