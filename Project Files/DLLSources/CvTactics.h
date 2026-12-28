@@ -13,6 +13,8 @@ class CvUnit;
 //   drilled in the new one at once.
 // - A tactic outmaneuvers all those before it in its line (ReplacedBy), and those in Outmaneuvers. An outmaneuvered unit keeps only a part of its
 //   strong points, and all of its weak ones.
+// - Some tactics are follow-ups (From): they grow out of certain phases of another one, and keep all but one of the phases it has gathered.
+//   They do not make the tactics obsolete which they come from.
 // All of them are in Assets/XML/Units/Tactics.xml, with every number. The command COMMAND_TACTIC_X belongs to TACTIC_X.
 class CvTactics
 {
@@ -22,7 +24,7 @@ public:
 
 	static bool isActive();
 	static bool canHave(const CvUnit& kUnit, int iTactic); // the kind of unit
-	static bool canChoose(const CvUnit& kUnit, int iTactic);
+	static bool canChoose(const CvUnit& kUnit, int iTactic, bool bVisible = false); // bVisible: also a follow-up whose moment has not come
 	static void choose(CvUnit& kUnit, int iTactic);
 	static int getCommandTactic(CommandTypes eCommand); // NO_TACTIC for the command that ends a tactic
 	static bool isTacticCommand(CommandTypes eCommand);
@@ -49,6 +51,8 @@ public:
 private:
 	static bool isKnown(const CvPlayer& kPlayer, int iTactic);
 	static bool isSuperseded(const CvUnit& kUnit, int iTactic); // the unit can have a newer one of the same line
+	static int getEntryPhase(const CvUnit& kUnit, int iTactic); // where the unit would begin it now; 0: a follow-up it cannot change to yet
+	static bool isWithinReach(const CvUnit& kUnit, int iTactic); // a follow-up of something the unit can begin with
 	static bool isInEffect(const CvUnit& kUnit); // at war, and in the woods if it has to be
 	static bool isOutmaneuvered(const CvUnit& kUnit, const CvUnit& kEnemy);
 	static bool isOutmaneuvering(const CvUnit& kUnit, const CvUnit& kEnemy); // (it has to be formed: from phase 2)
@@ -65,7 +69,7 @@ private:
 	static void addExperience(const CvUnit& kUnit, const CvUnit& kEnemy);
 
 	static bool isCover(const CvPlot* pPlot);
-	static int AI_getBest(const CvUnit& kUnit);
+	static int AI_getBest(const CvUnit& kUnit, bool bFollowUps = false); // bFollowUps: only the present one or what grows out of it now
 	static int AI_getValue(const CvUnit& kUnit, int iTactic, const int* aiEnemies, const std::vector<int>& aiEnemyTactics);
 	static void ambush(CvUnit& kAmbusher, CvUnit& kTarget);
 };

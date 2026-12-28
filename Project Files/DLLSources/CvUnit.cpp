@@ -3668,7 +3668,7 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 	case COMMAND_TACTIC_HORSE_ARTILLERY:
 	case COMMAND_TACTIC_HALF_MOON:
 	case COMMAND_TACTIC_HORSE_RAID:
-		return CvTactics::canChoose(*this, CvTactics::getCommandTactic(eCommand));
+		return CvTactics::canChoose(*this, CvTactics::getCommandTactic(eCommand), bTestVisible);
 
 	case COMMAND_OVERHAUL: // Menfolk
 		return canOverhaul(bTestVisible);

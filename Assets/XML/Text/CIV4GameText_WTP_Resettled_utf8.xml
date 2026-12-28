@@ -5375,4 +5375,32 @@
 		<Tag>TXT_KEY_MENFOLK_GROUND_DOUBLE_MOVE</Tag>
 		<English>[ICON_BULLET]Double movement: %s1_list</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_FROM</Tag>
+		<English>[ICON_BULLET]Grows out of: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_PHASES</Tag>
+		<English>phases %d1 to %d2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_ONE_PHASE</Tag>
+		<English>phase %d1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_GROW_NOW</Tag>
+		<English>[ICON_BULLET][COLOR_POSITIVE_TEXT]The moment has come for: %s1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_GROW_LATER</Tag>
+		<English>[ICON_BULLET]May grow into: %s1 (%s2)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_READY</Tag>
+		<English>[COLOR_POSITIVE_TEXT]The men stand ready for it, to begin at phase %d1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_NOT_READY</Tag>
+		<English>[COLOR_WARNING_TEXT]The men are not yet in order for it[COLOR_REVERT]</English>
+	</TEXT>
 </Civ4GameText>

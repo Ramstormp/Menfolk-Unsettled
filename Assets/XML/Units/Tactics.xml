@@ -10,6 +10,8 @@
 	<iCommonYear>   by this year every nation has it
 	<Who>           EUROPEAN, NATIVE or ALL
 	<Combats>       which soldiers: GUN, MELEE, MOUNTED, SIEGE
+	<From>          a follow-up: it can only be chosen by a unit in one of these tactics, TACTIC_X:first phase:last phase, and then begins one
+	                phase below the one it was in. It does not make the tactics forgotten which name it in ReplacedBy.
 	<ReplacedBy>    a unit that can have one of these forgets this one. The newer one outmaneuvers all before it in the line.
 	<Outmaneuvers>  other tactics which are no match for it. Nothing here: only those of its own line
 	<Inspiration>   fathers and nations, with the percent they add to the chance. A father who is named here lets his nation devise the
@@ -211,6 +213,7 @@
 		<iCommonYear>1730</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN, MELEE</Combats>
+		<From>TACTIC_AMBUSH:3:5</From>
 		<Outmaneuvers>TACTIC_AMBUSH</Outmaneuvers>
 		<Inspiration>CIVILIZATION_ENGLAND:50, FATHER_CHIEF_POWHATAN:100, FATHER_PAUL_CHOMEDEY_DE_MAISONNEUVE:100, FATHER_ETHAN_ALLEN:100</Inspiration>
 		<iMarchPhases>5</iMarchPhases>
@@ -263,6 +266,7 @@
 		<iCommonYear>1785</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>MOUNTED</Combats>
+		<From>TACTIC_CUIRASSIER:3:4</From>
 		<Outmaneuvers>TACTIC_PLUG_BAYONET, TACTIC_SOCKET_BAYONET, TACTIC_OPEN_ORDER</Outmaneuvers>
 		<Inspiration>FATHER_JOSE_DE_SAN_MARTIN:100, FATHER_DOM_PEDRO_I:100</Inspiration>
 		<iMarchPhases>5</iMarchPhases>
@@ -297,6 +301,7 @@
 		<iCommonYear>1665</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
+		<From>TACTIC_SHOT_VOLLEY:3:5, TACTIC_VOLLEY:3:5</From>
 		<ReplacedBy>TACTIC_PLUG_BAYONET</ReplacedBy>
 		<Outmaneuvers>TACTIC_CARACOLE, TACTIC_LANCE</Outmaneuvers>
 		<Inspiration>CIVILIZATION_SWEDEN:150, FATHER_JOHN_MAURICE:50, FATHER_SIR_JOHN_HARVEY:50</Inspiration>
@@ -314,6 +319,7 @@
 		<iCommonYear>1750</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
+		<From>TACTIC_SWEDISH_SALVO:3:5, TACTIC_PLUG_BAYONET:2:4, TACTIC_SOCKET_BAYONET:2:5</From>
 		<Outmaneuvers>TACTIC_GA_PA, TACTIC_CUIRASSIER</Outmaneuvers>
 		<Inspiration>CIVILIZATION_ENGLAND:100, CIVILIZATION_DUTCH:50, FATHER_FRIEDRICH_WILHELM_VON_STEUBEN:100, FATHER_SAMUEL_NICHOLAS:50</Inspiration>
 		<iMarchPhases>2</iMarchPhases>
@@ -330,6 +336,7 @@
 		<iCommonYear>1745</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
+		<From>TACTIC_SWEDISH_SALVO:4:5, TACTIC_PLUG_BAYONET:3:4, TACTIC_SOCKET_BAYONET:3:5</From>
 		<Outmaneuvers>TACTIC_SWEDISH_SALVO, TACTIC_PLUG_BAYONET, TACTIC_SOCKET_BAYONET</Outmaneuvers>
 		<Inspiration>CIVILIZATION_SWEDEN:150, FATHER_SAMUEL_NICHOLAS:100</Inspiration>
 		<iMarchPhases>4</iMarchPhases>
@@ -346,6 +353,7 @@
 		<iCommonYear>1790</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
+		<From>TACTIC_RANGER:3:5, TACTIC_PLATOON_FIRE:4:5</From>
 		<Outmaneuvers>TACTIC_PLATOON_FIRE, TACTIC_GA_PA, TACTIC_HALF_MOON, TACTIC_HORSE_ARTILLERY, TACTIC_REGIMENTAL_GUNS</Outmaneuvers>
 		<Inspiration>FATHER_MAQUIS_DE_LA_FAYETTE:100, FATHER_ETHAN_ALLEN:100, FATHER_FRIEDRICH_WILHELM_VON_STEUBEN:50</Inspiration>
 		<iMarchPhases>5</iMarchPhases>
@@ -394,6 +402,7 @@
 		<iCommonYear>1715</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>SIEGE</Combats>
+		<From>TACTIC_DIG_IN:3:5, TACTIC_SIEGE_BATTERY:3:5</From>
 		<Outmaneuvers>TACTIC_DIG_IN, TACTIC_SIEGE_BATTERY</Outmaneuvers>
 		<Inspiration>CIVILIZATION_FRANCE:150, FATHER_OTTO_FRIEDRICH_VON_DER_GROEBEN:50, FATHER_BENJAMIN_LINCOLN:100</Inspiration>
 		<iMarchPhases>1</iMarchPhases>
@@ -411,6 +420,7 @@
 		<iCommonYear>1790</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>SIEGE</Combats>
+		<From>TACTIC_REGIMENTAL_GUNS:2:5</From>
 		<Outmaneuvers>TACTIC_SQUARE, TACTIC_PLATOON_FIRE, TACTIC_GA_PA</Outmaneuvers>
 		<Inspiration>FATHER_HENRY_SHRAPNEL:150, FATHER_PAUL_REVERE:100, FATHER_MAQUIS_DE_LA_FAYETTE:50</Inspiration>
 		<iMarchPhases>5</iMarchPhases>
@@ -427,6 +437,7 @@
 		<iCommonYear>1750</iCommonYear>
 		<Who>NATIVE</Who>
 		<Combats>GUN, MELEE</Combats>
+		<From>TACTIC_AMBUSH:3:5</From>
 		<Outmaneuvers>TACTIC_VOLLEY, TACTIC_SWEDISH_SALVO, TACTIC_PLUG_BAYONET, TACTIC_SOCKET_BAYONET, TACTIC_PLATOON_FIRE, TACTIC_GA_PA</Outmaneuvers>
 		<iMarchPhases>4</iMarchPhases>
 		<iLoopPhase>5</iLoopPhase>

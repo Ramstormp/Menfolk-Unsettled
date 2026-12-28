@@ -54,6 +54,13 @@ struct PhaseInfo
 	bool bVolleyCavalry; // the volley is only for cavalry
 };
 
+struct FromInfo
+{
+	int iTactic;
+	int iFirst; // phases
+	int iLast;
+};
+
 struct TacticInfo
 {
 	std::string szName; // TXT_KEY_MENFOLK_TACTIC_..., COMMAND_TACTIC_...
@@ -70,6 +77,7 @@ struct TacticInfo
 	int iLoopPhase; // the phase after the last one (PHASES: stays there)
 	int iCommand; // CommandTypes
 	std::vector<int> aiReplacedBy;
+	std::vector<FromInfo> aFrom; // not empty: a follow-up
 	std::vector<bool> abOutmaneuvers; // of each tactic
 	std::vector<std::pair<int, int> > aFathers; // FatherTypes, percent
 	std::vector<std::pair<int, int> > aNations; // CivilizationTypes, percent
@@ -291,6 +299,23 @@ static void readTactics()
 			}
 		}
 	}
+	for (uint i = 0; i < aTactics.size(); ++i)
+	{
+		const std::vector<std::string> aszFrom = getList(aszTactics[i], "From"); // TACTIC_X:first phase:last phase
+		for (uint j = 0; j < aszFrom.size(); ++j)
+		{
+			const std::string::size_type iColon = aszFrom[j].find(':');
+			const std::string::size_type iSecond = iColon == std::string::npos ? iColon : aszFrom[j].find(':', iColon + 1);
+			FromInfo kFrom;
+			kFrom.iTactic = findTactic(trim(aszFrom[j].substr(0, iColon)));
+			kFrom.iFirst = iColon == std::string::npos ? 1 : range(atoi(aszFrom[j].substr(iColon + 1).c_str()), 1, CvTactics::PHASES + 0);
+			kFrom.iLast = iSecond == std::string::npos ? CvTactics::PHASES + 0 : range(atoi(aszFrom[j].substr(iSecond + 1).c_str()), kFrom.iFirst, CvTactics::PHASES + 0);
+			if (kFrom.iTactic != CvTactics::NO_TACTIC && kFrom.iTactic != static_cast<int>(i))
+			{
+				aTactics[i].aFrom.push_back(kFrom);
+			}
+		}
+	}
 	for (uint i = 0; i < aTactics.size(); ++i) // (a line that leads back to its beginning would never end)
 	{
 		std::vector<bool> abBefore(aTactics.size(), false);
@@ -364,6 +389,26 @@ static int getReduced(int iValue, int iStrength)
 static int getNextPhase(int iTactic, int iPhase)
 {
 	return iPhase >= CvTactics::PHASES ? aTactics[iTactic].iLoopPhase : iPhase + 1;
+}
+
+static CvWString getPhases(const FromInfo& kFrom)
+{
+	return kFrom.iFirst == kFrom.iLast ? gDLL->getText("TXT_KEY_MENFOLK_TACTIC_ONE_PHASE", kFrom.iFirst) : gDLL->getText("TXT_KEY_MENFOLK_TACTIC_PHASES", kFrom.iFirst, kFrom.iLast);
+}
+
+// what the follow-up grows out of
+static CvWString getSources(int iTactic)
+{
+	CvWString szList;
+	const std::vector<FromInfo>& aFrom = aTactics[iTactic].aFrom;
+	for (uint i = 0; i < aFrom.size(); ++i)
+	{
+		if (GC.getGameINLINE().getGameTurnYear() >= aTactics[aFrom[i].iTactic].iYear)
+		{
+			szList += (szList.empty() ? L"" : L", ") + getTacticName(aFrom[i].iTactic) + L" (" + getPhases(aFrom[i]) + L")";
+		}
+	}
+	return szList;
 }
 
 static int getSpeedPercent()
@@ -495,7 +540,7 @@ void CvTactics::learn(CvPlayer& kPlayer, int iTactic, bool bInvented)
 	for (CvUnit* pUnit = kPlayer.firstUnit(&iLoop); pUnit != NULL; pUnit = kPlayer.nextUnit(&iLoop))
 	{
 		const int iOld = pUnit->getTactic();
-		if (!isTactic(iOld) || !canHave(*pUnit, iTactic))
+		if (!aTactics[iTactic].aFrom.empty() || !isTactic(iOld) || !canHave(*pUnit, iTactic))
 		{
 			continue;
 		}
@@ -518,7 +563,7 @@ void CvTactics::learn(CvPlayer& kPlayer, int iTactic, bool bInvented)
 		if (bInvented)
 		{
 			CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_TEXT);
-			pInfo->setText(szText + NEWLINE + NEWLINE + gDLL->getText(CvString::format("TXT_KEY_MENFOLK_TACTIC_HISTORY_%s", aTactics[iTactic].szName.c_str()).c_str()));
+			pInfo->setText(szText + (aTactics[iTactic].aFrom.empty() ? CvWString() : NEWLINE + gDLL->getText("TXT_KEY_MENFOLK_TACTIC_RULE_FROM", getSources(iTactic).GetCString())) + NEWLINE + NEWLINE + gDLL->getText(CvString::format("TXT_KEY_MENFOLK_TACTIC_HISTORY_%s", aTactics[iTactic].szName.c_str()).c_str()));
 			gDLL->getInterfaceIFace()->addPopup(pInfo, kPlayer.getID());
 		}
 	}
@@ -729,7 +774,8 @@ bool CvTactics::isSuperseded(const CvUnit& kUnit, int iTactic)
 	for (uint i = 0; i < aiNew.size(); ++i)
 	{
 		// (if the unit cannot have that one, perhaps one that comes after it)
-		if ((canHave(kUnit, aiNew[i]) && isKnown(GET_PLAYER(kUnit.getOwnerINLINE()), aiNew[i])) || isSuperseded(kUnit, aiNew[i]))
+		// (a follow-up needs the old one)
+		if ((aTactics[aiNew[i]].aFrom.empty() && canHave(kUnit, aiNew[i]) && isKnown(GET_PLAYER(kUnit.getOwnerINLINE()), aiNew[i])) || isSuperseded(kUnit, aiNew[i]))
 		{
 			return true;
 		}
@@ -737,14 +783,46 @@ bool CvTactics::isSuperseded(const CvUnit& kUnit, int iTactic)
 	return false;
 }
 
-bool CvTactics::canChoose(const CvUnit& kUnit, int iTactic)
+int CvTactics::getEntryPhase(const CvUnit& kUnit, int iTactic)
+{
+	const std::vector<FromInfo>& aFrom = aTactics[iTactic].aFrom;
+	if (aFrom.empty())
+	{
+		return 1;
+	}
+	const int iPhase = kUnit.getTacticPhase();
+	for (uint i = 0; i < aFrom.size(); ++i)
+	{
+		if (kUnit.getTactic() == aFrom[i].iTactic && iPhase >= aFrom[i].iFirst && iPhase <= aFrom[i].iLast && isInEffect(kUnit)) // (nobody grows out of an ambush in the open)
+		{
+			return std::max(1, iPhase - 1);
+		}
+	}
+	return 0;
+}
+
+bool CvTactics::isWithinReach(const CvUnit& kUnit, int iTactic)
+{
+	const std::vector<FromInfo>& aFrom = aTactics[iTactic].aFrom;
+	for (uint i = 0; i < aFrom.size(); ++i)
+	{
+		const int iFrom = aFrom[i].iTactic;
+		if (kUnit.getTactic() == iFrom || (canHave(kUnit, iFrom) && isKnown(GET_PLAYER(kUnit.getOwnerINLINE()), iFrom) && !isSuperseded(kUnit, iFrom)))
+		{
+			return true;
+		}
+	}
+	return aFrom.empty();
+}
+
+bool CvTactics::canChoose(const CvUnit& kUnit, int iTactic, bool bVisible)
 {
 	if (iTactic == NO_TACTIC)
 	{
 		return isActive() && kUnit.getTactic() != NO_TACTIC;
 	}
 	return kUnit.getTactic() != iTactic && canHave(kUnit, iTactic) && isKnown(GET_PLAYER(kUnit.getOwnerINLINE()), iTactic) && !isSuperseded(kUnit, iTactic) && !kUnit.isCargo() && kUnit.isOnMap()
-		&& GET_TEAM(kUnit.getTeam()).getAtWarCount() > 0;
+		&& GET_TEAM(kUnit.getTeam()).getAtWarCount() > 0 && (bVisible ? isWithinReach(kUnit, iTactic) : getEntryPhase(kUnit, iTactic) > 0);
 }
 
 void CvTactics::choose(CvUnit& kUnit, int iTactic)
@@ -754,7 +832,7 @@ void CvTactics::choose(CvUnit& kUnit, int iTactic)
 		return;
 	}
 
-	kUnit.setTactic(iTactic, iTactic == NO_TACTIC ? 0 : 1);
+	kUnit.setTactic(iTactic, iTactic == NO_TACTIC ? 0 : getEntryPhase(kUnit, iTactic));
 
 	// it is a way to fortify: no further order is needed
 	if (iTactic != NO_TACTIC && !aTactics[iTactic].bRiding && kUnit.isHuman() && kUnit.canFortify(kUnit.plot()))
@@ -791,6 +869,15 @@ void CvTactics::doTurn(CvUnit& kUnit)
 		{
 			iTactic = iBest;
 			iPhase = 0;
+		}
+	}
+	else if (!kUnit.isHuman())
+	{
+		const int iBest = AI_getBest(kUnit, true);
+		if (iBest != iTactic && iBest != NO_TACTIC)
+		{
+			kUnit.setTactic(iBest, getEntryPhase(kUnit, iBest));
+			return;
 		}
 	}
 	if (iTactic == NO_TACTIC)
@@ -1077,8 +1164,20 @@ int CvTactics::AI_getValue(const CvUnit& kUnit, int iTactic, const int* aiEnemie
 	return iValue + (kUnit.getID() * 7 + iTactic * 13) % 21; // (not all of them the same)
 }
 
-int CvTactics::AI_getBest(const CvUnit& kUnit)
+int CvTactics::AI_getBest(const CvUnit& kUnit, bool bFollowUps)
 {
+	if (bFollowUps)
+	{
+		bool bAny = false;
+		for (int iTactic = 0; iTactic < getNumTactics() && !bAny; ++iTactic)
+		{
+			bAny = !aTactics[iTactic].aFrom.empty() && canChoose(kUnit, iTactic);
+		}
+		if (!bAny)
+		{
+			return kUnit.getTactic();
+		}
+	}
 	const CvPlot* pPlot = kUnit.plot();
 	const CvPlayer& kPlayer = GET_PLAYER(kUnit.getOwnerINLINE());
 	int aiEnemies[BRANCH_SIEGE + 1] = { 0, 0, 0, 0, 0 };
@@ -1124,7 +1223,30 @@ int CvTactics::AI_getBest(const CvUnit& kUnit)
 		{
 			continue;
 		}
-		const int iValue = std::max(1, AI_getValue(kUnit, iTactic, aiEnemies, aiEnemyTactics) / (aTactics[iTactic].bCover && !bCover ? 2 : 1)); // (natives may come to the woods yet)
+		const bool bPresent = kUnit.getTactic() == iTactic;
+		if (!bPresent && (aTactics[iTactic].aFrom.empty() ? bFollowUps : getEntryPhase(kUnit, iTactic) == 0))
+		{
+			continue;
+		}
+		int iValue = AI_getValue(kUnit, iTactic, aiEnemies, aiEnemyTactics);
+		if (!bFollowUps)
+		{
+			// what may grow out of it counts by half
+			int iLater = 0;
+			for (int iNext = 0; iNext < getNumTactics(); ++iNext)
+			{
+				const std::vector<FromInfo>& aFrom = aTactics[iNext].aFrom;
+				for (uint i = 0; i < aFrom.size(); ++i)
+				{
+					if (aFrom[i].iTactic == iTactic && canHave(kUnit, iNext) && isKnown(kPlayer, iNext) && !isSuperseded(kUnit, iNext))
+					{
+						iLater = std::max(iLater, AI_getValue(kUnit, iNext, aiEnemies, aiEnemyTactics) - iValue);
+					}
+				}
+			}
+			iValue += iLater / 2;
+		}
+		iValue = std::max(1, iValue / (aTactics[iTactic].bCover && !bCover ? 2 : 1)); // (natives may come to the woods yet)
 		if (iValue > iBestValue)
 		{
 			iBestValue = iValue;
@@ -1240,6 +1362,19 @@ void CvTactics::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_RULE_COVER"));
 		}
+		for (int iTactic = 0; bOurs && iTactic < getNumTactics(); ++iTactic) // what may grow out of it
+		{
+			const std::vector<FromInfo>& aFrom = aTactics[iTactic].aFrom;
+			for (uint i = 0; i < aFrom.size(); ++i)
+			{
+				if (aFrom[i].iTactic == kUnit.getTactic() && canHave(kUnit, iTactic) && isKnown(GET_PLAYER(kUnit.getOwnerINLINE()), iTactic) && !isSuperseded(kUnit, iTactic))
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(getEntryPhase(kUnit, iTactic) > 0 ? gDLL->getText("TXT_KEY_MENFOLK_TACTIC_GROW_NOW", getTacticName(iTactic).GetCString())
+						: gDLL->getText("TXT_KEY_MENFOLK_TACTIC_GROW_LATER", getTacticName(iTactic).GetCString(), getPhases(aFrom[i]).GetCString()));
+				}
+			}
+		}
 		appendRelations(szBuffer, kUnit.getTactic());
 	}
 	else
@@ -1296,6 +1431,18 @@ void CvTactics::appendCommandHelp(CvWStringBuffer& szBuffer, CommandTypes eComma
 		return;
 	}
 	const TacticInfo& kTactic = aTactics[iTactic];
+	if (!kTactic.aFrom.empty())
+	{
+		const CvUnit* const pUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
+		if (pUnit != NULL && pUnit->getTactic() != iTactic)
+		{
+			const int iEntry = getEntryPhase(*pUnit, iTactic);
+			szBuffer.append(NEWLINE);
+			szBuffer.append(iEntry > 0 ? gDLL->getText("TXT_KEY_MENFOLK_TACTIC_READY", iEntry) : gDLL->getText("TXT_KEY_MENFOLK_TACTIC_NOT_READY"));
+		}
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_RULE_FROM", getSources(iTactic).GetCString()));
+	}
 	for (int iPhase = 1; iPhase <= PHASES; ++iPhase)
 	{
 		szBuffer.append(NEWLINE);
@@ -1385,7 +1532,7 @@ CvWString CvTactics::getOverview(const CvPlayer& kPlayer)
 			const std::vector<int>& aiNew = aTactics[iTactic].aiReplacedBy;
 			for (uint i = 0; i < aiNew.size(); ++i)
 			{
-				bOld = bOld || isKnown(kPlayer, aiNew[i]);
+				bOld = bOld || (aTactics[aiNew[i]].aFrom.empty() && isKnown(kPlayer, aiNew[i]));
 			}
 			if (!bOld)
 			{
