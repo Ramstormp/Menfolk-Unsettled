@@ -8,6 +8,21 @@
 
 ---
 
+## New since the first release
+
+- Messages: the important ones stay on the left of the map until you click them away. The small picture shows the place.
+- Tactics: the tactic and its phase stand on the map and in a box above the flag, with a tooltip. Follow-up tactics grow out of the right phase of another. The later phases are reached by standing still.
+- Late starts know only the tactics that were well on their way by that year.
+- Healing: your units mend only when you order it. The promote button also shows the cost of care, and when gold is lacking.
+- Next unit: after a fight the game first goes to units close by, and moves on by itself when nobody there has anything left to do.
+- Beaten ships slip a few plots away instead of fleeing to port. A ship that goes into battle already battered may sink, and the worse its state, the likelier. Fishing boats never sink.
+- Ships at anchor off a village stay awake and can still be given orders. No ship of any nation can stay inside a native village.
+- The exploration overlay is a faint grid, like that of an atlas.
+- Harvesting plots are shown from further away in towns that work only the nearest plots.
+- Fewer Goods: blades are back, made of ore and with the prices of WTP Resettled.
+- Random Goods: beer may give way to pottery, fired from clay with peat.
+- Scenario: The Dutch in Pernambuco 1630, a war of the early tactics around Olinda and Recife.
+
 ## In short
 
 - The improved computer players of WTP Resettled, with a few fixes of our own.
@@ -74,12 +89,12 @@
 - **No sharing of weapons:** a unit that has attacked cannot hand over its equipment in the same turn. Units with movement left can join a colony.
 - **Captured towns on native land:** the tribe reacts to what you do with the town, not to the battle.
 - **Empty colonies** stand for 20 turns before they fall to ruin, and enemies cannot simply destroy them. Roads cannot be destroyed.
-- **Scenario:** *French and Indian War 1755*, with four battles for trying out the tactics.
+- **Scenarios:** French and Indian War 1755 and The Dutch in Pernambuco 1630, each with battles for trying out the tactics.
 - **Fewer notices:** a death in battle is announced only for great generals and admirals.
 
 ## Ships and the sea
 
-- Beaten ships often flee to port and lose cargo instead of sinking.
+- Beaten ships often slip a few plots away and lose cargo instead of sinking, but a battered ship may go down.
 - Ships wear out and need an overhaul. Hulls are mended turn by turn, and badly damaged ships cannot cross the ocean.
 - Places at sea can be named and chosen as destinations. Their signs look like those in an old atlas... sort of.
 - Ships anchor off a native village and trade from there. Clicking the village is enough. **(trial)**. We (Klåd and I) are SICK and tired of pirates hogging villages, instead we are just going to get rid of our own safe routes and let them plunder us all in the open waters.
