@@ -533,6 +533,58 @@ void CvTactics::learn(CvPlayer& kPlayer, int iTactic, bool bInvented)
 	}
 }
 
+// among the icons of the resources. The unit which is selected goes first, then our own, then an enemy whose tactic is no secret.
+const char* CvTactics::getMapIcon(const CvPlot& kPlot, CvWStringBuffer& szHelp, bool& bEnemy)
+{
+	if (!isActive() || !kPlot.isActiveVisible(false))
+	{
+		return NULL;
+	}
+	const TeamTypes eTeam = GC.getGameINLINE().getActiveTeam();
+	const CvUnit* pBest = NULL;
+	int iBest = 0;
+	for (int i = 0; i < kPlot.getNumUnits(); ++i)
+	{
+		const CvUnit* pUnit = kPlot.getUnitByIndex(i);
+		if (pUnit == NULL || pUnit->getTacticPhase() <= 0 || !isTactic(pUnit->getTactic()) || pUnit->isInvisible(eTeam, false))
+		{
+			continue;
+		}
+		const bool bOurs = pUnit->getTeam() == eTeam;
+		if (!bOurs && (aTactics[pUnit->getTactic()].bCover || !pUnit->isEnemy(eTeam)))
+		{
+			continue;
+		}
+		const int iValue = (bOurs ? 10 : 0) + (bOurs && pUnit->IsSelected() ? 100 : 0) + pUnit->getTacticPhase();
+		if (iValue > iBest)
+		{
+			iBest = iValue;
+			pBest = pUnit;
+		}
+	}
+	if (pBest == NULL)
+	{
+		return NULL;
+	}
+
+	// (the game keeps the pointer for a while)
+	static std::map<std::pair<int, int>, CvString> s_aszIcons;
+	CvString& szIcon = s_aszIcons[std::make_pair(pBest->getTactic(), pBest->getTacticPhase())];
+	if (szIcon.empty())
+	{
+		szIcon = getButton(pBest->getTactic());
+		const std::string::size_type iEnd = szIcon.rfind(".dds");
+		if (iEnd != std::string::npos && szIcon.find("Menfolk_tactic_") != std::string::npos)
+		{
+			szIcon.insert(iEnd, CvString::format("_%d", pBest->getTacticPhase()));
+		}
+	}
+	bEnemy = pBest->getTeam() != eTeam;
+	szHelp.append(pBest->getName());
+	appendUnitHelp(szHelp, *pBest);
+	return szIcon.c_str();
+}
+
 void CvTactics::doPlayerTurn(PlayerTypes ePlayer)
 {
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);

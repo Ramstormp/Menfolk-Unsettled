@@ -5303,4 +5303,76 @@
 		<Tag>TXT_KEY_DOMESTIC_MARKET_RELEASE</Tag>
 		<English>Release %s1 for domestic consumption</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_STEP</Tag>
+		<English>Phase %d1_phase of %d2_phases: %s3_name</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_REST</Tag>
+		<English>Takes form when war comes</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_NONE</Tag>
+		<English>No tactic</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_NONE_HELP</Tag>
+		<English>The soldiers await your orders</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_SEVERAL</Tag>
+		<English>Several tactics</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_SEVERAL_HELP</Tag>
+		<English>Each company fights in its own way</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GROUND_WOODS</Tag>
+		<English>Woods</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GROUND_JUNGLE</Tag>
+		<English>Jungle</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GROUND_WETLANDS</Tag>
+		<English>Wetlands</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GROUND_RIVERS</Tag>
+		<English>Rivers</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GROUND_OPEN</Tag>
+		<English>Open country</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GROUND_WINDS</Tag>
+		<English>Winds and storms</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GROUND_RANGE</Tag>
+		<English>%s1_least to %s2_most</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GROUND_STRENGTH</Tag>
+		<English>[ICON_BULLET]%s1_ground: %s2_percent strength</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GROUND_ATTACK</Tag>
+		<English>[ICON_BULLET]%s1_ground: %s2_percent attack</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GROUND_DEFENSE</Tag>
+		<English>[ICON_BULLET]%s1_ground: %s2_percent defense</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GROUND_BOTH</Tag>
+		<English>[ICON_BULLET]%s1_ground: %s2_percent attack, %s3_percent defense</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_GROUND_DOUBLE_MOVE</Tag>
+		<English>[ICON_BULLET]Double movement: %s1_list</English>
+	</TEXT>
 </Civ4GameText>

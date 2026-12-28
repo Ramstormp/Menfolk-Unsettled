@@ -14,6 +14,7 @@
 #include "CvColonyOffers.h" // Menfolk
 #include "CvEuropeStock.h" // Menfolk
 #include "CvGameTextMgr.h"
+#include "CvGroundHelp.h" // Menfolk
 #include "CombatOdds.h"
 #include "CvGameCoreUtils.h"
 #include "CvDLLUtilityIFaceBase.h"
@@ -1098,23 +1099,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 				szString.append(gDLL->getText("TXT_KEY_PROMOTION_HILLS_MOVE_TEXT"));
 			}
 
-			for (iI = 0; iI < GC.getNumTerrainInfos(); ++iI)
-			{
-				if (pUnit->isTerrainDoubleMove((TerrainTypes)iI))
-				{
-					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_PROMOTION_DOUBLE_MOVE_TEXT", GC.getTerrainInfo((TerrainTypes) iI).getTextKeyWide()));
-				}
-			}
-
-			for (iI = 0; iI < GC.getNumFeatureInfos(); ++iI)
-			{
-				if (pUnit->isFeatureDoubleMove((FeatureTypes)iI))
-				{
-					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_PROMOTION_DOUBLE_MOVE_TEXT", GC.getFeatureInfo((FeatureTypes) iI).getTextKeyWide()));
-				}
-			}
+			CvGroundHelp::appendDoubleMoves(szString, *pUnit); // Menfolk
 
 			if (pUnit->getExtraVisibilityRange() != 0)
 			{
@@ -1285,57 +1270,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			szString.append(gDLL->getText("TXT_KEY_UNIT_DOMESTIC_BONUS", pUnit->DomesticBonusModifier()));			
 		}
 
-		for (iI = 0; iI < GC.getNumTerrainInfos(); ++iI)
-		{
-			if (pUnit->terrainAttackModifier((TerrainTypes)iI) == pUnit->terrainDefenseModifier((TerrainTypes)iI))
-			{
-				if (pUnit->terrainAttackModifier((TerrainTypes)iI) != 0)
-				{
-					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_UNIT_STRENGTH", pUnit->terrainAttackModifier((TerrainTypes)iI), GC.getTerrainInfo((TerrainTypes) iI).getTextKeyWide()));
-				}
-			}
-			else
-			{
-				if (pUnit->terrainAttackModifier((TerrainTypes)iI) != 0)
-				{
-					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_UNIT_ATTACK", pUnit->terrainAttackModifier((TerrainTypes)iI), GC.getTerrainInfo((TerrainTypes) iI).getTextKeyWide()));
-				}
-
-				if (pUnit->terrainDefenseModifier((TerrainTypes)iI) != 0)
-				{
-					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_UNIT_DEFENSE", pUnit->terrainDefenseModifier((TerrainTypes)iI), GC.getTerrainInfo((TerrainTypes) iI).getTextKeyWide()));
-				}
-			}
-		}
-
-		for (iI = 0; iI < GC.getNumFeatureInfos(); ++iI)
-		{
-			if (pUnit->featureAttackModifier((FeatureTypes)iI) == pUnit->featureDefenseModifier((FeatureTypes)iI))
-			{
-				if (pUnit->featureAttackModifier((FeatureTypes)iI) != 0)
-				{
-					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_UNIT_STRENGTH", pUnit->featureAttackModifier((FeatureTypes)iI), GC.getFeatureInfo((FeatureTypes) iI).getTextKeyWide()));
-				}
-			}
-			else
-			{
-				if (pUnit->featureAttackModifier((FeatureTypes)iI) != 0)
-				{
-					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_UNIT_ATTACK", pUnit->featureAttackModifier((FeatureTypes)iI), GC.getFeatureInfo((FeatureTypes) iI).getTextKeyWide()));
-				}
-
-				if (pUnit->featureDefenseModifier((FeatureTypes)iI) != 0)
-				{
-					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_UNIT_DEFENSE", pUnit->featureDefenseModifier((FeatureTypes)iI), GC.getFeatureInfo((FeatureTypes) iI).getTextKeyWide()));
-				}
-			}
-		}
+		CvGroundHelp::append(szString, *pUnit); // Menfolk
 
 		for (iI = 0; iI < GC.getNumUnitClassInfos(); ++iI)
 		{
@@ -5110,33 +5045,8 @@ void CvGameTextMgr::parsePromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_HILLS_MOVE_TEXT"));
 	}
 
-	for (iI = 0; iI < GC.getNumTerrainInfos(); ++iI)
-	{
-		if (kPromotion.getTerrainDoubleMove(iI))
-		{
-			szBuffer.append(pcNewline);
-			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_DOUBLE_MOVE_TEXT", GC.getTerrainInfo((TerrainTypes) iI).getTextKeyWide()));
-		}
-		/*if (kPromotion.getTerrainMovementCostModifier((TerrainTypes)iI) != 0)
-		{
-			szBuffer.append(pcNewline);
-			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_TERRAIN_MOVEMENT_COST_MODIFIER_TEXT", GC.getTerrainInfo((TerrainTypes)iI).getTextKeyWide()));
-		}*/
-	}
+	CvGroundHelp::appendDoubleMoves(szBuffer, kPromotion, pcNewline); // Menfolk
 
-	for (iI = 0; iI < GC.getNumFeatureInfos(); ++iI)
-	{
-		if (kPromotion.getFeatureDoubleMove(iI))
-		{
-			szBuffer.append(pcNewline);
-			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_DOUBLE_MOVE_TEXT", GC.getFeatureInfo((FeatureTypes) iI).getTextKeyWide()));
-		}
-		/*if (kPromotion.getFeatureMovementCostModifier((FeatureTypes)iI) != 0)
-		{
-			szBuffer.append(pcNewline);
-			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FEATURE_MOVEMENT_COST_MODIFIER_TEXT", GC.getFeatureInfo((FeatureTypes)iI).getTextKeyWide()));
-		}*/
-	}
 
 	if (kPromotion.getVisibilityChange() != 0)
 	{
@@ -5321,35 +5231,7 @@ void CvGameTextMgr::parsePromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FASTER_EXPERIENCE_TEXT", kPromotion.getExperiencePercent()));
 	}
 
-	for (iI = 0; iI < GC.getNumTerrainInfos(); ++iI)
-	{
-		if (kPromotion.getTerrainAttackPercent(iI) != 0)
-		{
-			szBuffer.append(pcNewline);
-			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_ATTACK_TEXT", kPromotion.getTerrainAttackPercent(iI), GC.getTerrainInfo((TerrainTypes) iI).getTextKeyWide()));
-		}
-
-		if (kPromotion.getTerrainDefensePercent(iI) != 0)
-		{
-			szBuffer.append(pcNewline);
-			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_DEFENSE_TEXT", kPromotion.getTerrainDefensePercent(iI), GC.getTerrainInfo((TerrainTypes) iI).getTextKeyWide()));
-		}
-	}
-
-	for (iI = 0; iI < GC.getNumFeatureInfos(); ++iI)
-	{
-		if (kPromotion.getFeatureAttackPercent(iI) != 0)
-		{
-			szBuffer.append(pcNewline);
-			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_ATTACK_TEXT", kPromotion.getFeatureAttackPercent(iI), GC.getFeatureInfo((FeatureTypes) iI).getTextKeyWide()));
-		}
-
-		if (kPromotion.getFeatureDefensePercent(iI) != 0)
-		{
-			szBuffer.append(pcNewline);
-			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_DEFENSE_TEXT", kPromotion.getFeatureDefensePercent(iI), GC.getFeatureInfo((FeatureTypes) iI).getTextKeyWide()));
-		}
-	}
+	CvGroundHelp::append(szBuffer, kPromotion, pcNewline); // Menfolk
 
 	for (iI = 0; iI < GC.getNumUnitClassInfos(); ++iI)
 	{

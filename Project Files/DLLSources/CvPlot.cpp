@@ -29,6 +29,7 @@
 #include "CvDLLPythonIFaceBase.h"
 #include "CvGameTextMgr.h"
 #include "EXE/EXE_Plot.h"
+#include "CvTactics.h" // Menfolk
 #include "CvHardship.h" // Menfolk
 #include "CvOutpost.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
@@ -10428,6 +10429,16 @@ const char* CvPlot::getResourceLayerIcon(ResourceLayerOptions eOption, CvWString
 	switch (eOption)
 	{
 	case RESOURCE_LAYER_RESOURCES:
+		{ // Menfolk: the tactics of the units
+			bool bEnemy = false;
+			szIcon = CvTactics::getMapIcon(*this, szHelp, bEnemy);
+			if (szIcon != NULL)
+			{
+				eVisibilityFlag = VISIBLE_ONSCREEN_ONLY;
+				eColor = (ColorTypes) GC.getInfoTypeForString(bEnemy ? "COLOR_RED" : "COLOR_LIGHT_GREY");
+				break;
+			}
+		}
 		if (isRevealed(GC.getGameINLINE().getActiveTeam(), true))
 		{
 			BonusTypes eBonus = getBonusType();

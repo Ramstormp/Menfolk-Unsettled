@@ -13481,6 +13481,10 @@ void CvUnit::jumpTo(Coordinates toCoord, bool bGroup, bool bUpdate, bool bShow, 
 	if (pOldPlot != NULL && pNewPlot != NULL)
 	{
 		CvTactics::onMoved(*this); // Menfolk
+		if (getTacticPhase() > 0 && (getTeam() == GC.getGameINLINE().getActiveTeam() || plot()->isActiveVisible(false)))
+		{
+			gDLL->getInterfaceIFace()->setDirty(GlobeLayer_DIRTY_BIT, true); // its icon goes with it
+		}
 	}
 
 	// report event to Python, along with some other key state
@@ -13926,6 +13930,10 @@ void CvUnit::setTactic(int iTactic, int iPhase) // Menfolk
 		m_iTactic = iTactic;
 		m_iTacticPhase = iPhase;
 		setInfoBarDirty(true);
+		if (plot() != NULL && plot()->isActiveVisible(false))
+		{
+			gDLL->getInterfaceIFace()->setDirty(GlobeLayer_DIRTY_BIT, true);
+		}
 		if (IsSelected())
 		{
 			gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);

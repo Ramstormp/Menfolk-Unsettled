@@ -4575,8 +4575,90 @@ class CvMainInterface:
 		iFeet = TOWN_FEET.get(szArt[szArt.rfind("/") + 1:], 92)
 		return BUILDING_GRID[iSpecial][1] + CITY_TITLE_BAR_HEIGHT + BUILDING_GRID[iSpecial][3] * iFeet / 100
 
+	# Menfolk: the tactic of the selected units and its phase, in a box of its own above the strength bar
+	def updateTacticPane(self):
+		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
+		for szName in ("TacticPane", "TacticPaneIcon", "TacticPaneName", "TacticPanePhase"):
+			screen.hide(szName)
+		pUnit = CyInterface().getHeadSelectedUnit()
+		if not pUnit or CyInterface().getHeadSelectedCity() or CyInterface().isCityScreenUp() or CyEngine().isGlobeviewUp() or CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_SHOW:
+			return
+
+		# (picture, name of the phase, phase, number of phases) of each unit
+		lTactics = []
+		for i in range(max(1, CyInterface().getLengthSelectionList())):
+			pLoopUnit = CyInterface().getSelectionUnit(i)
+			if not pLoopUnit:
+				pLoopUnit = pUnit
+			tTactic = self.readTactic(pLoopUnit)
+			if not tTactic in lTactics:
+				lTactics.append(tTactic)
+
+		szButton, szPhase, iPhase, iPhases = lTactics[0]
+		iCommand = -1
+		bCanChoose = False
+		for i in range(gc.getNumCommandInfos()):
+			if gc.getCommandInfo(i).getType().startswith("COMMAND_TACTIC_"):
+				if szButton and gc.getCommandInfo(i).getButton() == szButton:
+					iCommand = i
+				elif not szButton and not bCanChoose:
+					bCanChoose = pUnit.canDoCommand(i, -1, -1, True)
+
+		if len(lTactics) > 1:
+			szButton = ""
+			szTitle = localText.getText("TXT_KEY_MENFOLK_TACTIC_SEVERAL", ())
+			szText = localText.getText("TXT_KEY_MENFOLK_TACTIC_SEVERAL_HELP", ())
+		elif szButton:
+			szTitle = szPhase
+			if iCommand >= 0:
+				szTitle = gc.getCommandInfo(iCommand).getDescription()
+			if iPhase > 0:
+				szText = localText.getText("TXT_KEY_MENFOLK_TACTIC_STEP", (iPhase, iPhases, szPhase))
+			else:
+				szText = localText.getText("TXT_KEY_MENFOLK_TACTIC_REST", ())
+		elif bCanChoose:
+			szTitle = localText.getText("TXT_KEY_MENFOLK_TACTIC_NONE", ())
+			szText = localText.getText("TXT_KEY_MENFOLK_TACTIC_NONE_HELP", ())
+		else:
+			return
+
+		iWidth = UNIT_HEALTH_BAR_WIDTH + 6
+		iHeight = 48
+		iX = screen.getXResolution() - iWidth - 7
+		iY = screen.getYResolution() - LOWER_RIGHT_CORNER_BACKGROUND_HEIGHT - STACK_BAR_HEIGHT - iHeight - 4
+		iText = iX + 10
+		screen.addPanel("TacticPane", u"", u"", True, False, iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_HUD_HELP, WidgetTypes.WIDGET_HELP_SELECTED, -1, -1)
+		if szButton:
+			screen.addDDSGFC("TacticPaneIcon", szButton, iX + 7, iY + 6, 36, 36, WidgetTypes.WIDGET_HELP_SELECTED, -1, -1)
+			screen.show("TacticPaneIcon")
+			iText = iX + 50
+		screen.setText("TacticPaneName", "Background", u"<font=2b><color=255,230,160>" + szTitle + u"</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iText, iY + 6, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_SELECTED, -1, -1)
+		screen.setText("TacticPanePhase", "Background", u"<font=2>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, iText, iY + 24, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_SELECTED, -1, -1)
+		screen.show("TacticPane")
+		screen.show("TacticPaneName")
+		screen.show("TacticPanePhase")
+
+	# "<img=picture size=16></img> Form up (1/5)", as the DLL writes it; without the numbers in times of peace
+	def readTactic(self, pUnit):
+		szText = pUnit.getTacticText()
+		iStart = szText.find(u"<img=")
+		iEnd = szText.find(u" size=")
+		iClose = szText.find(u"</img>")
+		if iStart < 0 or iEnd < 0 or iClose < 0:
+			return ("", u"", 0, 0)
+		szButton = str(szText[iStart + 5:iEnd])
+		szPhase = szText[iClose + 6:].strip()
+		iOpen = szPhase.rfind(u"(")
+		if iOpen > 0 and szPhase.endswith(u")"):
+			lNumbers = szPhase[iOpen + 1:-1].split(u"/")
+			if len(lNumbers) == 2 and lNumbers[0].isdigit() and lNumbers[1].isdigit():
+				return (szButton, szPhase[:iOpen].strip(), int(lNumbers[0]), int(lNumbers[1]))
+		return (szButton, szPhase, 0, 0)
+
 	# Will update the info pane strings
 	def updateInfoPaneStrings( self ):
+
+		self.updateTacticPane() # Menfolk
 
 		iRow = 0
 		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
@@ -4787,12 +4869,6 @@ class CvMainInterface:
 					screen.setTableText("SelectedUnitText", 1, iRow, szRightBuffer, "", WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY )
 					screen.show("SelectedUnitText")
 					screen.show("SelectedUnitPanel")
-
-					# Menfolk: the tactic
-					szTactic = pHeadSelectedUnit.getTacticText()
-					if szTactic:
-						iRow = screen.appendTableRow("SelectedUnitText")
-						screen.setTableText("SelectedUnitText", 0, iRow, szTactic, "", WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 
 					szLeftBuffer = ""
 					iMaxWidthPromotions = LOWER_RIGHT_CORNER_BACKGROUND_WIDTH * 105 / 100 - self.SELECTION_PALEL_LEFT_COLUMN_WIDTH

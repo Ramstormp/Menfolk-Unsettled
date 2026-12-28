@@ -27,6 +27,7 @@ public:
 	static int getCommandTactic(CommandTypes eCommand); // NO_TACTIC for the command that ends a tactic
 	static bool isTacticCommand(CommandTypes eCommand);
 	static const char* getButton(int iTactic);
+	static const char* getMapIcon(const CvPlot& kPlot, CvWStringBuffer& szHelp, bool& bEnemy); // above the plot, with the number of the phase; or NULL
 
 	static void doPlayerTurn(PlayerTypes ePlayer);
 	static void doTurn(CvUnit& kUnit);
