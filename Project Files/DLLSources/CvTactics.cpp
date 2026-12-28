@@ -9,6 +9,7 @@
 #include <fstream>
 #include <sstream>
 #include <algorithm>
+#include <set>
 
 // (not every unit combat is known by name when the DLL is compiled)
 enum BranchTypes
@@ -890,7 +891,7 @@ void CvTactics::doTurn(CvUnit& kUnit)
 	{
 		iPhase = 1;
 	}
-	else if (kUnit.hasMoved())
+	else if (kUnit.hasMarchedOrFought())
 	{
 		if (!kUnit.isMadeAttack() && (iPhase < aTactics[iTactic].iMarchPhases || aTactics[iTactic].iMarchPhases == PHASES))
 		{
@@ -905,7 +906,7 @@ void CvTactics::doTurn(CvUnit& kUnit)
 	{
 		iPhase = getNextPhase(iTactic, iPhase);
 	}
-	if (!kUnit.hasMoved() && kUnit.isHurt() && aTactics[iTactic].aPhases[iPhase - 1].bHeal)
+	if (!kUnit.hasMarchedOrFought() && kUnit.isHurt() && aTactics[iTactic].aPhases[iPhase - 1].bHeal)
 	{
 		kUnit.changeDamage(-kRules.iHealPercent * kUnit.maxHitPoints() / 100, NULL);
 	}
@@ -1289,6 +1290,29 @@ static CvWString getEffects(int iTactic, int iPhase, int iStrength)
 	return szEffects.empty() ? gDLL->getText("TXT_KEY_MENFOLK_TACTIC_FX_NONE") : szEffects;
 }
 
+static void appendGrowth(CvWStringBuffer& szBuffer, int iTactic)
+{
+	const TacticInfo& kTactic = aTactics[iTactic];
+	const int PHASES = CvTactics::PHASES;
+	szBuffer.append(NEWLINE);
+	if (kTactic.bRiding)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_RULE_MOVING", PHASES));
+	}
+	else if (kTactic.iMarchPhases >= PHASES)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_RULE_EITHER"));
+	}
+	else if (kTactic.iMarchPhases > 1)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_RULE_MARCH", PHASES, kTactic.iMarchPhases));
+	}
+	else
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_RULE_STANDING", PHASES));
+	}
+}
+
 static CvWString getOutmaneuvered(int iTactic)
 {
 	CvWString szList;
@@ -1328,6 +1352,37 @@ static void appendRelations(CvWStringBuffer& szBuffer, int iTactic)
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_BEATEN_BY", szStronger.GetCString()));
+	}
+}
+
+static void appendGrowth(CvWStringBuffer& szBuffer, int iTactic); // how it gathers strength
+
+void CvTactics::appendPaneHelp(CvWStringBuffer& szBuffer)
+{
+	std::set<std::pair<int, int> > aDone;
+	bool bAny = false;
+	CLLNode<IDInfo>* pNode = gDLL->getInterfaceIFace()->headSelectionListNode();
+	while (pNode != NULL)
+	{
+		const CvUnit* const pUnit = ::getUnit(pNode->m_data);
+		pNode = gDLL->getInterfaceIFace()->nextSelectionListNode(pNode);
+		if (pUnit == NULL || !isTactic(pUnit->getTactic()) || !aDone.insert(std::make_pair(pUnit->getTactic(), pUnit->getTacticPhase())).second)
+		{
+			continue;
+		}
+		if (bAny)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(NEWLINE);
+		}
+		bAny = true;
+		szBuffer.append(pUnit->getName());
+		appendUnitHelp(szBuffer, *pUnit);
+		appendGrowth(szBuffer, pUnit->getTactic());
+	}
+	if (!bAny)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_NONE_HELP"));
 	}
 }
 
@@ -1448,19 +1503,7 @@ void CvTactics::appendCommandHelp(CvWStringBuffer& szBuffer, CommandTypes eComma
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_LIST", iPhase, getPhaseName(iTactic, iPhase).GetCString(), getEffects(iTactic, iPhase, 100).GetCString()));
 	}
-	szBuffer.append(NEWLINE);
-	if (kTactic.bRiding)
-	{
-		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_RULE_MOVING", PHASES + 0));
-	}
-	else if (kTactic.iMarchPhases > 1)
-	{
-		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_RULE_MARCH", PHASES + 0, kTactic.iMarchPhases));
-	}
-	else
-	{
-		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_RULE_STANDING", PHASES + 0));
-	}
+	appendGrowth(szBuffer, iTactic);
 	if (kTactic.iLoopPhase < PHASES)
 	{
 		szBuffer.append(NEWLINE);

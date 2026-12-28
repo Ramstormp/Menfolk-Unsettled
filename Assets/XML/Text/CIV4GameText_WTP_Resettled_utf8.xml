@@ -1869,7 +1869,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_STANDING</Tag>
-		<English>[ICON_BULLET]Gathers strength while holding ground</English>
+		<English>[ICON_BULLET]Advances one phase each turn, only while the men stand still. An attack returns them to phase 1</English>
 		<Portuguese>[ICON_BULLET]Aumenta sozinho parado, até a fase %d1. Mover ou atacar recomeça.</Portuguese>
 		<French>[ICON_BULLET]Progresse seul à l'arrêt, jusqu'à la phase %d1. Bouger ou attaquer remet au début.</French>
 		<German>[ICON_BULLET]Baut sich im Stehen von selbst auf, bis Phase %d1. Bewegung oder Angriff beginnt von vorn.</German>
@@ -1880,7 +1880,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_MARCH</Tag>
-		<English>[ICON_BULLET]Gathers strength, at first even on the march</English>
+		<English>[ICON_BULLET]Advances one phase each turn: up to phase %d2 also on the march, beyond it only while the men stand still. An attack returns them to phase 1</English>
 		<Portuguese>[ICON_BULLET]Aumenta sozinho, até a fase %d1. Até a fase %d2, também em movimento. Atacar recomeça.</Portuguese>
 		<French>[ICON_BULLET]Progresse seul, jusqu'à la phase %d1. Jusqu'à la phase %d2, aussi en marche. Attaquer remet au début.</French>
 		<German>[ICON_BULLET]Baut sich von selbst auf, bis Phase %d1. Bis Phase %d2 auch auf dem Marsch. Ein Angriff beginnt von vorn.</German>
@@ -1891,7 +1891,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_MOVING</Tag>
-		<English>[ICON_BULLET]Gathers strength on the move</English>
+		<English>[ICON_BULLET]Advances one phase each turn on the move; a turn of standing still costs one. An attack returns them to phase 1</English>
 		<Portuguese>[ICON_BULLET]Aumenta ao se mover, até a fase %d1; ficar parado custa uma fase. Atacar recomeça.</Portuguese>
 		<French>[ICON_BULLET]Progresse en se déplaçant, jusqu'à la phase %d1 ; rester immobile coûte une phase. Attaquer remet au début.</French>
 		<German>[ICON_BULLET]Baut sich durch Bewegung auf, bis Phase %d1; Stillstand kostet eine Phase. Ein Angriff beginnt von vorn.</German>
@@ -2482,6 +2482,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_LIST</Tag>
 		<English>%d1. [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT]: %s3</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_EITHER</Tag>
+		<English>[ICON_BULLET]Advances one phase each turn, on the march as well as standing still. An attack returns the men to phase 1</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_LOOP</Tag>

@@ -520,6 +520,19 @@ void CvMap::updateCenterUnit()
 	PROFILE_FUNC();
 	int iRange = -1;
 
+	// Menfolk: the tactic shown above a plot is that of the selected unit
+	static IDInfo s_kLastHead;
+	const CvUnit* const pHead = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
+	const IDInfo kHead = pHead != NULL ? pHead->getIDInfo() : IDInfo();
+	if (kHead != s_kLastHead)
+	{
+		s_kLastHead = kHead;
+		if (pHead != NULL && pHead->getTacticPhase() > 0 && pHead->plot() != NULL && pHead->plot()->getNumUnits() > 1)
+		{
+			gDLL->getInterfaceIFace()->setDirty(GlobeLayer_DIRTY_BIT, true);
+		}
+	}
+
 	CLLNode<IDInfo>* pSelectionNode = gDLL->getInterfaceIFace()->headSelectionListNode();
 	while (pSelectionNode)
 	{

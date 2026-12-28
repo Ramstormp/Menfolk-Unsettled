@@ -173,6 +173,7 @@ enum SavegameVariableTypes
 	UnitSave_PorterCity, // Menfolk
 	UnitSave_FieldMap, // Menfolk
 	UnitSave_Moored, // Menfolk
+	UnitSave_Marched, // Menfolk
 
 	NUM_SAVE_ENUM_VALUES,
 };
@@ -222,6 +223,7 @@ const char* getSavedEnumNameUnit(SavegameVariableTypes eType)
 	case UnitSave_UnpaidTurns: return "UnitSave_UnpaidTurns"; // Menfolk
 	case UnitSave_TacticPhase: return "UnitSave_TacticPhase"; // Menfolk
 	case UnitSave_Moored: return "UnitSave_Moored"; // Menfolk
+	case UnitSave_Marched: return "UnitSave_Marched"; // Menfolk
 	case UnitSave_LoadedTurn: return "UnitSave_LoadedTurn"; // Menfolk
 	case UnitSave_LoadedWeight: return "UnitSave_LoadedWeight"; // Menfolk
 	case UnitSave_LoadedBulk: return "UnitSave_LoadedBulk"; // Menfolk
@@ -320,6 +322,7 @@ void CvUnit::resetSavedData(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool b
 	m_iTactic = -1; // Menfolk
 	m_iTacticPhase = 0; // Menfolk
 	m_bMoored = false; // Menfolk
+	m_bMarched = false; // Menfolk
 	m_iHullWear = 0; // Menfolk
 	m_iHeritage = -1; // Menfolk
 	m_iCharacter = -1; // Menfolk
@@ -455,6 +458,7 @@ void CvUnit::read(CvSavegameReader reader)
 		case UnitSave_UnpaidTurns: reader.Read(m_iUnpaidTurns); break; // Menfolk
 		case UnitSave_TacticPhase: reader.Read(m_iTacticPhase); break; // Menfolk
 		case UnitSave_Moored: reader.Read(m_bMoored); break; // Menfolk
+		case UnitSave_Marched: reader.Read(m_bMarched); break; // Menfolk
 		case UnitSave_LoadedTurn: reader.Read(m_iLoadedTurn); break; // Menfolk
 		case UnitSave_LoadedWeight: reader.Read(m_iLoadedWeight); break; // Menfolk
 		case UnitSave_LoadedBulk: reader.Read(m_iLoadedBulk); break; // Menfolk
@@ -574,6 +578,7 @@ void CvUnit::write(CvSavegameWriter writer)
 	writer.Write(UnitSave_Tactic, m_iTactic, -1); // Menfolk
 	writer.Write(UnitSave_TacticPhase, m_iTacticPhase, 0); // Menfolk
 	writer.Write(UnitSave_Moored, m_bMoored, false); // Menfolk
+	writer.Write(UnitSave_Marched, m_bMarched, false); // Menfolk
 	writer.Write(UnitSave_HullWear, m_iHullWear, 0); // Menfolk
 	writer.Write(UnitSave_Character, m_iCharacter, -1); // Menfolk
 	writer.Write(UnitSave_Calling, m_iCalling, 0); // Menfolk

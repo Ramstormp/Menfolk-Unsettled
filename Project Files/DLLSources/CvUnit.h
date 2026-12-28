@@ -265,6 +265,7 @@ public:
 	int getHealGoldTotal(const CvPlot* pPlot) const;
 	int getPromotionGoldCost() const;
 	bool canPayPromotion() const; // Menfolk
+	bool hasMarchedOrFought() const { return m_bMarched || m_bMadeAttack; } // Menfolk: this turn
 	// Menfolk: orders for the ships and wagons on the city screen
 	enum CityOrderTypes { CITY_ORDER_UNLOAD, CITY_ORDER_GOTO, CITY_ORDER_AUTOMATE, CITY_ORDER_EUROPE, CITY_ORDER_AFRICA, CITY_ORDER_PORT_ROYAL, CITY_ORDER_OVERHAUL, NUM_CITY_ORDERS };
 	enum CityOrderStates { CITY_ORDER_HIDDEN, CITY_ORDER_POSSIBLE, CITY_ORDER_ACTIVE, CITY_ORDER_DISABLED };
@@ -1047,6 +1048,7 @@ protected:
 	int m_iTactic; // Menfolk: CvTactics::TacticTypes
 	int m_iTacticPhase; // Menfolk
 	bool m_bMoored; // Menfolk: at anchor off a village, yet awake and ready for orders; over as soon as she moves
+	bool m_bMarched; // Menfolk: has changed its plot this turn (hasMoved() is also true while movement points are owed from the last one)
 	int m_iHullWear; // Menfolk: tenths of a percent
 	int m_iDisease; // Menfolk: CvHardship::DiseaseStates
 	int m_iDiseaseTurns; // Menfolk

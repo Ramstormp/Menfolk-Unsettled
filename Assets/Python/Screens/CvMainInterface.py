@@ -4627,13 +4627,13 @@ class CvMainInterface:
 		iX = screen.getXResolution() - iWidth - 7
 		iY = screen.getYResolution() - LOWER_RIGHT_CORNER_BACKGROUND_HEIGHT - STACK_BAR_HEIGHT - iHeight - 4
 		iText = iX + 10
-		screen.addPanel("TacticPane", u"", u"", True, False, iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_HUD_HELP, WidgetTypes.WIDGET_HELP_SELECTED, -1, -1)
+		screen.addPanel("TacticPane", u"", u"", True, False, iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_HUD_HELP, WidgetTypes.WIDGET_HELP_SELECTED, -2, -1)
 		if szButton:
-			screen.addDDSGFC("TacticPaneIcon", szButton, iX + 7, iY + 6, 36, 36, WidgetTypes.WIDGET_HELP_SELECTED, -1, -1)
+			screen.addDDSGFC("TacticPaneIcon", szButton, iX + 7, iY + 6, 36, 36, WidgetTypes.WIDGET_HELP_SELECTED, -2, -1)
 			screen.show("TacticPaneIcon")
 			iText = iX + 50
-		screen.setText("TacticPaneName", "Background", u"<font=2b><color=255,230,160>" + szTitle + u"</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iText, iY + 6, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_SELECTED, -1, -1)
-		screen.setText("TacticPanePhase", "Background", u"<font=2>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, iText, iY + 24, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_SELECTED, -1, -1)
+		screen.setText("TacticPaneName", "Background", u"<font=2b><color=255,230,160>" + szTitle + u"</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iText, iY + 6, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_SELECTED, -2, -1)
+		screen.setText("TacticPanePhase", "Background", u"<font=2>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, iText, iY + 24, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_SELECTED, -2, -1)
 		screen.show("TacticPane")
 		screen.show("TacticPaneName")
 		screen.show("TacticPanePhase")

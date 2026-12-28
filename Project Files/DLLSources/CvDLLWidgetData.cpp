@@ -3825,6 +3825,12 @@ void CvDLLWidgetData::parseSelectedHelp(const CvWidgetDataStruct &widgetDataStru
 	CvUnit* pHeadSelectedUnit;
 	OrderData* pOrder;
 
+	if (widgetDataStruct.m_iData1 == -2) // Menfolk: the box with the tactic
+	{
+		CvTactics::appendPaneHelp(szBuffer);
+		return;
+	}
+
 	pHeadSelectedCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
 	pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
 

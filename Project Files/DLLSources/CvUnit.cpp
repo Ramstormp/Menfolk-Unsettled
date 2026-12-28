@@ -1467,6 +1467,7 @@ void CvUnit::doTurn()
 	}
 
 	setMadeAttack(false);
+	m_bMarched = false; // Menfolk
 
 	if (USE_CLASSIC_MOVEMENT_SYSTEM)
 	{
@@ -8628,7 +8629,7 @@ void CvUnit::doHeal()
 	// Ramstormp, PTSD, Healing Cost - start
 	if (isHuman())
 	{
-		GET_PLAYER(getOwnerINLINE()).changeGold(-getHealCost());
+		GET_PLAYER(getOwnerINLINE()).changeGold(-std::min(getHealCost(), std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()))); // Menfolk: no debts
 	}
 	// Ramstormp - end
 }
@@ -13507,6 +13508,7 @@ void CvUnit::jumpTo(Coordinates toCoord, bool bGroup, bool bUpdate, bool bShow, 
 
 	if (pOldPlot != NULL && pNewPlot != NULL)
 	{
+		m_bMarched = true;
 		CvTactics::onMoved(*this); // Menfolk
 		if (getTacticPhase() > 0 && (getTeam() == GC.getGameINLINE().getActiveTeam() || plot()->isActiveVisible(false)))
 		{

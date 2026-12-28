@@ -41,6 +41,7 @@ public:
 	static int getEscapeChance(const CvUnit& kAttacker, const CvUnit& kDefender);
 	static void afterCombat(CvUnit& kAttacker, CvUnit& kDefender);
 
+	static void appendPaneHelp(CvWStringBuffer& szBuffer); // of the selected units
 	static void appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit);
 	static void appendCombatHelp(CvWStringBuffer& szBuffer, const CvUnit& kAttacker, const CvUnit& kDefender);
 	static void appendCommandHelp(CvWStringBuffer& szBuffer, CommandTypes eCommand);
