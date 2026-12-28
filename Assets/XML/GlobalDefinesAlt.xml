@@ -1986,6 +1986,11 @@
 		<DefineName>MENFOLK_ROADS_CAN_BE_REMOVED</DefineName>
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
+	<!-- Menfolk: how many plots off a beaten ship may slip away -->
+	<Define>
+		<DefineName>MENFOLK_SHIP_ESCAPE_PLOTS</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>MENFOLK_SHIP_SINK_CHANCE</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>

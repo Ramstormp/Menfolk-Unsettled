@@ -406,7 +406,8 @@ public:
 	int getEvasionProbability(const CvUnit& kAttacker) const;
 	CvCity* getEvasionCity() const;
 	bool surviveDefeatAtSea(CvUnit& kWinner); // Menfolk
-	CvCity* getNearestPort() const; // Menfolk
+	CvPlot* getShipEscapePlot(const CvUnit& kWinner) const; // Menfolk
+	void escapeAtSea(const CvUnit& kWinner); // Menfolk
 	void loseGoodsTo(CvUnit& kWinner); // Menfolk
 
 	int cityAttackModifier() const;
@@ -617,6 +618,7 @@ public:
 	bool isDrawnIn() const; // Menfolk: is drawn close to that village
 	bool isInVillageHarbour() const; // Menfolk: a ship inside a village
 	CvCity* getTradeCity() const; // Menfolk: the city it is in, or the village off which our ship lies at anchor. NULL = none
+	void leaveVillageHarbour(); // Menfolk
 	bool canDropAnchor() const; // Menfolk
 	void dropAnchor(); // Menfolk
 	bool isDrawnOut() const; // Menfolk: is drawn half out of that village, to the water

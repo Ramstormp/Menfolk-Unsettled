@@ -1127,6 +1127,63 @@ bool CvUnit::isInVillageHarbour() const
 	return getDomainType() == DOMAIN_SEA && plot() != NULL && plot()->isCity() && GET_PLAYER(plot()->getOwnerINLINE()).isNative();
 }
 
+// at the end of the turn the ships of the computer players come out of the villages and lie on the water beside them, in sight of everybody
+void CvUnit::leaveVillageHarbour()
+{
+	if (!isInVillageHarbour() || isNative() || isCargo() || isFighting() || getGroup() == NULL || !isGroupHead())
+	{
+		return;
+	}
+	std::vector<IDInfo> aShips;
+	for (CLLNode<IDInfo>* pNode = getGroup()->headUnitNode(); pNode != NULL; pNode = getGroup()->nextUnitNode(pNode))
+	{
+		aShips.push_back(pNode->m_data);
+	}
+	CvPlot* pBestPlot = NULL;
+	int iFewestEnemies = MAX_INT;
+	for (DirectionTypes eDirection = FIRST_DIRECTION; eDirection < NUM_DIRECTION_TYPES; ++eDirection)
+	{
+		CvPlot* const pPlot = plotDirection(getX_INLINE(), getY_INLINE(), eDirection);
+		if (pPlot == NULL || !pPlot->isWater() || pPlot->isCity() || pPlot->getNumVisibleEnemyDefenders(this) > 0)
+		{
+			continue;
+		}
+		bool bAll = true;
+		for (uint i = 0; i < aShips.size() && bAll; ++i)
+		{
+			const CvUnit* const pShip = ::getUnit(aShips[i]);
+			bAll = pShip != NULL && pShip->getDomainType() == DOMAIN_SEA && !pShip->isFighting() && pShip->canMoveInto(*pPlot);
+		}
+		if (!bAll)
+		{
+			continue;
+		}
+		int iEnemies = 0;
+		for (DirectionTypes eBeside = FIRST_DIRECTION; eBeside < NUM_DIRECTION_TYPES; ++eBeside)
+		{
+			const CvPlot* const pBeside = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), eBeside);
+			iEnemies += pBeside != NULL && pBeside->isWater() ? pBeside->getNumVisibleEnemyDefenders(this) : 0;
+		}
+		if (iEnemies < iFewestEnemies)
+		{
+			iFewestEnemies = iEnemies;
+			pBestPlot = pPlot;
+		}
+	}
+	if (pBestPlot == NULL)
+	{
+		return;
+	}
+	for (uint i = 0; i < aShips.size(); ++i)
+	{
+		CvUnit* const pShip = ::getUnit(aShips[i]);
+		if (pShip != NULL)
+		{
+			pShip->jumpTo(pBestPlot, true);
+		}
+	}
+}
+
 // ships of a human do not enter villages: they trade from the water beside them
 CvCity* CvUnit::getTradeCity() const
 {
@@ -1579,7 +1636,14 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 			FAssert(pCity != NULL);
 			if (pCity != NULL)
 			{
-				pDefender->setPostCombatPlot(pCity->coord());
+				if (pDefender->getDomainType() == DOMAIN_SEA)
+				{
+					pDefender->escapeAtSea(*this); // Menfolk: not into the port
+				}
+				else
+				{
+					pDefender->setPostCombatPlot(pCity->coord());
+				}
 				bCombatEndedUnresolved = false;
 				break;
 			}
@@ -2546,7 +2610,7 @@ void CvUnit::updateCombat(bool bQuick)
 			}
 			// PatchMod: Achievements END
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_ESCAPED", getNameOrProfessionKey(), pDefender->getNameOrProfessionKey());
+			szBuffer = gDLL->getText(pDefender->getDomainType() == DOMAIN_SEA ? "TXT_KEY_MENFOLK_SHIP_SLIPPED_AWAY" : "TXT_KEY_MISC_YOU_UNIT_ESCAPED", getNameOrProfessionKey(), pDefender->getNameOrProfessionKey());
 			gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, COLOR_WHITE, pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			CvCity* pCity = pDefender->plot()->getPlotCity();
 			if (pCity != NULL)
@@ -2637,7 +2701,7 @@ void CvUnit::updateCombat(bool bQuick)
 				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_ESCAPED", getNameOrProfessionKey(), pDefender->getNameOrProfessionKey(), pCity->getNameKey());
 				gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, COLOR_GREEN, pCity->getX_INLINE(), pCity->getY_INLINE());
 			}
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_ESCAPED", pDefender->getNameOrProfessionKey(), getNameOrProfessionKey());
+			szBuffer = gDLL->getText(getDomainType() == DOMAIN_SEA ? "TXT_KEY_MENFOLK_SHIP_SLIPPED_AWAY" : "TXT_KEY_MISC_YOU_UNIT_ESCAPED", pDefender->getNameOrProfessionKey(), getNameOrProfessionKey());
 			gDLL->UI().addPlayerMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, COLOR_WHITE, pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			// WTP, ray, fix for Human Unit not stopping automation after attacked - START
@@ -4517,7 +4581,9 @@ bool CvUnit::canMoveInto(CvPlot const& kPlot, bool bAttack, bool bDeclareWar, bo
 	// R&R, ray, changes to Wild Animals - END
 
 	// Menfolk: the ships of a human lie off a village and do not enter it (those that trade by themselves still do)
-	if (!bAttack && getDomainType() == DOMAIN_SEA && kPlot.isCity() && isHuman() && !isAutomated() && kPlot.getPlotCity()->isNative())
+	// (pirates do not find shelter there either; the ships of other nations call to trade, but do not stay: see leaveVillageHarbour)
+	if (!bAttack && getDomainType() == DOMAIN_SEA && kPlot.isCity() && !isNative() && (isHuman() ? !isAutomated() : (isBarbarian() || getUnitInfo().isHiddenNationality()))
+		&& kPlot.getPlotCity()->isNative())
 	{
 		return false;
 	}
@@ -12098,7 +12164,7 @@ int CvUnit::getEvasionProbability(const CvUnit& kAttacker) const
 	return 100 * maxMoves() / std::max(1, maxMoves() + kAttacker.maxMoves());
 }
 
-// Menfolk: called when this ship would sink. True: it gets away as a wreck, to the nearest port of its owner, and the winner has its goods
+// Menfolk: called when this ship would sink. True: it gets away as a wreck, a few plots off (see getShipEscapePlot), and the winner has its goods
 bool CvUnit::surviveDefeatAtSea(CvUnit& kWinner)
 {
 	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
@@ -12119,14 +12185,7 @@ bool CvUnit::surviveDefeatAtSea(CvUnit& kWinner)
 	const int iHealthLeft = 10;
 	setDamage(std::max(getDamage(), maxHitPoints() * (100 - iHealthLeft) / 100));
 
-	CvCity* pPort = getNearestPort();
-	if (pPort != NULL)
-	{
-		setPostCombatPlot(pPort->coord());
-	}
-
-	const CvWString szBuffer = gDLL->getText("TXT_KEY_MENFOLK_SHIP_SURVIVED", getNameKey(), kWinner.getNameKey());
-	gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, getButton(), COLOR_RED, getX_INLINE(), getY_INLINE(), true, true);
+	escapeAtSea(kWinner);
 	return true;
 }
 
@@ -12182,26 +12241,70 @@ void CvUnit::loseGoodsTo(CvUnit& kWinner)
 	}
 }
 
-CvCity* CvUnit::getNearestPort() const
+// Menfolk: a beaten ship slips away a few plots over the water, away from the winner, and lies there until it is sailed home (it does not
+// come into a port by itself). NULL: it lies in a port already, or there is no way out; then it stays where it is
+CvPlot* CvUnit::getShipEscapePlot(const CvUnit& kWinner) const
 {
-	CvCity* pBestCity = NULL;
-	int iBestDistance = MAX_INT;
-	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
-	int iLoop;
-	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	const int iMaxSteps = GC.getDefineINT("MENFOLK_SHIP_ESCAPE_PLOTS");
+	if (getDomainType() != DOMAIN_SEA || !isOnMap() || (plot()->isCity() && !isInVillageHarbour()))
 	{
-		if ((pLoopCity->getArea() == getArea() || pLoopCity->plot()->isAdjacentToArea(getArea())) && pLoopCity->plot()->isFriendlyCity(*this, true)
-			&& pLoopCity->plot()->hasDeepWaterCoast())
+		return NULL;
+	}
+
+	std::vector<CvPlot*> apPlots(1, plot());
+	std::vector<int> aiSteps(1, 0);
+	CvPlot* pBestPlot = NULL;
+	int iBestValue = MIN_INT;
+	for (uint i = 0; i < apPlots.size(); ++i)
+	{
+		const CvPlot* pFrom = apPlots[i];
+		const int iSteps = aiSteps[i] + 1;
+		if (iSteps > iMaxSteps)
 		{
-			const int iDistance = ::plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
-			if (iDistance < iBestDistance)
+			break; // (the plots are in the order of their steps)
+		}
+		for (DirectionTypes eDirection = FIRST_DIRECTION; eDirection < NUM_DIRECTION_TYPES; ++eDirection)
+		{
+			CvPlot* pPlot = plotDirection(pFrom->getX_INLINE(), pFrom->getY_INLINE(), eDirection);
+			if (pPlot == NULL || !pPlot->isWater() || std::find(apPlots.begin(), apPlots.end(), pPlot) != apPlots.end()
+				|| pPlot->getNumVisibleEnemyDefenders(this) > 0 || !canMoveInto(*pPlot))
 			{
-				iBestDistance = iDistance;
-				pBestCity = pLoopCity;
+				continue;
+			}
+			apPlots.push_back(pPlot);
+			aiSteps.push_back(iSteps);
+
+			// two to four plots off, farther from the winner than now, and not beside another enemy
+			int iValue = 10 * std::min(3, ::plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), kWinner.getX_INLINE(), kWinner.getY_INLINE()));
+			iValue += iSteps > 1 ? 20 : 0;
+			for (DirectionTypes eBeside = FIRST_DIRECTION; eBeside < NUM_DIRECTION_TYPES; ++eBeside)
+			{
+				const CvPlot* pBeside = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), eBeside);
+				if (pBeside != NULL && pBeside->isWater() && pBeside->getNumVisibleEnemyDefenders(this) > 0)
+				{
+					iValue -= 15;
+				}
+			}
+			iValue += GC.getGameINLINE().getSorenRandNum(10, "Ship slips away");
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBestPlot = pPlot;
 			}
 		}
 	}
-	return pBestCity;
+	return pBestPlot;
+}
+
+void CvUnit::escapeAtSea(const CvUnit& kWinner)
+{
+	const CvPlot* pPlot = getShipEscapePlot(kWinner);
+	if (pPlot != NULL)
+	{
+		setPostCombatPlot(pPlot->coord());
+	}
+	const CvWString szBuffer = gDLL->getText("TXT_KEY_MENFOLK_SHIP_SURVIVED", getNameKey(), kWinner.getNameKey());
+	gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, getButton(), COLOR_RED, (pPlot != NULL ? pPlot : plot())->getX_INLINE(), (pPlot != NULL ? pPlot : plot())->getY_INLINE(), true, true);
 }
 
 CvCity* CvUnit::getEvasionCity() const
@@ -15416,7 +15519,7 @@ void CvUnit::setCombatUnit(CvUnit* pCombatUnit, bool bAttacking)
 			CvPlot* pPlot = getPostCombatPlot();
 			if (pPlot != plot())
 			{
-				if (pPlot->isFriendlyCity(*this, true))
+				if (pPlot->isFriendlyCity(*this, true) || (getDomainType() == DOMAIN_SEA && pPlot->isWater() && canMoveInto(*pPlot)))
 				{
 					jumpTo(pPlot);
 					finishMoves();

@@ -9208,6 +9208,14 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 
 			if (bDoTurn)
 			{
+				if (isAlive() && !isHuman() && !isNative()) // Menfolk
+				{
+					int iLoop;
+					for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+					{
+						pLoopUnit->leaveVillageHarbour();
+					}
+				}
 				if (!GC.getGameINLINE().isMPOption(MPOPTION_SIMULTANEOUS_TURNS))
 				{
 					if (isAlive())

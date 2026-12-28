@@ -1201,7 +1201,12 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 
 			bool bReveal = bSameTeam || (!bHidden && bKnownCity && bNoVariablesHidden);
 
-			if (bReveal)
+			if (bReveal && pUnit->getDomainType() == DOMAIN_SEA)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_UNIT_EVASION_SHORT")); // Menfolk: a beaten ship does not come into the port
+			}
+			else if (bReveal)
 			{
 				if (bShort)
 				{
@@ -6133,7 +6138,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	if (!szTempBuffer.empty())
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_EVASION_BUILDINGS", szTempBuffer.GetCString()));
+		szBuffer.append(gDLL->getText(GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_SEA ? "TXT_KEY_MENFOLK_SHIP_EVASION_BUILDINGS" : "TXT_KEY_UNIT_EVASION_BUILDINGS", szTempBuffer.GetCString()));
 	}
 	if (kUnitInfo.getCityAttackModifier() == kUnitInfo.getCityDefenseModifier())
 	{

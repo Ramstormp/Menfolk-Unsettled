@@ -2121,6 +2121,28 @@
 		<Hungarian>No ship or wagon lies here.</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_SLIPPED_AWAY</Tag>
+		<English>Our %s1_Unit had the better of a %s2_Unit, yet she slipped away.</English>
+		<French>Our %s1_Unit had the better of a %s2_Unit, yet she slipped away.</French>
+		<German>Our %s1_Unit had the better of a %s2_Unit, yet she slipped away.</German>
+		<Italian>Our %s1_Unit had the better of a %s2_Unit, yet she slipped away.</Italian>
+		<Spanish>Our %s1_Unit had the better of a %s2_Unit, yet she slipped away.</Spanish>
+		<Portuguese>Our %s1_Unit had the better of a %s2_Unit, yet she slipped away.</Portuguese>
+		<Russian>Our %s1_Unit had the better of a %s2_Unit, yet she slipped away.</Russian>
+		<Hungarian>Our %s1_Unit had the better of a %s2_Unit, yet she slipped away.</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_SHIP_EVASION_BUILDINGS</Tag>
+		<English>[ICON_BULLET]May slip away after a lost battle, while her nation holds a town with %s1_building_list</English>
+		<French>[ICON_BULLET]May slip away after a lost battle, while her nation holds a town with %s1_building_list</French>
+		<German>[ICON_BULLET]May slip away after a lost battle, while her nation holds a town with %s1_building_list</German>
+		<Italian>[ICON_BULLET]May slip away after a lost battle, while her nation holds a town with %s1_building_list</Italian>
+		<Spanish>[ICON_BULLET]May slip away after a lost battle, while her nation holds a town with %s1_building_list</Spanish>
+		<Portuguese>[ICON_BULLET]May slip away after a lost battle, while her nation holds a town with %s1_building_list</Portuguese>
+		<Russian>[ICON_BULLET]May slip away after a lost battle, while her nation holds a town with %s1_building_list</Russian>
+		<Hungarian>[ICON_BULLET]May slip away after a lost battle, while her nation holds a town with %s1_building_list</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_SURVIVED</Tag>
 		<English>Our %s1_Unit was bested by a %s2_Unit and escaped with great difficulty.</English>
 		<French>Votre %s1_Unit a été battu par un %s2_Unit et s'en est sorti de justesse. Il doit être réparé</French>
