@@ -18,7 +18,7 @@ static CvString getTextColor(ColorTypes eColor)
 {
 	const int aiPlain[3] = { 235, 225, 200 };
 	int aiColor[3] = { aiPlain[0], aiPlain[1], aiPlain[2] };
-	if (eColor >= 0 && eColor < GC.getNumColorInfos())
+	if (static_cast<int>(eColor) >= 0 && static_cast<int>(eColor) < GC.getNumColorInfos())
 	{
 		const NiColorA& kColor = GC.getColorInfo(eColor).getColor();
 		const float afColor[3] = { kColor.r, kColor.g, kColor.b };
