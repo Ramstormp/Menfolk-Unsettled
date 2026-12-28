@@ -2234,7 +2234,7 @@ static void appendActionGoldCost(const CvUnit& kUnit, int iAction, CvWStringBuff
 	}
 	bool bCannotHeal = false;
 	const int iGold = pGroup->getActionGoldCost(iAction, bCannotHeal);
-	const bool bPromotion = GC.getActionInfo(iAction).getCommandType() == COMMAND_PROMOTION;
+	const bool bPromotion = GC.getActionInfo(iAction).getCommandType() == COMMAND_PROMOTION || GC.getActionInfo(iAction).getCommandType() == COMMAND_PROMOTE;
 	if (iGold > 0)
 	{
 		const bool bEnough = GET_PLAYER(kUnit.getOwnerINLINE()).getGold() >= iGold && GC.getGameINLINE().canHandleAction(iAction);
@@ -2941,6 +2941,10 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 
 		if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() != NO_COMMAND)
 		{
+			if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_PROMOTE)
+			{
+				appendActionGoldCost(*pHeadSelectedUnit, widgetDataStruct.m_iData1, szBuffer); // Menfolk
+			}
 			if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_PROMOTION)
 			{
 				GAMETEXT.parsePromotionHelp(szBuffer, ((PromotionTypes)(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandData())));

@@ -4542,6 +4542,24 @@ bool CvDLLButtonPopup::launchPromotionPopup(CvPopup* pPopup, CvPopupInfo &info)
 	}
 
 	gDLL->getInterfaceIFace()->popupSetHeaderString(pPopup, gDLL->getText("TXT_KEY_CHOOSE_PROMOTION"));
+
+	// Menfolk: the care of the wounded, which the promotion brings with it
+	int iGold = 0;
+	for (CLLNode<IDInfo>* pNode = pSelectionGroup->headUnitNode(); pNode != NULL; pNode = pSelectionGroup->nextUnitNode(pNode))
+	{
+		const CvUnit* const pUnit = ::getUnit(pNode->m_data);
+		iGold += pUnit != NULL && pUnit->isPromotionReady() ? std::max(0, pUnit->getPromotionGoldCost()) : 0;
+	}
+	if (iGold > 0)
+	{
+		CvWString szBody = gDLL->getText("TXT_KEY_MENFOLK_PROMOTION_GOLD", iGold);
+		if (kPlayer.getGold() < iGold)
+		{
+			szBody += NEWLINE + gDLL->getText("TXT_KEY_MENFOLK_NOT_ENOUGH_GOLD");
+		}
+		gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szBody);
+	}
+
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_NEVER_MIND"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), GC.getNumPromotionInfos(), WIDGET_GENERAL);
 
 	int iNumPromotions = 0;

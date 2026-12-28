@@ -3327,7 +3327,7 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 			{
 				if (pSelection->isPromotionReady())
 				{
-					return true;
+					return bTestVisible || pSelection->canPayPromotion(); // Menfolk: disabled, with its price, when the gold is lacking
 				}
 			}
 		}
@@ -8902,12 +8902,18 @@ void CvUnit::appendOverhaulHelp(CvWStringBuffer& szBuffer) const
 int CvUnit::getPromotionGoldCost() const
 {
 	const int iDivisor = GC.getDefineINT("PROMOTION_HEALTH_BOOST_DIVISOR");
-	if (iDivisor == 0)
+	if (iDivisor == 0 || !isHurt() || getHealCost() == 0)
 	{
 		return 0;
 	}
-	const int iTurns = healTurns(plot(), getDamage() - getDamage() / iDivisor);
+	const int iTurns = healTurns(plot(), getDamage() - getDamage() / iDivisor - getHullDamage()); // (the hull is another matter)
 	return iTurns == MAX_INT ? -1 : iTurns * getHealCost();
+}
+
+bool CvUnit::canPayPromotion() const
+{
+	const int iGold = getPromotionGoldCost();
+	return iGold == 0 || (iGold > 0 && GET_PLAYER(getOwnerINLINE()).getGold() >= iGold);
 }
 
 // Ramstormp, PTSD, Healing Cost - start
@@ -9936,7 +9942,7 @@ bool CvUnit::canPromote(PromotionTypes ePromotion, int iLeaderUnitId, bool bTest
 		return false;
 	}
 	// Ramstormp, PTSD, Healing Cost - start
-	if (bTestGold && std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()) < (getHealCost() * healTurns(plot())))
+	if (bTestGold && !canPayPromotion()) // Menfolk: exactly what promote() takes
 	{
 		return false;
 	}
@@ -10049,9 +10055,10 @@ void CvUnit::promote(PromotionTypes ePromotion, int iLeaderUnitId)
 		
 		if (GC.getDefineINT("PROMOTION_HEALTH_BOOST_DIVISOR") != 0)
 		{
+			const int iGold = getPromotionGoldCost(); // Menfolk: before the damage changes
 			changeDamage(-(getDamage() / GC.getDefineINT("PROMOTION_HEALTH_BOOST_DIVISOR"))); // Ramstormp, PTSD, less health boost for promoting 'was 2'
 			// Ramstormp, PTSD, Healing Cost - start
-			GET_PLAYER(getOwnerINLINE()).changeGold(-(getHealCost() * healTurns(plot())));
+			GET_PLAYER(getOwnerINLINE()).changeGold(-std::max(0, iGold));
 			// Ramstormp - end
 		}
 	}

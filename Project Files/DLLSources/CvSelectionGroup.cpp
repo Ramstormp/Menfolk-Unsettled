@@ -1498,7 +1498,8 @@ int CvSelectionGroup::getActionGoldCost(int iAction, bool& bCannotHeal) const
 	}
 	const bool bHeal = GC.getActionInfo(iAction).getMissionType() == MISSION_HEAL;
 	const bool bPromotion = GC.getActionInfo(iAction).getCommandType() == COMMAND_PROMOTION;
-	if (!bHeal && !bPromotion)
+	const bool bPromote = GC.getActionInfo(iAction).getCommandType() == COMMAND_PROMOTE; // the list of promotions
+	if (!bHeal && !bPromotion && !bPromote)
 	{
 		return 0;
 	}
@@ -1509,7 +1510,7 @@ int CvSelectionGroup::getActionGoldCost(int iAction, bool& bCannotHeal) const
 	{
 		const CvUnit* const pLoopUnit = getUnitNodeLoop(pUnitNode);
 		if (pLoopUnit != NULL && pLoopUnit->isHurt()
-			&& (bHeal || pLoopUnit->canPromote((PromotionTypes)GC.getActionInfo(iAction).getCommandData(), -1, false)))
+			&& (bHeal || (bPromote && pLoopUnit->isPromotionReady()) || (bPromotion && pLoopUnit->canPromote((PromotionTypes)GC.getActionInfo(iAction).getCommandData(), -1, false))))
 		{
 			const int iUnitGold = bHeal ? pLoopUnit->getHealGoldTotal(plot()) : pLoopUnit->getPromotionGoldCost();
 			if (iUnitGold < 0)
@@ -1523,6 +1524,20 @@ int CvSelectionGroup::getActionGoldCost(int iAction, bool& bCannotHeal) const
 		}
 	}
 	return iGold;
+}
+
+bool CvSelectionGroup::canPayPromotion() const
+{
+	CLLNode<IDInfo>* pUnitNode = headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		const CvUnit* const pLoopUnit = getUnitNodeLoop(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->isPromotionReady() && pLoopUnit->canPayPromotion())
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 bool CvSelectionGroup::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bTestVisible, bool bUseCache) const
