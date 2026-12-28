@@ -90,7 +90,7 @@ def unitSelectedFeats(pUnit):
 				CyMessageControl().sendDoCommand(pUnit.getID(), CommandTypes.COMMAND_KING_TRANSPORT, -1, -1, False)
 				g_listUnitNags.append(pUnit.getID())
 
-	if (player.shouldDisplayFeatPopup(FeatTypes.FEAT_TALK_NATIVES)):
+	if (player.shouldDisplayFeatPopup(FeatTypes.FEAT_TALK_NATIVES) and pUnit.getDomainType() != DomainTypes.DOMAIN_SEA): # Menfolk: ships at anchor have their buttons
 		if (pUnit.canSpeakWithChief(pUnit.plot()) or pUnit.canLearn() or pUnit.canTradeYield(pUnit.plot()) or pUnit.canEstablishMission()):
 			if pUnit.getID() not in g_listUnitNags:
 				popupInfo = CyPopupInfo()

@@ -1112,7 +1112,7 @@ void CvUnit::updateOwnerCache(int iChange)
 }
 
 
-// Menfolk: a ship that sleeps, keeps watch or is repaired on the water
+// Menfolk: a ship that sleeps, keeps watch or is repaired on the water, or has dropped anchor off a village and awaits her orders
 bool CvUnit::isAtAnchor() const
 {
 	if (getDomainType() != DOMAIN_SEA || plot() == NULL || !plot()->isWater() || plot()->isCity() || getGroup() == NULL)
@@ -1120,7 +1120,7 @@ bool CvUnit::isAtAnchor() const
 		return false;
 	}
 	const ActivityTypes eActivity = getGroup()->getActivityType();
-	return eActivity == ACTIVITY_SLEEP || eActivity == ACTIVITY_HEAL || eActivity == ACTIVITY_SENTRY;
+	return eActivity == ACTIVITY_SLEEP || eActivity == ACTIVITY_HEAL || eActivity == ACTIVITY_SENTRY || (m_bMoored && (eActivity == ACTIVITY_AWAKE || eActivity == ACTIVITY_HOLD));
 }
 
 bool CvUnit::isInVillageHarbour() const
@@ -1224,12 +1224,30 @@ void CvUnit::dropAnchor()
 	}
 	getGroup()->setAutomateType(NO_AUTOMATE);
 	getGroup()->clearMissionQueue();
-	getGroup()->setActivityType(ACTIVITY_SLEEP);
+	getGroup()->setActivityType(ACTIVITY_AWAKE); // she stays under orders and is not forgotten
+	for (CLLNode<IDInfo>* pNode = getGroup()->headUnitNode(); pNode != NULL; pNode = getGroup()->nextUnitNode(pNode))
+	{
+		CvUnit* const pShip = ::getUnit(pNode->m_data);
+		if (pShip != NULL && pShip->getDomainType() == DOMAIN_SEA)
+		{
+			pShip->m_bMoored = true;
+			const DirectionTypes eMooring = pShip->findMooring();
+			if (eMooring != NO_DIRECTION)
+			{
+				pShip->setFacingDirection(eMooring); // the bow towards the village
+			}
+			pShip->NotifyEntity(MISSION_IDLE);
+		}
+	}
 	plot()->setFlagDirty(true); // the anchor above her
 	if (getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
 	{
 		gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
-		gDLL->getInterfaceIFace()->addPopup(new CvPopupInfo(BUTTONPOPUP_TALK_NATIVES, getID()), getOwnerINLINE(), true); // (closes by itself if there is nothing to say)
+		if (canMove() && !IsSelected() && GET_PLAYER(getOwnerINLINE()).isTurnActive())
+		{
+			gDLL->getInterfaceIFace()->selectUnit(this, true);
+			gDLL->getInterfaceIFace()->lookAtSelectionPlot();
+		}
 	}
 }
 
@@ -6172,7 +6190,7 @@ int CvUnit::loadYieldAmount(YieldTypes eYield, int iAmount, bool bTrade)
 	groupTransportedYieldUnits(pUnit);
 	if (bOffVillage)
 	{
-		getGroup()->setActivityType(ACTIVITY_SLEEP); // still at anchor
+		getGroup()->setActivityType(m_bMoored ? ACTIVITY_AWAKE : ACTIVITY_SLEEP); // still at anchor
 	}
 	CvShipLoad::onLoaded(*this, eYield, iAmount); // Menfolk
 
@@ -13085,6 +13103,8 @@ void CvUnit::jumpTo(CvPlot *plot, bool bGroup, bool bUpdate, bool bShow, bool bC
 
 void CvUnit::jumpTo(Coordinates toCoord, bool bGroup, bool bUpdate, bool bShow, bool bCheckPlotVisible)
 {
+	m_bMoored = false; // Menfolk: she weighs anchor
+
 	CLLNode<IDInfo>* pUnitNode;
 	CvCity* pOldCity;
 	CvCity* pNewCity;

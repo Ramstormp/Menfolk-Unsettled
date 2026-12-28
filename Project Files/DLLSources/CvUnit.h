@@ -1045,6 +1045,7 @@ protected:
 	int m_iCargoCapacity;
 	int m_iTactic; // Menfolk: CvTactics::TacticTypes
 	int m_iTacticPhase; // Menfolk
+	bool m_bMoored; // Menfolk: at anchor off a village, yet awake and ready for orders; over as soon as she moves
 	int m_iHullWear; // Menfolk: tenths of a percent
 	int m_iDisease; // Menfolk: CvHardship::DiseaseStates
 	int m_iDiseaseTurns; // Menfolk
