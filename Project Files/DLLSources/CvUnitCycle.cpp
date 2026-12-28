@@ -61,16 +61,22 @@ bool CvUnitCycle::next()
 	CvSelectionGroup* pBest = NULL;
 	int iBest = MAX_INT;
 	int iBestDistance = 0;
+	bool bBusy = false;
 	int iLoop;
 	for (CvSelectionGroup* pGroup = kPlayer.firstSelectionGroup(&iLoop); pGroup != NULL; pGroup = kPlayer.nextSelectionGroup(&iLoop))
 	{
-		if (pGroup->getHeadUnit() == NULL || !pGroup->readyToSelect())
+		if (pGroup->getHeadUnit() == NULL || !pGroup->isOnMap())
 		{
 			continue;
 		}
 		const int iDistance = plotDistance(iX, iY, pGroup->getX(), pGroup->getY());
 		if (iDistance > IN_VIEW)
 		{
+			continue;
+		}
+		if (!pGroup->readyToSelect())
+		{
+			bBusy = bBusy || pGroup->isBusy();
 			continue;
 		}
 		const int iValue = iDistance + (bFight && !pGroup->getHeadUnit()->canAttack() ? UNARMED : 0);
@@ -83,7 +89,13 @@ bool CvUnitCycle::next()
 	}
 	if (pBest == NULL)
 	{
-		return bFight;
+		if (bFight && bBusy)
+		{
+			gDLL->getInterfaceIFace()->setCycleSelectionCounter(2); // ask again in a moment
+			return true; // the blows are still being struck, they may leave somebody ready
+		}
+		endFight(); // nothing left to do here
+		return false;
 	}
 	gDLL->getInterfaceIFace()->selectUnit(pBest->getHeadUnit(), true);
 	if (iBestDistance > STEADY_VIEW)
