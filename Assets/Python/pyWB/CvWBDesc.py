@@ -745,6 +745,7 @@ class CvCityDesc:
 		self.culture = 0
 		self.bldgType = []
 		self.citizenList = []
+		self.yieldList = [] # Menfolk: (goods, amount) in the stores
 		self.plotX=-1
 		self.plotY=-1
 		self.szScriptData = "NONE"
@@ -785,6 +786,11 @@ class CvCityDesc:
 			if (iPlayerCulture > 0):
 				self.city.setCulture(iPlayerLoop, iPlayerCulture, True)
 
+		for (szYield, iAmount) in self.yieldList:
+			iYield = CvUtil.findInfoTypeNum(szYield)
+			if iYield >= 0:
+				self.city.setYieldStored(iYield, iAmount)
+
 		unitTypeNum = CvUtil.findInfoTypeNum(self.productionUnit)
 		buildingTypeNum = CvUtil.findInfoTypeNum(self.productionBuilding)
 
@@ -816,6 +822,10 @@ class CvCityDesc:
 		for iI in range(city.getPopulation()):
 			pUnit = city.getPopulationUnitByIndex(iI)
 			f.write("\t\tCitizenType=%s\n" %(gc.getUnitInfo(pUnit.getUnitType()).getType()))
+
+		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+			if city.getYieldStored(iYield) > 0:
+				f.write("\t\tYieldType=%s, YieldStored=%d\n" %(gc.getYieldInfo(iYield).getType(), city.getYieldStored(iYield)))
 
 		if city.getScriptData():
 			f.write("\t\tScriptData=%s\n" %city.getScriptData())
@@ -886,6 +896,12 @@ class CvCityDesc:
 			v=parser.findTokenValue(toks, "CitizenType")
 			if v!=-1:
 				self.citizenList.append(v)
+				continue
+
+			# Menfolk: City - goods in the stores
+			v=parser.findTokenValue(toks, "YieldType")
+			if v!=-1:
+				self.yieldList.append((v, int(parser.findTokenValue(toks, "YieldStored"))))
 				continue
 
 			# City - ScriptData

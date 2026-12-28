@@ -3804,10 +3804,10 @@ class CvMainInterface:
 	def isPlotShown( self, pCity, pPlot ):
 		return plotDistance(pPlot.getX(), pPlot.getY(), pCity.getX(), pCity.getY()) <= 1 or self.getShownDiameter() > 3
 
-	# Menfolk: how many plots the map is wide on the screen. While only the inner plots are in use the view stands halfway between
-	# them and all plots, or they would be too large
+	# Menfolk: how many plots the map is wide on the screen. Never less than five: with only the inner plots in use the view stands as
+	# far away as with all of them, or they would be too large
 	def getZoomDiameter( self ):
-		return (self.getShownDiameter() + gc.getCityDiameter()) / 2
+		return max(5, gc.getCityDiameter())
 
 	# Menfolk: the camera distance depends on the space for the map and on the number of plots in it
 	def getZoomKey( self ):
@@ -4022,8 +4022,6 @@ class CvMainInterface:
 				iPeople = max(iPeople, self.dTownPeople[iSpecial])
 		if iPeople == 0:
 			return yResolution
-		if self.getShownDiameter() <= 3: # (the plots are large there)
-			return iPeople * 140 / 100
 		return iPeople * 120 / 100
 
 	# Menfolk: width of the column with the goods beside a building
@@ -4328,19 +4326,12 @@ class CvMainInterface:
 				aBest = [(iGood, iAmount)]
 			elif iAmount == iMost:
 				aBest.append((iGood, iAmount))
-		# not more than there is room for (the most valuable ones then): on the small plots of a large map one row, else two; the upper
-		# right corner is for the bonus
+		# not more than there is room for (the most valuable ones then): one row only, the plots are small
 		aPrices = [(-self.getGoodsPrice(iGood), iGood, iAmount) for iGood, iAmount in aBest]
 		aPrices.sort()
-		iRoom = 5
-		if self.getShownDiameter() > 3:
-			iRoom = 3
-		elif pPlot.getBonusType() >= 0:
-			iRoom = 4
+		iRoom = 3
 		aShown = (aShown + [(iGood, iAmount) for iPrice, iGood, iAmount in aPrices])[:iRoom]
-		iIcon = iCell * 28 / 100
-		if iRoom == 3:
-			iIcon = (iCell - 12) / 3
+		iIcon = (iCell - 12) / 3
 		iLine = STACK_BAR_HEIGHT * 3 / 4
 		for i in range(len(aShown)):
 			iGood, iAmount = aShown[i]
@@ -6145,7 +6136,7 @@ class CvMainInterface:
 			pCity = CyInterface().getHeadSelectedCity()
 			if pCity and self.tMapSeen is not None:
 				self.iZoomBefore = self.tMapSeen[2]
-		fDistance = gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE_ONE_PLOT")
+		fDistance = gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE_ONE_PLOT") * self.getZoomDiameter() / 3
 		if gc.getCityDiameter() == 5:
 			fDistance = gc.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE_TWO_PLOT") * self.getZoomDiameter() / 5
 		fDistance = fDistance * CITY_VIEW_BOX_HEIGHT_AND_WIDTH / self.getMapSize() * self.dZoomFactor.get(self.getZoomKey(), 1.0)
