@@ -29,6 +29,7 @@ class CvInfoBase
 	: private boost::noncopyable
 #endif
 {
+	friend class CvContentLimit; // Menfolk
 //---------------------------------------PUBLIC INTERFACE---------------------------------
 public:
 	//constructor

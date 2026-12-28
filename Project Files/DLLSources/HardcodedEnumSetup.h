@@ -86,6 +86,7 @@ enum LeaderHeadTypes
 
 enum ProfessionTypes
 {
+	PROFESSION_BLADESMITH,
 	PROFESSION_MISSIONARY,
 	PROFESSION_NATIVE_TRADER,
 

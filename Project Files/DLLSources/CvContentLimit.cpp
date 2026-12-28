@@ -30,6 +30,8 @@ namespace
 	std::vector<std::vector<int> > s_aaiCivUnit;
 	std::vector<std::vector<bool> > s_aabCivProfession;
 	std::vector<int> s_aiUpgrade;
+	std::vector<CvYieldInfo::YieldPriceTable> s_aBladesPrices;
+	std::vector<CvWString> s_aszBladesNames;
 
 	template <int N>
 	bool isListed(const char* const (&aszList)[N], const char* szType)
@@ -260,6 +262,7 @@ void CvContentLimit::save()
 		return;
 	}
 	s_bSaved = true;
+	saveBlades();
 
 	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
 	{
@@ -378,6 +381,7 @@ void CvContentLimit::updateLists()
 
 void CvContentLimit::apply()
 {
+	setBlades(true);
 	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
 	{
 		if (!ms_abYield[eYield])
@@ -527,6 +531,7 @@ void CvContentLimit::apply()
 
 void CvContentLimit::restore()
 {
+	setBlades(false);
 	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
 	{
 		GC.getYieldInfo(eYield).m_bCargo = s_abCargo[eYield];
@@ -571,6 +576,67 @@ void CvContentLimit::restore()
 		{
 			kCiv.m_abValidProfessions[j] = s_aabCivProfession[i][j];
 		}
+	}
+}
+
+// the blades as cargo on board of a ship
+static CvUnitInfo& getBladesUnit()
+{
+	return GC.getUnitInfo((UnitTypes)GC.getUnitClassInfo((UnitClassTypes)GC.getYieldInfo(YIELD_BLADES).getUnitClass()).getDefaultUnitIndex());
+}
+
+void CvContentLimit::setNames(CvInfoBase& kInfo, const CvWString& szDescription, const CvWString& szStrategy)
+{
+	kInfo.m_szTextKey = szDescription;
+	kInfo.m_szStrategyKey = szStrategy;
+	kInfo.m_aCachedDescriptions.clear();
+	kInfo.m_szCachedText.clear();
+	kInfo.m_szCachedStrategy.clear();
+}
+
+void CvContentLimit::saveBlades()
+{
+	for (int i = 0; i < NUM_TRADELOCATION_TYPES; ++i)
+	{
+		s_aBladesPrices.push_back(GC.getYieldInfo(YIELD_BLADES).price((TradeLocationTypes)i));
+	}
+	const CvInfoBase* apInfos[] = { &GC.getYieldInfo(YIELD_BLADES), &getBladesUnit(), &GC.getProfessionInfo(PROFESSION_BLADESMITH) };
+	for (int i = 0; i < 3; ++i)
+	{
+		s_aszBladesNames.push_back(apInfos[i]->m_szTextKey);
+		s_aszBladesNames.push_back(apInfos[i]->m_szStrategyKey);
+	}
+}
+
+// Without this option the blades are called iron, of which the tools are made. With it they are arms made of ore, with the name and the prices of
+// WTP Resettled
+void CvContentLimit::setBlades(bool bBlades)
+{
+	CvYieldInfo& kYield = GC.getYieldInfo(YIELD_BLADES);
+	for (int i = 0; i < NUM_TRADELOCATION_TYPES; ++i)
+	{
+		const TradeLocationTypes eLocation = (TradeLocationTypes)i;
+		CvYieldInfo::YieldPriceTable kPrice = s_aBladesPrices[i];
+		if (bBlades)
+		{
+			const bool bEurope = eLocation == TRADE_LOCATION_EUROPE;
+			kPrice.buyLow = bEurope ? 3 : 7;
+			kPrice.buyHigh = bEurope ? 7 : 8;
+			kPrice.buyLowInit = bEurope ? 6 : 7;
+			kPrice.buyHighInit = bEurope ? 7 : 8;
+		}
+		kYield.m_prices[eLocation] = kPrice;
+	}
+	CvInfoBase* apInfos[] = { &kYield, &getBladesUnit(), &GC.getProfessionInfo(PROFESSION_BLADESMITH) };
+	const wchar* const aszNames[] = { L"TXT_KEY_CONTENT56_BLADES", L"TXT_KEY_CONTENT56_BLADES", L"TXT_KEY_CONTENT56_BLADESMITH" };
+	for (int i = 0; i < 3; ++i)
+	{
+		CvWString szStrategy = s_aszBladesNames[2 * i + 1];
+		if (bBlades && i == 2)
+		{
+			szStrategy = L"TXT_KEY_CONTENT56_BLADESMITH_STRATEGY";
+		}
+		setNames(*apInfos[i], bBlades ? CvWString(aszNames[i]) : s_aszBladesNames[2 * i], szStrategy);
 	}
 }
 

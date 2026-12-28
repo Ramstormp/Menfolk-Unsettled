@@ -23,6 +23,9 @@ private:
 	static void apply();
 	static void restore();
 	static void updateDomesticDemand();
+	static void saveBlades();
+	static void setBlades(bool bBlades);
+	static void setNames(CvInfoBase& kInfo, const CvWString& szDescription, const CvWString& szStrategy);
 
 	static bool ms_bActive;
 	static int ms_iSwaps;

@@ -1186,6 +1186,39 @@
 		<Hungarian>Being built</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CONTENT56_BLADES</Tag>
+		<English>Blades</English>
+		<Portuguese>Blades</Portuguese>
+		<French>Blades</French>
+		<German>Blades</German>
+		<Italian>Blades</Italian>
+		<Spanish>Blades</Spanish>
+		<Russian>Blades</Russian>
+		<Hungarian>Blades</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONTENT56_BLADESMITH</Tag>
+		<English><Text>Bladesmith:Bladesmiths</Text><Gender>Male</Gender><Plural>0:1</Plural></English>
+		<Portuguese><Text>Bladesmith:Bladesmiths</Text><Gender>Male</Gender><Plural>0:1</Plural></Portuguese>
+		<French><Text>Bladesmith:Bladesmiths</Text><Gender>Male</Gender><Plural>0:1</Plural></French>
+		<German><Text>Bladesmith:Bladesmiths</Text><Gender>Male</Gender><Plural>0:1</Plural></German>
+		<Italian><Text>Bladesmith:Bladesmiths</Text><Gender>Male</Gender><Plural>0:1</Plural></Italian>
+		<Spanish><Text>Bladesmith:Bladesmiths</Text><Gender>Male</Gender><Plural>0:1</Plural></Spanish>
+		<Russian><Text>Bladesmith:Bladesmiths</Text><Gender>Male</Gender><Plural>0:1</Plural></Russian>
+		<Hungarian><Text>Bladesmith:Bladesmiths</Text><Gender>Male</Gender><Plural>0:1</Plural></Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONTENT56_BLADESMITH_STRATEGY</Tag>
+		<English>You can convert [LINK=YIELD_ORE]ore[\LINK] into [LINK=YIELD_BLADES]blades[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]bladesmith[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]blacksmith's house[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]master blacksmith[\LINK] to this profession, the output of blades is doubled as long as enough ore is available.[PARAGRAPH:2]For more information, see [LINK=CONCEPT_GUNS]Guns, Cannons and Blades[\LINK]</English>
+		<Portuguese>You can convert [LINK=YIELD_ORE]ore[\LINK] into [LINK=YIELD_BLADES]blades[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]bladesmith[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]blacksmith's house[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]master blacksmith[\LINK] to this profession, the output of blades is doubled as long as enough ore is available.[PARAGRAPH:2]For more information, see [LINK=CONCEPT_GUNS]Guns, Cannons and Blades[\LINK]</Portuguese>
+		<French>You can convert [LINK=YIELD_ORE]ore[\LINK] into [LINK=YIELD_BLADES]blades[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]bladesmith[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]blacksmith's house[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]master blacksmith[\LINK] to this profession, the output of blades is doubled as long as enough ore is available.[PARAGRAPH:2]For more information, see [LINK=CONCEPT_GUNS]Guns, Cannons and Blades[\LINK]</French>
+		<German>You can convert [LINK=YIELD_ORE]ore[\LINK] into [LINK=YIELD_BLADES]blades[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]bladesmith[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]blacksmith's house[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]master blacksmith[\LINK] to this profession, the output of blades is doubled as long as enough ore is available.[PARAGRAPH:2]For more information, see [LINK=CONCEPT_GUNS]Guns, Cannons and Blades[\LINK]</German>
+		<Italian>You can convert [LINK=YIELD_ORE]ore[\LINK] into [LINK=YIELD_BLADES]blades[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]bladesmith[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]blacksmith's house[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]master blacksmith[\LINK] to this profession, the output of blades is doubled as long as enough ore is available.[PARAGRAPH:2]For more information, see [LINK=CONCEPT_GUNS]Guns, Cannons and Blades[\LINK]</Italian>
+		<Spanish>You can convert [LINK=YIELD_ORE]ore[\LINK] into [LINK=YIELD_BLADES]blades[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]bladesmith[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]blacksmith's house[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]master blacksmith[\LINK] to this profession, the output of blades is doubled as long as enough ore is available.[PARAGRAPH:2]For more information, see [LINK=CONCEPT_GUNS]Guns, Cannons and Blades[\LINK]</Spanish>
+		<Russian>You can convert [LINK=YIELD_ORE]ore[\LINK] into [LINK=YIELD_BLADES]blades[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]bladesmith[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]blacksmith's house[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]master blacksmith[\LINK] to this profession, the output of blades is doubled as long as enough ore is available.[PARAGRAPH:2]For more information, see [LINK=CONCEPT_GUNS]Guns, Cannons and Blades[\LINK]</Russian>
+		<Hungarian>You can convert [LINK=YIELD_ORE]ore[\LINK] into [LINK=YIELD_BLADES]blades[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]bladesmith[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]blacksmith's house[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]master blacksmith[\LINK] to this profession, the output of blades is doubled as long as enough ore is available.[PARAGRAPH:2]For more information, see [LINK=CONCEPT_GUNS]Guns, Cannons and Blades[\LINK]</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_PTSD24_CONTENT</Tag>
 		<English>Fewer Goods (56)</English>
 		<Portuguese>Fewer Goods (56)</Portuguese>
