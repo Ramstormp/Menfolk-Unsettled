@@ -1219,6 +1219,39 @@
 		<Hungarian>You can convert [LINK=YIELD_ORE]ore[\LINK] into [LINK=YIELD_BLADES]blades[\LINK] by assigning colonists to the [LINK=PROFESSION_BLADESMITH]bladesmith[\LINK] profession in the [LINK=BUILDING_BLACKSMITH_HOUSE]blacksmith's house[\LINK] or one of its upgrades. By assigning a specialist [LINK=UNIT_BLACKSMITH]master blacksmith[\LINK] to this profession, the output of blades is doubled as long as enough ore is available.[PARAGRAPH:2]For more information, see [LINK=CONCEPT_GUNS]Guns, Cannons and Blades[\LINK]</Hungarian>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_NOTICES</Tag>
+		<English>Tidings (%d1)</English>
+		<Portuguese>Tidings (%d1)</Portuguese>
+		<French>Tidings (%d1)</French>
+		<German>Tidings (%d1)</German>
+		<Italian>Tidings (%d1)</Italian>
+		<Spanish>Tidings (%d1)</Spanish>
+		<Russian>Tidings (%d1)</Russian>
+		<Hungarian>Tidings (%d1)</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_NOTICES_DISMISS</Tag>
+		<English>Put all away</English>
+		<Portuguese>Put all away</Portuguese>
+		<French>Put all away</French>
+		<German>Put all away</German>
+		<Italian>Put all away</Italian>
+		<Spanish>Put all away</Spanish>
+		<Russian>Put all away</Russian>
+		<Hungarian>Put all away</Hungarian>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_NOTICES_MORE</Tag>
+		<English>and %d1 more</English>
+		<Portuguese>and %d1 more</Portuguese>
+		<French>and %d1 more</French>
+		<German>and %d1 more</German>
+		<Italian>and %d1 more</Italian>
+		<Spanish>and %d1 more</Spanish>
+		<Russian>and %d1 more</Russian>
+		<Hungarian>and %d1 more</Hungarian>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_PTSD24_CONTENT</Tag>
 		<English>Fewer Goods (56)</English>
 		<Portuguese>Fewer Goods (56)</Portuguese>
@@ -4586,7 +4619,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_HARDSHIP_AT_SEA_PEDIA</Tag>
-		<English>[H1]HARDSHIP AT SEA[\H1][PARAGRAPH:2]The crossing took two months, or three, or was never finished. Ships leaked, water turned foul, and what was fresh in the harbour was thrown overboard before land was seen.[PARAGRAPH:2][ICON_BULLET][BOLD]Hulls:[\BOLD] every crossing, storm and lost battle wears the hull, and repairs cannot mend a ship beyond it. An overhaul in Europe, or in a colony with a drydock or shipyard, makes the hull whole again.[PARAGRAPH:1][ICON_BULLET]A ship too damaged or too worn cannot cross the ocean.[PARAGRAPH:1][ICON_BULLET][BOLD]Goods Spoil at Sea[\BOLD] (game option): fresh goods and animals are lost on the way, milk entirely. Cheese, rum and ore arrive whole.[PARAGRAPH:1][ICON_BULLET][BOLD]Weight and Bulk of Goods[\BOLD] (game option): each ship has a limit to both, so heavy goods are best stowed with bulky ones. Less can be loaded in a turn at native villages and in Africa, which have no proper dock.[PARAGRAPH:1][ICON_BULLET][BOLD]Disease and Hardship[\BOLD] (game option): the crossing weakens those on board, slaves most of all. Food or provisions in the hold halve the loss. The weak work less until they recover, sooner with a hospital and a healer.</English>
+		<English>[H1]HARDSHIP AT SEA[\H1][PARAGRAPH:2]The crossing took two months, or three, or was never finished. Ships leaked, water turned foul, and what was fresh in the harbour was thrown overboard before land was seen.[PARAGRAPH:2][ICON_BULLET][BOLD]Hulls:[\BOLD] every crossing, storm and lost battle wears the hull, and repairs cannot mend a ship beyond it. A beaten ship may still slip away, but one that goes into battle already battered will founder. An overhaul in Europe, or in a colony with a drydock or shipyard, makes the hull whole again.[PARAGRAPH:1][ICON_BULLET]A ship too damaged or too worn cannot cross the ocean.[PARAGRAPH:1][ICON_BULLET][BOLD]Goods Spoil at Sea[\BOLD] (game option): fresh goods and animals are lost on the way, milk entirely. Cheese, rum and ore arrive whole.[PARAGRAPH:1][ICON_BULLET][BOLD]Weight and Bulk of Goods[\BOLD] (game option): each ship has a limit to both, so heavy goods are best stowed with bulky ones. Less can be loaded in a turn at native villages and in Africa, which have no proper dock.[PARAGRAPH:1][ICON_BULLET][BOLD]Disease and Hardship[\BOLD] (game option): the crossing weakens those on board, slaves most of all. Food or provisions in the hold halve the loss. The weak work less until they recover, sooner with a hospital and a healer.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_MENFOLK_DIET_AND_FEVER</Tag>

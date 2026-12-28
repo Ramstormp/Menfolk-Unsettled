@@ -136,7 +136,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_HEAL_HELP</Tag>
-		<English>The unit remains inactive until it reaches full strength.</English>
+		<English>The unit remains inactive until it reaches full strength. Without this order wounds do not mend.</English>
 		<French>L'unité reste inactive tant que son niveau de santé n'est pas au maximum.</French>
 		<German>Die Einheit bleibt inaktiv, bis sie wieder ihre volle Kampfstärke erreicht hat</German>
 		<Italian>L'unità rimane inattiva finché non ritorna al massimo delle forze.</Italian>

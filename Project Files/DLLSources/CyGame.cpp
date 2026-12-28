@@ -14,6 +14,7 @@
 #include "CvReplayInfo.h"
 #include "CyPlot.h"
 #include "DesyncMonitor.h"
+#include "CvNotices.h" // Menfolk
 
 CvGame* CyGame::pointer(AssertCallerData data)
 {
@@ -49,6 +50,43 @@ void CyGame::cycleCities(bool bForward, bool bAdd)
 {
 	if (m_pGame)
 		pointer(CREATE_ASSERT_DATA)->cycleCities(bForward, bAdd);
+}
+// Menfolk: the messages that wait for a click
+int CyGame::getNumNotices()
+{
+	return CvNotices::getNum();
+}
+int CyGame::getNoticeState()
+{
+	return CvNotices::getState();
+}
+std::wstring CyGame::getNoticeText(int iIndex)
+{
+	const CvNotices::Notice* pNotice = CvNotices::get(iIndex);
+	return pNotice != NULL ? std::wstring(pNotice->szText.GetCString()) : std::wstring();
+}
+std::string CyGame::getNoticeIcon(int iIndex)
+{
+	const CvNotices::Notice* pNotice = CvNotices::get(iIndex);
+	return pNotice != NULL ? std::string(pNotice->szIcon.GetCString()) : std::string();
+}
+std::string CyGame::getNoticeColor(int iIndex)
+{
+	const CvNotices::Notice* pNotice = CvNotices::get(iIndex);
+	return pNotice != NULL ? std::string(pNotice->szColor.GetCString()) : std::string();
+}
+bool CyGame::isNoticePlace(int iIndex)
+{
+	const CvNotices::Notice* pNotice = CvNotices::get(iIndex);
+	return pNotice != NULL && GC.getMap().plot(pNotice->iX, pNotice->iY) != NULL;
+}
+void CyGame::dismissNotice(int iIndex)
+{
+	CvNotices::dismiss(iIndex);
+}
+void CyGame::lookAtNotice(int iIndex)
+{
+	CvNotices::lookAt(iIndex);
 }
 void CyGame::cycleSelectionGroups(bool bClear, bool bForward)
 {

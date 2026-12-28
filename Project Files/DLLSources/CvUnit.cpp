@@ -1423,7 +1423,9 @@ void CvUnit::doTurn()
 		}
 		//WTP, ray Negative Promotions - END
 
-		if (isHurt())
+		// Menfolk: the units of a player heal when he orders it, not whenever they rest (it costs his gold). Those under way to other shores
+		// and the automated ones, which he cannot order, as ever
+		if (isHurt() && (!isHuman() || !isOnMap_() || isAlwaysHeal() || getGroup()->isAutomated() || getGroup()->getActivityType() == ACTIVITY_HEAL))
 		{
 				doHeal();
 		}
@@ -1518,6 +1520,8 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 {
 	CombatDetails cdAttackerDetails;
 	CombatDetails cdDefenderDetails;
+	m_iBattleHealth = currHitPoints() * 100 / std::max(1, maxHitPoints()); // Menfolk
+	pDefender->m_iBattleHealth = pDefender->currHitPoints() * 100 / std::max(1, pDefender->maxHitPoints()); // Menfolk
 
 	// Menfolk: tactics: the pistols of the attacker
 	const int iShotDamage = CvTactics::getShotDamage(*this, *pDefender);
@@ -1650,7 +1654,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 
 		// --- 4. DEFENDER SIDE (unchanged from your code) ---
 		if (pDefender->getDamage() + iDefenderDamage >= pDefender->maxHitPoints() &&
-			GC.getGameINLINE().getSorenRandNum(100, "Evasion") < pDefender->getEvasionProbability(*this))
+			GC.getGameINLINE().getSorenRandNum(100, "Evasion") < pDefender->getEvasionProbability(*this) * (pDefender->getDomainType() == DOMAIN_SEA ? pDefender->m_iBattleHealth : 100) / 100) // Menfolk: a battered ship hardly gets away
 		{
 			CvCity* pCity = pDefender->getEvasionCity();
 			FAssert(pCity != NULL);
@@ -12202,7 +12206,10 @@ bool CvUnit::surviveDefeatAtSea(CvUnit& kWinner)
 		return false;
 	}
 
-	if (!isFishingBoat() && GC.getGameINLINE().getSorenRandNum(100, "Ship sinks") < GC.getDefineINT("MENFOLK_SHIP_SINK_CHANCE"))
+	// the more battered it went into this battle, the more likely it goes down: 38% at half of its health, for certain at a tenth
+	const int iMissing = 100 - m_iBattleHealth;
+	const int iSinkChance = GC.getDefineINT("MENFOLK_SHIP_SINK_CHANCE") + iMissing * iMissing / 90;
+	if (!isFishingBoat() && GC.getGameINLINE().getSorenRandNum(100, "Ship sinks") < iSinkChance)
 	{
 		return false;
 	}

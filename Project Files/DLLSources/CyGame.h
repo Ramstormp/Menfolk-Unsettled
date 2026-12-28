@@ -35,6 +35,14 @@ public:
 	void updateScore(bool bForce);
 	void cycleCities(bool bForward, bool bAdd);
 	void cycleSelectionGroups(bool bClear, bool bForward);
+	int getNumNotices();
+	int getNoticeState();
+	std::wstring getNoticeText(int iIndex);
+	std::string getNoticeIcon(int iIndex);
+	std::string getNoticeColor(int iIndex);
+	bool isNoticePlace(int iIndex);
+	void dismissNotice(int iIndex);
+	void lookAtNotice(int iIndex);
 	bool cyclePlotUnits(CyPlot* pPlot, bool bForward, bool bAuto, int iCount);
 	void selectionListMove(CyPlot* pPlot, bool bAlt, bool bShift, bool bCtrl);
 	void selectionListGameNetMessage(int eMessage, int iData2, int iData3, int iData4, int iFlags, bool bAlt, bool bShift);

@@ -6,6 +6,7 @@
 #include "CvGame.h"
 #include "CvPlayer.h"
 #include "CvPlot.h"
+#include "CvNotices.h" // Menfolk
 
 // Uncomment this to silence all message output
 //#define NO_ADDMESSAGE
@@ -16,6 +17,14 @@ void CvDLLInterfaceIFaceBase::addPlayerMessage(PlayerTypes ePlayer, bool bForce,
 		bool bShowOffScreenArrows, bool bShowOnScreenArrows)
 {
 #ifndef NO_ADDMESSAGE
+	// Menfolk: what waits for a click is only written into the turn log here
+	if (CvNotices::add(ePlayer, szString, coord.x(), coord.y(), pszSound, eType, pszIcon, eFlashColor))
+	{
+		CvNotices::setLogType(eType);
+		addMessage(ePlayer, bForce, iLength, szString, coord, NULL, MESSAGE_TYPE_LOG_ONLY, pszIcon, eFlashColor, false, false);
+		CvNotices::setLogType(NO_MESSAGE_TYPE);
+		return;
+	}
 	addMessage(ePlayer, bForce, iLength, szString,
 		coord, pszSound, eType, pszIcon, eFlashColor,
 		bShowOffScreenArrows, bShowOnScreenArrows);

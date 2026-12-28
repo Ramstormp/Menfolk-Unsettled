@@ -323,6 +323,7 @@ void CvUnit::resetSavedData(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool b
 	m_iTacticPhase = 0; // Menfolk
 	m_bMoored = false; // Menfolk
 	m_bMarched = false; // Menfolk
+	m_iBattleHealth = 100; // Menfolk
 	m_iHullWear = 0; // Menfolk
 	m_iHeritage = -1; // Menfolk
 	m_iCharacter = -1; // Menfolk

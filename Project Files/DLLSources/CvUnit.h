@@ -1048,6 +1048,7 @@ protected:
 	int m_iTactic; // Menfolk: CvTactics::TacticTypes
 	int m_iTacticPhase; // Menfolk
 	bool m_bMoored; // Menfolk: at anchor off a village, yet awake and ready for orders; over as soon as she moves
+	int m_iBattleHealth; // Menfolk: percent, as the battle now fought began (not saved)
 	bool m_bMarched; // Menfolk: has changed its plot this turn (hasMoved() is also true while movement points are owed from the last one)
 	int m_iHullWear; // Menfolk: tenths of a percent
 	int m_iDisease; // Menfolk: CvHardship::DiseaseStates

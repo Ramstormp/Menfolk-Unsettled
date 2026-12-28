@@ -240,6 +240,10 @@ TOWN_FEET = {
 # the orders on the cards of the ships and wagons: number of the order (CvUnit::CityOrderTypes), its button
 SHIP_ORDER_FIRST = 10
 SHIP_ORDER_MARGIN = 15 # (percent: the round buttons have an empty margin, which may lie over the next one)
+NOTICE_LINE = 40123 # Menfolk: data 1 of a message that waits for a click (data 2: which one)
+NOTICE_PLACE = 40124 # and of the picture before it, which shows the place
+NOTICE_ALL = 40125
+NOTICES_SHOWN = 7
 SOLDIER_PAY = 40121 # Menfolk: data 1 of the text that pays the soldiers
 CROWN_DEBT = 40122 # Menfolk: and of the one that pays the king
 HERITAGE_PROMISE = 40129 # Menfolk: the promise to a people, on the city screen
@@ -317,6 +321,8 @@ class CvMainInterface:
 	iWaitingShown = 0
 	bPlaced = False # Menfolk: this colonist has got a place already and can still be moved
 	iShownShip = -1 # Menfolk: the ship on the transport button
+	tNoticesKey = None # Menfolk: the messages that wait for a click, as last drawn
+	aszNotices = []
 	dTownAbove = {}
 	dTownPeople = {} # Menfolk: height of the people in front of a building
 	iTownMarket = -1 # Menfolk: the building slot of the market
@@ -770,6 +776,8 @@ class CvMainInterface:
 		self.aszUpgradeWidgets = [] # WTP: building upgrade panel of the city screen
 		self.iUpgradeCity = -1
 		self.tTownKey = None
+		self.tNoticesKey = None
+		self.aszNotices = []
 		self.tGoodsKey = None
 		self.aszGoodsHead = []
 
@@ -1390,6 +1398,8 @@ class CvMainInterface:
 
 		if not INITIALIZED:
 			self.SetGlobals(screen)
+
+		self.updateNotices()
 
 		# Check Dirty Bits, see what we need to redraw...
 		if ( CyInterface().isDirty(InterfaceDirtyBits.MiscButtons_DIRTY_BIT) ):
@@ -4575,6 +4585,110 @@ class CvMainInterface:
 		iFeet = TOWN_FEET.get(szArt[szArt.rfind("/") + 1:], 92)
 		return BUILDING_GRID[iSpecial][1] + CITY_TITLE_BAR_HEIGHT + BUILDING_GRID[iSpecial][3] * iFeet / 100
 
+	# Menfolk: the text in lines no wider than iWidth. A tag stays whole, and a colour goes on in the next line
+	def wrapNotice(self, szText, iWidth):
+		aszWords = []
+		szWord = u""
+		bTag = False
+		for szChar in szText.replace(u"\n", u" "):
+			if szChar == u"<":
+				bTag = True
+			elif szChar == u">":
+				bTag = False
+			if szChar == u" " and not bTag:
+				aszWords.append(szWord)
+				szWord = u""
+			else:
+				szWord += szChar
+		aszWords.append(szWord)
+
+		aszLines = []
+		szLine = u""
+		for szWord in aszWords:
+			szNew = szWord
+			if szLine:
+				szNew = szLine + u" " + szWord
+			if szLine and CyInterface().determineWidth(u"<font=2>" + szNew + u"</font>") > iWidth:
+				iOpen = szLine.rfind(u"<color=")
+				if iOpen > szLine.rfind(u"</color>"):
+					aszLines.append(szLine + u"</color>")
+					szLine = szLine[iOpen:szLine.find(u">", iOpen) + 1] + szWord
+				else:
+					aszLines.append(szLine)
+					szLine = szWord
+			else:
+				szLine = szNew
+		aszLines.append(szLine)
+		return aszLines
+
+	# Menfolk: the messages of weight, on the left of the map. A click on one puts it away, the picture before it shows the place
+	def updateNotices(self):
+		game = gc.getGame()
+		if game.getActivePlayer() < 0:
+			return
+		bShow = CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp() and not CyEngine().isGlobeviewUp()
+		tKey = (game.getNoticeState(), game.getActivePlayer(), bShow)
+		if tKey == self.tNoticesKey:
+			return
+		self.tNoticesKey = tKey
+
+		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
+		for szName in self.aszNotices:
+			screen.hide(szName)
+		self.aszNotices = []
+		iNum = game.getNumNotices()
+		if not bShow or iNum <= 0:
+			return
+
+		iX = 8
+		iY = 96
+		iWidth = max(340, min(500, screen.getXResolution() / 4))
+		iLine = 18
+		iText = iX + 42
+		aRows = []
+		iHeight = 30
+		for i in range(min(iNum, NOTICES_SHOWN)):
+			aszLines = self.wrapNotice(game.getNoticeText(i), iWidth - 56)
+			iRow = max(30, len(aszLines) * iLine + 6)
+			if aRows and iHeight + iRow > screen.getYResolution() / 2:
+				break
+			aRows.append((i, aszLines, iRow))
+			iHeight += iRow
+		iMore = iNum - len(aRows)
+		if iMore > 0:
+			iHeight += iLine + 2
+
+		screen.addPanel("NoticePanel", u"", u"", True, False, iX, iY, iWidth, iHeight + 8, PanelStyles.PANEL_STYLE_HUD_HELP, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		self.aszNotices.append("NoticePanel")
+		screen.setText("NoticeTitle", "Background", u"<font=2b><color=255,230,160>" + localText.getText("TXT_KEY_MENFOLK_NOTICES", (iNum,)) + u"</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iX + 10, iY + 7, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		self.aszNotices.append("NoticeTitle")
+		screen.setText("NoticeAll", "Background", u"<font=2><color=215,180,110>" + localText.getText("TXT_KEY_MENFOLK_NOTICES_DISMISS", ()) + u"</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iX + iWidth - 12, iY + 7, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, NOTICE_ALL, -1)
+		self.aszNotices.append("NoticeAll")
+
+		iRowY = iY + 30
+		for (i, aszLines, iRow) in aRows:
+			szIcon = game.getNoticeIcon(i)
+			iPlace = NOTICE_LINE
+			if game.isNoticePlace(i):
+				iPlace = NOTICE_PLACE
+				if not szIcon:
+					szIcon = "Art/Interface/Screens/City_Management/ArrowRIGHT.dds"
+			if szIcon:
+				szName = "NoticePlace" + str(i)
+				screen.setImageButton(szName, szIcon, iX + 10, iRowY + 2, 24, 24, WidgetTypes.WIDGET_GENERAL, iPlace, i)
+				self.aszNotices.append(szName)
+			iLineY = iRowY + max(2, (28 - len(aszLines) * iLine) / 2)
+			for j in range(len(aszLines)):
+				szName = "NoticeLine" + str(i * 100 + j)
+				screen.setText(szName, "Background", u"<font=2><color=" + game.getNoticeColor(i) + u">" + aszLines[j] + u"</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iText, iLineY + j * iLine, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, NOTICE_LINE, i)
+				self.aszNotices.append(szName)
+			iRowY += iRow
+		if iMore > 0:
+			screen.setText("NoticeMore", "Background", u"<font=2><color=200,190,165>" + localText.getText("TXT_KEY_MENFOLK_NOTICES_MORE", (iMore,)) + u"</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iText, iRowY, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			self.aszNotices.append("NoticeMore")
+		for szName in self.aszNotices:
+			screen.show(szName)
+
 	# Menfolk: the tactic of the selected units and its phase, in a box of its own above the strength bar
 	def updateTacticPane(self):
 		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
@@ -5282,6 +5396,17 @@ class CvMainInterface:
 					self.setCityView(VIEW_LAND) # a second click closes it
 				else:
 					self.setCityView(inputClass.getData1())
+
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == NOTICE_LINE):
+				gc.getGame().dismissNotice(inputClass.getData2())
+				self.updateNotices()
+
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == NOTICE_PLACE):
+				gc.getGame().lookAtNotice(inputClass.getData2())
+
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == NOTICE_ALL):
+				gc.getGame().dismissNotice(-1)
+				self.updateNotices()
 
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == SOLDIER_PAY):
 				CyMessageControl().sendPlayerAction(gc.getGame().getActivePlayer(), PlayerActionTypes.PLAYER_ACTION_PAY_SOLDIERS, -1, -1, -1)

@@ -19,6 +19,7 @@
 #include "CvRandom.h"
 #include "CvTeamAI.h"
 #include "CvGameCoreUtils.h"
+#include "CvNotices.h" // Menfolk
 #include "CvPlayerAI.h"
 #include "CvPlayer.h"
 #include "CvGameCoreUtils.h"
@@ -2560,6 +2561,7 @@ void CvPlayer::doTurnUnits()
 	int iLoop;
 
 	AI_doTurnUnitsPre();
+	CvNotices::setTurnBeginning(true); // Menfolk
 
 	for (pLoopSelectionGroup = firstSelectionGroup(&iLoop); pLoopSelectionGroup != NULL; pLoopSelectionGroup = nextSelectionGroup(&iLoop))
 	{
@@ -2576,6 +2578,7 @@ void CvPlayer::doTurnUnits()
 	CvTownVisit::doTurn(*this); // Menfolk
 	CvRunaways::doTurn(*this); // Menfolk
 	CvPorters::doTurn(*this); // Menfolk
+	CvNotices::setTurnBeginning(false);
 
 
 	if (getParent() != NO_PLAYER)
@@ -11503,6 +11506,10 @@ void CvPlayer::addMessage(const CvTalkingHeadMessage& message)
 		return;
 	}
 	m_listGameMessages.push_back(message);
+	if (CvNotices::getLogType() != NO_MESSAGE_TYPE) // Menfolk
+	{
+		m_listGameMessages.back().setMessageType(CvNotices::getLogType());
+	}
 }
 
 // WTP: memory: the messages are kept for a human player (the slot, so also while the AI plays for him with AI autoplay) and, in debug
