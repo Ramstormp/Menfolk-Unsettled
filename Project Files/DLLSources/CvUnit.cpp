@@ -42,6 +42,7 @@
 #include "CvSoldierPay.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
 #include "CvFieldMap.h" // Menfolk
+#include "CvUnitCycle.h" // Menfolk
 #include "CvTactics.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
 #include "CvChurchNames.h" // Menfolk
@@ -5111,6 +5112,7 @@ void CvUnit::attack(CvPlot* pPlot, bool bQuick)
 	FAssert(getCombatTimer() == 0);
 
 	setAttackPlot(pPlot);
+	CvUnitCycle::noteFight(*this, *pPlot); // Menfolk
 
 	updateCombat(bQuick);
 }

@@ -295,25 +295,8 @@ void CvFieldMap::lose(CvUnit& kUnit)
 	}
 }
 
-namespace
-{
-	int countFieldNeighbors(const std::vector<char>& abField, const CvPlot& kPlot)
-	{
-		int iCount = 0;
-		for (int i = 0; i < NUM_CARDINALDIRECTION_TYPES; ++i)
-		{
-			const CvPlot* const pAdjacent = plotCardinalDirection(kPlot.getX_INLINE(), kPlot.getY_INLINE(), (CardinalDirectionTypes)i);
-			if (pAdjacent != NULL && abField[GC.getMap().plotNumINLINE(pAdjacent->getX_INLINE(), pAdjacent->getY_INLINE())] != 0)
-			{
-				++iCount;
-			}
-		}
-		return iCount;
-	}
-}
-
-// one pale line, as on an old map, around the land that is not known at home; and a shade on every plot of it if the XML asks
-// for that. The line does not go around single plots inside or outside, or it would be ragged
+// the squares of an atlas, in faint broken lines, over the land that is not known at home; and a shade on every plot of it if the
+// XML asks for that. The broken lines take the place of the circles in Art/Terrain/PlotTextures/PlotTexture.dds
 void CvFieldMap::showPlots()
 {
 	static const int iLine = GC.getDefineINT("MENFOLK_FIELD_MAP_LINE");
@@ -328,16 +311,16 @@ void CvFieldMap::showPlots()
 	const NiColorA lineColor(0.93f, 0.82f, 0.58f, iLine / 100.0f);
 	for (size_t i = 0; i < abField.size(); ++i)
 	{
-		const CvPlot& kPlot = *GC.getMap().plotByIndexINLINE(i);
-		if (iLine > 0 && kPlot.isRevealed(eTeam, false))
+		if (abField[i] == 0)
 		{
-			const int iNeighbors = countFieldNeighbors(abField, kPlot);
-			if (abField[i] != 0 ? iNeighbors > 0 : iNeighbors == NUM_CARDINALDIRECTION_TYPES)
-			{
-				gDLL->getEngineIFace()->fillAreaBorderPlot(kPlot.getX_INLINE(), kPlot.getY_INLINE(), lineColor, AREA_BORDER_LAYER_RANGED);
-			}
+			continue;
 		}
-		if (iShade > 0 && abField[i] != 0)
+		const CvPlot& kPlot = *GC.getMap().plotByIndexINLINE(i);
+		if (iLine > 0)
+		{
+			gDLL->getEngineIFace()->addColoredPlot(kPlot.getX_INLINE(), kPlot.getY_INLINE(), lineColor, PLOT_STYLE_CIRCLES, PLOT_LANDSCAPE_LAYER_BASE);
+		}
+		if (iShade > 0)
 		{
 			gDLL->getEngineIFace()->addColoredPlot(kPlot.getX_INLINE(), kPlot.getY_INLINE(), color, PLOT_STYLE_BOX_FILL, PLOT_LANDSCAPE_LAYER_BASE);
 		}

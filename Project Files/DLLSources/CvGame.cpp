@@ -6,6 +6,7 @@
 #include "CvBuriedTreasure.h" // Menfolk
 #include "CvNativeScouts.h" // Menfolk
 #include "CvFieldMap.h" // Menfolk
+#include "CvUnitCycle.h" // Menfolk
 #include "CvGameCoreUtils.h"
 #include "CvGameCoreUtils.h"
 #include <time.h>
@@ -1736,7 +1737,10 @@ void CvGame::updateSelectionList()
 		{
 			if ((gDLL->getInterfaceIFace()->getSelectionPlot() == NULL) || !(cyclePlotUnits(gDLL->getInterfaceIFace()->getSelectionPlot(), true, true)))
 			{
-				cycleSelectionGroups(true);
+				if (!CvUnitCycle::next()) // Menfolk
+				{
+					cycleSelectionGroups(true);
+				}
 			}
 		}
 
@@ -3129,6 +3133,7 @@ void CvGame::doControl(ControlTypes eControl)
 
 	case CONTROL_CYCLEUNIT:
 	case CONTROL_CYCLEUNIT_ALT:
+		CvUnitCycle::endFight(); // Menfolk
 		cycleSelectionGroups(true);
 		break;
 
