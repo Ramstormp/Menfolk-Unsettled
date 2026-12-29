@@ -6598,6 +6598,7 @@ void CvCity::alterUnitWorkingPlot(int iPlotIndex, int iUnitId, bool bAskProfessi
 			{
 				if (!pUnit->canJoinCity(plot()))
 				{
+					CvHardship::showKeptInCalling(*pUnit, *this); // Menfolk
 					return;
 				}
 				addPopulationUnit(pUnit, NO_PROFESSION);
@@ -6667,6 +6668,7 @@ void CvCity::alterUnitWorkingBuilding(BuildingTypes eBuilding, int iUnitId, bool
 			{
 				if (!pUnit->canJoinCity(plot()))
 				{
+					CvHardship::showKeptInCalling(*pUnit, *this); // Menfolk
 					return;
 				}
 				addPopulationUnit(pUnit, NO_PROFESSION);
@@ -6810,6 +6812,10 @@ void CvCity::replaceCitizen(int iUnitId, int iReplacedUnitId, bool bAskProfessio
 		if (pUnit == NULL || !pUnit->canJoinCity(plot(), false, true))
 		// TAC - Clear Specialty Fix - koma13 - END
 		{
+			if (pUnit != NULL)
+			{
+				CvHardship::showKeptInCalling(*pUnit, *this); // Menfolk
+			}
 			return;
 		}
 		addPopulationUnit(pUnit, NO_PROFESSION);

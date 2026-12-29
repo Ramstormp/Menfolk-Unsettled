@@ -29,6 +29,7 @@
 #include "CvUniversity.h" // Menfolk
 #include "CvColonySkills.h" // Menfolk
 #include "CvTribalLand.h" // Menfolk
+#include "CvHardship.h" // Menfolk
 // Ramstormp - small inline helper: direct scan for a single child promotion
 /*
 static PromotionTypes GetSingleChildPromotionDirect(PromotionTypes ePromo)
@@ -3892,6 +3893,15 @@ bool CvDLLButtonPopup::launchChooseProfessionPopup(CvPopup* pPopup, CvPopupInfo&
 	}
 	if (!pUnit) pUnit = GET_PLAYER(ePlayer).getUnit(info.getData2());
 	if (!pUnit || pUnit->getProfession() == NO_PROFESSION) return false;
+
+	// Menfolk: the wounded, and those who fought this turn, keep their calling
+	if (CvHardship::isKeptInCalling(*pUnit))
+	{
+		info.setButtonPopupType(BUTTONPOPUP_NO_EVENT_ON_OK_CLICKED);
+		gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, CvWString(pUnit->getName()) + NEWLINE + gDLL->getText(pUnit->isMadeAttack() ? "TXT_KEY_MENFOLK_FOUGHT_THIS_TURN" : "TXT_KEY_MENFOLK_BOUND_BY_WOUNDS"));
+		gDLL->getInterfaceIFace()->popupLaunch(pPopup, true, POPUPSTATE_IMMEDIATE);
+		return true;
+	}
 
 	// Decode filter flags
 	const bool showNon = (info.getData3() == 0);

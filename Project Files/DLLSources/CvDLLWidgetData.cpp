@@ -2451,6 +2451,11 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 						szBuffer.append(NEWLINE);
 						szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_NO_MOVES_TO_JOIN"));
 					}
+					else if (CvHardship::isBoundByWounds(*pHeadSelectedUnit))
+					{
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_BOUND_BY_WOUNDS"));
+					}
 
 					CvCity* pCity = pMissionPlot->getPlotCity();
 					if (pCity != NULL)
@@ -3165,10 +3170,10 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 				{
 					CvPorters::appendCommandHelp(szBuffer, *gDLL->getInterfaceIFace()->getHeadSelectedUnit());
 				}
-				if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_PROFESSION && gDLL->getInterfaceIFace()->getHeadSelectedUnit()->isMadeAttack())
+				if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_PROFESSION && CvHardship::isKeptInCalling(*gDLL->getInterfaceIFace()->getHeadSelectedUnit()))
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_FOUGHT_THIS_TURN"));
+					szBuffer.append(gDLL->getText(gDLL->getInterfaceIFace()->getHeadSelectedUnit()->isMadeAttack() ? "TXT_KEY_MENFOLK_FOUGHT_THIS_TURN" : "TXT_KEY_MENFOLK_BOUND_BY_WOUNDS"));
 				}
 			}
 		}
@@ -4839,7 +4844,11 @@ void CvDLLWidgetData::doMoveCargoToCity(const CvWidgetDataStruct& destinationWid
 				break;
 			}
 
-			if (pUnit->canHaveProfession(eProfession, true, pCity->plot()))
+			if (eProfession != pUnit->getProfession() && CvHardship::isKeptInCalling(*pUnit)) // Menfolk
+			{
+				CvHardship::showKeptInCalling(*pUnit, *pCity);
+			}
+			else if (pUnit->canHaveProfession(eProfession, true, pCity->plot()))
 			{
 				if (pCity->isAvailableProfessionSlot(eProfession, pUnit))
 				{
@@ -5218,7 +5227,11 @@ void CvDLLWidgetData::doUnitIntoCity(const CvWidgetDataStruct& destinationWidget
 				break;
 			}
 
-			if (pUnit->canHaveProfession(eProfession, true, pCity->plot()))
+			if (eProfession != pUnit->getProfession() && CvHardship::isKeptInCalling(*pUnit)) // Menfolk
+			{
+				CvHardship::showKeptInCalling(*pUnit, *pCity);
+			}
+			else if (pUnit->canHaveProfession(eProfession, true, pCity->plot()))
 			{
 				if (pCity->isAvailableProfessionSlot(eProfession, pUnit))
 				{

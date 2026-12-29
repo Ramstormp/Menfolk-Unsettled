@@ -24,6 +24,8 @@ public:
 	static bool isActive();
 
 	static bool isBoundByWounds(const CvUnit& kUnit); // a wounded soldier of the player keeps the arms until healed, or the healing would be free
+	static bool isKeptInCalling(const CvUnit& kUnit); // by wounds, or by the battle of this turn
+	static void showKeptInCalling(const CvUnit& kUnit, const CvCity& kCity); // tells the player why, when he tries to give the unit another
 	static bool isPatient(const CvUnit& kUnit); // heals by the rules here, and for free
 	static int getHealRate(const CvUnit& kUnit, const CvPlot* pPlot);
 	static int getOutput(const CvUnit* pUnit, int iOutput); // what is left of the production of a weak worker

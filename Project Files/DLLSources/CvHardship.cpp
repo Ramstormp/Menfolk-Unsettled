@@ -1,6 +1,7 @@
 #include "CvGameCoreDLL.h"
 #include "CvHardship.h"
 #include "CvDLLInterfaceIFaceBase.h"
+#include "CvPopupInfo.h"
 
 // (all of these in percent, or in 1/1000 per turn at normal speed)
 static const int LOSS_COLONIST = 15;
@@ -73,6 +74,21 @@ bool CvHardship::isBoundByWounds(const CvUnit& kUnit)
 	}
 	const ProfessionTypes eProfession = kUnit.getProfession();
 	return eProfession != NO_PROFESSION && !GC.getProfessionInfo(eProfession).isCitizen() && !GC.getProfessionInfo(eProfession).isUnarmed();
+}
+
+bool CvHardship::isKeptInCalling(const CvUnit& kUnit)
+{
+	return kUnit.isMadeAttack() || isBoundByWounds(kUnit);
+}
+
+void CvHardship::showKeptInCalling(const CvUnit& kUnit, const CvCity& kCity)
+{
+	if (kUnit.isHuman() && kUnit.getProfession() != NO_PROFESSION && isKeptInCalling(kUnit))
+	{
+		// the popup says why instead of the list
+		CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_CHOOSE_PROFESSION, kCity.getID(), kUnit.getID());
+		gDLL->getInterfaceIFace()->addPopup(pInfo, kUnit.getOwnerINLINE(), true, true);
+	}
 }
 
 bool CvHardship::isHealerIn(const CvCity* pCity)
