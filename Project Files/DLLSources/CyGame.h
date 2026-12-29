@@ -236,7 +236,6 @@ public:
 	bool isShiftKeyPressed() const; // is the shift key down
 	int getCursorClientX() const; // mouse position in the game window (-1 if unknown)
 	int getCursorClientY() const;
-	void diplomacyShowEnemy(int iEnemyTeam) const; // WTP: diplomacy screen: the settlements of the possible enemy (request to join a war) blink too
 
 	// WTP: the amount dialog of the transfers (python)
 	bool isArrowKeyPressed(int iDir) const; // 0: left, 1: right, 2: up, 3: down

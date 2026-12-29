@@ -1222,8 +1222,3 @@ void CyGame::sendDiploYieldAmount(int iYield, int iAmount, int iFromPlayer) cons
 
 
 
-extern void wtpDiplomacyShowEnemy(int iEnemyTeam);
-void CyGame::diplomacyShowEnemy(int iEnemyTeam) const
-{
-	wtpDiplomacyShowEnemy(iEnemyTeam);
-}
