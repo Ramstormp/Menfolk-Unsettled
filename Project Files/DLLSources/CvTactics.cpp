@@ -2139,7 +2139,7 @@ void CvTactics::appendDrill(CvWStringBuffer& szBuffer, const CvUnit& kUnit, int 
 	if (iDrill > 0)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_DRILLED", szNames.GetCString(), iDrill * kRules.iDrillPercent));
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_DRILL_NOW", szNames.GetCString(), iDrill * kRules.iDrillPercent));
 	}
 }
 

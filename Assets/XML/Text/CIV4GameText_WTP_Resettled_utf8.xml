@@ -6381,7 +6381,7 @@
 	</TEXT>
 	<!-- training for tactics (CvTactics.cpp) -->
 	<TEXT>
-		<Tag>TXT_KEY_MENFOLK_TACTIC_DRILLED</Tag>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_DRILL_NOW</Tag>
 		<English>[ICON_BULLET][COLOR_POSITIVE_TEXT]Trained in it: %s1 (+%d2%%)[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
