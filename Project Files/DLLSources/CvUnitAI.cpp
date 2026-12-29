@@ -759,6 +759,7 @@ void CvUnitAI::AI_promote()
 		if (canPromote((PromotionTypes)iI, -1))
 		{
 			int iValue = AI_promotionValue((PromotionTypes)iI);
+			iValue += iValue > 0 ? CvTactics::AI_getPromotionValue(*this, (PromotionTypes)iI) : 0; // Menfolk
 
 			if (iValue > iBestValue)
 			{

@@ -16,6 +16,7 @@
 	<Outmaneuvers>  other tactics which are no match for it. Nothing here: only those of its own line
 	<Inspiration>   fathers and nations, with the percent they add to the chance. A father who is named here lets his nation devise the
 	                tactic iFatherYears before its year.
+	<Promotions>    the training for it: each of these makes its strong points stronger, and who has one begins a phase further
 	<iMarchPhases>  up to this phase it also gathers strength on the move; a unit that moves later falls back to it
 	<iMovedPhase>   where a unit in the last phase falls back to when it moves (iMarchPhases if missing)
 	<iLoopPhase>    the phase after the fifth one (5: it stays there)
@@ -74,6 +75,14 @@
 		<iFlank>15</iFlank>
 		<iScreen>15</iScreen>
 		<iFlankPhase>3</iFlankPhase>
+		<!-- what each promotion of a tactic adds to its strong points (percent of them), and how many of them count at most -->
+		<iDrillPercent>10</iDrillPercent>
+		<iDrillMost>4</iDrillMost>
+		<!-- counts like one of them in every tactic: for the unit itself, and for all on its plot. The last ones: all on its plot gather strength
+		     for a phase longer on the march -->
+		<Leaders>PROMOTION_LEADER, PROMOTION_BRAVE_LIEUTENANT</Leaders>
+		<Leadership>PROMOTION_LEADERSHIP</Leadership>
+		<LeadershipOnTheMarch>PROMOTION_LEADERSHIP2</LeadershipOnTheMarch>
 	</Rules>
 	<!-- Tactics on the same plot: what both of them gain or lose (percent), each other tactic counting once. Attacking and defending.
 	     The computer does not put two that hinder each other into one group -->
@@ -141,6 +150,7 @@
 		<iCommonYear>0</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN, MELEE, SIEGE</Combats>
+		<Promotions>PROMOTION_MINUTEMAN1, PROMOTION_MINUTEMAN2, PROMOTION_MINUTEMAN3</Promotions>
 		<iMarchPhases>1</iMarchPhases>
 		<iLoopPhase>5</iLoopPhase>
 		<bFirm>1</bFirm>
@@ -156,6 +166,7 @@
 		<iCommonYear>1740</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN, MELEE</Combats>
+		<Promotions>PROMOTION_FORMATION, PROMOTION_DRILL_SERGEANT</Promotions>
 		<Outmaneuvers>TACTIC_LANCE, TACTIC_CARACOLE, TACTIC_CUIRASSIER, TACTIC_HUSSAR, TACTIC_DEEP_COLUMN, TACTIC_HORSE_RAID</Outmaneuvers>
 		<Inspiration>FATHER_FRIEDRICH_WILHELM_VON_STEUBEN:100</Inspiration>
 		<iMarchPhases>1</iMarchPhases>
@@ -173,6 +184,7 @@
 		<iCommonYear>1635</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
+		<Promotions>PROMOTION_DRILL_SERGEANT, PROMOTION_GRENADIER1, PROMOTION_GRENADIER2, PROMOTION_GRENADIER3</Promotions>
 		<ReplacedBy>TACTIC_SWEDISH_SALVO</ReplacedBy>
 		<Outmaneuvers>TACTIC_CARACOLE</Outmaneuvers>
 		<Inspiration>CIVILIZATION_DUTCH:100, FATHER_JOHN_MAURICE:100, FATHER_WALTER_RALEIGH:50</Inspiration>
@@ -190,6 +202,7 @@
 		<iCommonYear>0</iCommonYear>
 		<Who>ALL</Who>
 		<Combats>GUN, MELEE, MOUNTED</Combats>
+		<Promotions>PROMOTION_RANGER1, PROMOTION_RANGER2, PROMOTION_RANGER3, PROMOTION_SWAMP_FOX1, PROMOTION_SWAMP_FOX2, PROMOTION_SWAMP_FOX3, PROMOTION_EXPLORER1, PROMOTION_EXPLORER2, PROMOTION_EXPLORER3</Promotions>
 		<ReplacedBy>TACTIC_RANGER, TACTIC_HALF_MOON</ReplacedBy>
 		<iMarchPhases>3</iMarchPhases>
 		<iLoopPhase>5</iLoopPhase>
@@ -206,6 +219,7 @@
 		<iCommonYear>1585</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>MOUNTED</Combats>
+		<Promotions>PROMOTION_SKIRMISHER1, PROMOTION_SKIRMISHER2, PROMOTION_SKIRMISHER3, PROMOTION_FEINT, PROMOTION_FEINT2</Promotions>
 		<ReplacedBy>TACTIC_CUIRASSIER</ReplacedBy>
 		<Outmaneuvers>TACTIC_PIKE_BLOCK</Outmaneuvers>
 		<Inspiration>FATHER_PEDRO_DE_VALDIVIA:100, FATHER_FRANCISCO_DE_CORONADO:100, FATHER_FRANCISCO_PIZARRO:50</Inspiration>
@@ -224,6 +238,7 @@
 		<iCommonYear>0</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN, MELEE</Combats>
+		<Promotions>PROMOTION_FORMATION, PROMOTION_DRILL_SERGEANT</Promotions>
 		<ReplacedBy>TACTIC_SQUARE</ReplacedBy>
 		<Outmaneuvers>TACTIC_LANCE, TACTIC_HORSE_RAID</Outmaneuvers>
 		<iMarchPhases>1</iMarchPhases>
@@ -240,6 +255,7 @@
 		<iCommonYear>1560</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
+		<Promotions>PROMOTION_DRILL_SERGEANT, PROMOTION_GRENADIER1, PROMOTION_GRENADIER2, PROMOTION_GRENADIER3</Promotions>
 		<ReplacedBy>TACTIC_VOLLEY</ReplacedBy>
 		<Outmaneuvers>TACTIC_PIKE_BLOCK</Outmaneuvers>
 		<Inspiration>CIVILIZATION_SPAIN:100, FATHER_FRANCISCO_PIZARRO:100, FATHER_DEIGO_VELAZQUEZ_DE_CUELLAR:50</Inspiration>
@@ -257,6 +273,7 @@
 		<iCommonYear>1692</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
+		<Promotions>PROMOTION_BAYONET, PROMOTION_FORMATION</Promotions>
 		<ReplacedBy>TACTIC_SOCKET_BAYONET</ReplacedBy>
 		<Outmaneuvers>TACTIC_CUIRASSIER</Outmaneuvers>
 		<Inspiration>CIVILIZATION_FRANCE:50, FATHER_OTTO_FRIEDRICH_VON_DER_GROEBEN:100</Inspiration>
@@ -274,6 +291,7 @@
 		<iCommonYear>1715</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
+		<Promotions>PROMOTION_BAYONET, PROMOTION_FORMATION</Promotions>
 		<ReplacedBy>TACTIC_PLATOON_FIRE</ReplacedBy>
 		<Outmaneuvers>TACTIC_CUIRASSIER, TACTIC_WAR_CRY</Outmaneuvers>
 		<Inspiration>CIVILIZATION_FRANCE:50, FATHER_OTTO_FRIEDRICH_VON_DER_GROEBEN:50, FATHER_FRIEDRICH_WILHELM_VON_STEUBEN:50</Inspiration>
@@ -291,6 +309,7 @@
 		<iCommonYear>1730</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN, MELEE</Combats>
+		<Promotions>PROMOTION_RANGER1, PROMOTION_RANGER2, PROMOTION_RANGER3, PROMOTION_SKIRMISHER1, PROMOTION_SKIRMISHER2, PROMOTION_SKIRMISHER3</Promotions>
 		<From>TACTIC_AMBUSH:3:5</From>
 		<Outmaneuvers>TACTIC_AMBUSH</Outmaneuvers>
 		<Inspiration>CIVILIZATION_ENGLAND:50, FATHER_CHIEF_POWHATAN:100, FATHER_PAUL_CHOMEDEY_DE_MAISONNEUVE:100, FATHER_ETHAN_ALLEN:100</Inspiration>
@@ -309,6 +328,7 @@
 		<iCommonYear>1665</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>MOUNTED</Combats>
+		<Promotions>PROMOTION_CHARGE, PROMOTION_GRENADIER1, PROMOTION_GRENADIER2, PROMOTION_GRENADIER3</Promotions>
 		<ReplacedBy>TACTIC_DEEP_COLUMN</ReplacedBy>
 		<Outmaneuvers>TACTIC_SHOT_VOLLEY, TACTIC_VOLLEY</Outmaneuvers>
 		<Inspiration>CIVILIZATION_SWEDEN:50, FATHER_HERNADO_DE_SOTO:100, FATHER_PEDRO_DE_VALDIVIA:50</Inspiration>
@@ -327,6 +347,7 @@
 		<iCommonYear>1735</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>MOUNTED</Combats>
+		<Promotions>PROMOTION_SKIRMISHER1, PROMOTION_SKIRMISHER2, PROMOTION_SKIRMISHER3, PROMOTION_FEINT, PROMOTION_FEINT2</Promotions>
 		<Outmaneuvers>TACTIC_LANCE, TACTIC_CARACOLE, TACTIC_HORSE_RAID, TACTIC_SIEGE_BATTERY, TACTIC_PARALLELS, TACTIC_OPEN_ORDER</Outmaneuvers>
 		<Inspiration>FATHER_JOSE_DE_SAN_MARTIN:100, FATHER_FRANCISCO_DE_CORONADO:50</Inspiration>
 		<iMarchPhases>5</iMarchPhases>
@@ -344,6 +365,7 @@
 		<iCommonYear>1785</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>MOUNTED</Combats>
+		<Promotions>PROMOTION_CHARGE, PROMOTION_GRENADIER1, PROMOTION_GRENADIER2, PROMOTION_GRENADIER3</Promotions>
 		<From>TACTIC_CUIRASSIER:3:4</From>
 		<Outmaneuvers>TACTIC_PLUG_BAYONET, TACTIC_SOCKET_BAYONET, TACTIC_OPEN_ORDER</Outmaneuvers>
 		<Inspiration>FATHER_JOSE_DE_SAN_MARTIN:100, FATHER_DOM_PEDRO_I:100</Inspiration>
@@ -362,6 +384,7 @@
 		<iCommonYear>0</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>MOUNTED</Combats>
+		<Promotions>PROMOTION_CHARGE, PROMOTION_STORM_ATTACK1, PROMOTION_STORM_ATTACK2, PROMOTION_STORM_ATTACK3</Promotions>
 		<ReplacedBy>TACTIC_CARACOLE</ReplacedBy>
 		<Outmaneuvers>TACTIC_SHOT_VOLLEY</Outmaneuvers>
 		<iMarchPhases>5</iMarchPhases>
@@ -379,6 +402,7 @@
 		<iCommonYear>1665</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
+		<Promotions>PROMOTION_DRILL_SERGEANT, PROMOTION_GRENADIER1, PROMOTION_GRENADIER2, PROMOTION_GRENADIER3</Promotions>
 		<From>TACTIC_SHOT_VOLLEY:3:5, TACTIC_VOLLEY:3:5</From>
 		<ReplacedBy>TACTIC_PLUG_BAYONET</ReplacedBy>
 		<Outmaneuvers>TACTIC_CARACOLE, TACTIC_LANCE</Outmaneuvers>
@@ -397,6 +421,7 @@
 		<iCommonYear>1750</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
+		<Promotions>PROMOTION_DRILL_SERGEANT, PROMOTION_GRENADIER1, PROMOTION_GRENADIER2, PROMOTION_GRENADIER3</Promotions>
 		<From>TACTIC_SWEDISH_SALVO:3:5, TACTIC_PLUG_BAYONET:2:4, TACTIC_SOCKET_BAYONET:2:5</From>
 		<Outmaneuvers>TACTIC_GA_PA, TACTIC_CUIRASSIER, TACTIC_WAR_CRY</Outmaneuvers>
 		<Inspiration>CIVILIZATION_ENGLAND:100, CIVILIZATION_DUTCH:50, FATHER_FRIEDRICH_WILHELM_VON_STEUBEN:100, FATHER_SAMUEL_NICHOLAS:50</Inspiration>
@@ -414,6 +439,7 @@
 		<iCommonYear>1745</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
+		<Promotions>PROMOTION_BAYONET, PROMOTION_STORM_ATTACK1, PROMOTION_STORM_ATTACK2, PROMOTION_STORM_ATTACK3</Promotions>
 		<From>TACTIC_SWEDISH_SALVO:4:5, TACTIC_PLUG_BAYONET:3:4, TACTIC_SOCKET_BAYONET:3:5</From>
 		<Outmaneuvers>TACTIC_SWEDISH_SALVO, TACTIC_PLUG_BAYONET, TACTIC_SOCKET_BAYONET</Outmaneuvers>
 		<Inspiration>CIVILIZATION_SWEDEN:150, FATHER_SAMUEL_NICHOLAS:100</Inspiration>
@@ -431,6 +457,7 @@
 		<iCommonYear>1790</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
+		<Promotions>PROMOTION_SKIRMISHER1, PROMOTION_SKIRMISHER2, PROMOTION_SKIRMISHER3, PROMOTION_RANGER1, PROMOTION_RANGER2, PROMOTION_RANGER3</Promotions>
 		<From>TACTIC_RANGER:3:5, TACTIC_PLATOON_FIRE:4:5</From>
 		<Outmaneuvers>TACTIC_PLATOON_FIRE, TACTIC_GA_PA, TACTIC_HALF_MOON, TACTIC_HORSE_ARTILLERY, TACTIC_REGIMENTAL_GUNS</Outmaneuvers>
 		<Inspiration>FATHER_MAQUIS_DE_LA_FAYETTE:100, FATHER_ETHAN_ALLEN:100, FATHER_FRIEDRICH_WILHELM_VON_STEUBEN:50</Inspiration>
@@ -448,6 +475,7 @@
 		<iCommonYear>0</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>SIEGE</Combats>
+		<Promotions>PROMOTION_BOMBI, PROMOTION_BOMBII, PROMOTION_BOMBIII, PROMOTION_SOLID_SHOTI, PROMOTION_SOLID_SHOTII, PROMOTION_SOLID_SHOTIII</Promotions>
 		<ReplacedBy>TACTIC_PARALLELS</ReplacedBy>
 		<iMarchPhases>1</iMarchPhases>
 		<iLoopPhase>3</iLoopPhase>
@@ -463,6 +491,7 @@
 		<iCommonYear>1680</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>SIEGE</Combats>
+		<Promotions>PROMOTION_CANNISTER_SHOT, PROMOTION_CANNISTER_SHOTII, PROMOTION_CANNISTER_SHOTIII</Promotions>
 		<ReplacedBy>TACTIC_HORSE_ARTILLERY</ReplacedBy>
 		<Outmaneuvers>TACTIC_PIKE_BLOCK, TACTIC_SHOT_VOLLEY, TACTIC_VOLLEY, TACTIC_CUIRASSIER</Outmaneuvers>
 		<Inspiration>CIVILIZATION_SWEDEN:150, FATHER_PAUL_REVERE:50, FATHER_HENRY_SHRAPNEL:100</Inspiration>
@@ -480,6 +509,7 @@
 		<iCommonYear>1715</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>SIEGE</Combats>
+		<Promotions>PROMOTION_BOMBI, PROMOTION_BOMBII, PROMOTION_BOMBIII, PROMOTION_SOLID_SHOTI, PROMOTION_SOLID_SHOTII, PROMOTION_SOLID_SHOTIII</Promotions>
 		<From>TACTIC_DIG_IN:3:5, TACTIC_SIEGE_BATTERY:3:5</From>
 		<Outmaneuvers>TACTIC_DIG_IN, TACTIC_SIEGE_BATTERY</Outmaneuvers>
 		<Inspiration>CIVILIZATION_FRANCE:150, FATHER_OTTO_FRIEDRICH_VON_DER_GROEBEN:50, FATHER_BENJAMIN_LINCOLN:100</Inspiration>
@@ -498,6 +528,7 @@
 		<iCommonYear>1790</iCommonYear>
 		<Who>EUROPEAN</Who>
 		<Combats>SIEGE</Combats>
+		<Promotions>PROMOTION_CANNISTER_SHOT, PROMOTION_CANNISTER_SHOTII, PROMOTION_CANNISTER_SHOTIII</Promotions>
 		<From>TACTIC_REGIMENTAL_GUNS:2:5</From>
 		<Outmaneuvers>TACTIC_SQUARE, TACTIC_PLATOON_FIRE, TACTIC_GA_PA</Outmaneuvers>
 		<Inspiration>FATHER_HENRY_SHRAPNEL:150, FATHER_PAUL_REVERE:100, FATHER_MAQUIS_DE_LA_FAYETTE:50</Inspiration>
@@ -515,6 +546,7 @@
 		<iCommonYear>1750</iCommonYear>
 		<Who>NATIVE</Who>
 		<Combats>GUN, MELEE</Combats>
+		<Promotions>PROMOTION_RANGER1, PROMOTION_RANGER2, PROMOTION_RANGER3, PROMOTION_SKIRMISHER1, PROMOTION_SKIRMISHER2, PROMOTION_SKIRMISHER3</Promotions>
 		<From>TACTIC_AMBUSH:3:5</From>
 		<Outmaneuvers>TACTIC_VOLLEY, TACTIC_SWEDISH_SALVO, TACTIC_PLUG_BAYONET, TACTIC_SOCKET_BAYONET, TACTIC_PLATOON_FIRE, TACTIC_GA_PA</Outmaneuvers>
 		<iMarchPhases>4</iMarchPhases>
@@ -532,6 +564,7 @@
 		<iCommonYear>1680</iCommonYear>
 		<Who>NATIVE</Who>
 		<Combats>MOUNTED</Combats>
+		<Promotions>PROMOTION_SKIRMISHER1, PROMOTION_SKIRMISHER2, PROMOTION_SKIRMISHER3, PROMOTION_LOOTER</Promotions>
 		<Outmaneuvers>TACTIC_LANCE, TACTIC_SHOT_VOLLEY, TACTIC_CUIRASSIER, TACTIC_SIEGE_BATTERY</Outmaneuvers>
 		<iMarchPhases>5</iMarchPhases>
 		<iLoopPhase>2</iLoopPhase>
@@ -548,6 +581,7 @@
 		<iCommonYear>0</iCommonYear>
 		<Who>NATIVE</Who>
 		<Combats>GUN, MELEE</Combats>
+		<Promotions>PROMOTION_HOMELAND_GUARD1, PROMOTION_STORM_ATTACK1, PROMOTION_STORM_ATTACK2, PROMOTION_STORM_ATTACK3</Promotions>
 		<Outmaneuvers>TACTIC_SHOT_VOLLEY</Outmaneuvers>
 		<iMarchPhases>5</iMarchPhases>
 		<iLoopPhase>1</iLoopPhase>

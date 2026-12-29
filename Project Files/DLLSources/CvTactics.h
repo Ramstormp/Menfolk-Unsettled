@@ -18,6 +18,8 @@ class CvUnit;
 //   They do not make the tactics obsolete which they come from.
 // - Room on a plot: too many soldiers on one plot are in each other's way, except in cities and forts. The more tactics a nation has, the more it can
 //   handle. And some tactics help each other on the same plot, others hinder each other (Pair).
+// - Promotions are what the men have learned, tactics how they use it: those named in Promotions of a tactic make its strong points stronger, and
+//   the men begin it a phase further. A leader does the same for his own men in every tactic, and with Leadership for all beside him.
 // All of them are in Assets/XML/Units/Tactics.xml, with every number. The command COMMAND_TACTIC_X belongs to TACTIC_X.
 class CvTactics
 {
@@ -63,7 +65,9 @@ public:
 	static int AI_getPlotValue(const CvSelectionGroup& kGroup, const CvPlot& kPlot);
 
 	static void appendPaneHelp(CvWStringBuffer& szBuffer); // of the selected units
-	static void appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit);
+	static void appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit, bool bBrief = false);
+	static void appendPromotionHelp(CvWStringBuffer& szBuffer, PromotionTypes ePromotion); // which tactics it is a training for
+	static int AI_getPromotionValue(const CvUnit& kUnit, PromotionTypes ePromotion);
 	static void appendListHelp(CvWStringBuffer& szBuffer, const std::vector<const CvUnit*>& apUnits); // units of one kind on a plot, in short
 	static void appendCombatHelp(CvWStringBuffer& szBuffer, const CvUnit& kAttacker, const CvUnit& kDefender);
 	static void appendCommandHelp(CvWStringBuffer& szBuffer, CommandTypes eCommand);
@@ -81,6 +85,13 @@ private:
 	static bool isOutmaneuvering(const CvUnit& kUnit, const CvUnit& kEnemy); // (it has to be formed: from phase 2)
 	static int getStrength(const CvUnit& kUnit, const CvUnit& kEnemy); // percent of its strong points
 	static int getTrap(const CvUnit& kUnit);
+	static int getDrill(const CvUnit& kUnit, int iTactic, CvWString* pszNames = NULL); // so many steps of training, its own and by those who lead it
+	static int getDrillPercent(const CvUnit& kUnit, int iTactic); // of its strong points
+	static int getStartPhase(const CvUnit& kUnit, int iTactic); // where it begins the tactic
+	static int getMarchPhases(const CvUnit& kUnit, int iTactic); // up to here it gathers strength on the move
+	static int getTurnPhase(const CvUnit& kUnit, int iTactic, int iPhase, bool bMarched); // the phase in which the next turn begins, going by what it has done in this one
+	static void appendNextTurn(CvWStringBuffer& szBuffer, const CvUnit& kUnit);
+	static void appendDrill(CvWStringBuffer& szBuffer, const CvUnit& kUnit, int iTactic);
 	static int getPairs(int iTactic, const std::vector<int>& aiOthers); // percent, from other tactics on the plot
 	static bool hasRoom(const CvUnit& kUnit); // behind the trenches of the others
 	static int getAttackModifier(const CvUnit& kAttacker, const CvUnit& kDefender);

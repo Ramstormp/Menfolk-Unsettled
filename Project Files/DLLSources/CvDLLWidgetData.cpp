@@ -2990,6 +2990,7 @@ void CvDLLWidgetData::parseActionHelp(const CvWidgetDataStruct &widgetDataStruct
 			if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_PROMOTION)
 			{
 				GAMETEXT.parsePromotionHelp(szBuffer, ((PromotionTypes)(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandData())));
+				CvTactics::appendPromotionHelp(szBuffer, static_cast<PromotionTypes>(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandData())); // Menfolk
 				appendActionGoldCost(*pHeadSelectedUnit, widgetDataStruct.m_iData1, szBuffer); // Menfolk
 			}
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_UPGRADE)

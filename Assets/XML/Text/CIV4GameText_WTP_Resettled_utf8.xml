@@ -6036,7 +6036,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WTP_TIP_PROMO_SUM</Tag>
-		<English>[COLOR_CAT_MILITARY]Promotion sum.[COLOR_REVERT]</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Promotion sum.[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WTP_TIP_RUN_COMMAND</Tag>
@@ -6212,7 +6212,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WTP_TRANSPORT_STATS</Tag>
-		<English>[COLOR_CAT_TERRAIN]Statistics[COLOR_REVERT]</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Statistics[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WTP_TS_BALANCE</Tag>
@@ -6378,5 +6378,38 @@
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FIELD_FIRE_2</Tag>
 		<English>Smoke darkens the sky.</English>
+	</TEXT>
+	<!-- training for tactics (CvTactics.cpp) -->
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_DRILLED</Tag>
+		<English>[ICON_BULLET][COLOR_POSITIVE_TEXT]Trained in it: %s1 (+%d2%%)[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_DRILL_LEADER</Tag>
+		<English>their own leader</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_DRILL_LEADERSHIP</Tag>
+		<English>Leadership</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_TRAINING</Tag>
+		<English>[ICON_BULLET]Trained by: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_TRAINS</Tag>
+		<English>[ICON_BULLET]Training for: %s1 (+%d2%% to their strengths, begun at phase 2)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_TRAINS_LEADER</Tag>
+		<English>[ICON_BULLET]His own men master every tactic better (+%d1%%)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_TRAINS_LEADERSHIP</Tag>
+		<English>[ICON_BULLET]All soldiers beside him master every tactic better (+%d1%%)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_TRAINS_MARCH</Tag>
+		<English>[ICON_BULLET]Soldiers beside him keep their order longer on the march</English>
 	</TEXT>
 </Civ4GameText>

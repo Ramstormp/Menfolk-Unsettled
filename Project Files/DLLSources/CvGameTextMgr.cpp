@@ -746,7 +746,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
     }
 
 	CvHardship::appendUnitHelp(szString, *pUnit); // Menfolk
-	CvTactics::appendUnitHelp(szString, *pUnit); // Menfolk
+	CvTactics::appendUnitHelp(szString, *pUnit, pUnit->plot() != NULL && pUnit->plot()->getNumUnits() > 1); // Menfolk
 	if (!bOneLine)
 	{
 		CvSoldierPay::appendUnitHelp(szString, *pUnit); // Menfolk
@@ -7401,6 +7401,7 @@ void CvGameTextMgr::setPromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes e
 	}
 
 	parsePromotionHelp(szBuffer, ePromotion);
+	CvTactics::appendPromotionHelp(szBuffer, ePromotion); // Menfolk
 }
 
 void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTypes eImprovement, bool bCivilopediaText)

@@ -83,6 +83,7 @@ struct TacticInfo
 	int iCommand; // CommandTypes
 	std::vector<int> aiReplacedBy;
 	std::vector<FromInfo> aFrom; // not empty: a follow-up
+	std::vector<int> aiPromotions; // PromotionTypes: the training for it
 	std::vector<bool> abOutmaneuvers; // of each tactic
 	std::vector<int> aiPairs; // with each tactic on the same plot (percent)
 	std::vector<std::pair<int, int> > aFathers; // FatherTypes, percent
@@ -112,6 +113,11 @@ struct Rules
 	int iFlank;
 	int iScreen;
 	int iFlankPhase;
+	int iDrillPercent;
+	int iDrillMost;
+	std::vector<int> aiLeaders; // PromotionTypes: a step in every tactic for the unit itself
+	std::vector<int> aiLeadership; // and for all beside it
+	std::vector<int> aiMarch; // and a phase more on the march
 };
 
 static std::vector<TacticInfo> aTactics;
@@ -168,6 +174,22 @@ static std::vector<std::string> getList(const std::string& szText, const char* s
 		}
 	}
 	return aszList;
+}
+
+static std::vector<int> getPromotions(const std::string& szText, const char* szTag)
+{
+	std::vector<int> aiPromotions;
+	const std::vector<std::string> aszNames = getList(szText, szTag);
+	for (uint i = 0; i < aszNames.size(); ++i)
+	{
+		const int iPromotion = GC.getInfoTypeForString(aszNames[i].c_str(), true);
+		FAssertMsg(iPromotion >= 0, "Tactics.xml: unknown promotion");
+		if (iPromotion >= 0)
+		{
+			aiPromotions.push_back(iPromotion);
+		}
+	}
+	return aiPromotions;
 }
 
 static int findTactic(const std::string& szType)
@@ -236,6 +258,11 @@ static void readTactics()
 	kRules.iFlank = getInt(szRules, "iFlank", 15);
 	kRules.iScreen = getInt(szRules, "iScreen", 15);
 	kRules.iFlankPhase = getInt(szRules, "iFlankPhase", 3);
+	kRules.iDrillPercent = std::max(0, getInt(szRules, "iDrillPercent", 10));
+	kRules.iDrillMost = std::max(0, getInt(szRules, "iDrillMost", 4));
+	kRules.aiLeaders = getPromotions(szRules, "Leaders");
+	kRules.aiLeadership = getPromotions(szRules, "Leadership");
+	kRules.aiMarch = getPromotions(szRules, "LeadershipOnTheMarch");
 
 	std::vector<std::string> aszTactics;
 	std::string::size_type iPos = 0;
@@ -267,6 +294,7 @@ static void readTactics()
 		kTactic.iMovedPhase = range(getInt(szTactic, "iMovedPhase", kTactic.iMarchPhases), 1, CvTactics::PHASES + 0);
 		kTactic.iLoopPhase = range(getInt(szTactic, "iLoopPhase", CvTactics::PHASES), 1, CvTactics::PHASES + 0);
 		kTactic.iCommand = GC.getInfoTypeForString(("COMMAND_" + szType).c_str(), true);
+		kTactic.aiPromotions = getPromotions(szTactic, "Promotions");
 		const std::vector<std::string> aszBreeding = getList(szTactic, "Inspiration");
 		for (uint i = 0; i < aszBreeding.size(); ++i)
 		{
@@ -460,25 +488,6 @@ static CvWString getSources(int iTactic)
 	return szList;
 }
 
-// the phase in which the next turn begins, going by what the unit has done in this one
-static int getTurnPhase(const CvUnit& kUnit, int iTactic, int iPhase, bool bMarched)
-{
-	const TacticInfo& kTactic = aTactics[iTactic];
-	if (iPhase == 0)
-	{
-		return 1;
-	}
-	if (kUnit.isMadeAttack())
-	{
-		return iPhase;
-	}
-	if (bMarched)
-	{
-		return iPhase < kTactic.iMarchPhases || kTactic.iMarchPhases == CvTactics::PHASES ? getNextPhase(iTactic, iPhase) : iPhase;
-	}
-	return kTactic.bRiding ? std::max(1, iPhase - 1) : getNextPhase(iTactic, iPhase);
-}
-
 // (it has attacked in its last turn, or bears wounds)
 bool CvTactics::isSecret(const CvUnit& kUnit)
 {
@@ -495,6 +504,135 @@ static int getBrokenPhase(int iTactic, int iPhase)
 static int getSpeedPercent()
 {
 	return std::max(1, GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent());
+}
+
+// ---- training ----
+
+static bool hasOneOf(const CvUnit& kUnit, const std::vector<int>& aiPromotions)
+{
+	for (uint i = 0; i < aiPromotions.size(); ++i)
+	{
+		if (kUnit.isHasPromotion(static_cast<PromotionTypes>(aiPromotions[i])))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// (a group moves one after the other: its leader may still be behind, or ahead already)
+static bool isLedBy(const CvUnit& kUnit, const std::vector<int>& aiPromotions)
+{
+	if (aiPromotions.empty())
+	{
+		return false;
+	}
+	if (hasOneOf(kUnit, aiPromotions))
+	{
+		return true;
+	}
+	const CvPlot* const pPlot = kUnit.plot();
+	if (pPlot != NULL && pPlot->getNumUnits() > 1)
+	{
+		CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
+		while (pNode != NULL)
+		{
+			const CvUnit* const pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pPlot->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit->getTeam() == kUnit.getTeam() && pLoopUnit->getDomainType() == DOMAIN_LAND && !pLoopUnit->isCargo() && hasOneOf(*pLoopUnit, aiPromotions))
+			{
+				return true;
+			}
+		}
+	}
+	const CvSelectionGroup* const pGroup = kUnit.getGroup();
+	if (pGroup != NULL && pGroup->getNumUnits() > 1)
+	{
+		CLLNode<IDInfo>* pNode = pGroup->headUnitNode();
+		while (pNode != NULL)
+		{
+			const CvUnit* const pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pGroup->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && hasOneOf(*pLoopUnit, aiPromotions))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+int CvTactics::getDrill(const CvUnit& kUnit, int iTactic, CvWString* pszNames)
+{
+	if (!isTactic(iTactic) || kRules.iDrillMost <= 0)
+	{
+		return 0;
+	}
+	const std::vector<int>& aiPromotions = aTactics[iTactic].aiPromotions;
+	int iDrill = 0;
+	for (uint i = 0; i < aiPromotions.size(); ++i)
+	{
+		if (kUnit.isHasPromotion(static_cast<PromotionTypes>(aiPromotions[i])))
+		{
+			++iDrill;
+			if (pszNames != NULL)
+			{
+				*pszNames += (pszNames->empty() ? L"" : L", ") + CvWString(GC.getPromotionInfo(static_cast<PromotionTypes>(aiPromotions[i])).getDescription());
+			}
+		}
+	}
+	if (hasOneOf(kUnit, kRules.aiLeaders))
+	{
+		++iDrill;
+		if (pszNames != NULL)
+		{
+			*pszNames += (pszNames->empty() ? L"" : L", ") + gDLL->getText("TXT_KEY_MENFOLK_TACTIC_DRILL_LEADER");
+		}
+	}
+	if ((pszNames != NULL || iDrill < kRules.iDrillMost) && isLedBy(kUnit, kRules.aiLeadership))
+	{
+		++iDrill;
+		if (pszNames != NULL)
+		{
+			*pszNames += (pszNames->empty() ? L"" : L", ") + gDLL->getText("TXT_KEY_MENFOLK_TACTIC_DRILL_LEADERSHIP");
+		}
+	}
+	return std::min(iDrill, kRules.iDrillMost);
+}
+
+int CvTactics::getDrillPercent(const CvUnit& kUnit, int iTactic)
+{
+	return 100 + kRules.iDrillPercent * getDrill(kUnit, iTactic);
+}
+
+int CvTactics::getStartPhase(const CvUnit& kUnit, int iTactic)
+{
+	return getDrill(kUnit, iTactic) > 0 ? 2 : 1;
+}
+
+int CvTactics::getMarchPhases(const CvUnit& kUnit, int iTactic)
+{
+	const int iPhases = aTactics[iTactic].iMarchPhases;
+	return iPhases < PHASES - 1 && isLedBy(kUnit, kRules.aiMarch) ? iPhases + 1 : iPhases;
+}
+
+// the phase in which the next turn begins, going by what the unit has done in this one
+int CvTactics::getTurnPhase(const CvUnit& kUnit, int iTactic, int iPhase, bool bMarched)
+{
+	const TacticInfo& kTactic = aTactics[iTactic];
+	if (iPhase == 0)
+	{
+		return getStartPhase(kUnit, iTactic);
+	}
+	if (kUnit.isMadeAttack())
+	{
+		return iPhase;
+	}
+	if (bMarched)
+	{
+		return iPhase < getMarchPhases(kUnit, iTactic) || kTactic.iMarchPhases == PHASES ? getNextPhase(iTactic, iPhase) : iPhase;
+	}
+	return kTactic.bRiding ? std::max(1, iPhase - 1) : getNextPhase(iTactic, iPhase);
 }
 
 // ---- who knows what ----
@@ -869,16 +1007,17 @@ bool CvTactics::isSuperseded(const CvUnit& kUnit, int iTactic)
 int CvTactics::getEntryPhase(const CvUnit& kUnit, int iTactic)
 {
 	const std::vector<FromInfo>& aFrom = aTactics[iTactic].aFrom;
+	const bool bRested = !kUnit.isMadeAttack() && !kUnit.hasMarchedOrFought(); // (nobody forms up faster by changing his mind after a fight)
 	if (aFrom.empty())
 	{
-		return 1;
+		return bRested ? getStartPhase(kUnit, iTactic) : 1;
 	}
 	const int iPhase = kUnit.getTacticPhase();
 	for (uint i = 0; i < aFrom.size(); ++i)
 	{
 		if (kUnit.getTactic() == aFrom[i].iTactic && iPhase >= aFrom[i].iFirst && iPhase <= aFrom[i].iLast && isInEffect(kUnit)) // (nobody grows out of an ambush in the open)
 		{
-			return std::max(1, iPhase - 1);
+			return std::max(1, bRested && getDrill(kUnit, iTactic) > 0 ? iPhase : iPhase - 1); // (trained men lose nothing by the change)
 		}
 	}
 	return 0;
@@ -993,7 +1132,7 @@ void CvTactics::onMoved(CvUnit& kUnit)
 	{
 		// (a marching square stays closed)
 		const TacticInfo& kTactic = aTactics[kUnit.getTactic()];
-		kUnit.setTactic(kUnit.getTactic(), std::min(kUnit.getTacticPhase(), kUnit.getTacticPhase() == PHASES ? kTactic.iMovedPhase : kTactic.iMarchPhases));
+		kUnit.setTactic(kUnit.getTactic(), std::min(kUnit.getTacticPhase(), kUnit.getTacticPhase() == PHASES ? std::max(kTactic.iMovedPhase, getMarchPhases(kUnit, kUnit.getTactic())) : getMarchPhases(kUnit, kUnit.getTactic())));
 	}
 
 	const CvPlot* pPlot = kUnit.plot();
@@ -1044,7 +1183,7 @@ bool CvTactics::isOutmaneuvered(const CvUnit& kUnit, const CvUnit& kEnemy)
 
 int CvTactics::getStrength(const CvUnit& kUnit, const CvUnit& kEnemy)
 {
-	return isOutmaneuvered(kUnit, kEnemy) ? kRules.iOutmaneuveredPercent : 100;
+	return (isOutmaneuvered(kUnit, kEnemy) ? kRules.iOutmaneuveredPercent : 100) * getDrillPercent(kUnit, kUnit.getTactic()) / 100;
 }
 
 int CvTactics::getTrap(const CvUnit& kUnit)
@@ -1383,7 +1522,7 @@ int CvTactics::getShotDamage(const CvUnit& kAttacker, const CvUnit& kDefender)
 
 int CvTactics::getEscapeChance(const CvUnit& kAttacker, const CvUnit& kDefender)
 {
-	return isActive() && isInEffect(kAttacker) ? getReduced(getPhaseInfo(kAttacker)->iEscape, getStrength(kAttacker, kDefender)) : 0;
+	return isActive() && isInEffect(kAttacker) ? std::min(95, getReduced(getPhaseInfo(kAttacker)->iEscape, getStrength(kAttacker, kDefender))) : 0;
 }
 
 // what afterCombat has to tell: the phases and the positions change with the battle
@@ -1603,6 +1742,7 @@ int CvTactics::AI_getValue(const CvUnit& kUnit, int iTactic, const int* aiEnemie
 		iValue += (kTactic.abOutmaneuvers[aiEnemyTactics[i]] ? 60 : aTactics[aiEnemyTactics[i]].abOutmaneuvers[iTactic] ? -60 : 0) / static_cast<int>(aiEnemyTactics.size());
 	}
 	iValue += kTactic.iYear > 0 ? std::max(0, kTactic.iYear - 1500) / 20 : 0; // it goes with the times
+	iValue += 12 * getDrill(kUnit, iTactic); // what they have learned
 	return iValue + (kUnit.getID() * 7 + iTactic * 13) % 21; // (not all of them the same)
 }
 
@@ -1862,7 +2002,7 @@ static void appendGrowth(CvWStringBuffer& szBuffer, int iTactic)
 }
 
 // what the next turn brings, and why
-static void appendNextTurn(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
+void CvTactics::appendNextTurn(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
 {
 	const int iTactic = kUnit.getTactic();
 	const int iPhase = kUnit.getTacticPhase();
@@ -1888,7 +2028,7 @@ static void appendNextTurn(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
 	}
 	else
 	{
-		szBuffer.append(gDLL->getText(kTactic.iMarchPhases == CvTactics::PHASES || iPhase < kTactic.iMarchPhases ? "TXT_KEY_MENFOLK_TACTIC_TURN" : "TXT_KEY_MENFOLK_TACTIC_TURN_STANDING", iNext));
+		szBuffer.append(gDLL->getText(kTactic.iMarchPhases == PHASES || iPhase < getMarchPhases(kUnit, iTactic) ? "TXT_KEY_MENFOLK_TACTIC_TURN" : "TXT_KEY_MENFOLK_TACTIC_TURN_STANDING", iNext));
 	}
 }
 
@@ -1991,7 +2131,85 @@ void CvTactics::appendPaneHelp(CvWStringBuffer& szBuffer)
 	}
 }
 
-void CvTactics::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
+// what the men have learned for it
+void CvTactics::appendDrill(CvWStringBuffer& szBuffer, const CvUnit& kUnit, int iTactic)
+{
+	CvWString szNames;
+	const int iDrill = getDrill(kUnit, iTactic, &szNames);
+	if (iDrill > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_DRILLED", szNames.GetCString(), iDrill * kRules.iDrillPercent));
+	}
+}
+
+// the first promotions of each line that belongs to it
+static CvWString getTraining(int iTactic)
+{
+	const std::vector<int>& aiPromotions = aTactics[iTactic].aiPromotions;
+	CvWString szList;
+	for (uint i = 0; i < aiPromotions.size(); ++i)
+	{
+		const CvPromotionInfo& kPromotion = GC.getPromotionInfo(static_cast<PromotionTypes>(aiPromotions[i]));
+		bool bFirst = true;
+		for (uint j = 0; j < aiPromotions.size(); ++j)
+		{
+			bFirst = bFirst && aiPromotions[j] != kPromotion.getPrereqPromotion() && aiPromotions[j] != kPromotion.getPrereqOrPromotion1();
+		}
+		if (bFirst)
+		{
+			szList += (szList.empty() ? L"" : L", ") + CvWString(kPromotion.getDescription());
+		}
+	}
+	return szList;
+}
+
+void CvTactics::appendPromotionHelp(CvWStringBuffer& szBuffer, PromotionTypes ePromotion)
+{
+	if (!isActive())
+	{
+		return;
+	}
+	const PlayerTypes eActive = GC.getGameINLINE().getActivePlayer();
+	CvWString szList;
+	for (int iTactic = 0; iTactic < getNumTactics(); ++iTactic)
+	{
+		const std::vector<int>& aiPromotions = aTactics[iTactic].aiPromotions;
+		if ((eActive == NO_PLAYER || isForPlayer(GET_PLAYER(eActive), iTactic)) && GC.getGameINLINE().getGameTurnYear() >= aTactics[iTactic].iYear
+			&& std::find(aiPromotions.begin(), aiPromotions.end(), static_cast<int>(ePromotion)) != aiPromotions.end())
+		{
+			szList += (szList.empty() ? L"" : L", ") + getTacticName(iTactic);
+		}
+	}
+	if (!szList.empty())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_TRAINS", szList.GetCString(), kRules.iDrillPercent));
+	}
+	const std::vector<int>* apiLists[3] = { &kRules.aiLeaders, &kRules.aiLeadership, &kRules.aiMarch };
+	const char* aszKeys[3] = { "TXT_KEY_MENFOLK_TACTIC_TRAINS_LEADER", "TXT_KEY_MENFOLK_TACTIC_TRAINS_LEADERSHIP", "TXT_KEY_MENFOLK_TACTIC_TRAINS_MARCH" };
+	for (int i = 0; i < 3; ++i)
+	{
+		if (std::find(apiLists[i]->begin(), apiLists[i]->end(), static_cast<int>(ePromotion)) != apiLists[i]->end())
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText(aszKeys[i], kRules.iDrillPercent));
+		}
+	}
+}
+
+int CvTactics::AI_getPromotionValue(const CvUnit& kUnit, PromotionTypes ePromotion)
+{
+	if (!isActive() || !isTactic(kUnit.getTactic()) || kUnit.getTacticPhase() == 0)
+	{
+		return 0;
+	}
+	const std::vector<int>& aiPromotions = aTactics[kUnit.getTactic()].aiPromotions;
+	return std::find(aiPromotions.begin(), aiPromotions.end(), static_cast<int>(ePromotion)) != aiPromotions.end() ? 12 : 0;
+}
+
+// (bBrief: one of several on a plot, the list would not fit on the screen)
+void CvTactics::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit, bool bBrief)
 {
 	if (!isActive())
 	{
@@ -2026,23 +2244,27 @@ void CvTactics::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
 		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_PHASE", szName.GetCString(), kUnit.getTacticPhase(), PHASES + 0));
 		const int iPhase = kUnit.getTacticPhase();
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_NOW", getPhaseName(kUnit.getTactic(), iPhase).GetCString(), getEffects(kUnit.getTactic(), iPhase, 100).GetCString()));
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_NOW", getPhaseName(kUnit.getTactic(), iPhase).GetCString(), getEffects(kUnit.getTactic(), iPhase, getDrillPercent(kUnit, kUnit.getTactic())).GetCString()));
 		const int iNext = getNextPhase(kUnit.getTactic(), iPhase);
-		if (bOurs && iNext != iPhase)
+		if (bOurs && !bBrief && iNext != iPhase)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_NEXT", getPhaseName(kUnit.getTactic(), iNext).GetCString(), getEffects(kUnit.getTactic(), iNext, 100).GetCString()));
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_NEXT", getPhaseName(kUnit.getTactic(), iNext).GetCString(), getEffects(kUnit.getTactic(), iNext, getDrillPercent(kUnit, kUnit.getTactic())).GetCString()));
 		}
 		if (bOurs)
 		{
 			appendNextTurn(szBuffer, kUnit);
+		}
+		if (bOurs && !bBrief)
+		{
+			appendDrill(szBuffer, kUnit, kUnit.getTactic());
 		}
 		if (aTactics[kUnit.getTactic()].bCover && !isCover(kUnit.plot()))
 		{
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_RULE_COVER"));
 		}
-		for (int iTactic = 0; bOurs && iTactic < getNumTactics(); ++iTactic) // what may grow out of it
+		for (int iTactic = 0; bOurs && !bBrief && iTactic < getNumTactics(); ++iTactic) // what may grow out of it
 		{
 			const std::vector<FromInfo>& aFrom = aTactics[iTactic].aFrom;
 			for (uint i = 0; i < aFrom.size(); ++i)
@@ -2055,7 +2277,10 @@ void CvTactics::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
 				}
 			}
 		}
-		appendRelations(szBuffer, kUnit.getTactic());
+		if (!bBrief)
+		{
+			appendRelations(szBuffer, kUnit.getTactic());
+		}
 	}
 	else
 	{
@@ -2114,7 +2339,7 @@ void CvTactics::appendListHelp(CvWStringBuffer& szBuffer, const std::vector<cons
 		if (apUnits.size() == 1)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_NOW", getPhaseName(kUnit.getTactic(), kUnit.getTacticPhase()).GetCString(), getEffects(kUnit.getTactic(), kUnit.getTacticPhase(), 100).GetCString()));
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_NOW", getPhaseName(kUnit.getTactic(), kUnit.getTacticPhase()).GetCString(), getEffects(kUnit.getTactic(), kUnit.getTacticPhase(), getDrillPercent(kUnit, kUnit.getTactic())).GetCString()));
 		}
 	}
 	if (apUnits.size() == 1)
@@ -2231,6 +2456,8 @@ void CvTactics::appendCommandHelp(CvWStringBuffer& szBuffer, CommandTypes eComma
 		return;
 	}
 	const TacticInfo& kTactic = aTactics[iTactic];
+	const CvUnit* const pSelected = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
+	const int iPercent = pSelected != NULL ? getDrillPercent(*pSelected, iTactic) : 100;
 	if (!kTactic.aFrom.empty())
 	{
 		const CvUnit* const pUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
@@ -2246,7 +2473,17 @@ void CvTactics::appendCommandHelp(CvWStringBuffer& szBuffer, CommandTypes eComma
 	for (int iPhase = 1; iPhase <= PHASES; ++iPhase)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_LIST", iPhase, getPhaseName(iTactic, iPhase).GetCString(), getEffects(iTactic, iPhase, 100).GetCString()));
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_LIST", iPhase, getPhaseName(iTactic, iPhase).GetCString(), getEffects(iTactic, iPhase, iPercent).GetCString()));
+	}
+	if (pSelected != NULL)
+	{
+		appendDrill(szBuffer, *pSelected, iTactic);
+	}
+	const CvWString szTraining = getTraining(iTactic);
+	if (!szTraining.empty())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_TRAINING", szTraining.GetCString()));
 	}
 	appendGrowth(szBuffer, iTactic);
 	if (kTactic.iLoopPhase < PHASES)

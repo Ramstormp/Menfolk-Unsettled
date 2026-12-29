@@ -23212,7 +23212,7 @@ void CvPlayer::gainAchievement(AchieveTypes eAchieve, bool bAnnounce, CvPlot* pP
 	{
 		m_achievesGained.push_back(eAchieve);
 		m_achievesTurn.push_back(GC.getGameINLINE().getGameTurn());
-		if (bAnnounce)
+		if (bAnnounce && GC.getGameINLINE().getElapsedGameTurns() > 1) // Menfolk: a scenario begins with colonies that are nobody's news
 		{
 			if (isHuman())
 			{
