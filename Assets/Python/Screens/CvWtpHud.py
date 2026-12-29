@@ -484,7 +484,7 @@ class CvWtpHud:
 			# the buttons of the native trade and native supply automation, of the patrol and of the treasure automations (a treasure and a treasure ship)
 			# get the ring and the arrows too (their units are cycled by the automate type)
 			iAutomate = int(gc.getActionInfo(iAction).getAutomateType())
-			if iAutomate == int(AutomateTypes.AUTOMATE_NATIVE_TRADE) or iAutomate == int(AutomateTypes.AUTOMATE_NATIVE_SUPPLY) or iAutomate == int(AutomateTypes.AUTOMATE_PATROL):
+			if iAutomate == int(AutomateTypes.AUTOMATE_NATIVE_TRADE) or iAutomate == int(AutomateTypes.AUTOMATE_NATIVE_SUPPLY):
 				return iAutomate
 			if iAutomate == int(AutomateTypes.AUTOMATE_TREASURE) or iAutomate == int(AutomateTypes.AUTOMATE_TREASURE_SHIP):
 				return iAutomate
@@ -10286,24 +10286,8 @@ class CvWtpHud:
 		screen.hide("ExpertReserveUp")
 
 	def changeExpertAutoBuy( self, iButton ):
-		iPlayer = gc.getGame().getActivePlayer()
-		pPlayer = gc.getPlayer(iPlayer)
-		bOn = pPlayer.isExpertAutoBuy()
-		iReserve = pPlayer.getExpertBuyReserve()
-		if self.iExpertReservePending is not None:
-			iReserve = self.iExpertReservePending
-		iStep = 200
-		if CyInterface().shiftKey():
-			iStep = 1000
-		if iButton == self.BUTTON_EXPERT_AUTO_BUY:
-			bOn = not bOn
-		elif iButton == self.BUTTON_EXPERT_RESERVE_DOWN:
-			iReserve = max(0, iReserve - iStep)
-		else:
-			iReserve += iStep
-		if iButton != self.BUTTON_EXPERT_AUTO_BUY:
-			self.iExpertReservePending = iReserve
-		CyMessageControl().sendPlayerAction(iPlayer, PlayerActionTypes.PLAYER_ACTION_EXPERT_AUTO_BUY, int(bOn), iReserve, -1)
+		pass # (Menfolk has no expert queue)
+
 
 	def getTurnTimeStats( self ):
 		# (last ms, average ms, number of turn changes, game turn of the last); (-1, -1, 0, -1) if nothing was measured yet
