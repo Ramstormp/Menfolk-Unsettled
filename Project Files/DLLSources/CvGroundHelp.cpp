@@ -192,3 +192,97 @@ void CvGroundHelp::appendDoubleMoves(CvWStringBuffer& szBuffer, const CvPromotio
 	}
 	kHelp.writeDoubleMoves(szBuffer, pcNewline);
 }
+
+static bool isLandBeast(UnitClassTypes eClass)
+{
+	const UnitTypes eUnit = (UnitTypes) GC.getUnitClassInfo(eClass).getDefaultUnitIndex();
+	return eUnit != NO_UNIT && GC.getUnitInfo(eUnit).isAnimal() && GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_LAND;
+}
+
+void CvGroundHelp::addFoe(std::vector<Foes>& akFoes, UnitClassTypes eClass, int iAttack, int iDefense)
+{
+	if (iAttack == 0 && iDefense == 0)
+	{
+		return;
+	}
+	for (size_t i = 0; i < akFoes.size(); ++i)
+	{
+		if (akFoes[i].iAttack == iAttack && akFoes[i].iDefense == iDefense)
+		{
+			akFoes[i].aeClasses.push_back(eClass);
+			return;
+		}
+	}
+	Foes kFoes;
+	kFoes.aeClasses.push_back(eClass);
+	kFoes.iAttack = iAttack;
+	kFoes.iDefense = iDefense;
+	akFoes.push_back(kFoes);
+}
+
+void CvGroundHelp::writeFoes(CvWStringBuffer& szBuffer, const std::vector<Foes>& akFoes, const wchar* pcNewline)
+{
+	int iAllBeasts = 0;
+	for (int i = 0; i < GC.getNumUnitClassInfos(); ++i)
+	{
+		iAllBeasts += isLandBeast((UnitClassTypes) i) ? 1 : 0;
+	}
+	for (size_t i = 0; i < akFoes.size(); ++i)
+	{
+		const std::vector<UnitClassTypes>& aeClasses = akFoes[i].aeClasses;
+		int iBeasts = 0;
+		for (size_t j = 0; j < aeClasses.size(); ++j)
+		{
+			iBeasts += isLandBeast(aeClasses[j]) ? 1 : 0;
+		}
+		const bool bAllBeasts = iBeasts > 1 && iBeasts == iAllBeasts;
+		CvWString szFoes;
+		for (size_t j = 0; j < aeClasses.size(); ++j)
+		{
+			if (!bAllBeasts || !isLandBeast(aeClasses[j]))
+			{
+				szFoes += (szFoes.empty() ? L"" : L", ") + CvWString(GC.getUnitClassInfo(aeClasses[j]).getDescription());
+			}
+		}
+		if (bAllBeasts)
+		{
+			szFoes += (szFoes.empty() ? L"" : L", ") + gDLL->getText("TXT_KEY_MENFOLK_FOES_BEASTS");
+		}
+		if (akFoes[i].iAttack == akFoes[i].iDefense)
+		{
+			szBuffer.append(pcNewline);
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_MOD_VS_TYPE_NO_LINK", akFoes[i].iAttack, szFoes.GetCString()));
+			continue;
+		}
+		if (akFoes[i].iAttack != 0)
+		{
+			szBuffer.append(pcNewline);
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_FOES_ATTACK", akFoes[i].iAttack, szFoes.GetCString()));
+		}
+		if (akFoes[i].iDefense != 0)
+		{
+			szBuffer.append(pcNewline);
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_FOES_DEFENSE", akFoes[i].iDefense, szFoes.GetCString()));
+		}
+	}
+}
+
+void CvGroundHelp::appendFoes(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
+{
+	std::vector<Foes> akFoes;
+	for (int i = 0; i < GC.getNumUnitClassInfos(); ++i)
+	{
+		addFoe(akFoes, (UnitClassTypes) i, kUnit.unitClassAttackModifier((UnitClassTypes) i), kUnit.unitClassDefenseModifier((UnitClassTypes) i));
+	}
+	writeFoes(szBuffer, akFoes, NEWLINE);
+}
+
+void CvGroundHelp::appendFoes(CvWStringBuffer& szBuffer, const CvPromotionInfo& kPromotion, const wchar* pcNewline)
+{
+	std::vector<Foes> akFoes;
+	for (int i = 0; i < GC.getNumUnitClassInfos(); ++i)
+	{
+		addFoe(akFoes, (UnitClassTypes) i, kPromotion.getUnitClassAttackModifier(i), kPromotion.getUnitClassDefenseModifier(i));
+	}
+	writeFoes(szBuffer, akFoes, pcNewline);
+}

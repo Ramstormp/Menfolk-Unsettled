@@ -1158,13 +1158,13 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			if (pUnit->getSameTileHeal() != 0)
 			{
 				szString.append(NEWLINE);
-				szString.append(gDLL->getText("TXT_KEY_PROMOTION_HEALS_SAME_TEXT", pUnit->getSameTileHeal()) + gDLL->getText("TXT_KEY_PROMOTION_DAMAGE_TURN_TEXT"));
+				szString.append(gDLL->getText("TXT_KEY_MENFOLK_HEALS_COMPANIONS", pUnit->getSameTileHeal()));
 			}
 
 			if (pUnit->getAdjacentTileHeal() != 0)
 			{
 				szString.append(NEWLINE);
-				szString.append(gDLL->getText("TXT_KEY_PROMOTION_HEALS_ADJACENT_TEXT", pUnit->getAdjacentTileHeal()) + gDLL->getText("TXT_KEY_PROMOTION_DAMAGE_TURN_TEXT"));
+				szString.append(gDLL->getText("TXT_KEY_MENFOLK_HEALS_NEIGHBOURS", pUnit->getAdjacentTileHeal()));
 			}
 		}
 
@@ -1272,34 +1272,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 
 		CvGroundHelp::append(szString, *pUnit); // Menfolk
 
-		for (iI = 0; iI < GC.getNumUnitClassInfos(); ++iI)
-		{
-			UnitClassTypes eUnitClass = (UnitClassTypes) iI;
-			int iAttackModifier = pUnit->unitClassAttackModifier(eUnitClass);
-			int iDefenseModifier = pUnit->unitClassDefenseModifier(eUnitClass);
-			if (iAttackModifier == iDefenseModifier)
-			{
-				if (iAttackModifier != 0)
-				{
-					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_UNIT_MOD_VS_TYPE", iAttackModifier, GC.getUnitClassInfo(eUnitClass).getTextKeyWide()));
-				}
-			}
-			else
-			{
-				if (iAttackModifier != 0)
-				{
-					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_UNIT_ATTACK_MOD_VS_CLASS", iAttackModifier, GC.getUnitClassInfo(eUnitClass).getTextKeyWide()));
-				}
-
-				if (iDefenseModifier != 0)
-				{
-					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_UNIT_DEFENSE_MOD_VS_CLASS", iDefenseModifier, GC.getUnitClassInfo(eUnitClass).getTextKeyWide()));
-				}
-			}
-		}
+		CvGroundHelp::appendFoes(szString, *pUnit); // Menfolk
 
 		for (iI = 0; iI < GC.getNumUnitCombatInfos(); ++iI)
 		{
@@ -5258,31 +5231,7 @@ void CvGameTextMgr::parsePromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes
 
 	CvGroundHelp::append(szBuffer, kPromotion, pcNewline); // Menfolk
 
-	for (iI = 0; iI < GC.getNumUnitClassInfos(); ++iI)
-	{
-		if (kPromotion.getUnitClassAttackModifier(iI) == kPromotion.getUnitClassDefenseModifier(iI))
-		{
-			if (kPromotion.getUnitClassAttackModifier(iI) != 0)
-			{
-				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_UNIT_MOD_VS_TYPE", kPromotion.getUnitClassAttackModifier(iI), GC.getUnitClassInfo((UnitClassTypes)iI).getTextKeyWide()));
-			}
-		}
-		else
-		{
-			if (kPromotion.getUnitClassAttackModifier(iI) != 0)
-			{
-				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_UNIT_ATTACK_MOD_VS_CLASS", kPromotion.getUnitClassAttackModifier(iI), GC.getUnitClassInfo((UnitClassTypes)iI).getTextKeyWide()));
-			}
-
-			if (kPromotion.getUnitClassDefenseModifier(iI) != 0)
-			{
-				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_UNIT_DEFENSE_MOD_VS_CLASS", kPromotion.getUnitClassDefenseModifier(iI), GC.getUnitClassInfo((UnitClassTypes) iI).getTextKeyWide()));
-			}
-		}
-	}
+	CvGroundHelp::appendFoes(szBuffer, kPromotion, pcNewline); // Menfolk
 
 	for (iI = 0; iI < GC.getNumUnitCombatInfos(); ++iI)
 	{

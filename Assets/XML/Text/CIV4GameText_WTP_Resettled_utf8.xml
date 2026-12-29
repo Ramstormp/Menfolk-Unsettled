@@ -2067,14 +2067,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_UNIT_HEAL_GOLD</Tag>
-		<English>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</English>
-		<Portuguese>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Portuguese>
-		<French>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</French>
-		<German>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</German>
-		<Italian>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Italian>
-		<Spanish>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Spanish>
-		<Russian>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Russian>
-		<Hungarian>Recovers in %d3 turns, %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Hungarian>
+		<English>Recovers in %d3 [NUM3:turn:turns], %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</English>
+		<Portuguese>Recovers in %d3 [NUM3:turn:turns], %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Portuguese>
+		<French>Recovers in %d3 [NUM3:turn:turns], %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</French>
+		<German>Recovers in %d3 [NUM3:turn:turns], %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</German>
+		<Italian>Recovers in %d3 [NUM3:turn:turns], %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Italian>
+		<Spanish>Recovers in %d3 [NUM3:turn:turns], %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Spanish>
+		<Russian>Recovers in %d3 [NUM3:turn:turns], %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Russian>
+		<Hungarian>Recovers in %d3 [NUM3:turn:turns], %d1[ICON_GOLD] (%d2[ICON_GOLD] a turn)</Hungarian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_SHIP_GOTO</Tag>
@@ -2643,7 +2643,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_BOUND_BY_WOUNDS</Tag>
-		<English>[COLOR_WARNING_TEXT]Must recover from wounds before taking up another calling[COLOR_REVERT]</English>
+		<English>[COLOR_WARNING_TEXT]Too wounded to take up another calling[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_HULL_WORN</Tag>
@@ -6452,5 +6452,25 @@
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_LONG_SIGHT</Tag>
 		<English>[ICON_BULLET]Sees %d1 [NUM1:plot:plots] further over known land</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FOES_BEASTS</Tag>
+		<English>Wild Beasts</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FOES_ATTACK</Tag>
+		<English>[ICON_BULLET]%D1_Change%% attack vs. %s2_Foes</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FOES_DEFENSE</Tag>
+		<English>[ICON_BULLET]%D1_Change%% defense vs. %s2_Foes</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HEALS_COMPANIONS</Tag>
+		<English>[ICON_BULLET]Tends companions: +%d1_Amount%% a turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_HEALS_NEIGHBOURS</Tag>
+		<English>[ICON_BULLET]Tends those close by: +%d1_Amount%% a turn</English>
 	</TEXT>
 </Civ4GameText>

@@ -14,7 +14,20 @@ public:
 	static void appendDoubleMoves(CvWStringBuffer& szBuffer, const CvUnit& kUnit);
 	static void appendDoubleMoves(CvWStringBuffer& szBuffer, const CvPromotionInfo& kPromotion, const wchar* pcNewline);
 
+	// the foes against whom he is worth the same share a line, the beasts of the land under one name
+	static void appendFoes(CvWStringBuffer& szBuffer, const CvUnit& kUnit);
+	static void appendFoes(CvWStringBuffer& szBuffer, const CvPromotionInfo& kPromotion, const wchar* pcNewline);
+
 private:
+	struct Foes
+	{
+		std::vector<UnitClassTypes> aeClasses;
+		int iAttack;
+		int iDefense;
+	};
+	static void addFoe(std::vector<Foes>& akFoes, UnitClassTypes eClass, int iAttack, int iDefense);
+	static void writeFoes(CvWStringBuffer& szBuffer, const std::vector<Foes>& akFoes, const wchar* pcNewline);
+
 	struct Ground
 	{
 		CvWString szName;
