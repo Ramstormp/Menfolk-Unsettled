@@ -3,7 +3,7 @@
 A mod for **Civilization IV: Colonization**, forked from the development version of [We The People](https://github.com/We-the-People-civ4col-mod/Mod) and joined with selected parts of [WTP Resettled](https://github.com/wtp-civ4col-resettled/WTP-Resettled).
 
 - Colonists with a heritage, a character and wishes of their own
-- Tactics that are devised over the years, and soldiers who want their pay
+- Battles with tactics devised over the years, morale, and soldiers who want their pay
 - A sea that wears down ships, goods and people
 - Prices and stocks in Europe that follow history
 - A new settlement screen with larger pictures
@@ -16,11 +16,13 @@ The full list is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Download
 
-Both files are on the **Releases** page. They give you the same mod.
+Both files are on the [Releases](https://github.com/Ramstormp/Menfolk-Unsettled/releases) page, under **Assets**. They give you the same mod.
+
+**Do not take "Source code (zip)"** or the green **Code** button. GitHub adds those by itself, and the mod does not run from them.
 
 | File | For whom |
 |---|---|
-| `Menfolk-Unsettled-full.7z` | The whole mod. The simplest choice |
+| `Menfolk-Unsettled-full.zip` | The whole mod. The simplest choice |
 | `Menfolk-Unsettled-additions.zip` | Only what Menfolk adds or changes. Needs the We The People files below |
 
 ### Full version

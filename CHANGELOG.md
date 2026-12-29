@@ -1,6 +1,6 @@
 # Menfolk Unsettled: what is new
 
-*Changes since Menfolk's "Before Treasure Bury" version, 22 to 27 December 2026. El Dorado has its own section near the end, followed by the credits.*
+*Changes since Menfolk's "Before Treasure Bury" version, 22 to 29 December 2026. El Dorado has its own section near the end, followed by the credits.*
 
 **Marks used below**
 - **(option)**: a game option, chosen when you start a new game.
@@ -8,9 +8,20 @@
 
 ---
 
-## New since the first release
+## New in version 0.2
 
-- Messages: the important ones stay on the left of the map until you click them away. The small picture shows the place.
+- Battle morale: soldiers are bold, steady, shaken, wavering or broken, and fight accordingly. Broken men fall back. The fall of someone of their own heritage strikes harder. (trial)
+- Room on a plot: three soldiers fight well side by side at first, up to six as a nation learns newer tactics. Artillery counts double. (trial)
+- Tactics side by side: some help each other on the same plot, others stand in each other's way. Cavalry and artillery gain from foot soldiers beside them. The natives have a war cry. (trial)
+- Promotions, leadership and tactics belong together: the right training makes a tactic stronger.
+- Overview: the later phases of some tactics need a scout, a general or a hill near enough to see the enemy.
+- Messengers: a scout or mounted man who rides from a general to other troops brings them his orders and new heart. So does the general himself.
+- Sight: scouts, and soldiers with the right promotions, see further over land that is already known. Unknown land stays dark.
+- A living battlefield: smoke, fire, distant sounds and voices over the ground of the last fights. "Silent battlefields" on the Game tab of the options turns it off.
+- Shorter unit descriptions that fit on the screen. Wounds, tactic and morale of the enemy can be seen as well.
+- Two more choices on the Game tab, for comparison: messages and tooltips in the manner of WTP Resettled.
+- The mouse pointer has clean edges.
+- Messages: the important ones stay on the right of the map until you click them away. The small picture shows the place.
 - Tactics: the tactic and its phase stand on the map and in a box above the flag, with a tooltip. Follow-up tactics grow out of the right phase of another. The later phases are reached by standing still.
 - Late starts know only the tactics that were well on their way by that year.
 - Healing: your units mend only when you order it. The promote button also shows the cost of care, and when gold is lacking.
@@ -43,7 +54,7 @@
 | **Random Goods** | (If using the Fewer Goods option) 2-5 goods give way to others in each new game |
 | **Goods Spoil at Sea** | Fresh goods and animals perish on long voyages; milk does not survive the ocean. On by default |
 | **Weight and Bulk of Goods** | Heavy and bulky goods may take up more space depending on how you balance your shipload, and every ship has its own limits |
-| **Disease and Hardship** | Ocean crossings weaken those on board, so you nay have to heal them a little when they make landfall or they will be less productive, and natives in your service easily fall ill |
+| **Disease and Hardship** | Ocean crossings weaken those on board, so you may have to heal them a little when they make landfall or they will be less productive, and natives in your service easily fall ill |
 | **Abundant Resources** | Every plot yields 1 more of each good it gives |
 | **Historical Wars** | The wars of the colonial era build up in stages, and arrive in the game if the involved nations are in it, with their historical descriptions |
 | **Maps Brought Home** | What explorers see on land is lost if they die before reaching home |
