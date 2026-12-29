@@ -274,11 +274,7 @@ class CvOptionsScreen:
 
 			bContinue = true
 
-			# Menfolk: 1 is the message panel of Resettled, 2 its tooltips
-			if iOptionLoop == PlayerOptionTypes.PLAYEROPTION_MODDER_3:
-				if GlobalDefines.USE_MODDERS_PLAYEROPTION_3 == 0:
-					bContinue = false
-
+			# Menfolk: 1 is the message panel of Resettled, 2 its tooltips, 3 the smoke of battle
 			if (bContinue):
 
 				szOptionDesc = gc.getPlayerOptionsInfoByIndex(iOptionLoop).getDescription()

@@ -9,6 +9,7 @@
 from CvPythonExtensions import *
 import CvUtil
 import CvScreensInterface
+import CvBattleSmoke # Menfolk
 import CvDebugTools
 import CvWBPopups
 import CvCameraControls
@@ -519,6 +520,7 @@ class CvEventManager:
 		return ""
 
 	def onLoadGame(self, argsList):
+		CvBattleSmoke.clear()
 		return 0
 
 	def onGameStart(self, argsList):
@@ -588,6 +590,10 @@ class CvEventManager:
 	def onCombatResult(self, argsList):
 		'Combat Result'
 		pWinner,pLoser = argsList
+		try:
+			CvBattleSmoke.onCombat(pWinner, pLoser)
+		except:
+			CvUtil.pyPrint("battle smoke: onCombat failed")
 		playerX = gc.getPlayer(pWinner.getOwner())
 		unitX = gc.getUnitInfo(pWinner.getUnitType())
 		playerY = gc.getPlayer(pLoser.getOwner())

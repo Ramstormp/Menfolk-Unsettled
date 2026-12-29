@@ -12,6 +12,7 @@ import CvUtil
 import ScreenInput
 import CvScreenEnums
 import CvGoodsSort
+import CvBattleSmoke # Menfolk
 import CvWtpHud # Menfolk: the message panel and tooltips of Resettled
 # Achievements START
 import CvScreensInterface
@@ -313,6 +314,7 @@ g_pSelectedUnit = 0
 
 class CvMainInterface(CvWtpHud.CvWtpHud):
 	"Main Interface Screen"
+	bExtraFailed = False
 
 	BUTTON_TERRITORIAL_INFLUENCE = 750
 	BUTTON_AUTO_ASSIGN_TARGET = 755 # WTP: city screen: the colony takes colonists of the job automation
@@ -5772,7 +5774,17 @@ class CvMainInterface(CvWtpHud.CvWtpHud):
 
 	# Updates the Screen
 	def update( self, fDelta ):
-		self.updateWtpHud()
+		# (an error here would come back with every frame: it is told once)
+		for updateExtra in (self.updateWtpHud, CvBattleSmoke.update):
+			try:
+				updateExtra()
+			except:
+				if not self.bExtraFailed:
+					self.bExtraFailed = True
+					import traceback
+					szError = traceback.format_exc()
+					CvUtil.pyPrint(szError)
+					CyInterface().addImmediateMessage(szError[-600:], "")
 		self.updateTerritorialInfluenceEditor()
 		self.updateBuildingUpgradePanel()
 		self.updateCityView()

@@ -108,19 +108,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_MODDER_3</Tag>
-		<English>ModPlayerOption3</English>
-		<French>Mod Option du joueur 3</French>
-		<German>Mod-Spieleroption3</German>
-		<Italian>ModPlayerOption3</Italian>
-		<Spanish>ModPlayerOption3</Spanish>
+		<English>Smoke and sounds of battle</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_MODDER_3_HELP</Tag>
-		<English>Player Option for Modding use 3.</English>
-		<French>Option joueur pour le mod 3.</French>
-		<German>Mod-Spieleroption 3.</German>
-		<Italian>Opzioni giocatore modding 3.</Italian>
-		<Spanish>Opción del jugador para uso "modding" 3.</Spanish>
+		<English>Smoke drifts and distant shots are heard where men have fought, for as long as the armies stand close.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_NO_UNIT_CYCLING</Tag>

@@ -456,5 +456,29 @@
 			<fSpeed>500.0</fSpeed>
 			<fArcValue>0.0</fArcValue>
 		</EffectInfo>
+		<EffectInfo>
+			<Type>EFFECT_MENFOLK_POWDER_SMOKE</Type>
+			<Description>Powder smoke that lingers</Description>
+			<fScale>0.7</fScale>
+			<fUpdateRate>0.45</fUpdateRate>
+			<Path>Art/Effects/settler_smoke/SettlerSmoke.nif</Path>
+			<bIsProjectile>0</bIsProjectile>
+		</EffectInfo>
+		<EffectInfo>
+			<Type>EFFECT_MENFOLK_THIN_SMOKE</Type>
+			<Description>The last of the smoke</Description>
+			<fScale>0.45</fScale>
+			<fUpdateRate>0.35</fUpdateRate>
+			<Path>Art/Effects/settler_smoke/SettlerSmoke.nif</Path>
+			<bIsProjectile>0</bIsProjectile>
+		</EffectInfo>
+		<EffectInfo>
+			<Type>EFFECT_MENFOLK_THICK_SMOKE</Type>
+			<Description>Smoke of cannon</Description>
+			<fScale>1.0</fScale>
+			<fUpdateRate>0.4</fUpdateRate>
+			<Path>Art/Effects/settler_smoke/SettlerSmoke.nif</Path>
+			<bIsProjectile>0</bIsProjectile>
+		</EffectInfo>
 	</EffectInfos>
 </Civ4EffectInfos>
