@@ -2624,4 +2624,12 @@
 		<DefineName>MENFOLK_SOLDIER_DAMAGE_PERCENT</DefineName>
 		<iDefineIntVal>30</iDefineIntVal>
 	</Define>
+	<Define>
+		<DefineName>MESSAGE_PANEL_ENABLED</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>MESSAGE_PANEL_HIDE_ENGINE_DISPLAY</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 </Civ4Defines>

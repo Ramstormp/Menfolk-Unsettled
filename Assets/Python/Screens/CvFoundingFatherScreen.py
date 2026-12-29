@@ -55,7 +55,7 @@ class CvFoundingFatherScreen:
 		return CyGInterfaceScreen(self.SCREEN_NAME, CvScreenEnums.FATHER_SCREEN)
 
 	# Screen construction function
-	def interfaceScreen (self, iCategory):
+	def interfaceScreen (self, iCategory, iFather = -1):
 
 		screen = self.getScreen()
 

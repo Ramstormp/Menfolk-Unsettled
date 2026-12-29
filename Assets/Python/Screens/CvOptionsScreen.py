@@ -274,13 +274,8 @@ class CvOptionsScreen:
 
 			bContinue = true
 
-			if iOptionLoop == PlayerOptionTypes.PLAYEROPTION_MODDER_1:
-				if GlobalDefines.USE_MODDERS_PLAYEROPTION_1 == 0:
-					bContinue = false
-			elif iOptionLoop == PlayerOptionTypes.PLAYEROPTION_MODDER_2:
-				if GlobalDefines.USE_MODDERS_PLAYEROPTION_2 == 0:
-					bContinue = false
-			elif iOptionLoop == PlayerOptionTypes.PLAYEROPTION_MODDER_3:
+			# Menfolk: 1 is the message panel of Resettled, 2 its tooltips
+			if iOptionLoop == PlayerOptionTypes.PLAYEROPTION_MODDER_3:
 				if GlobalDefines.USE_MODDERS_PLAYEROPTION_3 == 0:
 					bContinue = false
 

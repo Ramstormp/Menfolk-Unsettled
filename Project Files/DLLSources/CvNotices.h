@@ -18,6 +18,7 @@ public:
 	};
 
 	static bool add(PlayerTypes ePlayer, const CvWString& szText, int iX, int iY, LPCTSTR szSound, InterfaceMessageTypes eType, LPCSTR szIcon, ColorTypes eColor); // true: it waits for a click, the game need not show it
+	static bool isWaiting(PlayerTypes ePlayer, InterfaceMessageTypes eType); // of the kind that waits for a click
 	static void setTurnBeginning(bool bBeginning) { ms_bTurnBeginning = bBeginning; }
 	static void setLogType(InterfaceMessageTypes eType) { ms_eLogType = eType; } // the kind of the message now on its way into the turn log
 	static InterfaceMessageTypes getLogType() { return ms_eLogType; }

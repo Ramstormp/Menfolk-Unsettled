@@ -5665,4 +5665,593 @@
 		<Tag>TXT_KEY_MENFOLK_LIST_HEALTH</Tag>
 		<English>[ICON_BULLET][COLOR_WARNING_TEXT]Health: %s1[COLOR_REVERT]</English>
 	</TEXT>
+	<!-- the message panel and tooltips of Resettled 0.4.3, for the comparison -->
+	<TEXT>
+		<Tag>TXT_KEY_EXPERT_AUTO_BUY_BUTTON</Tag>
+		<English>Buy experts: %d1 reserve</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PIONEER_PLAN_PLOT_HELP</Tag>
+		<English>[COLOR_YELLOW]Pioneer plan: %s1 (priority %d2)[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PIONEER_PLAN_PRIORITY</Tag>
+		<English>Priority %d1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PRIVATE_BUILD_COST</Tag>
+		<English>Private pioneer: %d1 gold per improvement</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_CARGO_VALUE_HELP</Tag>
+		<English>Total value: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_CMP_STORAGE_NAME</Tag>
+		<English>Storage</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_CMP_TITLE</Tag>
+		<English>%s1 of all colonies</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_CMP_TOTAL</Tag>
+		<English>Total: %d1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_HOVER_TIP_OFF</Tag>
+		<English>Nested tooltips: off</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_HOVER_TIP_ON</Tag>
+		<English>Nested tooltips: on</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_HOVER_TIP_ORIGINAL</Tag>
+		<English>Nested tooltips: window at the original position</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_CONCEPT_WORDS</Tag>
+		<English>happi=CONCEPT_HAPPINESS_UNHAPPINESS;unhappi=CONCEPT_HAPPINESS_UNHAPPINESS;educat=CONCEPT_TRAINING;grow=CONCEPT_FOOD;well-fed=CONCEPT_FOOD;fed=CONCEPT_FOOD;famine=CONCEPT_FOOD;starv=CONCEPT_FOOD;healthy=CONCEPT_HEALTH;sick=CONCEPT_HEALTH;disease=CONCEPT_HEALTH;rebel=CONCEPT_REBEL_SENTIMENT;independence=CONCEPT_INDEPENDENCE_WAR;tax=CONCEPT_TAX_RATE;storm=CONCEPT_WINDS_AND_STORMS;hurricane=CONCEPT_WINDS_AND_STORMS;pirat=CONCEPT_SMUGGLING;smuggl=CONCEPT_SMUGGLING;domestic=CONCEPT_DOMESTIC_MARKETS;missionar=CONCEPT_MISSIONARIES;emigrat=CONCEPT_IMMIGRATION;immigrat=CONCEPT_IMMIGRATION;upkeep=CONCEPT_MILITARY_UPKEEP;monaster=CONCEPT_MONASTERIES;livestock=CONCEPT_CATTLE_OR_SHEEP_BREEDING;whal=CONCEPT_WHALING;storage=CONCEPT_NEW_STORAGE;specialist=CONCEPT_SPECIALISTS;founding father=CONCEPT_FATHERS;raid=CONCEPT_NATIVES;forced labo=CONCEPT_SLAVES;slave=CONCEPT_SLAVES;servant=CONCEPT_SLAVES;unhealth=CONCEPT_HEALTH;fresh water=CONCEPT_HEALTH;defense bonus=CONCEPT_COMBAT;defence bonus=CONCEPT_COMBAT;barracks=CONCEPT_NEW_BARRACKS_SYSTEM;withdrawal=CONCEPT_COMBAT;withdraw=CONCEPT_COMBAT;fortify bonus=CONCEPT_COMBAT;social status=CONCEPT_TRAINING;harbour space=CONCEPT_NEW_HARBOUR_SYSTEM;harbor space=CONCEPT_NEW_HARBOUR_SYSTEM;ignores border=CONCEPT_BORDERS</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_CONTACT_HELP</Tag>
+		<English>Left click: show the place on the map[NEWLINE]Right click: talk to [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_FATHER_HELP</Tag>
+		<English>Left click: open the founding fathers ([COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT])</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_AUTO</Tag>
+		<English>Auto expand</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_AUTO_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Auto expand[COLOR_REVERT][NEWLINE]Click: the message panel opens expanded at the start of every turn (on) or stays collapsed (off).[NEWLINE]Move the panel: hold Ctrl and Shift and press W, A, S, D (two keys: diagonal).[NEWLINE]Ctrl+Shift+Q: back to the default place.[NEWLINE]Position: %d1, %d2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_CURRENT</Tag>
+		<English>[COLOR_FONT_CREAM]Back to the messages of this turn[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_HEADER</Tag>
+		<English>[COLOR_FONT_CREAM]Messages: %d1_Num[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_MORE</Tag>
+		<English>[COLOR_FONT_CREAM]%d1_Num older messages: click to see them (page %d2_Num of %d3_Num)[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_MORE_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Next page[COLOR_REVERT][NEWLINE]Left click: the next page (after the last page the list starts again with the first one).[NEWLINE]Right click: the page before (before the first page: the last one).</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_MORE_QUESTS_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Colors of the quests[COLOR_REVERT][NEWLINE][COLOR_YELLOW]Yellow[COLOR_REVERT]: your own quests (the ones you can fulfill), the most recently updated first.[NEWLINE][COLOR_PLAYER_ORANGE]Orange[COLOR_REVERT]: races of other nations (you only see the standings), after your own quests. The tooltip of the title names the nations.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_PREVIOUS</Tag>
+		<English>[COLOR_FONT_CREAM]Show the messages of the previous turn[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_PREVIOUS_HEADER</Tag>
+		<English>[COLOR_FONT_CREAM]Previous messages: %d1_Num[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_QUESTS</Tag>
+		<English>Quests</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_QUESTS_EMPTY</Tag>
+		<English>[COLOR_FONT_CREAM]No quests are running.[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_QUESTS_HEADER</Tag>
+		<English>[COLOR_FONT_CREAM]Quests: %d1_Num[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_QUESTS_MORE</Tag>
+		<English>[COLOR_FONT_CREAM]More quests: click for the next page (%d1_Num of %d2_Num)[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_QUESTS_NEXT</Tag>
+		<English>[COLOR_FONT_CREAM]Click for the next quest (%d1_Num of %d2_Num)[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_QUEST_TURN</Tag>
+		<English>[COLOR_FONT_CREAM]Since turn %d1_Start[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_QUEST_TURNS</Tag>
+		<English>[COLOR_FONT_CREAM]Since turn %d1_Start, updated in turn %d2_Update[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_WPS_EMPTY</Tag>
+		<English>[COLOR_FONT_CREAM]No waypoints set yet[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_WPS_HEADER</Tag>
+		<English>[COLOR_FONT_CREAM]Waypoints: %d1_Num[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_WPS_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]%s1_Name[COLOR_REVERT] (%s2_Kind)[NEWLINE]Left click: show the place on the map[NEWLINE]Right click: rename[NEWLINE]Shift + right click: delete</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_WPS_KIND_LAND</Tag>
+		<English>waypoint of the land units</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_WPS_KIND_SEA</Tag>
+		<English>waypoint of the ships</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_WPS_LAND</Tag>
+		<English>List WPs: land</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_WPS_MORE</Tag>
+		<English>[COLOR_FONT_CREAM]More waypoints: click for the next page (%d1_Num of %d2_Num)[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_WPS_OFF</Tag>
+		<English>List WPs</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PANEL_WPS_SEA</Tag>
+		<English>List WPs: sea</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PEDIA_HELP</Tag>
+		<English>Left click: show the place on the map[NEWLINE]Right click: Colopedia - [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PEDIA_HELP2</Tag>
+		<English>Ctrl + right click: Colopedia - [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_PEDIA_HELP_MORE</Tag>
+		<English>Shift + mouse wheel: choose among the %d1 hits</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_SHIP_HELP</Tag>
+		<English>Left click: jump to the ship [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT][NEWLINE]Right click: show the village on the map</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MESSAGE_UNIT_HELP</Tag>
+		<English>Right click: go to [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] (where the unit is now)[NEWLINE]Left click: show the place of the message on the map</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_MODVERSION</Tag>
+		<English>WTP Resettled 0.4.3 (WTP 4.3), revision %s1, built %s2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_QUEST_BUILT_PROGRESS</Tag>
+		<English>Built so far: %d1_Built of %d2_Needed</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_QUEST_UNITS_PROGRESS</Tag>
+		<English>Units so far: %d1_Have of %d2_Needed</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_SURPLUS_LOST</Tag>
+		<English>[COLOR_RED]%s1_city[COLOR_REVERT] : Lost due to limited storage capacity: %s2_yields</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_SURPLUS_SOLD</Tag>
+		<English>%s1_city : Due to limited storage capacity a surplus was sold: %s2_yields for a total of %d3[ICON_GOLD].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_AT_WAR</Tag>
+		<English>[COLOR_RED]At war with %s1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_AT_WAR_HELP</Tag>
+		<English>Right click: open the diplomacy with [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_BUILDINGS</Tag>
+		<English>[COLOR_SELECTED_TEXT]Buildings...[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_CARGO_ALL</Tag>
+		<English>Carries units and goods</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_CARGO_GOODS</Tag>
+		<English>Carries goods only</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_CARGO_SLAVE</Tag>
+		<English>Carries slaves and goods only</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_CARGO_TREASURE</Tag>
+		<English>Carries treasures and goods only</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_CARGO_TROOP</Tag>
+		<English>Carries military units and goods only</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_CLICK_COMPARE</Tag>
+		<English>[COLOR:140:255:40:255]Click: this value of all colonies[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_COMMANDS</Tag>
+		<English>[COLOR:140:255:40:255]Commands...[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_DRAFT_DEEP</Tag>
+		<English>Draft: [COLOR_HIGHLIGHT_TEXT]deep[COLOR_REVERT] - cannot enter: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_DRAFT_SHALLOW</Tag>
+		<English>Draft: [COLOR_HIGHLIGHT_TEXT]shallow[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_DRAFT_SHALLOW_LIM</Tag>
+		<English>Draft: [COLOR_HIGHLIGHT_TEXT]shallow[COLOR_REVERT] - cannot enter: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_FREEZE_HINT</Tag>
+		<English>[COLOR:140:255:40:255]X: freeze this tooltip[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_FREEZE_HINT_CHILD</Tag>
+		<English>[COLOR:140:255:40:255]X or left click: freeze this tooltip[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_FROZEN_HINT</Tag>
+		<English>[COLOR:140:255:40:255]Frozen - Esc or hold X: close[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_FROZEN_HINT_CHILD</Tag>
+		<English>[COLOR:140:255:40:255]Frozen - left click on its line, Esc or hold X: close[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_GOODS_TRADE_HINT</Tag>
+		<English>Right click on the list: import / export window of the city, showing these goods</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_GOODS_TRADE_HINT_RAW</Tag>
+		<English>Right click on the list: import / export window of the city, showing the raw materials of these goods</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_IGNORE_BORDERS</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Ignores borders[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_MORE</Tag>
+		<English>more...</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_MORE_UNITS</Tag>
+		<English>[COLOR:140:255:40:255]more...units[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_NO_OCEAN</Tag>
+		<English>[COLOR_WARNING_TEXT]Not ocean-going[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_OVERFLOW_HEAD</Tag>
+		<English>Surplus at the next turn change (estimate):</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_OVERFLOW_LOST</Tag>
+		<English>%s1 %s2 : -%d3, lost</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_OVERFLOW_SOLD</Tag>
+		<English>%s1 %s2 : -%d3, sold for %d4 gold</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_OVERFLOW_TOTAL</Tag>
+		<English>Gold from the sale: +%d1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PEDIA_HELP</Tag>
+		<English>Right click: Colopedia - [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PEDIA_HELP2</Tag>
+		<English>Ctrl + right click: Colopedia - [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PEDIA_LIST</Tag>
+		<English>[COLOR:140:255:40:255]All hits (Shift + mouse wheel: choose):[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PLOT_COORDS</Tag>
+		<English>Plot coordinates: [COLOR_HIGHLIGHT_TEXT](%d1, %d2)[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PORTS</Tag>
+		<English>Ports: [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PORT_AFRICA</Tag>
+		<English>Africa</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PORT_EUROPE</Tag>
+		<English>Europe</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PORT_ROYAL</Tag>
+		<English>Port Royal</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PRODUCED_COLORS</Tag>
+		<English>[COLOR:255:0:0:255]Red[COLOR_REVERT]: raw materials missing, output reduced[NEWLINE][COLOR:255:140:0:255]Orange[COLOR_REVERT]: raw materials scarce, import needed[NEWLINE][COLOR:255:200:110:255]Light orange[COLOR_REVERT]: raw material import set</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PRODUCED_FOLD</Tag>
+		<English>Producing...</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PRODUCED_IMPORT</Tag>
+		<English>Producing...need imp.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PRODUCED_IMPORT_SET</Tag>
+		<English>Producing...imp. set</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PRODUCED_LEGEND_IMPORT</Tag>
+		<English>raw materials scarce, import needed</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PRODUCED_LEGEND_IMPORT_SET</Tag>
+		<English>raw material import set</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PRODUCED_LEGEND_MISSING</Tag>
+		<English>raw materials missing, output reduced</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PRODUCED_MISSING</Tag>
+		<English>Producing...missing</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_PROMO_SUM</Tag>
+		<English>[COLOR_CAT_MILITARY]Promotion sum.[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_RUN_COMMAND</Tag>
+		<English>Right click: run this command</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_SELECT_UNIT</Tag>
+		<English>Right click: Select [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_STORAGE</Tag>
+		<English>Storage : %d1 / %d2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_STORAGE_FULL</Tag>
+		<English>[COLOR_NEGATIVE_TEXT]Storage : %d1 / %d2[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_STORED_BOTH</Tag>
+		<English>Stored...wood&amp;food</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_STORED_COLORS</Tag>
+		<English>[COLOR:255:240:0:255]Golden yellow[COLOR_REVERT]: exported goods[NEWLINE][COLOR:255:200:110:255]Light orange[COLOR_REVERT]: imported goods</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_STORED_FOLD</Tag>
+		<English>Stored...</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_STORED_FOOD</Tag>
+		<English>Stored...food</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_STORED_LEGEND_BOTH</Tag>
+		<English>neither lumber nor food in stock</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_STORED_LEGEND_FOOD</Tag>
+		<English>no food in stock</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_STORED_LEGEND_WOOD</Tag>
+		<English>no lumber in stock</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_STORED_WOOD</Tag>
+		<English>Stored...wood</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TALK</Tag>
+		<English>Right click: Talk to [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TOTAL_ALL</Tag>
+		<English>In circulation: %d1 (of it %d2 in cargo)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TOTAL_STOCK</Tag>
+		<English>In circulation: %d1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TOTAL_STOCK_HELP</Tag>
+		<English>Stock in the warehouses plus cargo of your units. Per colony: stock and surplus per turn. Import / export colors as in the window.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TOTAL_STOCK_TRANSPORT</Tag>
+		<English>In transport: %d1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADERS_EXPORTS</Tag>
+		<English>Exports</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADERS_IMPORTS</Tag>
+		<English>Imports</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADERS_MORE</Tag>
+		<English>and %d1 more</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADERS_NET_ALL</Tag>
+		<English>All colonies, net per turn: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADERS_NET_ALL_HELP</Tag>
+		<English>Net surplus of all your colonies together: production minus the use of the colonies themselves (consumption already deducted, planned use included). Green = more is made than used, red = more is used than made.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADERS_NET_NOTRADE</Tag>
+		<English>(no import / export)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADERS_NONE</Tag>
+		<English>No colony exports or imports this good at the moment.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADER_EXPORT_LETTERS</Tag>
+		<English>E/A/L/S</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADER_EXPORT_SETTINGS</Tag>
+		<English>Export settings</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADER_IMPORT_LETTERS</Tag>
+		<English>I/F/L/S</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADER_IMPORT_SETTINGS</Tag>
+		<English>Import settings</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADER_NET</Tag>
+		<English>Per turn: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADER_RAW_MISSING</Tag>
+		<English>[ICON_BULLET][COLOR_WARNING_TEXT]%d1%s2[COLOR_REVERT] [COLOR_YELLOW]missing for the full production[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADER_STOCK</Tag>
+		<English>In stock: %d1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_TRADER_USE</Tag>
+		<English>Planned use: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_VALUE_FOLD</Tag>
+		<English>Value...</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_WAYPOINT_IS_SET</Tag>
+		<English>[COLOR_SELECTED_TEXT]Set as WP:[COLOR_REVERT] %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_WAYPOINT_KEYS</Tag>
+		<English>[COLOR:140:255:40:255]Ctrl + right click: delete waypoint[COLOR_REVERT][NEWLINE][COLOR:140:255:40:255]Shift + right click: rename[COLOR_REVERT][NEWLINE][COLOR:140:255:40:255]Shift + mouse wheel click or left click: look at the waypoint[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_WAYPOINT_NEW</Tag>
+		<English>[COLOR_SELECTED_TEXT]New waypoint[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_WAYPOINT_NEW_HELP</Tag>
+		<English>Right click: the unit is selected, then right click the target on the map. The unit starts to go there and the place is saved as a waypoint.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_WAYPOINT_OPTIONS</Tag>
+		<English>Right click: start (the unit goes there)[NEWLINE]Ctrl + right click: delete waypoint[NEWLINE]Shift + right click: rename</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_WAYPOINT_PLOT_OPTIONS</Tag>
+		<English>Ctrl + right click: delete waypoint[NEWLINE]Shift + right click: rename</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_WAYPOINT_SET</Tag>
+		<English>[COLOR:140:255:40:255]Set waypoint...[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_WAYPOINT_SET_ROW</Tag>
+		<English>[COLOR_SELECTED_TEXT]Set waypoint...[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TIP_WAYPOINT_WHEEL</Tag>
+		<English>[COLOR:140:255:40:255]Shift + mouse wheel: choose, right click: run[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TOTAL_PRICE_HELP</Tag>
+		<English>[NEWLINE]	Total[TAB][TAB]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TRANSPORT_STATS</Tag>
+		<English>[COLOR_CAT_TERRAIN]Statistics[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TS_BALANCE</Tag>
+		<English>Balance: %d1[ICON_GOLD] (paid for goods: %d2[ICON_GOLD])</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TS_LAST_TRIP</Tag>
+		<English>Last trip: %d1[ICON_GOLD] in %d2 turns</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TURNTIME_HELP</Tag>
+		<English>ttm (turn time measured): the time the last turn change took (the AI players move, cities and units are processed): %s1[NEWLINE]Average since the start of this game: %s2 (%d3 measured turn changes, the last one at turn %d4)[NEWLINE][NEWLINE]Animated fights are not counted, neither is the time you need for your own turn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TURNTIME_HELP_NONE</Tag>
+		<English>ttm (turn time measured): the time the last turn change took (the AI players move, cities and units are processed). Nothing has been measured yet: it shows after the next turn change.[NEWLINE]The tooltip then also shows the average since the start of this game. Animated fights are not counted, neither is the time you need for your own turn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_TURNTIME_TEXT</Tag>
+		<English>ttm: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_WAYPOINT_EXISTS</Tag>
+		<English>Waypoint exists already here: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_WAYPOINT_NAME_COLONY</Tag>
+		<English>"%s1" is the name of a colony and cannot be used for a waypoint.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_WAYPOINT_RENAME</Tag>
+		<English>Name of the waypoint. A number and a dot in front (2. name) puts it at that place of the list.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_WAYPOINT_SAVED</Tag>
+		<English>Waypoint saved: %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WTP_WINS_VICTORY</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]%s1_PlyrName[COLOR_REVERT] wins by %s2_VctryName Victory!!!!</English>
+	</TEXT>
 </Civ4GameText>

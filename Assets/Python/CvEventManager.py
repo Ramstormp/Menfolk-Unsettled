@@ -25,6 +25,7 @@ class CvEventManager:
 	def __init__(self):
 		#################### ON EVENT MAP ######################
 		self.bCtrl = False
+		self.bCtrlRClick = False
 		self.bShift = False
 		self.bAlt = False
 		self.bAllowCheats = False
@@ -148,6 +149,7 @@ class CvEventManager:
 			CvUtil.EventPlaceObject : ('PlaceObject', self.__eventPlaceObjectApply, self.__eventPlaceObjectBegin),
 			CvUtil.EventAwardGold: ('AwardGold', self.__EventAwardGoldApply, self.__EventAwardGoldBegin),
 			CvUtil.EventNameSeaPlace : ('NameSeaPlace', self.__eventNameSeaPlaceApply, self.__eventNameSeaPlaceBegin), # Menfolk
+			CvUtil.EventRenameWaypoint: ('RenameWaypoint', self.__eventRenameWaypointApply, self.__eventRenameWaypointBegin),
 			CvUtil.EventEditUnitName : ('EditUnitName', self.__eventEditUnitNameApply, self.__eventEditUnitNameBegin),
 			CvUtil.EventWBAllPlotsPopup : ('WBAllPlotsPopup', self.__eventWBAllPlotsPopupApply, self.__eventWBAllPlotsPopupBegin),
 			CvUtil.EventWBLandmarkPopup : ('WBLandmarkPopup', self.__eventWBLandmarkPopupApply, self.__eventWBLandmarkPopupBegin),
@@ -216,6 +218,24 @@ class CvEventManager:
 		eventType,key,mx,my,px,py = argsList
 		game = gc.getGame()
 
+		# WTP: Ctrl + Shift + W A S D move the message panel (two keys at once: diagonal)
+		aMoveKeys = [int(InputTypes.KB_A), int(InputTypes.KB_D), int(InputTypes.KB_W), int(InputTypes.KB_S)] # left, right, up, down
+		if (eventType == self.EventKeyUp):
+			try:
+				CvScreensInterface.mainInterface.releaseMessageArrow(aMoveKeys.index(int(key)))
+			except:
+				pass
+		elif (eventType == self.EventKeyDown and self.bShift and self.bCtrl and not self.bAlt):
+			try:
+				if int(key) == int(InputTypes.KB_Q) and CvScreensInterface.mainInterface.isMessagePanelShown():
+					CvScreensInterface.mainInterface.resetMessagePanel()
+					return 1
+				if int(key) in aMoveKeys and CvScreensInterface.mainInterface.isMessagePanelShown():
+					CvScreensInterface.mainInterface.pressMessageArrow(aMoveKeys.index(int(key)))
+					return 1
+			except:
+				pass
+
 		# WTP: the amount dialog of the transfers (shift + transfer) takes all keys while it is open
 		if (CvScreensInterface.yieldAmountScreen.isOpen()):
 			if (eventType == self.EventKeyDown):
@@ -236,8 +256,37 @@ class CvEventManager:
 			if ( CvDebugTools.g_CvDebugTools.notifyInput(argsList) ):
 				return 0
 
+		# WTP: nested tooltips. Esc unfreezes the last frozen tooltip, X (short press) freezes the tooltip that is shown,
+		# X held closes all frozen ones
+		if (eventType == self.EventKeyDown):
+			try:
+				if int(key) == int(InputTypes.KB_ESCAPE) and CvScreensInterface.mainInterface.isTipFrozen():
+					CvScreensInterface.mainInterface.unfreezeCursorTooltip()
+					return 1
+				if int(key) == int(InputTypes.KB_X) and not self.bCtrl and not self.bShift and not self.bAlt:
+					if CvScreensInterface.mainInterface.keyXDown():
+						return 1
+				if int(key) == int(InputTypes.KB_X) and self.bShift and not self.bCtrl and not self.bAlt and CvScreensInterface.mainInterface.isTipFrozen():
+					# Shift + X stacks the frozen tooltips
+					if CvScreensInterface.mainInterface.stackFrozenTips():
+						return 1
+			except:
+				pass
+		elif (eventType == self.EventKeyUp):
+			try:
+				if int(key) == int(InputTypes.KB_X):
+					if CvScreensInterface.mainInterface.keyXUp():
+						return 1
+			except:
+				pass
+
 		if ( eventType == self.EventKeyDown ):
 			theKey=int(key)
+
+			# Menfolk: Ctrl + Shift + T changes between our tooltips and those of Resettled
+			if (theKey == int(InputTypes.KB_T) and self.bCtrl and self.bShift and not self.bAlt):
+				CvScreensInterface.mainInterface.toggleHoverTip()
+				return 1
 
 			if (theKey == int(InputTypes.KB_I) and self.bCtrl and not self.bShift and not self.bAlt):
 				CvScreensInterface.mainInterface.toggleTerritorialInfluence()
@@ -439,6 +488,11 @@ class CvEventManager:
 	def onWindowActivation(self, argsList):
 		'Called when the game window activates or deactivates'
 		bActive = argsList[0]
+		try:
+			if bActive:
+				CvScreensInterface.mainInterface.windowActivated()
+		except:
+			pass
 		# the amount dialog of the transfers is drawn again (the city screen is not drawn again while it is open)
 		try:
 			if bActive:
@@ -515,6 +569,11 @@ class CvEventManager:
 
 		CvAdvisorUtils.endTurnNags(iPlayer)
 		CvAdvisorUtils.endTurnFeats(iPlayer)
+		if iPlayer == gc.getGame().getActivePlayer():
+			try:
+				CvScreensInterface.mainInterface.hideTipsAtTurnEnd()
+			except:
+				pass
 
 	def onEndTurnReady(self, argsList):
 		iGameTurn = argsList[0]
@@ -649,6 +708,14 @@ class CvEventManager:
 		iNumUnits = argsList[2]
 		listUnitIds = argsList[3]
 
+		try:
+			if CvScreensInterface.mainInterface.bHoverTip:
+				bCtrlOrder = self.bCtrl or self.bCtrlRClick
+				self.bCtrlRClick = False
+				CvScreensInterface.mainInterface.onWaypointMission(eOwner, eMission, listUnitIds, bCtrlOrder)
+		except:
+			pass
+
 		if (not self.__LOG_PUSH_MISSION):
 			return
 		if pHeadUnit:
@@ -748,6 +815,10 @@ class CvEventManager:
 	def onUnitSelected(self, argsList):
 		pUnit = argsList[0]
 		CvAdvisorUtils.unitSelectedFeats(pUnit)
+		try:
+			CvScreensInterface.mainInterface.onUnitActivated(pUnit)
+		except:
+			pass
 
 	def onMissionaryConvertedUnit(self, argsList):
 		pUnit = argsList[0]
@@ -948,6 +1019,10 @@ class CvEventManager:
 	def onMouseEvent(self, argsList):
 		'mouse handler - returns 1 if the event was consumed'
 		eventType,mx,my,px,py,interfaceConsumed,screens = argsList
+		if ( eventType == self.EventRButtonDown ):
+			self.bCtrlRClick = self.bCtrl
+		elif ( eventType == self.EventLButtonDown ):
+			self.bCtrlRClick = False
 		if ( px!=-1 and py!=-1 ):
 			if ( eventType == self.EventLButtonDown ):
 				if (self.bAllowCheats and self.bCtrl and self.bAlt and CyMap().plot(px,py).isCity() and not interfaceConsumed):
@@ -1209,6 +1284,21 @@ class CvEventManager:
 		popup.createEditBox(szName, 0)
 		popup.setEditBoxMaxCharCount(25, 25, 0)
 		popup.launch(True, PopupStates.POPUPSTATE_IMMEDIATE)
+
+	# the small window to rename a waypoint of the tooltips of units (argsList: (number of the waypoint, its name with the number in front))
+	def __eventRenameWaypointBegin(self, argsList):
+		popup = CyPopup(CvUtil.EventRenameWaypoint, EventContextTypes.EVENTCONTEXT_ALL, True)
+		popup.setUserData((argsList[0],))
+		popup.setBodyString(localText.getText("TXT_KEY_WTP_WAYPOINT_RENAME", ()), CvUtil.FONT_CENTER_JUSTIFY)
+		popup.createEditBox(argsList[1], 0)
+		popup.setEditBoxMaxCharCount(30, 30, 0)
+		popup.launch(True, PopupStates.POPUPSTATE_IMMEDIATE)
+
+	def __eventRenameWaypointApply(self, playerID, userData, popupReturn):
+		try:
+			CvScreensInterface.mainInterface.applyWaypointRename(playerID, userData[0], popupReturn.getEditBoxString(0))
+		except:
+			pass
 
 	def __eventNameSeaPlaceApply(self, playerID, userData, popupReturn):
 		iX, iY = userData

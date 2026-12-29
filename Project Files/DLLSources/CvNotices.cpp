@@ -30,17 +30,22 @@ static CvString getTextColor(ColorTypes eColor)
 	return CvString::format("%d,%d,%d", aiColor[0], aiColor[1], aiColor[2]);
 }
 
+bool CvNotices::isWaiting(PlayerTypes ePlayer, InterfaceMessageTypes eType)
+{
+	return eType == MESSAGE_TYPE_MAJOR_EVENT || (eType == MESSAGE_TYPE_MINOR_EVENT && (!GET_PLAYER(ePlayer).isTurnActive() || ms_bTurnBeginning));
+}
+
 bool CvNotices::add(PlayerTypes ePlayer, const CvWString& szText, int iX, int iY, LPCTSTR szSound, InterfaceMessageTypes eType, LPCSTR szIcon, ColorTypes eColor)
 {
 	if (ePlayer == NO_PLAYER || ePlayer != GC.getGameINLINE().getActivePlayer() || !GET_PLAYER(ePlayer).isHuman() || szText.empty())
 	{
 		return false;
 	}
-	const bool bOwnTurn = GET_PLAYER(ePlayer).isTurnActive() && !ms_bTurnBeginning;
-	if (eType != MESSAGE_TYPE_MAJOR_EVENT && (eType != MESSAGE_TYPE_MINOR_EVENT || bOwnTurn))
+	if (!isWaiting(ePlayer, eType))
 	{
 		return false;
 	}
+	const bool bOwnTurn = GET_PLAYER(ePlayer).isTurnActive() && !ms_bTurnBeginning;
 
 	for (uint i = 0; i < ms_aNotices.size(); ++i)
 	{

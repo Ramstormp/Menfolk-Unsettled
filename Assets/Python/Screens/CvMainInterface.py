@@ -12,6 +12,7 @@ import CvUtil
 import ScreenInput
 import CvScreenEnums
 import CvGoodsSort
+import CvWtpHud # Menfolk: the message panel and tooltips of Resettled
 # Achievements START
 import CvScreensInterface
 # Achievements END
@@ -310,7 +311,7 @@ iGlobeLayerOptionHeight = 24
 
 g_pSelectedUnit = 0
 
-class CvMainInterface:
+class CvMainInterface(CvWtpHud.CvWtpHud):
 	"Main Interface Screen"
 
 	BUTTON_TERRITORIAL_INFLUENCE = 750
@@ -894,6 +895,7 @@ class CvMainInterface:
 
 	# HELP TEXT AREA
 		screen.setHelpTextArea( HELPTEXT_AREA_MAX_WIDTH, FontTypes.SMALL_FONT, HELTTEXT_AREA_X_MARGIN, yResolution - SADDLE_HEIGHT, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELPTEXT_AREA_MIN_WIDTH)
+		self.setupWtpHud(screen)
 
 	# ADVISOR BUTTONS
 
@@ -1380,6 +1382,9 @@ class CvMainInterface:
 					screen.hide("ClockText")
 		else:
 			screen.hide("ClockText")
+
+		if self.bHudPanelOption:
+			self.updateMessagePanel()
 
 		return 0
 
@@ -3541,6 +3546,8 @@ class CvMainInterface:
 			self.MINIMAP_SIDE_MARGIN = MINIMAP_HEIGHT * 13 / 100
 			screen.placeMinimap(self.MINIMAP_SIDE_MARGIN, MINIMAP_HEIGHT - self.MINIMAP_SIDE_MARGIN, yResolution - MINIMAP_HEIGHT + self.MINIMAP_SIDE_MARGIN * 2, yResolution)
 			screen.setHelpTextArea( HELPTEXT_AREA_MAX_WIDTH, FontTypes.SMALL_FONT, HELTTEXT_AREA_X_MARGIN, yResolution - SADDLE_HEIGHT+HELPTEXT_AREA_Y_MARGIN, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELPTEXT_AREA_MIN_WIDTH )
+			if self.bHoverTip:
+				self.setGameHelpArea(screen, yResolution - SADDLE_HEIGHT)
 
 			if ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW ):
 				self.setMinimapButtonVisibility(True)
@@ -5167,6 +5174,16 @@ class CvMainInterface:
 
 		if ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_HIDE_ALL ):
 			screen.setHelpTextString("")
+			if self.bHoverTip:
+				self.hideCursorTooltip(screen)
+		elif self.bHoverTip:
+			self.sendHideGameHelp()
+			szHelp = CyInterface().getHelpString()
+			self.showCursorTooltip(screen, szHelp)
+			if CyInterface().isCityScreenUp():
+				screen.setHelpTextString( szHelp )
+			else:
+				screen.setHelpTextString( u"" )
 		else:
 			screen.setHelpTextString( CyInterface().getHelpString() )
 
@@ -5374,6 +5391,9 @@ class CvMainInterface:
 		global MAP_MANAGMENT_PANEL_UP
 		global SHOW_ALL_YIELDS
 		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
+
+		if self.handleWtpHudInput(inputClass):
+			return 1
 
 		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED):
 
@@ -5752,6 +5772,7 @@ class CvMainInterface:
 
 	# Updates the Screen
 	def update( self, fDelta ):
+		self.updateWtpHud()
 		self.updateTerritorialInfluenceEditor()
 		self.updateBuildingUpgradePanel()
 		self.updateCityView()
@@ -6165,6 +6186,8 @@ class CvMainInterface:
 		if eWidgetType == WidgetTypes.WIDGET_GENERAL:
 			if iData1 == BUILDING_MANAGMENT_TOGGLE:
 				return localText.getText("TXT_KEY_INTERFACE_BUILD_TOGGLE", ());
+			elif iData1 == self.BUTTON_TIP_LINE:
+				return self.getTipPediaHelp(iData2)
 			elif iData1 == SOLDIER_PAY:
 				pPlayer = gc.getActivePlayer()
 				return localText.getText("TXT_KEY_MENFOLK_PAY_HELP", (pPlayer.getSoldierPayInfo(2), pPlayer.getSoldierPayInfo(1), pPlayer.getSoldierPayInfo(3), pPlayer.getSoldierPayInfo(4), pPlayer.getSoldierPayInfo(5)))

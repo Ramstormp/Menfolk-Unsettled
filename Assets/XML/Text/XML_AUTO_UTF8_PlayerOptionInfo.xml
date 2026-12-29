@@ -92,31 +92,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_MODDER_1</Tag>
-		<English>ModPlayerOption1</English>
-		<French>Mod Option du joueur 1</French>
-		<German>Mod-Spieleroption1</German>
-		<Italian>ModPlayerOption1</Italian>
-		<Spanish>ModPlayerOption1</Spanish>
+		<English>Messages as in Resettled</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_MODDER_1_HELP</Tag>
-		<English>????</English>
+		<English>Shows the messages of the turn in the panel of We The People - Resettled. Without it, they come as usual in Menfolk.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_MODDER_2</Tag>
-		<English>ModPlayerOption2</English>
-		<French>Mod Option du joueur 2</French>
-		<German>Mod-Spieleroption2</German>
-		<Italian>ModPlayerOption2</Italian>
-		<Spanish>ModPlayerOption2</Spanish>
+		<English>Tooltips as in Resettled</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_MODDER_2_HELP</Tag>
-		<English>Player Option for Modding use 2.</English>
-		<French>Option joueur pour le mod 2.</French>
-		<German>Mod-Spieleroption 2.</German>
-		<Italian>Opzioni giocatore modding 2.</Italian>
-		<Spanish>Opción del jugador para uso "modding" 2.</Spanish>
+		<English>Shows tooltips beside the cursor as in We The People - Resettled. X holds one fast, a line within it may open another, Esc lets it go. Ctrl + Shift + T changes this at any time.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_MODDER_3</Tag>

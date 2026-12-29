@@ -690,6 +690,15 @@ def handleForward(screens):
 	return 0
 
 def getWidgetHelp(argsList):
+	szText = getWidgetHelpText(argsList)
+	try:
+		if mainInterface.bHoverTip:
+			mainInterface.widgetHelpSeen(szText, argsList[1])
+	except:
+		pass
+	return szText
+
+def getWidgetHelpText(argsList):
 	iScreen = argsList[0]
 	# WTP: the move buttons of the amount dialog
 	if (yieldAmountScreen.isOpen() and argsList[1] == WidgetTypes.WIDGET_GENERAL and argsList[2] >= 40010 and argsList[2] < 40014):

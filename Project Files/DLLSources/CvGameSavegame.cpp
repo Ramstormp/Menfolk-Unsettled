@@ -119,6 +119,7 @@ enum SavegameVariableTypes
 	GameSave_ContentSwaps,
 	GameSave_BuriedTreasures,
 	GameSave_Heritages, // Menfolk
+	GameSave_HudMessages,
 
 	NUM_SAVE_ENUM_VALUES,
 };
@@ -194,6 +195,7 @@ const char* getSavedEnumNameGame(SavegameVariableTypes eType)
 	case GameSave_ContentSwaps: return "GameSave_ContentSwaps";
 	case GameSave_BuriedTreasures: return "GameSave_BuriedTreasures";
 	case GameSave_Heritages: return "GameSave_Heritages"; // Menfolk
+	case GameSave_HudMessages: return "GameSave_HudMessages";
 	}
 	FAssertMsg(0, "Missing case");
 	return "";
@@ -250,6 +252,7 @@ void CvGame::resetSavedData(HandicapTypes eHandicap, bool bConstructorCall)
 	m_em_iBuildingClassCreatedCount.reset();
 	m_em_eFatherTeam.reset();
 	m_em_iFatherGameTurn.reset();
+	WtpHudMessages::deserialize(CvWString()); // WTP: no messages in the panel until the savegame brings them
 	m_em_bSpecialUnitValid.reset();
 	m_em_bSpecialBuildingValid.reset();
 	m_em_bUniqueGoodyValid.reset();
@@ -361,6 +364,7 @@ void CvGame::read(CvSavegameReader reader)
 		case GameSave_ContentSwaps: reader.Read(m_iContentSwaps); break;
 		case GameSave_BuriedTreasures: reader.Read(m_aiBuriedTreasures); break;
 		case GameSave_Heritages: reader.Read(aszHeritages); break; // Menfolk
+		case GameSave_HudMessages: { CvWString szHudMessages; reader.Read(szHudMessages); WtpHudMessages::deserialize(szHudMessages); break; }
 		}
 
 	}
@@ -486,6 +490,7 @@ void CvGame::write(CvSavegameWriter writer)
 	writer.Write(GameSave_ContentSwaps, m_iContentSwaps, defaultContentSwaps);
 	writer.Write(GameSave_BuriedTreasures, m_aiBuriedTreasures);
 	writer.Write(GameSave_Heritages, CvHeritage::getSaveNames()); // Menfolk
+	writer.Write(GameSave_HudMessages, WtpHudMessages::serialize()); // WTP: the messages of the message panel
 
 	writer.Write(GameSave_END);
 }
