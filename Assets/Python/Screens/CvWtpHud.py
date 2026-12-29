@@ -124,6 +124,7 @@ class CvWtpHud:
 	iWidgetHelpCount = 0
 	bCursorTipShown = False
 	iCursorTipLines = 0
+	iCursorTipDrawn = 0 # Menfolk: so many lines of it may still be on the screen
 	iPreviewPrefDY = 0
 	dFrozenPrefDY = {}
 	iRedrawFrozen = 0
@@ -816,11 +817,11 @@ class CvWtpHud:
 				for fIndent in self.aiWrapIndent:
 					aiIndent.append(int(fIndent * iChar))
 			# the hint at the end: the tooltip can be frozen with X (the frozen window does not have it)
-			aszHint = self.wrapMessage(localText.getText("TXT_KEY_WTP_TIP_FREEZE_HINT", ()), iCharsPerLine)
+			aszHint = [] # Menfolk: nothing is frozen
 			if tForce is None and bWidget and self.getTopBarValueAt(iCursorX, iCursorY) is not None:
 				# (a value of the top bar of the city screen: a click shows it for all colonies)
 				# (only the click hint: the window of the click goes when the cursor leaves it, so there is nothing to freeze)
-				aszHint = self.wrapMessage(localText.getText("TXT_KEY_WTP_TIP_CLICK_COMPARE", ()), iCharsPerLine)
+				aszHint = [] # Menfolk: its window was a frozen one
 			if self.isPopupWidgetTip():
 				aszHint = [] # (no freezing in the popup of the game)
 			aszLines += aszHint
@@ -2123,6 +2124,9 @@ class CvWtpHud:
 	def drawCursorTip( self, screen, bClickable ):
 		self.iTradeMarked = -1
 		self.iCursorTipLines = len(self.tTipLayout[4])
+		for i in range(self.iCursorTipLines, self.iCursorTipDrawn): # Menfolk: the last lines of a longer one stayed behind
+			screen.hide("HudTipLine%d" % i)
+		self.iCursorTipDrawn = max(self.iCursorTipLines, self.iCursorTipDrawn)
 		self.drawTipWindow(screen, "HudTip", self.tTipLayout, bClickable, 0, self.aiTipIndent)
 
 	def getTipWindowNames( self, szPrefix, iLines ):
@@ -3330,6 +3334,7 @@ class CvWtpHud:
 	# single unit); it goes with the first order of the unit
 	def onUnitActivated( self, pUnit ):
 		try:
+			return # Menfolk: nothing is frozen
 			if not self.bTipAutoFreeze or not self.bHoverTip or pUnit is None or pUnit.isNone() or pUnit.getOwner() != gc.getGame().getActivePlayer():
 				return
 			if self.getFrozenAt(gc.getGame().getCursorClientX(), gc.getGame().getCursorClientY()) >= 0:
@@ -3976,6 +3981,9 @@ class CvWtpHud:
 	# right click on a line opens the Colopedia page of the first thing named in it (Ctrl: the second). The window beside it (the tooltip of
 	# the line under the cursor) can be frozen with X as well, and so on. Esc unfreezes the last frozen window, X held (0.6 s) all of them.
 	def keyXDown( self ):
+		return False # Menfolk: nothing is frozen, the key belongs to the game
+
+	def keyXDownOld( self ):
 		# False: the key is not ours (no tooltip), the game gets it
 		try:
 			if self.isPediaActive():
@@ -4253,7 +4261,11 @@ class CvWtpHud:
 		except:
 			pass
 
+	# Menfolk: a frozen window could stay on the screen for good, and the windows in windows were of little use: nothing is frozen any more
 	def freezeCursorTooltip( self ):
+		return False
+
+	def freezeCursorTooltipOld( self ):
 		try:
 			if self.isPediaActive():
 				return False
@@ -6446,7 +6458,7 @@ class CvWtpHud:
 
 	def getCursorTipNames( self ):
 		aszNames = ["HudTipBack1", "HudTipBack2", "HudTipBack3"]
-		for i in range(self.iCursorTipLines):
+		for i in range(max(self.iCursorTipLines, self.iCursorTipDrawn)):
 			aszNames.append("HudTipLine%d" % i)
 		return aszNames
 
@@ -7717,10 +7729,11 @@ class CvWtpHud:
 	def hideCursorTooltip( self, screen ):
 		self.szPendingHelp = None
 		try:
-			if self.bCursorTipShown:
+			if self.bCursorTipShown or self.iCursorTipDrawn > 0:
 				for szName in self.getCursorTipNames():
 					screen.hide(szName)
 					screen.deleteWidget(szName)
+				self.iCursorTipDrawn = 0
 		except:
 			pass
 		self.bCursorTipShown = False

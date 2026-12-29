@@ -1975,6 +1975,10 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPl
 		aapMembers[iGroup].push_back(pUnit);
 	}
 
+	// (the list has to fit on the screen: many different units get a line each, and of very many the last are only counted)
+	const size_t MOST_DETAILED = 4;
+	const size_t MOST_LISTED = 12;
+	const bool bRows = apFirst.size() > MOST_DETAILED;
 	for (size_t i = 0; i < apFirst.size(); ++i)
 	{
 		const CvUnit* pUnit = apFirst[i];
@@ -1982,20 +1986,29 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPl
 		{
 			szString.append(NEWLINE);
 		}
+		if (i >= MOST_LISTED && apFirst.size() > MOST_LISTED + 1)
+		{
+			int iRest = 0;
+			for (; i < apFirst.size(); ++i)
+			{
+				iRest += aiCount[i];
+			}
+			szString.append(gDLL->getText("TXT_KEY_MENFOLK_LIST_MORE", iRest));
+			break;
+		}
 
-		if (aiCount[i] == 1 && pUnit->getTeam() == eActiveTeam && !pUnit->isGoods())
+		if (!bRows && aiCount[i] == 1 && pUnit->getTeam() == eActiveTeam && !pUnit->isGoods())
 		{
 			setUnitHelp(szString, pUnit, true, true);
 			continue;
 		}
 
+		if (aiCount[i] > 1) // (in front and in its own colour: at the end of the name it was overlooked)
+		{
+			szString.append(CvWString::format(SETCOLR L"%d X " ENDCOLR, TEXT_COLOR("COLOR_ALT_HIGHLIGHT_TEXT"), aiCount[i]));
+		}
 		szString.append(CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_UNIT_TEXT"),
 			aiCount[i] == 1 ? pUnit->getNameAndProfession().GetCString() : getTypeAndProfession(*pUnit).GetCString()));
-
-		if (aiCount[i] > 1)
-		{
-			szString.append(CvWString::format(L" x%d", aiCount[i]));
-		}
 
 		const BuildTypes eBuild = pUnit->getBuildType();
 		if (eBuild != NO_BUILD && pUnit->getTeam() == eActiveTeam)
@@ -2013,8 +2026,16 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPl
 				GET_PLAYER(ePlayer).getPlayerTextColorB(), GET_PLAYER(ePlayer).getPlayerTextColorA(),
 				GET_PLAYER(ePlayer).getName()));
 		}
-		CvTactics::appendListHelp(szString, aapMembers[i]); // wounds, tactics, morale
+		if (bRows)
+		{
+			CvTactics::appendRowHelp(szString, aapMembers[i]);
+		}
+		else
+		{
+			CvTactics::appendListHelp(szString, aapMembers[i]); // wounds, tactics, morale
+		}
 	}
+	CvTactics::appendPlotHelp(szString, apVisible);
 }
 
 

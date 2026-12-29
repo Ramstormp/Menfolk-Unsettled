@@ -104,7 +104,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_MODDER_2_HELP</Tag>
-		<English>Shows tooltips beside the cursor as in We The People - Resettled. X holds one fast, a line within it may open another, Esc lets it go. Ctrl + Shift + T changes this at any time.</English>
+		<English>Shows tooltips beside the cursor as in We The People - Resettled. Ctrl + Shift + T changes this at any time.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_MODDER_3</Tag>

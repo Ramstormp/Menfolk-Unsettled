@@ -66,6 +66,8 @@ public:
 
 	static void appendPaneHelp(CvWStringBuffer& szBuffer); // of the selected units
 	static void appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit, bool bBrief = false);
+	static void appendPlotHelp(CvWStringBuffer& szBuffer, const std::vector<CvUnit*>& apUnits); // too many men on the plot
+	static void appendRowHelp(CvWStringBuffer& szBuffer, const std::vector<const CvUnit*>& apUnits); // the same as appendListHelp in the line of the name
 	static void appendPromotionHelp(CvWStringBuffer& szBuffer, PromotionTypes ePromotion); // which tactics it is a training for
 	static int AI_getPromotionValue(const CvUnit& kUnit, PromotionTypes ePromotion);
 	static void appendListHelp(CvWStringBuffer& szBuffer, const std::vector<const CvUnit*>& apUnits); // units of one kind on a plot, in short

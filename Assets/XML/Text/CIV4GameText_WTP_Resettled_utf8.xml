@@ -5219,7 +5219,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FIGHT_FORECAST</Tag>
-		<English>Likely health after the fight: %d1%% ours, %d2%% theirs</English>
+		<English>Health after the fight: [COLOR_POSITIVE_TEXT]%d1%%[COLOR_REVERT] - [COLOR_NEGATIVE_TEXT]%d2%%[COLOR_REVERT]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_TACTIC_BEATS</Tag>
@@ -6378,6 +6378,15 @@
 	<TEXT>
 		<Tag>TXT_KEY_MENFOLK_FIELD_FIRE_2</Tag>
 		<English>Smoke darkens the sky.</English>
+	</TEXT>
+	<!-- several units on a plot -->
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_BRIEF</Tag>
+		<English>[ICON_BULLET][COLOR_POSITIVE_TEXT]%s1 %d2[COLOR_REVERT]: %s3</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LIST_MORE</Tag>
+		<English>and %d1 more</English>
 	</TEXT>
 	<!-- training for tactics (CvTactics.cpp) -->
 	<TEXT>

@@ -292,7 +292,7 @@ bool CvMorale::fallBack(CvUnit& kUnit, const CvUnit& kEnemy)
 	return true;
 }
 
-void CvMorale::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
+void CvMorale::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit, bool bBrief)
 {
 	if (!hasMorale(kUnit))
 	{
@@ -300,14 +300,14 @@ void CvMorale::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
 	}
 	const bool bOurs = kUnit.getTeam() == GC.getGameINLINE().getActiveTeam();
 	const StateTypes eState = getState(kUnit);
-	if (eState != STATE_STEADY || (bOurs && GET_TEAM(kUnit.getTeam()).getAtWarCount() > 0))
+	if (eState != STATE_STEADY || (bOurs && !bBrief && GET_TEAM(kUnit.getTeam()).getAtWarCount() > 0))
 	{
 		szBuffer.append(NEWLINE);
 		const int iModifier = getStrengthModifier(kUnit);
 		szBuffer.append(iModifier == 0 ? gDLL->getText("TXT_KEY_MENFOLK_MORALE", getStateName(eState).GetCString())
 			: gDLL->getText(iModifier > 0 ? "TXT_KEY_MENFOLK_MORALE_HIGH" : "TXT_KEY_MENFOLK_MORALE_LOW", getStateName(eState).GetCString(), iModifier));
 	}
-	if (bOurs && (kUnit.getCourage() == COURAGE_BRAVE || kUnit.getCourage() == COURAGE_TIMID))
+	if (bOurs && !bBrief && (kUnit.getCourage() == COURAGE_BRAVE || kUnit.getCourage() == COURAGE_TIMID))
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText(kUnit.getCourage() == COURAGE_BRAVE ? "TXT_KEY_MENFOLK_COURAGE_BRAVE" : "TXT_KEY_MENFOLK_COURAGE_TIMID"));

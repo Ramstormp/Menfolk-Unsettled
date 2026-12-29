@@ -2208,6 +2208,71 @@ int CvTactics::AI_getPromotionValue(const CvUnit& kUnit, PromotionTypes ePromoti
 	return std::find(aiPromotions.begin(), aiPromotions.end(), static_cast<int>(ePromotion)) != aiPromotions.end() ? 12 : 0;
 }
 
+static void appendCrowd(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
+{
+	if (kUnit.plot() == NULL || getWeight(kUnit) <= 0)
+	{
+		return;
+	}
+	const CvPlayer& kPlayer = GET_PLAYER(kUnit.getOwnerINLINE());
+	const int iExcess = getExcess(*kUnit.plot(), kPlayer);
+	if (iExcess > 0)
+	{
+		const int iLimit = getCrowdLimit(kPlayer) + getRoom(*kUnit.plot(), kUnit.getTeam());
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_CROWDED", iLimit + iExcess, iLimit, -getCrowdPenalty(iExcess)));
+	}
+}
+
+void CvTactics::appendPlotHelp(CvWStringBuffer& szBuffer, const std::vector<CvUnit*>& apUnits)
+{
+	for (uint i = 0; isActive() && apUnits.size() > 1 && i < apUnits.size(); ++i)
+	{
+		if (apUnits[i]->getTeam() == GC.getGameINLINE().getActiveTeam() && getWeight(*apUnits[i]) > 0)
+		{
+			appendCrowd(szBuffer, *apUnits[i]);
+			return;
+		}
+	}
+}
+
+void CvTactics::appendRowHelp(CvWStringBuffer& szBuffer, const std::vector<const CvUnit*>& apUnits)
+{
+	if (apUnits.empty() || !apUnits[0]->canFight())
+	{
+		return;
+	}
+	const uint MOST_NAMED = 4;
+	bool bHurt = false;
+	bool bSame = true; // all in the same tactic
+	for (uint i = 0; i < apUnits.size(); ++i)
+	{
+		bHurt = bHurt || apUnits[i]->isHurt();
+		bSame = bSame && apUnits[i]->getTactic() == apUnits[0]->getTactic() && apUnits[i]->getTacticPhase() == apUnits[0]->getTacticPhase();
+	}
+	if (bHurt)
+	{
+		CvWString szHealth;
+		for (uint i = 0; i < apUnits.size() && i < MOST_NAMED; ++i)
+		{
+			szHealth += CvWString::format(L" %d%%", apUnits[i]->currHitPoints() * 100 / std::max(1, apUnits[i]->maxHitPoints()));
+		}
+		if (apUnits.size() > MOST_NAMED)
+		{
+			szHealth += L" ...";
+		}
+		szBuffer.append(L",");
+		szBuffer.append(szHealth);
+	}
+	const CvUnit& kUnit = *apUnits[0];
+	if (isActive() && bSame && isTactic(kUnit.getTactic()) && kUnit.getTacticPhase() > 0 && (kUnit.getTeam() == GC.getGameINLINE().getActiveTeam() || !isSecret(kUnit)))
+	{
+		szBuffer.append(L", ");
+		szBuffer.append(getTacticName(kUnit.getTactic()));
+		szBuffer.append(CvWString::format(L" %d", kUnit.getTacticPhase()));
+	}
+}
+
 // (bBrief: one of several on a plot, the list would not fit on the screen)
 void CvTactics::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit, bool bBrief)
 {
@@ -2216,18 +2281,11 @@ void CvTactics::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit, b
 		return;
 	}
 	const bool bOurs = kUnit.getTeam() == GC.getGameINLINE().getActiveTeam();
-	if (bOurs && kUnit.plot() != NULL && getWeight(kUnit) > 0)
+	if (bOurs && !bBrief)
 	{
-		const CvPlayer& kPlayer = GET_PLAYER(kUnit.getOwnerINLINE());
-		const int iExcess = getExcess(*kUnit.plot(), kPlayer);
-		if (iExcess > 0)
-		{
-			const int iLimit = getCrowdLimit(kPlayer) + getRoom(*kUnit.plot(), kUnit.getTeam());
-			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_CROWDED", iLimit + iExcess, iLimit, -getCrowdPenalty(iExcess)));
-		}
+		appendCrowd(szBuffer, kUnit);
 	}
-	CvMorale::appendUnitHelp(szBuffer, kUnit);
+	CvMorale::appendUnitHelp(szBuffer, kUnit, bBrief);
 	if (!isTactic(kUnit.getTactic()))
 	{
 		return;
@@ -2238,6 +2296,15 @@ void CvTactics::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit, b
 	}
 
 	const CvWString szName = getTacticName(kUnit.getTactic());
+	if (bBrief)
+	{
+		if (kUnit.getTacticPhase() > 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_BRIEF", szName.GetCString(), kUnit.getTacticPhase(), getEffects(kUnit.getTactic(), kUnit.getTacticPhase(), getDrillPercent(kUnit, kUnit.getTactic())).GetCString()));
+		}
+		return;
+	}
 	szBuffer.append(NEWLINE);
 	if (kUnit.getTacticPhase() > 0)
 	{
@@ -2246,7 +2313,7 @@ void CvTactics::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit, b
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_NOW", getPhaseName(kUnit.getTactic(), iPhase).GetCString(), getEffects(kUnit.getTactic(), iPhase, getDrillPercent(kUnit, kUnit.getTactic())).GetCString()));
 		const int iNext = getNextPhase(kUnit.getTactic(), iPhase);
-		if (bOurs && !bBrief && iNext != iPhase)
+		if (bOurs && iNext != iPhase)
 		{
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_NEXT", getPhaseName(kUnit.getTactic(), iNext).GetCString(), getEffects(kUnit.getTactic(), iNext, getDrillPercent(kUnit, kUnit.getTactic())).GetCString()));
@@ -2254,9 +2321,6 @@ void CvTactics::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit, b
 		if (bOurs)
 		{
 			appendNextTurn(szBuffer, kUnit);
-		}
-		if (bOurs && !bBrief)
-		{
 			appendDrill(szBuffer, kUnit, kUnit.getTactic());
 		}
 		if (aTactics[kUnit.getTactic()].bCover && !isCover(kUnit.plot()))
@@ -2264,7 +2328,7 @@ void CvTactics::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit, b
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_RULE_COVER"));
 		}
-		for (int iTactic = 0; bOurs && !bBrief && iTactic < getNumTactics(); ++iTactic) // what may grow out of it
+		for (int iTactic = 0; bOurs && iTactic < getNumTactics(); ++iTactic) // what may grow out of it
 		{
 			const std::vector<FromInfo>& aFrom = aTactics[iTactic].aFrom;
 			for (uint i = 0; i < aFrom.size(); ++i)
@@ -2277,10 +2341,7 @@ void CvTactics::appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit, b
 				}
 			}
 		}
-		if (!bBrief)
-		{
-			appendRelations(szBuffer, kUnit.getTactic());
-		}
+		appendRelations(szBuffer, kUnit.getTactic());
 	}
 	else
 	{
@@ -2308,7 +2369,7 @@ void CvTactics::appendListHelp(CvWStringBuffer& szBuffer, const std::vector<cons
 		szBuffer.append(bHurt ? CvWString::format(L", %.1f/%d%c", kUnit.baseCombatStr() * kUnit.currHitPoints() / static_cast<float>(iMost), kUnit.baseCombatStr(), GC.getSymbolID(STRENGTH_CHAR))
 			: CvWString::format(L", %d%c", kUnit.baseCombatStr(), GC.getSymbolID(STRENGTH_CHAR)));
 	}
-	if (bHurt)
+	if (bHurt && apUnits.size() > 1) // (one alone has it in its strength)
 	{
 		CvWString szHealth;
 		for (uint i = 0; i < apUnits.size() && i < MOST_NAMED; ++i)
