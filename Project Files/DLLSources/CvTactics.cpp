@@ -2215,12 +2215,12 @@ static void appendCrowd(CvWStringBuffer& szBuffer, const CvUnit& kUnit)
 		return;
 	}
 	const CvPlayer& kPlayer = GET_PLAYER(kUnit.getOwnerINLINE());
-	const int iExcess = getExcess(*kUnit.plot(), kPlayer);
+	const int iExcess = CvTactics::getExcess(*kUnit.plot(), kPlayer);
 	if (iExcess > 0)
 	{
-		const int iLimit = getCrowdLimit(kPlayer) + getRoom(*kUnit.plot(), kUnit.getTeam());
+		const int iLimit = CvTactics::getCrowdLimit(kPlayer) + CvTactics::getRoom(*kUnit.plot(), kUnit.getTeam());
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_CROWDED", iLimit + iExcess, iLimit, -getCrowdPenalty(iExcess)));
+		szBuffer.append(gDLL->getText("TXT_KEY_MENFOLK_TACTIC_CROWDED", iLimit + iExcess, iLimit, -CvTactics::getCrowdPenalty(iExcess)));
 	}
 }
 
