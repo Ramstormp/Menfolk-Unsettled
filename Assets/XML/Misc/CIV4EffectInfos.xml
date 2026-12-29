@@ -480,5 +480,13 @@
 			<Path>Art/Effects/settler_smoke/SettlerSmoke.nif</Path>
 			<bIsProjectile>0</bIsProjectile>
 		</EffectInfo>
+		<EffectInfo>
+			<Type>EFFECT_MENFOLK_FLAMES</Type>
+			<Description>Flames that flare up</Description>
+			<fScale>0.6</fScale>
+			<fUpdateRate>0.6</fUpdateRate>
+			<Path>Art/Effects/improvement_fire_foomp/fx_improvement_fire_foomp.nif</Path>
+			<bIsProjectile>0</bIsProjectile>
+		</EffectInfo>
 	</EffectInfos>
 </Civ4EffectInfos>

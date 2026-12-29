@@ -6254,4 +6254,129 @@
 		<Tag>TXT_KEY_WTP_WINS_VICTORY</Tag>
 		<English>[COLOR_HIGHLIGHT_TEXT]%s1_PlyrName[COLOR_REVERT] wins by %s2_VctryName Victory!!!!</English>
 	</TEXT>
+	<!-- words over the battlefield (CvBattleWords.py) -->
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_WOUNDED_1</Tag>
+		<English>"Water, for the love of God."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_WOUNDED_2</Tag>
+		<English>"Lie still, friend."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_WOUNDED_3</Tag>
+		<English>"Leave me. Mind the line."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_WOUNDED_4</Tag>
+		<English>"Is the surgeon near?"</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_LEADER_1</Tag>
+		<English>"Stand fast, men!"</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_LEADER_2</Tag>
+		<English>"Not a shot before my word."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_LEADER_3</Tag>
+		<English>"Look to your left!"</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_GUNS_1</Tag>
+		<English>"More powder here!"</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_GUNS_2</Tag>
+		<English>"Close the ranks!"</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_GUNS_3</Tag>
+		<English>"Keep your powder dry."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_GUNS_4</Tag>
+		<English>"Load, and wait."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_CANNONS_1</Tag>
+		<English>"More shot, and quickly!"</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_CANNONS_2</Tag>
+		<English>"The guns are ready."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_HORSES_1</Tag>
+		<English>"Hold the horses!"</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_HORSES_2</Tag>
+		<English>The horses are uneasy.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_BLADES_1</Tag>
+		<English>"Shoulder to shoulder!"</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_BLADES_2</Tag>
+		<English>"Let them come."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_THEIR_WOUNDED_1</Tag>
+		<English>Groans carry from their ranks.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_THEIR_WOUNDED_2</Tag>
+		<English>They bear away their wounded.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_THEIR_WOUNDED_3</Tag>
+		<English>Their line grows thin.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_THEM_1</Tag>
+		<English>They are forming up.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_THEM_2</Tag>
+		<English>Orders are shouted among them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_THEM_3</Tag>
+		<English>They watch us.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_NATIVES_1</Tag>
+		<English>Their drums do not cease.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_NATIVES_2</Tag>
+		<English>A cry goes up among them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_OUR_DEAD_1</Tag>
+		<English>Here our men lie fallen.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_OUR_DEAD_2</Tag>
+		<English>"God rest them."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_THEIR_DEAD_1</Tag>
+		<English>Here their men lie fallen.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_THEIR_DEAD_2</Tag>
+		<English>None come for their dead.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_FIRE_1</Tag>
+		<English>The embers still glow.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_FIELD_FIRE_2</Tag>
+		<English>Smoke darkens the sky.</English>
+	</TEXT>
 </Civ4GameText>

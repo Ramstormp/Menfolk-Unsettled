@@ -4,10 +4,11 @@
 from CvPythonExtensions import *
 import random
 import time
+import CvBattleWords
 
 gc = CyGlobalContext()
 
-GUNS, CANNONS, HORSES, BLADES = range(4)
+GUNS, CANNONS, HORSES, BLADES, FIRE = range(5)
 MAX_PLACES = 12
 FIRST_PAUSE = 1.5 # seconds
 PAUSE = (2.5, 5.5)
@@ -19,9 +20,10 @@ SHOWS = {
 	CANNONS: (("EFFECT_MENFOLK_THICK_SMOKE", "EFFECT_MENFOLK_POWDER_SMOKE"), ("AS3D_MENFOLK_FAR_CANNON", "AS3D_MENFOLK_FAR_MUSKET"), 35),
 	HORSES: (("EFFECT_HORSEHOOFDUST", "EFFECT_MENFOLK_THIN_SMOKE"), ("AS3D_MENFOLK_FAR_HORSE",), 30),
 	BLADES: (("EFFECT_MENFOLK_THIN_SMOKE",), (), 0),
+	FIRE: (("EFFECT_MENFOLK_FLAMES", "EFFECT_MENFOLK_THICK_SMOKE"), (), 0),
 }
 
-g_places = {} # (x, y): [kind, game turn of the fight]
+g_places = {} # (x, y): [kind, game turn of the fight, who fell there (0 nobody known, 1 ours, 2 theirs)]
 g_iTurn = -1
 g_fNext = 0.0
 g_iPuffs = 0
@@ -41,6 +43,7 @@ def clear():
 	g_fNext = 0.0
 	g_iPuffs = 0
 	g_iTurn = -1
+	CvBattleWords.clear()
 
 def getKind(pUnit):
 	eCombat = pUnit.getUnitCombatType()
@@ -66,14 +69,33 @@ def onCombat(pWinner, pLoser):
 		key = (pPlot.getX(), pPlot.getY())
 		iKind = getKind(pUnit)
 		if g_places.has_key(key):
-			iKind = min(iKind, g_places[key][0])
-			if CANNONS in (getKind(pUnit), g_places[key][0]):
-				iKind = CANNONS
+			iOld = g_places[key][0]
+			for iFirst in (FIRE, CANNONS, GUNS, HORSES):
+				if iFirst in (iKind, iOld):
+					iKind = iFirst
+					break
 		elif len(g_places) >= MAX_PLACES:
 			continue
-		g_places[key] = [iKind, iTurn]
+		# cannon at a town: it burns
+		if pPlot.isCity() and CANNONS in (getKind(pWinner), getKind(pLoser)):
+			iKind = FIRE
+		iFallen = 0
+		if g_places.has_key(key):
+			iFallen = g_places[key][2]
+		if pUnit.getID() == pLoser.getID() and pUnit.getOwner() == pLoser.getOwner() and pUnit.getDamage() >= 100 and not pUnit.isBarbarian():
+			iFallen = 2 - (pUnit.getOwner() == gc.getGame().getActivePlayer())
+		g_places[key] = [iKind, iTurn, iFallen]
 	g_iPuffs = 0
 	g_fNext = time.clock() + FIRST_PAUSE
+	CvBattleWords.onCombat()
+
+# something is burned down (CvEventManager.onUnitPillage)
+def onPillage(pPlot, iImprovement):
+	global g_fNext
+	if iImprovement < 0 or not isOn() or not pPlot.isVisible(gc.getGame().getActiveTeam(), False):
+		return
+	g_places[(pPlot.getX(), pPlot.getY())] = [FIRE, gc.getGame().getGameTurn(), 0]
+	g_fNext = time.clock() + 0.5
 
 # do men of nations at war still stand close to each other here?
 def isContested(iX, iY):
@@ -101,12 +123,13 @@ def isContested(iX, iY):
 def forgetOld(iTurn):
 	for key in g_places.keys():
 		iAge = iTurn - g_places[key][1]
-		if iAge < 0 or iAge > 2 or (iAge > 0 and not isContested(key[0], key[1])):
+		if iAge < 0 or iAge > 2 or (iAge > 0 and g_places[key][0] != FIRE and not isContested(key[0], key[1])):
 			del g_places[key]
 
 # every frame (CvMainInterface.update)
 def update():
 	global g_fNext, g_iPuffs, g_iTurn
+	CvBattleWords.update(g_places, FIRE)
 	if len(g_places) == 0:
 		return
 	fNow = time.clock()

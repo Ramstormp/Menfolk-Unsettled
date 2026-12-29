@@ -514,6 +514,7 @@ class CvEventManager:
 	def onPreSave(self, argsList):
 		"called before a game is actually saved"
 		CvUtil.pyPrint('OnPreSave')
+		CvBattleSmoke.CvBattleWords.removeSign()
 
 	def onSaveGame(self, argsList):
 		"return the string to be saved - Must be a string"
@@ -801,6 +802,10 @@ class CvEventManager:
 	def onUnitPillage(self, argsList):
 		'Unit pillages a plot'
 		pUnit, iImprovement, iRoute, iOwner = argsList
+		try:
+			CvBattleSmoke.onPillage(pUnit.plot(), iImprovement)
+		except:
+			CvUtil.pyPrint("battle smoke: onPillage failed")
 		iPlotX = pUnit.getX()
 		iPlotY = pUnit.getY()
 		pPlot = CyMap().plot(iPlotX, iPlotY)
