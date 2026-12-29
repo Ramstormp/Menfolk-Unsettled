@@ -28,6 +28,8 @@
 #include "CvTownVisit.h" // Menfolk
 #include "CvRunaways.h" // Menfolk
 #include "CvBuriedTreasure.h" // Menfolk
+#include "CvTactics.h" // Menfolk
+#include "CvMorale.h" // Menfolk
 
 #define FOUND_RANGE				(10)
 
@@ -3218,16 +3220,27 @@ void CvUnitAI::AI_attackCityMove()
 
 	bool bHuntBarbs = false;
 
+	// Menfolk: smaller groups, which go to war side by side
+	if (GET_TEAM(getTeam()).getAtWarCount() > 0)
+	{
+		CvTactics::AI_splitGroup(*getGroup());
+	}
+	if (CvMorale::isBroken(*this) && AI_retreatToCity())
+	{
+		return;
+	}
+	const int iSoldiersNearby = getGroup()->getNumUnits() + AI_countFriends(2);
+
 	bool bReadyToAttack = false;
 	if( !bTurtle )
 	{
-		bReadyToAttack = ((getGroup()->getNumUnits() >= ((bHuntBarbs) ? 3 : AI_stackOfDoomExtra())));
+		bReadyToAttack = (iSoldiersNearby >= ((bHuntBarbs) ? 3 : AI_stackOfDoomExtra()));
 	}
 
 	if( isNative() )
 	{
 		bLandWar = true;
-		bReadyToAttack = (getGroup()->getNumUnits() >= 3);
+		bReadyToAttack = (iSoldiersNearby >= 3); // Menfolk
 	}
 
 	if( bReadyToAttack )
@@ -3297,10 +3310,17 @@ void CvUnitAI::AI_attackCityMove()
 		}
 
 		int iComparePostBombard = 0;
+		int iGroupAttackRatio = iAttackRatio; // Menfolk: what this group has to do of it
 		// AI gets a 1-tile sneak peak to compensate for lack of memory
 		if( iStepDistToTarget <= 2 || pTargetCity->isVisible(getTeam(),false) )
 		{
 			iComparePostBombard = getGroup()->AI_compareStacks(pTargetCity->plot(), true, true, true);
+			if (iStepDistToTarget <= 2) // Menfolk: together with the groups beside it
+			{
+				const int iOurs = iComparePostBombard;
+				iComparePostBombard += AI_compareFriends(*pTargetCity->plot(), iStepDistToTarget);
+				iGroupAttackRatio = iAttackRatio * iOurs / std::max(1, iComparePostBombard);
+			}
 
 			int iDefenseModifier = pTargetCity->getDefenseModifier();
 			int iBombardTurns = getGroup()->getBombardTurns(pTargetCity);
@@ -3357,7 +3377,7 @@ void CvUnitAI::AI_attackCityMove()
 					if (getGroup()->getNumUnits() > 1)
 					{
 						// BBAI TODO: What is right ratio?
-						if (AI_stackAttackCity(1, iAttackRatio, true))
+						if (AI_stackAttackCity(1, std::max(1, iGroupAttackRatio), true)) // Menfolk: was iAttackRatio
 						{
 							return;
 						}
@@ -3377,6 +3397,11 @@ void CvUnitAI::AI_attackCityMove()
 						}
 					}
 				}
+			}
+
+			if (AI_spreadOut()) // Menfolk
+			{
+				return;
 			}
 
 			if( iComparePostBombard < iAttackRatio )
@@ -3424,6 +3449,11 @@ void CvUnitAI::AI_attackCityMove()
 	}
 
 	if (AI_groupMergeRange(UNITAI_OFFENSIVE, 2, true, true, bIgnoreFaster))
+	{
+		return;
+	}
+
+	if (AI_spreadOut()) // Menfolk
 	{
 		return;
 	}
@@ -12135,6 +12165,8 @@ bool CvUnitAI::AI_omniGroup(UnitAITypes eUnitAI, int iMaxGroup, int iMaxOwnUnitA
 				kOwner.AI_unitTargetMissionAIs_(pLoopUnit, MISSIONAI_GROUP, getGroup()) <=
 				iMaxGroup + (bStackOfDoom ? AI_stackOfDoomExtra() : 0))
 			&&
+			CvTactics::AI_canJoin(*this, *pLoopGroup, bMergeGroups) // Menfolk: room on the plot, and tactics that go together
+			&&
 			(pLoopGroup->AI_getMissionAIType() != MISSIONAI_GUARD_CITY ||
 				!pLoopGroup->getPlot().isCity() ||
 				pLoopGroup->getPlot().plotCount(PUF_isMissionAIType, MISSIONAI_GUARD_CITY, -1, getOwner()) >
@@ -15934,6 +15966,10 @@ bool CvUnitAI::AI_goToTargetCity(int iFlags, int iMaxPathTurns, CvCity* pTargetC
 								{
 									iValue += 50;
 								}
+
+								// Menfolk: from several sides rather than all from one plot
+								iValue += 5 * CvTactics::AI_getPosition(*this, *pAdjacentPlot, *pTargetCity->plot());
+								iValue -= 5 * CvTactics::getCrowdPenalty(CvTactics::getExcess(*pAdjacentPlot, GET_PLAYER(getOwnerINLINE()), CvTactics::getCrowd(*getGroup()), getGroup()));
 
 								iValue = std::max(1, iValue);
 
@@ -22659,6 +22695,94 @@ int CvUnitAI::AI_stackOfDoomExtra()
 
 	return (bReady ? iStackOfDoom : 3);
 	// TAC - AI Attack City - koma13 - END
+}
+
+// Menfolk: the heads of other groups that go on the attack, on the plots around
+static void getFriends(const CvUnit& kUnit, const CvPlot& kPlot, int iRange, std::vector<CvUnit*>& apHeads)
+{
+	if (CvTactics::getCrowdLimit(GET_PLAYER(kUnit.getOwnerINLINE())) == 0) // (one big group, as before)
+	{
+		return;
+	}
+	for (int iDX = -iRange; iDX <= iRange; ++iDX)
+	{
+		for (int iDY = -iRange; iDY <= iRange; ++iDY)
+		{
+			const CvPlot* pLoopPlot = plotXY(kPlot.getX_INLINE(), kPlot.getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot->isWater() || pLoopPlot->getNumUnits() == 0)
+			{
+				continue;
+			}
+			CLLNode<IDInfo>* pNode = pLoopPlot->headUnitNode();
+			while (pNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+				pNode = pLoopPlot->nextUnitNode(pNode);
+				if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == kUnit.getOwnerINLINE() && pLoopUnit->isGroupHead() && !pLoopUnit->isCargo()
+					&& pLoopUnit->getGroup() != kUnit.getGroup() && pLoopUnit->AI_getUnitAIType() == UNITAI_OFFENSIVE)
+				{
+					apHeads.push_back(pLoopUnit);
+				}
+			}
+		}
+	}
+}
+
+int CvUnitAI::AI_countFriends(int iRange) const
+{
+	std::vector<CvUnit*> apHeads;
+	getFriends(*this, *plot(), iRange, apHeads);
+	int iCount = 0;
+	for (uint i = 0; i < apHeads.size(); ++i)
+	{
+		iCount += apHeads[i]->getGroup()->getNumUnits();
+	}
+	return iCount;
+}
+
+int CvUnitAI::AI_compareFriends(const CvPlot& kTarget, int iRange) const
+{
+	std::vector<CvUnit*> apHeads;
+	getFriends(*this, kTarget, iRange, apHeads);
+	int iSum = 0;
+	for (uint i = 0; i < apHeads.size(); ++i)
+	{
+		iSum += apHeads[i]->getGroup()->AI_compareStacks(&kTarget, true, true, true);
+	}
+	return iSum;
+}
+
+// Only with an enemy close by, and only to the next plot: it has to be quick
+bool CvUnitAI::AI_spreadOut()
+{
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (CvTactics::getExcess(*plot(), kOwner) == 0 || CvTactics::getCrowd(*plot(), getTeam(), getGroup()) == 0 || !kOwner.AI_getPlotDanger(plot(), 2, false, true))
+	{
+		return false;
+	}
+	CvPlot* pBestPlot = NULL;
+	int iBestValue = CvTactics::AI_getPlotValue(*getGroup(), *plot()) + 5;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; ++iI)
+	{
+		CvPlot* pLoopPlot = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iI);
+		if (pLoopPlot == NULL || pLoopPlot->isWater() || !AI_plotValid(pLoopPlot) || pLoopPlot->isVisibleEnemyUnit(this) || (pLoopPlot->isCity(true) && pLoopPlot->getTeam() != getTeam()))
+		{
+			continue;
+		}
+		const int iValue = CvTactics::AI_getPlotValue(*getGroup(), *pLoopPlot);
+		int iPathTurns = 0;
+		if (iValue > iBestValue && generatePath(pLoopPlot, 0, true, &iPathTurns, 1))
+		{
+			iBestValue = iValue;
+			pBestPlot = pLoopPlot;
+		}
+	}
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	return true;
 }
 
 bool CvUnitAI::AI_stackAttackCity(int iRange, int iPowerThreshold, bool bFollow)

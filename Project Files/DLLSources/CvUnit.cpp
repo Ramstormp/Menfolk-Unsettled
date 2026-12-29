@@ -44,6 +44,7 @@
 #include "CvFieldMap.h" // Menfolk
 #include "CvUnitCycle.h" // Menfolk
 #include "CvTactics.h" // Menfolk
+#include "CvMorale.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
 #include "CvChurchNames.h" // Menfolk
 #include "CvOutpost.h" // Menfolk
@@ -519,6 +520,8 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 	CvHeritage::inherit(*this, *pUnit); // Menfolk
 	CvFieldMap::inherit(*this, *pUnit); // Menfolk
 	setCharacter(pUnit->getCharacter()); // Menfolk
+	setMorale(pUnit->getMorale()); // Menfolk
+	setCourage(pUnit->getCourage()); // Menfolk
 	setCalling(pUnit->getCalling()); // Menfolk
 	// Menfolk: No Losing Your Roots: who learns a trade stays who he is. It was written into the unit info, that is to everybody of that trade
 	if (getUnitInfo().getEthnicity() == ETHNICITY_EUROPEAN && pUnit->getEthnicity() != NO_ETHNICITY)
@@ -1447,6 +1450,7 @@ void CvUnit::doTurn()
 	}
 
 	CvTactics::doTurn(*this); // Menfolk
+	CvMorale::doTurn(*this); // Menfolk
 
 	// Menfolk: goods spoil on a ship that is at sea at the end of the turn
 	if (getDomainType() == DOMAIN_SEA && isOnMap_() && hasCargo() && plot()->isWater() && !plot()->isCity())
@@ -1522,6 +1526,10 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 	CombatDetails cdDefenderDetails;
 	m_iBattleHealth = currHitPoints() * 100 / std::max(1, maxHitPoints()); // Menfolk
 	pDefender->m_iBattleHealth = pDefender->currHitPoints() * 100 / std::max(1, pDefender->maxHitPoints()); // Menfolk
+
+	m_bFallenBack = false; // Menfolk
+	pDefender->m_bFallenBack = false; // Menfolk
+	CvTactics::beforeCombat(*this, *pDefender); // Menfolk
 
 	// Menfolk: tactics: the pistols of the attacker
 	const int iShotDamage = CvTactics::getShotDamage(*this, *pDefender);
@@ -2634,10 +2642,13 @@ void CvUnit::updateCombat(bool bQuick)
 			}
 			// PatchMod: Achievements END
 
-			szBuffer = gDLL->getText(pDefender->getDomainType() == DOMAIN_SEA ? "TXT_KEY_MENFOLK_SHIP_SLIPPED_AWAY" : "TXT_KEY_MISC_YOU_UNIT_ESCAPED", getNameOrProfessionKey(), pDefender->getNameOrProfessionKey());
-			gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, COLOR_WHITE, pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			if (!pDefender->hasFallenBack()) // Menfolk: CvTactics has told it already
+			{
+				szBuffer = gDLL->getText(pDefender->getDomainType() == DOMAIN_SEA ? "TXT_KEY_MENFOLK_SHIP_SLIPPED_AWAY" : "TXT_KEY_MISC_YOU_UNIT_ESCAPED", getNameOrProfessionKey(), pDefender->getNameOrProfessionKey());
+				gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, COLOR_WHITE, pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			}
 			CvCity* pCity = pDefender->plot()->getPlotCity();
-			if (pCity != NULL)
+			if (pCity != NULL && !pDefender->hasFallenBack()) // Menfolk: the same
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_ESCAPED", pDefender->getNameOrProfessionKey(), getNameOrProfessionKey(), pCity->getNameKey());
 				gDLL->UI().addPlayerMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, COLOR_GREEN, pCity->getX_INLINE(), pCity->getY_INLINE());
@@ -2723,10 +2734,14 @@ void CvUnit::updateCombat(bool bQuick)
 				// R&R, ray, Natives raiding party - END
 
 				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_ESCAPED", getNameOrProfessionKey(), pDefender->getNameOrProfessionKey(), pCity->getNameKey());
+				if (!hasFallenBack()) // Menfolk: the same
 				gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, COLOR_GREEN, pCity->getX_INLINE(), pCity->getY_INLINE());
 			}
-			szBuffer = gDLL->getText(getDomainType() == DOMAIN_SEA ? "TXT_KEY_MENFOLK_SHIP_SLIPPED_AWAY" : "TXT_KEY_MISC_YOU_UNIT_ESCAPED", pDefender->getNameOrProfessionKey(), getNameOrProfessionKey());
-			gDLL->UI().addPlayerMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, COLOR_WHITE, pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			if (!hasFallenBack()) // Menfolk: CvTactics has told it already
+			{
+				szBuffer = gDLL->getText(getDomainType() == DOMAIN_SEA ? "TXT_KEY_MENFOLK_SHIP_SLIPPED_AWAY" : "TXT_KEY_MISC_YOU_UNIT_ESCAPED", pDefender->getNameOrProfessionKey(), getNameOrProfessionKey());
+				gDLL->UI().addPlayerMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, COLOR_WHITE, pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			}
 
 			// WTP, ray, fix for Human Unit not stopping automation after attacked - START
 			// in this case the defender is alive and had won the battle
@@ -3673,6 +3688,7 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 	case COMMAND_TACTIC_HORSE_ARTILLERY:
 	case COMMAND_TACTIC_HALF_MOON:
 	case COMMAND_TACTIC_HORSE_RAID:
+	case COMMAND_TACTIC_WAR_CRY:
 		return CvTactics::canChoose(*this, CvTactics::getCommandTactic(eCommand), bTestVisible);
 
 	case COMMAND_OVERHAUL: // Menfolk
@@ -4298,6 +4314,7 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 		case COMMAND_TACTIC_HORSE_ARTILLERY:
 		case COMMAND_TACTIC_HALF_MOON:
 		case COMMAND_TACTIC_HORSE_RAID:
+		case COMMAND_TACTIC_WAR_CRY:
 			CvTactics::choose(*this, CvTactics::getCommandTactic(eCommand));
 			break;
 
@@ -15565,7 +15582,7 @@ void CvUnit::setCombatUnit(CvUnit* pCombatUnit, bool bAttacking)
 			CvPlot* pPlot = getPostCombatPlot();
 			if (pPlot != plot())
 			{
-				if (pPlot->isFriendlyCity(*this, true) || (getDomainType() == DOMAIN_SEA && pPlot->isWater() && canMoveInto(*pPlot)))
+				if (pPlot->isFriendlyCity(*this, true) || (pPlot->isWater() == (getDomainType() == DOMAIN_SEA) && canMoveInto(*pPlot))) // Menfolk: also on land, see CvMorale::fallBack
 				{
 					jumpTo(pPlot);
 					finishMoves();
@@ -16926,8 +16943,10 @@ void CvUnit::getDefenderCombatValues(CvUnit& kDefender, const CvPlot* pPlot, int
 	iTheirOdds = ((GLOBAL_DEFINE_COMBAT_DIE_SIDES * iTheirStrength) / (iOurStrength + iTheirStrength));
 	int iStrengthFactor = ((iOurFirepower + iTheirFirepower + 1) / 2);
 
-	iOurDamage = std::max(1, ((GLOBAL_DEFINE_COMBAT_DAMAGE * (iTheirFirepower + iStrengthFactor)) / (iOurFirepower + iStrengthFactor)));
-	iTheirDamage = std::max(1, ((GLOBAL_DEFINE_COMBAT_DAMAGE * (iOurFirepower + iStrengthFactor)) / (iTheirFirepower + iStrengthFactor)));
+	// Menfolk: soldiers hurt each other less in one fight, so that a battle takes several turns
+	const int iPercent = CvMorale::getDamagePercent(*this, kDefender);
+	iOurDamage = static_cast<int>(std::max<__int64>(1, static_cast<__int64>(GLOBAL_DEFINE_COMBAT_DAMAGE) * iPercent * (iTheirFirepower + iStrengthFactor) / (100 * static_cast<__int64>(iOurFirepower + iStrengthFactor))));
+	iTheirDamage = static_cast<int>(std::max<__int64>(1, static_cast<__int64>(GLOBAL_DEFINE_COMBAT_DAMAGE) * iPercent * (iOurFirepower + iStrengthFactor) / (100 * static_cast<__int64>(iTheirFirepower + iStrengthFactor))));
 }
 
 int CvUnit::getTriggerValue(EventTriggerTypes eTrigger, const CvPlot* pPlot, bool bCheckPlot) const

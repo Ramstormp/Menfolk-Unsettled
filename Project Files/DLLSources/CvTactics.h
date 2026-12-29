@@ -1,6 +1,7 @@
 #pragma once
 
 class CvPlayer;
+class CvSelectionGroup;
 class CvUnit;
 
 // Menfolk: tactics, a kind of fortifying for land units at war. An idea of Ramstormp's; this replaces the tactic promotions.
@@ -15,6 +16,8 @@ class CvUnit;
 //   strong points, and all of its weak ones.
 // - Some tactics are follow-ups (From): they grow out of certain phases of another one, and keep all but one of the phases it has gathered.
 //   They do not make the tactics obsolete which they come from.
+// - Room on a plot: too many soldiers on one plot are in each other's way, except in cities and forts. The more tactics a nation has, the more it can
+//   handle. And some tactics help each other on the same plot, others hinder each other (Pair).
 // All of them are in Assets/XML/Units/Tactics.xml, with every number. The command COMMAND_TACTIC_X belongs to TACTIC_X.
 class CvTactics
 {
@@ -23,6 +26,8 @@ public:
 	static const int PHASES = 5;
 
 	static bool isActive();
+	static bool isCover(const CvPlot* pPlot);
+	static bool isSecret(const CvUnit& kUnit); // an ambush nobody knows of: who has fought is seen
 	static bool canHave(const CvUnit& kUnit, int iTactic); // the kind of unit
 	static bool canChoose(const CvUnit& kUnit, int iTactic, bool bVisible = false); // bVisible: also a follow-up whose moment has not come
 	static void choose(CvUnit& kUnit, int iTactic);
@@ -39,10 +44,27 @@ public:
 	static int getVolleyDamage(const CvUnit& kDefender, const CvUnit& kAttacker);
 	static int getShotDamage(const CvUnit& kAttacker, const CvUnit& kDefender); // before the fight, to the defender
 	static int getEscapeChance(const CvUnit& kAttacker, const CvUnit& kDefender);
+	static void beforeCombat(const CvUnit& kAttacker, const CvUnit& kDefender); // remembers what afterCombat has to tell
 	static void afterCombat(CvUnit& kAttacker, CvUnit& kDefender);
+
+	static int getCrowdLimit(const CvPlayer& kPlayer); // so many soldiers have room on a plot (0: any number)
+	static int getCrowd(const CvPlot& kPlot, TeamTypes eTeam, const CvSelectionGroup* pWithout = NULL); // artillery counts for more
+	static int getCrowd(const CvSelectionGroup& kGroup);
+	static int getExcess(const CvPlot& kPlot, const CvPlayer& kPlayer, int iMore = 0, const CvSelectionGroup* pWithout = NULL); // those without room
+	static int getCrowdPenalty(int iExcess); // percent
+	static int getRoom(const CvPlot& kPlot, TeamTypes eTeam); // for so many more, because of the tactics there (iRoom)
+	static int getPairModifier(const CvUnit& kUnit); // percent, from the tactics of those who share its plot
+	static int getFormation(const CvUnit& kUnit); // percent, from those who share its plot
+	static int getFlankModifier(const CvUnit& kAttacker, const CvUnit& kDefender); // percent: foot soldiers hold the enemy, others come from the side
+	static int getScreenModifier(const CvUnit& kUnit, const CvUnit& kEnemy); // percent: artillery behind foot soldiers
+	static int AI_getPosition(const CvUnit& kUnit, const CvPlot& kPlot, const CvPlot& kTarget); // the same, before it is there
+	static bool AI_canJoin(const CvUnit& kUnit, const CvSelectionGroup& kGroup, bool bWholeGroup);
+	static void AI_splitGroup(CvSelectionGroup& kGroup); // those without room and those who hinder the others go on their own
+	static int AI_getPlotValue(const CvSelectionGroup& kGroup, const CvPlot& kPlot);
 
 	static void appendPaneHelp(CvWStringBuffer& szBuffer); // of the selected units
 	static void appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit);
+	static void appendListHelp(CvWStringBuffer& szBuffer, const std::vector<const CvUnit*>& apUnits); // units of one kind on a plot, in short
 	static void appendCombatHelp(CvWStringBuffer& szBuffer, const CvUnit& kAttacker, const CvUnit& kDefender);
 	static void appendCommandHelp(CvWStringBuffer& szBuffer, CommandTypes eCommand);
 	static void appendFatherHelp(CvWStringBuffer& szBuffer, FatherTypes eFather);
@@ -59,6 +81,8 @@ private:
 	static bool isOutmaneuvering(const CvUnit& kUnit, const CvUnit& kEnemy); // (it has to be formed: from phase 2)
 	static int getStrength(const CvUnit& kUnit, const CvUnit& kEnemy); // percent of its strong points
 	static int getTrap(const CvUnit& kUnit);
+	static int getPairs(int iTactic, const std::vector<int>& aiOthers); // percent, from other tactics on the plot
+	static bool hasRoom(const CvUnit& kUnit); // behind the trenches of the others
 	static int getAttackModifier(const CvUnit& kAttacker, const CvUnit& kDefender);
 
 	static bool isForPlayer(const CvPlayer& kPlayer, int iTactic);
@@ -69,7 +93,6 @@ private:
 	static void learn(CvPlayer& kPlayer, int iTactic, bool bInvented);
 	static void addExperience(const CvUnit& kUnit, const CvUnit& kEnemy);
 
-	static bool isCover(const CvPlot* pPlot);
 	static int AI_getBest(const CvUnit& kUnit, bool bFollowUps = false); // bFollowUps: only the present one or what grows out of it now
 	static int AI_getValue(const CvUnit& kUnit, int iTactic, const int* aiEnemies, const std::vector<int>& aiEnemyTactics);
 	static void ambush(CvUnit& kAmbusher, CvUnit& kTarget);

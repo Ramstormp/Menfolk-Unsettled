@@ -823,6 +823,13 @@ public:
 	void setHeritage(int iHeritage) { m_iHeritage = iHeritage; }
 	int getCharacter() const { return m_iCharacter; } // Menfolk: CvHeritage::CharacterTypes
 	void setCharacter(int iCharacter) { m_iCharacter = iCharacter; }
+	int getMorale() const { return m_iMorale; } // Menfolk: see CvMorale
+	void setMorale(int iMorale) { m_iMorale = iMorale; }
+	int getCourage() const { return m_iCourage; }
+	void setCourage(int iCourage) { m_iCourage = iCourage; }
+	int getBattleHealth() const { return m_iBattleHealth; } // Menfolk
+	bool hasFallenBack() const { return m_bFallenBack; } // Menfolk: in the battle just fought, see CvMorale
+	void setFallenBack(bool bFallenBack) { m_bFallenBack = bFallenBack; }
 	int getCalling() const { return m_iCalling; } // Menfolk: turns, see CvTownVisit
 	void setCalling(int iTurns) { m_iCalling = iTurns; }
 	int getRunawayFrom() const { return m_iRunawayFrom; } // Menfolk: player + 1, 0 if it is no runaway, see CvRunaways
@@ -1048,6 +1055,9 @@ protected:
 	int m_iTactic; // Menfolk: CvTactics::TacticTypes
 	int m_iTacticPhase; // Menfolk
 	bool m_bMoored; // Menfolk: at anchor off a village, yet awake and ready for orders; over as soon as she moves
+	int m_iMorale; // Menfolk: 0 to 100, see CvMorale
+	int m_iCourage; // Menfolk: CvMorale::CourageTypes
+	bool m_bFallenBack; // Menfolk (not saved)
 	int m_iBattleHealth; // Menfolk: percent, as the battle now fought began (not saved)
 	bool m_bMarched; // Menfolk: has changed its plot this turn (hasMoved() is also true while movement points are owed from the last one)
 	int m_iHullWear; // Menfolk: tenths of a percent

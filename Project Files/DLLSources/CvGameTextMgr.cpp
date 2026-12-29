@@ -1947,6 +1947,7 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPl
 	// Menfolk: units that differ in what they are or do get a line of their own, own ones that are alone in it with all details
 	std::vector<CvUnit*> apFirst;
 	std::vector<int> aiCount;
+	std::vector<std::vector<const CvUnit*> > aapMembers;
 	for (size_t i = 0; i < apVisible.size(); ++i)
 	{
 		CvUnit* pUnit = apVisible[i];
@@ -1968,8 +1969,10 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPl
 		{
 			apFirst.push_back(pUnit);
 			aiCount.push_back(0);
+			aapMembers.push_back(std::vector<const CvUnit*>());
 		}
 		++aiCount[iGroup];
+		aapMembers[iGroup].push_back(pUnit);
 	}
 
 	for (size_t i = 0; i < apFirst.size(); ++i)
@@ -2010,6 +2013,7 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, const CvPlot* pPl
 				GET_PLAYER(ePlayer).getPlayerTextColorB(), GET_PLAYER(ePlayer).getPlayerTextColorA(),
 				GET_PLAYER(ePlayer).getName()));
 		}
+		CvTactics::appendListHelp(szString, aapMembers[i]); // wounds, tactics, morale
 	}
 }
 

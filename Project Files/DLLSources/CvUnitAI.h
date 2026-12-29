@@ -529,6 +529,9 @@ protected:
 	int AI_finalOddsThreshold(CvPlot* pPlot, int iOddsThreshold);
 
 	int AI_stackOfDoomExtra();
+	int AI_countFriends(int iRange) const; // Menfolk: soldiers of other groups nearby who also go on the attack
+	int AI_compareFriends(const CvPlot& kTarget, int iRange) const; // Menfolk: what they add to AI_compareStacks
+	bool AI_spreadOut(); // Menfolk: away from a crowded plot
 
 	bool AI_stackAttackCity(int iRange, int iPowerThreshold, bool bFollow = true);
 	bool AI_moveIntoCity(int iRange);

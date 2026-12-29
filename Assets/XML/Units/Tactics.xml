@@ -29,6 +29,9 @@
 		<iVolley>       health an attacker loses before the fight (half for cavalry, nothing for artillery)
 		<iShot>         health the enemy loses before this unit attacks
 		<iEscape>       chance to get away when its attack fails
+		<iFlank>        strength when it attacks while our foot soldiers hold the enemy from another plot (percent), on top of the rule iFlank
+		<iWarCry>       morale that enemies next to it lose when the phase begins, each of them once a turn (0 to 100, see CvMorale)
+		<iRoom>         so many more have room on its plot (the most of those there)
 		<iTrap>         health an enemy loses who comes to a plot next to it
 		<bReload>       1: back to the first phase after its volley
 		<bShare>        1: its defense protects everybody on the plot
@@ -56,7 +59,82 @@
 		<iChancePerExperience>6</iChancePerExperience>
 		<iMostFromExperience>300</iMostFromExperience>
 		<iSpread>60</iSpread>
+		<!-- so many soldiers have room on a plot: with none of the newer tactics (0: any number, no crowding at all), and with all of them -->
+		<iCrowdStart>3</iCrowdStart>
+		<iCrowdMost>6</iCrowdMost>
+		<!-- artillery counts for so many -->
+		<iCrowdArtillery>2</iCrowdArtillery>
+		<!-- strength everybody on the plot loses for each one too many, and the most (percent). Not in cities and forts -->
+		<iCrowdPenalty>8</iCrowdPenalty>
+		<iCrowdMostPenalty>40</iCrowdMostPenalty>
+		<!-- the most a unit gains or loses from the pairs below (percent) -->
+		<iMostPairs>25</iMostPairs>
+		<!-- strength of cavalry that attacks while foot soldiers of ours stand next to the enemy on another plot, and of artillery with foot soldiers
+		     on a plot beside it which is also next to the enemy (percent). Both from this phase on -->
+		<iFlank>15</iFlank>
+		<iScreen>15</iScreen>
+		<iFlankPhase>3</iFlankPhase>
 	</Rules>
+	<!-- Tactics on the same plot: what both of them gain or lose (percent), each other tactic counting once. Attacking and defending.
+	     The computer does not put two that hinder each other into one group -->
+	<Pairs>
+		<!-- pikes keep the horses away from the shot -->
+		<Pair>TACTIC_PIKE_BLOCK, TACTIC_SHOT_VOLLEY: 15</Pair>
+		<Pair>TACTIC_PIKE_BLOCK, TACTIC_VOLLEY: 15</Pair>
+		<Pair>TACTIC_PIKE_BLOCK, TACTIC_SWEDISH_SALVO: 10</Pair>
+		<!-- guns among the foot -->
+		<Pair>TACTIC_REGIMENTAL_GUNS, TACTIC_VOLLEY: 10</Pair>
+		<Pair>TACTIC_REGIMENTAL_GUNS, TACTIC_SWEDISH_SALVO: 15</Pair>
+		<Pair>TACTIC_REGIMENTAL_GUNS, TACTIC_PLATOON_FIRE: 10</Pair>
+		<Pair>TACTIC_REGIMENTAL_GUNS, TACTIC_SQUARE: 10</Pair>
+		<Pair>TACTIC_HORSE_ARTILLERY, TACTIC_SQUARE: 10</Pair>
+		<Pair>TACTIC_HORSE_ARTILLERY, TACTIC_PLATOON_FIRE: 10</Pair>
+		<Pair>TACTIC_HORSE_ARTILLERY, TACTIC_OPEN_ORDER: 10</Pair>
+		<!-- somebody has to guard the batteries -->
+		<Pair>TACTIC_DIG_IN, TACTIC_SIEGE_BATTERY: 10</Pair>
+		<Pair>TACTIC_DIG_IN, TACTIC_PARALLELS: 15</Pair>
+		<!-- horses need room -->
+		<Pair>TACTIC_LANCE, TACTIC_PIKE_BLOCK: -10</Pair>
+		<Pair>TACTIC_LANCE, TACTIC_SQUARE: -10</Pair>
+		<Pair>TACTIC_LANCE, TACTIC_DIG_IN: -10</Pair>
+		<Pair>TACTIC_LANCE, TACTIC_SIEGE_BATTERY: -10</Pair>
+		<Pair>TACTIC_LANCE, TACTIC_PARALLELS: -10</Pair>
+		<Pair>TACTIC_CARACOLE, TACTIC_PIKE_BLOCK: -10</Pair>
+		<Pair>TACTIC_CARACOLE, TACTIC_SQUARE: -10</Pair>
+		<Pair>TACTIC_CARACOLE, TACTIC_DIG_IN: -10</Pair>
+		<Pair>TACTIC_CARACOLE, TACTIC_SIEGE_BATTERY: -10</Pair>
+		<Pair>TACTIC_CARACOLE, TACTIC_PARALLELS: -10</Pair>
+		<Pair>TACTIC_CUIRASSIER, TACTIC_PIKE_BLOCK: -10</Pair>
+		<Pair>TACTIC_CUIRASSIER, TACTIC_SQUARE: -10</Pair>
+		<Pair>TACTIC_CUIRASSIER, TACTIC_DIG_IN: -10</Pair>
+		<Pair>TACTIC_CUIRASSIER, TACTIC_SIEGE_BATTERY: -10</Pair>
+		<Pair>TACTIC_CUIRASSIER, TACTIC_PARALLELS: -10</Pair>
+		<Pair>TACTIC_HUSSAR, TACTIC_PIKE_BLOCK: -10</Pair>
+		<Pair>TACTIC_HUSSAR, TACTIC_SQUARE: -10</Pair>
+		<Pair>TACTIC_HUSSAR, TACTIC_DIG_IN: -10</Pair>
+		<Pair>TACTIC_HUSSAR, TACTIC_SIEGE_BATTERY: -10</Pair>
+		<Pair>TACTIC_HUSSAR, TACTIC_PARALLELS: -10</Pair>
+		<Pair>TACTIC_DEEP_COLUMN, TACTIC_PIKE_BLOCK: -10</Pair>
+		<Pair>TACTIC_DEEP_COLUMN, TACTIC_SQUARE: -10</Pair>
+		<Pair>TACTIC_DEEP_COLUMN, TACTIC_DIG_IN: -10</Pair>
+		<Pair>TACTIC_DEEP_COLUMN, TACTIC_SIEGE_BATTERY: -10</Pair>
+		<Pair>TACTIC_DEEP_COLUMN, TACTIC_PARALLELS: -10</Pair>
+		<Pair>TACTIC_HORSE_RAID, TACTIC_HALF_MOON: -10</Pair>
+		<!-- nobody hides beside drums and guns -->
+		<Pair>TACTIC_RANGER, TACTIC_PLATOON_FIRE: -10</Pair>
+		<Pair>TACTIC_RANGER, TACTIC_GA_PA: -10</Pair>
+		<Pair>TACTIC_RANGER, TACTIC_SQUARE: -10</Pair>
+		<Pair>TACTIC_RANGER, TACTIC_SIEGE_BATTERY: -10</Pair>
+		<Pair>TACTIC_RANGER, TACTIC_REGIMENTAL_GUNS: -10</Pair>
+		<Pair>TACTIC_RANGER, TACTIC_HORSE_ARTILLERY: -10</Pair>
+		<Pair>TACTIC_AMBUSH, TACTIC_PIKE_BLOCK: -10</Pair>
+		<Pair>TACTIC_AMBUSH, TACTIC_SIEGE_BATTERY: -10</Pair>
+		<Pair>TACTIC_AMBUSH, TACTIC_REGIMENTAL_GUNS: -10</Pair>
+		<!-- loose and close order get in each other's way -->
+		<Pair>TACTIC_OPEN_ORDER, TACTIC_SQUARE: -10</Pair>
+		<Pair>TACTIC_OPEN_ORDER, TACTIC_GA_PA: -10</Pair>
+		<Pair>TACTIC_DIG_IN, TACTIC_GA_PA: -10</Pair>
+	</Pairs>
 	<Tactic>
 		<Type>TACTIC_DIG_IN</Type>
 		<iYear>0</iYear>
@@ -83,8 +161,8 @@
 		<iMarchPhases>1</iMarchPhases>
 		<iMovedPhase>3</iMovedPhase>
 		<iLoopPhase>5</iLoopPhase>
-		<Phase><Name>FORM_UP</Name><iCavalry>15</iCavalry></Phase>
-		<Phase><Name>CLOSE_SQUARE</Name><iCavalry>70</iCavalry><iFoot>-10</iFoot><iArtillery>-30</iArtillery></Phase>
+		<Phase><Name>FORM_UP</Name><iCavalry>15</iCavalry><iRoom>2</iRoom></Phase>
+		<Phase><Name>CLOSE_SQUARE</Name><iCavalry>70</iCavalry><iFoot>-10</iFoot><iArtillery>-30</iArtillery><iRoom>2</iRoom></Phase>
 		<Phase><Name>FRONT_KNEELS</Name><iCavalry>70</iCavalry><iFoot>-10</iFoot><iArtillery>-30</iArtillery><iVolley>20</iVolley><bVolleyCavalry>1</bVolleyCavalry></Phase>
 		<Phase><Name>SKIRMISHERS_OUT</Name><iCavalry>40</iCavalry><iFoot>10</iFoot><iArtillery>-10</iArtillery></Phase>
 		<Phase><Name>MARCHING_SQUARE</Name><iCavalry>50</iCavalry><iArtillery>-20</iArtillery><iVolley>15</iVolley><bVolleyCavalry>1</bVolleyCavalry></Phase>
@@ -137,8 +215,8 @@
 		<Phase><Name>TROT</Name><iEscape>20</iEscape></Phase>
 		<Phase><Name>FIRST_PISTOL</Name><iFoot>-10</iFoot><iShot>12</iShot><iEscape>20</iEscape></Phase>
 		<Phase><Name>WHEEL_AWAY</Name><iFoot>-15</iFoot><iEscape>75</iEscape></Phase>
-		<Phase><Name>SECOND_PISTOL</Name><iFoot>-10</iFoot><iShot>20</iShot></Phase>
-		<Phase><Name>SWORDS</Name><iFoot>-15</iFoot><iAttack>25</iAttack></Phase>
+		<Phase><Name>SECOND_PISTOL</Name><iFoot>-10</iFoot><iShot>20</iShot><iFlank>5</iFlank></Phase>
+		<Phase><Name>SWORDS</Name><iFoot>-15</iFoot><iAttack>25</iAttack><iFlank>5</iFlank></Phase>
 	</Tactic>
 	<Tactic>
 		<Type>TACTIC_PIKE_BLOCK</Type>
@@ -150,8 +228,8 @@
 		<Outmaneuvers>TACTIC_LANCE, TACTIC_HORSE_RAID</Outmaneuvers>
 		<iMarchPhases>1</iMarchPhases>
 		<iLoopPhase>5</iLoopPhase>
-		<Phase><Name>FORM_UP</Name><iCavalry>10</iCavalry></Phase>
-		<Phase><Name>LOWER_PIKES</Name><iCavalry>50</iCavalry><iArtillery>-10</iArtillery></Phase>
+		<Phase><Name>FORM_UP</Name><iCavalry>10</iCavalry><iRoom>2</iRoom></Phase>
+		<Phase><Name>LOWER_PIKES</Name><iCavalry>50</iCavalry><iArtillery>-10</iArtillery><iRoom>2</iRoom></Phase>
 		<Phase><Name>HEDGEHOG</Name><iCavalry>80</iCavalry><iFoot>-15</iFoot><iArtillery>-30</iArtillery></Phase>
 		<Phase><Name>SHOT_STEPS_OUT</Name><iCavalry>30</iCavalry><iFoot>10</iFoot><iArtillery>-10</iArtillery><iVolley>10</iVolley></Phase>
 		<Phase><Name>PUSH_OF_PIKE</Name><iCavalry>30</iCavalry><iArtillery>-20</iArtillery><iAttack>30</iAttack></Phase>
@@ -197,7 +275,7 @@
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
 		<ReplacedBy>TACTIC_PLATOON_FIRE</ReplacedBy>
-		<Outmaneuvers>TACTIC_CUIRASSIER</Outmaneuvers>
+		<Outmaneuvers>TACTIC_CUIRASSIER, TACTIC_WAR_CRY</Outmaneuvers>
 		<Inspiration>CIVILIZATION_FRANCE:50, FATHER_OTTO_FRIEDRICH_VON_DER_GROEBEN:50, FATHER_FRIEDRICH_WILHELM_VON_STEUBEN:50</Inspiration>
 		<iMarchPhases>3</iMarchPhases>
 		<iLoopPhase>2</iLoopPhase>
@@ -239,8 +317,8 @@
 		<bRiding>1</bRiding>
 		<Phase><Name>WALK</Name><iFoot>10</iFoot></Phase>
 		<Phase><Name>TROT</Name><iAttack>10</iAttack></Phase>
-		<Phase><Name>GALLOP</Name><iFoot>-10</iFoot><iAttack>25</iAttack></Phase>
-		<Phase><Name>CHARGE_HOME</Name><iFoot>-20</iFoot><iAttack>55</iAttack></Phase>
+		<Phase><Name>GALLOP</Name><iFoot>-10</iFoot><iAttack>25</iAttack><iFlank>5</iFlank></Phase>
+		<Phase><Name>CHARGE_HOME</Name><iFoot>-20</iFoot><iAttack>55</iAttack><iFlank>5</iFlank></Phase>
 		<Phase><Name>BLOWN_HORSES</Name><iFoot>-20</iFoot><iAttack>-15</iAttack></Phase>
 	</Tactic>
 	<Tactic>
@@ -256,9 +334,9 @@
 		<bRiding>1</bRiding>
 		<Phase><Name>SCOUT_AHEAD</Name><iEscape>35</iEscape></Phase>
 		<Phase><Name>RAID</Name><iShot>15</iShot><iEscape>35</iEscape></Phase>
-		<Phase><Name>FEIGNED_RETREAT</Name><iVolley>20</iVolley></Phase>
-		<Phase><Name>SHADOW</Name><iTrap>10</iTrap><bStop>1</bStop></Phase>
-		<Phase><Name>PURSUIT</Name><iFoot>-10</iFoot><iAttack>30</iAttack><iEscape>50</iEscape></Phase>
+		<Phase><Name>FEIGNED_RETREAT</Name><iVolley>20</iVolley><iFlank>15</iFlank></Phase>
+		<Phase><Name>SHADOW</Name><iTrap>10</iTrap><bStop>1</bStop><iFlank>15</iFlank></Phase>
+		<Phase><Name>PURSUIT</Name><iFoot>-10</iFoot><iAttack>30</iAttack><iEscape>50</iEscape><iFlank>15</iFlank></Phase>
 	</Tactic>
 	<Tactic>
 		<Type>TACTIC_DEEP_COLUMN</Type>
@@ -272,10 +350,10 @@
 		<iMarchPhases>5</iMarchPhases>
 		<iLoopPhase>2</iLoopPhase>
 		<bRiding>1</bRiding>
-		<Phase><Name>FORM_COLUMN</Name><iFoot>10</iFoot></Phase>
-		<Phase><Name>ADVANCE</Name><iArtillery>-15</iArtillery><iAttack>20</iAttack></Phase>
-		<Phase><Name>BREAK_IN</Name><iFoot>-10</iFoot><iArtillery>-25</iArtillery><iAttack>40</iAttack></Phase>
-		<Phase><Name>BREAKTHROUGH</Name><iFoot>-25</iFoot><iArtillery>-35</iArtillery><iAttack>65</iAttack></Phase>
+		<Phase><Name>FORM_COLUMN</Name><iFoot>10</iFoot><iRoom>1</iRoom></Phase>
+		<Phase><Name>ADVANCE</Name><iArtillery>-15</iArtillery><iAttack>20</iAttack><iRoom>1</iRoom></Phase>
+		<Phase><Name>BREAK_IN</Name><iFoot>-10</iFoot><iArtillery>-25</iArtillery><iAttack>40</iAttack><iFlank>5</iFlank></Phase>
+		<Phase><Name>BREAKTHROUGH</Name><iFoot>-25</iFoot><iArtillery>-35</iArtillery><iAttack>65</iAttack><iFlank>5</iFlank></Phase>
 		<Phase><Name>RALLY</Name><iCavalry>10</iCavalry><iFoot>20</iFoot><bHeal>1</bHeal></Phase>
 	</Tactic>
 	<Tactic>
@@ -291,7 +369,7 @@
 		<bRiding>1</bRiding>
 		<Phase><Name>TROT</Name><iEscape>15</iEscape></Phase>
 		<Phase><Name>LANCES_DOWN</Name><iFoot>-5</iFoot><iAttack>20</iAttack></Phase>
-		<Phase><Name>LANCE_SHOCK</Name><iFoot>-15</iFoot><iAttack>40</iAttack></Phase>
+		<Phase><Name>LANCE_SHOCK</Name><iFoot>-15</iFoot><iAttack>40</iAttack><iFlank>5</iFlank></Phase>
 		<Phase><Name>HAND_TO_HAND</Name><iFoot>-5</iFoot><iAttack>15</iAttack></Phase>
 		<Phase><Name>BLOWN_HORSES</Name><iFoot>-15</iFoot><iAttack>-10</iAttack></Phase>
 	</Tactic>
@@ -320,7 +398,7 @@
 		<Who>EUROPEAN</Who>
 		<Combats>GUN</Combats>
 		<From>TACTIC_SWEDISH_SALVO:3:5, TACTIC_PLUG_BAYONET:2:4, TACTIC_SOCKET_BAYONET:2:5</From>
-		<Outmaneuvers>TACTIC_GA_PA, TACTIC_CUIRASSIER</Outmaneuvers>
+		<Outmaneuvers>TACTIC_GA_PA, TACTIC_CUIRASSIER, TACTIC_WAR_CRY</Outmaneuvers>
 		<Inspiration>CIVILIZATION_ENGLAND:100, CIVILIZATION_DUTCH:50, FATHER_FRIEDRICH_WILHELM_VON_STEUBEN:100, FATHER_SAMUEL_NICHOLAS:50</Inspiration>
 		<iMarchPhases>2</iMarchPhases>
 		<iLoopPhase>2</iLoopPhase>
@@ -341,8 +419,8 @@
 		<Inspiration>CIVILIZATION_SWEDEN:150, FATHER_SAMUEL_NICHOLAS:100</Inspiration>
 		<iMarchPhases>4</iMarchPhases>
 		<iLoopPhase>2</iLoopPhase>
-		<Phase><Name>PRAYER</Name><iFoot>10</iFoot></Phase>
-		<Phase><Name>MARCH_ON</Name><iFoot>5</iFoot><iArtillery>-10</iArtillery><iAttack>10</iAttack></Phase>
+		<Phase><Name>PRAYER</Name><iFoot>10</iFoot><iRoom>1</iRoom></Phase>
+		<Phase><Name>MARCH_ON</Name><iFoot>5</iFoot><iArtillery>-10</iArtillery><iAttack>10</iAttack><iRoom>1</iRoom></Phase>
 		<Phase><Name>FORTY_PACES</Name><iAttack>10</iAttack><iShot>25</iShot></Phase>
 		<Phase><Name>COLD_STEEL</Name><iFoot>-15</iFoot><iAttack>55</iAttack></Phase>
 		<Phase><Name>CLOSE_RANKS</Name><iFoot>-10</iFoot></Phase>
@@ -361,7 +439,7 @@
 		<Phase><Name>EXTEND_LINE</Name><iCavalry>-20</iCavalry><iFoot>5</iFoot><iArtillery>30</iArtillery></Phase>
 		<Phase><Name>GO_TO_GROUND</Name><iCavalry>-20</iCavalry><iFoot>20</iFoot><iArtillery>40</iArtillery></Phase>
 		<Phase><Name>AIMED_FIRE</Name><iCavalry>-20</iCavalry><iVolley>20</iVolley><iTrap>10</iTrap></Phase>
-		<Phase><Name>TURN_FLANK</Name><iCavalry>-20</iCavalry><iAttack>35</iAttack><iShot>15</iShot></Phase>
+		<Phase><Name>TURN_FLANK</Name><iCavalry>-20</iCavalry><iAttack>35</iAttack><iShot>15</iShot><iFlank>15</iFlank></Phase>
 		<Phase><Name>FALL_BACK</Name><iCavalry>-10</iCavalry><iFoot>20</iFoot><iArtillery>20</iArtillery><iEscape>50</iEscape></Phase>
 	</Tactic>
 	<Tactic>
@@ -459,9 +537,24 @@
 		<iLoopPhase>2</iLoopPhase>
 		<bRiding>1</bRiding>
 		<Phase><Name>SCOUT_AHEAD</Name><iEscape>25</iEscape></Phase>
-		<Phase><Name>SWOOP</Name><iShot>10</iShot><iEscape>50</iEscape></Phase>
-		<Phase><Name>RIDE_ROUND</Name><iFoot>20</iFoot><iVolley>10</iVolley></Phase>
-		<Phase><Name>FEIGNED_RETREAT</Name><iVolley>15</iVolley><iTrap>10</iTrap><bStop>1</bStop></Phase>
-		<Phase><Name>PURSUIT</Name><iFoot>-10</iFoot><iAttack>30</iAttack><iEscape>50</iEscape></Phase>
+		<Phase><Name>SWOOP</Name><iShot>10</iShot><iEscape>50</iEscape><iWarCry>8</iWarCry></Phase>
+		<Phase><Name>RIDE_ROUND</Name><iFoot>20</iFoot><iVolley>10</iVolley><iFlank>10</iFlank></Phase>
+		<Phase><Name>FEIGNED_RETREAT</Name><iVolley>15</iVolley><iTrap>10</iTrap><bStop>1</bStop><iFlank>10</iFlank></Phase>
+		<Phase><Name>PURSUIT</Name><iFoot>-10</iFoot><iAttack>30</iAttack><iEscape>50</iEscape><iFlank>10</iFlank></Phase>
+	</Tactic>
+	<Tactic>
+		<Type>TACTIC_WAR_CRY</Type>
+		<iYear>0</iYear>
+		<iCommonYear>0</iCommonYear>
+		<Who>NATIVE</Who>
+		<Combats>GUN, MELEE</Combats>
+		<Outmaneuvers>TACTIC_SHOT_VOLLEY</Outmaneuvers>
+		<iMarchPhases>5</iMarchPhases>
+		<iLoopPhase>1</iLoopPhase>
+		<Phase><Name>GATHER</Name><iFoot>10</iFoot></Phase>
+		<Phase><Name>WAR_CRY</Name><iArtillery>-10</iArtillery><iAttack>10</iAttack><iWarCry>12</iWarCry></Phase>
+		<Phase><Name>RUSH</Name><iArtillery>-15</iArtillery><iAttack>30</iAttack></Phase>
+		<Phase><Name>HAND_TO_HAND</Name><iFoot>-10</iFoot><iArtillery>-15</iArtillery><iAttack>40</iAttack></Phase>
+		<Phase><Name>MELT_AWAY</Name><iFoot>15</iFoot><iArtillery>15</iArtillery><iEscape>50</iEscape></Phase>
 	</Tactic>
 </Tactics>

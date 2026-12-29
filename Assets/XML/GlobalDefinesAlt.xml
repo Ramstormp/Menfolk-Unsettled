@@ -2558,4 +2558,70 @@
 		<DefineName>MENFOLK_INVENTION_TOWN_BONUS</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
+	<!-- Menfolk: morale, from 0 to 100 (new soldiers have 70) -->
+	<!-- soldiers have morale (0: no). See CvMorale.h -->
+	<Define>
+		<DefineName>MENFOLK_MORALE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- strength for each step above or below steady (percent) -->
+	<Define>
+		<DefineName>MENFOLK_MORALE_STRENGTH</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- so much closer to rest each turn; half of it on the march, and when high spirits fade -->
+	<Define>
+		<DefineName>MENFOLK_MORALE_TURN</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- so many are brave, and as many timid -->
+	<Define>
+		<DefineName>MENFOLK_MORALE_COURAGE_PERCENT</DefineName>
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<!-- lost by a unit that loses all of its health, less in proportion -->
+	<Define>
+		<DefineName>MENFOLK_MORALE_LOSS</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<!-- lost to artillery -->
+	<Define>
+		<DefineName>MENFOLK_MORALE_SHELLED</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<!-- lost when taken in the flank -->
+	<Define>
+		<DefineName>MENFOLK_MORALE_FLANKED</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- lost when outmaneuvered -->
+	<Define>
+		<DefineName>MENFOLK_MORALE_OUTMANEUVERED</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<!-- lost when a comrade on the plot falls -->
+	<Define>
+		<DefineName>MENFOLK_MORALE_FALLEN</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<!-- the same, one of the own people -->
+	<Define>
+		<DefineName>MENFOLK_MORALE_KIN_FALLEN</DefineName>
+		<iDefineIntVal>14</iDefineIntVal>
+	</Define>
+	<!-- lost when a comrade on the plot runs, twice as much if he is timid -->
+	<Define>
+		<DefineName>MENFOLK_MORALE_FLIGHT</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<!-- won when the enemy falls; half for countrymen on the plot, a quarter for the others -->
+	<Define>
+		<DefineName>MENFOLK_MORALE_VICTORY</DefineName>
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<!-- Menfolk: the damage of soldiers fighting soldiers on land, percent of the usual: the lower, the longer a battle takes -->
+	<Define>
+		<DefineName>MENFOLK_SOLDIER_DAMAGE_PERCENT</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
 </Civ4Defines>
