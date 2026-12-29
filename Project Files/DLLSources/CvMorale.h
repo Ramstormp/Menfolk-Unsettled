@@ -62,6 +62,8 @@ public:
 	static int getDamagePercent(const CvUnit& kAttacker, const CvUnit& kDefender); // of the usual damage
 	static bool fallBack(CvUnit& kUnit, const CvUnit& kEnemy); // if it has just broken, and there is a way out
 
+	static void encourage(CvUnit& kUnit, int iMorale, int iMost); // up to iMost
+
 	static void appendUnitHelp(CvWStringBuffer& szBuffer, const CvUnit& kUnit, bool bBrief = false);
 
 private:

@@ -18,6 +18,7 @@ class CvUnit;
 //   They do not make the tactics obsolete which they come from.
 // - Room on a plot: too many soldiers on one plot are in each other's way, except in cities and forts. The more tactics a nation has, the more it can
 //   handle. And some tactics help each other on the same plot, others hinder each other (Pair).
+// - The grand tactics (bOverview) need somebody who has sight of the enemy for their last phases, see CvBattlefield.
 // - Promotions are what the men have learned, tactics how they use it: those named in Promotions of a tactic make its strong points stronger, and
 //   the men begin it a phase further. A leader does the same for his own men in every tactic, and with Leadership for all beside him.
 // All of them are in Assets/XML/Units/Tactics.xml, with every number. The command COMMAND_TACTIC_X belongs to TACTIC_X.
@@ -36,6 +37,8 @@ public:
 	static int getCommandTactic(CommandTypes eCommand); // NO_TACTIC for the command that ends a tactic
 	static bool isTacticCommand(CommandTypes eCommand);
 	static const char* getButton(int iTactic);
+	static bool isLeader(const CvUnit& kUnit); // a general, or who has a promotion for leading
+	static bool isMounted(const CvUnit& kUnit);
 	static const char* getMapIcon(const CvPlot& kPlot, CvWStringBuffer& szHelp, bool& bEnemy); // above the plot, with the number of the phase; or NULL
 
 	static void doPlayerTurn(PlayerTypes ePlayer);
@@ -91,7 +94,8 @@ private:
 	static int getDrillPercent(const CvUnit& kUnit, int iTactic); // of its strong points
 	static int getStartPhase(const CvUnit& kUnit, int iTactic); // where it begins the tactic
 	static int getMarchPhases(const CvUnit& kUnit, int iTactic); // up to here it gathers strength on the move
-	static int getTurnPhase(const CvUnit& kUnit, int iTactic, int iPhase, bool bMarched); // the phase in which the next turn begins, going by what it has done in this one
+	static int getTurnPhase(const CvUnit& kUnit, int iTactic, int iPhase, bool bMarched, bool* pbHeldBack = NULL); // the phase in which the next turn begins, going by what it has done in this one
+	static int getFreePhase(const CvUnit& kUnit, int iTactic, int iPhase, bool bMarched); // the same if nothing holds it back
 	static void appendNextTurn(CvWStringBuffer& szBuffer, const CvUnit& kUnit);
 	static void appendDrill(CvWStringBuffer& szBuffer, const CvUnit& kUnit, int iTactic);
 	static int getPairs(int iTactic, const std::vector<int>& aiOthers); // percent, from other tactics on the plot

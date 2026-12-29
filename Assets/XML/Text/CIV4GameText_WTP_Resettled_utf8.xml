@@ -6421,4 +6421,36 @@
 		<Tag>TXT_KEY_MENFOLK_TACTIC_TRAINS_MARCH</Tag>
 		<English>[ICON_BULLET]Soldiers beside him keep their order longer on the march</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_DRILL_ORDERS</Tag>
+		<English>the general's orders</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_RULE_OVERVIEW</Tag>
+		<English>[ICON_BULLET]Beyond phase %d1 only while a scout, a leader or men upon a hill nearby have sight of the enemy</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_TACTIC_TURN_OVERVIEW</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Held at phase %d1: no scout, no leader and no men upon a hill have sight of the enemy[COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_ORDERS_READY</Tag>
+		<English>[ICON_BULLET]Ready to ride with the general's orders</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_ORDERS_BORNE</Tag>
+		<English>[ICON_BULLET]Bears the general's orders (%d1 [NUM1:turn:turns])</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_ORDERS_BROUGHT</Tag>
+		<English>Our %s1_Unit rides in with the general's orders. The %s2_Unit and all beside him take heart.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_ORDERS_LEADER</Tag>
+		<English>Our %s1_Unit is among the men. The %s2_Unit and all beside him take heart.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MENFOLK_LONG_SIGHT</Tag>
+		<English>[ICON_BULLET]Sees %d1 [NUM1:plot:plots] further over known land</English>
+	</TEXT>
 </Civ4GameText>

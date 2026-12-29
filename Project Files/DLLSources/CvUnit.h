@@ -827,6 +827,11 @@ public:
 	void setMorale(int iMorale) { m_iMorale = iMorale; }
 	int getCourage() const { return m_iCourage; }
 	void setCourage(int iCourage) { m_iCourage = iCourage; }
+	int getOrders() const { return m_iOrders; } // Menfolk: so many turns it still bears the orders of a leader, see CvBattlefield
+	void setOrders(int iTurns) { m_iOrders = iTurns; }
+	bool isLed() const { return m_bLed; } // Menfolk: has had orders since its last turn began
+	void setLed(bool bLed) { m_bLed = bLed; }
+	std::vector<int>& getLongSightPlots() { return m_aiLongSightPlots; } // Menfolk: see CvBattlefield
 	int getBattleHealth() const { return m_iBattleHealth; } // Menfolk
 	bool hasFallenBack() const { return m_bFallenBack; } // Menfolk: in the battle just fought, see CvMorale
 	void setFallenBack(bool bFallenBack) { m_bFallenBack = bFallenBack; }
@@ -1057,6 +1062,9 @@ protected:
 	bool m_bMoored; // Menfolk: at anchor off a village, yet awake and ready for orders; over as soon as she moves
 	int m_iMorale; // Menfolk: 0 to 100, see CvMorale
 	int m_iCourage; // Menfolk: CvMorale::CourageTypes
+	int m_iOrders; // Menfolk
+	bool m_bLed; // Menfolk
+	std::vector<int> m_aiLongSightPlots; // Menfolk (not saved)
 	bool m_bFallenBack; // Menfolk (not saved)
 	int m_iBattleHealth; // Menfolk: percent, as the battle now fought began (not saved)
 	bool m_bMarched; // Menfolk: has changed its plot this turn (hasMoved() is also true while movement points are owed from the last one)

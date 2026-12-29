@@ -84,6 +84,14 @@ void CvMorale::change(CvUnit& kUnit, int iChange)
 	kUnit.setMorale(range(kUnit.getMorale() + iChange, 0, 100));
 }
 
+void CvMorale::encourage(CvUnit& kUnit, int iMorale, int iMost)
+{
+	if (hasMorale(kUnit) && kUnit.getMorale() < iMost)
+	{
+		change(kUnit, std::min(iMorale, iMost - kUnit.getMorale()));
+	}
+}
+
 int CvMorale::getRest(const CvUnit& kUnit)
 {
 	int iRest = START_MORALE;

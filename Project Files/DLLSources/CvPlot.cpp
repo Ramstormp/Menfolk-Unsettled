@@ -33,6 +33,7 @@
 #include "CvHardship.h" // Menfolk
 #include "CvOutpost.h" // Menfolk
 #include "CvHeritage.h" // Menfolk
+#include "CvBattlefield.h" // Menfolk
 #include "CvFieldMap.h" // Menfolk
 
 #define STANDARD_MINIMAP_ALPHA		(0.6f)
@@ -1797,6 +1798,11 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, C
 				*/
 			}
 		}
+	}
+
+	if (pUnit != NULL) // Menfolk
+	{
+		CvBattlefield::changeSight(*pUnit, *this, bIncrement);
 	}
 }
 

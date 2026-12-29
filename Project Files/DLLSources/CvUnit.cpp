@@ -44,6 +44,7 @@
 #include "CvFieldMap.h" // Menfolk
 #include "CvUnitCycle.h" // Menfolk
 #include "CvTactics.h" // Menfolk
+#include "CvBattlefield.h" // Menfolk
 #include "CvMorale.h" // Menfolk
 #include "CvTownVisit.h" // Menfolk
 #include "CvChurchNames.h" // Menfolk
@@ -1451,6 +1452,7 @@ void CvUnit::doTurn()
 
 	CvTactics::doTurn(*this); // Menfolk
 	CvMorale::doTurn(*this); // Menfolk
+	CvBattlefield::doTurn(*this); // Menfolk
 
 	// Menfolk: goods spoil on a ship that is at sea at the end of the turn
 	if (getDomainType() == DOMAIN_SEA && isOnMap_() && hasCargo() && plot()->isWater() && !plot()->isCity())
@@ -13534,6 +13536,10 @@ void CvUnit::jumpTo(Coordinates toCoord, bool bGroup, bool bUpdate, bool bShow, 
 	{
 		m_bMarched = true;
 		CvTactics::onMoved(*this); // Menfolk
+		if (!isDead() && plot() == pNewPlot) // (it may have walked into an ambush)
+		{
+			CvBattlefield::onMoved(*this, *pOldPlot); // Menfolk
+		}
 		if (getTacticPhase() > 0 && (getTeam() == GC.getGameINLINE().getActiveTeam() || plot()->isActiveVisible(false)))
 		{
 			gDLL->getInterfaceIFace()->setDirty(GlobeLayer_DIRTY_BIT, true); // its icon goes with it
@@ -14636,6 +14642,7 @@ bool CvUnit::setProfession(ProfessionTypes eProfession, bool bForce, bool bRemov
 			setPromotions();
 		}
 		processProfession(getProfession(), 1, true, bRemoveYieldsFromCity);
+		CvBattlefield::updateSight(*this); // Menfolk
 
 		// Reloading the unit entity is not necessary when changing citizen profession since the
 		// unit is not visible on the map while working inside the city.
@@ -16561,6 +16568,10 @@ void CvUnit::setPromotions(PromotionTypes ePromotion)
 	{
 		plot()->changeAdjacentSight(getTeam(), iOldVisibilityRange, false, this);
 		plot()->changeAdjacentSight(getTeam(), visibilityRange(), true, this);
+	}
+	else
+	{
+		CvBattlefield::updateSight(*this); // Menfolk
 	}
 }
 

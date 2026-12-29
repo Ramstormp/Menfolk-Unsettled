@@ -23,6 +23,7 @@
 	<bCover>        1: only in forest, jungle or swamp
 	<bRiding>       1: loses a phase when it stands still
 	<bFirm>         1: artillery does not break it up
+	<bOverview>     1: a grand tactic, see iOverviewPhase below
 	<Phase>         five of them, a turn for each. What is missing is 0:
 		<Name>          TXT_KEY_MENFOLK_PHASE_...
 		<iCavalry> <iFoot> <iArtillery>   defense against them (percent)
@@ -83,6 +84,22 @@
 		<Leaders>PROMOTION_LEADER, PROMOTION_BRAVE_LIEUTENANT</Leaders>
 		<Leadership>PROMOTION_LEADERSHIP</Leadership>
 		<LeadershipOnTheMarch>PROMOTION_LEADERSHIP2</LeadershipOnTheMarch>
+		<!-- the grand tactics (bOverview) come no further than this phase, unless somebody of ours at most iOverviewNear plots from the unit has sight of
+		     the enemy: a scout, a leader or who has long sight within iOverviewSight plots, other men on a hill within iOverviewHill -->
+		<iOverviewPhase>3</iOverviewPhase>
+		<iOverviewNear>2</iOverviewNear>
+		<iOverviewSight>3</iOverviewSight>
+		<iOverviewHill>2</iOverviewHill>
+		<!-- a scout or mounted man who rides away from a leader bears his orders for so many turns (this one counts). The soldiers he comes to regain
+		     iOrdersMorale, up to iOrdersMostMorale, and count as led until their next turn. So do those to whom a leader comes himself, with iLeaderMorale -->
+		<iOrdersTurns>2</iOrdersTurns>
+		<iOrdersMorale>10</iOrdersMorale>
+		<iLeaderMorale>20</iLeaderMorale>
+		<iOrdersMostMorale>85</iOrdersMostMorale>
+		<!-- so many plots further scouts see, and those with one of the promotions. It lifts the fog from land we know, it uncovers nothing new -->
+		<iScoutSight>2</iScoutSight>
+		<iPromotionSight>1</iPromotionSight>
+		<LongSight>PROMOTION_EXPLORER1, PROMOTION_MOUNTAINEER1</LongSight>
 	</Rules>
 	<!-- Tactics on the same plot: what both of them gain or lose (percent), each other tactic counting once. Attacking and defending.
 	     The computer does not put two that hinder each other into one group -->
@@ -371,6 +388,7 @@
 		<Inspiration>FATHER_JOSE_DE_SAN_MARTIN:100, FATHER_DOM_PEDRO_I:100</Inspiration>
 		<iMarchPhases>5</iMarchPhases>
 		<iLoopPhase>2</iLoopPhase>
+		<bOverview>1</bOverview>
 		<bRiding>1</bRiding>
 		<Phase><Name>FORM_COLUMN</Name><iFoot>10</iFoot><iRoom>1</iRoom></Phase>
 		<Phase><Name>ADVANCE</Name><iArtillery>-15</iArtillery><iAttack>20</iAttack><iRoom>1</iRoom></Phase>
@@ -515,6 +533,7 @@
 		<Inspiration>CIVILIZATION_FRANCE:150, FATHER_OTTO_FRIEDRICH_VON_DER_GROEBEN:50, FATHER_BENJAMIN_LINCOLN:100</Inspiration>
 		<iMarchPhases>1</iMarchPhases>
 		<iLoopPhase>5</iLoopPhase>
+		<bOverview>1</bOverview>
 		<bFirm>1</bFirm>
 		<Phase><Name>FIRST_PARALLEL</Name><iArtillery>30</iArtillery></Phase>
 		<Phase><Name>ZIGZAG</Name><iArtillery>40</iArtillery><iAttack>10</iAttack></Phase>
@@ -534,6 +553,7 @@
 		<Inspiration>FATHER_HENRY_SHRAPNEL:150, FATHER_PAUL_REVERE:100, FATHER_MAQUIS_DE_LA_FAYETTE:50</Inspiration>
 		<iMarchPhases>5</iMarchPhases>
 		<iLoopPhase>2</iLoopPhase>
+		<bOverview>1</bOverview>
 		<Phase><Name>GALLOP_UP</Name><iEscape>40</iEscape></Phase>
 		<Phase><Name>INTO_ACTION</Name><iFoot>10</iFoot><iAttack>15</iAttack></Phase>
 		<Phase><Name>CANISTER</Name><iCavalry>10</iCavalry><iFoot>10</iFoot><iVolley>25</iVolley></Phase>
@@ -551,6 +571,7 @@
 		<Outmaneuvers>TACTIC_VOLLEY, TACTIC_SWEDISH_SALVO, TACTIC_PLUG_BAYONET, TACTIC_SOCKET_BAYONET, TACTIC_PLATOON_FIRE, TACTIC_GA_PA</Outmaneuvers>
 		<iMarchPhases>4</iMarchPhases>
 		<iLoopPhase>5</iLoopPhase>
+		<bOverview>1</bOverview>
 		<bCover>1</bCover>
 		<Phase><Name>HIDE</Name><iFoot>15</iFoot></Phase>
 		<Phase><Name>HORNS_SPREAD</Name><iFoot>10</iFoot><iTrap>15</iTrap></Phase>

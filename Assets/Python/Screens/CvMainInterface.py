@@ -4605,12 +4605,12 @@ class CvMainInterface(CvWtpHud.CvWtpHud):
 		aszLines.append(szLine)
 		return aszLines
 
-	# Menfolk: the messages of weight, on the left of the map. A click on one puts it away, the picture before it shows the place
+	# Menfolk: the messages of weight, on the right of the map. A click on one puts it away, the picture before it shows the place
 	def updateNotices(self):
 		game = gc.getGame()
 		if game.getActivePlayer() < 0:
 			return
-		bShow = CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp() and not CyEngine().isGlobeviewUp()
+		bShow = CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp() and not CyEngine().isGlobeviewUp() and not CyInterface().getHeadSelectedCity()
 		tKey = (game.getNoticeState(), game.getActivePlayer(), bShow)
 		if tKey == self.tNoticesKey:
 			return
@@ -4624,9 +4624,10 @@ class CvMainInterface(CvWtpHud.CvWtpHud):
 		if not bShow or iNum <= 0:
 			return
 
-		iX = 8
-		iY = 96
+		# (on the right: outside of it the marks the game itself puts at the edge, above it the date, below it the list of the nations)
 		iWidth = max(340, min(500, screen.getXResolution() / 4))
+		iX = screen.getXResolution() - iWidth - 52
+		iY = 96
 		iLine = 18
 		iText = iX + 42
 		aRows = []
@@ -4634,7 +4635,7 @@ class CvMainInterface(CvWtpHud.CvWtpHud):
 		for i in range(min(iNum, NOTICES_SHOWN)):
 			aszLines = self.wrapNotice(game.getNoticeText(i), iWidth - 56)
 			iRow = max(30, len(aszLines) * iLine + 6)
-			if aRows and iHeight + iRow > screen.getYResolution() / 2:
+			if aRows and iHeight + iRow > screen.getYResolution() * 2 / 5:
 				break
 			aRows.append((i, aszLines, iRow))
 			iHeight += iRow
