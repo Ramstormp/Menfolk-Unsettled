@@ -459,7 +459,7 @@
 		<EffectInfo>
 			<Type>EFFECT_MENFOLK_POWDER_SMOKE</Type>
 			<Description>Powder smoke that lingers</Description>
-			<fScale>0.7</fScale>
+			<fScale>1.0</fScale>
 			<fUpdateRate>0.45</fUpdateRate>
 			<Path>Art/Effects/settler_smoke/SettlerSmoke.nif</Path>
 			<bIsProjectile>0</bIsProjectile>
@@ -467,7 +467,7 @@
 		<EffectInfo>
 			<Type>EFFECT_MENFOLK_THIN_SMOKE</Type>
 			<Description>The last of the smoke</Description>
-			<fScale>0.45</fScale>
+			<fScale>0.7</fScale>
 			<fUpdateRate>0.35</fUpdateRate>
 			<Path>Art/Effects/settler_smoke/SettlerSmoke.nif</Path>
 			<bIsProjectile>0</bIsProjectile>
@@ -475,7 +475,7 @@
 		<EffectInfo>
 			<Type>EFFECT_MENFOLK_THICK_SMOKE</Type>
 			<Description>Smoke of cannon</Description>
-			<fScale>1.0</fScale>
+			<fScale>1.5</fScale>
 			<fUpdateRate>0.4</fUpdateRate>
 			<Path>Art/Effects/settler_smoke/SettlerSmoke.nif</Path>
 			<bIsProjectile>0</bIsProjectile>
@@ -483,7 +483,7 @@
 		<EffectInfo>
 			<Type>EFFECT_MENFOLK_FLAMES</Type>
 			<Description>Flames that flare up</Description>
-			<fScale>0.6</fScale>
+			<fScale>1.0</fScale>
 			<fUpdateRate>0.6</fUpdateRate>
 			<Path>Art/Effects/improvement_fire_foomp/fx_improvement_fire_foomp.nif</Path>
 			<bIsProjectile>0</bIsProjectile>

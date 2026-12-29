@@ -108,11 +108,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_MODDER_3</Tag>
-		<English>Smoke, fire and voices of battle</English>
+		<English>Silent battlefields</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_MODDER_3_HELP</Tag>
-		<English>Smoke and fire rise, distant shots are heard and voices carry where men have fought, for as long as the armies stand close.</English>
+		<English>No smoke or fire rises where men have fought, no distant shots are heard, and no voices carry over the field.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_NO_UNIT_CYCLING</Tag>

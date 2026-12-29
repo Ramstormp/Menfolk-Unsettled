@@ -11,8 +11,8 @@ import time
 gc = CyGlobalContext()
 
 FADE_IN, STAY, FADE_OUT = 0.8, 3.6, 1.6 # seconds
-PAUSE = (6.0, 11.0)
-MAX_PAUSE = 40.0
+PAUSE = (3.5, 7.0)
+MAX_PAUSE = 13.0
 NAMES = ("MenfolkBattleWordsShadow", "MenfolkBattleWords")
 
 # how many texts there are of each: TXT_KEY_MENFOLK_FIELD_<name>_<number>
@@ -71,7 +71,7 @@ def project(x, y, z):
 		fHigh *= yRes
 	if fHigh > fY: # (what stands higher in the world has to stand higher on the screen)
 		fHigh = yRes - fHigh
-	if fX < xRes * 0.08 or fX > xRes * 0.92 or fHigh < yRes * 0.12 or fHigh > yRes * 0.70:
+	if fX < xRes * 0.05 or fX > xRes * 0.95 or fHigh < yRes * 0.09 or fHigh > yRes * 0.74:
 		return None
 	return (int(fX), int(fHigh))
 
@@ -200,7 +200,9 @@ def update(places, iFire):
 	if iTurn != g_iTurn:
 		g_iTurn = iTurn
 		g_iTold = 0
-	g_fNext = fNow + 2.0
+		g_fNext = fNow + 2.0
+		return
+	g_fNext = fNow + 1.0 # (nothing to tell where the player looks: soon again)
 	say(places, iFire, fNow)
 	if g_shown is not None or g_sign is not None:
-		g_fNext = fNow + FADE_IN + STAY + FADE_OUT + min(random.uniform(PAUSE[0], PAUSE[1]) * (1.0 + g_iTold * 0.15), MAX_PAUSE)
+		g_fNext = fNow + FADE_IN + STAY + FADE_OUT + min(random.uniform(PAUSE[0], PAUSE[1]) * (1.0 + g_iTold * 0.08), MAX_PAUSE)

@@ -1,5 +1,5 @@
 # Menfolk: smoke, dust and distant sounds over the ground of the last fights, while the player thinks. Only for show: nothing of the game
-# is changed, and the dice of the game are not touched (python's own random). Player option PLAYEROPTION_MODDER_3.
+# is changed, and the dice of the game are not touched (python's own random). Player option PLAYEROPTION_MODDER_3 silences it.
 
 from CvPythonExtensions import *
 import random
@@ -8,11 +8,11 @@ import CvBattleWords
 
 gc = CyGlobalContext()
 
-GUNS, CANNONS, HORSES, BLADES, FIRE = range(5)
+GUNS, CANNONS, HORSES, BLADES, FIRE, NOBODY = range(6)
 MAX_PLACES = 12
 FIRST_PAUSE = 1.5 # seconds
-PAUSE = (2.5, 5.5)
-MAX_PAUSE = 25.0 # the field grows quiet the longer the player thinks
+PAUSE = (2.0, 4.5)
+MAX_PAUSE = 12.0 # the field grows quiet the longer the player thinks
 
 # what rises over the place, and the sounds: names, and how often one of them is heard with it (percent)
 SHOWS = {
@@ -23,6 +23,7 @@ SHOWS = {
 	FIRE: (("EFFECT_MENFOLK_FLAMES", "EFFECT_MENFOLK_THICK_SMOKE"), (), 0),
 }
 
+g_fronts = {} # the same for places where nobody has fought yet, but armies at war stand close: only for the words
 g_places = {} # (x, y): [kind, game turn of the fight, who fell there (0 nobody known, 1 ours, 2 theirs)]
 g_iTurn = -1
 g_fNext = 0.0
@@ -35,11 +36,12 @@ def getType(szName):
 	return g_dNames[szName]
 
 def isOn():
-	return gc.getGame().getActivePlayer() >= 0 and gc.getActivePlayer().isOption(PlayerOptionTypes.PLAYEROPTION_MODDER_3)
+	return gc.getGame().getActivePlayer() >= 0 and not gc.getActivePlayer().isOption(PlayerOptionTypes.PLAYEROPTION_MODDER_3)
 
 def clear():
 	global g_fNext, g_iPuffs, g_iTurn
 	g_places.clear()
+	g_fronts.clear()
 	g_fNext = 0.0
 	g_iPuffs = 0
 	g_iTurn = -1
@@ -126,12 +128,40 @@ def forgetOld(iTurn):
 		if iAge < 0 or iAge > 2 or (iAge > 0 and g_places[key][0] != FIRE and not isContested(key[0], key[1])):
 			del g_places[key]
 
+# where soldiers of the player face an enemy, once in a turn
+def findFronts(iTurn):
+	g_fronts.clear()
+	pPlayer = gc.getActivePlayer()
+	(pUnit, iter) = pPlayer.firstUnit()
+	aSeen = {}
+	while pUnit:
+		if len(g_fronts) >= MAX_PLACES:
+			return
+		if pUnit.canFight() and pUnit.getDomainType() == DomainTypes.DOMAIN_LAND and not pUnit.isCargo():
+			key = (pUnit.getX(), pUnit.getY())
+			if not aSeen.has_key(key):
+				aSeen[key] = True
+				if isContested(key[0], key[1]):
+					g_fronts[key] = [NOBODY, iTurn, 0]
+		(pUnit, iter) = pPlayer.nextUnit(iter)
+
+# is it in the part of the map the player looks at? (True if the engine does not tell)
+def isInView(key):
+	point = CyMap().plot(key[0], key[1]).getPoint()
+	try:
+		return CvBattleWords.project(point.x, point.y, point.z) is not None
+	except:
+		return True
+
 # every frame (CvMainInterface.update)
 def update():
 	global g_fNext, g_iPuffs, g_iTurn
-	CvBattleWords.update(g_places, FIRE)
-	if len(g_places) == 0:
-		return
+	if len(g_fronts) == 0:
+		CvBattleWords.update(g_places, FIRE)
+	else:
+		places = g_fronts.copy()
+		places.update(g_places)
+		CvBattleWords.update(places, FIRE)
 	fNow = time.clock()
 	if fNow < g_fNext:
 		return
@@ -145,21 +175,26 @@ def update():
 	if iTurn != g_iTurn:
 		g_iTurn = iTurn
 		g_iPuffs = 0
+		findFronts(iTurn)
 	forgetOld(iTurn)
 	if len(g_places) == 0:
 		return
 
-	key = random.choice(g_places.keys())
+	aKeys = filter(isInView, g_places.keys())
+	if len(aKeys) == 0:
+		return
+	key = random.choice(aKeys)
 	pPlot = CyMap().plot(key[0], key[1])
 	if pPlot.isVisible(gc.getGame().getActiveTeam(), False):
 		(aEffects, aSounds, iHeard) = SHOWS[g_places[key][0]]
 		point = pPlot.getPoint()
 		fX = point.x + random.uniform(-45.0, 45.0)
 		fY = point.y + random.uniform(-45.0, 45.0)
-		eEffect = getType(random.choice(aEffects))
-		if eEffect >= 0:
-			CyEngine().triggerEffect(eEffect, NiPoint3(fX, fY, point.z))
+		for i in range(random.randint(1, 3)): # (a line of men fires, not one)
+			eEffect = getType(random.choice(aEffects))
+			if eEffect >= 0:
+				CyEngine().triggerEffect(eEffect, NiPoint3(point.x + random.uniform(-60.0, 60.0), point.y + random.uniform(-60.0, 60.0), point.z))
 		if len(aSounds) > 0 and random.randint(0, 99) < iHeard:
 			CyAudioGame().Play3DSound(random.choice(aSounds), fX, fY, point.z)
 	g_iPuffs += 1
-	g_fNext = fNow + min(random.uniform(PAUSE[0], PAUSE[1]) * (1.0 + g_iPuffs * 0.12) / min(3, len(g_places)), MAX_PAUSE)
+	g_fNext = fNow + min(random.uniform(PAUSE[0], PAUSE[1]) * (1.0 + g_iPuffs * 0.12) / min(3, len(aKeys)), MAX_PAUSE)
